@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-COMPACT-POPULATION-001-E1",
+  "claim_id": "SFT-ASTRO-COMPACT-POPULATION-001",
+  "frozen_relation": "selection-bounded-remnant-set-carrier__population-model-bounded__formation-merger-population-relation__survey-volume-selection-masses-spins-and-censoring-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-COMPACT-POPULATION-001.json",
+  "source_snapshot_hash": "sha256:976e1ed5f3c30bae9ea4b51309443a51f6ef3b0f2a2bf367b04ff453d24a4a88",
+  "target_ids": [
+    "sft-astro-compact-population-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-compact-population-001-external-astronomy-evidence",
+      "GWOSC-PUBLIC-001",
+      "https://gwosc.org/about/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-COMPACT-POPULATION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:selection-bounded-remnant-set-carrier__formation-merger-population-relation__survey-volume-selection-masses-spins-and-censoring-held__population-model-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:selection-bounded-remnant-set-carrier__formation-merger-population-relation__survey-volume-selection-masses-spins-and-censoring-held__population-model-bounded",
+  "falsification_condition": "Reject if detected events are treated as an unbiased population.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

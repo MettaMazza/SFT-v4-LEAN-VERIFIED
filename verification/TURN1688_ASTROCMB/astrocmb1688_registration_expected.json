@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-CMB-001-E1",
+  "claim_id": "SFT-ASTRO-CMB-001",
+  "frozen_relation": "all-sky-frequency-temperature-polarization-carrier__cmb-release-bounded__background-anisotropy-spectrum-relation__frequency-calibration-mask-beam-foregrounds-and-covariance-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-CMB-001.json",
+  "source_snapshot_hash": "sha256:c7b5f1a291d15f31d6802978cfb56bada9fd005ce6708c20bd18a2ef728a583a",
+  "target_ids": [
+    "sft-astro-cmb-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-cmb-001-external-astronomy-evidence",
+      "NASA-LAMBDA-001",
+      "https://lambda.gsfc.nasa.gov/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-CMB-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:all-sky-frequency-temperature-polarization-carrier__background-anisotropy-spectrum-relation__frequency-calibration-mask-beam-foregrounds-and-covariance-held__cmb-release-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:all-sky-frequency-temperature-polarization-carrier__background-anisotropy-spectrum-relation__frequency-calibration-mask-beam-foregrounds-and-covariance-held__cmb-release-bounded",
+  "falsification_condition": "Reject if a component-separated map is called raw observation.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-TRANSIENT-001-E1",
+  "claim_id": "SFT-ASTRO-TRANSIENT-001",
+  "frozen_relation": "source-event-multiband-carrier__transient-class-bounded__progenitor-to-transient-relation__localization-time-bands-selection-afterglow-and-errors-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-TRANSIENT-001.json",
+  "source_snapshot_hash": "sha256:f781c57aa50cfe0f824c20cc4d3ee6861738e7ddf2b29e9828a309230fe7b1f4",
+  "target_ids": [
+    "sft-astro-transient-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-transient-001-external-astronomy-evidence",
+      "GWOSC-PUBLIC-001",
+      "https://gwosc.org/about/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-TRANSIENT-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:source-event-multiband-carrier__progenitor-to-transient-relation__localization-time-bands-selection-afterglow-and-errors-held__transient-class-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:source-event-multiband-carrier__progenitor-to-transient-relation__localization-time-bands-selection-afterglow-and-errors-held__transient-class-bounded",
+  "falsification_condition": "Reject if one light-curve feature fixes a unique progenitor.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

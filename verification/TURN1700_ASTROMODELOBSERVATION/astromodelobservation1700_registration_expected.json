@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-MODEL-OBSERVATION-001-E1",
+  "claim_id": "SFT-ASTRO-MODEL-OBSERVATION-001",
+  "frozen_relation": "law-state-instrument-model-output-carrier__model-purpose-bounded__conditional-simulation-comparison-relation__inputs-parameters-observations-errors-and-output-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-MODEL-OBSERVATION-001.json",
+  "source_snapshot_hash": "sha256:eafd4c2878d29dfedbc0ad8f4d4ac6d11eb2d57e0532bbf10f973590f1034d62",
+  "target_ids": [
+    "sft-astro-model-observation-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-model-observation-001-external-astronomy-evidence",
+      "NASA-ADS-001",
+      "https://ui.adsabs.harvard.edu/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-MODEL-OBSERVATION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:law-state-instrument-model-output-carrier__conditional-simulation-comparison-relation__inputs-parameters-observations-errors-and-output-held__model-purpose-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:law-state-instrument-model-output-carrier__conditional-simulation-comparison-relation__inputs-parameters-observations-errors-and-output-held__model-purpose-bounded",
+  "falsification_condition": "Reject opaque prediction or parameter fitting as derivation.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

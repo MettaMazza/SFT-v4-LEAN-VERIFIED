@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ASTRO-RECOMBINATION-001",
+    "expected_observation_label": "astronomy:matter-radiation-interaction-state-carrier__binding-opacity-release-relation__species-temperature-redshift-optical-depth-and-evidence-held__recombination-model-bounded",
+    "experiment_id": "SFT-EXP-ASTRO-RECOMBINATION-001-E1",
+    "falsification_condition": "Reject if a model epoch is relabelled direct observation.",
+    "frozen_relation": "matter-radiation-interaction-state-carrier__recombination-model-bounded__binding-opacity-release-relation__species-temperature-redshift-optical-depth-and-evidence-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "astronomy:matter-radiation-interaction-state-carrier__binding-opacity-release-relation__species-temperature-redshift-optical-depth-and-evidence-held__recombination-model-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ASTRO-RECOMBINATION-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:e0d48612a7483df35364e6f4d3a54e56b2843b52c4acc1cb9727ba2b868b96f0",
+    "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-RECOMBINATION-001.json",
+    "target_ids": [
+      "sft-astro-recombination-001-external-astronomy-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-astro-recombination-001-external-astronomy-evidence",
+        "NASA-LAMBDA-001",
+        "https://lambda.gsfc.nasa.gov/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NASA-LAMBDA-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:6246f177d7377943d4007077ef67b2a5ccfcf9d8140c1396a5b2d5cbf88a059b",
+    "falsification_condition": "Reject if a model epoch is relabelled direct observation.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:a89c9593d33dfa3209dd953b2eeff2b52a60648a9ea1a9d9280afc930419de90",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:0fa5b00f1eb2d2b6e334b45c9f2061907bf2e78187216bb1136074681bd157b8",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ASTRO-RECOMBINATION-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:9e8614ec57f634a0d251ec86e06ebcba5703864b96cb5d5a47a1b1c904bdeb3e",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:cc15a4de8dfd8cd2d28a86a6b00fa8265a7342adcb0d774eac5b2fa38d770a41",
+      "prediction_seal_hash": "sha256:86f475335cf17311bda112f3dca328fba1e4ea85ebdda22086c1e67eb3459d35",
+      "program_hash": "sha256:17d598b752dd6426da54e2d53c8dd6e54526cda7a054f22e9d9d34851cb7599e",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:e5006374aa57f69d13e78c58ac37fb1e319db051e9b9c65b0c378ebaea68e6e2",
+      "target_material_present": false,
+      "trace_hash": "sha256:bc64ae89d374fedd0f6d7b369709f0b7da1d53d6db4602f69271e03174da92a9"
+    },
+    "measurement_receipt_hash": "sha256:ea3d8be10602fc93cf2bac37348c6825febf348eb0028b0566ef667987673c0f",
+    "measurements": [
+      "sft-astro-recombination-001-external-astronomy-evidence: predicted astronomy:matter-radiation-interaction-state-carrier__binding-opacity-release-relation__species-temperature-redshift-optical-depth-and-evidence-held__recombination-model-bounded; observed astronomy:matter-radiation-interaction-state-carrier__binding-opacity-release-relation__species-temperature-redshift-optical-depth-and-evidence-held__recombination-model-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:8c3e385f6785c51a52d25a5ba98cf7b3cde0846aaec850a49c42ffc3bd82d3bc",
+      "custodian_id": "SFT-EXP-ASTRO-RECOMBINATION-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:6246f177d7377943d4007077ef67b2a5ccfcf9d8140c1396a5b2d5cbf88a059b",
+      "prediction_seal_hash": "sha256:86f475335cf17311bda112f3dca328fba1e4ea85ebdda22086c1e67eb3459d35",
+      "registered_target_identity_hash": "sha256:e5006374aa57f69d13e78c58ac37fb1e319db051e9b9c65b0c378ebaea68e6e2",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:01dfbbeeb79720bf6f1c227255ef1c304a9babff4be75a0e9a6a9d3a5ecda07e"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-astrorecombination1691"
+  }
+}

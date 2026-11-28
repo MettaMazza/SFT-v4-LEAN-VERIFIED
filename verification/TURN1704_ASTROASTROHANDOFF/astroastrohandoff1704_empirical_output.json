@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ASTRO-ASTRO-HANDOFF-001",
+    "expected_observation_label": "astronomy:law-instrument-earth-life-social-boundary-carrier__typed-branch-handoff-relation__source-owner-dependency-evidence-and-use-held__branch-ownership-bounded",
+    "experiment_id": "SFT-EXP-ASTRO-ASTRO-HANDOFF-001-E1",
+    "falsification_condition": "Reject if an instrument selects a law or another branch's object is silently reowned.",
+    "frozen_relation": "law-instrument-earth-life-social-boundary-carrier__branch-ownership-bounded__typed-branch-handoff-relation__source-owner-dependency-evidence-and-use-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "astronomy:law-instrument-earth-life-social-boundary-carrier__typed-branch-handoff-relation__source-owner-dependency-evidence-and-use-held__branch-ownership-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ASTRO-ASTRO-HANDOFF-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:cb17423a28f29b15725fd15da5a3409a7f95c39c9b1fd9d464d79c75c2787f23",
+    "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-ASTRO-HANDOFF-001.json",
+    "target_ids": [
+      "sft-astro-astro-handoff-001-external-astronomy-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-astro-astro-handoff-001-external-astronomy-evidence",
+        "NASA-ADS-001",
+        "https://ui.adsabs.harvard.edu/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NASA-ADS-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:47ec3fdf40dcea9c136542e9d135fbea1813b79d06fdde93e11d9addaab02411",
+    "falsification_condition": "Reject if an instrument selects a law or another branch's object is silently reowned.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:cc6a47d85121b9f69414fda86a309d1c572f616c71c8764941f8439072823413",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:d2526b8eba78797a742d685120a042f6379dc590474639cab97ce2fbd09d2295",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ASTRO-ASTRO-HANDOFF-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:ca9a853941dfc8403cf9c5ecf05d242d5e9d8e3f2e96b2ab11c0e628225e4bdd",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:c2e680da69a2fe8484f9404caa47d424864ae0fbf3a1edba6009ce75f4fd1d05",
+      "prediction_seal_hash": "sha256:86b458ef2498ce44dec15cca28d550e89577fce3477be3d8747b42cec2887bba",
+      "program_hash": "sha256:99a3be85e257934c45542b97c9e29505ff3e593323dbfabb3be54a0f61ea904d",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:8363864b006faec625babfe7afa474029045ebd24e011bbd17278a6c9dcfb781",
+      "target_material_present": false,
+      "trace_hash": "sha256:7ef30cf1af7d1fbec53dea427d3915f0e3cd0915933d83b5a78336ad71da1b11"
+    },
+    "measurement_receipt_hash": "sha256:d25b2190c8f4cc2dbac465c29a60b5b9d1653bed881fc14a5252a35f2dfa3e12",
+    "measurements": [
+      "sft-astro-astro-handoff-001-external-astronomy-evidence: predicted astronomy:law-instrument-earth-life-social-boundary-carrier__typed-branch-handoff-relation__source-owner-dependency-evidence-and-use-held__branch-ownership-bounded; observed astronomy:law-instrument-earth-life-social-boundary-carrier__typed-branch-handoff-relation__source-owner-dependency-evidence-and-use-held__branch-ownership-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:ff26b964d2268ab1af6bc12842305e803e0189c705e15a67560db7fea33c2ff5",
+      "custodian_id": "SFT-EXP-ASTRO-ASTRO-HANDOFF-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:47ec3fdf40dcea9c136542e9d135fbea1813b79d06fdde93e11d9addaab02411",
+      "prediction_seal_hash": "sha256:86b458ef2498ce44dec15cca28d550e89577fce3477be3d8747b42cec2887bba",
+      "registered_target_identity_hash": "sha256:8363864b006faec625babfe7afa474029045ebd24e011bbd17278a6c9dcfb781",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:a9060a8f71f1fb83aacfe9b9806c3be19bdc891713d99b4c707df2ed87a337a2"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-astroastrohandoff1704"
+  }
+}

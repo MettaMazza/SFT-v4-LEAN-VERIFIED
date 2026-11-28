@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ASTRO-CMB-001",
+    "expected_observation_label": "astronomy:all-sky-frequency-temperature-polarization-carrier__background-anisotropy-spectrum-relation__frequency-calibration-mask-beam-foregrounds-and-covariance-held__cmb-release-bounded",
+    "experiment_id": "SFT-EXP-ASTRO-CMB-001-E1",
+    "falsification_condition": "Reject if a component-separated map is called raw observation.",
+    "frozen_relation": "all-sky-frequency-temperature-polarization-carrier__cmb-release-bounded__background-anisotropy-spectrum-relation__frequency-calibration-mask-beam-foregrounds-and-covariance-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "astronomy:all-sky-frequency-temperature-polarization-carrier__background-anisotropy-spectrum-relation__frequency-calibration-mask-beam-foregrounds-and-covariance-held__cmb-release-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ASTRO-CMB-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:c7b5f1a291d15f31d6802978cfb56bada9fd005ce6708c20bd18a2ef728a583a",
+    "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-CMB-001.json",
+    "target_ids": [
+      "sft-astro-cmb-001-external-astronomy-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-astro-cmb-001-external-astronomy-evidence",
+        "NASA-LAMBDA-001",
+        "https://lambda.gsfc.nasa.gov/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NASA-LAMBDA-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:243c3d59165ff47bbaa614fea8686d172c472c044bbdb70744fef5f9ba0a7b00",
+    "falsification_condition": "Reject if a component-separated map is called raw observation.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:e424497afd808551570eaccd197605aa03df6fafdd1697dc4cc14de8388460f0",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:7e19a04445df6fbe77a00be849c448a6e2b055ae5dc3408404797afaad24e76c",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ASTRO-CMB-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:57c79e73ad5eb7b5f332c32e5674fa46819dc42b5c789884c8dcdad7de61dab1",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:cfcd972943186008e53e5c6d76b44974edb082334c50501f995d6993869cb95c",
+      "prediction_seal_hash": "sha256:3efd55310f1dc0d80d38efccbcb0cac22a1a65310a89ee1af3adf37113593467",
+      "program_hash": "sha256:23543b6214ed33019cf109ab75f938e795c3aa4f6e0709d5650686a63b2df2f8",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:7a2370dad5955187a6b5cb642b8951f6054903e853f71eb73dae1e04a39cfc26",
+      "target_material_present": false,
+      "trace_hash": "sha256:3c5a9b95ccc56c97a0b8fc0689bc4a6420c5e6eb671250b526522cd5c2a8119e"
+    },
+    "measurement_receipt_hash": "sha256:1d67fd542b11228f77d81d34167fa65f76d2778ecdc4e162879c9c4ce1cda399",
+    "measurements": [
+      "sft-astro-cmb-001-external-astronomy-evidence: predicted astronomy:all-sky-frequency-temperature-polarization-carrier__background-anisotropy-spectrum-relation__frequency-calibration-mask-beam-foregrounds-and-covariance-held__cmb-release-bounded; observed astronomy:all-sky-frequency-temperature-polarization-carrier__background-anisotropy-spectrum-relation__frequency-calibration-mask-beam-foregrounds-and-covariance-held__cmb-release-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:c3be3cd4cfbf6cf3c5cbc619cba050b07633e13def3af659bc08a1eab09e8ec7",
+      "custodian_id": "SFT-EXP-ASTRO-CMB-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:243c3d59165ff47bbaa614fea8686d172c472c044bbdb70744fef5f9ba0a7b00",
+      "prediction_seal_hash": "sha256:3efd55310f1dc0d80d38efccbcb0cac22a1a65310a89ee1af3adf37113593467",
+      "registered_target_identity_hash": "sha256:7a2370dad5955187a6b5cb642b8951f6054903e853f71eb73dae1e04a39cfc26",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:c71da902586a52c891595f08381adf6b650b9ee39857277e9b9616a4ad195a79"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-astrocmb1688"
+  }
+}

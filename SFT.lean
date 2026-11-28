@@ -16573,3 +16573,363 @@ import SFT.AstronomyCosmology.AstroFeedbackEvidence
 import SFT.AstronomyCosmology.AstroFeedbackExperiment
 
 import SFT.AstronomyCosmology.AstroFeedbackValidation
+
+import SFT.AstronomyCosmology.AstroGalaxy
+
+import SFT.AstronomyCosmology.AstroGalaxyGrammar
+
+import SFT.AstronomyCosmology.AstroGalaxyEvidence
+
+import SFT.AstronomyCosmology.AstroGalaxyExperiment
+
+import SFT.AstronomyCosmology.AstroGalaxyValidation
+
+import SFT.AstronomyCosmology.AstroGalacticStructure
+
+import SFT.AstronomyCosmology.AstroGalacticStructureGrammar
+
+import SFT.AstronomyCosmology.AstroGalacticStructureEvidence
+
+import SFT.AstronomyCosmology.AstroGalacticStructureExperiment
+
+import SFT.AstronomyCosmology.AstroGalacticStructureValidation
+
+import SFT.AstronomyCosmology.AstroGalacticDynamics
+
+import SFT.AstronomyCosmology.AstroGalacticDynamicsGrammar
+
+import SFT.AstronomyCosmology.AstroGalacticDynamicsEvidence
+
+import SFT.AstronomyCosmology.AstroGalacticDynamicsExperiment
+
+import SFT.AstronomyCosmology.AstroGalacticDynamicsValidation
+
+import SFT.AstronomyCosmology.AstroTullyFisher
+
+import SFT.AstronomyCosmology.AstroTullyFisherGrammar
+
+import SFT.AstronomyCosmology.AstroTullyFisherEvidence
+
+import SFT.AstronomyCosmology.AstroTullyFisherExperiment
+
+import SFT.AstronomyCosmology.AstroTullyFisherValidation
+
+import SFT.AstronomyCosmology.AstroGalaxyEvolution
+
+import SFT.AstronomyCosmology.AstroGalaxyEvolutionGrammar
+
+import SFT.AstronomyCosmology.AstroGalaxyEvolutionEvidence
+
+import SFT.AstronomyCosmology.AstroGalaxyEvolutionExperiment
+
+import SFT.AstronomyCosmology.AstroGalaxyEvolutionValidation
+
+import SFT.AstronomyCosmology.AstroClusterLargeEnvironment
+
+import SFT.AstronomyCosmology.AstroClusterLargeEnvironmentGrammar
+
+import SFT.AstronomyCosmology.AstroClusterLargeEnvironmentEvidence
+
+import SFT.AstronomyCosmology.AstroClusterLargeEnvironmentExperiment
+
+import SFT.AstronomyCosmology.AstroClusterLargeEnvironmentValidation
+
+import SFT.AstronomyCosmology.AstroCompactObject
+
+import SFT.AstronomyCosmology.AstroCompactObjectGrammar
+
+import SFT.AstronomyCosmology.AstroCompactObjectEvidence
+
+import SFT.AstronomyCosmology.AstroCompactObjectExperiment
+
+import SFT.AstronomyCosmology.AstroCompactObjectValidation
+
+import SFT.AstronomyCosmology.AstroWhiteDwarfNeutronStar
+
+import SFT.AstronomyCosmology.AstroWhiteDwarfNeutronStarGrammar
+
+import SFT.AstronomyCosmology.AstroWhiteDwarfNeutronStarEvidence
+
+import SFT.AstronomyCosmology.AstroWhiteDwarfNeutronStarExperiment
+
+import SFT.AstronomyCosmology.AstroWhiteDwarfNeutronStarValidation
+
+import SFT.AstronomyCosmology.AstroBlackHole
+
+import SFT.AstronomyCosmology.AstroBlackHoleGrammar
+
+import SFT.AstronomyCosmology.AstroBlackHoleEvidence
+
+import SFT.AstronomyCosmology.AstroBlackHoleExperiment
+
+import SFT.AstronomyCosmology.AstroBlackHoleValidation
+
+import SFT.AstronomyCosmology.AstroTransient
+
+import SFT.AstronomyCosmology.AstroTransientGrammar
+
+import SFT.AstronomyCosmology.AstroTransientEvidence
+
+import SFT.AstronomyCosmology.AstroTransientExperiment
+
+import SFT.AstronomyCosmology.AstroTransientValidation
+
+import SFT.AstronomyCosmology.AstroMultimessenger
+
+import SFT.AstronomyCosmology.AstroMultimessengerGrammar
+
+import SFT.AstronomyCosmology.AstroMultimessengerEvidence
+
+import SFT.AstronomyCosmology.AstroMultimessengerExperiment
+
+import SFT.AstronomyCosmology.AstroMultimessengerValidation
+
+import SFT.AstronomyCosmology.AstroCompactPopulation
+
+import SFT.AstronomyCosmology.AstroCompactPopulationGrammar
+
+import SFT.AstronomyCosmology.AstroCompactPopulationEvidence
+
+import SFT.AstronomyCosmology.AstroCompactPopulationExperiment
+
+import SFT.AstronomyCosmology.AstroCompactPopulationValidation
+
+import SFT.AstronomyCosmology.AstroCosmicHomogeneity
+
+import SFT.AstronomyCosmology.AstroCosmicHomogeneityGrammar
+
+import SFT.AstronomyCosmology.AstroCosmicHomogeneityEvidence
+
+import SFT.AstronomyCosmology.AstroCosmicHomogeneityExperiment
+
+import SFT.AstronomyCosmology.AstroCosmicHomogeneityValidation
+
+import SFT.AstronomyCosmology.AstroCosmicWeb
+
+import SFT.AstronomyCosmology.AstroCosmicWebGrammar
+
+import SFT.AstronomyCosmology.AstroCosmicWebEvidence
+
+import SFT.AstronomyCosmology.AstroCosmicWebExperiment
+
+import SFT.AstronomyCosmology.AstroCosmicWebValidation
+
+import SFT.AstronomyCosmology.AstroExpansionRecord
+
+import SFT.AstronomyCosmology.AstroExpansionRecordGrammar
+
+import SFT.AstronomyCosmology.AstroExpansionRecordEvidence
+
+import SFT.AstronomyCosmology.AstroExpansionRecordExperiment
+
+import SFT.AstronomyCosmology.AstroExpansionRecordValidation
+
+import SFT.AstronomyCosmology.AstroDistanceLadder
+
+import SFT.AstronomyCosmology.AstroDistanceLadderGrammar
+
+import SFT.AstronomyCosmology.AstroDistanceLadderEvidence
+
+import SFT.AstronomyCosmology.AstroDistanceLadderExperiment
+
+import SFT.AstronomyCosmology.AstroDistanceLadderValidation
+
+import SFT.AstronomyCosmology.AstroLensing
+
+import SFT.AstronomyCosmology.AstroLensingGrammar
+
+import SFT.AstronomyCosmology.AstroLensingEvidence
+
+import SFT.AstronomyCosmology.AstroLensingExperiment
+
+import SFT.AstronomyCosmology.AstroLensingValidation
+
+import SFT.AstronomyCosmology.AstroExpansionHistory
+
+import SFT.AstronomyCosmology.AstroExpansionHistoryGrammar
+
+import SFT.AstronomyCosmology.AstroExpansionHistoryEvidence
+
+import SFT.AstronomyCosmology.AstroExpansionHistoryExperiment
+
+import SFT.AstronomyCosmology.AstroExpansionHistoryValidation
+
+import SFT.AstronomyCosmology.AstroThermalHistory
+
+import SFT.AstronomyCosmology.AstroThermalHistoryGrammar
+
+import SFT.AstronomyCosmology.AstroThermalHistoryEvidence
+
+import SFT.AstronomyCosmology.AstroThermalHistoryExperiment
+
+import SFT.AstronomyCosmology.AstroThermalHistoryValidation
+
+import SFT.AstronomyCosmology.AstroCmb
+
+import SFT.AstronomyCosmology.AstroCmbGrammar
+
+import SFT.AstronomyCosmology.AstroCmbEvidence
+
+import SFT.AstronomyCosmology.AstroCmbExperiment
+
+import SFT.AstronomyCosmology.AstroCmbValidation
+
+import SFT.AstronomyCosmology.AstroAcousticStructure
+
+import SFT.AstronomyCosmology.AstroAcousticStructureGrammar
+
+import SFT.AstronomyCosmology.AstroAcousticStructureEvidence
+
+import SFT.AstronomyCosmology.AstroAcousticStructureExperiment
+
+import SFT.AstronomyCosmology.AstroAcousticStructureValidation
+
+import SFT.AstronomyCosmology.AstroPrimordialAbundance
+
+import SFT.AstronomyCosmology.AstroPrimordialAbundanceGrammar
+
+import SFT.AstronomyCosmology.AstroPrimordialAbundanceEvidence
+
+import SFT.AstronomyCosmology.AstroPrimordialAbundanceExperiment
+
+import SFT.AstronomyCosmology.AstroPrimordialAbundanceValidation
+
+import SFT.AstronomyCosmology.AstroRecombination
+
+import SFT.AstronomyCosmology.AstroRecombinationGrammar
+
+import SFT.AstronomyCosmology.AstroRecombinationEvidence
+
+import SFT.AstronomyCosmology.AstroRecombinationExperiment
+
+import SFT.AstronomyCosmology.AstroRecombinationValidation
+
+import SFT.AstronomyCosmology.AstroInitialPerturbation
+
+import SFT.AstronomyCosmology.AstroInitialPerturbationGrammar
+
+import SFT.AstronomyCosmology.AstroInitialPerturbationEvidence
+
+import SFT.AstronomyCosmology.AstroInitialPerturbationExperiment
+
+import SFT.AstronomyCosmology.AstroInitialPerturbationValidation
+
+import SFT.AstronomyCosmology.AstroDarkMatterEvidence
+
+import SFT.AstronomyCosmology.AstroDarkMatterEvidenceGrammar
+
+import SFT.AstronomyCosmology.AstroDarkMatterEvidenceEvidence
+
+import SFT.AstronomyCosmology.AstroDarkMatterEvidenceExperiment
+
+import SFT.AstronomyCosmology.AstroDarkMatterEvidenceValidation
+
+import SFT.AstronomyCosmology.AstroDarkEnergyEvidence
+
+import SFT.AstronomyCosmology.AstroDarkEnergyEvidenceGrammar
+
+import SFT.AstronomyCosmology.AstroDarkEnergyEvidenceEvidence
+
+import SFT.AstronomyCosmology.AstroDarkEnergyEvidenceExperiment
+
+import SFT.AstronomyCosmology.AstroDarkEnergyEvidenceValidation
+
+import SFT.AstronomyCosmology.AstroCosmicHorizon
+
+import SFT.AstronomyCosmology.AstroCosmicHorizonGrammar
+
+import SFT.AstronomyCosmology.AstroCosmicHorizonEvidence
+
+import SFT.AstronomyCosmology.AstroCosmicHorizonExperiment
+
+import SFT.AstronomyCosmology.AstroCosmicHorizonValidation
+
+import SFT.AstronomyCosmology.AstroTopology
+
+import SFT.AstronomyCosmology.AstroTopologyGrammar
+
+import SFT.AstronomyCosmology.AstroTopologyEvidence
+
+import SFT.AstronomyCosmology.AstroTopologyExperiment
+
+import SFT.AstronomyCosmology.AstroTopologyValidation
+
+import SFT.AstronomyCosmology.AstroMultiverse
+
+import SFT.AstronomyCosmology.AstroMultiverseGrammar
+
+import SFT.AstronomyCosmology.AstroMultiverseEvidence
+
+import SFT.AstronomyCosmology.AstroMultiverseExperiment
+
+import SFT.AstronomyCosmology.AstroMultiverseValidation
+
+import SFT.AstronomyCosmology.AstroUltimateFate
+
+import SFT.AstronomyCosmology.AstroUltimateFateGrammar
+
+import SFT.AstronomyCosmology.AstroUltimateFateEvidence
+
+import SFT.AstronomyCosmology.AstroUltimateFateExperiment
+
+import SFT.AstronomyCosmology.AstroUltimateFateValidation
+
+import SFT.AstronomyCosmology.AstroLawHistory
+
+import SFT.AstronomyCosmology.AstroLawHistoryGrammar
+
+import SFT.AstronomyCosmology.AstroLawHistoryEvidence
+
+import SFT.AstronomyCosmology.AstroLawHistoryExperiment
+
+import SFT.AstronomyCosmology.AstroLawHistoryValidation
+
+import SFT.AstronomyCosmology.AstroModelObservation
+
+import SFT.AstronomyCosmology.AstroModelObservationGrammar
+
+import SFT.AstronomyCosmology.AstroModelObservationEvidence
+
+import SFT.AstronomyCosmology.AstroModelObservationExperiment
+
+import SFT.AstronomyCosmology.AstroModelObservationValidation
+
+import SFT.AstronomyCosmology.AstroStandingPrediction
+
+import SFT.AstronomyCosmology.AstroStandingPredictionGrammar
+
+import SFT.AstronomyCosmology.AstroStandingPredictionEvidence
+
+import SFT.AstronomyCosmology.AstroStandingPredictionExperiment
+
+import SFT.AstronomyCosmology.AstroStandingPredictionValidation
+
+import SFT.AstronomyCosmology.AstroUnexplained
+
+import SFT.AstronomyCosmology.AstroUnexplainedGrammar
+
+import SFT.AstronomyCosmology.AstroUnexplainedEvidence
+
+import SFT.AstronomyCosmology.AstroUnexplainedExperiment
+
+import SFT.AstronomyCosmology.AstroUnexplainedValidation
+
+import SFT.AstronomyCosmology.AstroAstrobiology
+
+import SFT.AstronomyCosmology.AstroAstrobiologyGrammar
+
+import SFT.AstronomyCosmology.AstroAstrobiologyEvidence
+
+import SFT.AstronomyCosmology.AstroAstrobiologyExperiment
+
+import SFT.AstronomyCosmology.AstroAstrobiologyValidation
+
+import SFT.AstronomyCosmology.AstroAstroHandoff
+
+import SFT.AstronomyCosmology.AstroAstroHandoffGrammar
+
+import SFT.AstronomyCosmology.AstroAstroHandoffEvidence
+
+import SFT.AstronomyCosmology.AstroAstroHandoffExperiment
+
+import SFT.AstronomyCosmology.AstroAstroHandoffValidation

@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ASTRO-UNEXPLAINED-001",
+    "expected_observation_label": "astronomy:observation-controls-alternative-carrier__residual-after-tested-explanations-relation__data-method-controls-alternatives-and-failures-held__residual-evidence-bounded",
+    "experiment_id": "SFT-EXP-ASTRO-UNEXPLAINED-001-E1",
+    "falsification_condition": "Reject argument from ignorance or hidden adverse controls.",
+    "frozen_relation": "observation-controls-alternative-carrier__residual-evidence-bounded__residual-after-tested-explanations-relation__data-method-controls-alternatives-and-failures-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "astronomy:observation-controls-alternative-carrier__residual-after-tested-explanations-relation__data-method-controls-alternatives-and-failures-held__residual-evidence-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ASTRO-UNEXPLAINED-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:9c32493eb912ccb1fb5476e885f08479a2d5c897fb06ca8475ac558f74513a18",
+    "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-UNEXPLAINED-001.json",
+    "target_ids": [
+      "sft-astro-unexplained-001-external-astronomy-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-astro-unexplained-001-external-astronomy-evidence",
+        "NASA-ADS-001",
+        "https://ui.adsabs.harvard.edu/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NASA-ADS-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:c5f19fb3af2df92c59b36046d35ffe987538d47ea405a7b961b9d48d2f35a2be",
+    "falsification_condition": "Reject argument from ignorance or hidden adverse controls.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:9514ae4fe99b8e3bfe6c4f98a8e89f68ad47853c9797dca6f6f9fa1c123d4990",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:433e0581e03a8dea2648b8a17097aba51411e9328e6461ea81631e68531642ba",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ASTRO-UNEXPLAINED-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:b646fb54d32254b4f6c7deecad7a137cfabba8adab0603f46733df3bd76c3185",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:0e0a730f47657c09180f6137b357900f513f23624d2265ad346d27698f2f4dd4",
+      "prediction_seal_hash": "sha256:bd3d45fe1726525af4e4aa8ae786fe0b611fc9ae96020d19e0cf265f5ee0b674",
+      "program_hash": "sha256:0053eb94be41c8166c7bf766a2bbb17b371a60cd01d3c0d8d166503f905ca555",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:b8fee5ec7adb0d478ffb405405aa66024e1f65105bc3c6f57f892e48c475ebe0",
+      "target_material_present": false,
+      "trace_hash": "sha256:19e96e2d071f9fa148a8f79c0bf9276816a656c7aa4df06571aff67319ea9cab"
+    },
+    "measurement_receipt_hash": "sha256:9242648882012dcf9e4baf2dbf5d819a844cfd859cddd69aadac1b84bdcec218",
+    "measurements": [
+      "sft-astro-unexplained-001-external-astronomy-evidence: predicted astronomy:observation-controls-alternative-carrier__residual-after-tested-explanations-relation__data-method-controls-alternatives-and-failures-held__residual-evidence-bounded; observed astronomy:observation-controls-alternative-carrier__residual-after-tested-explanations-relation__data-method-controls-alternatives-and-failures-held__residual-evidence-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:a9e20b3867e0d753840a5afe519df73e24b32017fc4482e0e00e4f7ad09d55b5",
+      "custodian_id": "SFT-EXP-ASTRO-UNEXPLAINED-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:c5f19fb3af2df92c59b36046d35ffe987538d47ea405a7b961b9d48d2f35a2be",
+      "prediction_seal_hash": "sha256:bd3d45fe1726525af4e4aa8ae786fe0b611fc9ae96020d19e0cf265f5ee0b674",
+      "registered_target_identity_hash": "sha256:b8fee5ec7adb0d478ffb405405aa66024e1f65105bc3c6f57f892e48c475ebe0",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:bfaef378235767237ab8bd436c1cd9eaa80040efec9fe521b9575f715244fc37"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-astrounexplained1702"
+  }
+}

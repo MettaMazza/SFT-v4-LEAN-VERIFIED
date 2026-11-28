@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-TULLY-FISHER-001-E1",
+  "claim_id": "SFT-ASTRO-TULLY-FISHER-001",
+  "frozen_relation": "galaxy-luminosity-velocity-carrier__sample-and-regression-bounded__rank-four-dilution-scaling-test__band-distance-inclination-baryonic-choice-and-residuals-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-TULLY-FISHER-001.json",
+  "source_snapshot_hash": "sha256:1aaeed6494bb1a30846af3456a05050a9b4beae13564c343c2f732c6b8d6fd4e",
+  "target_ids": [
+    "sft-astro-tully-fisher-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-tully-fisher-001-external-astronomy-evidence",
+      "SPARC-BTFR-001",
+      "https://astroweb.case.edu/SPARC/BTFR_Lelli2019.mrt"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-TULLY-FISHER-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:galaxy-luminosity-velocity-carrier__rank-four-dilution-scaling-test__band-distance-inclination-baryonic-choice-and-residuals-held__sample-and-regression-bounded__exact-rank-four-presealed"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:galaxy-luminosity-velocity-carrier__rank-four-dilution-scaling-test__band-distance-inclination-baryonic-choice-and-residuals-held__sample-and-regression-bounded__exact-rank-four-presealed",
+  "falsification_condition": "Reject if regression choice, selection or adverse rows are erased.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-LAW-HISTORY-001-E1",
+  "claim_id": "SFT-ASTRO-LAW-HISTORY-001",
+  "frozen_relation": "law-initial-condition-observation-carrier__ownership-boundary-declared__lawful-history-generation-relation__law-receipts-initial-records-and-observations-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-LAW-HISTORY-001.json",
+  "source_snapshot_hash": "sha256:8be22f43ef530801edb8ae3ccf8aa87c1b214ae842d7b654131c2d0be17681c6",
+  "target_ids": [
+    "sft-astro-law-history-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-law-history-001-external-astronomy-evidence",
+      "NASA-ADS-001",
+      "https://ui.adsabs.harvard.edu/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-LAW-HISTORY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:law-initial-condition-observation-carrier__lawful-history-generation-relation__law-receipts-initial-records-and-observations-held__ownership-boundary-declared"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:law-initial-condition-observation-carrier__lawful-history-generation-relation__law-receipts-initial-records-and-observations-held__ownership-boundary-declared",
+  "falsification_condition": "Reject if a catalogue regularity is promoted to premise-free law.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

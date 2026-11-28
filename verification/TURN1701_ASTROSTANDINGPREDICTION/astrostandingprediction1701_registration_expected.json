@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-STANDING-PREDICTION-001-E1",
+  "claim_id": "SFT-ASTRO-STANDING-PREDICTION-001",
+  "frozen_relation": "sealed-premise-prediction-outcome-carrier__prediction-question-bounded__predeclared-comparison-relation__targets-metrics-baselines-adverse-and-missing-rows-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-STANDING-PREDICTION-001.json",
+  "source_snapshot_hash": "sha256:d62232e420b3c11d38a9026b2492174edcfc9103c0412f60af466878031b9a1f",
+  "target_ids": [
+    "sft-astro-standing-prediction-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-standing-prediction-001-external-astronomy-evidence",
+      "NASA-ADS-001",
+      "https://ui.adsabs.harvard.edu/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-STANDING-PREDICTION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:sealed-premise-prediction-outcome-carrier__predeclared-comparison-relation__targets-metrics-baselines-adverse-and-missing-rows-held__prediction-question-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:sealed-premise-prediction-outcome-carrier__predeclared-comparison-relation__targets-metrics-baselines-adverse-and-missing-rows-held__prediction-question-bounded",
+  "falsification_condition": "Reject post-outcome target changes or favorable-row selection.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

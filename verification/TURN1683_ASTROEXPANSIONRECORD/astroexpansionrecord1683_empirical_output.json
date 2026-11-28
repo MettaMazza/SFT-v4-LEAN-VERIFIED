@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ASTRO-EXPANSION-RECORD-001",
+    "expected_observation_label": "astronomy:source-redshift-distance-time-carrier__distance-redshift-comparison-relation__standardization-calibration-selection-covariance-and-era-held__expansion-probe-bounded",
+    "experiment_id": "SFT-EXP-ASTRO-EXPANSION-RECORD-001-E1",
+    "falsification_condition": "Reject if one rung or probe silently sets the law.",
+    "frozen_relation": "source-redshift-distance-time-carrier__expansion-probe-bounded__distance-redshift-comparison-relation__standardization-calibration-selection-covariance-and-era-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "astronomy:source-redshift-distance-time-carrier__distance-redshift-comparison-relation__standardization-calibration-selection-covariance-and-era-held__expansion-probe-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ASTRO-EXPANSION-RECORD-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:8c5c9a29c42e7ebbd0cb732b510981570f59af4be5c817407c600370a00829b5",
+    "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-EXPANSION-RECORD-001.json",
+    "target_ids": [
+      "sft-astro-expansion-record-001-external-astronomy-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-astro-expansion-record-001-external-astronomy-evidence",
+        "DESI-DR1-001",
+        "https://data.desi.lbl.gov/doc/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "DESI-DR1-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:b2f80758e32144a0f8261d1ec1be34e20d470e66b9d92f0170ac64806b47e24f",
+    "falsification_condition": "Reject if one rung or probe silently sets the law.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:6dba2215cb54fd0eb2fc4f8d1cbc3782c35c2c2183172549c7cc5c7fd88a0786",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:2488fb29bf55287cbdbaa38f1be4943908e4534d4c1c386da86b159bafa6d2e3",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ASTRO-EXPANSION-RECORD-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:3a377b084c5f3e7a0c9c710de200284cdce7eb28c279d22374c40cfd8c9b6ead",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:092ba8961789a2ff1640030be2bdd0fe1dae9e7e3e428dfa4c80c10728ec2d1e",
+      "prediction_seal_hash": "sha256:ae90a2ce46ac3a3acb71b40b8b9cc1461410026a4c62ea99978e381c9cb3c6e7",
+      "program_hash": "sha256:03218e44e3cdd5fd4a61563e423da3f5378218142e8c521a5513ddfbf34afd9f",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:7f6ae6eb21aae36e4de410f7da3fa1be7dfa261f17aaef7e09739f6741d6cade",
+      "target_material_present": false,
+      "trace_hash": "sha256:653fc9cc57dbed809557726906e7a04b889545ec06d85d073c7b73061db6e590"
+    },
+    "measurement_receipt_hash": "sha256:cf8629c99881d87cee656a92cb48f6abf18de661761ba693bc5a39e47586ce43",
+    "measurements": [
+      "sft-astro-expansion-record-001-external-astronomy-evidence: predicted astronomy:source-redshift-distance-time-carrier__distance-redshift-comparison-relation__standardization-calibration-selection-covariance-and-era-held__expansion-probe-bounded; observed astronomy:source-redshift-distance-time-carrier__distance-redshift-comparison-relation__standardization-calibration-selection-covariance-and-era-held__expansion-probe-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:c3d7358df028f6d25167d1e2eace68cf08073be6c535d94cf9299d8e95da12dd",
+      "custodian_id": "SFT-EXP-ASTRO-EXPANSION-RECORD-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:b2f80758e32144a0f8261d1ec1be34e20d470e66b9d92f0170ac64806b47e24f",
+      "prediction_seal_hash": "sha256:ae90a2ce46ac3a3acb71b40b8b9cc1461410026a4c62ea99978e381c9cb3c6e7",
+      "registered_target_identity_hash": "sha256:7f6ae6eb21aae36e4de410f7da3fa1be7dfa261f17aaef7e09739f6741d6cade",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:e05ca943e51f7f7923eb5509613ae3a2f2bd78cdd21913fe250162b92c9bedfd"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-astroexpansionrecord1683"
+  }
+}

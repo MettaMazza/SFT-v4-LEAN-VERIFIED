@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-LENSING-001-E1",
+  "claim_id": "SFT-ASTRO-LENSING-001",
+  "frozen_relation": "source-lens-observer-image-carrier__lensing-model-bounded__multiple-path-distortion-relation__redshifts-geometry-selection-mass-model-and-errors-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-LENSING-001.json",
+  "source_snapshot_hash": "sha256:7d3c62d74176c081bad906dc103336d4b3fe3a775f865978903a98b223d7310f",
+  "target_ids": [
+    "sft-astro-lensing-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-lensing-001-external-astronomy-evidence",
+      "DESI-DR1-001",
+      "https://data.desi.lbl.gov/doc/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-LENSING-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:source-lens-observer-image-carrier__multiple-path-distortion-relation__redshifts-geometry-selection-mass-model-and-errors-held__lensing-model-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:source-lens-observer-image-carrier__multiple-path-distortion-relation__redshifts-geometry-selection-mass-model-and-errors-held__lensing-model-bounded",
+  "falsification_condition": "Reject if an image distortion uniquely identifies mass without alternatives.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-MULTIMESSENGER-001-E1",
+  "claim_id": "SFT-ASTRO-MULTIMESSENGER-001",
+  "frozen_relation": "photon-wave-neutrino-particle-event-carrier__association-window-bounded__space-time-source-association-relation__localizations-clocks-selection-background-and-errors-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-MULTIMESSENGER-001.json",
+  "source_snapshot_hash": "sha256:5f6b7756e1d4f55e9efd0289f4f0e5c66988cdf9d136a6f73c92ddec256c3fbf",
+  "target_ids": [
+    "sft-astro-multimessenger-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-multimessenger-001-external-astronomy-evidence",
+      "GWOSC-PUBLIC-001",
+      "https://gwosc.org/about/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-MULTIMESSENGER-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:photon-wave-neutrino-particle-event-carrier__space-time-source-association-relation__localizations-clocks-selection-background-and-errors-held__association-window-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:photon-wave-neutrino-particle-event-carrier__space-time-source-association-relation__localizations-clocks-selection-background-and-errors-held__association-window-bounded",
+  "falsification_condition": "Reject if temporal proximity alone proves common origin.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

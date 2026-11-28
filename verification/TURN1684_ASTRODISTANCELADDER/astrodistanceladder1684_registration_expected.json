@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-DISTANCE-LADDER-001-E1",
+  "claim_id": "SFT-ASTRO-DISTANCE-LADDER-001",
+  "frozen_relation": "anchor-rung-source-carrier__ladder-version-bounded__calibration-composition-relation__anchors-rungs-populations-zero-points-and-covariance-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-DISTANCE-LADDER-001.json",
+  "source_snapshot_hash": "sha256:4b02ff4f2c7019fcceec9ef515e2951c02ce4ff45c5aa44e8a66735ea0a37b85",
+  "target_ids": [
+    "sft-astro-distance-ladder-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-distance-ladder-001-external-astronomy-evidence",
+      "DESI-DR1-001",
+      "https://data.desi.lbl.gov/doc/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-DISTANCE-LADDER-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:anchor-rung-source-carrier__calibration-composition-relation__anchors-rungs-populations-zero-points-and-covariance-held__ladder-version-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:anchor-rung-source-carrier__calibration-composition-relation__anchors-rungs-populations-zero-points-and-covariance-held__ladder-version-bounded",
+  "falsification_condition": "Reject if a terminal value is detached from its ladder.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

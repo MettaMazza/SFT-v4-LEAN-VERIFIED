@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-MULTIVERSE-001-E1",
+  "claim_id": "SFT-ASTRO-MULTIVERSE-001",
+  "frozen_relation": "declared-domain-hypothesis-carrier__observable-consequence-bounded__observable-consequence-or-nonadmission-relation__premises-domain-predictions-controls-and-access-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-MULTIVERSE-001.json",
+  "source_snapshot_hash": "sha256:42c52c51837439a301fce9ebbad8f133139839265b0d12a0894593783d051a8d",
+  "target_ids": [
+    "sft-astro-multiverse-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-multiverse-001-external-astronomy-evidence",
+      "NASA-LAMBDA-001",
+      "https://lambda.gsfc.nasa.gov/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-MULTIVERSE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:declared-domain-hypothesis-carrier__observable-consequence-or-nonadmission-relation__premises-domain-predictions-controls-and-access-held__observable-consequence-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:declared-domain-hypothesis-carrier__observable-consequence-or-nonadmission-relation__premises-domain-predictions-controls-and-access-held__observable-consequence-bounded",
+  "falsification_condition": "Reject if unobservability, anthropic selection or possibility is treated as confirmation.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

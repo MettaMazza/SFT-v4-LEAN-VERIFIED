@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ASTRO-ACOUSTIC-STRUCTURE-001",
+    "expected_observation_label": "astronomy:angular-spectrum-feature-carrier__bounded-harmonic-recurrence-relation__multipoles-peaks-covariance-foregrounds-and-model-boundary-held__spectrum-analysis-bounded",
+    "experiment_id": "SFT-EXP-ASTRO-ACOUSTIC-STRUCTURE-001-E1",
+    "falsification_condition": "Reject if a selected peak or harmonic fit erases adverse multipoles.",
+    "frozen_relation": "angular-spectrum-feature-carrier__spectrum-analysis-bounded__bounded-harmonic-recurrence-relation__multipoles-peaks-covariance-foregrounds-and-model-boundary-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "astronomy:angular-spectrum-feature-carrier__bounded-harmonic-recurrence-relation__multipoles-peaks-covariance-foregrounds-and-model-boundary-held__spectrum-analysis-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ASTRO-ACOUSTIC-STRUCTURE-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:43fcd03933c7eb9f55cc2c4fcf8bb95b58b7d7ee5a7ea672949746ea7196ce8b",
+    "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-ACOUSTIC-STRUCTURE-001.json",
+    "target_ids": [
+      "sft-astro-acoustic-structure-001-external-astronomy-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-astro-acoustic-structure-001-external-astronomy-evidence",
+        "NASA-LAMBDA-001",
+        "https://lambda.gsfc.nasa.gov/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NASA-LAMBDA-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:caf721e2821c43ea342ef1b21888e7ecb0467160292a99c7bebc235866c4a974",
+    "falsification_condition": "Reject if a selected peak or harmonic fit erases adverse multipoles.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:165a2dd4f9a04452fac0db712d134612015a23a12cece78ce54057ea1f53c9bf",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:83673c64a11334c05f49b289036733a8e5d87f72d4fd0680128eae829a19a7de",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ASTRO-ACOUSTIC-STRUCTURE-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:c3ccd320476d001ae42061b16c841f67fe3cd0460d7a33b63f9b82abb88d0c31",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:e52efc7a26f51be495f4b60643cd31b8e261b936f87753243ecbafc5396befea",
+      "prediction_seal_hash": "sha256:02dc35431fb9b05e1ebc71c53a6ec9ad1b72e622e92ef7f934e8cf3f34d80903",
+      "program_hash": "sha256:33d52f11b7852fa12e8f648a283c3bac4a0613f7f09d84e83248f2e5f9d4833f",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:eed4bb8f85991d11a9af336183c359266f666e53a857d8ee2d9fbe12ce013cbe",
+      "target_material_present": false,
+      "trace_hash": "sha256:434cd2c4895336fd170b54fc3270ce2ca0628391fe6ce12da1622feb70b2f75b"
+    },
+    "measurement_receipt_hash": "sha256:c6397b86d460651ff0e218f939b5ca001c946e1198ffcc108faf47a0063ec5d5",
+    "measurements": [
+      "sft-astro-acoustic-structure-001-external-astronomy-evidence: predicted astronomy:angular-spectrum-feature-carrier__bounded-harmonic-recurrence-relation__multipoles-peaks-covariance-foregrounds-and-model-boundary-held__spectrum-analysis-bounded; observed astronomy:angular-spectrum-feature-carrier__bounded-harmonic-recurrence-relation__multipoles-peaks-covariance-foregrounds-and-model-boundary-held__spectrum-analysis-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:cdd386f5040b1128f20338b240a81c2a1d24627cf7417c8ec532c39a78cb53a6",
+      "custodian_id": "SFT-EXP-ASTRO-ACOUSTIC-STRUCTURE-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:caf721e2821c43ea342ef1b21888e7ecb0467160292a99c7bebc235866c4a974",
+      "prediction_seal_hash": "sha256:02dc35431fb9b05e1ebc71c53a6ec9ad1b72e622e92ef7f934e8cf3f34d80903",
+      "registered_target_identity_hash": "sha256:eed4bb8f85991d11a9af336183c359266f666e53a857d8ee2d9fbe12ce013cbe",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:225028884d287da8bdc319b7c300dc82a1b1c5097f4d5dd04786e2a24be691cf"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-astroacousticstructure1689"
+  }
+}

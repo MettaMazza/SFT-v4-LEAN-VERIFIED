@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-PRIMORDIAL-ABUNDANCE-001-E1",
+  "claim_id": "SFT-ASTRO-PRIMORDIAL-ABUNDANCE-001",
+  "frozen_relation": "species-environment-abundance-carrier__abundance-inference-bounded__reaction-history-to-abundance-relation__species-sites-methods-depletion-and-errors-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-PRIMORDIAL-ABUNDANCE-001.json",
+  "source_snapshot_hash": "sha256:1f25ef9d8733599d595c749553f9787991ced0d712277f00b02b74499f881147",
+  "target_ids": [
+    "sft-astro-primordial-abundance-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-primordial-abundance-001-external-astronomy-evidence",
+      "NASA-LAMBDA-001",
+      "https://lambda.gsfc.nasa.gov/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-PRIMORDIAL-ABUNDANCE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:species-environment-abundance-carrier__reaction-history-to-abundance-relation__species-sites-methods-depletion-and-errors-held__abundance-inference-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:species-environment-abundance-carrier__reaction-history-to-abundance-relation__species-sites-methods-depletion-and-errors-held__abundance-inference-bounded",
+  "falsification_condition": "Reject if current abundance is silently relabelled primordial.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

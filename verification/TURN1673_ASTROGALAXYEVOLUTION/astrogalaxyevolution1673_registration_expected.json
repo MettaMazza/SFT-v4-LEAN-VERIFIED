@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-GALAXY-EVOLUTION-001-E1",
+  "claim_id": "SFT-ASTRO-GALAXY-EVOLUTION-001",
+  "frozen_relation": "time-ordered-galaxy-population-carrier__population-history-bounded__assembly-transformation-quenching-relation__selection-redshift-mass-environment-and-progenitors-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-GALAXY-EVOLUTION-001.json",
+  "source_snapshot_hash": "sha256:7723aa99a0e2b452cd295d6ad722c55f24aaf87c6ce216f81006ca54e54d91ce",
+  "target_ids": [
+    "sft-astro-galaxy-evolution-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-galaxy-evolution-001-external-astronomy-evidence",
+      "DESI-DR1-001",
+      "https://data.desi.lbl.gov/doc/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-GALAXY-EVOLUTION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:time-ordered-galaxy-population-carrier__assembly-transformation-quenching-relation__selection-redshift-mass-environment-and-progenitors-held__population-history-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:time-ordered-galaxy-population-carrier__assembly-transformation-quenching-relation__selection-redshift-mass-environment-and-progenitors-held__population-history-bounded",
+  "falsification_condition": "Reject progenitor bias or redshift selection erasure.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

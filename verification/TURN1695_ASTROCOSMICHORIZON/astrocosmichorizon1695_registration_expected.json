@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-COSMIC-HORIZON-001-E1",
+  "claim_id": "SFT-ASTRO-COSMIC-HORIZON-001",
+  "frozen_relation": "observer-signal-reach-carrier__horizon-definition-bounded__finite-history-causal-access-relation__observer-epoch-propagation-law-and-boundary-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-COSMIC-HORIZON-001.json",
+  "source_snapshot_hash": "sha256:409f7eafec58d2b9150492426695c8b2a5b77e62fc1c34e9a1aa45df0ce11ec3",
+  "target_ids": [
+    "sft-astro-cosmic-horizon-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-cosmic-horizon-001-external-astronomy-evidence",
+      "NASA-LAMBDA-001",
+      "https://lambda.gsfc.nasa.gov/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-COSMIC-HORIZON-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:observer-signal-reach-carrier__finite-history-causal-access-relation__observer-epoch-propagation-law-and-boundary-held__horizon-definition-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:observer-signal-reach-carrier__finite-history-causal-access-relation__observer-epoch-propagation-law-and-boundary-held__horizon-definition-bounded",
+  "falsification_condition": "Reject if unobserved beyond-horizon state is relabelled observed absence.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

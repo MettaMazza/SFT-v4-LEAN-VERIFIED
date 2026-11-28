@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ASTRO-WHITE-DWARF-NEUTRON-STAR-001",
+    "expected_observation_label": "astronomy:progenitor-degenerate-remnant-carrier__mass-composition-pressure-endpoint-relation__mass-radius-composition-field-rotation-and-errors-held__remnant-class-bounded",
+    "experiment_id": "SFT-EXP-ASTRO-WHITE-DWARF-NEUTRON-STAR-001-E1",
+    "falsification_condition": "Reject if a theoretical limit replaces measurement.",
+    "frozen_relation": "progenitor-degenerate-remnant-carrier__remnant-class-bounded__mass-composition-pressure-endpoint-relation__mass-radius-composition-field-rotation-and-errors-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "astronomy:progenitor-degenerate-remnant-carrier__mass-composition-pressure-endpoint-relation__mass-radius-composition-field-rotation-and-errors-held__remnant-class-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ASTRO-WHITE-DWARF-NEUTRON-STAR-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:3a868b28ceb426ff50ff2fdf069e1924d2c6eeb64c9e85baaa10ef2a8a805f9f",
+    "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-WHITE-DWARF-NEUTRON-STAR-001.json",
+    "target_ids": [
+      "sft-astro-white-dwarf-neutron-star-001-external-astronomy-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-astro-white-dwarf-neutron-star-001-external-astronomy-evidence",
+        "GWOSC-PUBLIC-001",
+        "https://gwosc.org/about/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "GWOSC-PUBLIC-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:ea0237720e13029fd593f2c3374f00e8e084a4703ea85f1d244b0c1ebceade10",
+    "falsification_condition": "Reject if a theoretical limit replaces measurement.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:4d4c60ef8dad455ae0d3a020e6c6f25b70c8030dcda0cb600718c0e75e887092",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:e1d6f2c9e809d998f3670570a8f79a79c67cb55cef99c92f061c9067222af5b4",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ASTRO-WHITE-DWARF-NEUTRON-STAR-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:63f1ca32f9e055ccbb38096740eaf252188ab448f1e48232334608d00542043f",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:b54e11ec1a948767f7ff900bddd45bab715ea88a64dac7e72ce3cb4ee04043ee",
+      "prediction_seal_hash": "sha256:ad06f65689df98818687ca8f48f5d0884d4d2e5f28ebfa8cb53fe73eb7ee5fdd",
+      "program_hash": "sha256:e370fc564ca68849fad09837ffb9176aaa589981bb5bb789af328177f2a4c601",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:5179b6c9c234e36d28ab4da1a80b08a49fab2c975cc230b089bd1efe83840685",
+      "target_material_present": false,
+      "trace_hash": "sha256:647140f7d1e7354b8c559daae95f7c4b632b22729e6b82409da6b1baff5aafbd"
+    },
+    "measurement_receipt_hash": "sha256:c0a5954e70335ed5ee6276d7a2d3d5ad4d67a0aee66fcf50c6e2b824e7b1f926",
+    "measurements": [
+      "sft-astro-white-dwarf-neutron-star-001-external-astronomy-evidence: predicted astronomy:progenitor-degenerate-remnant-carrier__mass-composition-pressure-endpoint-relation__mass-radius-composition-field-rotation-and-errors-held__remnant-class-bounded; observed astronomy:progenitor-degenerate-remnant-carrier__mass-composition-pressure-endpoint-relation__mass-radius-composition-field-rotation-and-errors-held__remnant-class-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:cd208f36bafccfcda0456d1f75c87e32fcedbe7fbbc57e884fce6b0112ea6eb3",
+      "custodian_id": "SFT-EXP-ASTRO-WHITE-DWARF-NEUTRON-STAR-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:ea0237720e13029fd593f2c3374f00e8e084a4703ea85f1d244b0c1ebceade10",
+      "prediction_seal_hash": "sha256:ad06f65689df98818687ca8f48f5d0884d4d2e5f28ebfa8cb53fe73eb7ee5fdd",
+      "registered_target_identity_hash": "sha256:5179b6c9c234e36d28ab4da1a80b08a49fab2c975cc230b089bd1efe83840685",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:acde37323a91362f673b72c44c9fef9480700b4d5d0945792891b1e5bee2ba40"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-astrowhitedwarfneutronstar1676"
+  }
+}

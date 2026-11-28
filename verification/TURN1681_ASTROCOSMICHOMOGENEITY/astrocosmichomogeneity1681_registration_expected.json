@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-COSMIC-HOMOGENEITY-001-E1",
+  "claim_id": "SFT-ASTRO-COSMIC-HOMOGENEITY-001",
+  "frozen_relation": "survey-volume-tracer-field-carrier__survey-scale-bounded__scale-dependent-distribution-relation__selection-mask-redshift-distance-and-errors-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-COSMIC-HOMOGENEITY-001.json",
+  "source_snapshot_hash": "sha256:af685351aadbf41f67d749d0d1f8885b3e54e44428e21fb09f58f13520380d7a",
+  "target_ids": [
+    "sft-astro-cosmic-homogeneity-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-cosmic-homogeneity-001-external-astronomy-evidence",
+      "DESI-DR1-001",
+      "https://data.desi.lbl.gov/doc/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-COSMIC-HOMOGENEITY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:survey-volume-tracer-field-carrier__scale-dependent-distribution-relation__selection-mask-redshift-distance-and-errors-held__survey-scale-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:survey-volume-tracer-field-carrier__scale-dependent-distribution-relation__selection-mask-redshift-distance-and-errors-held__survey-scale-bounded",
+  "falsification_condition": "Reject if finite-volume uniformity is asserted without scale and selection.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

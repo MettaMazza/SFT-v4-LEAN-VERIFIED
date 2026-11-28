@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-GALACTIC-DYNAMICS-001-E1",
+  "claim_id": "SFT-ASTRO-GALACTIC-DYNAMICS-001",
+  "frozen_relation": "tracer-potential-motion-carrier__dynamical-model-bounded__mass-distribution-to-motion-relation__tracers-distance-inclination-baryons-dark-and-errors-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-GALACTIC-DYNAMICS-001.json",
+  "source_snapshot_hash": "sha256:e4f0a367faca66a21f438ba237327d452dc2ad3505dbbfd0df6e4df82964aa7f",
+  "target_ids": [
+    "sft-astro-galactic-dynamics-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-galactic-dynamics-001-external-astronomy-evidence",
+      "DESI-DR1-001",
+      "https://data.desi.lbl.gov/doc/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-GALACTIC-DYNAMICS-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:tracer-potential-motion-carrier__mass-distribution-to-motion-relation__tracers-distance-inclination-baryons-dark-and-errors-held__dynamical-model-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:tracer-potential-motion-carrier__mass-distribution-to-motion-relation__tracers-distance-inclination-baryons-dark-and-errors-held__dynamical-model-bounded",
+  "falsification_condition": "Reject if a rotation curve uniquely identifies an untested mass model.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-INITIAL-PERTURBATION-001-E1",
+  "claim_id": "SFT-ASTRO-INITIAL-PERTURBATION-001",
+  "frozen_relation": "background-anisotropy-seed-carrier__seed-inference-bounded__initial-distinction-to-later-structure-relation__scale-spectrum-phase-covariance-and-transfer-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-INITIAL-PERTURBATION-001.json",
+  "source_snapshot_hash": "sha256:920a3c9843f118246ba0c7be30a23630780cd8a6d535dc7a2829ce14bf273468",
+  "target_ids": [
+    "sft-astro-initial-perturbation-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-initial-perturbation-001-external-astronomy-evidence",
+      "NASA-LAMBDA-001",
+      "https://lambda.gsfc.nasa.gov/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-INITIAL-PERTURBATION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:background-anisotropy-seed-carrier__initial-distinction-to-later-structure-relation__scale-spectrum-phase-covariance-and-transfer-held__seed-inference-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:background-anisotropy-seed-carrier__initial-distinction-to-later-structure-relation__scale-spectrum-phase-covariance-and-transfer-held__seed-inference-bounded",
+  "falsification_condition": "Reject if later structure uniquely reconstructs an unrecorded initial state.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

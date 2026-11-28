@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ASTRO-DARK-ENERGY-EVIDENCE-001",
+    "expected_observation_label": "astronomy:distance-growth-expansion-residual-carrier__multi-probe-acceleration-comparison__calibration-covariance-model-boundary-and-alternatives-held__dark-energy-inference-bounded",
+    "experiment_id": "SFT-EXP-ASTRO-DARK-ENERGY-EVIDENCE-001-E1",
+    "falsification_condition": "Reject if acceleration data alone fixes ontology or an equation of state.",
+    "frozen_relation": "distance-growth-expansion-residual-carrier__dark-energy-inference-bounded__multi-probe-acceleration-comparison__calibration-covariance-model-boundary-and-alternatives-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "astronomy:distance-growth-expansion-residual-carrier__multi-probe-acceleration-comparison__calibration-covariance-model-boundary-and-alternatives-held__dark-energy-inference-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ASTRO-DARK-ENERGY-EVIDENCE-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:5ac4516c4ce953da945a39c44b5e07a23359c6fa7e60e49c2bb08b8121ebaed5",
+    "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-DARK-ENERGY-EVIDENCE-001.json",
+    "target_ids": [
+      "sft-astro-dark-energy-evidence-001-external-astronomy-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-astro-dark-energy-evidence-001-external-astronomy-evidence",
+        "NASA-LAMBDA-001",
+        "https://lambda.gsfc.nasa.gov/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NASA-LAMBDA-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:f76f7616a22f758e5a828f1ee6610de2e57dcff6fade7258c76a1c43b0890a50",
+    "falsification_condition": "Reject if acceleration data alone fixes ontology or an equation of state.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:6d896d8166dee5a742f8013befe421315ae192963d4fbb3ad1363d987d7085df",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:6a21c92941947734c0a4e380f1d1b5fd1b8fbc563260a2844035d6eef4c82ca5",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ASTRO-DARK-ENERGY-EVIDENCE-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:ad348fc0a56874a661eb2bb3fbb77097a8e9f3f0e26d813be9aef5faab5d6fed",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:96ce69de409f733d79eb90a30ac531da557a3c0d68ffc4fb1f113f60399ee440",
+      "prediction_seal_hash": "sha256:d23a1922f1755ffb533bc57cb36f26b323dd1ddbe8757e6e205e4e489bb3abd7",
+      "program_hash": "sha256:bac53cde56a4905da398d81ad77d7b28020a13d875b3b2263c96b4f2e8b3e794",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:654188e3a7fa4b0e45ab13208e74d966ea7687ed5d1ae0a4268076325163c805",
+      "target_material_present": false,
+      "trace_hash": "sha256:196d031f17e44b2eef47f8933a366920cef6caf6442a1255fbc0c5357de27dee"
+    },
+    "measurement_receipt_hash": "sha256:790655500afabec26ab27923327c1ae08a7fe972e040ad5fd9d096da4b659083",
+    "measurements": [
+      "sft-astro-dark-energy-evidence-001-external-astronomy-evidence: predicted astronomy:distance-growth-expansion-residual-carrier__multi-probe-acceleration-comparison__calibration-covariance-model-boundary-and-alternatives-held__dark-energy-inference-bounded; observed astronomy:distance-growth-expansion-residual-carrier__multi-probe-acceleration-comparison__calibration-covariance-model-boundary-and-alternatives-held__dark-energy-inference-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:c1bd6e74746ba198cee5866161fc3cba659592fe30ce9412ae3a18c31030b14c",
+      "custodian_id": "SFT-EXP-ASTRO-DARK-ENERGY-EVIDENCE-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:f76f7616a22f758e5a828f1ee6610de2e57dcff6fade7258c76a1c43b0890a50",
+      "prediction_seal_hash": "sha256:d23a1922f1755ffb533bc57cb36f26b323dd1ddbe8757e6e205e4e489bb3abd7",
+      "registered_target_identity_hash": "sha256:654188e3a7fa4b0e45ab13208e74d966ea7687ed5d1ae0a4268076325163c805",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:9e30c8e325bd4fcb9fcd0f2103a7adec0daa7522bec97757e10f3039db26cd7a"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-astrodarkenergyevidence1694"
+  }
+}

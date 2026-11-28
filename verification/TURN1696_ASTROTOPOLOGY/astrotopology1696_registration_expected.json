@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-TOPOLOGY-001-E1",
+  "claim_id": "SFT-ASTRO-TOPOLOGY-001",
+  "frozen_relation": "observable-pattern-identification-carrier__observable-domain-bounded__global-identification-consequence-relation__survey-mask-scale-pattern-controls-and-alternatives-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-TOPOLOGY-001.json",
+  "source_snapshot_hash": "sha256:cf6bfa86fe9a436d695a80203263545fc8ff5d840fc7d471e17a8f0b4430c2ee",
+  "target_ids": [
+    "sft-astro-topology-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-topology-001-external-astronomy-evidence",
+      "NASA-LAMBDA-001",
+      "https://lambda.gsfc.nasa.gov/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-TOPOLOGY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:observable-pattern-identification-carrier__global-identification-consequence-relation__survey-mask-scale-pattern-controls-and-alternatives-held__observable-domain-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:observable-pattern-identification-carrier__global-identification-consequence-relation__survey-mask-scale-pattern-controls-and-alternatives-held__observable-domain-bounded",
+  "falsification_condition": "Reject if mathematical possibility is counted as observation.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

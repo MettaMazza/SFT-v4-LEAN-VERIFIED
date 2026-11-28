@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ASTRO-PRIMORDIAL-ABUNDANCE-001",
+    "expected_observation_label": "astronomy:species-environment-abundance-carrier__reaction-history-to-abundance-relation__species-sites-methods-depletion-and-errors-held__abundance-inference-bounded",
+    "experiment_id": "SFT-EXP-ASTRO-PRIMORDIAL-ABUNDANCE-001-E1",
+    "falsification_condition": "Reject if current abundance is silently relabelled primordial.",
+    "frozen_relation": "species-environment-abundance-carrier__abundance-inference-bounded__reaction-history-to-abundance-relation__species-sites-methods-depletion-and-errors-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "astronomy:species-environment-abundance-carrier__reaction-history-to-abundance-relation__species-sites-methods-depletion-and-errors-held__abundance-inference-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ASTRO-PRIMORDIAL-ABUNDANCE-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:1f25ef9d8733599d595c749553f9787991ced0d712277f00b02b74499f881147",
+    "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-PRIMORDIAL-ABUNDANCE-001.json",
+    "target_ids": [
+      "sft-astro-primordial-abundance-001-external-astronomy-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-astro-primordial-abundance-001-external-astronomy-evidence",
+        "NASA-LAMBDA-001",
+        "https://lambda.gsfc.nasa.gov/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NASA-LAMBDA-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:836ab190f5a464960c6a71addb4b01560aeae0317d2e3fa0b87d5d0bd9cd45cd",
+    "falsification_condition": "Reject if current abundance is silently relabelled primordial.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:19f2866ad75807b5011404a2a4c603479e8929bc32f9464bbf05fa551133c9a9",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:70e5ff5967bcd261d0596aa911abacb2719677d3198cdefd49d0a840a6fe1276",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ASTRO-PRIMORDIAL-ABUNDANCE-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:f9607611c8f2cd9981be64c3ba3e13ca80bb3d534112b269d6a7c72a4a8e0926",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:5f07dec369bfa09c3b85a010eb2137deb225024d2042d74e5c32015071ef9955",
+      "prediction_seal_hash": "sha256:7be4d35fc551c0259afe4638dd81c59a84a728754c575002ee40f1875c801310",
+      "program_hash": "sha256:eaf951288b4896d188c070b919597ceb8ac383a94ebb38f871e78d2ae7b0395a",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:447b2321638ebfb6c8da7de286155e74f5fda06fb4bcbf6c1445839cf92a1407",
+      "target_material_present": false,
+      "trace_hash": "sha256:6bb287ab621a77732ceb85ca986e49a7fb1c5865c642c057944c4617a0b1e4c9"
+    },
+    "measurement_receipt_hash": "sha256:6006e6166a2b285e0b3d259448368ad6936444fa3fff2cf2274c0b3f57cffb41",
+    "measurements": [
+      "sft-astro-primordial-abundance-001-external-astronomy-evidence: predicted astronomy:species-environment-abundance-carrier__reaction-history-to-abundance-relation__species-sites-methods-depletion-and-errors-held__abundance-inference-bounded; observed astronomy:species-environment-abundance-carrier__reaction-history-to-abundance-relation__species-sites-methods-depletion-and-errors-held__abundance-inference-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:6257397bbcd5ae99ef457f221b4474f51c6e4d78f53fc2112b94775310e707cd",
+      "custodian_id": "SFT-EXP-ASTRO-PRIMORDIAL-ABUNDANCE-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:836ab190f5a464960c6a71addb4b01560aeae0317d2e3fa0b87d5d0bd9cd45cd",
+      "prediction_seal_hash": "sha256:7be4d35fc551c0259afe4638dd81c59a84a728754c575002ee40f1875c801310",
+      "registered_target_identity_hash": "sha256:447b2321638ebfb6c8da7de286155e74f5fda06fb4bcbf6c1445839cf92a1407",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:7e422a50ff0e5b7575217a4e0f523713a12aaa31a0d1329256368eac884332a7"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-astroprimordialabundance1690"
+  }
+}

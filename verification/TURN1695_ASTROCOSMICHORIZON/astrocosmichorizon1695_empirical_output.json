@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ASTRO-COSMIC-HORIZON-001",
+    "expected_observation_label": "astronomy:observer-signal-reach-carrier__finite-history-causal-access-relation__observer-epoch-propagation-law-and-boundary-held__horizon-definition-bounded",
+    "experiment_id": "SFT-EXP-ASTRO-COSMIC-HORIZON-001-E1",
+    "falsification_condition": "Reject if unobserved beyond-horizon state is relabelled observed absence.",
+    "frozen_relation": "observer-signal-reach-carrier__horizon-definition-bounded__finite-history-causal-access-relation__observer-epoch-propagation-law-and-boundary-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "astronomy:observer-signal-reach-carrier__finite-history-causal-access-relation__observer-epoch-propagation-law-and-boundary-held__horizon-definition-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ASTRO-COSMIC-HORIZON-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:409f7eafec58d2b9150492426695c8b2a5b77e62fc1c34e9a1aa45df0ce11ec3",
+    "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-COSMIC-HORIZON-001.json",
+    "target_ids": [
+      "sft-astro-cosmic-horizon-001-external-astronomy-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-astro-cosmic-horizon-001-external-astronomy-evidence",
+        "NASA-LAMBDA-001",
+        "https://lambda.gsfc.nasa.gov/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NASA-LAMBDA-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:f447bb17c9e12b6c219e36faface5369057dd0f6633a677763d753827adbf614",
+    "falsification_condition": "Reject if unobserved beyond-horizon state is relabelled observed absence.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:ea86d4c70a0b4ce9b7376d16fb613bc0a376e0aca0ac6203b3766fa219fa14b4",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:ec01e9f9f6793218a32c17ac5bda7661b3f957aad0e0cd8fafa97739ac4e71ca",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ASTRO-COSMIC-HORIZON-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:b985bc6c20820353260293efd178ec4409dd636ab1863f13dee9769c8054be34",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:14293a3eea5a7556902615ac2bb63578ebb23eb5370a4bb4f7336c85e78667f2",
+      "prediction_seal_hash": "sha256:176f84523eafc010cdbab94ff9e7f5828bc1e09a2c75de60b27073728d95c011",
+      "program_hash": "sha256:47b948547b7cc04ff175d0166e5523358987f7a912bdc791e2ee0a95354be7f1",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:afd4eaf19fd89f2fe02899e0ecddb0081a9e78d49b775aca8515ccda5b1b2518",
+      "target_material_present": false,
+      "trace_hash": "sha256:a607fb66f39c5146e1c4e52980021005f26f71e3db6c377bd14ae02d37695667"
+    },
+    "measurement_receipt_hash": "sha256:fee07a68ff5476743b42fe35ad67750c9222830511744b82af4076cd67cac270",
+    "measurements": [
+      "sft-astro-cosmic-horizon-001-external-astronomy-evidence: predicted astronomy:observer-signal-reach-carrier__finite-history-causal-access-relation__observer-epoch-propagation-law-and-boundary-held__horizon-definition-bounded; observed astronomy:observer-signal-reach-carrier__finite-history-causal-access-relation__observer-epoch-propagation-law-and-boundary-held__horizon-definition-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:ccea06605bfdba4ce02272156f1a97b19b91b148fe1ec73595537f5723008160",
+      "custodian_id": "SFT-EXP-ASTRO-COSMIC-HORIZON-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:f447bb17c9e12b6c219e36faface5369057dd0f6633a677763d753827adbf614",
+      "prediction_seal_hash": "sha256:176f84523eafc010cdbab94ff9e7f5828bc1e09a2c75de60b27073728d95c011",
+      "registered_target_identity_hash": "sha256:afd4eaf19fd89f2fe02899e0ecddb0081a9e78d49b775aca8515ccda5b1b2518",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:6184131971bf2a9804991f51d6bd3d3458b95f2acaea814409bde4da33447847"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-astrocosmichorizon1695"
+  }
+}

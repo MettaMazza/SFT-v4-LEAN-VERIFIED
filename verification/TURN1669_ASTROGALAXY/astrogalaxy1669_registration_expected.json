@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-GALAXY-001-E1",
+  "claim_id": "SFT-ASTRO-GALAXY-001",
+  "frozen_relation": "stars-gas-dust-dark-joint-carrier__galaxy-observation-bounded__bound-structure-and-history-relation__components-distance-frame-environment-and-time-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-GALAXY-001.json",
+  "source_snapshot_hash": "sha256:113491de0e925ac5f3b398d8831f3390dfe0d57a7cea0a46b1d285efede4ed7c",
+  "target_ids": [
+    "sft-astro-galaxy-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-galaxy-001-external-astronomy-evidence",
+      "DESI-DR1-001",
+      "https://data.desi.lbl.gov/doc/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-GALAXY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:stars-gas-dust-dark-joint-carrier__bound-structure-and-history-relation__components-distance-frame-environment-and-time-held__galaxy-observation-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:stars-gas-dust-dark-joint-carrier__bound-structure-and-history-relation__components-distance-frame-environment-and-time-held__galaxy-observation-bounded",
+  "falsification_condition": "Reject if morphology alone supplies identity or causal history.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

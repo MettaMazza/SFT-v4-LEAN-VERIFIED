@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-ULTIMATE-FATE-001-E1",
+  "claim_id": "SFT-ASTRO-ULTIMATE-FATE-001",
+  "frozen_relation": "current-state-law-history-carrier__future-inference-bounded__conditional-future-continuation-relation__state-laws-uncertainty-alternatives-and-domain-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-ULTIMATE-FATE-001.json",
+  "source_snapshot_hash": "sha256:d7d172d8e2016c313d8b2aa1ae5331b79b7cb1945327d94d4c98e7f518f5e6e6",
+  "target_ids": [
+    "sft-astro-ultimate-fate-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-ultimate-fate-001-external-astronomy-evidence",
+      "NASA-LAMBDA-001",
+      "https://lambda.gsfc.nasa.gov/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-ULTIMATE-FATE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:current-state-law-history-carrier__conditional-future-continuation-relation__state-laws-uncertainty-alternatives-and-domain-held__future-inference-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:current-state-law-history-carrier__conditional-future-continuation-relation__state-laws-uncertainty-alternatives-and-domain-held__future-inference-bounded",
+  "falsification_condition": "Reject if extrapolation uncertainty or alternative lawful continuation is erased.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

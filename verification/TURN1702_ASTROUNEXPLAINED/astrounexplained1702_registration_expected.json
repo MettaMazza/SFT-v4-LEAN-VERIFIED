@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-UNEXPLAINED-001-E1",
+  "claim_id": "SFT-ASTRO-UNEXPLAINED-001",
+  "frozen_relation": "observation-controls-alternative-carrier__residual-evidence-bounded__residual-after-tested-explanations-relation__data-method-controls-alternatives-and-failures-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-UNEXPLAINED-001.json",
+  "source_snapshot_hash": "sha256:9c32493eb912ccb1fb5476e885f08479a2d5c897fb06ca8475ac558f74513a18",
+  "target_ids": [
+    "sft-astro-unexplained-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-unexplained-001-external-astronomy-evidence",
+      "NASA-ADS-001",
+      "https://ui.adsabs.harvard.edu/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-UNEXPLAINED-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:observation-controls-alternative-carrier__residual-after-tested-explanations-relation__data-method-controls-alternatives-and-failures-held__residual-evidence-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:observation-controls-alternative-carrier__residual-after-tested-explanations-relation__data-method-controls-alternatives-and-failures-held__residual-evidence-bounded",
+  "falsification_condition": "Reject argument from ignorance or hidden adverse controls.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

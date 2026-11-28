@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-THERMAL-HISTORY-001-E1",
+  "claim_id": "SFT-ASTRO-THERMAL-HISTORY-001",
+  "frozen_relation": "ordered-radiation-matter-state-carrier__thermal-reconstruction-bounded__dilution-interaction-transition-relation__temperature-scale-species-epoch-and-evidence-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-THERMAL-HISTORY-001.json",
+  "source_snapshot_hash": "sha256:a4575f8556997b3fdfd989fbac76cfe2dc7818e075b5d8c0403c1173ef6302b7",
+  "target_ids": [
+    "sft-astro-thermal-history-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-thermal-history-001-external-astronomy-evidence",
+      "NASA-LAMBDA-001",
+      "https://lambda.gsfc.nasa.gov/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-THERMAL-HISTORY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:ordered-radiation-matter-state-carrier__dilution-interaction-transition-relation__temperature-scale-species-epoch-and-evidence-held__thermal-reconstruction-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:ordered-radiation-matter-state-carrier__dilution-interaction-transition-relation__temperature-scale-species-epoch-and-evidence-held__thermal-reconstruction-bounded",
+  "falsification_condition": "Reject if a present background uniquely supplies all earlier states.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

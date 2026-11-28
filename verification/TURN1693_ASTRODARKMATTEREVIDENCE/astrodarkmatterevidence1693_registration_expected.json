@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-DARK-MATTER-EVIDENCE-001-E1",
+  "claim_id": "SFT-ASTRO-DARK-MATTER-EVIDENCE-001",
+  "frozen_relation": "visible-tracer-gravitational-residual-carrier__dark-inference-bounded__observed-motion-lensing-growth-comparison__baryons-geometry-selection-alternatives-and-errors-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-DARK-MATTER-EVIDENCE-001.json",
+  "source_snapshot_hash": "sha256:a038c34fc5cb90d4149fb5c6ad1062741f9f2ea084f2d7905650e496df19c78f",
+  "target_ids": [
+    "sft-astro-dark-matter-evidence-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-dark-matter-evidence-001-external-astronomy-evidence",
+      "NASA-LAMBDA-001",
+      "https://lambda.gsfc.nasa.gov/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-DARK-MATTER-EVIDENCE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:visible-tracer-gravitational-residual-carrier__observed-motion-lensing-growth-comparison__baryons-geometry-selection-alternatives-and-errors-held__dark-inference-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:visible-tracer-gravitational-residual-carrier__observed-motion-lensing-growth-comparison__baryons-geometry-selection-alternatives-and-errors-held__dark-inference-bounded",
+  "falsification_condition": "Reject if one anomaly or prior preference uniquely selects a carrier.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

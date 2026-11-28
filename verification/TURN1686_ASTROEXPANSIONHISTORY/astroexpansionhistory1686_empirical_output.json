@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ASTRO-EXPANSION-HISTORY-001",
+    "expected_observation_label": "astronomy:multi-probe-epoch-carrier__ordered-expansion-state-reconstruction__probes-calibration-covariance-model-boundary-and-time-held__historical-inference-bounded",
+    "experiment_id": "SFT-EXP-ASTRO-EXPANSION-HISTORY-001-E1",
+    "falsification_condition": "Reject if a fitted curve is relabelled direct cosmic history.",
+    "frozen_relation": "multi-probe-epoch-carrier__historical-inference-bounded__ordered-expansion-state-reconstruction__probes-calibration-covariance-model-boundary-and-time-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "astronomy:multi-probe-epoch-carrier__ordered-expansion-state-reconstruction__probes-calibration-covariance-model-boundary-and-time-held__historical-inference-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ASTRO-EXPANSION-HISTORY-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:a3639773b63ba777324c12129e0b25db1ff098ae7c2301816d694dbcd641ef47",
+    "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-EXPANSION-HISTORY-001.json",
+    "target_ids": [
+      "sft-astro-expansion-history-001-external-astronomy-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-astro-expansion-history-001-external-astronomy-evidence",
+        "DESI-DR1-001",
+        "https://data.desi.lbl.gov/doc/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "DESI-DR1-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:72ac4927b0f4162de309db22e07d9d6444e90e7488dd2516309410e57a3a6837",
+    "falsification_condition": "Reject if a fitted curve is relabelled direct cosmic history.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:c0b3ba89b047bdc5911147529e3880689d5f1e3b907b9578f2ab32d178734357",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:4d52a064286d252eea83cbfd2757d2a4dfcf023e22b663f25d9ca72d08f58a54",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ASTRO-EXPANSION-HISTORY-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:7013d5e74863fcfd55e3e7e1d24bf4bfaa5f11185a91c7f43af8868f9a3f51f7",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:0648fc1ffee502b1fa47aa9d61b06ae2576f5215b75a98a91279bcd7f38b6a65",
+      "prediction_seal_hash": "sha256:dad68cdaacd03072d9d235efaaa6fb71d42d8b38fdf7695a4ec3106e60203a22",
+      "program_hash": "sha256:9f179529920a0919b10a04e9cd43e9422269a5f62e577fdab202c3c5e0c493d5",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:3857c0fd7e695de2e61562414e81596c190279e42d5496720116c94ae82a3712",
+      "target_material_present": false,
+      "trace_hash": "sha256:29ee390aae2899b3f6433c4acbecd4bf33d6018ff4fcc4eeb9cefb4028550512"
+    },
+    "measurement_receipt_hash": "sha256:6ec895a098984407132cc96ab087008f5b9f5045c020091d6201df444f5a1b86",
+    "measurements": [
+      "sft-astro-expansion-history-001-external-astronomy-evidence: predicted astronomy:multi-probe-epoch-carrier__ordered-expansion-state-reconstruction__probes-calibration-covariance-model-boundary-and-time-held__historical-inference-bounded; observed astronomy:multi-probe-epoch-carrier__ordered-expansion-state-reconstruction__probes-calibration-covariance-model-boundary-and-time-held__historical-inference-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:49c2d30ae6c8842a8cbec993c7827f538862ab1556c2a786c64463c59d657e18",
+      "custodian_id": "SFT-EXP-ASTRO-EXPANSION-HISTORY-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:72ac4927b0f4162de309db22e07d9d6444e90e7488dd2516309410e57a3a6837",
+      "prediction_seal_hash": "sha256:dad68cdaacd03072d9d235efaaa6fb71d42d8b38fdf7695a4ec3106e60203a22",
+      "registered_target_identity_hash": "sha256:3857c0fd7e695de2e61562414e81596c190279e42d5496720116c94ae82a3712",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:8c1ef37ef200649e20e5ada67b3b6842cfd4ee87f95e8625a61f2b9b08bfee32"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-astroexpansionhistory1686"
+  }
+}

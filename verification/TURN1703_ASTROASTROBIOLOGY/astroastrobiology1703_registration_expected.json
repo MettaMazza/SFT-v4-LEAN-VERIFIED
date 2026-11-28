@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-ASTROBIOLOGY-001-E1",
+  "claim_id": "SFT-ASTRO-ASTROBIOLOGY-001",
+  "frozen_relation": "environment-signal-life-hypothesis-carrier__life-evidence-bounded__biosignature-or-technosignature-comparison__abiotic-controls-selection-contamination-and-replication-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-ASTROBIOLOGY-001.json",
+  "source_snapshot_hash": "sha256:d73954396017627f70418ded67360f1ccf74560cf0a6831b9a8636f1f4b1b525",
+  "target_ids": [
+    "sft-astro-astrobiology-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-astrobiology-001-external-astronomy-evidence",
+      "NASA-ADS-001",
+      "https://ui.adsabs.harvard.edu/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-ASTROBIOLOGY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:environment-signal-life-hypothesis-carrier__biosignature-or-technosignature-comparison__abiotic-controls-selection-contamination-and-replication-held__life-evidence-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:environment-signal-life-hypothesis-carrier__biosignature-or-technosignature-comparison__abiotic-controls-selection-contamination-and-replication-held__life-evidence-bounded",
+  "falsification_condition": "Reject an ambiguous signal or habitability proxy as life detection.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

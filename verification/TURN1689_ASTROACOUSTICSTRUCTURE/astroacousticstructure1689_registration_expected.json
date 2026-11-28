@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-ACOUSTIC-STRUCTURE-001-E1",
+  "claim_id": "SFT-ASTRO-ACOUSTIC-STRUCTURE-001",
+  "frozen_relation": "angular-spectrum-feature-carrier__spectrum-analysis-bounded__bounded-harmonic-recurrence-relation__multipoles-peaks-covariance-foregrounds-and-model-boundary-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-ACOUSTIC-STRUCTURE-001.json",
+  "source_snapshot_hash": "sha256:43fcd03933c7eb9f55cc2c4fcf8bb95b58b7d7ee5a7ea672949746ea7196ce8b",
+  "target_ids": [
+    "sft-astro-acoustic-structure-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-acoustic-structure-001-external-astronomy-evidence",
+      "NASA-LAMBDA-001",
+      "https://lambda.gsfc.nasa.gov/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-ACOUSTIC-STRUCTURE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:angular-spectrum-feature-carrier__bounded-harmonic-recurrence-relation__multipoles-peaks-covariance-foregrounds-and-model-boundary-held__spectrum-analysis-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:angular-spectrum-feature-carrier__bounded-harmonic-recurrence-relation__multipoles-peaks-covariance-foregrounds-and-model-boundary-held__spectrum-analysis-bounded",
+  "falsification_condition": "Reject if a selected peak or harmonic fit erases adverse multipoles.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

@@ -1,0 +1,18 @@
+import SFT.Applications.Discovery.AnchorCallbacks
+#print axioms SFT.Applications.Discovery.AnchorCallbacks.lockThreshold
+#print axioms SFT.Applications.Discovery.AnchorCallbacks.cessationOrbit
+#print axioms SFT.Applications.Discovery.AnchorCallbacks.cessationLockReleasesAnchorPersistsForced
+#print axioms SFT.Applications.Discovery.AnchorCallbacks.feltSelfFixedPointForced
+#print axioms SFT.Applications.Discovery.AnchorCallbacks.limitOfSelfKnowledgeForced
+#print axioms SFT.Applications.Discovery.AnchorCallbacks.unityOfExperienceForced
+#print axioms SFT.Applications.Discovery.AnchorCallbacks.streamOrbit
+#print axioms SFT.Applications.Discovery.AnchorCallbacks.streamOfExperienceForced
+#print axioms SFT.Applications.Discovery.AnchorCallbacks.darkBaryonValues
+#print axioms SFT.Applications.Discovery.AnchorCallbacks.darkBaryonFractionForced
+#print axioms SFT.Applications.Discovery.AnchorCallbacks.darkMatterGaugeInertForced
+#print axioms SFT.Applications.Discovery.AnchorCallbacks.arrowOfTimeAndInitialConditionForced
+#print axioms SFT.Applications.Discovery.AnchorCallbacks.strongFieldGravityForced
+#print axioms SFT.Applications.Discovery.AnchorCallbacks.protonStabilityForced
+#print axioms SFT.Applications.Discovery.AnchorCallbacks.baryonToPhotonRatioForced
+#print axioms SFT.Applications.Discovery.AnchorCallbacks.baryonAsymmetryForcedNonzero
+#print axioms SFT.Applications.Discovery.AnchorCallbacks.generationBoundStrictThree

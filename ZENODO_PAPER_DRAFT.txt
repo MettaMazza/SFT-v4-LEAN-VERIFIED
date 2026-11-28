@@ -45434,3 +45434,26 @@ Hydrogen ladder (III-1). Binding depth D(n)=1/n² at n=1 through 5 gives 1,1/4,1
 and checked against the independently constructed ratio 5/(3·3·4), then below One. The zero-index denominator guard is retained.
 
 Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py, compare.py and claims_physics.py. Native source: SFT/Applications/Discovery/AtomicCallbacks.lean and PhysicsRegistry.lean. Evidence in verification/APPLICATION_DISCOVERY1622 contains 25 native checks, exact shell/rotational/hydrogen exports, 856 metadata-field comparisons across 214 physics records and 24 declarations with empty Lean axiom dependencies. The remaining 120 bindings are enumerated, including four implemented audit bodies awaiting the full registry. Chronological reference: TIMELINE.txt, TURN1622.
+
+
+1529. Native material, winding and finite-inflation operations
+
+The discovery application binds 225 of 334 original physics records. The combined runner processes 247 records, with 244 successful callbacks and three original definition-only skips. The eleven material callbacks retain the following source operations.
+
+Mechanical properties (II-11) use E(s)=s² and F(s)=2s. At s₁=1/10 and s₂=2/10, the source checks F(s₂)=2F(s₁) and E(s₂)=4E(s₁). Both strains are below the original yield threshold 1/2, and two thresholds sum to One.
+
+Winding operations (II-10 and II-9). The topological callback constructs winding counts two and One, giving guarded edge difference 2−1=1. The source gap is 1/3, below One with three copies summing to One; the two winding-count assignments are separately checked. The Hall callback compares integer counts 3>2 and retains fillings 1/3,2/5,3/7,1/5. It tests each reduced denominator modulo two for remainder One. Native checks preserve this reduction-sensitive operation and reject an even denominator.
+
+Magnetic and collective locks (II-8 to II-6). Magnetic threshold is 1/2. Equal handedness units give ferro-net 1+1=2>1; the balanced branch compares the two unit magnitudes, and the ferrimagnetic difference is 2−1=1<2. Remanence compares the retained net with the same constructed sum. The superfluid operation uses excitation 1/4, four copies summing to One, flow 1/8 below that excitation and a half-One neutral lock. The superconducting operation retains gap 1/3, three copies summing to One, thermal input 1/10 below the gap and the same half-One threshold.
+
+Junction and band operations (II-5 and II-4). The junction step is 1/3. Forward conduction is bias≥step; opposing conduction returns false as in the original. The callback tests forward inputs 1/2 and 1/5 and opposing input 1/2. A separate native check covers equality at 1/3. Band classification uses thermal input 1/40, insulating gap 1/2 and semiconductor gap 1/30. The retained comparisons are both gaps below One, 1/2>4/40 and 1/40<1/30<3/40.
+
+Phonon operation (II-3). Restoring magnitude is R(w)=1/w. Binary wavelength construction gives 2,4,8,16,32 and corresponding magnitudes 1/2,1/4,1/8,1/16,1/32. The callback checks every successive decrease, the final value below the first and below One, and the original three-unit dimension comparison.
+
+Finite quasicrystal construction (II-2). Starting at a=b=1, twelve updates (a,b)↦(b,a+b) retain the sequence
+  1,1,2,3,5,8,13,21,34,55,89,144,233,377.
+The original ratio list begins at 3/2 and ends at 377/233, formed from adjacent terms beginning with sequence position two. Ordered guarded differences between successive ratios are checked to decrease. Independently, the word begins with a and undergoes seven substitutions a↦ab, b↦a, producing 34 characters. The source candidate lengths satisfy 1≤p<34,2p≤34 and floor(34/p)p=34, hence p=1,2,17. Each candidate repeats the initial p-character block enough times to cover the word and truncates to length 34; none reconstructs the generated word. The native implementation preserves this exact finite candidate test and exports the word, ratios and gaps.
+
+Crystallographic count (II-1). The source doubles One to two, forms span=2+2=4 and count=span+1=5, checking that count against five One-units and the bound against doubled One. These are the exact source count comparisons.
+
+Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py, compare.py and claims_physics.py. Native source: SFT/Applications/Discovery/MaterialCallbacks.lean and PhysicsRegistry.lean. Evidence in verification/APPLICATION_DISCOVERY1623 contains 25 native checks, exact Fibonacci word/ratio/gap exports, 900 metadata-field comparisons across 225 physics records and 36 declarations with empty Lean axiom dependencies. The remaining 109 bindings are enumerated, including four implemented audit bodies awaiting the full registry. Chronological reference: TIMELINE.txt, TURN1623.

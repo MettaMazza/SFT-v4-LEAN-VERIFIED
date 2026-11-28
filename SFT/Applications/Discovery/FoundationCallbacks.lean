@@ -165,22 +165,24 @@ partial def randBelow20 (g : PythonRandom.Generator) : IO (Nat × PythonRandom.G
  let r := word/134217728
  if r<20 then return (r,g) else randBelow20 g
 
-def eConservation : IO (Except String Bool) := do
- let mut generator := PythonRandom.seed 1
- for _ in List.range 120 do
+def conservationTrials : Nat → PythonRandom.Generator → IO (Except String Bool)
+ | 0,_ => pure (.ok true)
+ | remaining+1,generator => do
   let (a,g) ← randBelow20 generator
   let (b,g) ← randBelow20 g
   let (c,g) ← randBelow20 g
   let (d,g) ← randBelow20 g
-  generator := g
   let x := fraction (Int.ofNat (a+1)) (Int.ofNat (b+21))
   let y := fraction (Int.ofNat (c+1)) (Int.ofNat (d+21))
   match occupancy (orbit x 15) 8 with
   | .error e => return .error e
   | .ok first => match occupancy (orbit y 15) 8 with
    | .error e => return .error e
-   | .ok second => if totalPresence (superpose first second) != totalPresence first+totalPresence second then return .ok false
- return .ok true
+   | .ok second =>
+    if totalPresence (superpose first second) != totalPresence first+totalPresence second then return .ok false
+    conservationTrials remaining g
+
+def eConservation : IO (Except String Bool) := conservationTrials 120 (PythonRandom.seed 1)
 
 def eInterferenceContrast : Except String Bool := do
  let a ← occupancy (orbit (fraction 1 7) 24) 12

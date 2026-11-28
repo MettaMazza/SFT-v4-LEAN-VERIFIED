@@ -45329,3 +45329,27 @@ Nonlinear, laser and geometric optics (VII-6 to VII-4). At w=1/4, fold(w)=1/2=w+
 Phase, magnetic and plasma operations (VII-3 to VII-1). Phase-speed fraction is 1/n: indices 4/3 and 2 give 3/4 and 1/2, both below One, with the larger index slower; n=1 returns One. Squared Alfven speed is B²/ρ, compared at fields 1,2 and densities 1,4, and checked against field tension divided by inertia. Plasma squared frequency is the source identity on density, compared at 1/4 and 4. The original Debye operation is temperature/density, compared at temperatures 1,4 and densities 2,4. All division operations preserve their original denominator guards.
 
 Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py, with the corresponding compare.py wrappers and claims_physics.py registration. Native source: SFT/Applications/Discovery/LifeAstroCallbacks.lean, CosmoOpticsCallbacks.lean and PhysicsRegistry.lean. Evidence in verification/APPLICATION_DISCOVERY1618 comprises 71 native checks, exact history/value exports, 732 metadata-field comparisons across 183 physics records and 104 declarations with empty Lean axiom dependencies. No original application or historical match was rerun. The remaining 151 physics bindings are explicitly enumerated; four of those have implemented audit bodies awaiting the complete native registry. Chronological reference: TIMELINE.txt, TURN1618.
+
+
+1525. Native neutrino, phase, screening, finite-sum and branching operations
+
+The discovery application now binds 189 of its 334 physics records. The combined native runner processes 211 records, with 208 successful callbacks and three original definition-only skips. This batch translates the original VI-7 through VI-2 application operations.
+
+Neutrino oscillation (VI-7) constructs rates 10 and 11, giving the guarded beat 11−10=1, then constructs rate 12 and checks the larger beat 12−10=2>1. Its original mixing comparison is 1/2>1/10. CP phase (VI-6) constructs the half-turn p=1/2, checks p+p=1 and p>1/4, and compares p with a separately constructed half-One ratio. These are the retained source predicates.
+
+Vacuum screening (VI-5) uses effective charge Q(d)=1/d. The source distances 4,2,1 give charges 1/4,1/2,1. The callback checks both successive increases toward shorter distance, repeats the middle/far monotonic comparison, and checks Q(4)>Q(8). The native operation retains the denominator guard at zero distance.
+
+The finite-floor callback (VI-4) constructs k=1 and appends 20 terms tₖ=1/k², incrementing k after every append. It starts the sum from the first term and adds the remaining 19, then constructs the next term at k=21. Its exact checks are
+  1<S₂₀=Σₖ₌₁²⁰1/k²<2,
+  S₂₀+1/21²<2.
+The complete native term list is retained in the evidence, beginning with One and ending with 1/400. The finite range and subsequent index 21 match the original operation.
+
+Running convergence (VI-3) starts D=1 and doubles it d times. For nonnegative depth this gives D=2ᵈ; zero or negative depth performs no iterations, as in the original range operation. It then constructs
+  s=m+D,
+  g(m,d)=(s−1)/s,
+  Δ(d)=|g(3,d)−g(2,d)|.
+The gap operation preserves the original ordered guarded subtraction. At depths 1 through 5 the exact gaps are 1/20,1/42,1/110,1/342,1/1190. The callback checks that both branch-count couplings rise at depths 1,2,3, that these successive gaps fall through depth 5 and that both depth-3 couplings remain below One. Native comparisons at these depths also establish agreement with the previously translated running-coupling and gap operations.
+
+Decay branching (VI-2) constructs rates r₁=1/2,r₂=3/10,r₃=2/10. The total width is Γ=r₁+r₂+r₃=1. Each branching share is bᵢ=rᵢ/Γ; the source checks bᵢ<1 and b₁+b₂+b₃=1, along with equality of the width to the constructed sum. No channel or numerical input is added.
+
+Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py, compare.py and claims_physics.py. Native source: SFT/Applications/Discovery/QuantumFieldCallbacks.lean and PhysicsRegistry.lean, with retained RelationsCallbacks.lean used for the existing-operation comparison. Evidence in verification/APPLICATION_DISCOVERY1619 contains 17 native checks, exact term/gap exports, 756 metadata-field comparisons across 189 physics records and 17 declarations with empty Lean axiom dependencies. The remaining 145 bindings are enumerated, including four implemented audit bodies awaiting the final full registry. Chronological reference: TIMELINE.txt, TURN1619.

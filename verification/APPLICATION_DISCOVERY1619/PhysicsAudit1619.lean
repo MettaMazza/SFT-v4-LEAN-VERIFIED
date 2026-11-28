@@ -1,0 +1,18 @@
+import SFT.Applications.Discovery.QuantumFieldCallbacks
+#print axioms SFT.Applications.Discovery.QuantumFieldCallbacks.neutrinoOscillationBeatForced
+#print axioms SFT.Applications.Discovery.QuantumFieldCallbacks.cpViolationForcedPhaseForced
+#print axioms SFT.Applications.Discovery.QuantumFieldCallbacks.effectiveCharge
+#print axioms SFT.Applications.Discovery.QuantumFieldCallbacks.vacuumPolarizationScreeningForced
+#print axioms SFT.Applications.Discovery.QuantumFieldCallbacks.flooredLoopTerms
+#print axioms SFT.Applications.Discovery.QuantumFieldCallbacks.renormalizationFiniteFloorForced
+#print axioms SFT.Applications.Discovery.QuantumFieldCallbacks.twoToD
+#print axioms SFT.Applications.Discovery.QuantumFieldCallbacks.coupling
+#print axioms SFT.Applications.Discovery.QuantumFieldCallbacks.gap
+#print axioms SFT.Applications.Discovery.QuantumFieldCallbacks.runningCouplingsConvergenceForced
+#print axioms SFT.Applications.Discovery.QuantumFieldCallbacks.decayWidthsBranchingForced
+#print axioms SFT.Applications.Discovery.QuantumFieldCallbacks.testVi7NeutrinoOscillationBeatForced
+#print axioms SFT.Applications.Discovery.QuantumFieldCallbacks.testVi6CpViolationForcedPhaseForced
+#print axioms SFT.Applications.Discovery.QuantumFieldCallbacks.testVi5VacuumPolarizationScreeningForced
+#print axioms SFT.Applications.Discovery.QuantumFieldCallbacks.testVi4RenormalizationFiniteFloorForced
+#print axioms SFT.Applications.Discovery.QuantumFieldCallbacks.testVi3RunningCouplingsConvergenceForced
+#print axioms SFT.Applications.Discovery.QuantumFieldCallbacks.testVi2DecayWidthsBranchingForced

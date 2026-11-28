@@ -106,7 +106,7 @@
   "v2_computational_core": "SFT/Applications/Discovery/Explorer.lean",
   "v2_remaining": [
     "discovery_max console/CLI wiring and prediction/falsification registry callback execution",
-    "USDE verify_entire_corpus and live particle adapter; console/timing/entrypoint wiring for native methods",
+    "Original physics callbacks for corpus/prediction/falsification modes, live particle adapter and console/entrypoint wiring; preserve completed A/B callbacks and runner.",
     "complete program-level fidelity and actual axiom dependency requirements; Float/HashSet dependencies are recorded, not empty"
   ],
   "status": "V3 sweep complete with kernel proofs; complete four-program milestone still open",
@@ -397,6 +397,11 @@
       "original": "generate_inference_report",
       "native": "InferenceSector.generateInferenceReport",
       "line": 1132
+    },
+    {
+      "original": "verify_entire_corpus",
+      "native": "CorpusRunner.verifyEntireCorpus; A/B original callback registry bound, physics callback binding pending",
+      "line": 1300
     }
   ],
   "usde_source": "reference/applications/discovery-SFT-v2/sftoe/usde.py",
@@ -405,10 +410,12 @@
   "usde_axiom_detail": "verification/APPLICATION_DISCOVERY1605/axioms.json",
   "usde1606_evidence": "verification/APPLICATION_DISCOVERY1606",
   "usde1606_remaining": [
-    "verify_entire_corpus and original native callback bindings",
+    "Original physics callback bindings for corpus/prediction/falsification modes",
     "live particle query adapter",
-    "discovery_max CLI and prediction/falsification callbacks",
+    "discovery_max CLI",
     "console/timing/entrypoint wiring for translated native methods"
   ],
-  "usde1607_evidence": "verification/APPLICATION_DISCOVERY1607"
+  "usde1607_evidence": "verification/APPLICATION_DISCOVERY1607",
+  "foundation_callback_mapping": "verification/APPLICATION_DISCOVERY1608/foundation_mapping1608.json",
+  "foundation1608_evidence": "verification/APPLICATION_DISCOVERY1608"
 }

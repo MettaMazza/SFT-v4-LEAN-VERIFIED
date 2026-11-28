@@ -45383,3 +45383,26 @@ Hadron counts and nucleon shares (V-2 and V-1). The hadron operation compares me
 The checks are q<1/10, b>q and q+b=1. The source values and partition are unchanged.
 
 Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py, compare.py and claims_physics.py. Native source: SFT/Applications/Discovery/NuclearCallbacks.lean and PhysicsRegistry.lean. Evidence in verification/APPLICATION_DISCOVERY1620 contains 18 native checks, exact closure/survival/gain exports, 792 metadata-field comparisons across 198 physics records and 26 declarations with empty Lean axiom dependencies. The remaining 136 bindings are enumerated, including four implemented audit bodies awaiting the full registry. Chronological reference: TIMELINE.txt, TURN1620.
+
+
+1527. Native molecular residuals, reaction fractions and valence operations
+
+The discovery application binds 206 of 334 original physics records. The combined runner processes 228 records, with 225 successful callbacks and three original definition-only skips. These eight chemistry callbacks preserve the executable source calculations and their guards.
+
+Intermolecular residuals (IV-8) use C(r)=1/r² and V(r)=1/r⁶. At r=2 and 3 the residual is below the Coulomb value, while their ratio V(r)/C(r)=1/r⁴ decreases from 1/16 to 1/81. The source hydrogen-bond strength is three copies of V(2)=1/64, giving 3/64>1/64. All denominator guards are retained.
+
+Stereochemistry (IV-7) starts a count at One and doubles it for each centre. The tested counts are S(1)=2,S(2)=4,S(3)=8. Zero or negative centre counts retain the original empty-range result One. The callback separately compares the two handedness count with two and the distinct source left/right labels One and two.
+
+Acid/base fractions (IV-6) construct 100 by 99 additions to One, then form the strong donated fraction (100−1)/100=99/100 and weak fraction 1/100. Both lie below One, and the strong fraction exceeds the weak. The source neutral construction is 1/(100·100)=1/10000; its executable comparison is neutral<weak. The translation retains that precise inequality.
+
+Catalysis (IV-5) sets the uncatalyzed barrier to 1/2, the catalyzed barrier to 1/4 and mean throw to 1/5. Below each barrier, the reacting fraction is throw/barrier; otherwise it is One. The tested fractions are (1/5)/(1/2)=2/5 and (1/5)/(1/4)=4/5. The callback checks the lower barrier and increased fraction, then constructs the same reactant/product energy difference twice: 1/2−1/5=3/10. The endpoint comparison is independent of the chosen barrier in this source operation.
+
+Reaction kinetics (IV-4) uses F(t,b)=1 when t≥b and F(t,b)=t/b otherwise. For b=1/2 and t=1/10,2/10,3/10, the fractions are 1/5,2/5,3/5. At t=2/10, raising the barrier to 3/4 reduces the fraction to 4/15<2/5. Native tests retain the equality branch and saturation before division, including the source behavior when the barrier argument is zero.
+
+Reaction thermodynamics (IV-3) sets reactant energy to 1/2, transition energy to 7/10 and product energy to 1/5. The guarded differences are activation=7/10−1/2=1/5 and enthalpy=1/2−1/5=3/10. The callback checks the transition above the reactant, both differences below One and the product below the reactant.
+
+Electronegativity (IV-2) is E(Z,n)=Z/n². At n=2, the source charges 1,4,7 give 1/4,1,7/4 in increasing order. At charge seven, increasing the shell index from two to three gives 7/9<7/4. The hydrogen/fluorine comparison uses E(1,1)=1 and E(7,2)=7/4, giving guarded polarity 3/4>1/10. The source ordered subtraction and shell-denominator guard are preserved.
+
+Periodic valence (IV-1) uses V(o)=o when o≤4 and V(o)=take(8,o) otherwise. The tested occupancies 1 through 7 produce 1,2,3,4,3,2,1. The recurrence callback checks V(4)=4 and 8=4+4. Because the original take operation requires a strictly positive difference, occupancy eight or greater retains its guarded error; the translation does not silently replace that branch with a zero value.
+
+Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py, compare.py and claims_physics.py. Native source: SFT/Applications/Discovery/ChemistryCallbacks.lean and PhysicsRegistry.lean. Evidence in verification/APPLICATION_DISCOVERY1621 contains 23 native checks, exact valence/residual-ratio exports, 824 metadata-field comparisons across 206 physics records and 23 declarations with empty Lean axiom dependencies. The remaining 128 bindings are enumerated, including four implemented registry audit bodies awaiting full-table binding. Chronological reference: TIMELINE.txt, TURN1621.

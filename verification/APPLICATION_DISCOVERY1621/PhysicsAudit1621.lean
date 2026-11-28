@@ -1,0 +1,24 @@
+import SFT.Applications.Discovery.ChemistryCallbacks
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.coulomb
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.vdw
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.intermolecularForcesResidualForced
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.stereoisomers
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.stereochemistryChiralityForced
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.acidBasePhFoldRatioForced
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.catalysisLowerBarrierForced
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.fractionAboveB
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.fractionAbove
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.reactionKineticsArrheniusForced
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.reactionThermodynamicsDescentForced
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.en
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.electronegativityBondPolarityForced
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.valence
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.periodicLawValenceRecurrenceForced
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.testIv8IntermolecularForcesResidualForced
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.testIv7StereochemistryChiralityForced
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.testIv6AcidBasePhFoldRatioForced
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.testIv5CatalysisLowerBarrierForced
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.testIv4ReactionKineticsArrheniusForced
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.testIv3ReactionThermodynamicsDescentForced
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.testIv2ElectronegativityBondPolarityForced
+#print axioms SFT.Applications.Discovery.ChemistryCallbacks.testIv1PeriodicLawValenceRecurrenceForced

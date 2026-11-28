@@ -1,0 +1,22 @@
+import SFT.Applications.Discovery.HierarchyCallbacks
+#print axioms SFT.Applications.Discovery.Magnitude.power
+#print axioms SFT.Applications.Discovery.Magnitude.peval
+#print axioms SFT.Applications.Discovery.Magnitude.order
+#print axioms SFT.Applications.Discovery.Magnitude.certifies
+#print axioms SFT.Applications.Discovery.Magnitude.refine
+#print axioms SFT.Applications.Discovery.Magnitude.create
+#print axioms SFT.Applications.Discovery.Magnitude.tighten
+#print axioms SFT.Applications.Discovery.Magnitude.brackets
+#print axioms SFT.Applications.Discovery.Magnitude.above
+#print axioms SFT.Applications.Discovery.Magnitude.sqrtRelation
+#print axioms SFT.Applications.Discovery.HierarchyCallbacks.leptonSqrtMasses
+#print axioms SFT.Applications.Discovery.HierarchyCallbacks.requireLeptonRoots
+#print axioms SFT.Applications.Discovery.HierarchyCallbacks.planckHierarchyForced
+#print axioms SFT.Applications.Discovery.HierarchyCallbacks.hierarchiesCollapseToOneConversion
+#print axioms SFT.Applications.Discovery.HierarchyCallbacks.gravityCouplingForcedInLatticeUnits
+#print axioms SFT.Applications.Discovery.HierarchyCallbacks.protonElectronMassRatio
+#print axioms SFT.Applications.Discovery.HierarchyCallbacks.scaleAxisForcedUpToOneConversion
+#print axioms SFT.Applications.Discovery.HierarchyCallbacks.vacuumEnergyPositiveAndProblemDissolved
+#print axioms SFT.Applications.Discovery.HierarchyCallbacks.vacuumEquationOfStateForced
+#print axioms SFT.Applications.Discovery.HierarchyCallbacks.spatialFlatnessForced
+#print axioms SFT.Applications.Discovery.HierarchyCallbacks.cosmicDilutionExponentsForced

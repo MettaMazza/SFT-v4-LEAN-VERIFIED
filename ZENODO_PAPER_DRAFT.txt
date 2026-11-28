@@ -45406,3 +45406,31 @@ Electronegativity (IV-2) is E(Z,n)=Z/n². At n=2, the source charges 1,4,7 give 
 Periodic valence (IV-1) uses V(o)=o when o≤4 and V(o)=take(8,o) otherwise. The tested occupancies 1 through 7 produce 1,2,3,4,3,2,1. The recurrence callback checks V(4)=4 and 8=4+4. Because the original take operation requires a strictly positive difference, occupancy eight or greater retains its guarded error; the translation does not silently replace that branch with a zero value.
 
 Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py, compare.py and claims_physics.py. Native source: SFT/Applications/Discovery/ChemistryCallbacks.lean and PhysicsRegistry.lean. Evidence in verification/APPLICATION_DISCOVERY1621 contains 23 native checks, exact valence/residual-ratio exports, 824 metadata-field comparisons across 206 physics records and 23 declarations with empty Lean axiom dependencies. The remaining 128 bindings are enumerated, including four implemented registry audit bodies awaiting full-table binding. Chronological reference: TIMELINE.txt, TURN1621.
+
+
+1528. Native atomic and molecular spectrum operations
+
+The discovery application binds 214 of 334 original physics records. Its combined native runner processes 236 records: 233 successful callbacks, three original definition-only skips and no failures. The following eight operations retain the original source constructions.
+
+Molecular spectra (III-8). The rotational function R(J)=J(J+1) gives 2,6,12,20 at J=1,2,3,4. The callback checks the original first three ladder values and the adjacent differences 6−2=4 and 12−6=6. The vibrational construction uses rung 1/2 and levels 1/2,1,3/2, whose two guarded differences both equal 1/2.
+
+Shared-orbit binding (III-7). Attraction is 1/r and repulsion 1/r². The binding-depth function returns their guarded difference when attraction exceeds repulsion, otherwise absence. At the original tested bond and longer separations r=2 and 4, the depths are 1/4 and 3/16; the source callback checks 1/4>3/16. It also checks that the three bond-order counts 1,2,3 are at least One. The source constructs a short separation 2/5 without using it in that callback's final predicate. The translated operation retains this construction; separate native branch checks confirm absence at r=2/5 and at equality r=1.
+
+Field splitting (III-6). Starting at One and adding two per orientation step gives N(l)=2l+1 at the positive tested indices: N(1)=3,N(2)=5. Zero or negative integer indices retain the original empty-range result One. The Zeeman operation Z(B)=2B satisfies Z(B+B)=Z(B)+Z(B) at B=1/3. The Stark operation is S(E)=E, checked at the same field against 1/5<S(1/3)<1.
+
+Selection rules (III-5). Equal orbital indices return false before subtraction. Unequal indices are ordered, their positive guarded difference is formed, and the transition is accepted precisely when that difference equals One. The original tests accept 1→2 and 2→3, reject 2→2 and 1→3, and compare cubic gap rates: (1/2)³=1/8>(1/4)³=1/64. Supplementary native cases preserve the downward and equality branches.
+
+Shell capacities (III-4). For every original sublevel l in range(n), orientation count starts at One and receives l additions of two. Multiplication by the two-handedness count gives 2(2l+1). The shell total starts from its first sublevel and adds the rest, giving
+  C(1)=2,
+  C(2)=2+6=8,
+  C(3)=2+6+10=18,
+  C(4)=2+6+10+14=32.
+These are checked against 2n² at n=1,2,3,4. Zero or negative n preserves the original empty-first-index error instead of introducing an empty-shell value.
+
+Fine, hyperfine and Lamb operations (III-3 and III-2). The original executable callbacks use a small scale 1/10. The Lamb construction cubes it to 1/1000, checks that this lies below both One and 1/10 and that doubling it increases it, then compares s-shift 2/1000 with p-shift 1/1000. The fine construction squares 1/10 to 1/100; the original mass-ratio input 1/8 yields hyperfine fraction 1/800. The callback checks 1/800<1/100<1/10 and both fractions below One. These inputs remain exactly those used by the source callbacks; no replacement constants are inserted.
+
+Hydrogen ladder (III-1). Binding depth D(n)=1/n² at n=1 through 5 gives 1,1/4,1/9,1/16,1/25. The original ladder comparisons check n=2 and n=3. The first Balmer difference is formed by guarded subtraction,
+  D(2)−D(3)=1/4−1/9=5/36,
+and checked against the independently constructed ratio 5/(3·3·4), then below One. The zero-index denominator guard is retained.
+
+Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py, compare.py and claims_physics.py. Native source: SFT/Applications/Discovery/AtomicCallbacks.lean and PhysicsRegistry.lean. Evidence in verification/APPLICATION_DISCOVERY1622 contains 25 native checks, exact shell/rotational/hydrogen exports, 856 metadata-field comparisons across 214 physics records and 24 declarations with empty Lean axiom dependencies. The remaining 120 bindings are enumerated, including four implemented audit bodies awaiting the full registry. Chronological reference: TIMELINE.txt, TURN1622.

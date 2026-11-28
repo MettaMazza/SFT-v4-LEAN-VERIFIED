@@ -1,0 +1,25 @@
+import SFT.Applications.Discovery.AtomicCallbacks
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.rot
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.molecularSpectraRotationVibrationForced
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.bindingDepth
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.molecularBondSharedOrbitForced
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.sublevelCount
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.zeemanShift
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.starkShift
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.zeemanStarkFieldSplittingForced
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.allowed
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.selectionRulesTransitionRatesForced
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.shellCapacity
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.shellStructurePeriodicTableForced
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.lambShiftLiveVacuumForced
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.fineHyperfineStructureForced
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.depth
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.hydrogenSpectrumRydbergForced
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.testIii8MolecularSpectraRotationVibrationForced
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.testIii7MolecularBondSharedOrbitForced
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.testIii6ZeemanStarkFieldSplittingForced
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.testIii5SelectionRulesTransitionRatesForced
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.testIii4ShellStructurePeriodicTableForced
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.testIii3LambShiftLiveVacuumForced
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.testIii2FineHyperfineStructureForced
+#print axioms SFT.Applications.Discovery.AtomicCallbacks.testIii1HydrogenSpectrumRydbergForced

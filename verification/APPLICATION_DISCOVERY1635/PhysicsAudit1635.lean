@@ -1,0 +1,25 @@
+import SFT.Applications.Discovery.LatticePrograms
+#print axioms SFT.Applications.Discovery.LatticePrograms.signedIndex
+#print axioms SFT.Applications.Discovery.LatticePrograms.step
+#print axioms SFT.Applications.Discovery.LatticePrograms.total
+#print axioms SFT.Applications.Discovery.LatticePrograms.run
+#print axioms SFT.Applications.Discovery.LatticePrograms.arrivalLoop
+#print axioms SFT.Applications.Discovery.LatticePrograms.firstArrival
+#print axioms SFT.Applications.Discovery.LatticePrograms.testLattice
+#print axioms SFT.Applications.Discovery.LatticePrograms.gridAt
+#print axioms SFT.Applications.Discovery.LatticePrograms.cubeAt
+#print axioms SFT.Applications.Discovery.LatticePrograms.spreadOnce
+#print axioms SFT.Applications.Discovery.LatticePrograms.causalReached
+#print axioms SFT.Applications.Discovery.LatticePrograms.shiftAxis
+#print axioms SFT.Applications.Discovery.LatticePrograms.causalReached3d
+#print axioms SFT.Applications.Discovery.LatticePrograms.testLattice2d
+#print axioms SFT.Applications.Discovery.LatticePrograms.testLattice3d
+#print axioms SFT.Applications.Discovery.LatticePrograms.hadamard
+#print axioms SFT.Applications.Discovery.LatticePrograms.binaryVectors
+#print axioms SFT.Applications.Discovery.LatticePrograms.insertSupport
+#print axioms SFT.Applications.Discovery.LatticePrograms.walshUncertainty
+#print axioms SFT.Applications.Discovery.LatticePrograms.supportProduct
+#print axioms SFT.Applications.Discovery.LatticePrograms.satisfiesUncertainty
+#print axioms SFT.Applications.Discovery.LatticePrograms.measurementForcesFrequencySupport
+#print axioms SFT.Applications.Discovery.LatticePrograms.minUncertaintyProduct
+#print axioms SFT.Applications.Discovery.LatticePrograms.testUncertainty

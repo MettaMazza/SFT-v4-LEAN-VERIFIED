@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-CHEMICAL-ENRICHMENT-001-E1",
+  "claim_id": "SFT-ASTRO-CHEMICAL-ENRICHMENT-001",
+  "frozen_relation": "source-ejecta-medium-generation-carrier__enrichment-history-bounded__nucleosynthesis-transfer-mixing-relation__species-yields-sources-time-mixing-and-losses-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-CHEMICAL-ENRICHMENT-001.json",
+  "source_snapshot_hash": "sha256:f3ed06d7531c92982eb6952b5ea474df965b55219ef9eca4cbff3ba5405c42ca",
+  "target_ids": [
+    "sft-astro-chemical-enrichment-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-chemical-enrichment-001-external-astronomy-evidence",
+      "STSCI-MAST-001",
+      "https://archive.stsci.edu/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-CHEMICAL-ENRICHMENT-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:source-ejecta-medium-generation-carrier__nucleosynthesis-transfer-mixing-relation__species-yields-sources-time-mixing-and-losses-held__enrichment-history-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:source-ejecta-medium-generation-carrier__nucleosynthesis-transfer-mixing-relation__species-yields-sources-time-mixing-and-losses-held__enrichment-history-bounded",
+  "falsification_condition": "Reject if abundance similarity proves unique provenance.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

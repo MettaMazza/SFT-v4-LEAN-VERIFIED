@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-ORBIT-001-E1",
+  "claim_id": "SFT-ASTRO-ORBIT-001",
+  "frozen_relation": "body-primary-state-sequence-carrier__orbit-solution-bounded__bounded-recurrent-motion-relation__frame-epoch-state-elements-perturbations-and-errors-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-ORBIT-001.json",
+  "source_snapshot_hash": "sha256:f1c982e1736b0b55ce824d8125bb62afb0c5362c64b4ac5871f9d8da479a06a9",
+  "target_ids": [
+    "sft-astro-orbit-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-orbit-001-external-astronomy-evidence",
+      "NASA-EXOPLANET-ARCHIVE-001",
+      "https://exoplanetarchive.ipac.caltech.edu/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-ORBIT-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:body-primary-state-sequence-carrier__bounded-recurrent-motion-relation__frame-epoch-state-elements-perturbations-and-errors-held__orbit-solution-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:body-primary-state-sequence-carrier__bounded-recurrent-motion-relation__frame-epoch-state-elements-perturbations-and-errors-held__orbit-solution-bounded",
+  "falsification_condition": "Reject if fitted elements replace observations or an open trajectory is called bound.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

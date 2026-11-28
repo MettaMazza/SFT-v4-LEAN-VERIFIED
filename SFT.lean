@@ -16453,3 +16453,123 @@ import SFT.AstronomyCosmology.StellarEndpointEvidence
 import SFT.AstronomyCosmology.StellarEndpointExperiment
 
 import SFT.AstronomyCosmology.StellarEndpointValidation
+
+import SFT.AstronomyCosmology.AstroPlanetarySystem
+
+import SFT.AstronomyCosmology.AstroPlanetarySystemGrammar
+
+import SFT.AstronomyCosmology.AstroPlanetarySystemEvidence
+
+import SFT.AstronomyCosmology.AstroPlanetarySystemExperiment
+
+import SFT.AstronomyCosmology.AstroPlanetarySystemValidation
+
+import SFT.AstronomyCosmology.AstroOrbit
+
+import SFT.AstronomyCosmology.AstroOrbitGrammar
+
+import SFT.AstronomyCosmology.AstroOrbitEvidence
+
+import SFT.AstronomyCosmology.AstroOrbitExperiment
+
+import SFT.AstronomyCosmology.AstroOrbitValidation
+
+import SFT.AstronomyCosmology.AstroResonanceTide
+
+import SFT.AstronomyCosmology.AstroResonanceTideGrammar
+
+import SFT.AstronomyCosmology.AstroResonanceTideEvidence
+
+import SFT.AstronomyCosmology.AstroResonanceTideExperiment
+
+import SFT.AstronomyCosmology.AstroResonanceTideValidation
+
+import SFT.AstronomyCosmology.AstroPlanet
+
+import SFT.AstronomyCosmology.AstroPlanetGrammar
+
+import SFT.AstronomyCosmology.AstroPlanetEvidence
+
+import SFT.AstronomyCosmology.AstroPlanetExperiment
+
+import SFT.AstronomyCosmology.AstroPlanetValidation
+
+import SFT.AstronomyCosmology.AstroExoplanet
+
+import SFT.AstronomyCosmology.AstroExoplanetGrammar
+
+import SFT.AstronomyCosmology.AstroExoplanetEvidence
+
+import SFT.AstronomyCosmology.AstroExoplanetExperiment
+
+import SFT.AstronomyCosmology.AstroExoplanetValidation
+
+import SFT.AstronomyCosmology.AstroSmallBody
+
+import SFT.AstronomyCosmology.AstroSmallBodyGrammar
+
+import SFT.AstronomyCosmology.AstroSmallBodyEvidence
+
+import SFT.AstronomyCosmology.AstroSmallBodyExperiment
+
+import SFT.AstronomyCosmology.AstroSmallBodyValidation
+
+import SFT.AstronomyCosmology.AstroIsm
+
+import SFT.AstronomyCosmology.AstroIsmGrammar
+
+import SFT.AstronomyCosmology.AstroIsmEvidence
+
+import SFT.AstronomyCosmology.AstroIsmExperiment
+
+import SFT.AstronomyCosmology.AstroIsmValidation
+
+import SFT.AstronomyCosmology.AstroDust
+
+import SFT.AstronomyCosmology.AstroDustGrammar
+
+import SFT.AstronomyCosmology.AstroDustEvidence
+
+import SFT.AstronomyCosmology.AstroDustExperiment
+
+import SFT.AstronomyCosmology.AstroDustValidation
+
+import SFT.AstronomyCosmology.AstroMolecularCloud
+
+import SFT.AstronomyCosmology.AstroMolecularCloudGrammar
+
+import SFT.AstronomyCosmology.AstroMolecularCloudEvidence
+
+import SFT.AstronomyCosmology.AstroMolecularCloudExperiment
+
+import SFT.AstronomyCosmology.AstroMolecularCloudValidation
+
+import SFT.AstronomyCosmology.AstroChemicalEnrichment
+
+import SFT.AstronomyCosmology.AstroChemicalEnrichmentGrammar
+
+import SFT.AstronomyCosmology.AstroChemicalEnrichmentEvidence
+
+import SFT.AstronomyCosmology.AstroChemicalEnrichmentExperiment
+
+import SFT.AstronomyCosmology.AstroChemicalEnrichmentValidation
+
+import SFT.AstronomyCosmology.AstroStarFormationEnvironment
+
+import SFT.AstronomyCosmology.AstroStarFormationEnvironmentGrammar
+
+import SFT.AstronomyCosmology.AstroStarFormationEnvironmentEvidence
+
+import SFT.AstronomyCosmology.AstroStarFormationEnvironmentExperiment
+
+import SFT.AstronomyCosmology.AstroStarFormationEnvironmentValidation
+
+import SFT.AstronomyCosmology.AstroFeedback
+
+import SFT.AstronomyCosmology.AstroFeedbackGrammar
+
+import SFT.AstronomyCosmology.AstroFeedbackEvidence
+
+import SFT.AstronomyCosmology.AstroFeedbackExperiment
+
+import SFT.AstronomyCosmology.AstroFeedbackValidation

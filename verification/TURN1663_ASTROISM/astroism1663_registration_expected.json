@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-ISM-001-E1",
+  "claim_id": "SFT-ASTRO-ISM-001",
+  "frozen_relation": "multiphase-gas-dust-field-carrier__ism-observation-bounded__phase-and-transfer-network__location-phase-species-field-scale-and-time-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-ISM-001.json",
+  "source_snapshot_hash": "sha256:6b63052a075426a15c955b101d4436e6e456afcd3cbfeb6f83940694e736eeee",
+  "target_ids": [
+    "sft-astro-ism-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-ism-001-external-astronomy-evidence",
+      "STSCI-MAST-001",
+      "https://archive.stsci.edu/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-ISM-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:multiphase-gas-dust-field-carrier__phase-and-transfer-network__location-phase-species-field-scale-and-time-held__ism-observation-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:multiphase-gas-dust-field-carrier__phase-and-transfer-network__location-phase-species-field-scale-and-time-held__ism-observation-bounded",
+  "falsification_condition": "Reject if phases or unseen components are collapsed into one medium.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

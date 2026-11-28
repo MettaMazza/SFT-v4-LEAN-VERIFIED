@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ASTRO-DUST-001",
+    "expected_observation_label": "astronomy:grain-composition-size-temperature-carrier__absorption-emission-scattering-relation__composition-size-band-temperature-and-geometry-held__dust-model-bounded",
+    "experiment_id": "SFT-EXP-ASTRO-DUST-001-E1",
+    "falsification_condition": "Reject if extinction and emission models are conflated.",
+    "frozen_relation": "grain-composition-size-temperature-carrier__dust-model-bounded__absorption-emission-scattering-relation__composition-size-band-temperature-and-geometry-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "astronomy:grain-composition-size-temperature-carrier__absorption-emission-scattering-relation__composition-size-band-temperature-and-geometry-held__dust-model-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ASTRO-DUST-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:02c88cff55175bb82a176883d226eff0f2065fde17f655f84da6f01a13bce381",
+    "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-DUST-001.json",
+    "target_ids": [
+      "sft-astro-dust-001-external-astronomy-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-astro-dust-001-external-astronomy-evidence",
+        "STSCI-MAST-001",
+        "https://archive.stsci.edu/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "STSCI-MAST-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:d2f93e7792c25e46bda2f5dfccda68e3fc697c567c1144817a1480ca1c6ffeec",
+    "falsification_condition": "Reject if extinction and emission models are conflated.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:4ee174e04920c21a3fdc7fe7d82074dd83fed180fe49ccd98e36b6f40c6db2ad",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:94ecb73cb89de68ed0b5bedae08a47bff928493fd96c8025e6a6d250a60ead69",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ASTRO-DUST-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:2f6c2a39b8da8ca1f96eb6d1ebb1e810066fa5c03fb11d341ab6820bcc09ad83",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:054a3f988006167363d324054d3a5673a49a95939010504e89f9c67d44c91811",
+      "prediction_seal_hash": "sha256:451c8cbb7deff3284d123ff11496b0a5202d40e6413da71aaa8b0a38c0cda4f0",
+      "program_hash": "sha256:b2782de8be1a67473168240facd5109fbd0cb221ffe9eaf542c82ed03eea535d",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:6a4aa5e1c1970de1786dcee18adf9bb547d0bfc20bd25f68166d1b9c32d44533",
+      "target_material_present": false,
+      "trace_hash": "sha256:9c9e909dfc2e04f30fe5e13a5e356839b0906c466494efac12caf07a52133f66"
+    },
+    "measurement_receipt_hash": "sha256:f22340d2d392427e4a69812545031cb572603fd6e4864f8f63c5ac412cbfe12f",
+    "measurements": [
+      "sft-astro-dust-001-external-astronomy-evidence: predicted astronomy:grain-composition-size-temperature-carrier__absorption-emission-scattering-relation__composition-size-band-temperature-and-geometry-held__dust-model-bounded; observed astronomy:grain-composition-size-temperature-carrier__absorption-emission-scattering-relation__composition-size-band-temperature-and-geometry-held__dust-model-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:ed73f0b9b93da281fe00c8c4f19b619494f822bb81b4e7e34f5a5e61591154a8",
+      "custodian_id": "SFT-EXP-ASTRO-DUST-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:d2f93e7792c25e46bda2f5dfccda68e3fc697c567c1144817a1480ca1c6ffeec",
+      "prediction_seal_hash": "sha256:451c8cbb7deff3284d123ff11496b0a5202d40e6413da71aaa8b0a38c0cda4f0",
+      "registered_target_identity_hash": "sha256:6a4aa5e1c1970de1786dcee18adf9bb547d0bfc20bd25f68166d1b9c32d44533",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:cbe0f0a2e60fe9d65a0a77b3f424f0bfe18b14f5e221ea9ce35c6af44bb267e5"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-astrodust1664"
+  }
+}

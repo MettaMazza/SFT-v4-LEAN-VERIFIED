@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-FEEDBACK-001-E1",
+  "claim_id": "SFT-ASTRO-FEEDBACK-001",
+  "frozen_relation": "star-output-medium-response-carrier__feedback-domain-bounded__radiation-wind-ejecta-transfer-relation__source-energy-momentum-species-geometry-and-time-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-FEEDBACK-001.json",
+  "source_snapshot_hash": "sha256:ca9ee5bc8a156e23a955a3c2e2371f1b6a79e3de45d5b116c6a34c60e0b4554b",
+  "target_ids": [
+    "sft-astro-feedback-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-feedback-001-external-astronomy-evidence",
+      "STSCI-MAST-001",
+      "https://archive.stsci.edu/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-FEEDBACK-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:star-output-medium-response-carrier__radiation-wind-ejecta-transfer-relation__source-energy-momentum-species-geometry-and-time-held__feedback-domain-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:star-output-medium-response-carrier__radiation-wind-ejecta-transfer-relation__source-energy-momentum-species-geometry-and-time-held__feedback-domain-bounded",
+  "falsification_condition": "Reject if correlation alone establishes direction or conserved transfer.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

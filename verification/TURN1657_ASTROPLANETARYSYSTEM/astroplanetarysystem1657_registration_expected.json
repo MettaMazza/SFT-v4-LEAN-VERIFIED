@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-PLANETARY-SYSTEM-001-E1",
+  "claim_id": "SFT-ASTRO-PLANETARY-SYSTEM-001",
+  "frozen_relation": "host-orbiting-body-joint-carrier__system-detection-bounded__bound-orbit-and-interaction-relation__host-bodies-orbits-masses-epochs-and-errors-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-PLANETARY-SYSTEM-001.json",
+  "source_snapshot_hash": "sha256:b64d502e9067567461cc4db4511025f27d10210bdc4642aef78021961f8d94d8",
+  "target_ids": [
+    "sft-astro-planetary-system-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-planetary-system-001-external-astronomy-evidence",
+      "NASA-EXOPLANET-ARCHIVE-001",
+      "https://exoplanetarchive.ipac.caltech.edu/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-PLANETARY-SYSTEM-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:host-orbiting-body-joint-carrier__bound-orbit-and-interaction-relation__host-bodies-orbits-masses-epochs-and-errors-held__system-detection-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:host-orbiting-body-joint-carrier__bound-orbit-and-interaction-relation__host-bodies-orbits-masses-epochs-and-errors-held__system-detection-bounded",
+  "falsification_condition": "Reject if candidates or unseen completeness are treated as confirmed bodies.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

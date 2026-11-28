@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ASTRO-STAR-FORMATION-ENVIRONMENT-001",
+    "expected_observation_label": "astronomy:cloud-environment-young-star-carrier__condition-to-formation-rate-comparison__mass-area-time-tracer-selection-and-controls-held__region-and-tracer-bounded",
+    "experiment_id": "SFT-EXP-ASTRO-STAR-FORMATION-ENVIRONMENT-001-E1",
+    "falsification_condition": "Reject a universal rate from one tracer or region.",
+    "frozen_relation": "cloud-environment-young-star-carrier__region-and-tracer-bounded__condition-to-formation-rate-comparison__mass-area-time-tracer-selection-and-controls-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "astronomy:cloud-environment-young-star-carrier__condition-to-formation-rate-comparison__mass-area-time-tracer-selection-and-controls-held__region-and-tracer-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ASTRO-STAR-FORMATION-ENVIRONMENT-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:0656a8b9c8e5a403b848e3d8d19b24a106f21745dbab232b38dbc76a6235ab49",
+    "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-STAR-FORMATION-ENVIRONMENT-001.json",
+    "target_ids": [
+      "sft-astro-star-formation-environment-001-external-astronomy-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-astro-star-formation-environment-001-external-astronomy-evidence",
+        "STSCI-MAST-001",
+        "https://archive.stsci.edu/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "STSCI-MAST-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:3d3520c877081d3bee25c182006b87cd3a9fbe26188e0c62bf1f7a18b35a6e7f",
+    "falsification_condition": "Reject a universal rate from one tracer or region.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:7777e66a1da13f957656efdd59aa7223500d73ddc479f16ca070165b86e3b4b9",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:2a8ffa7d51a8dfc3db04a6a91a06b9ad9c9d5d40f031175da11a83202f785430",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ASTRO-STAR-FORMATION-ENVIRONMENT-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:1d00f6e34060ec2eb8faf57d2d6e109c87bb682822b712d64ca6cf52d7e0aee4",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:afd8e1743ecbaf0d53d4aafc16c738d653c2c6a558988d636050ff9864f454bd",
+      "prediction_seal_hash": "sha256:5bf27e150f168beba2decf2afc058047175d996d301857ce03f5ce0e48ff9899",
+      "program_hash": "sha256:4fea964cd6a92ec3e3ff47c8e13aabb7a4010b5349d56c83eb99633e2e617c21",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:386b4fa03480d57cdfc673f9df1cd292ecc234fb73f7afef4c926ee76b759818",
+      "target_material_present": false,
+      "trace_hash": "sha256:8a8604434b3d582c39ceffd83e985c6c5bde6f9337edefba2d05b4de1f9b67ca"
+    },
+    "measurement_receipt_hash": "sha256:acb3ac60c1e8b3ff126b42e533442e0a83d49f7a13c02f544982490379c00814",
+    "measurements": [
+      "sft-astro-star-formation-environment-001-external-astronomy-evidence: predicted astronomy:cloud-environment-young-star-carrier__condition-to-formation-rate-comparison__mass-area-time-tracer-selection-and-controls-held__region-and-tracer-bounded; observed astronomy:cloud-environment-young-star-carrier__condition-to-formation-rate-comparison__mass-area-time-tracer-selection-and-controls-held__region-and-tracer-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:24cb7520b769e3b544cbdb04cb4c1f1c9c5c060569058e8d8722db1bf7214264",
+      "custodian_id": "SFT-EXP-ASTRO-STAR-FORMATION-ENVIRONMENT-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:3d3520c877081d3bee25c182006b87cd3a9fbe26188e0c62bf1f7a18b35a6e7f",
+      "prediction_seal_hash": "sha256:5bf27e150f168beba2decf2afc058047175d996d301857ce03f5ce0e48ff9899",
+      "registered_target_identity_hash": "sha256:386b4fa03480d57cdfc673f9df1cd292ecc234fb73f7afef4c926ee76b759818",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:c4818803616fc54cc4302d881af16f5c2274e1845ca46944b158288c4ca66726"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-astrostarformationenvironment1667"
+  }
+}

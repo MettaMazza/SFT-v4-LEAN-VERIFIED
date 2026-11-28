@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-PLANET-001-E1",
+  "claim_id": "SFT-ASTRO-PLANET-001",
+  "frozen_relation": "body-orbit-mass-shape-context-carrier__classification-version-bounded__feature-and-dynamical-class-relation__host-orbit-mass-radius-composition-and-method-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-PLANET-001.json",
+  "source_snapshot_hash": "sha256:a7fddaf735c109324bb0926f7c8ba48fb2079254b8c603ed0064cd393241a972",
+  "target_ids": [
+    "sft-astro-planet-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-planet-001-external-astronomy-evidence",
+      "NASA-EXOPLANET-ARCHIVE-001",
+      "https://exoplanetarchive.ipac.caltech.edu/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-PLANET-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:body-orbit-mass-shape-context-carrier__feature-and-dynamical-class-relation__host-orbit-mass-radius-composition-and-method-held__classification-version-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:body-orbit-mass-shape-context-carrier__feature-and-dynamical-class-relation__host-orbit-mass-radius-composition-and-method-held__classification-version-bounded",
+  "falsification_condition": "Reject if taxonomy supplies a physical law or uncertain mass is hidden.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-EXOPLANET-001-E1",
+  "claim_id": "SFT-ASTRO-EXOPLANET-001",
+  "frozen_relation": "host-signal-planet-candidate-carrier__detection-method-bounded__transit-radial-imaging-or-timing-inference__method-selection-host-activity-period-and-errors-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-EXOPLANET-001.json",
+  "source_snapshot_hash": "sha256:4e1fe493d85d0e354e8d0a3664a4728e031891fe86d7e4fba6a49e2782ce97d3",
+  "target_ids": [
+    "sft-astro-exoplanet-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-exoplanet-001-external-astronomy-evidence",
+      "NASA-EXOPLANET-ARCHIVE-001",
+      "https://exoplanetarchive.ipac.caltech.edu/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-EXOPLANET-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:host-signal-planet-candidate-carrier__transit-radial-imaging-or-timing-inference__method-selection-host-activity-period-and-errors-held__detection-method-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:host-signal-planet-candidate-carrier__transit-radial-imaging-or-timing-inference__method-selection-host-activity-period-and-errors-held__detection-method-bounded",
+  "falsification_condition": "Reject if an instrumental or stellar signal is silently promoted to a planet.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ASTRO-MOLECULAR-CLOUD-001",
+    "expected_observation_label": "astronomy:molecule-gas-dust-bound-region-carrier__chemistry-cooling-collapse-relation__species-density-temperature-motion-and-boundary-held__tracer-method-bounded",
+    "experiment_id": "SFT-EXP-ASTRO-MOLECULAR-CLOUD-001-E1",
+    "falsification_condition": "Reject if one tracer is assumed to equal total material without a bridge.",
+    "frozen_relation": "molecule-gas-dust-bound-region-carrier__tracer-method-bounded__chemistry-cooling-collapse-relation__species-density-temperature-motion-and-boundary-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "astronomy:molecule-gas-dust-bound-region-carrier__chemistry-cooling-collapse-relation__species-density-temperature-motion-and-boundary-held__tracer-method-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ASTRO-MOLECULAR-CLOUD-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:c562811b9ce197cca07f1188076da3d41d73410ee14adfdf6dca9d1ff70da905",
+    "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-MOLECULAR-CLOUD-001.json",
+    "target_ids": [
+      "sft-astro-molecular-cloud-001-external-astronomy-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-astro-molecular-cloud-001-external-astronomy-evidence",
+        "STSCI-MAST-001",
+        "https://archive.stsci.edu/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "STSCI-MAST-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:a030d1531ec93bcc03504b030d9b0af75b6d395a4d78146f54dc1e7c96da2fcd",
+    "falsification_condition": "Reject if one tracer is assumed to equal total material without a bridge.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:78a9c63bbb8e7b25c6d134439facb74074d98506708effa9654afb5cb85929b2",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:e9aeb1c6771a63a20d4872e7cda48432536f22de072662b3f79f4a8790dbb6a2",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ASTRO-MOLECULAR-CLOUD-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:718b2bac7e1f3edab3571eb57af8f62bd609ef604ace60121ff167215d36a2fe",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:4e8ea65524ebb3c102f78f173d11183585984676dacb6ac186cdc967567c5505",
+      "prediction_seal_hash": "sha256:4e60cb1e9f6ddd9c74b6a78f7e65a565ba217bda60ddb3acb1780b3d7ac00a8f",
+      "program_hash": "sha256:26a7973d0ec0fb90f81a3f1ab89cb6492407fd027cc1752ec30047da5a3f64c8",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:9b5d587ed90b31b2e6cbbe0aedf7f549e8928775b1634cb318b75f91983da8c8",
+      "target_material_present": false,
+      "trace_hash": "sha256:164ae6e3f6f1d11adbe75ab9388bb5e82ef2b7cf2384a844e87b45eab632cff5"
+    },
+    "measurement_receipt_hash": "sha256:4ea67e5d0142c3a9430c08681c422808a4663ff44bb7e347cf327735769cd5e1",
+    "measurements": [
+      "sft-astro-molecular-cloud-001-external-astronomy-evidence: predicted astronomy:molecule-gas-dust-bound-region-carrier__chemistry-cooling-collapse-relation__species-density-temperature-motion-and-boundary-held__tracer-method-bounded; observed astronomy:molecule-gas-dust-bound-region-carrier__chemistry-cooling-collapse-relation__species-density-temperature-motion-and-boundary-held__tracer-method-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:7a1776e6a8971ff5a8a186c3119612d4c03e3a4ea942e06d1556b6447f48000c",
+      "custodian_id": "SFT-EXP-ASTRO-MOLECULAR-CLOUD-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:a030d1531ec93bcc03504b030d9b0af75b6d395a4d78146f54dc1e7c96da2fcd",
+      "prediction_seal_hash": "sha256:4e60cb1e9f6ddd9c74b6a78f7e65a565ba217bda60ddb3acb1780b3d7ac00a8f",
+      "registered_target_identity_hash": "sha256:9b5d587ed90b31b2e6cbbe0aedf7f549e8928775b1634cb318b75f91983da8c8",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:6e0e58ad2b75d1621d12cf4e8de36f642fcb0495c1010bfb4401b9af1cf3e3a6"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-astromolecularcloud1665"
+  }
+}

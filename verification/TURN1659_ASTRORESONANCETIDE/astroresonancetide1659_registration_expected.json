@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-RESONANCE-TIDE-001-E1",
+  "claim_id": "SFT-ASTRO-RESONANCE-TIDE-001",
+  "frozen_relation": "coupled-orbit-spin-carrier__resonance-baseline-bounded__integer-recurrence-and-dissipation-relation__periods-phases-bodies-history-and-errors-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-RESONANCE-TIDE-001.json",
+  "source_snapshot_hash": "sha256:b383cf84128cf46255bc17bf87395c12a5ae748ee529cdef779bff4689e75eb7",
+  "target_ids": [
+    "sft-astro-resonance-tide-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-resonance-tide-001-external-astronomy-evidence",
+      "NASA-EXOPLANET-ARCHIVE-001",
+      "https://exoplanetarchive.ipac.caltech.edu/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-RESONANCE-TIDE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:coupled-orbit-spin-carrier__integer-recurrence-and-dissipation-relation__periods-phases-bodies-history-and-errors-held__resonance-baseline-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:coupled-orbit-spin-carrier__integer-recurrence-and-dissipation-relation__periods-phases-bodies-history-and-errors-held__resonance-baseline-bounded",
+  "falsification_condition": "Reject a near ratio without phase recurrence or a lock without history.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

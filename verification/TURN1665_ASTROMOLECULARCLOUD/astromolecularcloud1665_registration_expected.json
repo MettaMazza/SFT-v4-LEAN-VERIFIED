@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-MOLECULAR-CLOUD-001-E1",
+  "claim_id": "SFT-ASTRO-MOLECULAR-CLOUD-001",
+  "frozen_relation": "molecule-gas-dust-bound-region-carrier__tracer-method-bounded__chemistry-cooling-collapse-relation__species-density-temperature-motion-and-boundary-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-MOLECULAR-CLOUD-001.json",
+  "source_snapshot_hash": "sha256:c562811b9ce197cca07f1188076da3d41d73410ee14adfdf6dca9d1ff70da905",
+  "target_ids": [
+    "sft-astro-molecular-cloud-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-molecular-cloud-001-external-astronomy-evidence",
+      "STSCI-MAST-001",
+      "https://archive.stsci.edu/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-MOLECULAR-CLOUD-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:molecule-gas-dust-bound-region-carrier__chemistry-cooling-collapse-relation__species-density-temperature-motion-and-boundary-held__tracer-method-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:molecule-gas-dust-bound-region-carrier__chemistry-cooling-collapse-relation__species-density-temperature-motion-and-boundary-held__tracer-method-bounded",
+  "falsification_condition": "Reject if one tracer is assumed to equal total material without a bridge.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

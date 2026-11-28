@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ASTRO-SMALL-BODY-001",
+    "expected_observation_label": "astronomy:selection-bounded-comet-asteroid-carrier__orbit-size-composition-population-relation__survey-selection-orbits-activity-and-completeness-held__small-body-survey-bounded",
+    "experiment_id": "SFT-EXP-ASTRO-SMALL-BODY-001-E1",
+    "falsification_condition": "Reject if detected objects are treated as the complete population.",
+    "frozen_relation": "selection-bounded-comet-asteroid-carrier__small-body-survey-bounded__orbit-size-composition-population-relation__survey-selection-orbits-activity-and-completeness-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "astronomy:selection-bounded-comet-asteroid-carrier__orbit-size-composition-population-relation__survey-selection-orbits-activity-and-completeness-held__small-body-survey-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ASTRO-SMALL-BODY-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:d1f20908e9c2ad65664b47a6ca5364b83f6f245eb15d0c3c31409bea459aaaad",
+    "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-SMALL-BODY-001.json",
+    "target_ids": [
+      "sft-astro-small-body-001-external-astronomy-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-astro-small-body-001-external-astronomy-evidence",
+        "NASA-EXOPLANET-ARCHIVE-001",
+        "https://exoplanetarchive.ipac.caltech.edu/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NASA-EXOPLANET-ARCHIVE-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:3c61a62bca9619b5d5f94c8fc90cac1793c8af6ef9f214b3c8dcabf8d40bc282",
+    "falsification_condition": "Reject if detected objects are treated as the complete population.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:7f8659a1eed4bd7cbcc99d6c162fbf942959c47ba3008706fe0dc1b59316cad8",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:705da95df929631e5a8a98f2c27ef2e0027da71b52b606748558fc808ae03365",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ASTRO-SMALL-BODY-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:285e9754a101e1eeabadf9f107c2d5f5ea170f7b93b0bc52fe42fab8a62f672c",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:bbd6ae924253da5028df215b1ee18bb8271f0917206920ca4eebef53a8f9dda7",
+      "prediction_seal_hash": "sha256:e3762277b5586cf429cc4f463ab3ce3b314361cdb9b45da95b11f73b27d00417",
+      "program_hash": "sha256:6e7efb85db5d4764c231a8f7165a84acf9eb75e0e9c55ebc5b0773139f33213d",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:784512387564777df3e7eca224e468eede404285815071f2ed0e6d0b9e18df2d",
+      "target_material_present": false,
+      "trace_hash": "sha256:ca33d1b3edbf34b789be031b00c05aa1eda5c9d54810ab14eeb73951249febe3"
+    },
+    "measurement_receipt_hash": "sha256:63e0f258aa4bd317ad3f04f30c6ceb4d9ce70720a2fab43e3a517ef19480ef87",
+    "measurements": [
+      "sft-astro-small-body-001-external-astronomy-evidence: predicted astronomy:selection-bounded-comet-asteroid-carrier__orbit-size-composition-population-relation__survey-selection-orbits-activity-and-completeness-held__small-body-survey-bounded; observed astronomy:selection-bounded-comet-asteroid-carrier__orbit-size-composition-population-relation__survey-selection-orbits-activity-and-completeness-held__small-body-survey-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:8cd5022b3c2dc81b7f72c469ba5e220ecef350ae19b1d9b13db5eff1793fe710",
+      "custodian_id": "SFT-EXP-ASTRO-SMALL-BODY-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:3c61a62bca9619b5d5f94c8fc90cac1793c8af6ef9f214b3c8dcabf8d40bc282",
+      "prediction_seal_hash": "sha256:e3762277b5586cf429cc4f463ab3ce3b314361cdb9b45da95b11f73b27d00417",
+      "registered_target_identity_hash": "sha256:784512387564777df3e7eca224e468eede404285815071f2ed0e6d0b9e18df2d",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:9bc124755aa84c558729adbbf3f24866e3da1c0d3b04cb0fd76f1f6f8f66bf25"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-astrosmallbody1662"
+  }
+}

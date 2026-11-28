@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ASTRO-PLANETARY-SYSTEM-001",
+    "expected_observation_label": "astronomy:host-orbiting-body-joint-carrier__bound-orbit-and-interaction-relation__host-bodies-orbits-masses-epochs-and-errors-held__system-detection-bounded",
+    "experiment_id": "SFT-EXP-ASTRO-PLANETARY-SYSTEM-001-E1",
+    "falsification_condition": "Reject if candidates or unseen completeness are treated as confirmed bodies.",
+    "frozen_relation": "host-orbiting-body-joint-carrier__system-detection-bounded__bound-orbit-and-interaction-relation__host-bodies-orbits-masses-epochs-and-errors-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "astronomy:host-orbiting-body-joint-carrier__bound-orbit-and-interaction-relation__host-bodies-orbits-masses-epochs-and-errors-held__system-detection-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ASTRO-PLANETARY-SYSTEM-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:b64d502e9067567461cc4db4511025f27d10210bdc4642aef78021961f8d94d8",
+    "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-PLANETARY-SYSTEM-001.json",
+    "target_ids": [
+      "sft-astro-planetary-system-001-external-astronomy-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-astro-planetary-system-001-external-astronomy-evidence",
+        "NASA-EXOPLANET-ARCHIVE-001",
+        "https://exoplanetarchive.ipac.caltech.edu/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NASA-EXOPLANET-ARCHIVE-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:a3ce0082872daada2cf55a7bf3a695b06357609e8df25d19b8684ee2a151e215",
+    "falsification_condition": "Reject if candidates or unseen completeness are treated as confirmed bodies.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:e52ef1d44b3116a79d19537d0d1dba88381c691bfc65ef35b840bba27f0524dd",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:c47d00a8fed6fa7723191af0e0f6c9abdba2fad6ab43da1e2494103011d1fd15",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ASTRO-PLANETARY-SYSTEM-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:ea31ee4237244bc86579aae2e8c25b12c8a00d94f87eaf430c3bab052bd2b1cc",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:454498aa05d474ea728c208c10d50c18f4333c5ee9dbf34a56232243ea36e9e7",
+      "prediction_seal_hash": "sha256:b40ef79735c2d25dbf62195562404951fa7069c1c9071e566c17b9469123cc8c",
+      "program_hash": "sha256:bec0deb719bac6c06116efca2838fa96b3135bb629bb153cce83db7f813651c0",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:156e31475327f2227037d6686125d942795c2f43f48b42d354e7a64f935237a0",
+      "target_material_present": false,
+      "trace_hash": "sha256:b94be4a60e351f22635a49f82dd3aa6dd17956ed13fdd0b0d92a04fca6be3670"
+    },
+    "measurement_receipt_hash": "sha256:f45eaeece1e9ec63e80722aea995d242303a9ac45cd7f3cc9a6e94580084a5a1",
+    "measurements": [
+      "sft-astro-planetary-system-001-external-astronomy-evidence: predicted astronomy:host-orbiting-body-joint-carrier__bound-orbit-and-interaction-relation__host-bodies-orbits-masses-epochs-and-errors-held__system-detection-bounded; observed astronomy:host-orbiting-body-joint-carrier__bound-orbit-and-interaction-relation__host-bodies-orbits-masses-epochs-and-errors-held__system-detection-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:2d267b87935760641b04029ec523739be6e08db332da823bb4eefe9f29fd3bec",
+      "custodian_id": "SFT-EXP-ASTRO-PLANETARY-SYSTEM-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:a3ce0082872daada2cf55a7bf3a695b06357609e8df25d19b8684ee2a151e215",
+      "prediction_seal_hash": "sha256:b40ef79735c2d25dbf62195562404951fa7069c1c9071e566c17b9469123cc8c",
+      "registered_target_identity_hash": "sha256:156e31475327f2227037d6686125d942795c2f43f48b42d354e7a64f935237a0",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:0c3c8fc7edf48fb1a6f2b3c92334e09a8f9c6337124bd293b57fd88f7af15df5"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-astroplanetarysystem1657"
+  }
+}

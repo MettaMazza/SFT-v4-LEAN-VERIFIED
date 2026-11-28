@@ -1,0 +1,19 @@
+import SFT.Applications.Discovery.MaxDashboard
+#print axioms SFT.Applications.Discovery.MaxDashboard.begins
+#print axioms SFT.Applications.Discovery.MaxDashboard.charAt
+#print axioms SFT.Applications.Discovery.MaxDashboard.digitAt
+#print axioms SFT.Applications.Discovery.MaxDashboard.rangeAt
+#print axioms SFT.Applications.Discovery.MaxDashboard.domain
+#print axioms SFT.Applications.Discovery.MaxDashboard.trimChars
+#print axioms SFT.Applications.Discovery.MaxDashboard.stopCondition
+#print axioms SFT.Applications.Discovery.MaxDashboard.beforeStop
+#print axioms SFT.Applications.Discovery.MaxDashboard.conditionTail
+#print axioms SFT.Applications.Discovery.MaxDashboard.collapseWhitespace
+#print axioms SFT.Applications.Discovery.MaxDashboard.falsification
+#print axioms SFT.Applications.Discovery.MaxDashboard.runClaim
+#print axioms SFT.Applications.Discovery.MaxDashboard.runEstablished
+#print axioms SFT.Applications.Discovery.MaxDashboard.groupResult
+#print axioms SFT.Applications.Discovery.MaxDashboard.grouped
+#print axioms SFT.Applications.Discovery.MaxDashboard.countStatus
+#print axioms SFT.Applications.Discovery.MaxDashboard.predictionsMarkdown
+#print axioms SFT.Applications.Discovery.MaxDashboard.falsificationMarkdown

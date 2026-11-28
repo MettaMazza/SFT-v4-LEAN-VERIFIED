@@ -1,0 +1,274 @@
+PASS default100
+PASS last duplicate wins
+PASS signed negative domain
+PASS source split takesfirstvalue
+PASS unselected invalidlimit ignored
+PASS bad selectedlimit rejected
+PASS all selects eachmode
+PASS positive sign whitespace separators
+PASS invalid separators rejected
+DISCOVERY MAX — maximum computational exploration
+discovery.py hash: c3d5d6b5884c9f74
+engine: ratio.py (exact rationals)
+
+================================================================================
+MODE: DEEP AXIS 1 — orbit resolution sweep m=2..10, d=2..10
+================================================================================
+
+  m= 10: 405 expressions checked so far (0.0s)
+
+  RESULTS (405 expressions, 0.0s):
+    RETURNS_ONE         129 of 405
+    FIXED                88 of 405
+    CYCLE               188 of 405
+    UNRESOLVED            0 of 405
+    Longest cycle found: 6
+
+  VERDICT: Every expression resolves. No runaway. The fold is total.
+
+================================================================================
+MODE: SECTOR SCAN — prime sectors [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]
+================================================================================
+
+  p= 2:   0 standing modes   coupling=1/2  shortfall=1/2  cumul=1/2  ✓ IN LADDER  half-One shared: False
+  p= 3:   1 standing modes   coupling=2/3  shortfall=1/3  cumul=5/6  ✓ IN LADDER  half-One shared: True
+  p= 5:   3 standing modes   coupling=4/5  shortfall=1/5  cumul=31/30  ✓ IN LADDER  half-One shared: True
+  p= 7:   5 standing modes   coupling=6/7  shortfall=1/7  cumul=247/210  ✓ IN LADDER  half-One shared: True
+  p=11:   9 standing modes   coupling=10/11  shortfall=1/11  cumul=2927/2310  beyond B-6N  half-One shared: True
+  p=13:  11 standing modes   coupling=12/13  shortfall=1/13  cumul=40361/30030  beyond B-6N  half-One shared: True
+  p=17:  15 standing modes   coupling=16/17  shortfall=1/17  cumul=716167/510510  beyond B-6N  half-One shared: True
+  p=19:  17 standing modes   coupling=18/19  shortfall=1/19  cumul=14117683/9699690  beyond B-6N  half-One shared: True
+  p=23:  21 standing modes   coupling=22/23  shortfall=1/23  cumul=334406399/223092870  beyond B-6N  half-One shared: True
+  p=29:  27 standing modes   coupling=28/29  shortfall=1/29  cumul=9920878441/6469693230  beyond B-6N  half-One shared: True
+  p=31:  29 standing modes   coupling=30/31  shortfall=1/31  cumul=314016924901/200560490130  beyond B-6N  half-One shared: True
+  p=37:  35 standing modes   coupling=36/37  shortfall=1/37  cumul=11819186711467/7420738134810  beyond B-6N  half-One shared: True
+  p=41:  39 standing modes   coupling=40/41  shortfall=1/41  cumul=492007393304957/304250263527210  beyond B-6N  half-One shared: True
+  p=43:  41 standing modes   coupling=42/43  shortfall=1/43  cumul=21460568175640361/13082761331670030  beyond B-6N  half-One shared: True
+  p=47:  45 standing modes   coupling=46/47  shortfall=1/47  cumul=1021729465586766997/614889782588491410  beyond B-6N  half-One shared: True
+
+  B-6N BOUND VERIFICATION:
+    Ladder primes: [2, 3, 5, 7]
+    Total shortfall: 247/210 = 247/210
+    Ladder span: 210
+    Shortfall is 247/210: True
+    Span is 210: True
+    Time: 0.0s
+  -> written to reports/sector_scan.md
+
+================================================================================
+MODE: CROSS-SECTOR IDENTITY MINING — primes [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31]
+================================================================================
+
+  SHARED STANDING MODES (cross-sector identities):
+
+    p=3 ∩ p=5: 1 shared modes: 1/2
+    p=3 ∩ p=7: 1 shared modes: 1/2
+    p=3 ∩ p=11: 1 shared modes: 1/2
+    p=3 ∩ p=13: 1 shared modes: 1/2
+    p=3 ∩ p=17: 1 shared modes: 1/2
+    p=3 ∩ p=19: 1 shared modes: 1/2
+    p=3 ∩ p=23: 1 shared modes: 1/2
+    p=3 ∩ p=29: 1 shared modes: 1/2
+    p=3 ∩ p=31: 1 shared modes: 1/2
+    p=5 ∩ p=7: 1 shared modes: 1/2
+    p=5 ∩ p=11: 1 shared modes: 1/2
+    p=5 ∩ p=13: 3 shared modes: 1/4, 1/2, 3/4
+    p=5 ∩ p=17: 3 shared modes: 1/4, 1/2, 3/4
+    p=5 ∩ p=19: 1 shared modes: 1/2
+    p=5 ∩ p=23: 1 shared modes: 1/2
+    p=5 ∩ p=29: 3 shared modes: 1/4, 1/2, 3/4
+    p=5 ∩ p=31: 1 shared modes: 1/2
+    p=7 ∩ p=11: 1 shared modes: 1/2
+    p=7 ∩ p=13: 5 shared modes: 1/6, 1/3, 1/2, 2/3, 5/6
+    p=7 ∩ p=17: 1 shared modes: 1/2
+    p=7 ∩ p=19: 5 shared modes: 1/6, 1/3, 1/2, 2/3, 5/6
+    p=7 ∩ p=23: 1 shared modes: 1/2
+    p=7 ∩ p=29: 1 shared modes: 1/2
+    p=7 ∩ p=31: 5 shared modes: 1/6, 1/3, 1/2, 2/3, 5/6
+    p=11 ∩ p=13: 1 shared modes: 1/2
+    p=11 ∩ p=17: 1 shared modes: 1/2
+    p=11 ∩ p=19: 1 shared modes: 1/2
+    p=11 ∩ p=23: 1 shared modes: 1/2
+    p=11 ∩ p=29: 1 shared modes: 1/2
+    p=11 ∩ p=31: 9 shared modes: 1/10, 1/5, 3/10, 2/5, 1/2, 3/5, 7/10, 4/5, 9/10
+    p=13 ∩ p=17: 3 shared modes: 1/4, 1/2, 3/4
+    p=13 ∩ p=19: 5 shared modes: 1/6, 1/3, 1/2, 2/3, 5/6
+    p=13 ∩ p=23: 1 shared modes: 1/2
+    p=13 ∩ p=29: 3 shared modes: 1/4, 1/2, 3/4
+    p=13 ∩ p=31: 5 shared modes: 1/6, 1/3, 1/2, 2/3, 5/6
+    p=17 ∩ p=19: 1 shared modes: 1/2
+    p=17 ∩ p=23: 1 shared modes: 1/2
+    p=17 ∩ p=29: 3 shared modes: 1/4, 1/2, 3/4
+    p=17 ∩ p=31: 1 shared modes: 1/2
+    p=19 ∩ p=23: 1 shared modes: 1/2
+    p=19 ∩ p=29: 1 shared modes: 1/2
+    p=19 ∩ p=31: 5 shared modes: 1/6, 1/3, 1/2, 2/3, 5/6
+    p=23 ∩ p=29: 1 shared modes: 1/2
+    p=23 ∩ p=31: 1 shared modes: 1/2
+    p=29 ∩ p=31: 1 shared modes: 1/2
+
+    UNIVERSAL (shared by ALL odd primes [3, 5, 7, 11, 13, 17, 19, 23, 29, 31]):
+      1/2 (the half-One: True)
+
+  ORBIT-LENGTH COINCIDENCES (binary orbit of 1/p):
+
+    p= 2: orbit_len(1/2 under 2-fold) = 1
+    p= 3: orbit_len(1/3 under 2-fold) = 2
+    p= 5: orbit_len(1/5 under 2-fold) = 4
+    p= 7: orbit_len(1/7 under 2-fold) = 3
+    p=11: orbit_len(1/11 under 2-fold) = 10
+    p=13: orbit_len(1/13 under 2-fold) = 12
+    p=17: orbit_len(1/17 under 2-fold) = 8
+    p=19: orbit_len(1/19 under 2-fold) = 18
+    p=23: orbit_len(1/23 under 2-fold) = 11
+    p=29: orbit_len(1/29 under 2-fold) = 28
+    p=31: orbit_len(1/31 under 2-fold) = 5
+
+  Identities found: 45
+  Time: 0.0s
+  -> written to reports/cross_identities.md
+
+================================================================================
+MODE: ORBIT CENSUS — all rationals j/d with d ≤ 20
+================================================================================
+
+  d=  20: 190 rationals checked (0.0s)
+
+  RESULTS (190 rationals, denom ≤ 20, 0.0s):
+    REACHES_ONE          36 of 190
+    FIXED_POINT           0 of 190
+    PERIODIC            154 of 190
+    UNRESOLVED            0 of 190
+    Max period: 18
+    Max transient: 4
+
+  VERDICT: Every rational resolves under the binary fold. Complete.
+  -> written to reports/orbit_census.csv (190 rows)
+
+================================================================================
+MODE: AUTO-EXTEND — T1-T12 proof system on unaccounted groups
+================================================================================
+
+  Closed set: 270 members
+  Unclaimed: 247
+  Unanchored groups: 20
+
+  grp size sector  T1  T2  T3  T4  T5  T6  T7  T8  T9 T10 T11 T12 pairs  PROVES
+    1   28     30   Y   Y   Y   Y   Y   Y   Y   Y   Y   Y   n   n    14       Y
+    2   18     28   Y   n   Y   Y   n   n   Y   Y   Y   Y   n   n     9       n
+    3   11     24   Y   Y   Y   Y   n   n   Y   n   Y   Y   n   n     0       Y
+    4   10     12   Y   Y   Y   Y   Y   n   Y   Y   Y   Y   n   n     5       Y
+    5    8     18   Y   Y   Y   Y   n   n   Y   Y   Y   Y   n   n     4       Y
+    6    6     22   Y   n   Y   Y   n   n   Y   n   Y   Y   n   n     0       n
+    7    6     22   Y   n   Y   Y   n   n   Y   n   Y   Y   n   n     0       n
+    8    4     16   Y   n   Y   Y   n   n   Y   n   Y   Y   n   n     0       n
+    9    4     16   Y   n   Y   Y   n   n   Y   n   Y   Y   n   n     0       n
+   10    1   None   Y   Y   Y   n   -   -   -   Y   -   -   -   -     0       n
+   11    1     23   Y   n   Y   Y   n   n   Y   n   Y   Y   Y   n     0       n
+   12    1     23   Y   n   Y   Y   n   n   Y   n   Y   Y   Y   n     0       n
+   13    1     23   Y   n   Y   Y   n   n   Y   n   Y   Y   Y   n     0       n
+   14    1     23   Y   n   Y   Y   n   n   Y   n   Y   Y   Y   n     0       n
+   15    1     23   Y   n   Y   Y   n   n   Y   n   Y   Y   Y   n     0       n
+   16    1     23   Y   n   Y   Y   n   n   Y   n   Y   Y   Y   n     0       n
+   17    1     23   Y   n   Y   Y   n   n   Y   n   Y   Y   Y   n     0       n
+   18    1     23   Y   n   Y   Y   n   n   Y   n   Y   Y   Y   n     0       n
+   19    1     23   Y   n   Y   Y   n   n   Y   n   Y   Y   Y   n     0       n
+   20    1     23   Y   n   Y   Y   n   n   Y   n   Y   Y   Y   n     0       n
+
+  Groups passing T1-T4 (prove as confining sector structures): 4 of 20
+  Time: 3.7s
+  -> written to reports/auto_extend_report.md
+
+================================================================================
+MODE: RUNNING CURVES — sectors [2, 3, 5, 7], depths 0..12
+================================================================================
+
+  depth        tower         c(m=2)        c(m=3)        c(m=5)        c(m=7)            EM  strong>weak>EM
+      0            1     0.66666667    0.75000000    0.83333333    0.87500000    0.50000000               ✓
+      1            2     0.75000000    0.80000000    0.85714286    0.88888889    0.50000000               ✓
+      2            4     0.83333333    0.85714286    0.88888889    0.90909091    0.50000000               ✓
+      3            8     0.90000000    0.90909091    0.92307692    0.93333333    0.50000000               ✓
+      4           16     0.94444444    0.94736842    0.95238095    0.95652174    0.50000000               ✓
+      5           32     0.97058824    0.97142857    0.97297297    0.97435897    0.50000000               ✓
+      6           64     0.98484848    0.98507463    0.98550725    0.98591549    0.50000000               ✓
+      7          128     0.99230769    0.99236641    0.99248120    0.99259259    0.50000000               ✓
+      8          256     0.99612403    0.99613900    0.99616858    0.99619772    0.50000000               ✓
+      9          512     0.99805447    0.99805825    0.99806576    0.99807322    0.50000000               ✓
+     10         1024     0.99902534    0.99902629    0.99902818    0.99903007    0.50000000               ✓
+
+  -> written to reports/running_curves.csv (13 rows)
+
+  B13 VERIFICATION: strong > weak > EM at every depth 0..12: CONFIRMED
+
+  B14 ON-SHELL TIE (sin²θ_W + M_W²/M_Z² = ONE at every depth):
+    d=1: sin²θ_W=0.25000000  M_W²/M_Z²=0.75000000  sum=1.00000000  = ONE: True
+    d=2: sin²θ_W=0.16666667  M_W²/M_Z²=0.83333333  sum=1.00000000  = ONE: True
+    d=3: sin²θ_W=0.10000000  M_W²/M_Z²=0.90000000  sum=1.00000000  = ONE: True
+    d=4: sin²θ_W=0.05555556  M_W²/M_Z²=0.94444444  sum=1.00000000  = ONE: True
+    d=5: sin²θ_W=0.02941176  M_W²/M_Z²=0.97058824  sum=1.00000000  = ONE: True
+    ... all depths 1..15: CONFIRMED
+  Time: 0.0s
+
+================================================================================
+MODE: UNCLAIMED STRUCTURE CENSUS
+================================================================================
+
+  Closed set:  270
+  Named:       23
+  Unclaimed:   247
+
+  denom count   sector     orbit_type  sample
+  ----- ----- -------- --------------  ------------------------------
+      1     1        ?       standing  1
+      5     3        6   orbit(len=4)  2/5, 3/5, 4/5
+      8     3        9   orbit(len=3)  3/8, 5/8, 7/8
+      9     5       10   orbit(len=6)  2/9, 4/9, 5/9, 7/9, 8/9
+     10     4       11 orbit(len=4001)  1/10, 3/10, 7/10, 9/10
+     11    10       12  orbit(len=10)  1/11, 2/11, 3/11, 4/11, 5/11, 6/11 ... (+4)
+     12     3       13 orbit(len=4001)  5/12, 7/12, 11/12
+     13    11       14  orbit(len=12)  1/13, 2/13, 3/13, 5/13, 6/13, 7/13 ... (+5)
+     14     6       15 orbit(len=4001)  1/14, 3/14, 5/14, 9/14, 11/14, 13/14
+     15     8       16   orbit(len=4)  1/15, 2/15, 4/15, 7/15, 8/15, 11/15 ... (+2)
+     16     8       17   orbit(len=4)  1/16, 3/16, 5/16, 7/16, 9/16, 11/16 ... (+2)
+     17    15       18   orbit(len=8)  2/17, 3/17, 4/17, 5/17, 6/17, 7/17 ... (+9)
+     18     6       19 orbit(len=4001)  1/18, 5/18, 7/18, 11/18, 13/18, 17/18
+     19    17       20  orbit(len=18)  2/19, 3/19, 4/19, 5/19, 6/19, 7/19 ... (+11)
+     20     7       21 orbit(len=4001)  3/20, 7/20, 9/20, 11/20, 13/20, 17/20 ... (+1)
+     21    12       22   orbit(len=6)  1/21, 2/21, 4/21, 5/21, 8/21, 10/21 ... (+6)
+     22    10       23 orbit(len=4001)  1/22, 3/22, 5/22, 7/22, 9/22, 13/22 ... (+4)
+     23    21       24  orbit(len=11)  2/23, 3/23, 4/23, 5/23, 6/23, 7/23 ... (+15)
+     24     8       25 orbit(len=4001)  1/24, 5/24, 7/24, 11/24, 13/24, 17/24 ... (+2)
+     25    19       26  orbit(len=20)  1/25, 2/25, 3/25, 4/25, 6/25, 7/25 ... (+13)
+     26    12       27 orbit(len=4001)  1/26, 3/26, 5/26, 7/26, 9/26, 11/26 ... (+6)
+     27    18       28  orbit(len=18)  1/27, 2/27, 4/27, 5/27, 7/27, 8/27 ... (+12)
+     28    12       29 orbit(len=4001)  1/28, 3/28, 5/28, 9/28, 11/28, 13/28 ... (+6)
+     29    28       30  orbit(len=28)  1/29, 2/29, 3/29, 4/29, 5/29, 6/29 ... (+22)
+
+  SECTOR DISTRIBUTION:
+    sector   6 (     2 x 3) = composite  CLAIMED   : 3 members
+    sector   9 (     3 x 3) = composite  unclaimed : 3 members
+    sector  10 (     2 x 5) = composite  unclaimed : 5 members
+    sector  11 (        11) = PRIME      unclaimed : 4 members
+    sector  12 ( 2 x 2 x 3) = composite  CLAIMED   : 10 members
+    sector  13 (        13) = PRIME      unclaimed : 3 members
+    sector  14 (     2 x 7) = composite  unclaimed : 11 members
+    sector  15 (     3 x 5) = composite  unclaimed : 6 members
+    sector  16 (2 x 2 x 2 x 2) = composite  unclaimed : 8 members
+    sector  17 (        17) = PRIME      unclaimed : 8 members
+    sector  18 ( 2 x 3 x 3) = composite  CLAIMED   : 15 members
+    sector  19 (        19) = PRIME      unclaimed : 6 members
+    sector  20 ( 2 x 2 x 5) = composite  unclaimed : 17 members
+    sector  21 (     3 x 7) = composite  unclaimed : 7 members
+    sector  22 (    2 x 11) = composite  unclaimed : 12 members
+    sector  23 (        23) = PRIME      unclaimed : 10 members
+    sector  24 (2 x 2 x 2 x 3) = composite  CLAIMED   : 21 members
+    sector  25 (     5 x 5) = composite  unclaimed : 8 members
+    sector  26 (    2 x 13) = composite  unclaimed : 19 members
+    sector  27 ( 3 x 3 x 3) = composite  unclaimed : 12 members
+    sector  28 ( 2 x 2 x 7) = composite  unclaimed : 18 members
+    sector  29 (        29) = PRIME      unclaimed : 12 members
+    sector  30 ( 2 x 3 x 5) = composite  CLAIMED   : 28 members
+
+  Time: 3.2s
+  -> written to reports/unclaimed_census.md
+PASS seven original max modes

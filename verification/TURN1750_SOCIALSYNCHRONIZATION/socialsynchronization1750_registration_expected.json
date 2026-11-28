@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-SYNCHRONIZATION-001-E1",
+  "claim_id": "SFT-SOCIAL-SYNCHRONIZATION-001",
+  "frozen_relation": "agents-rhythms-coupling-carrier__synchrony-window-bounded__phase-recurrence-and-coupling-relation__states-times-links-lags-breaks-and-controls-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-SYNCHRONIZATION-001.json",
+  "source_snapshot_hash": "sha256:2d25b49e0349b7798116c4102ddef0caaee166dc8b536e3aa2f50158988af1ab",
+  "target_ids": [
+    "sft-social-synchronization-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-synchronization-001-external-social-evidence",
+      "GSS-NORC-001",
+      "https://gss.norc.org/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-SYNCHRONIZATION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:agents-rhythms-coupling-carrier__phase-recurrence-and-coupling-relation__states-times-links-lags-breaks-and-controls-held__synchrony-window-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:agents-rhythms-coupling-carrier__phase-recurrence-and-coupling-relation__states-times-links-lags-breaks-and-controls-held__synchrony-window-bounded",
+  "falsification_condition": "Reject coincident peaks or shared schedules as endogenous synchronization.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

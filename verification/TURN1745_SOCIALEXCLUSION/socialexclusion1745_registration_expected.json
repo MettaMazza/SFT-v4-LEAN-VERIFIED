@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-EXCLUSION-001-E1",
+  "claim_id": "SFT-SOCIAL-EXCLUSION-001",
+  "frozen_relation": "agent-opportunity-gate-decision-carrier__access-system-bounded__eligibility-access-and-denial-relation__criteria-gatekeeper-process-outcome-appeal-and-hidden-cases-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-EXCLUSION-001.json",
+  "source_snapshot_hash": "sha256:2699a8fb48637335270ad643eb1cdacada656b2a12d6b0d8bd8ce93d64be530a",
+  "target_ids": [
+    "sft-social-exclusion-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-exclusion-001-external-social-evidence",
+      "VDEM-DATA-001",
+      "https://v-dem.net/data/dataset-archive/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-EXCLUSION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:agent-opportunity-gate-decision-carrier__eligibility-access-and-denial-relation__criteria-gatekeeper-process-outcome-appeal-and-hidden-cases-held__access-system-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:agent-opportunity-gate-decision-carrier__eligibility-access-and-denial-relation__criteria-gatekeeper-process-outcome-appeal-and-hidden-cases-held__access-system-bounded",
+  "falsification_condition": "Reject if only successful applicants define access or if absence from a system proves free choice.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

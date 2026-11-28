@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-SOCIAL-CYCLE-001-E1",
+  "claim_id": "SFT-SOCIAL-SOCIAL-CYCLE-001",
+  "frozen_relation": "time-indexed-collective-state-carrier__cycle-series-bounded__recurrence-and-feedback-relation__variables-frame-phases-shocks-breaks-and-time-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-SOCIAL-CYCLE-001.json",
+  "source_snapshot_hash": "sha256:938e2232dd3722bfe2f16ff35ae5704516f213ed11a63122f9d922ee1b600928",
+  "target_ids": [
+    "sft-social-social-cycle-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-social-cycle-001-external-social-evidence",
+      "GSS-NORC-001",
+      "https://gss.norc.org/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-SOCIAL-CYCLE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:time-indexed-collective-state-carrier__recurrence-and-feedback-relation__variables-frame-phases-shocks-breaks-and-time-held__cycle-series-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:time-indexed-collective-state-carrier__recurrence-and-feedback-relation__variables-frame-phases-shocks-breaks-and-time-held__cycle-series-bounded",
+  "falsification_condition": "Reject two peaks or a narrative phase label as a universal periodic law.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

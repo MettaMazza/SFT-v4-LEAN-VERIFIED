@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-TESTIMONY-001-E1",
+  "claim_id": "SFT-SOCIAL-TESTIMONY-001",
+  "frozen_relation": "speaker-claim-audience-evidence-carrier__testimony-event-bounded__testimony-to-belief-opportunity-relation__identity-access-claim-support-conflict-and-reception-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-TESTIMONY-001.json",
+  "source_snapshot_hash": "sha256:1b3c0c917101c20de6f137aa4d9c0bf5e83d419a511828f26ca22e28fa8600b4",
+  "target_ids": [
+    "sft-social-testimony-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-testimony-001-external-social-evidence",
+      "GSS-NORC-001",
+      "https://gss.norc.org/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-TESTIMONY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:speaker-claim-audience-evidence-carrier__testimony-to-belief-opportunity-relation__identity-access-claim-support-conflict-and-reception-held__testimony-event-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:speaker-claim-audience-evidence-carrier__testimony-to-belief-opportunity-relation__identity-access-claim-support-conflict-and-reception-held__testimony-event-bounded",
+  "falsification_condition": "Reject if status alone establishes truth or marginal status establishes falsity.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

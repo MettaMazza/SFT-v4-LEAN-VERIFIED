@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-COOPERATION-001-E1",
+  "claim_id": "SFT-SOCIAL-COOPERATION-001",
+  "frozen_relation": "agents-contributions-joint-benefit-carrier__benefit-and-membership-bounded__contribution-benefit-and-reciprocity-relation__contributions-costs-benefits-alternatives-time-and-defection-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-COOPERATION-001.json",
+  "source_snapshot_hash": "sha256:2088e543c9af1752652484dab8e9168728eebab8d1db14299eade16baa1e9b4c",
+  "target_ids": [
+    "sft-social-cooperation-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-cooperation-001-external-social-evidence",
+      "UCDP-DOWNLOADS-001",
+      "https://ucdp.uu.se/downloads/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-COOPERATION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:agents-contributions-joint-benefit-carrier__contribution-benefit-and-reciprocity-relation__contributions-costs-benefits-alternatives-time-and-defection-held__benefit-and-membership-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:agents-contributions-joint-benefit-carrier__contribution-benefit-and-reciprocity-relation__contributions-costs-benefits-alternatives-time-and-defection-held__benefit-and-membership-bounded",
+  "falsification_condition": "Reject if aggregate gain hides uncompensated loss or coerced contribution.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

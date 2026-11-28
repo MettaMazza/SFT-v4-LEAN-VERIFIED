@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-SOCIAL-MISINFORMATION-001",
+    "expected_observation_label": "social:claim-source-channel-evidence-carrier__claim-to-support-comparison__versions-sources-support-corrections-reach-and-harm-held__claim-and-time-bounded",
+    "experiment_id": "SFT-EXP-SOCIAL-MISINFORMATION-001-E1",
+    "falsification_condition": "Reject if dissent is labelled false by status or if later correction erases prior reach.",
+    "frozen_relation": "claim-source-channel-evidence-carrier__claim-and-time-bounded__claim-to-support-comparison__versions-sources-support-corrections-reach-and-harm-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "social:claim-source-channel-evidence-carrier__claim-to-support-comparison__versions-sources-support-corrections-reach-and-harm-held__claim-and-time-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-SOCIAL-MISINFORMATION-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:b5c38d3473a68fc8ebf5292d20af45a095db1d6358d2846ce17999757cf97cc6",
+    "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-MISINFORMATION-001.json",
+    "target_ids": [
+      "sft-social-misinformation-001-external-social-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-social-misinformation-001-external-social-evidence",
+        "GSS-NORC-001",
+        "https://gss.norc.org/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "GSS-NORC-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:93ec7b189a91fd71f06c2e0d2b532abba3b0049020a64588b67d631cadc93e2e",
+    "falsification_condition": "Reject if dissent is labelled false by status or if later correction erases prior reach.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:13bd1f1011203346bacd80a85dd1e3ddb32a2dec085413e2a502865b8c96b7fe",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:0f3194ad2cd9fe707ba29f8f8aaf4cfc3b66e94df55f46d705194739dc6a9303",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-SOCIAL-MISINFORMATION-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:664f524af6892e5650af690997737dd74aad7cf9039d64894c28ed76453e93ab",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:26a46c9f251f3bf87cef41e6d84068437babb9f508df780d000190745360cad5",
+      "prediction_seal_hash": "sha256:69839838d2f4c6e0731f99a8108044916f0662ce023ee4e7056ba84067a1f159",
+      "program_hash": "sha256:7ea279c534f62b621b2e75f8b931aff7676d0f8fa952664de356130f39b6c151",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:f53a2162abf9fddddead3667f7d7289619062e9efa714de7e978af755bd6faa8",
+      "target_material_present": false,
+      "trace_hash": "sha256:340a60a4f212cf9c006f52cb5fa0337df867c30b5c4db6cf9b19f3ae287ee8a6"
+    },
+    "measurement_receipt_hash": "sha256:737062ecd2b6bab505406afa9b7a9cb1f7a76f16ab615a289236c73eb490411f",
+    "measurements": [
+      "sft-social-misinformation-001-external-social-evidence: predicted social:claim-source-channel-evidence-carrier__claim-to-support-comparison__versions-sources-support-corrections-reach-and-harm-held__claim-and-time-bounded; observed social:claim-source-channel-evidence-carrier__claim-to-support-comparison__versions-sources-support-corrections-reach-and-harm-held__claim-and-time-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:146d2b39163b69608577749591923ae37158117c24f878b387b82726abfe1865",
+      "custodian_id": "SFT-EXP-SOCIAL-MISINFORMATION-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:93ec7b189a91fd71f06c2e0d2b532abba3b0049020a64588b67d631cadc93e2e",
+      "prediction_seal_hash": "sha256:69839838d2f4c6e0731f99a8108044916f0662ce023ee4e7056ba84067a1f159",
+      "registered_target_identity_hash": "sha256:f53a2162abf9fddddead3667f7d7289619062e9efa714de7e978af755bd6faa8",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:5ff607e696076b008e2148fa4cf2cc2942c756dc4f10425b0a825796e1630c4d"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-socialmisinformation1735"
+  }
+}

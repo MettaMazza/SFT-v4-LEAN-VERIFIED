@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-SOCIAL-COLLECTIVE-ACTION-001",
+    "expected_observation_label": "social:agents-contribution-threshold-outcome-carrier__participation-and-threshold-relation__participants-nonparticipants-costs-benefits-time-and-failures-held__action-frame-bounded",
+    "experiment_id": "SFT-EXP-SOCIAL-COLLECTIVE-ACTION-001-E1",
+    "falsification_condition": "Reject if outcome visibility erases nonparticipants or failed attempts.",
+    "frozen_relation": "agents-contribution-threshold-outcome-carrier__action-frame-bounded__participation-and-threshold-relation__participants-nonparticipants-costs-benefits-time-and-failures-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "social:agents-contribution-threshold-outcome-carrier__participation-and-threshold-relation__participants-nonparticipants-costs-benefits-time-and-failures-held__action-frame-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-SOCIAL-COLLECTIVE-ACTION-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:a0d63a59071e6b3ed796c022b655bf6ede0d1651e5be069ba5b9cddad4832d0e",
+    "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-COLLECTIVE-ACTION-001.json",
+    "target_ids": [
+      "sft-social-collective-action-001-external-social-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-social-collective-action-001-external-social-evidence",
+        "UCDP-DOWNLOADS-001",
+        "https://ucdp.uu.se/downloads/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "UCDP-DOWNLOADS-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:6382d84051248ecd90f6d6b55dec1eb4a3713fd2d0c3d9ad669560a20db2a98b",
+    "falsification_condition": "Reject if outcome visibility erases nonparticipants or failed attempts.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:79259f1aa82473d5efcf4f6b96ae75c3d7a8ce45b7eb2f75984a990d36c28ec7",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:0980fc96875c47ff5c0ce0827f9717b9cbb3c31f6c3545f7eba6e56f3ef0f7bc",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-SOCIAL-COLLECTIVE-ACTION-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:4abd1714aae2dd6a936459b868c3b5b1a392197344da742ecbe463802a6df38d",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:6d924007cef25590470f43150f958e697e792a8f47f16b01d58fd66eed0d56d3",
+      "prediction_seal_hash": "sha256:79183c72b71295ddd790e1a1410d60465dcef8b305df5f01bcd948e17c4ed9e1",
+      "program_hash": "sha256:7e2ca823525b2f3fa49d7058581ffb7201541f44be6150db4d28032a07b40a7b",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:6c8cefb47d6f59295fb7810477813789cb962e1dac5d0ba9c4e7ca87219c0afd",
+      "target_material_present": false,
+      "trace_hash": "sha256:7e2d75c82abd613c28b44eca9fd6ca3d08989d2c8917c343d1001cac5ee5007f"
+    },
+    "measurement_receipt_hash": "sha256:d730fb912ed99413ea9e7c2d8aa67e6c0473be495cbf847994739b872bcae180",
+    "measurements": [
+      "sft-social-collective-action-001-external-social-evidence: predicted social:agents-contribution-threshold-outcome-carrier__participation-and-threshold-relation__participants-nonparticipants-costs-benefits-time-and-failures-held__action-frame-bounded; observed social:agents-contribution-threshold-outcome-carrier__participation-and-threshold-relation__participants-nonparticipants-costs-benefits-time-and-failures-held__action-frame-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:427542e24d7da181ed62abbc213fb970a18947fc834fd698bc45c6aa60e87bfa",
+      "custodian_id": "SFT-EXP-SOCIAL-COLLECTIVE-ACTION-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:6382d84051248ecd90f6d6b55dec1eb4a3713fd2d0c3d9ad669560a20db2a98b",
+      "prediction_seal_hash": "sha256:79183c72b71295ddd790e1a1410d60465dcef8b305df5f01bcd948e17c4ed9e1",
+      "registered_target_identity_hash": "sha256:6c8cefb47d6f59295fb7810477813789cb962e1dac5d0ba9c4e7ca87219c0afd",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:de1e3ae9b5b0d779475b9b9b3fbe295ca724d0be86e8e7b38f5cd8755e9ea73d"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-socialcollectiveaction1723"
+  }
+}

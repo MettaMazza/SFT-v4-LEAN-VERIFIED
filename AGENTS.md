@@ -34,3 +34,7 @@ User requires running only recreated Lean4 programs for validation. Read origina
 
 Application handoff amendment — 2026-11-28T21:20:45.669786+00:00
 The author accepts documenting the unresolved exact task361source correspondence and the faithful archived-source Go recreation instead of continuing recovery as a prerequisite. Preserve winning_version_validation_complete=false; do not claim native reproduction of historical2–0. Chess/discovery/protein are complete. On next explicit scientific resume, continue from SFT-ASTRO-PERIOD-TRANSIENT-001 at1146 toward1250;104entries remain. Go search must not displace the scientific goal absent new author direction or new source. Prepare the full mathematical manuscript and review package and pause at1250. See applications/fold_go/RECREATION_STATUS.txt.
+
+
+Queue identity correction — 2026-11-28T22:52:13.740308+00:00
+A waiting launch record is live only when its PID belongs to the actual run_lean_guarded.py controller. PID existence alone is insufficient because macOS reuses PIDs. TURN1756 found a26November waiting record whose PID98778now belonged to an unrelated entry builder; it incorrectly won FIFO and held the real queued launch controllers. Archive only the stale record, preserve the real process, and check the actual controller command before admitting a queue candidate. The24-job/8GiB-per-process/40GiBaggregate/25percentfree-memory limits are unchanged. Evidence: verification/TURN1756_CONTINUATION/queue_pid_reuse1756.json.

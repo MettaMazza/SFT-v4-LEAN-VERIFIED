@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-SOCIAL-NETWORK-001-E1",
+  "claim_id": "SFT-SOCIAL-SOCIAL-NETWORK-001",
+  "frozen_relation": "agents-typed-links-time-carrier__network-construction-bounded__graph-and-interaction-relation__nodes-link-types-direction-weights-time-and-missing-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-SOCIAL-NETWORK-001.json",
+  "source_snapshot_hash": "sha256:faae8889b5630cc70d69ad6f2c0c4324849e9cb73ed5aad40a2ca4db9bb396c1",
+  "target_ids": [
+    "sft-social-social-network-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-social-network-001-external-social-evidence",
+      "GSS-NORC-001",
+      "https://gss.norc.org/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-SOCIAL-NETWORK-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:agents-typed-links-time-carrier__graph-and-interaction-relation__nodes-link-types-direction-weights-time-and-missing-held__network-construction-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:agents-typed-links-time-carrier__graph-and-interaction-relation__nodes-link-types-direction-weights-time-and-missing-held__network-construction-bounded",
+  "falsification_condition": "Reject an abstract edge as a social tie without measurement or infer absent links outside the sample.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

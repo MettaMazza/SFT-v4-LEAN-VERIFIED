@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-POWER-001-E1",
+  "claim_id": "SFT-SOCIAL-POWER-001",
+  "frozen_relation": "actor-target-capability-dependency-carrier__power-domain-bounded__capacity-to-shape-options-relation__actors-resources-options-dependencies-actions-and-resistance-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-POWER-001.json",
+  "source_snapshot_hash": "sha256:11e607aa538d4f13f25cc493cc2200c98a28b34bc9fca560ba1f9f402ec3e2a4",
+  "target_ids": [
+    "sft-social-power-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-power-001-external-social-evidence",
+      "VDEM-DATA-001",
+      "https://v-dem.net/data/dataset-archive/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-POWER-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:actor-target-capability-dependency-carrier__capacity-to-shape-options-relation__actors-resources-options-dependencies-actions-and-resistance-held__power-domain-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:actor-target-capability-dependency-carrier__capacity-to-shape-options-relation__actors-resources-options-dependencies-actions-and-resistance-held__power-domain-bounded",
+  "falsification_condition": "Reject status, wealth or outcome alone as complete power evidence.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

@@ -1,0 +1,57 @@
+{
+  "all_rows_preserved": true,
+  "data_source_ids": [
+    "WORLD-BANK-WDI-001"
+  ],
+  "evaluator_verified_seal": true,
+  "experiment_registration_hash": "sha256:5c912ac58df9999e1127085e72995e6c65e22c4d0a584813bea718c2797f1d87",
+  "falsification_condition": "Reject cross-sectional difference as individual mobility or omit those lost to follow-up.",
+  "isolation_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "attempted_forbidden_operations": [],
+    "certificate_hash": "sha256:ec5465fb41e958ea501ce69566cf5e14cc188c0f60fceda521bf9709aa2ff823",
+    "comparison_code_present": false,
+    "comparison_implementation_identity_hash": "sha256:520e248e29912013aaf660553d0090438be3159f9a215bea450f28a492af4754",
+    "completed": true,
+    "denied_capabilities": [
+      "clock",
+      "dynamic_import",
+      "environment",
+      "filesystem_read",
+      "filesystem_write",
+      "foreign_function",
+      "network",
+      "subprocess"
+    ],
+    "executor_id": "SFT-EXP-SOCIAL-MOBILITY-001-E1-prediction-executor",
+    "host_platform": "Darwin",
+    "input_manifest_hash": "sha256:cce9b69f3d773b62fe55d92b90e9b9147efcb31c5508a521f3d0f012c64318a0",
+    "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+    "output_hash": "sha256:cba76d4e590676f6d296aba49ea79aa7a7959993b835ef70d90c5706f2e10cd1",
+    "prediction_seal_hash": "sha256:8099f3082cb0f555edfa56301c07501226e011942fb4856ce4675bc70e0c284a",
+    "program_hash": "sha256:82ce5d1bb1885d464dad80716b8dd4be2691c6f90db96e28ac4ff7b93b5a0ea7",
+    "python_implementation": "CPython",
+    "registered_target_identity_hash": "sha256:2878f9168f392687a11d7f1c7adcda7855549df43927634a6291543d29016b51",
+    "target_material_present": false,
+    "trace_hash": "sha256:702473eaf1996d21d582dd5052e1c2ea7614e2760032ffc654749cd023d6bbc7"
+  },
+  "measurement_receipt_hash": "sha256:bdd416ecff5eb423852711043cbfc97d7b16b683e94ca28fdb479429916c656b",
+  "measurements": [
+    "sft-social-mobility-001-external-social-evidence: predicted social:agent-origin-destination-time-carrier__state-transition-and-opportunity-relation__cohort-frame-origin-destination-path-attrition-and-time-held__cohort-and-measure-bounded; observed social:agent-origin-destination-time-carrier__state-transition-and-opportunity-relation__cohort-frame-origin-destination-path-attrition-and-time-held__cohort-and-measure-bounded; exact match True",
+    "deliberately tampered unfavorable control rejected"
+  ],
+  "passed": true,
+  "target_custody_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "certificate_hash": "sha256:eeb615c10c1fda34e086ef4b5541a6893de97a92418df3fec262be6a61b26871",
+    "custodian_id": "SFT-EXP-SOCIAL-MOBILITY-001-E1-external-target-custodian",
+    "experiment_registration_hash": "sha256:5c912ac58df9999e1127085e72995e6c65e22c4d0a584813bea718c2797f1d87",
+    "prediction_seal_hash": "sha256:8099f3082cb0f555edfa56301c07501226e011942fb4856ce4675bc70e0c284a",
+    "registered_target_identity_hash": "sha256:2878f9168f392687a11d7f1c7adcda7855549df43927634a6291543d29016b51",
+    "released_after_prediction_seal": true,
+    "target_absent_until_prediction_seal": true,
+    "target_release_manifest_hash": "sha256:79edb0c1a9c9ab7fcff909b2c3041a8ce5e8723a6cbf4b764852f60023c2b877"
+  },
+  "target_opened_after_seal": true,
+  "validated_seal_hash": "native-socialmobility1741"
+}

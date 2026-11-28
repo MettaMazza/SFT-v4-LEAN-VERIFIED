@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-COMPETITION-001-E1",
+  "claim_id": "SFT-SOCIAL-COMPETITION-001",
+  "frozen_relation": "agents-scarce-target-rules-carrier__contest-boundary-declared__rival-claim-and-allocation-relation__participants-resource-rules-opportunities-outcomes-and-exclusion-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-COMPETITION-001.json",
+  "source_snapshot_hash": "sha256:b1f6d7b3710c6f8736f312349e1f8a93f80d21c3a684f89a5ed102f58001c435",
+  "target_ids": [
+    "sft-social-competition-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-competition-001-external-social-evidence",
+      "UCDP-DOWNLOADS-001",
+      "https://ucdp.uu.se/downloads/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-COMPETITION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:agents-scarce-target-rules-carrier__rival-claim-and-allocation-relation__participants-resource-rules-opportunities-outcomes-and-exclusion-held__contest-boundary-declared"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:agents-scarce-target-rules-carrier__rival-claim-and-allocation-relation__participants-resource-rules-opportunities-outcomes-and-exclusion-held__contest-boundary-declared",
+  "falsification_condition": "Reject if unequal access is hidden or all parallel striving is called competition.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

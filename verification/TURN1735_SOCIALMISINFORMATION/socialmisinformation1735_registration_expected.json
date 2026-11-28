@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-MISINFORMATION-001-E1",
+  "claim_id": "SFT-SOCIAL-MISINFORMATION-001",
+  "frozen_relation": "claim-source-channel-evidence-carrier__claim-and-time-bounded__claim-to-support-comparison__versions-sources-support-corrections-reach-and-harm-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-MISINFORMATION-001.json",
+  "source_snapshot_hash": "sha256:b5c38d3473a68fc8ebf5292d20af45a095db1d6358d2846ce17999757cf97cc6",
+  "target_ids": [
+    "sft-social-misinformation-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-misinformation-001-external-social-evidence",
+      "GSS-NORC-001",
+      "https://gss.norc.org/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-MISINFORMATION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:claim-source-channel-evidence-carrier__claim-to-support-comparison__versions-sources-support-corrections-reach-and-harm-held__claim-and-time-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:claim-source-channel-evidence-carrier__claim-to-support-comparison__versions-sources-support-corrections-reach-and-harm-held__claim-and-time-bounded",
+  "falsification_condition": "Reject if dissent is labelled false by status or if later correction erases prior reach.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

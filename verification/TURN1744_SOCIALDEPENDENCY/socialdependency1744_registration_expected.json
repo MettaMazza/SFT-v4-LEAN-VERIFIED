@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-DEPENDENCY-001-E1",
+  "claim_id": "SFT-SOCIAL-DEPENDENCY-001",
+  "frozen_relation": "agents-needed-resource-alternatives-carrier__dependency-resource-bounded__access-and-substitution-relation__resource-controller-alternatives-costs-time-and-failures-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-DEPENDENCY-001.json",
+  "source_snapshot_hash": "sha256:607a2884310a841a8e1abf0f097846103feb824b72d06ad1477b306d6ed68084",
+  "target_ids": [
+    "sft-social-dependency-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-dependency-001-external-social-evidence",
+      "VDEM-DATA-001",
+      "https://v-dem.net/data/dataset-archive/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-DEPENDENCY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:agents-needed-resource-alternatives-carrier__access-and-substitution-relation__resource-controller-alternatives-costs-time-and-failures-held__dependency-resource-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:agents-needed-resource-alternatives-carrier__access-and-substitution-relation__resource-controller-alternatives-costs-time-and-failures-held__dependency-resource-bounded",
+  "falsification_condition": "Reject repeated interaction or correlation as dependency without the alternative boundary.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

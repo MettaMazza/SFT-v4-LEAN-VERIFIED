@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-COLLECTIVE-TRANSITION-001-E1",
+  "claim_id": "SFT-SOCIAL-COLLECTIVE-TRANSITION-001",
+  "frozen_relation": "population-prior-event-later-carrier__transition-population-bounded__distribution-change-and-recurrence-relation__frame-states-time-drivers-controls-and-reversals-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-COLLECTIVE-TRANSITION-001.json",
+  "source_snapshot_hash": "sha256:d716e3a8bcc92c378dc011f25342f874e47725c9d33540288f3a09ec5105be68",
+  "target_ids": [
+    "sft-social-collective-transition-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-collective-transition-001-external-social-evidence",
+      "GSS-NORC-001",
+      "https://gss.norc.org/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-COLLECTIVE-TRANSITION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:population-prior-event-later-carrier__distribution-change-and-recurrence-relation__frame-states-time-drivers-controls-and-reversals-held__transition-population-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:population-prior-event-later-carrier__distribution-change-and-recurrence-relation__frame-states-time-drivers-controls-and-reversals-held__transition-population-bounded",
+  "falsification_condition": "Reject one threshold or Fold coordinate as a universal physical social tipping value.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

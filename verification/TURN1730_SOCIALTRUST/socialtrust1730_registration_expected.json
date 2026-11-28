@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-TRUST-001-E1",
+  "claim_id": "SFT-SOCIAL-TRUST-001",
+  "frozen_relation": "trustor-trustee-vulnerability-expectation-carrier__trust-domain-bounded__reliance-and-outcome-relation__parties-domain-risk-history-action-and-breach-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-TRUST-001.json",
+  "source_snapshot_hash": "sha256:92e2e435ae763c475099b1abe11dec4848f081832fd601420f8c162eda8a8f8a",
+  "target_ids": [
+    "sft-social-trust-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-trust-001-external-social-evidence",
+      "GSS-NORC-001",
+      "https://gss.norc.org/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-TRUST-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:trustor-trustee-vulnerability-expectation-carrier__reliance-and-outcome-relation__parties-domain-risk-history-action-and-breach-held__trust-domain-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:trustor-trustee-vulnerability-expectation-carrier__reliance-and-outcome-relation__parties-domain-risk-history-action-and-breach-held__trust-domain-bounded",
+  "falsification_condition": "Reject if familiarity, approval or one successful outcome proves general trust.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

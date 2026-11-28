@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-COLLECTIVE-001-E1",
+  "claim_id": "SFT-SOCIAL-COLLECTIVE-001",
+  "frozen_relation": "agents-relations-shared-state-carrier__collective-observation-bounded__joint-state-composition-relation__members-links-distribution-time-and-minority-states-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-COLLECTIVE-001.json",
+  "source_snapshot_hash": "sha256:ea803f3455cb4bf5b3a8123ac0c305e49e596cb5a4a1af870d97d66d015d8877",
+  "target_ids": [
+    "sft-social-collective-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-collective-001-external-social-evidence",
+      "UNSD-DEMOGRAPHIC-001",
+      "https://unstats.un.org/unsd/demographic-social/products/dyb/dyb_2024/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-COLLECTIVE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:agents-relations-shared-state-carrier__joint-state-composition-relation__members-links-distribution-time-and-minority-states-held__collective-observation-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:agents-relations-shared-state-carrier__joint-state-composition-relation__members-links-distribution-time-and-minority-states-held__collective-observation-bounded",
+  "falsification_condition": "Reject if an aggregate erases all constituent variation or becomes an individual mind.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

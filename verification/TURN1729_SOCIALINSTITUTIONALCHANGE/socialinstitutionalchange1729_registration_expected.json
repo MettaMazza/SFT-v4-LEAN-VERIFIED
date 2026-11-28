@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-INSTITUTIONAL-CHANGE-001-E1",
+  "claim_id": "SFT-SOCIAL-INSTITUTIONAL-CHANGE-001",
+  "frozen_relation": "institution-prior-event-later-carrier__historical-transition-bounded__rule-practice-transition-relation__versions-agents-events-continuities-conflicts-and-time-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-INSTITUTIONAL-CHANGE-001.json",
+  "source_snapshot_hash": "sha256:f35d0cc34ec311c852058fe21186b30806a6fe3638c87b3fcce14ea3d838cf80",
+  "target_ids": [
+    "sft-social-institutional-change-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-institutional-change-001-external-social-evidence",
+      "VDEM-DATA-001",
+      "https://v-dem.net/data/dataset-archive/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-INSTITUTIONAL-CHANGE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:institution-prior-event-later-carrier__rule-practice-transition-relation__versions-agents-events-continuities-conflicts-and-time-held__historical-transition-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:institution-prior-event-later-carrier__rule-practice-transition-relation__versions-agents-events-continuities-conflicts-and-time-held__historical-transition-bounded",
+  "falsification_condition": "Reject if a later state is used as its own causal history.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

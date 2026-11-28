@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-SOCIAL-POWER-001",
+    "expected_observation_label": "social:actor-target-capability-dependency-carrier__capacity-to-shape-options-relation__actors-resources-options-dependencies-actions-and-resistance-held__power-domain-bounded",
+    "experiment_id": "SFT-EXP-SOCIAL-POWER-001-E1",
+    "falsification_condition": "Reject status, wealth or outcome alone as complete power evidence.",
+    "frozen_relation": "actor-target-capability-dependency-carrier__power-domain-bounded__capacity-to-shape-options-relation__actors-resources-options-dependencies-actions-and-resistance-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "social:actor-target-capability-dependency-carrier__capacity-to-shape-options-relation__actors-resources-options-dependencies-actions-and-resistance-held__power-domain-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-SOCIAL-POWER-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:11e607aa538d4f13f25cc493cc2200c98a28b34bc9fca560ba1f9f402ec3e2a4",
+    "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-POWER-001.json",
+    "target_ids": [
+      "sft-social-power-001-external-social-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-social-power-001-external-social-evidence",
+        "VDEM-DATA-001",
+        "https://v-dem.net/data/dataset-archive/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "VDEM-DATA-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:7f7311d5c2d2e6ffa0e7d2c6927bc027ac37b195e4bd5c90548e1373f669fb72",
+    "falsification_condition": "Reject status, wealth or outcome alone as complete power evidence.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:93042ab4944b3e2998898da987d3cdb6619db97a37489e230d3e56d4d01c443c",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:d0a03ab8ead62d6f893d49bc53727f89dd1e96bd5890abc35dcdc1d4e8c5c235",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-SOCIAL-POWER-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:d850f0b973762263f1736685e2fbd10485514a02ed7bb8d53cb5697ce1337a7c",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:6ab63fbb5cf9627e5850defce5d5645227d79c918be28a1f67fcb8776b1edfc7",
+      "prediction_seal_hash": "sha256:d5db6441f081f51ed49b2997979b19e580e9306bb751324e9a1e60b37d008d2b",
+      "program_hash": "sha256:7e3d2b326c7b1a85258342127fb0044f2d0abc333feeb0680c90e47ffa2a5c2b",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:2b32869d8a95a1d75f9c7af8c7697a6f3611299fb68bca7207498e1583286ecc",
+      "target_material_present": false,
+      "trace_hash": "sha256:14923d00a4ac12ae4b67473c42dc16518d583aa06904cedce282f0540b028a57"
+    },
+    "measurement_receipt_hash": "sha256:9270a54a8656653de7171491bea47cd9fbfb53662d3d7acfd636ce9e83296976",
+    "measurements": [
+      "sft-social-power-001-external-social-evidence: predicted social:actor-target-capability-dependency-carrier__capacity-to-shape-options-relation__actors-resources-options-dependencies-actions-and-resistance-held__power-domain-bounded; observed social:actor-target-capability-dependency-carrier__capacity-to-shape-options-relation__actors-resources-options-dependencies-actions-and-resistance-held__power-domain-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:106856bca23ddf97b51110b92de9a92f6b7d8210134d15e85ba35408ebb38a80",
+      "custodian_id": "SFT-EXP-SOCIAL-POWER-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:7f7311d5c2d2e6ffa0e7d2c6927bc027ac37b195e4bd5c90548e1373f669fb72",
+      "prediction_seal_hash": "sha256:d5db6441f081f51ed49b2997979b19e580e9306bb751324e9a1e60b37d008d2b",
+      "registered_target_identity_hash": "sha256:2b32869d8a95a1d75f9c7af8c7697a6f3611299fb68bca7207498e1583286ecc",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:f34d07c714880247a75217ccea5c779cfb7996eb2aac46de40d8663cbc591190"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-socialpower1742"
+  }
+}

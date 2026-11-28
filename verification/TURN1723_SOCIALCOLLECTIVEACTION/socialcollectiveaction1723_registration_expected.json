@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-COLLECTIVE-ACTION-001-E1",
+  "claim_id": "SFT-SOCIAL-COLLECTIVE-ACTION-001",
+  "frozen_relation": "agents-contribution-threshold-outcome-carrier__action-frame-bounded__participation-and-threshold-relation__participants-nonparticipants-costs-benefits-time-and-failures-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-COLLECTIVE-ACTION-001.json",
+  "source_snapshot_hash": "sha256:a0d63a59071e6b3ed796c022b655bf6ede0d1651e5be069ba5b9cddad4832d0e",
+  "target_ids": [
+    "sft-social-collective-action-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-collective-action-001-external-social-evidence",
+      "UCDP-DOWNLOADS-001",
+      "https://ucdp.uu.se/downloads/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-COLLECTIVE-ACTION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:agents-contribution-threshold-outcome-carrier__participation-and-threshold-relation__participants-nonparticipants-costs-benefits-time-and-failures-held__action-frame-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:agents-contribution-threshold-outcome-carrier__participation-and-threshold-relation__participants-nonparticipants-costs-benefits-time-and-failures-held__action-frame-bounded",
+  "falsification_condition": "Reject if outcome visibility erases nonparticipants or failed attempts.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

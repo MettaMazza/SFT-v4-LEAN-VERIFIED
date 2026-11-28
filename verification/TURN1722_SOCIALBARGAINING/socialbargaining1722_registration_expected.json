@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-BARGAINING-001-E1",
+  "claim_id": "SFT-SOCIAL-BARGAINING-001",
+  "frozen_relation": "parties-offers-options-agreement-carrier__bargaining-episode-bounded__offer-counteroffer-and-acceptance-relation__options-information-power-time-breakdown-and-outcome-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-BARGAINING-001.json",
+  "source_snapshot_hash": "sha256:431c1e543f85245da27b5c696af8b022e4ef705a5b727e24c9c23e088ba452f6",
+  "target_ids": [
+    "sft-social-bargaining-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-bargaining-001-external-social-evidence",
+      "UCDP-DOWNLOADS-001",
+      "https://ucdp.uu.se/downloads/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-BARGAINING-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:parties-offers-options-agreement-carrier__offer-counteroffer-and-acceptance-relation__options-information-power-time-breakdown-and-outcome-held__bargaining-episode-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:parties-offers-options-agreement-carrier__offer-counteroffer-and-acceptance-relation__options-information-power-time-breakdown-and-outcome-held__bargaining-episode-bounded",
+  "falsification_condition": "Reject if the final agreement proves equal choice or erased alternatives.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-GROUP-001-E1",
+  "claim_id": "SFT-SOCIAL-GROUP-001",
+  "frozen_relation": "members-boundary-purpose-carrier__group-definition-bounded__membership-and-coordination-relation__members-entry-exit-purpose-time-and-disagreement-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-GROUP-001.json",
+  "source_snapshot_hash": "sha256:5bd3e02df1d38a321bc83b5ede52320e3b90d81798e819ab40cf033aa6ae00f4",
+  "target_ids": [
+    "sft-social-group-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-group-001-external-social-evidence",
+      "UNSD-DEMOGRAPHIC-001",
+      "https://unstats.un.org/unsd/demographic-social/products/dyb/dyb_2024/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-GROUP-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:members-boundary-purpose-carrier__membership-and-coordination-relation__members-entry-exit-purpose-time-and-disagreement-held__group-definition-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:members-boundary-purpose-carrier__membership-and-coordination-relation__members-entry-exit-purpose-time-and-disagreement-held__group-definition-bounded",
+  "falsification_condition": "Reject if a label or sample is treated as a coherent group without membership evidence.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

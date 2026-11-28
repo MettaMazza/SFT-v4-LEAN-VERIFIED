@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-RULE-001-E1",
+  "claim_id": "SFT-SOCIAL-RULE-001",
+  "frozen_relation": "issuer-text-scope-subject-carrier__rule-jurisdiction-bounded__rule-application-relation__authority-text-version-scope-exceptions-and-contestation-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-RULE-001.json",
+  "source_snapshot_hash": "sha256:c62e5c6b57e82abbc4d5f232a241690c2d4743122730de8b9ffba193c77bbcb5",
+  "target_ids": [
+    "sft-social-rule-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-rule-001-external-social-evidence",
+      "VDEM-DATA-001",
+      "https://v-dem.net/data/dataset-archive/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-RULE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:issuer-text-scope-subject-carrier__rule-application-relation__authority-text-version-scope-exceptions-and-contestation-held__rule-jurisdiction-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:issuer-text-scope-subject-carrier__rule-application-relation__authority-text-version-scope-exceptions-and-contestation-held__rule-jurisdiction-bounded",
+  "falsification_condition": "Reject if an unwritten inference is presented as a universal rule or version changes disappear.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

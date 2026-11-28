@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-SOCIAL-COMPETITION-001",
+    "expected_observation_label": "social:agents-scarce-target-rules-carrier__rival-claim-and-allocation-relation__participants-resource-rules-opportunities-outcomes-and-exclusion-held__contest-boundary-declared",
+    "experiment_id": "SFT-EXP-SOCIAL-COMPETITION-001-E1",
+    "falsification_condition": "Reject if unequal access is hidden or all parallel striving is called competition.",
+    "frozen_relation": "agents-scarce-target-rules-carrier__contest-boundary-declared__rival-claim-and-allocation-relation__participants-resource-rules-opportunities-outcomes-and-exclusion-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "social:agents-scarce-target-rules-carrier__rival-claim-and-allocation-relation__participants-resource-rules-opportunities-outcomes-and-exclusion-held__contest-boundary-declared"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-SOCIAL-COMPETITION-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:b1f6d7b3710c6f8736f312349e1f8a93f80d21c3a684f89a5ed102f58001c435",
+    "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-COMPETITION-001.json",
+    "target_ids": [
+      "sft-social-competition-001-external-social-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-social-competition-001-external-social-evidence",
+        "UCDP-DOWNLOADS-001",
+        "https://ucdp.uu.se/downloads/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "UCDP-DOWNLOADS-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:3577b015a4c33dc357149bff03541c0d0f7f07fbe56719c95e0d6e8f6c791dcb",
+    "falsification_condition": "Reject if unequal access is hidden or all parallel striving is called competition.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:6b696e1d90fc7719991dc4ffe9622c89caab72e4d470eaabc1e6d07f0de94fc8",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:09194bb4ba3467937ab8edd80043c9bb3685b5232ff5c90972d901702998bccb",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-SOCIAL-COMPETITION-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:59c05c7f2d58f29b04fac25808798809504f08acea7715c40eedcc55a92776ed",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:58711bad0ed5ae6f97e9dd10f4ac1b35f72ecb97325b6b7f9a3fd2f1e3e5bec8",
+      "prediction_seal_hash": "sha256:55c5eb3728a866568489c364261a6f3a21e4c64908baed61bbfcaacc9e1e7a29",
+      "program_hash": "sha256:44141a142e86c0760e01b8e7157934ffe212b9232353ba013f85a7f01819d20b",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:79136d786532b27d78b4326239b9a6f4bdc90ca5f91fff4b397288db13d485e9",
+      "target_material_present": false,
+      "trace_hash": "sha256:7c76c3d2a1e082c3d3d8acf81bdd4ada016eb230f47a9210c12b9d5efe1d854d"
+    },
+    "measurement_receipt_hash": "sha256:d8f1a54f427af7e19037e7611f04697ae5f47f4c44d6df5d728ba67ae0a8cf7f",
+    "measurements": [
+      "sft-social-competition-001-external-social-evidence: predicted social:agents-scarce-target-rules-carrier__rival-claim-and-allocation-relation__participants-resource-rules-opportunities-outcomes-and-exclusion-held__contest-boundary-declared; observed social:agents-scarce-target-rules-carrier__rival-claim-and-allocation-relation__participants-resource-rules-opportunities-outcomes-and-exclusion-held__contest-boundary-declared; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:636438786e38266364aa81e213a99652ce3611e3f8e93552902c8bb95d7ac841",
+      "custodian_id": "SFT-EXP-SOCIAL-COMPETITION-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:3577b015a4c33dc357149bff03541c0d0f7f07fbe56719c95e0d6e8f6c791dcb",
+      "prediction_seal_hash": "sha256:55c5eb3728a866568489c364261a6f3a21e4c64908baed61bbfcaacc9e1e7a29",
+      "registered_target_identity_hash": "sha256:79136d786532b27d78b4326239b9a6f4bdc90ca5f91fff4b397288db13d485e9",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:886386586b475fa49580916928f911a84fd2ff16ed35e7a0f78f79ba8f292872"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-socialcompetition1720"
+  }
+}

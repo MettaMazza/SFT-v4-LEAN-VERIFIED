@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-SOCIAL-COLLECTIVE-KNOWLEDGE-001",
+    "expected_observation_label": "social:distributed-agents-records-validation-carrier__composition-and-retrieval-relation__contributors-methods-records-disagreements-access-and-time-held__knowledge-system-bounded",
+    "experiment_id": "SFT-EXP-SOCIAL-COLLECTIVE-KNOWLEDGE-001-E1",
+    "falsification_condition": "Reject if consensus vote replaces evidence or inaccessible content is called shared knowledge.",
+    "frozen_relation": "distributed-agents-records-validation-carrier__knowledge-system-bounded__composition-and-retrieval-relation__contributors-methods-records-disagreements-access-and-time-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "social:distributed-agents-records-validation-carrier__composition-and-retrieval-relation__contributors-methods-records-disagreements-access-and-time-held__knowledge-system-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-SOCIAL-COLLECTIVE-KNOWLEDGE-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:e75d43e61429dd9af890de574f4237069d442e537eeccefe917736a1678cd183",
+    "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-COLLECTIVE-KNOWLEDGE-001.json",
+    "target_ids": [
+      "sft-social-collective-knowledge-001-external-social-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-social-collective-knowledge-001-external-social-evidence",
+        "GSS-NORC-001",
+        "https://gss.norc.org/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "GSS-NORC-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:6bed54a622872998090ed4cec2c52daba404edeabd9c3798c91c70e9afa8f441",
+    "falsification_condition": "Reject if consensus vote replaces evidence or inaccessible content is called shared knowledge.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:dd18f5ffd02e0f2366b89c83037438f2285a8ab5ed86d1f6ea1e38ae9738496c",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:7796443d81b433975da5ef843628a6f135509e687151fffac452445d83e8daf8",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-SOCIAL-COLLECTIVE-KNOWLEDGE-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:b9c09943615a98619166bdbb970ccd5b677547eee946855ef4289eaf7cb0492e",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:0b46c525f800d8d28f2c73b07bb0a0cc2dd8715a56ed84015accf26bb8ebb5c9",
+      "prediction_seal_hash": "sha256:a066bbddeff50817321d34bafa05cbbb1725e34a4977d84665090a545412d5b9",
+      "program_hash": "sha256:351fcf4de37a5db360562ab9ec61c28d0e01310356c9795fb45ae35471090186",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:43b9bbc9aa8f1fe97b23c40ae09b72cbb48e83dccfb12488d6a4b41ef89be48c",
+      "target_material_present": false,
+      "trace_hash": "sha256:dcd9de9ef0f29ea2a0123c44078bbcf883be900b69d2ccf326f99246244deaec"
+    },
+    "measurement_receipt_hash": "sha256:0b5b4bedcb1028e8cd8f8e97304a9a7faac41ec3c97413b7d42d1fa51450b705",
+    "measurements": [
+      "sft-social-collective-knowledge-001-external-social-evidence: predicted social:distributed-agents-records-validation-carrier__composition-and-retrieval-relation__contributors-methods-records-disagreements-access-and-time-held__knowledge-system-bounded; observed social:distributed-agents-records-validation-carrier__composition-and-retrieval-relation__contributors-methods-records-disagreements-access-and-time-held__knowledge-system-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:5477ec24332d83f66b50c759e634541d44a15895afece773f2a1233e31db6411",
+      "custodian_id": "SFT-EXP-SOCIAL-COLLECTIVE-KNOWLEDGE-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:6bed54a622872998090ed4cec2c52daba404edeabd9c3798c91c70e9afa8f441",
+      "prediction_seal_hash": "sha256:a066bbddeff50817321d34bafa05cbbb1725e34a4977d84665090a545412d5b9",
+      "registered_target_identity_hash": "sha256:43b9bbc9aa8f1fe97b23c40ae09b72cbb48e83dccfb12488d6a4b41ef89be48c",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:41402627716dbdd750849ee4efb166058076c86e49e43b72c20f91e8e62db8d2"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-socialcollectiveknowledge1733"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-NORM-001-E1",
+  "claim_id": "SFT-SOCIAL-NORM-001",
+  "frozen_relation": "group-expectation-behaviour-response-carrier__norm-population-bounded__expectation-conformity-and-sanction-relation__group-context-variation-violations-responses-and-time-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-NORM-001.json",
+  "source_snapshot_hash": "sha256:db6793d85b3e29af635e6b490ba806b792febd5e863ea55e046262d62869c57a",
+  "target_ids": [
+    "sft-social-norm-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-norm-001-external-social-evidence",
+      "VDEM-DATA-001",
+      "https://v-dem.net/data/dataset-archive/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-NORM-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:group-expectation-behaviour-response-carrier__expectation-conformity-and-sanction-relation__group-context-variation-violations-responses-and-time-held__norm-population-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:group-expectation-behaviour-response-carrier__expectation-conformity-and-sanction-relation__group-context-variation-violations-responses-and-time-held__norm-population-bounded",
+  "falsification_condition": "Reject if researcher preference or majority behavior alone becomes a norm.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

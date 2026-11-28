@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-SOCIAL-PRODUCTION-001",
+    "expected_observation_label": "social:contributors-input-process-output-carrier__input-transformation-output-relation__labour-material-knowledge-ownership-losses-and-time-held__production-process-bounded",
+    "experiment_id": "SFT-EXP-SOCIAL-PRODUCTION-001-E1",
+    "falsification_condition": "Reject if output alone erases contributors, unpaid inputs, waste or ownership.",
+    "frozen_relation": "contributors-input-process-output-carrier__production-process-bounded__input-transformation-output-relation__labour-material-knowledge-ownership-losses-and-time-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "social:contributors-input-process-output-carrier__input-transformation-output-relation__labour-material-knowledge-ownership-losses-and-time-held__production-process-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-SOCIAL-PRODUCTION-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:ca5f5ff4e8dcd879ddff8bc310ac3a5c734739296a1f5245e46fdff7132a299a",
+    "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-PRODUCTION-001.json",
+    "target_ids": [
+      "sft-social-production-001-external-social-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-social-production-001-external-social-evidence",
+        "WORLD-BANK-WDI-001",
+        "https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "WORLD-BANK-WDI-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:435063b771682e0fd96c411d7476901eeb6765f971a0b3c962b4284114e97167",
+    "falsification_condition": "Reject if output alone erases contributors, unpaid inputs, waste or ownership.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:89a2f0302693cd8375a6148d786afceb89681ff0bee310b487457bbe84e9c924",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:85c4d1882d290117da36c141e3d5dd0114f6977a6333fe3cf4e82939b77da9b2",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-SOCIAL-PRODUCTION-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:11c618b3d9c4275e290bad0993d698cffb177dfa42ee1ab203960f705b497b2c",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:73e399f698838271df6bf439afcd6ebbf2e975351c1ac6cebe54975fcaff116d",
+      "prediction_seal_hash": "sha256:83e54da393bf59596eaec4dad8adb34252026852bebf8a7e8174d2373c8da6b9",
+      "program_hash": "sha256:f4f25c122b0c16f8a3e268f6232ba3c8320654d69e7f703d02de62d17ec8ba4a",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:657adea1d60db1f394c66334e3ab465e8f15c0307f59c05abb6346438e9e58a9",
+      "target_material_present": false,
+      "trace_hash": "sha256:8afd43cc9388093b7246b909f3794600a17c0c5c1e29dc5d62ec2c8163b98dbd"
+    },
+    "measurement_receipt_hash": "sha256:4f92421d550829230da7ab4512e278e1fcffa9371cf9a4743f2dc0d5a4057425",
+    "measurements": [
+      "sft-social-production-001-external-social-evidence: predicted social:contributors-input-process-output-carrier__input-transformation-output-relation__labour-material-knowledge-ownership-losses-and-time-held__production-process-bounded; observed social:contributors-input-process-output-carrier__input-transformation-output-relation__labour-material-knowledge-ownership-losses-and-time-held__production-process-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:55c938caa00e0ee21e36daeadaa24a95aa5fe38b0fc9dea51785b43c4e2abfbe",
+      "custodian_id": "SFT-EXP-SOCIAL-PRODUCTION-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:435063b771682e0fd96c411d7476901eeb6765f971a0b3c962b4284114e97167",
+      "prediction_seal_hash": "sha256:83e54da393bf59596eaec4dad8adb34252026852bebf8a7e8174d2373c8da6b9",
+      "registered_target_identity_hash": "sha256:657adea1d60db1f394c66334e3ab465e8f15c0307f59c05abb6346438e9e58a9",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:53191836954245fda8b24f8010b90ac5cdd250cfb6703d9363b5a8e7e0684730"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-socialproduction1739"
+  }
+}

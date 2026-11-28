@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-SOCIAL-OBSERVATION-001",
+    "expected_observation_label": "social:observer-agent-setting-record-carrier__observation-and-reactivity-relation__observer-method-consent-setting-time-and-reactivity-held__observation-method-bounded",
+    "experiment_id": "SFT-EXP-SOCIAL-OBSERVATION-001-E1",
+    "falsification_condition": "Reject if observation is treated as intervention-free or private inference as direct report.",
+    "frozen_relation": "observer-agent-setting-record-carrier__observation-method-bounded__observation-and-reactivity-relation__observer-method-consent-setting-time-and-reactivity-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "social:observer-agent-setting-record-carrier__observation-and-reactivity-relation__observer-method-consent-setting-time-and-reactivity-held__observation-method-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-SOCIAL-OBSERVATION-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:e35edb76beef17122fc242477da867c9b6ab349b3d1e72617b1e807fb3b1233a",
+    "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-OBSERVATION-001.json",
+    "target_ids": [
+      "sft-social-observation-001-external-social-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-social-observation-001-external-social-evidence",
+        "GSS-NORC-001",
+        "https://gss.norc.org/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "GSS-NORC-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:99f02f8b2a70a85dc395e00269bab8cbfa938d5cb5c2fac95b37b88a9ec860d0",
+    "falsification_condition": "Reject if observation is treated as intervention-free or private inference as direct report.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:2f2579c25fb25f8141fe0515db47c1f9639eef7cf427c995a75d4537f116666f",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:167e8e9d1eed2bc97c45e43754ae0b1cc91039e3064a7211afb159eec2e99e07",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-SOCIAL-OBSERVATION-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:e88dcd4fd2b5e56d68b16ab8199110986fd68a0cc492b173e67b7b1f51a4c672",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:f2f73ea8d1c78672d59ab8d9b33b44f404dc03a45f7506336d448f88d559c343",
+      "prediction_seal_hash": "sha256:e5c39bbed8b0e3c5ce6d80d8088cdc446bd96b16ec35e3cc3133a125780dc1c6",
+      "program_hash": "sha256:7f557e824769ca766883654b12f0e9851d3c0a345510770055746fac615d2de0",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:63bf3ad9f5747c1e0940d2af5656f49cd51db1aa1b24f42c1174aaf46f7d0409",
+      "target_material_present": false,
+      "trace_hash": "sha256:250d5aba3578e8b1e4cc5b76a09ca96efd5baa7d0266d5d7a83aa32cb9bff6c7"
+    },
+    "measurement_receipt_hash": "sha256:73fcf3e81903a1c668df5cc1b7cdecfc4565df7ffea4c3d861c195e856433614",
+    "measurements": [
+      "sft-social-observation-001-external-social-evidence: predicted social:observer-agent-setting-record-carrier__observation-and-reactivity-relation__observer-method-consent-setting-time-and-reactivity-held__observation-method-bounded; observed social:observer-agent-setting-record-carrier__observation-and-reactivity-relation__observer-method-consent-setting-time-and-reactivity-held__observation-method-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:2505e791c3ac36cb74bae7d6da90d6263cde181d1996e4af257bd3988b6d159f",
+      "custodian_id": "SFT-EXP-SOCIAL-OBSERVATION-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:99f02f8b2a70a85dc395e00269bab8cbfa938d5cb5c2fac95b37b88a9ec860d0",
+      "prediction_seal_hash": "sha256:e5c39bbed8b0e3c5ce6d80d8088cdc446bd96b16ec35e3cc3133a125780dc1c6",
+      "registered_target_identity_hash": "sha256:63bf3ad9f5747c1e0940d2af5656f49cd51db1aa1b24f42c1174aaf46f7d0409",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:167d6099e1310a18e6b5d3fb238ddf4a45208b8646a486d05c8d0104f385ee4b"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-socialobservation1712"
+  }
+}

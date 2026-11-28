@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-SOCIAL-DIFFUSION-001",
+    "expected_observation_label": "social:content-agents-links-adoptions-carrier__exposure-transmission-adoption-relation__source-path-opportunity-time-nonadoption-and-external-input-held__diffusion-process-bounded",
+    "experiment_id": "SFT-EXP-SOCIAL-DIFFUSION-001-E1",
+    "falsification_condition": "Reject temporal clustering as peer transmission or exposure as adoption.",
+    "frozen_relation": "content-agents-links-adoptions-carrier__diffusion-process-bounded__exposure-transmission-adoption-relation__source-path-opportunity-time-nonadoption-and-external-input-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "social:content-agents-links-adoptions-carrier__exposure-transmission-adoption-relation__source-path-opportunity-time-nonadoption-and-external-input-held__diffusion-process-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-SOCIAL-DIFFUSION-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:d02f045449d89270fc2faf98b13a1836e464b73631c14e889314aa634b81f3f0",
+    "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-DIFFUSION-001.json",
+    "target_ids": [
+      "sft-social-diffusion-001-external-social-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-social-diffusion-001-external-social-evidence",
+        "GSS-NORC-001",
+        "https://gss.norc.org/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "GSS-NORC-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:8076d2fa5682c4358c85e69f12c7c8df4af5aa25437a8c4ba64de124456fea61",
+    "falsification_condition": "Reject temporal clustering as peer transmission or exposure as adoption.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:ff79cbad5f2fa64534495d81230424de33b801156701d161dbb776e3f8dc23b5",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:2a350786810077b3090d78a32133dbf80e7bcb3e2f9b754a184712e255586257",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-SOCIAL-DIFFUSION-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:b2f752affc35989570c9be33deb0a0aa8550ce1b5023f87e1993a499160069b3",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:b09e2f90b0d4a4e7705d95bd3aa323917bb5049c1f483772dd47e34f893349e9",
+      "prediction_seal_hash": "sha256:2d78d424a1bdb71b8f899de6db9dd5b9fcfa89928dd581fec2db8716afdc6979",
+      "program_hash": "sha256:5c0d3c3ffd39456bf4654e3753456c473f003f150c062f7a08b92298c6ed40ec",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:7b22f94fc4f6c965160979068acb3589fdbcba252f6bec06e95bbd0b18f4f6ec",
+      "target_material_present": false,
+      "trace_hash": "sha256:7038ec98b8cfd59f45b81039fa849450a7968b832948bb4b582f9874297eeffc"
+    },
+    "measurement_receipt_hash": "sha256:955df092f230562d3f428ddb088fa6c71852a052bffc49fe4c20e815ec924176",
+    "measurements": [
+      "sft-social-diffusion-001-external-social-evidence: predicted social:content-agents-links-adoptions-carrier__exposure-transmission-adoption-relation__source-path-opportunity-time-nonadoption-and-external-input-held__diffusion-process-bounded; observed social:content-agents-links-adoptions-carrier__exposure-transmission-adoption-relation__source-path-opportunity-time-nonadoption-and-external-input-held__diffusion-process-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:6a006c1f883696501ba7c5459e28425eb1062b54cd0d2144c8d93ec8e7a66084",
+      "custodian_id": "SFT-EXP-SOCIAL-DIFFUSION-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:8076d2fa5682c4358c85e69f12c7c8df4af5aa25437a8c4ba64de124456fea61",
+      "prediction_seal_hash": "sha256:2d78d424a1bdb71b8f899de6db9dd5b9fcfa89928dd581fec2db8716afdc6979",
+      "registered_target_identity_hash": "sha256:7b22f94fc4f6c965160979068acb3589fdbcba252f6bec06e95bbd0b18f4f6ec",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:ac8b26e65e8d7f6af8b02795355b6dc660e5660941073cf74b70e6364b9af4ff"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-socialdiffusion1749"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-SOCIAL-STRATIFICATION-001",
+    "expected_observation_label": "social:population-positions-resources-relations-carrier__ordered-access-and-reproduction-relation__frame-groups-resources-mobility-institutions-and-time-held__stratification-context-bounded",
+    "experiment_id": "SFT-EXP-SOCIAL-STRATIFICATION-001-E1",
+    "falsification_condition": "Reject universal hierarchy from one measure, institution or historical context.",
+    "frozen_relation": "population-positions-resources-relations-carrier__stratification-context-bounded__ordered-access-and-reproduction-relation__frame-groups-resources-mobility-institutions-and-time-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "social:population-positions-resources-relations-carrier__ordered-access-and-reproduction-relation__frame-groups-resources-mobility-institutions-and-time-held__stratification-context-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-SOCIAL-STRATIFICATION-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:4e0b0f6d1806b5fb6b6f3987fdce799c29689bab87423b6ed3b33894307520df",
+    "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-STRATIFICATION-001.json",
+    "target_ids": [
+      "sft-social-stratification-001-external-social-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-social-stratification-001-external-social-evidence",
+        "VDEM-DATA-001",
+        "https://v-dem.net/data/dataset-archive/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "VDEM-DATA-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:09494575c29635c661ac168a991f8dfc96b0ca9f27ea6ca9514df0a0b86716e5",
+    "falsification_condition": "Reject universal hierarchy from one measure, institution or historical context.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:d74f73cc69ae8e81c667ab22a577178f9fd6b9bd6efb5e20822b7c26482c5280",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:3de21964aa8437c9a317d2b830d7cd4009e21351164e9adb323e7b0f41450cf6",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-SOCIAL-STRATIFICATION-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:893dc7910d0ff1ae6bb998fb6dfa0157876b5b30accca3cb227fd359ab56eef5",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:433dfa87a12ae1ac8e39bea31e710bda46694b5934f741707166b44504ae13fe",
+      "prediction_seal_hash": "sha256:f53c8a00479cba958375f3efb2552d77b7af7fe3ec2d1815e871e2a891222736",
+      "program_hash": "sha256:cd7b6ed9fcc8c94fc2e31321fedcd121d4b05ed346e3476fc3d1cb2b416b250b",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:641c87c03ce567ceba60e00592672cbf14382d6e8fd6ab067c732c28d8d7e8e4",
+      "target_material_present": false,
+      "trace_hash": "sha256:4b5a9d44acc6cf0989c9030451cadb8884883d299675d14935357b28b7a54499"
+    },
+    "measurement_receipt_hash": "sha256:0afcbcc9794db2cbb70c9c763a2afb0d2729034f01173c66a35b58a509778263",
+    "measurements": [
+      "sft-social-stratification-001-external-social-evidence: predicted social:population-positions-resources-relations-carrier__ordered-access-and-reproduction-relation__frame-groups-resources-mobility-institutions-and-time-held__stratification-context-bounded; observed social:population-positions-resources-relations-carrier__ordered-access-and-reproduction-relation__frame-groups-resources-mobility-institutions-and-time-held__stratification-context-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:f039337fcd99448dfa6d46ec99bba899a2ff4fb63f347382c3a8b5402e619f7f",
+      "custodian_id": "SFT-EXP-SOCIAL-STRATIFICATION-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:09494575c29635c661ac168a991f8dfc96b0ca9f27ea6ca9514df0a0b86716e5",
+      "prediction_seal_hash": "sha256:f53c8a00479cba958375f3efb2552d77b7af7fe3ec2d1815e871e2a891222736",
+      "registered_target_identity_hash": "sha256:641c87c03ce567ceba60e00592672cbf14382d6e8fd6ab067c732c28d8d7e8e4",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:e4e60f25edc16d15dbe2745494e167b23811a8b0f75b689ba7fe461b19c49b5e"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-socialstratification1746"
+  }
+}

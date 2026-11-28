@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-MESSAGE-001-E1",
+  "claim_id": "SFT-SOCIAL-MESSAGE-001",
+  "frozen_relation": "sender-message-channel-recipient-carrier__communication-event-bounded__encoding-transmission-reception-relation__source-content-channel-time-reach-and-loss-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-MESSAGE-001.json",
+  "source_snapshot_hash": "sha256:c2d1aa560ebe4ab70b9d5b5d2485ce5b4161c1fb562d05f7fc6ca1bbde8f16bc",
+  "target_ids": [
+    "sft-social-message-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-message-001-external-social-evidence",
+      "GSS-NORC-001",
+      "https://gss.norc.org/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-MESSAGE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:sender-message-channel-recipient-carrier__encoding-transmission-reception-relation__source-content-channel-time-reach-and-loss-held__communication-event-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:sender-message-channel-recipient-carrier__encoding-transmission-reception-relation__source-content-channel-time-reach-and-loss-held__communication-event-bounded",
+  "falsification_condition": "Reject if sending proves receipt, receipt proves belief, or exposure proves action.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

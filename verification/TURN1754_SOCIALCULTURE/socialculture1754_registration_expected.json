@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-CULTURE-001-E1",
+  "claim_id": "SFT-SOCIAL-CULTURE-001",
+  "frozen_relation": "practices-symbols-groups-history-carrier__cultural-context-bounded__transmission-variation-and-reproduction-relation__members-practices-meanings-variation-sources-and-time-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-CULTURE-001.json",
+  "source_snapshot_hash": "sha256:acd101ec9426902d335db18da2a314229bc8763cda64052d61ecd89616614f6c",
+  "target_ids": [
+    "sft-social-culture-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-culture-001-external-social-evidence",
+      "UNESCO-UIS-001",
+      "https://databrowser.uis.unesco.org/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-CULTURE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:practices-symbols-groups-history-carrier__transmission-variation-and-reproduction-relation__members-practices-meanings-variation-sources-and-time-held__cultural-context-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:practices-symbols-groups-history-carrier__transmission-variation-and-reproduction-relation__members-practices-meanings-variation-sources-and-time-held__cultural-context-bounded",
+  "falsification_condition": "Reject stereotype, majority report or one observer's taxonomy as complete culture.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

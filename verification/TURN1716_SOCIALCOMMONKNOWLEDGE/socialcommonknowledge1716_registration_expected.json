@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-COMMON-KNOWLEDGE-001-E1",
+  "claim_id": "SFT-SOCIAL-COMMON-KNOWLEDGE-001",
+  "frozen_relation": "agents-message-receipt-iteration-carrier__finite-knowledge-depth-bounded__mutual-observation-depth-relation__participants-receipts-depth-and-missing-links-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-COMMON-KNOWLEDGE-001.json",
+  "source_snapshot_hash": "sha256:1971de01b6a3836ef144e3ec2d291ca607c004511205f4dc336857035bd0a497",
+  "target_ids": [
+    "sft-social-common-knowledge-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-common-knowledge-001-external-social-evidence",
+      "GSS-NORC-001",
+      "https://gss.norc.org/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-COMMON-KNOWLEDGE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:agents-message-receipt-iteration-carrier__mutual-observation-depth-relation__participants-receipts-depth-and-missing-links-held__finite-knowledge-depth-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:agents-message-receipt-iteration-carrier__mutual-observation-depth-relation__participants-receipts-depth-and-missing-links-held__finite-knowledge-depth-bounded",
+  "falsification_condition": "Reject completed infinite mutual knowledge or infer it from a public message alone.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

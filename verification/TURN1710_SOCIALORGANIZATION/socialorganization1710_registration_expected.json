@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-ORGANIZATION-001-E1",
+  "claim_id": "SFT-SOCIAL-ORGANIZATION-001",
+  "frozen_relation": "roles-members-rules-resources-carrier__organization-boundary-declared__role-and-process-organization__membership-authority-rules-resources-time-and-version-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-ORGANIZATION-001.json",
+  "source_snapshot_hash": "sha256:09ea196a15f43794ed13b29198e9c4894b93b35bb2c01753a5506e13994c2bab",
+  "target_ids": [
+    "sft-social-organization-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-organization-001-external-social-evidence",
+      "UNSD-DEMOGRAPHIC-001",
+      "https://unstats.un.org/unsd/demographic-social/products/dyb/dyb_2024/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-ORGANIZATION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:roles-members-rules-resources-carrier__role-and-process-organization__membership-authority-rules-resources-time-and-version-held__organization-boundary-declared"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:roles-members-rules-resources-carrier__role-and-process-organization__membership-authority-rules-resources-time-and-version-held__organization-boundary-declared",
+  "falsification_condition": "Reject if a legal name alone establishes stable organization or unchanged purpose.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

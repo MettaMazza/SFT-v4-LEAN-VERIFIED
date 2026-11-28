@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-OBSERVATION-001-E1",
+  "claim_id": "SFT-SOCIAL-OBSERVATION-001",
+  "frozen_relation": "observer-agent-setting-record-carrier__observation-method-bounded__observation-and-reactivity-relation__observer-method-consent-setting-time-and-reactivity-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-OBSERVATION-001.json",
+  "source_snapshot_hash": "sha256:e35edb76beef17122fc242477da867c9b6ab349b3d1e72617b1e807fb3b1233a",
+  "target_ids": [
+    "sft-social-observation-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-observation-001-external-social-evidence",
+      "GSS-NORC-001",
+      "https://gss.norc.org/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-OBSERVATION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:observer-agent-setting-record-carrier__observation-and-reactivity-relation__observer-method-consent-setting-time-and-reactivity-held__observation-method-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:observer-agent-setting-record-carrier__observation-and-reactivity-relation__observer-method-consent-setting-time-and-reactivity-held__observation-method-bounded",
+  "falsification_condition": "Reject if observation is treated as intervention-free or private inference as direct report.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

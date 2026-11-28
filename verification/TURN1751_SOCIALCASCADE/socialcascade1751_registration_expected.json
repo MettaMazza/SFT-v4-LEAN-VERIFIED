@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-CASCADE-001-E1",
+  "claim_id": "SFT-SOCIAL-CASCADE-001",
+  "frozen_relation": "agents-state-threshold-path-carrier__cascade-event-bounded__local-transition-propagation-relation__order-links-opportunities-nontransitions-and-boundaries-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-CASCADE-001.json",
+  "source_snapshot_hash": "sha256:1f336fa1a248402a6c8075bdec40b3bc3162b93fbfc138274bf25add3adf4f0a",
+  "target_ids": [
+    "sft-social-cascade-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-cascade-001-external-social-evidence",
+      "GSS-NORC-001",
+      "https://gss.norc.org/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-CASCADE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:agents-state-threshold-path-carrier__local-transition-propagation-relation__order-links-opportunities-nontransitions-and-boundaries-held__cascade-event-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:agents-state-threshold-path-carrier__local-transition-propagation-relation__order-links-opportunities-nontransitions-and-boundaries-held__cascade-event-bounded",
+  "falsification_condition": "Reject aggregate change without an observed transmission chain as a cascade.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-COORDINATION-001-E1",
+  "claim_id": "SFT-SOCIAL-COORDINATION-001",
+  "frozen_relation": "agents-actions-joint-target-carrier__task-and-context-bounded__timing-and-compatibility-relation__agents-actions-dependencies-time-failures-and-target-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-COORDINATION-001.json",
+  "source_snapshot_hash": "sha256:4b58a874477b8e7305b46104f4772876513091326804703996220c103273b1aa",
+  "target_ids": [
+    "sft-social-coordination-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-coordination-001-external-social-evidence",
+      "UCDP-DOWNLOADS-001",
+      "https://ucdp.uu.se/downloads/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-COORDINATION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:agents-actions-joint-target-carrier__timing-and-compatibility-relation__agents-actions-dependencies-time-failures-and-target-held__task-and-context-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:agents-actions-joint-target-carrier__timing-and-compatibility-relation__agents-actions-dependencies-time-failures-and-target-held__task-and-context-bounded",
+  "falsification_condition": "Reject if simultaneous action proves a shared target or successful coordination proves cooperation.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

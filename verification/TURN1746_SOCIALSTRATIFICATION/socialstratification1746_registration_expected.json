@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-STRATIFICATION-001-E1",
+  "claim_id": "SFT-SOCIAL-STRATIFICATION-001",
+  "frozen_relation": "population-positions-resources-relations-carrier__stratification-context-bounded__ordered-access-and-reproduction-relation__frame-groups-resources-mobility-institutions-and-time-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-STRATIFICATION-001.json",
+  "source_snapshot_hash": "sha256:4e0b0f6d1806b5fb6b6f3987fdce799c29689bab87423b6ed3b33894307520df",
+  "target_ids": [
+    "sft-social-stratification-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-stratification-001-external-social-evidence",
+      "VDEM-DATA-001",
+      "https://v-dem.net/data/dataset-archive/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-STRATIFICATION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:population-positions-resources-relations-carrier__ordered-access-and-reproduction-relation__frame-groups-resources-mobility-institutions-and-time-held__stratification-context-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:population-positions-resources-relations-carrier__ordered-access-and-reproduction-relation__frame-groups-resources-mobility-institutions-and-time-held__stratification-context-bounded",
+  "falsification_condition": "Reject universal hierarchy from one measure, institution or historical context.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

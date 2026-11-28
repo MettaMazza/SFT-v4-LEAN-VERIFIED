@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-SOCIAL-EXCLUSION-001",
+    "expected_observation_label": "social:agent-opportunity-gate-decision-carrier__eligibility-access-and-denial-relation__criteria-gatekeeper-process-outcome-appeal-and-hidden-cases-held__access-system-bounded",
+    "experiment_id": "SFT-EXP-SOCIAL-EXCLUSION-001-E1",
+    "falsification_condition": "Reject if only successful applicants define access or if absence from a system proves free choice.",
+    "frozen_relation": "agent-opportunity-gate-decision-carrier__access-system-bounded__eligibility-access-and-denial-relation__criteria-gatekeeper-process-outcome-appeal-and-hidden-cases-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "social:agent-opportunity-gate-decision-carrier__eligibility-access-and-denial-relation__criteria-gatekeeper-process-outcome-appeal-and-hidden-cases-held__access-system-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-SOCIAL-EXCLUSION-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:2699a8fb48637335270ad643eb1cdacada656b2a12d6b0d8bd8ce93d64be530a",
+    "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-EXCLUSION-001.json",
+    "target_ids": [
+      "sft-social-exclusion-001-external-social-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-social-exclusion-001-external-social-evidence",
+        "VDEM-DATA-001",
+        "https://v-dem.net/data/dataset-archive/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "VDEM-DATA-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:88fa4d13d9f3c3210c64779bfa75d51379b06bbcd0a2d74fd22fa53bbf90e4c9",
+    "falsification_condition": "Reject if only successful applicants define access or if absence from a system proves free choice.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:c3357a745be0d41dec5380b19d622a1427762cf3446b40d513413c87b7c3411d",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:c794c71eba7075de3b9ec5aaf088c368425413d86fe032322f7667fe444e2d2d",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-SOCIAL-EXCLUSION-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:68d633b460f978011b6462a77adaea045f531cd7a55ad1b5219c0742ba66988c",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:8be3490be3bfc514f6dfacf945805305d5920b6d1301e085012957ddda06853e",
+      "prediction_seal_hash": "sha256:5596db53b2d6dbddfc1ffb58996e443f0ffb94e7ace8c297355af4608c6b7a99",
+      "program_hash": "sha256:afa6089a27046aee27aeeeb9c3bbf4d15246a3d3766782f121291b618e960ce6",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:627ca905835e0474565616796c8ef8631073ff04d9a911a51d63bb6619be2dea",
+      "target_material_present": false,
+      "trace_hash": "sha256:48ac84ebe2246ee10fac8ca6a6946d15c71c6b74fca283c0c87e2d04f0f1a6e6"
+    },
+    "measurement_receipt_hash": "sha256:dcb79995c76b662f7e2faa624c70359390b129ff4b24089e6fd0be22e76ca4db",
+    "measurements": [
+      "sft-social-exclusion-001-external-social-evidence: predicted social:agent-opportunity-gate-decision-carrier__eligibility-access-and-denial-relation__criteria-gatekeeper-process-outcome-appeal-and-hidden-cases-held__access-system-bounded; observed social:agent-opportunity-gate-decision-carrier__eligibility-access-and-denial-relation__criteria-gatekeeper-process-outcome-appeal-and-hidden-cases-held__access-system-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:98ee1d5bac720ab18cfa0067d76c535b030f0585e19663178868545f367f337a",
+      "custodian_id": "SFT-EXP-SOCIAL-EXCLUSION-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:88fa4d13d9f3c3210c64779bfa75d51379b06bbcd0a2d74fd22fa53bbf90e4c9",
+      "prediction_seal_hash": "sha256:5596db53b2d6dbddfc1ffb58996e443f0ffb94e7ace8c297355af4608c6b7a99",
+      "registered_target_identity_hash": "sha256:627ca905835e0474565616796c8ef8631073ff04d9a911a51d63bb6619be2dea",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:4ca8fc374b3cb74543389566c57bc6674c0578f42ce4d808e95ad96e13c2bdb5"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-socialexclusion1745"
+  }
+}

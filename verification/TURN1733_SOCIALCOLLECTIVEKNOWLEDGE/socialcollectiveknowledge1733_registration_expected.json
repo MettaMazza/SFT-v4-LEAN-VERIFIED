@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-COLLECTIVE-KNOWLEDGE-001-E1",
+  "claim_id": "SFT-SOCIAL-COLLECTIVE-KNOWLEDGE-001",
+  "frozen_relation": "distributed-agents-records-validation-carrier__knowledge-system-bounded__composition-and-retrieval-relation__contributors-methods-records-disagreements-access-and-time-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-COLLECTIVE-KNOWLEDGE-001.json",
+  "source_snapshot_hash": "sha256:e75d43e61429dd9af890de574f4237069d442e537eeccefe917736a1678cd183",
+  "target_ids": [
+    "sft-social-collective-knowledge-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-collective-knowledge-001-external-social-evidence",
+      "GSS-NORC-001",
+      "https://gss.norc.org/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-COLLECTIVE-KNOWLEDGE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:distributed-agents-records-validation-carrier__composition-and-retrieval-relation__contributors-methods-records-disagreements-access-and-time-held__knowledge-system-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:distributed-agents-records-validation-carrier__composition-and-retrieval-relation__contributors-methods-records-disagreements-access-and-time-held__knowledge-system-bounded",
+  "falsification_condition": "Reject if consensus vote replaces evidence or inaccessible content is called shared knowledge.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

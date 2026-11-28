@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-ENFORCEMENT-001-E1",
+  "claim_id": "SFT-SOCIAL-ENFORCEMENT-001",
+  "frozen_relation": "rule-monitor-response-subject-carrier__enforcement-regime-bounded__detection-to-response-relation__authority-monitoring-selectivity-process-response-and-appeal-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-ENFORCEMENT-001.json",
+  "source_snapshot_hash": "sha256:e4f7baa93c742b37a841de518e3e029adad3e4398a8c5f30fdb354ef8698a84a",
+  "target_ids": [
+    "sft-social-enforcement-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-enforcement-001-external-social-evidence",
+      "VDEM-DATA-001",
+      "https://v-dem.net/data/dataset-archive/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-ENFORCEMENT-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:rule-monitor-response-subject-carrier__detection-to-response-relation__authority-monitoring-selectivity-process-response-and-appeal-held__enforcement-regime-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:rule-monitor-response-subject-carrier__detection-to-response-relation__authority-monitoring-selectivity-process-response-and-appeal-held__enforcement-regime-bounded",
+  "falsification_condition": "Reject if a written rule proves uniform enforcement or punishment proves legitimacy.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-AUTHORITY-001-E1",
+  "claim_id": "SFT-SOCIAL-AUTHORITY-001",
+  "frozen_relation": "office-subject-rule-recognition-carrier__authority-jurisdiction-bounded__authorized-decision-relation__source-scope-procedure-recognition-contestation-and-time-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-AUTHORITY-001.json",
+  "source_snapshot_hash": "sha256:a49f2d16c73794e21b0aa637e161247969713100f45722b28938a22a17d369e6",
+  "target_ids": [
+    "sft-social-authority-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-authority-001-external-social-evidence",
+      "VDEM-DATA-001",
+      "https://v-dem.net/data/dataset-archive/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-AUTHORITY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:office-subject-rule-recognition-carrier__authorized-decision-relation__source-scope-procedure-recognition-contestation-and-time-held__authority-jurisdiction-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:office-subject-rule-recognition-carrier__authorized-decision-relation__source-scope-procedure-recognition-contestation-and-time-held__authority-jurisdiction-bounded",
+  "falsification_condition": "Reject effective coercion as legitimate authority or formal title as effective control.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

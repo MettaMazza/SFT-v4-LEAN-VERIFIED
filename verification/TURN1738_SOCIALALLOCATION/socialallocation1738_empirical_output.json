@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-SOCIAL-ALLOCATION-001",
+    "expected_observation_label": "social:resources-claimants-rule-outcome-carrier__rule-to-distribution-relation__stocks-claims-rule-priority-outcomes-losses-and-time-held__allocation-boundary-declared",
+    "experiment_id": "SFT-EXP-SOCIAL-ALLOCATION-001-E1",
+    "falsification_condition": "Reject if distributed shares omit the stock, denominator or excluded claimants.",
+    "frozen_relation": "resources-claimants-rule-outcome-carrier__allocation-boundary-declared__rule-to-distribution-relation__stocks-claims-rule-priority-outcomes-losses-and-time-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "social:resources-claimants-rule-outcome-carrier__rule-to-distribution-relation__stocks-claims-rule-priority-outcomes-losses-and-time-held__allocation-boundary-declared"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-SOCIAL-ALLOCATION-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:ea9a7b21c5be7cb9aa8279099a3ba5ebe6f79970ccd9540b4f9071e7c3e05bd7",
+    "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-ALLOCATION-001.json",
+    "target_ids": [
+      "sft-social-allocation-001-external-social-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-social-allocation-001-external-social-evidence",
+        "WORLD-BANK-WDI-001",
+        "https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "WORLD-BANK-WDI-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:8e8ec7b6c502fb196cefc45ba794a0792c678cea52dda0b682cf1d11d63006ae",
+    "falsification_condition": "Reject if distributed shares omit the stock, denominator or excluded claimants.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:7e321854c01c99342373e906dfb1231c51d5f202f76b767a89efc85c639b0be7",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:a327427687f1f2c6f440ccc4e8020042d44ec79375822f69a993cbe17bb1bff0",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-SOCIAL-ALLOCATION-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:26f9f36f392032c4fd0e0138025d29f3b5e7918a8e3ab17cbe4a3f53b12137f1",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:59af98dad0cbcbbcf16d1ac3ad7c731a45cd4f3cb10e84a5a49e99f92437f6a8",
+      "prediction_seal_hash": "sha256:0f2018e8567101b84256401b474e5e35568ac99830ed5434daafe985a389986c",
+      "program_hash": "sha256:83e6b2a1bda47c4312806d24d23598b25f11408a78886739f0c1d78e63597986",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:7f6bf8f6d849a00716b84cc09d6407e7742c70eb36d2a2e747dd45101f6b4998",
+      "target_material_present": false,
+      "trace_hash": "sha256:77e3bfb92045aed595479a33c52b7758e7ab776fc0cfe81c2deb2f0e0b1952a6"
+    },
+    "measurement_receipt_hash": "sha256:b93fb577d66d068d98bf61b7e972281ee8a3c8559b8665e3a3a2586a258e314e",
+    "measurements": [
+      "sft-social-allocation-001-external-social-evidence: predicted social:resources-claimants-rule-outcome-carrier__rule-to-distribution-relation__stocks-claims-rule-priority-outcomes-losses-and-time-held__allocation-boundary-declared; observed social:resources-claimants-rule-outcome-carrier__rule-to-distribution-relation__stocks-claims-rule-priority-outcomes-losses-and-time-held__allocation-boundary-declared; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:c2f682516f2f570d6ec53f6b69cbc86699c089e784fcb34a8b11697e124ce866",
+      "custodian_id": "SFT-EXP-SOCIAL-ALLOCATION-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:8e8ec7b6c502fb196cefc45ba794a0792c678cea52dda0b682cf1d11d63006ae",
+      "prediction_seal_hash": "sha256:0f2018e8567101b84256401b474e5e35568ac99830ed5434daafe985a389986c",
+      "registered_target_identity_hash": "sha256:7f6bf8f6d849a00716b84cc09d6407e7742c70eb36d2a2e747dd45101f6b4998",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:d6e45eaa7a988e3b96ab2db232ad5c6ba7044fce29c268bd864437ba724e8b77"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-socialallocation1738"
+  }
+}

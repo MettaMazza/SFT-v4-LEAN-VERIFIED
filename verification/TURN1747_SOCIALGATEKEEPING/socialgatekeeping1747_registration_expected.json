@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-GATEKEEPING-001-E1",
+  "claim_id": "SFT-SOCIAL-GATEKEEPING-001",
+  "frozen_relation": "contributor-gate-resource-decision-carrier__institution-and-period-bounded__access-selection-and-recognition-relation__criteria-costs-credentials-decisions-appeals-and-lost-contributions-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-GATEKEEPING-001.json",
+  "source_snapshot_hash": "sha256:8571b9f2bdd425141956487d0c5089f8c81978232e1ec839e15fe6472288ded3",
+  "target_ids": [
+    "sft-social-gatekeeping-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-gatekeeping-001-external-social-evidence",
+      "VDEM-DATA-001",
+      "https://v-dem.net/data/dataset-archive/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-GATEKEEPING-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:contributor-gate-resource-decision-carrier__access-selection-and-recognition-relation__criteria-costs-credentials-decisions-appeals-and-lost-contributions-held__institution-and-period-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:contributor-gate-resource-decision-carrier__access-selection-and-recognition-relation__criteria-costs-credentials-decisions-appeals-and-lost-contributions-held__institution-and-period-bounded",
+  "falsification_condition": "Reject prestige as scientific evidence or criticism of prestige as automatic admission of a claim.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

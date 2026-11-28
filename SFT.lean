@@ -16933,3 +16933,497 @@ import SFT.AstronomyCosmology.AstroAstroHandoffEvidence
 import SFT.AstronomyCosmology.AstroAstroHandoffExperiment
 
 import SFT.AstronomyCosmology.AstroAstroHandoffValidation
+
+import SFT.SocialCollectiveSystems.StructuralModel
+
+import SFT.SocialCollectiveSystems.Source
+
+import SFT.SocialCollectiveSystems.SocialAgent
+
+import SFT.SocialCollectiveSystems.SocialAgentGrammar
+
+import SFT.SocialCollectiveSystems.SocialAgentEvidence
+
+import SFT.SocialCollectiveSystems.SocialAgentExperiment
+
+import SFT.SocialCollectiveSystems.SocialAgentValidation
+
+import SFT.SocialCollectiveSystems.SocialRelation
+
+import SFT.SocialCollectiveSystems.SocialRelationGrammar
+
+import SFT.SocialCollectiveSystems.SocialRelationEvidence
+
+import SFT.SocialCollectiveSystems.SocialRelationExperiment
+
+import SFT.SocialCollectiveSystems.SocialRelationValidation
+
+import SFT.SocialCollectiveSystems.SocialGroup
+
+import SFT.SocialCollectiveSystems.SocialGroupGrammar
+
+import SFT.SocialCollectiveSystems.SocialGroupEvidence
+
+import SFT.SocialCollectiveSystems.SocialGroupExperiment
+
+import SFT.SocialCollectiveSystems.SocialGroupValidation
+
+import SFT.SocialCollectiveSystems.SocialCollective
+
+import SFT.SocialCollectiveSystems.SocialCollectiveGrammar
+
+import SFT.SocialCollectiveSystems.SocialCollectiveEvidence
+
+import SFT.SocialCollectiveSystems.SocialCollectiveExperiment
+
+import SFT.SocialCollectiveSystems.SocialCollectiveValidation
+
+import SFT.SocialCollectiveSystems.SocialOrganization
+
+import SFT.SocialCollectiveSystems.SocialOrganizationGrammar
+
+import SFT.SocialCollectiveSystems.SocialOrganizationEvidence
+
+import SFT.SocialCollectiveSystems.SocialOrganizationExperiment
+
+import SFT.SocialCollectiveSystems.SocialOrganizationValidation
+
+import SFT.SocialCollectiveSystems.SocialPopulation
+
+import SFT.SocialCollectiveSystems.SocialPopulationGrammar
+
+import SFT.SocialCollectiveSystems.SocialPopulationEvidence
+
+import SFT.SocialCollectiveSystems.SocialPopulationExperiment
+
+import SFT.SocialCollectiveSystems.SocialPopulationValidation
+
+import SFT.SocialCollectiveSystems.SocialObservation
+
+import SFT.SocialCollectiveSystems.SocialObservationGrammar
+
+import SFT.SocialCollectiveSystems.SocialObservationEvidence
+
+import SFT.SocialCollectiveSystems.SocialObservationExperiment
+
+import SFT.SocialCollectiveSystems.SocialObservationValidation
+
+import SFT.SocialCollectiveSystems.SocialAction
+
+import SFT.SocialCollectiveSystems.SocialActionGrammar
+
+import SFT.SocialCollectiveSystems.SocialActionEvidence
+
+import SFT.SocialCollectiveSystems.SocialActionExperiment
+
+import SFT.SocialCollectiveSystems.SocialActionValidation
+
+import SFT.SocialCollectiveSystems.SocialMessage
+
+import SFT.SocialCollectiveSystems.SocialMessageGrammar
+
+import SFT.SocialCollectiveSystems.SocialMessageEvidence
+
+import SFT.SocialCollectiveSystems.SocialMessageExperiment
+
+import SFT.SocialCollectiveSystems.SocialMessageValidation
+
+import SFT.SocialCollectiveSystems.SocialSharedRecord
+
+import SFT.SocialCollectiveSystems.SocialSharedRecordGrammar
+
+import SFT.SocialCollectiveSystems.SocialSharedRecordEvidence
+
+import SFT.SocialCollectiveSystems.SocialSharedRecordExperiment
+
+import SFT.SocialCollectiveSystems.SocialSharedRecordValidation
+
+import SFT.SocialCollectiveSystems.SocialCommonKnowledge
+
+import SFT.SocialCollectiveSystems.SocialCommonKnowledgeGrammar
+
+import SFT.SocialCollectiveSystems.SocialCommonKnowledgeEvidence
+
+import SFT.SocialCollectiveSystems.SocialCommonKnowledgeExperiment
+
+import SFT.SocialCollectiveSystems.SocialCommonKnowledgeValidation
+
+import SFT.SocialCollectiveSystems.SocialCommunicationNoise
+
+import SFT.SocialCollectiveSystems.SocialCommunicationNoiseGrammar
+
+import SFT.SocialCollectiveSystems.SocialCommunicationNoiseEvidence
+
+import SFT.SocialCollectiveSystems.SocialCommunicationNoiseExperiment
+
+import SFT.SocialCollectiveSystems.SocialCommunicationNoiseValidation
+
+import SFT.SocialCollectiveSystems.SocialCoordination
+
+import SFT.SocialCollectiveSystems.SocialCoordinationGrammar
+
+import SFT.SocialCollectiveSystems.SocialCoordinationEvidence
+
+import SFT.SocialCollectiveSystems.SocialCoordinationExperiment
+
+import SFT.SocialCollectiveSystems.SocialCoordinationValidation
+
+import SFT.SocialCollectiveSystems.SocialCooperation
+
+import SFT.SocialCollectiveSystems.SocialCooperationGrammar
+
+import SFT.SocialCollectiveSystems.SocialCooperationEvidence
+
+import SFT.SocialCollectiveSystems.SocialCooperationExperiment
+
+import SFT.SocialCollectiveSystems.SocialCooperationValidation
+
+import SFT.SocialCollectiveSystems.SocialCompetition
+
+import SFT.SocialCollectiveSystems.SocialCompetitionGrammar
+
+import SFT.SocialCollectiveSystems.SocialCompetitionEvidence
+
+import SFT.SocialCollectiveSystems.SocialCompetitionExperiment
+
+import SFT.SocialCollectiveSystems.SocialCompetitionValidation
+
+import SFT.SocialCollectiveSystems.SocialConflict
+
+import SFT.SocialCollectiveSystems.SocialConflictGrammar
+
+import SFT.SocialCollectiveSystems.SocialConflictEvidence
+
+import SFT.SocialCollectiveSystems.SocialConflictExperiment
+
+import SFT.SocialCollectiveSystems.SocialConflictValidation
+
+import SFT.SocialCollectiveSystems.SocialBargaining
+
+import SFT.SocialCollectiveSystems.SocialBargainingGrammar
+
+import SFT.SocialCollectiveSystems.SocialBargainingEvidence
+
+import SFT.SocialCollectiveSystems.SocialBargainingExperiment
+
+import SFT.SocialCollectiveSystems.SocialBargainingValidation
+
+import SFT.SocialCollectiveSystems.SocialCollectiveAction
+
+import SFT.SocialCollectiveSystems.SocialCollectiveActionGrammar
+
+import SFT.SocialCollectiveSystems.SocialCollectiveActionEvidence
+
+import SFT.SocialCollectiveSystems.SocialCollectiveActionExperiment
+
+import SFT.SocialCollectiveSystems.SocialCollectiveActionValidation
+
+import SFT.SocialCollectiveSystems.SocialNorm
+
+import SFT.SocialCollectiveSystems.SocialNormGrammar
+
+import SFT.SocialCollectiveSystems.SocialNormEvidence
+
+import SFT.SocialCollectiveSystems.SocialNormExperiment
+
+import SFT.SocialCollectiveSystems.SocialNormValidation
+
+import SFT.SocialCollectiveSystems.SocialRule
+
+import SFT.SocialCollectiveSystems.SocialRuleGrammar
+
+import SFT.SocialCollectiveSystems.SocialRuleEvidence
+
+import SFT.SocialCollectiveSystems.SocialRuleExperiment
+
+import SFT.SocialCollectiveSystems.SocialRuleValidation
+
+import SFT.SocialCollectiveSystems.SocialInstitution
+
+import SFT.SocialCollectiveSystems.SocialInstitutionGrammar
+
+import SFT.SocialCollectiveSystems.SocialInstitutionEvidence
+
+import SFT.SocialCollectiveSystems.SocialInstitutionExperiment
+
+import SFT.SocialCollectiveSystems.SocialInstitutionValidation
+
+import SFT.SocialCollectiveSystems.SocialEnforcement
+
+import SFT.SocialCollectiveSystems.SocialEnforcementGrammar
+
+import SFT.SocialCollectiveSystems.SocialEnforcementEvidence
+
+import SFT.SocialCollectiveSystems.SocialEnforcementExperiment
+
+import SFT.SocialCollectiveSystems.SocialEnforcementValidation
+
+import SFT.SocialCollectiveSystems.SocialCompliance
+
+import SFT.SocialCollectiveSystems.SocialComplianceGrammar
+
+import SFT.SocialCollectiveSystems.SocialComplianceEvidence
+
+import SFT.SocialCollectiveSystems.SocialComplianceExperiment
+
+import SFT.SocialCollectiveSystems.SocialComplianceValidation
+
+import SFT.SocialCollectiveSystems.SocialInstitutionalChange
+
+import SFT.SocialCollectiveSystems.SocialInstitutionalChangeGrammar
+
+import SFT.SocialCollectiveSystems.SocialInstitutionalChangeEvidence
+
+import SFT.SocialCollectiveSystems.SocialInstitutionalChangeExperiment
+
+import SFT.SocialCollectiveSystems.SocialInstitutionalChangeValidation
+
+import SFT.SocialCollectiveSystems.SocialTrust
+
+import SFT.SocialCollectiveSystems.SocialTrustGrammar
+
+import SFT.SocialCollectiveSystems.SocialTrustEvidence
+
+import SFT.SocialCollectiveSystems.SocialTrustExperiment
+
+import SFT.SocialCollectiveSystems.SocialTrustValidation
+
+import SFT.SocialCollectiveSystems.SocialReputation
+
+import SFT.SocialCollectiveSystems.SocialReputationGrammar
+
+import SFT.SocialCollectiveSystems.SocialReputationEvidence
+
+import SFT.SocialCollectiveSystems.SocialReputationExperiment
+
+import SFT.SocialCollectiveSystems.SocialReputationValidation
+
+import SFT.SocialCollectiveSystems.SocialTestimony
+
+import SFT.SocialCollectiveSystems.SocialTestimonyGrammar
+
+import SFT.SocialCollectiveSystems.SocialTestimonyEvidence
+
+import SFT.SocialCollectiveSystems.SocialTestimonyExperiment
+
+import SFT.SocialCollectiveSystems.SocialTestimonyValidation
+
+import SFT.SocialCollectiveSystems.SocialCollectiveKnowledge
+
+import SFT.SocialCollectiveSystems.SocialCollectiveKnowledgeGrammar
+
+import SFT.SocialCollectiveSystems.SocialCollectiveKnowledgeEvidence
+
+import SFT.SocialCollectiveSystems.SocialCollectiveKnowledgeExperiment
+
+import SFT.SocialCollectiveSystems.SocialCollectiveKnowledgeValidation
+
+import SFT.SocialCollectiveSystems.SocialExpertise
+
+import SFT.SocialCollectiveSystems.SocialExpertiseGrammar
+
+import SFT.SocialCollectiveSystems.SocialExpertiseEvidence
+
+import SFT.SocialCollectiveSystems.SocialExpertiseExperiment
+
+import SFT.SocialCollectiveSystems.SocialExpertiseValidation
+
+import SFT.SocialCollectiveSystems.SocialMisinformation
+
+import SFT.SocialCollectiveSystems.SocialMisinformationGrammar
+
+import SFT.SocialCollectiveSystems.SocialMisinformationEvidence
+
+import SFT.SocialCollectiveSystems.SocialMisinformationExperiment
+
+import SFT.SocialCollectiveSystems.SocialMisinformationValidation
+
+import SFT.SocialCollectiveSystems.SocialExchange
+
+import SFT.SocialCollectiveSystems.SocialExchangeGrammar
+
+import SFT.SocialCollectiveSystems.SocialExchangeEvidence
+
+import SFT.SocialCollectiveSystems.SocialExchangeExperiment
+
+import SFT.SocialCollectiveSystems.SocialExchangeValidation
+
+import SFT.SocialCollectiveSystems.SocialValue
+
+import SFT.SocialCollectiveSystems.SocialValueGrammar
+
+import SFT.SocialCollectiveSystems.SocialValueEvidence
+
+import SFT.SocialCollectiveSystems.SocialValueExperiment
+
+import SFT.SocialCollectiveSystems.SocialValueValidation
+
+import SFT.SocialCollectiveSystems.SocialAllocation
+
+import SFT.SocialCollectiveSystems.SocialAllocationGrammar
+
+import SFT.SocialCollectiveSystems.SocialAllocationEvidence
+
+import SFT.SocialCollectiveSystems.SocialAllocationExperiment
+
+import SFT.SocialCollectiveSystems.SocialAllocationValidation
+
+import SFT.SocialCollectiveSystems.SocialProduction
+
+import SFT.SocialCollectiveSystems.SocialProductionGrammar
+
+import SFT.SocialCollectiveSystems.SocialProductionEvidence
+
+import SFT.SocialCollectiveSystems.SocialProductionExperiment
+
+import SFT.SocialCollectiveSystems.SocialProductionValidation
+
+import SFT.SocialCollectiveSystems.SocialDistribution
+
+import SFT.SocialCollectiveSystems.SocialDistributionGrammar
+
+import SFT.SocialCollectiveSystems.SocialDistributionEvidence
+
+import SFT.SocialCollectiveSystems.SocialDistributionExperiment
+
+import SFT.SocialCollectiveSystems.SocialDistributionValidation
+
+import SFT.SocialCollectiveSystems.SocialMobility
+
+import SFT.SocialCollectiveSystems.SocialMobilityGrammar
+
+import SFT.SocialCollectiveSystems.SocialMobilityEvidence
+
+import SFT.SocialCollectiveSystems.SocialMobilityExperiment
+
+import SFT.SocialCollectiveSystems.SocialMobilityValidation
+
+import SFT.SocialCollectiveSystems.SocialPower
+
+import SFT.SocialCollectiveSystems.SocialPowerGrammar
+
+import SFT.SocialCollectiveSystems.SocialPowerEvidence
+
+import SFT.SocialCollectiveSystems.SocialPowerExperiment
+
+import SFT.SocialCollectiveSystems.SocialPowerValidation
+
+import SFT.SocialCollectiveSystems.SocialAuthority
+
+import SFT.SocialCollectiveSystems.SocialAuthorityGrammar
+
+import SFT.SocialCollectiveSystems.SocialAuthorityEvidence
+
+import SFT.SocialCollectiveSystems.SocialAuthorityExperiment
+
+import SFT.SocialCollectiveSystems.SocialAuthorityValidation
+
+import SFT.SocialCollectiveSystems.SocialDependency
+
+import SFT.SocialCollectiveSystems.SocialDependencyGrammar
+
+import SFT.SocialCollectiveSystems.SocialDependencyEvidence
+
+import SFT.SocialCollectiveSystems.SocialDependencyExperiment
+
+import SFT.SocialCollectiveSystems.SocialDependencyValidation
+
+import SFT.SocialCollectiveSystems.SocialExclusion
+
+import SFT.SocialCollectiveSystems.SocialExclusionGrammar
+
+import SFT.SocialCollectiveSystems.SocialExclusionEvidence
+
+import SFT.SocialCollectiveSystems.SocialExclusionExperiment
+
+import SFT.SocialCollectiveSystems.SocialExclusionValidation
+
+import SFT.SocialCollectiveSystems.SocialStratification
+
+import SFT.SocialCollectiveSystems.SocialStratificationGrammar
+
+import SFT.SocialCollectiveSystems.SocialStratificationEvidence
+
+import SFT.SocialCollectiveSystems.SocialStratificationExperiment
+
+import SFT.SocialCollectiveSystems.SocialStratificationValidation
+
+import SFT.SocialCollectiveSystems.SocialGatekeeping
+
+import SFT.SocialCollectiveSystems.SocialGatekeepingGrammar
+
+import SFT.SocialCollectiveSystems.SocialGatekeepingEvidence
+
+import SFT.SocialCollectiveSystems.SocialGatekeepingExperiment
+
+import SFT.SocialCollectiveSystems.SocialGatekeepingValidation
+
+import SFT.SocialCollectiveSystems.SocialSocialNetwork
+
+import SFT.SocialCollectiveSystems.SocialSocialNetworkGrammar
+
+import SFT.SocialCollectiveSystems.SocialSocialNetworkEvidence
+
+import SFT.SocialCollectiveSystems.SocialSocialNetworkExperiment
+
+import SFT.SocialCollectiveSystems.SocialSocialNetworkValidation
+
+import SFT.SocialCollectiveSystems.SocialDiffusion
+
+import SFT.SocialCollectiveSystems.SocialDiffusionGrammar
+
+import SFT.SocialCollectiveSystems.SocialDiffusionEvidence
+
+import SFT.SocialCollectiveSystems.SocialDiffusionExperiment
+
+import SFT.SocialCollectiveSystems.SocialDiffusionValidation
+
+import SFT.SocialCollectiveSystems.SocialSynchronization
+
+import SFT.SocialCollectiveSystems.SocialSynchronizationGrammar
+
+import SFT.SocialCollectiveSystems.SocialSynchronizationEvidence
+
+import SFT.SocialCollectiveSystems.SocialSynchronizationExperiment
+
+import SFT.SocialCollectiveSystems.SocialSynchronizationValidation
+
+import SFT.SocialCollectiveSystems.SocialCascade
+
+import SFT.SocialCollectiveSystems.SocialCascadeGrammar
+
+import SFT.SocialCollectiveSystems.SocialCascadeEvidence
+
+import SFT.SocialCollectiveSystems.SocialCascadeExperiment
+
+import SFT.SocialCollectiveSystems.SocialCascadeValidation
+
+import SFT.SocialCollectiveSystems.SocialCollectiveTransition
+
+import SFT.SocialCollectiveSystems.SocialCollectiveTransitionGrammar
+
+import SFT.SocialCollectiveSystems.SocialCollectiveTransitionEvidence
+
+import SFT.SocialCollectiveSystems.SocialCollectiveTransitionExperiment
+
+import SFT.SocialCollectiveSystems.SocialCollectiveTransitionValidation
+
+import SFT.SocialCollectiveSystems.SocialSocialCycle
+
+import SFT.SocialCollectiveSystems.SocialSocialCycleGrammar
+
+import SFT.SocialCollectiveSystems.SocialSocialCycleEvidence
+
+import SFT.SocialCollectiveSystems.SocialSocialCycleExperiment
+
+import SFT.SocialCollectiveSystems.SocialSocialCycleValidation
+
+import SFT.SocialCollectiveSystems.SocialCulture
+
+import SFT.SocialCollectiveSystems.SocialCultureGrammar
+
+import SFT.SocialCollectiveSystems.SocialCultureEvidence
+
+import SFT.SocialCollectiveSystems.SocialCultureExperiment
+
+import SFT.SocialCollectiveSystems.SocialCultureValidation

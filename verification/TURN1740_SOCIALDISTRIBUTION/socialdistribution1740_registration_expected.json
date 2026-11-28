@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-DISTRIBUTION-001-E1",
+  "claim_id": "SFT-SOCIAL-DISTRIBUTION-001",
+  "frozen_relation": "population-resource-share-carrier__distribution-population-bounded__member-to-share-relation__population-frame-stock-shares-access-time-and-missing-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-DISTRIBUTION-001.json",
+  "source_snapshot_hash": "sha256:cc5816ca946c28855845d1d3cb0aae67a4e9eee18d4a18ff8c6c3d1107756a5f",
+  "target_ids": [
+    "sft-social-distribution-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-distribution-001-external-social-evidence",
+      "WORLD-BANK-WDI-001",
+      "https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-DISTRIBUTION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:population-resource-share-carrier__member-to-share-relation__population-frame-stock-shares-access-time-and-missing-held__distribution-population-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:population-resource-share-carrier__member-to-share-relation__population-frame-stock-shares-access-time-and-missing-held__distribution-population-bounded",
+  "falsification_condition": "Reject if an average, rank or index replaces the complete share distribution.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

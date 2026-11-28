@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-CONFLICT-001-E1",
+  "claim_id": "SFT-SOCIAL-CONFLICT-001",
+  "frozen_relation": "agents-incompatible-claims-action-carrier__conflict-definition-bounded__claim-opposition-and-harm-relation__claims-capabilities-actions-harms-time-and-alternatives-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-CONFLICT-001.json",
+  "source_snapshot_hash": "sha256:f63dd3b5a08287c684948109a6322243dfc6ef1c7f7f584fba424140118765f3",
+  "target_ids": [
+    "sft-social-conflict-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-conflict-001-external-social-evidence",
+      "UCDP-DOWNLOADS-001",
+      "https://ucdp.uu.se/downloads/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-CONFLICT-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:agents-incompatible-claims-action-carrier__claim-opposition-and-harm-relation__claims-capabilities-actions-harms-time-and-alternatives-held__conflict-definition-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:agents-incompatible-claims-action-carrier__claim-opposition-and-harm-relation__claims-capabilities-actions-harms-time-and-alternatives-held__conflict-definition-bounded",
+  "falsification_condition": "Reject if disagreement alone becomes violence or one source defines every party's claim.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

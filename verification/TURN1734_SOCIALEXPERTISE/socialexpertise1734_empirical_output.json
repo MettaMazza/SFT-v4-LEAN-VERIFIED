@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-SOCIAL-EXPERTISE-001",
+    "expected_observation_label": "social:agent-domain-performance-record-carrier__competence-to-task-relation__domain-training-method-performance-errors-and-updates-held__expertise-domain-bounded",
+    "experiment_id": "SFT-EXP-SOCIAL-EXPERTISE-001-E1",
+    "falsification_condition": "Reject credential, title or confidence as sufficient evidence of a claim.",
+    "frozen_relation": "agent-domain-performance-record-carrier__expertise-domain-bounded__competence-to-task-relation__domain-training-method-performance-errors-and-updates-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "social:agent-domain-performance-record-carrier__competence-to-task-relation__domain-training-method-performance-errors-and-updates-held__expertise-domain-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-SOCIAL-EXPERTISE-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:2fc1394f928d8858b195becc9979b760576260d4d383c13d5fdc19434f5f1b1f",
+    "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-EXPERTISE-001.json",
+    "target_ids": [
+      "sft-social-expertise-001-external-social-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-social-expertise-001-external-social-evidence",
+        "GSS-NORC-001",
+        "https://gss.norc.org/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "GSS-NORC-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:aec90f7cc72e7cf4520882ec9329595de520dd8dc44f011da8514e9838eac124",
+    "falsification_condition": "Reject credential, title or confidence as sufficient evidence of a claim.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:1adfdcd7c839ab88a3396d1732a5a6d311b26cef7c9476c575ed79d6c7cb5fe7",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:8c6a7d838ff973b314102495018fffee708d3987da795bba1ce1d451c431bfe3",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-SOCIAL-EXPERTISE-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:9c1d6187d4be6f06318b34bb0bc27a015daf73a63474cb87aa5a27a870dea771",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:5fd518b604fb8ecb9b826d068b6e3a89876b4339277d1de4264e630b879a4860",
+      "prediction_seal_hash": "sha256:06fb834682d3524cbe6a37759ae675d0647e4235d6920c9fdfa504cb00406468",
+      "program_hash": "sha256:da99a376981f45bb4023955c571ddc42ec3703ddd30936bbea6c1fe97f54458f",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:3c3b8f2b1f9bec92b508038c7b3ee16d23c25489955d3af202d63bc078eb9eed",
+      "target_material_present": false,
+      "trace_hash": "sha256:3c314c78ee802e23a8f584af083eac0de6e8c72f1fa0d32c2c411fcf3ce583e5"
+    },
+    "measurement_receipt_hash": "sha256:73f21c58cac6ba86cf142b28aa65b3a9729189904501f846b18499bfe44a76a6",
+    "measurements": [
+      "sft-social-expertise-001-external-social-evidence: predicted social:agent-domain-performance-record-carrier__competence-to-task-relation__domain-training-method-performance-errors-and-updates-held__expertise-domain-bounded; observed social:agent-domain-performance-record-carrier__competence-to-task-relation__domain-training-method-performance-errors-and-updates-held__expertise-domain-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:a7019044ee7d789be286b67a2ab592b54d4f59c0444bcbb9eb472014440cb485",
+      "custodian_id": "SFT-EXP-SOCIAL-EXPERTISE-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:aec90f7cc72e7cf4520882ec9329595de520dd8dc44f011da8514e9838eac124",
+      "prediction_seal_hash": "sha256:06fb834682d3524cbe6a37759ae675d0647e4235d6920c9fdfa504cb00406468",
+      "registered_target_identity_hash": "sha256:3c3b8f2b1f9bec92b508038c7b3ee16d23c25489955d3af202d63bc078eb9eed",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:506df62582593e492e8428c3a4dc4cd7e7091816903546b693c260f65094ba9e"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-socialexpertise1734"
+  }
+}

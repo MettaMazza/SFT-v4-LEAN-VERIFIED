@@ -19,12 +19,14 @@ dirty=False
 for name in modules:
  relative=name.replace('.','/')+'.lean'
  source=root/relative;dest=stage/relative;dest.parent.mkdir(parents=True,exist_ok=True)
- if not dirty and '--incremental' in sys.argv and dest.with_suffix('.olean').exists() and dest.read_bytes()==source.read_bytes():
+ c=build/(name.replace('.','_')+'.c');obj=c.with_suffix('.o')
+ if not dirty and '--incremental' in sys.argv and dest.with_suffix('.olean').exists() and obj.exists() and dest.read_bytes()==source.read_bytes():
   objects.append(str(build/(name.replace('.','_')+'.o')))
   continue
  dirty=True
+ dest.with_suffix('.olean').unlink(missing_ok=True)
+ obj.unlink(missing_ok=True)
  shutil.copyfile(source,dest)
- c=build/(name.replace('.','_')+'.c');obj=c.with_suffix('.o')
  subprocess.run([str(toolchain/'lean'),'-R',str(stage),'-j1','-M8192','-o',str(dest.with_suffix('.olean')),'-c',str(c),str(dest)],env=env,check=True)
  subprocess.run([str(toolchain/'leanc'),'-O3','-c',str(c),'-o',str(obj)],check=True)
  objects.append(str(obj))

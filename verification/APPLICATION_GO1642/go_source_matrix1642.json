@@ -1,0 +1,48 @@
+[
+  {
+    "snapshot": "Go-winning-09502d6",
+    "sha256": "ef95aad582a395dc81cdeeca09d04db52972a25e79dd429c145158c6a5a847ea",
+    "git_blob_sha": "ecc06c7a3ca51e497019b81b0625ad49d5e018a6",
+    "constants": {
+      "TT_SIZE": "1 << 18",
+      "NODE_BUDGET": "1 << 19"
+    },
+    "root_selection": "def select_sft_move(board, color, ceiling=8):\n    \"\"\"Select the best move using SFT iterative deepening.\"\"\"\n    legal_moves = board.get_legal_moves(color)\n    if not legal_moves:\n        return None\n    if len(legal_moves) == 1:\n        return legal_moves[0]\n\n    candidates = get_dynamic_sparse_moves(board, color, legal_moves)\n\n    # Fresh TT generation\n    tt_gen[0] += 1\n    nodes_left[0] = NODE_BUDGET\n    pass_aborted[0] = 0\n    \n    # Clear move ordering heuristics for the new search\n    for i in range(len(history_table)):\n        history_table[i] = 0\n    for i in range(len(killer_moves)):\n        killer_moves[i][0] = -1\n        killer_moves[i][1] = -1\n\n    best_move = candidates[0]\n    best_val = VALUE_FLOOR\n\n    for depth in range(1, ceiling + 1):\n        if pass_aborted[0] == 1:\n            break\n\n        depth_best_move = None\n        depth_best_val = VALUE_FLOOR\n        a = VALUE_FLOOR\n\n        for m in candidates:\n            if pass_aborted[0] == 1:\n                break\n            nb = board.copy()\n            nb.play_move(m, color)\n            child_val = alphabeta_sft(nb, depth - 1, invert_value(VALUE_CEILING),\n                                       invert_value(a), 3 - color, False)\n            if pass_aborted[0] == 1:\n                break\n            my_val = invert_value(child_val)\n\n            if value_greater(my_val, depth_best_val):\n                depth_best_val = my_val\n                depth_best_move = m\n            if value_greater(my_val, a):\n                a = my_val\n\n        if pass_aborted[0] == 0 and depth_best_move is not None:\n            # This pass completed \u2014 record its result.\n            best_move = depth_best_move\n            best_val = depth_best_val\n\n    return best_move",
+    "root_worker": "",
+    "original_execution": false
+  },
+  {
+    "snapshot": "Go-winning-2efcc6b",
+    "sha256": "62069645154e3454bd4057660598c61008dcd2464a8d6792db0f176e5c15c6ab",
+    "git_blob_sha": "6913cc872cbf7b32b73860583c2de3f125ed83ba",
+    "constants": {
+      "PACK_BASE": "1 << 32",
+      "TT_SIZE": "1 << 18",
+      "NODE_BUDGET": "1 << 19"
+    },
+    "root_selection": "def select_sft_move(board, color, ceiling=8):\n    \"\"\"Select the best move using SFT iterative deepening with a parallel root.\"\"\"\n    legal_moves = board.get_legal_moves(color)\n    if not legal_moves:\n        return None\n    if len(legal_moves) == 1:\n        return legal_moves[0]\n\n    candidates = sorted(get_dynamic_sparse_moves(board, color, legal_moves))\n    best_move = candidates[0]\n\n    pool = _get_pool()\n    for depth in range(1, ceiling + 1):\n        results = pool.map(_eval_root_candidate,\n                           [(board, color, m, depth) for m in candidates])\n        if any(v is None for _, v in results):\n            break  # a subtree hit its node budget \u2014 keep the last completed pass\n        depth_best_move = None\n        depth_best_val = VALUE_FLOOR\n        for m, v in results:  # fixed order: lowest index wins exact ties\n            if value_greater(v, depth_best_val):\n                depth_best_val = v\n                depth_best_move = m\n        if depth_best_move is not None:\n            best_move = depth_best_move\n\n    return best_move",
+    "root_worker": "def _eval_root_candidate(task):\n    board, color, m, depth = task\n    # Fresh, task-local search state: no cross-task reuse (determinism).\n    tt_gen[0] += 1\n    nodes_left[0] = NODE_BUDGET\n    pass_aborted[0] = 0\n    for i in range(len(history_table)):\n        history_table[i] = 0\n    for km in killer_moves:\n        km[0] = -1\n        km[1] = -1\n    nb = board.copy()\n    nb.play_move(m, color)\n    child_val = alphabeta_sft(nb, depth - 1, invert_value(VALUE_CEILING),\n                              invert_value(VALUE_FLOOR), 3 - color, False)\n    if pass_aborted[0] == 1:\n        return (m, None)  # honest abort: this pass is incomplete\n    return (m, invert_value(child_val))",
+    "original_execution": false
+  },
+  {
+    "snapshot": "Go-winning-9fcefeb",
+    "sha256": "70ffaf37338597a1a9fe3f9c521802d1d2347df643727b2d0cef29aea5efc585",
+    "git_blob_sha": "406d1f9346cfad4cfa35d6351c7d692d1f51b083",
+    "constants": {},
+    "root_selection": "def select_sft_move(board, color, depth=5):\n    legal_moves = board.get_legal_moves(color)\n    if not legal_moves:\n        return None\n        \n    candidates = get_dynamic_sparse_moves(board, color, legal_moves)\n    if len(candidates) == 1:\n        return candidates[0]\n        \n    seen_str = \"|\" + \"\".join(map(str, board.board)) + \"|\"\n    \n    # Prepare arguments for multiprocessing\n    worker_args = []\n    for m in candidates:\n        worker_args.append((board, m, color, depth, seen_str))\n        \n    # Launch parallel worker pool\n    num_cores = multiprocessing.cpu_count()\n    best_move = candidates[0]\n    best_val = -10000 if color == 1 else 10000\n    \n    with multiprocessing.Pool(processes=min(num_cores, len(candidates))) as pool:\n        results = pool.map(evaluate_candidate_worker, worker_args)\n        \n    # Aggregate results\n    for v, m in results:\n        if color == 1: # Black maximizes\n            if v > best_val:\n                best_val = v\n                best_move = m\n        else: # White minimizes\n            if v < best_val:\n                best_val = v\n                best_move = m\n                \n    return best_move",
+    "root_worker": "def evaluate_candidate_worker(args):\n    board, m, color, depth, seen_str = args\n    # Play the candidate move\n    nb = board.copy()\n    nb.play_move(m, color)\n    sig = \"|\" + \"\".join(map(str, nb.board)) + \"|\"\n    new_seen_str = seen_str + sig\n    \n    # Iterative deepening from depth 1 to 'depth - 1' on the subtree\n    # Workers maintain their own local TT populated by shallow passes\n    global transposition_table\n    transposition_table.clear()\n    \n    best_v = 0\n    for d in range(1, depth):\n        # Full window search on the subtree\n        best_v = alphabeta(nb, d, -10000, 10000, 3 - color, new_seen_str, False)\n        \n    return (best_v, m)",
+    "original_execution": false
+  },
+  {
+    "snapshot": "Go-winning-f318805",
+    "sha256": "ef95aad582a395dc81cdeeca09d04db52972a25e79dd429c145158c6a5a847ea",
+    "git_blob_sha": "ecc06c7a3ca51e497019b81b0625ad49d5e018a6",
+    "constants": {
+      "TT_SIZE": "1 << 18",
+      "NODE_BUDGET": "1 << 19"
+    },
+    "root_selection": "def select_sft_move(board, color, ceiling=8):\n    \"\"\"Select the best move using SFT iterative deepening.\"\"\"\n    legal_moves = board.get_legal_moves(color)\n    if not legal_moves:\n        return None\n    if len(legal_moves) == 1:\n        return legal_moves[0]\n\n    candidates = get_dynamic_sparse_moves(board, color, legal_moves)\n\n    # Fresh TT generation\n    tt_gen[0] += 1\n    nodes_left[0] = NODE_BUDGET\n    pass_aborted[0] = 0\n    \n    # Clear move ordering heuristics for the new search\n    for i in range(len(history_table)):\n        history_table[i] = 0\n    for i in range(len(killer_moves)):\n        killer_moves[i][0] = -1\n        killer_moves[i][1] = -1\n\n    best_move = candidates[0]\n    best_val = VALUE_FLOOR\n\n    for depth in range(1, ceiling + 1):\n        if pass_aborted[0] == 1:\n            break\n\n        depth_best_move = None\n        depth_best_val = VALUE_FLOOR\n        a = VALUE_FLOOR\n\n        for m in candidates:\n            if pass_aborted[0] == 1:\n                break\n            nb = board.copy()\n            nb.play_move(m, color)\n            child_val = alphabeta_sft(nb, depth - 1, invert_value(VALUE_CEILING),\n                                       invert_value(a), 3 - color, False)\n            if pass_aborted[0] == 1:\n                break\n            my_val = invert_value(child_val)\n\n            if value_greater(my_val, depth_best_val):\n                depth_best_val = my_val\n                depth_best_move = m\n            if value_greater(my_val, a):\n                a = my_val\n\n        if pass_aborted[0] == 0 and depth_best_move is not None:\n            # This pass completed \u2014 record its result.\n            best_move = depth_best_move\n            best_val = depth_best_val\n\n    return best_move",
+    "root_worker": "",
+    "original_execution": false
+  }
+]

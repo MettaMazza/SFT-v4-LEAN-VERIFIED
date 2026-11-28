@@ -1,7 +1,16 @@
-Receipt-bound Fold protein recreation
+Fold protein — original native Lean applications and retained successful construction
 
-Run applications/fold_protein/run.sh [output.pdb]. Build tools/build_fold_protein.py. Validate preserved source hashes and native replay with tools/validate_fold_protein.py --build.
+applications/fold_protein/run.sh [output.pdb]
+  Recreate the successful 76-state target-assisted ubiquitin path on the original 576-state lattice. The 228-atom PDB is byte-identical to the original receipt and both metrics meet its original tolerance.
 
-This reproduces the successful target-assisted 76-state ubiquitin path on the original 576-state lattice. It generates 228 backbone atoms, writes the exact preserved PDB bytes and evaluates the original whole-structure Kabsch TM-score and C-alpha distance RMSD. Preserved target, path, configurations and source files are under reference/applications/protein-lattice-c82cca4. The original programs are never executed by these commands.
+applications/fold_protein/predict.sh SEQUENCE [EXPERIMENTAL.pdb] OUTPUT.pdb
+  Original predictor CLI. Without an experimental file, run secondary-structure smoothing and two greedy loop-packing sweeps. With an experimental file, run the original nine-state simulated-annealing optimizer, including its full cooling schedule and acceptance behavior. This separate source path does not replace the successful 576-state retained construction.
 
-The separate nine-state empirical optimizer and blind release are not substituted for this receipt-bound successful construction. See SOURCE_CORRESPONDENCE.json and verification/APPLICATION_PROTEIN1641 for numerical dependencies, native checks and receipt comparison.
+applications/fold_protein/score.sh GENERATED.pdb TARGET.pdb
+  Original whole-structure Kabsch TM-score CLI.
+
+Build: python3 tools/build_fold_protein.py [--predictor | --scorer | --checks]
+Validation: python3 tools/validate_fold_protein.py --build --full
+  Runs native Lean only, checks the original source/data hashes, reproduces the successful PDB/metrics, executes 23 additional fixtures and runs the complete 1,015,750-proposal annealing schedule on a five-residue fixture. The archived run took 39.67 seconds and about 38 MB RSS.
+
+Preserved source, configurations and records: reference/applications/protein-lattice-c82cca4. Exact function mapping and actual host-library axiom dependencies: SOURCE_CORRESPONDENCE.json and verification/APPLICATION_PROTEIN1641/1643. Partial executable loops do not claim universal termination proofs. No original Python program or old engine is executed by these commands.

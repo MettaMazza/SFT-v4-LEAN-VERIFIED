@@ -1,0 +1,35 @@
+/Users/dolltrading/Documents/Codex/2026-10-26/p/work/turn1064_recovery/.lake/build/applications/protein/source/SFT/Applications/Protein/Score.lean:17:13: error: Function expected at
+  false
+but this term has type
+  Bool
+
+Note: Expected a function because this term is being applied to the argument
+  for (p, q) in [(0, 1), (0, 2), (1, 2)] do
+    let mut aa := 0.0;
+    let mut bb := 0.0;
+    let mut ab := 0.0
+    for i in [:3] do
+      aa := aa + entry b i p * entry b i p
+      bb := bb + entry b i q * entry b i q
+      ab := ab + entry b i p * entry b i q
+    if ab.abs > 1e-16 * (aa * bb).sqrt then 
+      active := true
+      let tau := (bb - aa) / (2 * ab)
+      let t := (if tau < 0 then -1 else 1) / (tau.abs + (1 + tau * tau).sqrt)
+      let cs := 1 / (1 + t * t).sqrt
+      let sn :=
+        cs *
+          t
+            for i in [:3] do
+              let bp := entry b i p;
+              let bq := entry b i q
+              b := b.set! i ((b[i]!).set! p (cs * bp - sn * bq) |>.set! q (sn * bp + cs * bq))
+              let vp := entry v i p;
+              let vq := entry v i q
+              v := v.set! i ((v[i]!).set! p (cs * vp - sn * vq) |>.set! q (sn * vp + cs * vq))
+Traceback (most recent call last):
+  File "/Users/dolltrading/Documents/Codex/2026-10-26/p/work/turn1064_recovery/tools/build_fold_protein.py", line 34, in <module>
+    subprocess.run([str(toolchain/'lean'),'-R',str(stage),'-j1','-M8192','-o',str(dest.with_suffix('.olean')),'-c',str(c),str(dest)],env=env,check=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Users/dolltrading/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean', '-R', '/Users/dolltrading/Documents/Codex/2026-10-26/p/work/turn1064_recovery/.lake/build/applications/protein/source', '-j1', '-M8192', '-o', '/Users/dolltrading/Documents/Codex/2026-10-26/p/work/turn1064_recovery/.lake/build/applications/protein/source/SFT/Applications/Protein/Score.olean', '-c', '/Users/dolltrading/Documents/Codex/2026-10-26/p/work/turn1064_recovery/.lake/build/applications/protein/SFT_Applications_Protein_Score.c', '/Users/dolltrading/Documents/Codex/2026-10-26/p/work/turn1064_recovery/.lake/build/applications/protein/source/SFT/Applications/Protein/Score.lean']' returned non-zero exit status 1.

@@ -13,7 +13,12 @@ def visit(name):
  source=root/(name.replace('.','/')+'.lean')
  for dep in re.findall(r'^import\s+(SFT\.[A-Za-z0-9_.]+)',source.read_text(),re.M):visit(dep)
  modules.append(name)
-visit('SFT.Applications.Protein.Main')
+entry='SFT.Applications.Protein.Main'
+executable='protein'
+if '--predictor' in sys.argv:entry='SFT.Applications.Protein.PredictMain';executable='predict_protein'
+if '--scorer' in sys.argv:entry='SFT.Applications.Protein.ScoreMain';executable='score_protein'
+if '--checks' in sys.argv:entry='SFT.Applications.Protein.PredictCheck';executable='predict_check'
+visit(entry)
 objects=[]
 dirty=False
 for name in modules:
@@ -31,5 +36,5 @@ for name in modules:
  subprocess.run([str(toolchain/'leanc'),'-O3','-c',str(c),'-o',str(obj)],check=True)
  objects.append(str(obj))
  print('BUILT',name,flush=True)
-subprocess.run([str(toolchain/'leanc'),'-O3','-o',str(build/'protein')]+objects,check=True)
-print('BUILT',build/'protein',flush=True)
+subprocess.run([str(toolchain/'leanc'),'-O3','-o',str(build/executable)]+objects,check=True)
+print('BUILT',build/executable,flush=True)

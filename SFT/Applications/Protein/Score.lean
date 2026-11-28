@@ -11,23 +11,27 @@ def multiply (a b : Matrix) : Matrix := (List.range 3).toArray.map fun i => (Lis
 def svd (c : Matrix) : Matrix × Array Float × Matrix := Id.run do
  let mut b := c
  let mut v := identity
+ let mut active := true
  for _ in [:64] do
-  for (p,q) in [(0,1),(0,2),(1,2)] do
-   let mut aa := 0.0; let mut bb := 0.0; let mut ab := 0.0
-   for i in [:3] do
-    aa := aa+entry b i p*entry b i p
-    bb := bb+entry b i q*entry b i q
-    ab := ab+entry b i p*entry b i q
-   if ab.abs > 1e-16*(aa*bb).sqrt then
-    let tau := (bb-aa)/(2*ab)
-    let t := (if tau < 0 then -1 else 1)/(tau.abs+(1+tau*tau).sqrt)
-    let cs := 1/(1+t*t).sqrt
-    let sn := cs*t
+  if active then
+   active := false
+   for (p,q) in [(0,1),(0,2),(1,2)] do
+    let mut aa := 0.0; let mut bb := 0.0; let mut ab := 0.0
     for i in [:3] do
-     let bp := entry b i p; let bq := entry b i q
-     b := b.set! i ((b[i]!).set! p (cs*bp-sn*bq) |>.set! q (sn*bp+cs*bq))
-     let vp := entry v i p; let vq := entry v i q
-     v := v.set! i ((v[i]!).set! p (cs*vp-sn*vq) |>.set! q (sn*vp+cs*vq))
+     aa := aa+entry b i p*entry b i p
+     bb := bb+entry b i q*entry b i q
+     ab := ab+entry b i p*entry b i q
+    if ab.abs > 1e-16*(aa*bb).sqrt then
+     active := true
+     let tau := (bb-aa)/(2*ab)
+     let t := (if tau < 0 then -1 else 1)/(tau.abs+(1+tau*tau).sqrt)
+     let cs := 1/(1+t*t).sqrt
+     let sn := cs*t
+     for i in [:3] do
+      let bp := entry b i p; let bq := entry b i q
+      b := b.set! i ((b[i]!).set! p (cs*bp-sn*bq) |>.set! q (sn*bp+cs*bq))
+      let vp := entry v i p; let vq := entry v i q
+      v := v.set! i ((v[i]!).set! p (cs*vp-sn*vq) |>.set! q (sn*vp+cs*vq))
  let s := (List.range 3).toArray.map fun j => ((entry b 0 j)^2+(entry b 1 j)^2+(entry b 2 j)^2).sqrt
  let order := ([0,1,2] : List Nat).mergeSort (fun i j => s[i]! ≥ s[j]!)
  b := b.map fun row => order.toArray.map fun j => row[j]!

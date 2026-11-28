@@ -9,7 +9,7 @@
     "constructed_pdb": "0036d16f9a70d03458ffc2bdfc32876f1fc77f7dac88379cb69352840b02a21d",
     "development_log": "c1e7381223d6fed9e4c6a04cc2d3f19f21c925983f240a1c201b3c9e8fec8bfd"
   },
-  "scope": "Exact successful 576-state target-assisted 76-residue construction and scoring route bound by the release replay; this does not replace it with the separate nine-state optimizer or blind release.",
+  "scope": "Complete original predictor and scorer executable paths, plus the successful 576-state target-assisted 76-residue receipt recreation. Preserve the distinct nine-state optimizer and 576-state retained construction; do not substitute one for the other.",
   "operations": {
     "cross_product": "Vec.cross",
     "normalize": "Vec.normalize",
@@ -23,5 +23,164 @@
     "release states and mapping": "Witness.states; Main.main"
   },
   "numerical_backend": "The original Kabsch definition calls NumPy 3x3 SVD. Native Score.svd evaluates the same covariance decomposition with one-sided Jacobi rotations; full-source receipt metrics are compared at their original 1e-12 absolute tolerance. No Python/NumPy execution.",
-  "evidence": "verification/APPLICATION_PROTEIN1641"
+  "evidence": "verification/APPLICATION_PROTEIN1641",
+  "full_predictor_operations": [
+    {
+      "source": "tools/predict_structure.py",
+      "function": "cross_product",
+      "line": 49,
+      "native": "Geometry.Vec.cross"
+    },
+    {
+      "source": "tools/predict_structure.py",
+      "function": "normalize",
+      "line": 56,
+      "native": "Geometry.Vec.normalize"
+    },
+    {
+      "source": "tools/predict_structure.py",
+      "function": "place_next_atom",
+      "line": 62,
+      "native": "Geometry.placeNextAtom"
+    },
+    {
+      "source": "tools/predict_structure.py",
+      "function": "predict_secondary_structure",
+      "line": 101,
+      "native": "Prediction.predictSecondaryStructure"
+    },
+    {
+      "source": "tools/predict_structure.py",
+      "function": "build_backbone_coordinates",
+      "line": 146,
+      "native": "Geometry.buildBackboneCoordinates"
+    },
+    {
+      "source": "tools/predict_structure.py",
+      "function": "evaluate_conformation",
+      "line": 193,
+      "native": "Prediction.evaluateConformation"
+    },
+    {
+      "source": "tools/predict_structure.py",
+      "function": "optimize_tertiary_packing",
+      "line": 300,
+      "native": "Prediction.optimizeTertiaryPacking"
+    },
+    {
+      "source": "tools/predict_structure.py",
+      "function": "write_pdb",
+      "line": 370,
+      "native": "Geometry.pdbText; PredictMain/main filesystem write"
+    },
+    {
+      "source": "tools/predict_structure.py",
+      "function": "parse_pdb_backbone",
+      "line": 389,
+      "native": "Prediction.parsePDBBackbone"
+    },
+    {
+      "source": "tools/predict_structure.py",
+      "function": "compute_dihedral",
+      "line": 426,
+      "native": "Geometry.computeDihedral"
+    },
+    {
+      "source": "tools/predict_structure.py",
+      "function": "analyze_backbone_angles",
+      "line": 473,
+      "native": "Prediction.analyzeBackboneAngles"
+    },
+    {
+      "source": "tools/predict_structure.py",
+      "function": "snap_to_sft_candidates",
+      "line": 505,
+      "native": "Prediction.snapToSFTCandidates"
+    },
+    {
+      "source": "tools/predict_structure.py",
+      "function": "kabsch",
+      "line": 542,
+      "native": "Score.kabsch"
+    },
+    {
+      "source": "tools/predict_structure.py",
+      "function": "compute_tm",
+      "line": 552,
+      "native": "Score.computeTM (predictor early-zero); ScoreMain.main (scorer empty-array NaN)"
+    },
+    {
+      "source": "tools/predict_structure.py",
+      "function": "eval_candidate_sequence_multi",
+      "line": 567,
+      "native": "Prediction.evalCandidateSequenceMulti"
+    },
+    {
+      "source": "tools/predict_structure.py",
+      "function": "optimize_empirical_tm",
+      "line": 594,
+      "native": "Anneal.optimizeEmpiricalTM"
+    },
+    {
+      "source": "tools/predict_structure.py",
+      "function": "generate_from_empirical",
+      "line": 713,
+      "native": "Anneal.generateFromEmpirical"
+    },
+    {
+      "source": "tools/predict_structure.py",
+      "function": "main",
+      "line": 716,
+      "native": "PredictMain.main"
+    },
+    {
+      "source": "calculate_tm.py",
+      "function": "parse_ca",
+      "line": 4,
+      "native": "Geometry.parseCA"
+    },
+    {
+      "source": "calculate_tm.py",
+      "function": "kabsch",
+      "line": 12,
+      "native": "Score.kabsch"
+    },
+    {
+      "source": "calculate_tm.py",
+      "function": "compute_tm",
+      "line": 22,
+      "native": "Score.computeTM (predictor early-zero); ScoreMain.main (scorer empty-array NaN)"
+    },
+    {
+      "source": "calculate_tm.py",
+      "function": "main",
+      "line": 44,
+      "native": "ScoreMain.main"
+    }
+  ],
+  "nested_objective": "Anneal.objective",
+  "full_predictor_evidence": "verification/APPLICATION_PROTEIN1643",
+  "full_predictor_validation": {
+    "status": "PASS",
+    "full_original_predictor_complete": true,
+    "original_top_level_functions": 22,
+    "nested_objective_translated": true,
+    "native_fixtures": 23,
+    "cli_cases": 7,
+    "cooling_levels": 4063,
+    "proposal_evaluations": 1015750,
+    "full_schedule_residues": 5,
+    "full_schedule_elapsed_seconds": 39.67,
+    "full_schedule_peak_rss_bytes": 37978112,
+    "receipt_76_residue_PDB_unchanged": true,
+    "axiom_declarations": 56,
+    "empty_axiom_dependency_sets": 3,
+    "partial_runtime_loops": [
+      "randBelow",
+      "anneal"
+    ],
+    "original_programs_executed": false,
+    "science_entries_completed": 1146,
+    "all_four_applications_complete": false
+  }
 }

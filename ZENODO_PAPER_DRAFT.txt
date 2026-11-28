@@ -45457,3 +45457,28 @@ The original ratio list begins at 3/2 and ends at 377/233, formed from adjacent 
 Crystallographic count (II-1). The source doubles One to two, forms span=2+2=4 and count=span+1=5, checking that count against five One-units and the bound against doubled One. These are the exact source count comparisons.
 
 Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py, compare.py and claims_physics.py. Native source: SFT/Applications/Discovery/MaterialCallbacks.lean and PhysicsRegistry.lean. Evidence in verification/APPLICATION_DISCOVERY1623 contains 25 native checks, exact Fibonacci word/ratio/gap exports, 900 metadata-field comparisons across 225 physics records and 36 declarations with empty Lean axiom dependencies. The remaining 109 bindings are enumerated, including four implemented audit bodies awaiting the full registry. Chronological reference: TIMELINE.txt, TURN1623.
+
+
+1530. Native thermal, recurrence and occupation operations
+
+The discovery application binds 235 of 334 original physics records. Its combined native runner processes 257 records: 254 successful callbacks and three original definition-only skips. The ten thermodynamic callbacks retain the source operations below.
+
+Erasure (I-10) sets image=1/3 and constructs preimages (1/3)/2=1/6 and (1/3)/2+1/2=2/3. Both fold to 1/3 and differ from one another. The original atomic cost is 1/2, checked below One and with twice the cost equal to One.
+
+Condensation (I-9) returns ground occupation One for mean throw t<1/2, otherwise the guarded difference 1−t. The original cold and warm inputs are 3/10 and 7/10, giving occupations One and 3/10. The threshold check is 1/2+1/2=1. Equality t=1/2 takes the thermal branch, and t=1 preserves the source guarded-take error.
+
+Recurrence (I-8) starts at 1/q, takes one fold and initializes the count to One. It checks for return before each of at most 64 further folds/increments. For q=3,5,7,11, the counts are 2,4,3,10, each below twelve. The original integer least-common-multiple operation is ab/gcd(a,b); sequential application gives lcm(2,4,3,10)=60, greater than the largest component count ten. The source loop limit remains unchanged: a nonreturning input can reach the terminal count 65, which is retained as its loop result rather than reinterpreted as a proved period.
+
+Fluctuation and return (I-7). A separate source orbit starts with 1/q and appends at most twelve subsequent states, stopping before appending a returned initial state. At q=7 it stores 1/7,2/7,4/7. Throw doubles a state and removes One only if the doubled value exceeds One, yielding throws 2/7,4/7,1/7. Their guarded spread is 4/7−1/7=3/7<1. Folding the initial orbit state three times returns to it. The callback checks both the positive spread and this return.
+
+Transition and statistics (I-6 and I-5). The source checks binary threshold 1/2 and tripling threshold 2/3 by completing each to One. Its order-parameter predicate first requires coupling>threshold, then checks the guarded excess below One and equal to a repeated construction. This preserves short-circuiting at and below threshold; the original inputs are 2/5 and 3/5 around 1/2. The statistics callback retains the One/two/three occupancy comparisons and the single-hand/paired-hand assignments.
+
+Thermodynamic-law operations (I-4). The equality test assigns three mean throws to 1/2 and checks all three equalities. The closed residue set is {1/7,2/7,3/7,4/7,5/7,6/7}; folding permutes it to {2/7,4/7,6/7,1/7,3/7,5/7}. The source sorts and compares these lists and independently sums them, obtaining total three before and after. Six configuration counts 1,2,4,8,16,32 are checked nondecreasing. The floor operation checks 1/2<1 and two floor values summing to One.
+
+Canonical occupation (I-3) appends five successive values starting at One and halves after each append, giving 1,1/2,1/4,1/8,1/16 and partition total Z=31/16. The source checks nonincrease, each normalized value equal to or below One, and the first two adjacent halving identities. The normalized shares are 16/31,8/31,4/31,2/31,1/31. The exact executable comparison list is retained.
+
+Configuration count (I-2) starts at One and doubles d times. It checks W(3)W(4)=W(7), namely 8·16=128, and nondecrease across depths zero through seven. It separately checks W(1)=2 and W(0)=1. Zero or negative integer depths retain the original empty-range result One.
+
+Mean throw (I-1) uses the original population 1/3,5/7,2/9,7/11,4/5,3/13. Its throw operation gives 2/3,3/7,4/9,3/11,3/5,6/13. Let S be their exact rational sum. The construction divides S by six to obtain the mean T=S/6 and checks S=6T, as well as every throw equal to or below One. No population input is changed.
+
+Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py, compare.py and claims_physics.py. Native source: SFT/Applications/Discovery/ThermalCallbacks.lean and PhysicsRegistry.lean. Evidence in verification/APPLICATION_DISCOVERY1624 contains 29 native checks, exact period/recurrence exports, 940 metadata-field comparisons across 235 physics records and 33 declarations with empty Lean axiom dependencies. The remaining 99 bindings are enumerated, including four implemented audit bodies awaiting the full registry. Chronological reference: TIMELINE.txt, TURN1624.

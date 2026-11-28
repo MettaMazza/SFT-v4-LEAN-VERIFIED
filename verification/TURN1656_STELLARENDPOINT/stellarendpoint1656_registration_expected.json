@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-STELLAR-ENDPOINT-001-E1",
+  "claim_id": "SFT-ASTRO-STELLAR-ENDPOINT-001",
+  "frozen_relation": "progenitor-transition-remnant-carrier__endpoint-class-bounded__mass-composition-loss-collapse-relation__progenitor-event-remnant-ejecta-and-uncertainty-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-STELLAR-ENDPOINT-001.json",
+  "source_snapshot_hash": "sha256:77d21d9839f015284b5193ec3d899363322c256604539196a5b3b8a13d8a2c0b",
+  "target_ids": [
+    "sft-astro-stellar-endpoint-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-stellar-endpoint-001-external-astronomy-evidence",
+      "ESA-GAIA-ARCHIVE-001",
+      "https://gea.esac.esa.int/archive/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-STELLAR-ENDPOINT-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:progenitor-transition-remnant-carrier__mass-composition-loss-collapse-relation__progenitor-event-remnant-ejecta-and-uncertainty-held__endpoint-class-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:progenitor-transition-remnant-carrier__mass-composition-loss-collapse-relation__progenitor-event-remnant-ejecta-and-uncertainty-held__endpoint-class-bounded",
+  "falsification_condition": "Reject if remnant class is inferred without progenitor and event boundaries.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

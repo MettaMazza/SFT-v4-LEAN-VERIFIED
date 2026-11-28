@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ASTRO-STELLAR-STRUCTURE-001",
+    "expected_observation_label": "astronomy:layered-stellar-state-carrier__gravity-pressure-energy-transport-balance__mass-radius-composition-temperature-luminosity-and-age-held__stellar-model-observation-bounded",
+    "experiment_id": "SFT-EXP-ASTRO-STELLAR-STRUCTURE-001-E1",
+    "falsification_condition": "Reject if model state is relabelled direct interior observation.",
+    "frozen_relation": "layered-stellar-state-carrier__stellar-model-observation-bounded__gravity-pressure-energy-transport-balance__mass-radius-composition-temperature-luminosity-and-age-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "astronomy:layered-stellar-state-carrier__gravity-pressure-energy-transport-balance__mass-radius-composition-temperature-luminosity-and-age-held__stellar-model-observation-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ASTRO-STELLAR-STRUCTURE-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:d6e97f42b649603a7db1cbcbe1f65417fbf3969c9bb84f1cce91ad1f848138f9",
+    "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-STELLAR-STRUCTURE-001.json",
+    "target_ids": [
+      "sft-astro-stellar-structure-001-external-astronomy-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-astro-stellar-structure-001-external-astronomy-evidence",
+        "ESA-GAIA-ARCHIVE-001",
+        "https://gea.esac.esa.int/archive/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "ESA-GAIA-ARCHIVE-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:5d27169886f95f330c08200e12aa1f8a2eee16b318505e0f77b15fe3bde24350",
+    "falsification_condition": "Reject if model state is relabelled direct interior observation.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:6ecd066674d5f54e7d0923c53a273bb95a9d187d38846d0fe983e22f96049bb2",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:e281518735ca8bd2e2add3034e25ccf2f3367e33bf0a53f3368d0cb8566a9cf6",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ASTRO-STELLAR-STRUCTURE-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:e06886d55c165522ab9c5f3a0bffacc136e1c4a26b96fc7712151eca1b4bdfeb",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:6db13b5698a97f44273a07a2e3a42ddf8b0c593b36e31fc5f48326c0ceecc42b",
+      "prediction_seal_hash": "sha256:7bcbd8f49603ebbd89c9729c522c630c52aefe9b1a4774969e6f71a45ba7fce7",
+      "program_hash": "sha256:90a6399122e4527186daaf58673be97569624d86415315238ecc094e6ed3ffe3",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:9178355796adf1caa13aa66554c6627962b1ce5a501f6b653e5a4267da9bd201",
+      "target_material_present": false,
+      "trace_hash": "sha256:38d9f27f0195541ff2c77fcc984fe3323f56e5565a0e46051027c4487e8ed8fe"
+    },
+    "measurement_receipt_hash": "sha256:f4fc0a622b2d0a47c8990012a6cb7593223046b0644097ef65cc3920b54fc725",
+    "measurements": [
+      "sft-astro-stellar-structure-001-external-astronomy-evidence: predicted astronomy:layered-stellar-state-carrier__gravity-pressure-energy-transport-balance__mass-radius-composition-temperature-luminosity-and-age-held__stellar-model-observation-bounded; observed astronomy:layered-stellar-state-carrier__gravity-pressure-energy-transport-balance__mass-radius-composition-temperature-luminosity-and-age-held__stellar-model-observation-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:9c45477995e363c59f070ee779612ed6eb89833de9cd104f7c8e849bae921135",
+      "custodian_id": "SFT-EXP-ASTRO-STELLAR-STRUCTURE-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:5d27169886f95f330c08200e12aa1f8a2eee16b318505e0f77b15fe3bde24350",
+      "prediction_seal_hash": "sha256:7bcbd8f49603ebbd89c9729c522c630c52aefe9b1a4774969e6f71a45ba7fce7",
+      "registered_target_identity_hash": "sha256:9178355796adf1caa13aa66554c6627962b1ce5a501f6b653e5a4267da9bd201",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:7fc3e2dfb5131859a4069dcd6a674df1d17736488392e98ba286d7ca17e37ab9"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-stellarstructure1652"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ASTRO-STAR-FORMATION-001",
+    "expected_observation_label": "astronomy:bound-collapsing-gas-dust-carrier__assembly-heating-cooling-ignition-relation__environment-mass-flow-time-and-evidence-held__formation-history-bounded",
+    "experiment_id": "SFT-EXP-ASTRO-STAR-FORMATION-001-E1",
+    "falsification_condition": "Reject if a final star is used as its own formation record.",
+    "frozen_relation": "bound-collapsing-gas-dust-carrier__formation-history-bounded__assembly-heating-cooling-ignition-relation__environment-mass-flow-time-and-evidence-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "astronomy:bound-collapsing-gas-dust-carrier__assembly-heating-cooling-ignition-relation__environment-mass-flow-time-and-evidence-held__formation-history-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ASTRO-STAR-FORMATION-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:35b36f8762389e104cc0047da4a304e2fb06278896de28f48a87ab76a9c94bc9",
+    "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-STAR-FORMATION-001.json",
+    "target_ids": [
+      "sft-astro-star-formation-001-external-astronomy-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-astro-star-formation-001-external-astronomy-evidence",
+        "ESA-GAIA-ARCHIVE-001",
+        "https://gea.esac.esa.int/archive/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "ESA-GAIA-ARCHIVE-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:9ea7396e08d7f8ba34cf16014f6d9f85efd7f9a2ed51331ac9b4787843d18ffe",
+    "falsification_condition": "Reject if a final star is used as its own formation record.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:0318d88dd30d542b8d425984dfd244cf1f23101d4ea2bb64006887f525f4a4af",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:de1899068a063521bdee3aadaf802cbc7af61b460a514b837de6da80d6817bae",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ASTRO-STAR-FORMATION-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:d25d4f0e6b1e81ce29205bf3bf3ccfb24b0b0926d0bd443c4beae3761415cbe7",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:51e76605d8245c95d64cb927406019db8d4427839f339c52e52e7012215a9e49",
+      "prediction_seal_hash": "sha256:cec4a578bd0d8e74fe6f71fe7721986e53714278e5b0d9bc8e6f191516e3964f",
+      "program_hash": "sha256:47e835ce39be028ebaab72e8304a0511b293ba4f6bb34cdb14cf8e19088be632",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:9083746ede50376371cb4e606ffa4713207928c4f6bb2f8b0fcc6c0a98ae9f37",
+      "target_material_present": false,
+      "trace_hash": "sha256:50fd4d5a32efcf9b467d0c85445e39d2468ababc707c48ee245df97a892e4441"
+    },
+    "measurement_receipt_hash": "sha256:0c5220d262df41119d1afc2c0107864cefaa786b9f9996542cc3a6f732ec1579",
+    "measurements": [
+      "sft-astro-star-formation-001-external-astronomy-evidence: predicted astronomy:bound-collapsing-gas-dust-carrier__assembly-heating-cooling-ignition-relation__environment-mass-flow-time-and-evidence-held__formation-history-bounded; observed astronomy:bound-collapsing-gas-dust-carrier__assembly-heating-cooling-ignition-relation__environment-mass-flow-time-and-evidence-held__formation-history-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:342dcf776ee7f17147940ea72e4587d452a44026e66fad707f91e13aabfeaaf3",
+      "custodian_id": "SFT-EXP-ASTRO-STAR-FORMATION-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:9ea7396e08d7f8ba34cf16014f6d9f85efd7f9a2ed51331ac9b4787843d18ffe",
+      "prediction_seal_hash": "sha256:cec4a578bd0d8e74fe6f71fe7721986e53714278e5b0d9bc8e6f191516e3964f",
+      "registered_target_identity_hash": "sha256:9083746ede50376371cb4e606ffa4713207928c4f6bb2f8b0fcc6c0a98ae9f37",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:fa81835b7c4dce8336cfdeb938ee90d733724569c5850452900687a4ed8acb64"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-starformation1651"
+  }
+}

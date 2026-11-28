@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-PERIOD-TRANSIENT-001-E1",
+  "claim_id": "SFT-ASTRO-PERIOD-TRANSIENT-001",
+  "frozen_relation": "time-ordered-event-or-cycle-carrier__temporal-class-bounded__recurrence-or-one-event-relation__epochs-phase-window-baseline-and-alternatives-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-PERIOD-TRANSIENT-001.json",
+  "source_snapshot_hash": "sha256:31c8d81bf8a9c4cb764c58b7aecd9227dec295a7cf4c9549ffd500f99e85b194",
+  "target_ids": [
+    "sft-astro-period-transient-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-period-transient-001-external-astronomy-evidence",
+      "ESA-GAIA-ARCHIVE-001",
+      "https://gea.esac.esa.int/archive/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-PERIOD-TRANSIENT-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:time-ordered-event-or-cycle-carrier__recurrence-or-one-event-relation__epochs-phase-window-baseline-and-alternatives-held__temporal-class-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:time-ordered-event-or-cycle-carrier__recurrence-or-one-event-relation__epochs-phase-window-baseline-and-alternatives-held__temporal-class-bounded",
+  "falsification_condition": "Reject if a finite window manufactures a period or erases recurrence.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

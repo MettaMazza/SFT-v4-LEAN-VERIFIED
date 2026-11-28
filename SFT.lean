@@ -16383,3 +16383,73 @@ import SFT.AstronomyCosmology.AstronomicalVariabilityEvidence
 import SFT.AstronomyCosmology.AstronomicalVariabilityExperiment
 
 import SFT.AstronomyCosmology.AstronomicalVariabilityValidation
+
+import SFT.AstronomyCosmology.PeriodicityTransient
+
+import SFT.AstronomyCosmology.PeriodicityTransientGrammar
+
+import SFT.AstronomyCosmology.PeriodicityTransientEvidence
+
+import SFT.AstronomyCosmology.PeriodicityTransientExperiment
+
+import SFT.AstronomyCosmology.PeriodicityTransientValidation
+
+import SFT.AstronomyCosmology.StellarFormation
+
+import SFT.AstronomyCosmology.StellarFormationGrammar
+
+import SFT.AstronomyCosmology.StellarFormationEvidence
+
+import SFT.AstronomyCosmology.StellarFormationExperiment
+
+import SFT.AstronomyCosmology.StellarFormationValidation
+
+import SFT.AstronomyCosmology.StellarStructure
+
+import SFT.AstronomyCosmology.StellarStructureGrammar
+
+import SFT.AstronomyCosmology.StellarStructureEvidence
+
+import SFT.AstronomyCosmology.StellarStructureExperiment
+
+import SFT.AstronomyCosmology.StellarStructureValidation
+
+import SFT.AstronomyCosmology.StellarEnergy
+
+import SFT.AstronomyCosmology.StellarEnergyGrammar
+
+import SFT.AstronomyCosmology.StellarEnergyEvidence
+
+import SFT.AstronomyCosmology.StellarEnergyExperiment
+
+import SFT.AstronomyCosmology.StellarEnergyValidation
+
+import SFT.AstronomyCosmology.StellarEvolution
+
+import SFT.AstronomyCosmology.StellarEvolutionGrammar
+
+import SFT.AstronomyCosmology.StellarEvolutionEvidence
+
+import SFT.AstronomyCosmology.StellarEvolutionExperiment
+
+import SFT.AstronomyCosmology.StellarEvolutionValidation
+
+import SFT.AstronomyCosmology.StellarPopulation
+
+import SFT.AstronomyCosmology.StellarPopulationGrammar
+
+import SFT.AstronomyCosmology.StellarPopulationEvidence
+
+import SFT.AstronomyCosmology.StellarPopulationExperiment
+
+import SFT.AstronomyCosmology.StellarPopulationValidation
+
+import SFT.AstronomyCosmology.StellarEndpoint
+
+import SFT.AstronomyCosmology.StellarEndpointGrammar
+
+import SFT.AstronomyCosmology.StellarEndpointEvidence
+
+import SFT.AstronomyCosmology.StellarEndpointExperiment
+
+import SFT.AstronomyCosmology.StellarEndpointValidation

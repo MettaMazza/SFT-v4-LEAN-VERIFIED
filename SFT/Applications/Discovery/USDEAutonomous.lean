@@ -32,8 +32,7 @@ def registerSector (state : RuntimeState) (sector : Int) (group : List Fraction)
   {state with verifiedSectors := state.verifiedSectors.map (fun pair => if pair.1=sector then (sector,group) else pair)}
  else {state with verifiedSectors := state.verifiedSectors++[(sector,group)]}
 
-def autonomousLoop (particles : ParticleQueries) (initial : RuntimeState := {}) (limit : Nat := 120) (analytical : Bool := false) : Except String AutonomousResult := do
- let scan := candidateGroups limit analytical
+def autonomousScan (particles : ParticleQueries) (scan : GroupScan) (initial : RuntimeState := {}) : Except String AutonomousResult := do
  let initialResult : AutonomousResult := {state := initial,coordinatesScanned := scan.coordinatesScanned,candidateGroups := scan.groups.length,sectorsProven := 0,sectorsScanned := scan.groups.length,visits := [],skippedMixedDenominators := []}
  scan.groups.foldlM (fun result group => do
   match group with
@@ -49,4 +48,6 @@ def autonomousLoop (particles : ParticleQueries) (initial : RuntimeState := {}) 
    let physics := crossReferencePhysics particles sector eigenvalues
    let state := {state with discoveredAlignments := state.discoveredAlignments++physics.alignments.map (fun alignment => {alignment,provesT1T4 := proof.proves})}
    return {result with state,sectorsProven := result.sectorsProven+(if proof.proves then 1 else 0),visits := result.visits++[{sector,groupSize := group.length,proof,eigenvalues,physics}]}) initialResult
+def autonomousLoop (particles : ParticleQueries) (initial : RuntimeState := {}) (limit : Nat := 120) (analytical : Bool := false) : Except String AutonomousResult :=
+ autonomousScan particles (candidateGroups limit analytical) initial
 end SFT.Applications.Discovery.USDEAutonomous

@@ -56,8 +56,7 @@ def sweepGroup (db : Database) (toleranceSigmas : Float) (state : Accumulation) 
    let result ← crossReferenceOpenEnded db toleranceSigmas sector family.eigenvalues family.description
    return {comparisons := state.comparisons+result.comparisons,chunks := result.alignments::state.chunks}) state
 
-def discoverySweep (db : Database) (limit : Nat := 120) (toleranceSigmas : Float := 5.0) (analytical : Bool := false) : Except String SweepResult := do
- let scan := candidateGroups limit analytical
+def discoverySweepScan (db : Database) (scan : GroupScan) (toleranceSigmas : Float := 5.0) : Except String SweepResult := do
  let accumulated ← scan.groups.foldlM (sweepGroup db toleranceSigmas) {}
  let sorted := accumulated.chunks.reverse.flatten.mergeSort (fun a b => decide (a.significance ≥ b.significance))
  let unique := uniqueAlignments sorted
@@ -79,4 +78,6 @@ def discoverySweep (db : Database) (limit : Nat := 120) (toleranceSigmas : Float
    let globalSignificance := -Float.log10 (if expectedChanceMatches > 1e-12 then expectedChanceMatches else 1e-12)
    {alignment,expectedChanceMatches,globalSignificance,beyondChance := decide (expectedChanceMatches < 1.0)})
   .ok {coordinatesScanned := scan.coordinatesScanned,candidateGroups := scan.groups.length,comparisonsPerformed := accumulated.comparisons,nullExpectedAlignments,alignments}
+def discoverySweep (db : Database) (limit : Nat := 120) (toleranceSigmas : Float := 5.0) (analytical : Bool := false) : Except String SweepResult :=
+ discoverySweepScan db (candidateGroups limit analytical) toleranceSigmas
 end SFT.Applications.Discovery.USDESweep

@@ -68,15 +68,15 @@ def reportSection (target : Target) (analysis : String) : List String := [
  join ["- **Coordinates**: `",intercalate ", " ((sortFractions target.group).map fractionText),"`"],
  join ["- **Eigenvalues**: `",eigenvaluesText target.eigenvalues,"`"],"","### LLM Physical Inference & Proof Explanation",analysis,"\n---\n"]
 
-def generate (particles : ParticleQueries) (limit : Nat) (model outputPath masterText time : String)
+def generate (particles : ParticleQueries) (limit : Int) (model outputPath masterText time : String)
  (limitToMatches : Bool := true) (transport : Transport := request)
  (sleep : IO Unit := IO.sleep 2000) : IO Nat := do
- let targets ← lift (targetGroups particles limit limitToMatches)
+ let targets ← lift (targetGroups particles limit.toNat limitToMatches)
  let directory := reportDirectory outputPath
  IO.FS.createDirAll directory
  let cachePath := directory / "usde_inference_cache.json"
  let cache ← IO.mkRef (← readCache cachePath)
- let mut lines := ["# Smithian Fold Theory — LLM Inference Discovery Atlas",append "Generated at: " time,join ["Ollama Model: `",model,"`"],append "Sweep Limit Depth N: " (n limit),"","## Executive Summary","This document contains physical and mathematical explanations of coordinate sectors and physical matches, generated using a local deep neural network. The network was system-prompted with the complete mathematical and physical axiomatic structure of the Smithian Fold Theory of Everything (SFTOE).","","---",""]
+ let mut lines := ["# Smithian Fold Theory — LLM Inference Discovery Atlas",append "Generated at: " time,join ["Ollama Model: `",model,"`"],append "Sweep Limit Depth N: " (number limit),"","## Executive Summary","This document contains physical and mathematical explanations of coordinate sectors and physical matches, generated using a local deep neural network. The network was system-prompted with the complete mathematical and physical axiomatic structure of the Smithian Fold Theory of Everything (SFTOE).","","---",""]
  line (join ["Generating LLM inference reports for ",n targets.length," sectors using model '",model,"'..."])
  for target in targets do
   let proof := runAutoProof target.group target.sector
@@ -115,7 +115,7 @@ def generate (particles : ParticleQueries) (limit : Nat) (model outputPath maste
  line (append "LLM Inference Report saved to: " outputPath)
  return targets.length
 
-def generateInferenceReport (particles : ParticleQueries) (limit : Nat) (model : String)
+def generateInferenceReport (particles : ParticleQueries) (limit : Int) (model : String)
  (masterPath : System.FilePath) (outputPath : String := "usde_reports/discovery_atlas_inference.md")
  (limitToMatches : Bool := true) : IO Nat := do
  let master ← readMaster masterPath

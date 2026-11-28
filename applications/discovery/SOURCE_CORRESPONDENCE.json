@@ -104,12 +104,8 @@
     }
   ],
   "v2_computational_core": "SFT/Applications/Discovery/Explorer.lean",
-  "v2_remaining": [
-    "discovery_max console/CLI wiring and prediction/falsification registry callback execution",
-    "All334 physics callbacks and actual particle-data adapter complete; remaining USDE CLI/daemon and console wiring.",
-    "complete program-level fidelity and actual axiom dependency requirements; Float/HashSet dependencies are recorded, not empty"
-  ],
-  "status": "V3 sweep complete with kernel proofs; complete four-program milestone still open",
+  "v2_remaining": [],
+  "status": "V3 sweep and V2 discovery, discovery_max and USDE applications translated and natively validated",
   "v2_base_operations": [
     {
       "original": "self_hash",
@@ -365,7 +361,7 @@
     },
     {
       "original": "discovery_sweep_loop",
-      "native": "USDESweep.discoverySweep (console/timing wrapper pending)",
+      "native": "USDESweep.discoverySweepScan; USDEConsole.discoverySweepLoop (including actual elapsed metadata)",
       "line": 659
     },
     {
@@ -380,7 +376,7 @@
     },
     {
       "original": "autonomous_loop",
-      "native": "USDEAutonomous.autonomousLoop (computational body; console wrapper pending)",
+      "native": "USDEAutonomous.autonomousScan; USDEConsole.autonomousLoop (including actual elapsed metadata)",
       "line": 816
     },
     {
@@ -400,7 +396,7 @@
     },
     {
       "original": "verify_entire_corpus",
-      "native": "CorpusRunner.verifyEntireCorpus; A/B original callback registry bound, physics callback binding pending",
+      "native": "CorpusRunner.verifyEntireCorpus; Foundations and complete PhysicsRegistry (334 callbacks)",
       "line": 1300
     }
   ],
@@ -409,10 +405,7 @@
   "usde_evidence": "verification/APPLICATION_DISCOVERY1605",
   "usde_axiom_detail": "verification/APPLICATION_DISCOVERY1605/axioms.json",
   "usde1606_evidence": "verification/APPLICATION_DISCOVERY1606",
-  "usde1606_remaining": [
-    "run_usde.py CLI precedence, daemon transitions and output wiring",
-    "remaining sftoe/usde.py console/report entrypoints using native ParticleData"
-  ],
+  "usde1606_remaining": [],
   "usde1607_evidence": "verification/APPLICATION_DISCOVERY1607",
   "foundation_callback_mapping": "verification/APPLICATION_DISCOVERY1608/foundation_mapping1608.json",
   "foundation1608_evidence": "verification/APPLICATION_DISCOVERY1608",
@@ -485,5 +478,31 @@
     "original_programs_executed": false,
     "science_entries_completed": 1146,
     "all_four_applications_complete": false
+  },
+  "usde_cli1640": {
+    "checkpoint": 1640,
+    "status": "PASS",
+    "native_fixtures": 24,
+    "cli_cases": 15,
+    "http_and_cache": "PASS",
+    "live_llm_requests": 0,
+    "physics_alignment_records": 11,
+    "sweep_records": 41015,
+    "sweep_raw_bytes": 19687754,
+    "sweep_sha256": "08400547f3b85b8545173523a84dcd075f068cdfdf4c31e580559746c76d4d0b",
+    "axiom_declarations": 39,
+    "empty_axiom_dependencies": 7,
+    "original_programs_executed": false,
+    "science_entries_completed": 1146,
+    "discovery_translation_complete": true,
+    "all_four_applications_complete": false
+  },
+  "run_usde_operations": {
+    "argument_dispatch": "USDECommand.parse; USDECLI.run",
+    "initialization": "USDECLI.initData; ParticleData.load",
+    "daemon": "USDEDaemon.retain, shouldReport, step, loop, run, inference",
+    "entrypoint": "USDEMain.main; applications/discovery/run_usde.sh",
+    "source": "reference/applications/discovery-SFT-v2/run_usde.py",
+    "master": "reference/applications/discovery-SFT-v2/MASTER.md"
   }
 }

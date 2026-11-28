@@ -1,0 +1,35 @@
+PASS no args help
+PASS help before invalidlimit
+PASS first duplicate maxdenom
+PASS mode precedence
+PASS daemon precedence
+PASS default60
+PASS signed originallimit
+PASS report before ollama
+PASS non daemon reportevery ignored
+PASS unknown flags no operation
+PASS invalid maxdenom error
+PASS daemon missing model error
+PASS console wrapper reuses exact autonomous result
+PASS console wrapper reuses exact sweep result
+PASS actual particle alignments present
+PASS absent sigma remains explicit null
+PASS JSON binary64 roundtrip
+[2000-01-01 00:00:00] N= 10 | Scanned=   28 | Proven= 6 | Alignments=11 | Time=0.01s
+[2000-01-01 00:00:00] Triggering local LLM inference via 'fixture' for 7 new discoveries...
+[2000-01-01 00:00:00] LLM report generation attempt 1 failed: fixture retry
+[2000-01-01 00:00:00] LLM report generation attempt 2 failed: fixture retry
+[2000-01-01 00:00:00] LLM inference report updated successfully.
+PASS daemon retries three times
+PASS successful report clears pending and advances5
+[2000-01-01 00:00:00] N= 10 | Scanned=   28 | Proven= 6 | Alignments=11 | Time=0.01s
+PASS duplicate step emits no new report
+[2000-01-01 00:00:00] N= 10 | Scanned=   28 | Proven= 6 | Alignments=11 | Time=0.01s
+[2000-01-01 00:00:00] Triggering local LLM inference via 'fixture' for 7 new discoveries...
+[2000-01-01 00:00:00] LLM report generation attempt 1 failed: fixture failure
+[2000-01-01 00:00:00] LLM report generation attempt 2 failed: fixture failure
+[2000-01-01 00:00:00] LLM report generation attempt 3 failed: fixture failure
+PASS three failed reports retain pending and continue
+PASS empty model disables inference
+PASS negative report threshold retained
+PASS bounded daemon and actual-data integration

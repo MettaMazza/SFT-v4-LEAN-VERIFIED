@@ -70,13 +70,13 @@ flowchart LR
 
 Entry completion means the entry’s actual pinned V3 content is formalised and its applicable checks pass. Entries are completed in registered dependency order. Missing work must identify a specific V3 source component; general host-library or unrelated platform tasks do not hold a scientific entry open.
 
-**69,865 proofs completed · 495,446 candidate records matched · 1033 model entries complete · Unified Constants milestone complete.**
+**69,865 proofs completed · 495,446 candidate records matched · 1201 model entries complete · Unified Constants milestone complete.**
 
 | Progress measure | Current result |
 | :--- | :--- |
 | Lean theorems proved | **69,865**, all with zero axiom dependencies |
 | Definitions and theorems audited | **166,275**, all with zero axiom dependencies |
-| Candidate records matched to v3 | **452,438 / 452,438** across 1033 completed source entries |
+| Candidate records matched to v3 | **495,446 / 495,446** across 1201 completed source entries |
 | Complete model entries | **1201 / 2,781** — [latest completion evidence](verification/TURN1704_ASTROASTROHANDOFF_COMPLETION.json) |
 
 | Source component | Verified work | Evidence |

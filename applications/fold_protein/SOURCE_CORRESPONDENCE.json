@@ -1,0 +1,27 @@
+{
+  "repository": "MettaMazza/Fold-Protein",
+  "revision": "c82cca42438c6a56f52b0e45d3499e10fff80c7c",
+  "receipt": "reference/applications/protein-lattice-c82cca4/verify/ubiquitin_24_lattice_manifest.json",
+  "source_hashes": {
+    "builder": "31c8c63dc1fad71a78fac748e680dd4ee75cacf7df85fc9b0b06de73af73c3c7",
+    "scorer": "a4ddd86ed8aa4138141f3c44991d7959671d336b88b35274a0d881f3c13d6e85",
+    "target_pdb": "d4a6812d8951cf6594e6a0763f089e35f5a80b62acb3c117b2c5565228a7b161",
+    "constructed_pdb": "0036d16f9a70d03458ffc2bdfc32876f1fc77f7dac88379cb69352840b02a21d",
+    "development_log": "c1e7381223d6fed9e4c6a04cc2d3f19f21c925983f240a1c201b3c9e8fec8bfd"
+  },
+  "scope": "Exact successful 576-state target-assisted 76-residue construction and scoring route bound by the release replay; this does not replace it with the separate nine-state optimizer or blind release.",
+  "operations": {
+    "cross_product": "Vec.cross",
+    "normalize": "Vec.normalize",
+    "place_next_atom": "placeNextAtom",
+    "build_backbone_coordinates": "buildBackboneCoordinates",
+    "write_pdb": "pdbText",
+    "parse_ca": "parseCA",
+    "kabsch": "kabsch",
+    "compute_tm": "computeTM",
+    "ca_drmsd": "caDRMSD",
+    "release states and mapping": "Witness.states; Main.main"
+  },
+  "numerical_backend": "The original Kabsch definition calls NumPy 3x3 SVD. Native Score.svd evaluates the same covariance decomposition with one-sided Jacobi rotations; full-source receipt metrics are compared at their original 1e-12 absolute tolerance. No Python/NumPy execution.",
+  "evidence": "verification/APPLICATION_PROTEIN1641"
+}

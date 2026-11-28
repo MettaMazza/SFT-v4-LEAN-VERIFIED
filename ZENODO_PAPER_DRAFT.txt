@@ -45227,3 +45227,24 @@ The cosmological-floor construction starts with denominator One and doubles it d
 The muon callback retains the original additive construction of 34259 and 250, giving inverse coupling 34259/250 and coupling 250/34259. It checks a positive anomaly input, exact equality to the constructed inverse ratio and increasing squared excess for source mass inputs 1 and 2. The W callback constructs mixing 1/(5−1)=1/4, checks four copies sum to One, and forms cos²=1−1/4=3/4, positive and below One. The native implementation introduces no additional measured input into these operations.
 
 Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py, compare.py and claims_physics.py. Native source: SFT/Applications/Discovery/AssemblyCallbacks.lean and PhysicsRegistry.lean, reusing CosmologySectorCallbacks.lean. Evidence in verification/APPLICATION_DISCOVERY1614 includes 29 native checks, 386 exported ledger-field comparisons, 420 registry metadata-field comparisons across 105 records and 46 declarations with empty Lean axiom dependencies. The remaining 229 bindings include four implemented full-registry audits awaiting final table wiring. Chronological reference: TIMELINE.txt, TURN1614.
+
+
+1521. Native unfolding kernel and structural application callbacks
+
+The discovery application binds 119 of its 334 original physics records. The combined runner processes 141 records, with 138 passing callbacks and three original definition-only skips. The original fold histories, finite comparison ranges and loop behavior are preserved in this batch.
+
+For x=3/5, the one-fold callback compares fold(x) with cast_out(x+x) and checks the resulting positive magnitude. Starting at 1/7, the eight-step return operation checks the current folded state for equality before advancing again. The orbit is 1/7,2/7,4/7 and returns to 1/7. The master-equation operation starts with the seed, appends six successive folds, checks return after the initial state and checks every adjacent pair against the fold rule.
+
+The sector-equation callback constructs 2^7 by seven doublings, constructs 250 and 34259 by the original successive additions, and evaluates
+  2^7+3²·251/250=34259/250.
+It separately checks that two half-Ones make One and that the mass-part operation retains the original guarded removal from One. The forward-construction callback independently computes fold(2/5) three times and compares the results; no target is passed into that construction.
+
+The cross-sector operation collects orbit members until the seed returns. The novelty operation checks positive orbit states and uses repeated guarded removal to test whether the orbit length divides 7−1. For the original seed, the order is 3 and the remaining magnitude descends 6→3 before equality succeeds. The two source while loops are translated as unbounded runtime functions. Their empty Lean axiom interfaces are reported as implementation dependencies, not as universal termination theorems. No arbitrary iteration ceiling is introduced.
+
+The simulation kernel begins with One, appends the seed 1/7, then appends one fold per requested step. Six steps give the native history
+  1,1/7,2/7,4/7,1/7,2/7,4/7,1/7.
+The kernel callback checks its first state, every fold transition after seeding and fold(1)=1. Zero or negative iteration counts retain the two initial entries. The eight original presentation stages remain in their source order; the index comparisons place the covering tower before forces and particles, and those before the cosmos.
+
+At x=3/5, the fold-uniqueness callback preserves the original comparisons x·1=x,2x>1, positivity and closure of fold(x), and cast_out(2x)=2x−1. The dimension callback retains its original local predicate d<4 and its declared lower-bound Boolean, evaluating d=2,3,4,5. The time callback uses s=2/5 and s+1/2, comparing their folded images while retaining distinct preimages and the three-state sequence s,fold(s),fold(fold(s)). The space callback sets a=1/7,b=fold(a), forms the positive guarded separation and checks its positivity. These are the exact source callback operations.
+
+Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py, compare.py and claims_physics.py. Native source: SFT/Applications/Discovery/UnfoldingCallbacks.lean and PhysicsRegistry.lean. Evidence in verification/APPLICATION_DISCOVERY1615 includes 30 native checks, the retained kernel history, all eight original stage strings, 476 metadata-field comparisons across 119 records and 39 declarations with empty Lean axiom dependencies. The two partial runtime loop definitions are explicitly identified in axioms.json. Four previously implemented registry-wide audits still await full-table binding; the remaining 215 registry bindings are enumerated. Chronological reference: TIMELINE.txt, TURN1615.

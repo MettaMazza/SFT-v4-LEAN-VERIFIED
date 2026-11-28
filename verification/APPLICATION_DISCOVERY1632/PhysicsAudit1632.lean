@@ -1,0 +1,22 @@
+import SFT.Applications.Discovery.QuarkCallbacks
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.quarkInvariantsFromColourChannels
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.cubicPolynomials
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.scanBrackets
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.refineRoots
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.masses3000
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.masses6000
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.sourceGtRatio
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.lightestQuarkColourLift
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.neutrinoMasssquaredLadder
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.dualInvariant
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.quarkSecondInvariantDual
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.cabibboValue
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.ckmMagnitudesForced
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.cpPhaseForcedMaximal
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.ckmThirdEntryClosed
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.pmnsLargeAnglesSeparations
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.pmnsReactorAngleClosed
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.ewSourceOnAxis
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.isFoldPower
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.forcedAnchorDepth
+#print axioms SFT.Applications.Discovery.QuarkCallbacks.anchorDepthForced

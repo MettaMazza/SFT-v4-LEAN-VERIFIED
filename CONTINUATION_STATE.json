@@ -59678,11 +59678,11 @@
   },
   "last_verified_push": {
     "status": "PASS",
-    "commit": "f48b89916ed0eaf928cf84be59e37232545d1bfb",
-    "tree": "0ff6509c7c0b121f51ee326a5e3bdabe6cdae4a6",
-    "paths": 2,
-    "completed_entries": 1201,
-    "scope": "README and manuscript summary alignment; source/evidence checkpoint8c0fae6unchanged"
+    "commit": "ab3dd424e2807cb38e756a10a9dfb87f958c380a",
+    "tree": "acd39199945ad2cafcb87f084157e5331bfe2bc1",
+    "paths": 1948,
+    "completed_entries": 1250,
+    "method": "Every frozen file Git blob SHA matches the complete public commit tree; main head confirmed"
   },
   "magnetic889_staged": {
     "registered": true,
@@ -139723,7 +139723,14 @@
     "freeze_log": "work/freeze_completed_checkpoint1754.log",
     "worker_session": 90984,
     "registration_session": 28383,
-    "next": "Preserve workers. After BATCH COMPLETE, checkpoint freeze worker creates final and delta manifests. Upload delta using retained base tree, commit and verify; then render and QA full1250 publication package. Do not publish Zenodo or pause before package ready."
+    "next": "Resume live delta upload181 (not failed170); durable journal retains successful tree batches. Commit atop f48b89916ed0eaf928cf84be59e37232545d1bfb, verify checkpoint, then render_review1250.py with verified commit and complete final review package.",
+    "scientific_batch_complete": true,
+    "completed_entries": 1250,
+    "delta_upload_cell": "181",
+    "delta_upload_journal": "work/checkpoint1754_delta_upload_state.json",
+    "canonical_sync_receipt": "work/canonical1754_sync_receipt.json",
+    "normalization": "work/review1250_final_normalization.json",
+    "math_retention": "work/review1250_final_math_retention.json"
   },
   "socialgatekeeping1747": {
     "status": "complete",
@@ -141946,5 +141953,76 @@
       "run_socialculture1754_checks.py": "5d0a03043f08b125603c710bd2b270f4cfbafbd231dae5a84794621bd25ba731",
       "socialculture1754_empirical_execution.log": "873dd17a7637c6f215dacf54cc0790e473609c45f063b72f996259204b5dfec0"
     }
+  },
+  "publication1250_live": {
+    "render_session": 15905,
+    "render_log": "work/render_review1250.log",
+    "code_commit": "ab3dd424e2807cb38e756a10a9dfb87f958c380a",
+    "reference_amendment": "work/review1250_reference_amended.txt",
+    "reference_mapping": "work/review1250_reference_amendment.json",
+    "next": "Preserve editorial renderer4455. It corrects7obsolete application census sentences and compressed review-credit spacing, without altering math. After success regenerate Poppler bounds and selected-page PNGs against actual final PDF. Reuse visual inspection ONLY for identical PNG hashes recorded in pre_editorial_visual_inspection.json; inspect changed pages and any footer flags plus following pages. Preserve/resolution-document raw font-bound flags rather than claiming0raw flags. Then freeze/push review, verify full archive and pause.",
+    "reference_finish_session": 88743,
+    "reference_finish_log": "work/finish_reference_render1250.log",
+    "initial_render_complete": true,
+    "reference_amendment_applied": true,
+    "numbered_sections_with_source_and_timeline": 2143,
+    "mathematical_expressions": 6089,
+    "render_errors": 0,
+    "reference_finish_complete": true,
+    "editorial_render_session": 4455,
+    "editorial_render_log": "work/render_review1250_editorial.log"
+  },
+  "publication1250_review": {
+    "pdf_qa": {
+      "status": "PASS",
+      "scope": "Full-PDF text bounds, all mathematical rendering, complete heading navigation, source references and selected rendered-page visual inspection. Scientific completion is supported by original per-entry native proof and comparison receipts.",
+      "at": "2026-11-28T23:48:48.083384+00:00",
+      "source_commit": "76f1b34e9e9682989adcbb088797b4ae4ce4fcf1",
+      "verified_code_commit": "ab3dd424e2807cb38e756a10a9dfb87f958c380a",
+      "completed_entries": 1250,
+      "manuscript_sha256": "0c517a0345b8d109ca38fe92c7818cdfe591a33b2198fe703677ccbdc88d0059",
+      "pdf_sha256": "06b58da2ab7cf7cb494b3966e0d1019085987b32391fd769393e9d9ea1ea995d",
+      "pages": 1960,
+      "words_checked": 864648,
+      "boundary_flags_raw": 5,
+      "boundary_flags_visually_resolved": 5,
+      "unresolved_boundary_flags": 0,
+      "numbered_headings_mapped": 2143,
+      "missing_or_duplicate_headings": 0,
+      "mathematical_expressions": 6089,
+      "math_render_errors": 0,
+      "visual_pages": [
+        1,
+        2,
+        5,
+        38,
+        441,
+        445,
+        1146,
+        1270,
+        1463,
+        1606,
+        1607,
+        1609,
+        1611,
+        1614,
+        1616,
+        1619,
+        1718,
+        1733,
+        1734,
+        1794,
+        1795,
+        1885,
+        1886,
+        1958,
+        1960
+      ],
+      "default_preview": "SFT_PAPER.pdf",
+      "review_and_main_pdf_identical": true,
+      "unpublished": true,
+      "author_approval_required": true
+    },
+    "remaining": "Push final review artifacts; verify complete immutable source-and-evidence archive and publish manifest; provide review links and pause. No Zenodo publication."
   }
 }

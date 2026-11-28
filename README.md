@@ -1,6 +1,6 @@
 ## 1,250 / 2,781 V3 entries complete
 
-**Application handoff:** Chess, discovery and protein translations are complete. Go preserves the validated archived V3 implementation with a [documented historical-source exception](applications/fold_go/RECREATION_STATUS.txt). Scientific translation has resumed in dependency order toward the 1,250-entry review milestone.
+**Application handoff:** Chess, discovery and protein translations are complete. Go preserves the validated archived V3 implementation with a [documented historical-source exception](applications/fold_go/RECREATION_STATUS.txt). Scientific translation has reached the 1,250-entry review milestone.
 
 **Author contact:** [Maria.smith.sftoe@gmail.com](mailto:Maria.smith.sftoe@gmail.com) · **Join the SFT Discord community:** [discord.gg/QCNkzq6kZC](https://discord.gg/QCNkzq6kZC)
 
@@ -10,7 +10,7 @@
 The reading guide links the published papers, worked examples and public review requests. Choose a paper’s recorded source and evidence edition when checking its results.
 
 <p align="center">
-  <img src="docs/assets/sft-banner.svg" alt="SFT - Consciousness, observation and retained identity. 1,250 V3 entries verified in Lean, with zero axiom dependencies." width="100%" />
+  <img src="docs/assets/sft-banner.svg" alt="SFT - Chemistry, Earth, cosmic records and collective systems. 1,250 V3 entries verified in Lean, with zero axiom dependencies." width="100%" />
 </p>
 
 <p align="center">
@@ -28,17 +28,17 @@ The reading guide links the published papers, worked examples and public review 
   <img alt="Full formalisation in progress" src="https://img.shields.io/badge/Full_formalisation-In_progress-b89143?style=flat-square&amp;labelColor=0b1825" />
 </p>
 
-## 1,000-entry milestone — edition 0.5
+## 1,250-entry milestone — review edition 0.6
 
-**Consciousness, observation and retained identity. Zero axioms. Zero free scientific parameters.**
+**Chemistry, Earth, cosmic records and collective systems. Zero axioms. Zero free scientific parameters.**
 
-The cumulative paper now includes all 77 registered consciousness entries, alongside the fine-structure derivation, Unified Constants and the previously completed sectors. This edition presents the exact Fold fibres, recurrent states, directional binding, sleep-dream cycle and cessation anchor with their mathematical derivations and original-source, Lean-verification and timeline references.
+This cumulative edition adds 250 completed V3 entries: 55 chemistry, one materials, 73 Earth/environment, 72 astronomy/cosmology and 49 social/collective systems. It retains the fine-structure derivation, Unified Constants, all 77 consciousness entries and the earlier completed sectors. Prose, intermediate mathematics, original-source references, Lean verification and chronological references accompany the results.
 
-**[Read the full PDF](https://zenodo.org/records/24560920/files/SFT_PAPER.pdf)** · [Manuscript](ZENODO_PAPER_DRAFT.txt) · [Contents](publication/CONTENTS.txt) · [Edition guide](publication/REVIEW_GUIDE.txt) · [Release index](publication/RELEASE_INDEX.json)
+**[Read the full review PDF](publication/SFT_REVIEW.pdf)** · [Manuscript](ZENODO_PAPER_DRAFT.txt) · [Contents](publication/CONTENTS.txt) · [Review guide](publication/REVIEW_GUIDE.txt) · [Release index](publication/RELEASE_INDEX.json)
 
-**Edition 0.5 is published.** [Zenodo edition 0.5](https://doi.org/10.5281/zenodo.24560920) includes the full PDF and complete source/evidence archive. The next review checkpoint is 1,250 completed entries, then every further 250; scientific continuation is active toward that milestone.
+**Edition 0.6 is unpublished and requires the author's review and explicit approval before Zenodo publication.** Scientific work stops at this milestone. The next checkpoint is 1,500 only after explicit resumption, then every further 250 entries and final completion at 2,781.
 
-Previously published: [750-entry edition 0.4](https://doi.org/10.5281/zenodo.24320778), with its [published PDF](https://zenodo.org/records/24320778/files/SFT_PAPER.pdf) and [source/evidence archive](https://zenodo.org/records/24320778/files/SFT_FULL_SOURCE_AND_EVIDENCE.zip).
+Previously published: [1,000-entry edition 0.5](https://doi.org/10.5281/zenodo.24560920), with its [full PDF](https://zenodo.org/records/24560920/files/SFT_PAPER.pdf), and [750-entry edition 0.4](https://doi.org/10.5281/zenodo.24320778).
 
 # One model. Every derivation. Machine-checked.
 

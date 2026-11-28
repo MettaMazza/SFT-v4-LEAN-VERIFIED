@@ -1,7 +1,8 @@
 import SFT.Host.SHA256
 /-! Translation of sft/engine/canonical.py for the JSON domain used by Root.
 Dataclass/Enum adapters are explicit source-field objects and strings at call sites.
-Integer, string, bool, null, array and unique string-keyed objects are supported.
+Integer, string, bool, null, array and string-keyed objects are supported. Duplicate keys use Python dict
+last-key-wins semantics, including nested objects.
 Float and Fraction adapters outside Root remain pending. -/
 namespace SFT.Host.Canonical
 local infixr:65 " +++ " => SFT.Host.Text.append
@@ -31,7 +32,7 @@ def quote (s : String) : String := "\"" +++ Text.join ((Text.chars s).map escape
 
 def insertField (v : String × String) : List (String × String) → List (String × String)
  | [] => [v]
- | x::xs => if Text.le v.1 x.1 then v::x::xs else x :: insertField v xs
+ | x::xs => if v.1 == x.1 then x::xs else if Text.le v.1 x.1 then v::x::xs else x :: insertField v xs
 def sortFields : List (String × String) → List (String × String)
  | [] => []
  | x::xs => insertField x (sortFields xs)

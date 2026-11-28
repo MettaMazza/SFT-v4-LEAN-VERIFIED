@@ -416,3 +416,8 @@ MathematicalModelling complete: original full-program comparisons PASS; 160 comp
 Unified Constants milestone complete: all seven original direct sector inputs and the final Unified Constants Object are complete. The eight-entry milestone integration passes. Corrected edition 0.2.1 makes grammar derivation, completeness and closure explicit; the verified scientific checkpoint is 59172eee89576735796ec396f85e8527f0744130.
 
 </details>
+
+
+### Independent technical review
+
+Thanks to **Jesse Tuohy ([@trencinodin-stack](https://github.com/trencinodin-stack))** for the [first independent verification-boundary review](https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/issues/1#issuecomment-7199998323) and its three implemented hardening recommendations. See [contribution credit](CONTRIBUTORS.md) and [regression evidence](verification/TURN1755_REVIEW_HARDENING/REVIEW_HARDENING.json).

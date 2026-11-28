@@ -14,19 +14,20 @@ def theoremCertificate (record : Value) : Except String Value := do
  let reconstructed ← (generatorValueVector (.integer 3)).map fieldsValue
  let successor ← (generatorValueVector (.integer 4)).map fieldsValue
  let (changed,names) ← GrandLockProbe.sourceProbe
+ let independentHeld ← GrandLockProbe.heldProbe
  let eqSet := changed.all (fun n=>GrandLockDependency.member n names) && names.all (fun n=>GrandLockDependency.member n changed)
  pure (.object [
  ("dependency",dependency),("current_vector",current),
  ("reconstructed_vector",reconstructed),("successor_vector",successor),
  ("current_cross_lock",.boolean (sameValue (current) (reconstructed))),
  ("all_declared_generator_dependent_values_move",.boolean eqSet),
- ("generator_independent_values_hold",.boolean (sameValue (fieldsValue held) (fieldsValue [("binary_fibre",.fraction LeptonIntervals.half),("space_rank",.count 3),("boundary_rank",.count 2)]))),
+ ("generator_independent_values_hold",.boolean (independentHeld)),
  ("changed_value_count",.integer (.ofNat changed.length)),
  ("cross_domain_identity_graph",graphValue),
  ("cross_domain_graph_complete",.boolean (crossDomainIdentityGraph.all (fun (_,v)=> !v.isEmpty))),
  ("separate_normalized_cosmic_value_retained",.boolean (sameValue (RunningConvergenceCertificate.rat VacuumDensity.normalizedCosmologicalConstant) (RunningConvergenceCertificate.rat (LeptonIntervals.normalize 33 16 (by decide)))))])
 theorem originalGraphComplete : crossDomainIdentityGraph.all (fun (_,v)=> !v.isEmpty)=true := rfl
-theorem originalHeld : sameValue (fieldsValue held) (fieldsValue [("binary_fibre",.fraction LeptonIntervals.half),("space_rank",.count 3),("boundary_rank",.count 2)])=true := rfl
+theorem originalHeld : GrandLockProbe.heldProbe = .ok true := rfl
 #print axioms crossDomainIdentityGraph
 #print axioms held
 #print axioms theoremCertificate

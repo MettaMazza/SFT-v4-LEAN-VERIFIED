@@ -16,35 +16,71 @@ def source():
  path=Path(os.environ.get('SFT_V3_SOURCE',info['local_source'])).resolve()
  assert subprocess.check_output(['git','-C',str(path),'rev-parse','HEAD'],text=True).strip()==info['commit'],'V3 commit differs'
  return info,path
+def validate_environment_report(rows, modules):
+ """Fail closed on source declarations; retain labelled compiler auxiliaries in the inventory."""
+ assert rows, 'Empty elaborated declaration audit'
+ names=[r['name'] for r in rows]
+ assert len(names)==len(set(names)), 'Duplicate audit declaration'
+ assert all(r['module'] in modules for r in rows), 'Unexpected defining module'
+ audited=[r for r in rows if not r['generated_auxiliary']]
+ bad=[r for r in audited if r['axioms'] or r['unsafe'] or r['partial'] or r['kind']=='axiom']
+ assert not bad, 'Untrusted declarations: '+json.dumps(bad)
+ return {'definitions_and_theorems':sum(r['kind'] in ('definition','theorem','opaque') for r in audited),
+         'native_theorems':sum(r['kind']=='theorem' for r in audited),
+         'all_constants':len(rows),'audited_constants':len(audited),
+         'generated_auxiliaries_in_inventory':len(rows)-len(audited),'axiom_dependencies':0}
+
+def compile_support(relative):
+ source=PROJECT/(relative+'.lean')
+ target=PROJECT/'.lake/build/lib/lean'/(relative+'.olean')
+ target.parent.mkdir(parents=True,exist_ok=True)
+ run('env','lean','-o',str(target),str(source))
+
+def environment_audit(modules):
+ # Import the checked modules themselves: discovery uses module ownership, not namespaces.
+ compile_support('verification/EnvironmentAudit')
+ target=OUTPUT/'ELABORATED_DECLARATIONS.json'
+ audit_source='import verification.EnvironmentAudit\n'+'\n'.join('import '+m for m in modules)+'\n'
+ audit_source+='run_cmd do\n let report ← auditModuleDeclarations #['+','.join('`'+m for m in modules)+']\n'
+ audit_source+=' IO.FS.writeFile '+json.dumps(str(target))+' report.compress\n'
+ (OUTPUT/'AllDeclarationsAudit.lean').write_text(audit_source)
+ audit=run('env','lean',str(OUTPUT/'AllDeclarationsAudit.lean'))
+ (OUTPUT/'ALL_DECLARATIONS_AUDIT.log').write_text(audit)
+ rows=json.loads(target.read_text())
+ return rows,validate_environment_report(rows,set(modules))
+
 def fresh_audit():
  build=run('build');(OUTPUT/'BUILD.log').write_text(build)
- names=[];theorems=[]
  info,src=source()
  correspondence=json.loads((PROJECT/'reference/CORRESPONDENCE.json').read_text())
- mapped={m['module']:m for group in ['modules','host_modules','engine_modules','evidence_modules'] for m in correspondence.get(group,[])}
+ mapped={}
+ for group in ['modules','host_modules','engine_modules','evidence_modules']:
+  for m in correspondence.get(group,[]):
+   module=m.get('module',m.get('lean_module'))
+   assert module, 'Correspondence row has no module'
+   mapped[module]=m
  import hashlib
- for m in mapped.values():
-  original=subprocess.check_output(['git','-C',str(src),'show',info['commit']+':'+m['source_path']])
-  assert hashlib.sha256(original).hexdigest()==m['source_sha256'],m['source_path']
-  assert hashlib.sha256((PROJECT/m['module']).read_bytes()).hexdigest()==m['lean_source_sha256'],m['module']
+ for module,m in mapped.items():
+  if m.get('source_path'):
+   original=subprocess.check_output(['git','-C',str(src),'show',info['commit']+':'+m['source_path']])
+   if m.get('source_sha256'):
+    assert hashlib.sha256(original).hexdigest()==m['source_sha256'],m['source_path']
+  assert hashlib.sha256((PROJECT/module).read_bytes()).hexdigest()==m['lean_source_sha256'],module
   for extra in m.get('related_sources',[]):
    blob=subprocess.check_output(['git','-C',str(src),'show',info['commit']+':'+extra['path']])
    assert hashlib.sha256(blob).hexdigest()==extra['sha256'],extra['path']
- for f in sorted((PROJECT/'SFT').rglob('*.lean')):
-  if f.name.startswith('._'):continue
-  module=str(f.relative_to(PROJECT));assert module in mapped,module
-  s=f.read_text()
-  declarations=set(re.findall(r'^\s*(?:def|theorem|structure|inductive) (\w+)',s,re.M))
-  assert declarations==set(mapped[module]['implemented']),module+' correspondence declarations differ'
-  ns=re.search(r'^namespace (\S+)',s,re.M).group(1)
-  assert not re.search(r'^\s*(axiom\s|sorry\b|admit\b|unsafe\s|partial\s)',s,re.M),str(f)
-  for kind,n in re.findall(r'^\s*(def|theorem) (\w+)',s,re.M):
-   names.append(ns+'.'+n)
-   if kind=='theorem':theorems.append(ns+'.'+n)
- audit_source='import SFT\n'+'\n'.join('#print axioms '+n for n in names)+'\n'
- (OUTPUT/'AllDeclarationsAudit.lean').write_text(audit_source)
- audit=run('env','lean',str(OUTPUT/'AllDeclarationsAudit.lean'))
- assert 'depends on axioms:' not in audit and 'error:' not in audit,audit
- assert audit.count('does not depend on any axioms')==len(names)
- (OUTPUT/'ALL_DECLARATIONS_AUDIT.log').write_text(audit)
- return {'definitions_and_theorems':len(names),'native_theorems':len(theorems),'axiom_dependencies':0}
+ files={str(f.relative_to(PROJECT)) for f in (PROJECT/'SFT').rglob('*.lean') if not f.name.startswith('._')}
+ assert files==set(mapped), 'Source/correspondence mismatch: '+str(sorted(files ^ set(mapped)))
+ # Retain the original source policy guard; it is not declaration discovery.
+ for f in files:
+  assert not re.search(r'^\s*(axiom\s|sorry\b|admit\b|unsafe\s|partial\s)',(PROJECT/f).read_text(),re.M),f
+ modules=sorted(f[:-5].replace('/','.') for f in files)
+ rows,result=environment_audit(modules)
+ # Retain explicit correspondence-name checks, but resolve against actual declarations.
+ # The environment sweep additionally checks declarations not listed in older manifests.
+ for module,m in mapped.items():
+  mod=module[:-5].replace('/','.')
+  names={r['name'] for r in rows if r['module']==mod}
+  for declared in m.get('implemented',{}):
+   assert any(n==declared or n.endswith('.'+declared) for n in names), module+': '+declared+' absent from environment'
+ return result

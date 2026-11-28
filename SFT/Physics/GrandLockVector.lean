@@ -20,17 +20,20 @@ def continuation (rungs : List Nat) (chain : Rat) : Except String Rat := do
  | rung::rest=>
   let reciprocal ← LeptonRatios.divide (normalize 1 1 (by decide)) chain
   continuation rest (add (normalize (.ofNat rung) 1 (by decide)) reciprocal)
-def generatorValueVector : CountInput → Except String Fields
+def generatorProbeVector : CountInput → Except String (Fields × Fields)
  | .boolean _=>.error "the perturbation census requires generator or successor"
  | .integer (.negSucc _) =>.error "the perturbation census requires generator or successor"
  | .integer (.ofNat g)=>do
   if g<3 then throw "the perturbation census requires generator or successor"
+  let binary := 2
+  let spaceRank := 3
+  let boundaryRank := 2
   let one := normalize 1 1 (by decide)
-  let down ← leastBinaryCover (count (g^3)) (count 2)
-  let up ← leastBinaryCover (count (g^4)) (count 2)
-  let tower := 2^up
-  let boundary := g^2
-  let cover := 2*(down^g)
+  let down ← leastBinaryCover (count (g^spaceRank)) (count binary)
+  let up ← leastBinaryCover (count (g^(spaceRank+1))) (count binary)
+  let tower := binary^up
+  let boundary := g^boundaryRank
+  let cover := binary*(down^g)
   let rungs := (List.range (g+1)).map (fun p=>down^(g-p)*up^p)
   let last ← match rungs.reverse with | []=>.error "IndexError" | n::_=>fraction n 1
   let chain ← continuation ((rungs.drop 1).take (g-1)).reverse last
@@ -48,7 +51,7 @@ def generatorValueVector : CountInput → Except String Fields
   let correctionNumerator := multiply (power alpha g) (add (normalize (.ofNat down) 1 (by decide)) (multiply upShare alpha))
   let correction ← LeptonRatios.divide correctionNumerator (normalize (.ofNat (g^g)) 1 (by decide))
   let terminal ← positiveTake sharpened correction
-  let volume := g^3
+  let volume := g^spaceRank
   let support := 2^down
   let orbitTerm ← fraction 1 (support-1)
   let darkRefined ← LeptonRatios.divide (normalize (.ofNat volume) 1 (by decide)) (add (normalize (.ofNat down) 1 (by decide)) orbitTerm)
@@ -61,7 +64,9 @@ def generatorValueVector : CountInput → Except String Fields
   let planckFactor ← positiveTake one (multiply factor alpha)
   let planck := multiply (normalize (.ofNat (2^(tower-1))) 1 (by decide)) planckFactor
   let amplitude ← fraction 1 (2^(2*down))
-  pure [("generator",.count g),("down_cover_depth",.count down),("up_cover_depth",.count up),
+  let held : Fields := [("binary_fibre",.fraction (← fraction 1 binary)),
+    ("space_rank",.count spaceRank),("boundary_rank",.count boundaryRank)]
+  let values : Fields := [("generator",.count g),("down_cover_depth",.count down),("up_cover_depth",.count up),
    ("inverse_fine_structure_terminal",.fraction inverseAlpha),
    ("charged_lepton_pair_invariant",.fraction (← fraction 1 (2*g))),
    ("charged_lepton_leading_product",.fraction (← fraction 1 denominator)),
@@ -75,6 +80,10 @@ def generatorValueVector : CountInput → Except String Fields
    ("hubble_leading_ratio",.fraction (add one hubblePart)),("hubble_refined_ratio",.fraction (add one hubbleRefinedPart)),
    ("planck_proton_terminal_squared_hierarchy",.fraction planck),
    ("local_vacuum_amplitude_floor",.fraction amplitude),("local_vacuum_energy_floor",.fraction (multiply amplitude amplitude))]
+  pure (values,held)
+def generatorValueVector (generator : CountInput) : Except String Fields :=
+ (generatorProbeVector generator).map Prod.fst
+#print axioms generatorProbeVector
 #print axioms leastBinaryCover
 #print axioms positiveTake
 #print axioms power

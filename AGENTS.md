@@ -31,3 +31,6 @@ User explicitly requires completion and validation of chess, Go, discovery and s
 
 Application validation restriction — 2026-11-28T09:38:55.412960+00:00
 User requires running only recreated Lean4 programs for validation. Read original source and existing records directly; do not execute original programs, lowerings of original programs, historical-match replays or old-engine searches to validate past results. Retain already-existing evidence. Complete all four applications then pause/report; do not resume scientific derivations automatically.
+
+Application handoff amendment — 2026-11-28T21:20:45.669786+00:00
+The author accepts documenting the unresolved exact task361source correspondence and the faithful archived-source Go recreation instead of continuing recovery as a prerequisite. Preserve winning_version_validation_complete=false; do not claim native reproduction of historical2–0. Chess/discovery/protein are complete. On next explicit scientific resume, continue from SFT-ASTRO-PERIOD-TRANSIENT-001 at1146 toward1250;104entries remain. Go search must not displace the scientific goal absent new author direction or new source. Prepare the full mathematical manuscript and review package and pause at1250. See applications/fold_go/RECREATION_STATUS.txt.

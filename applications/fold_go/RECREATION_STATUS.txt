@@ -1,0 +1,29 @@
+GO RECREATION — SOURCE CORRESPONDENCE AND HANDOFF
+
+Decision, 28 November 2026
+The author directed that the reason an exact task-361 recreation could not be established be documented, together with the faithful recreation available, then that the project be prepared to resume its scientific checkpoint. This closes the application detour with an explicit Go exception. It does not certify the historical winning implementation as reproduced.
+
+What could not be established
+Task 361 preserves the command python3 -u tools/measure_go.py --size 19 --depth 4 --rounds 2 --engine katago gtp and the harness-reported 2–0 scores 73–54 and 66–70. We did not recover a source file or patch connected to the producing working copy. The absence of an embedded source hash is not itself a demand for a new historical standard; the unresolved issue is identifying the implementation. The retained native V3 program opens K16 at depth four whereas the historical transcript opens K10. That mismatch is unresolved, not proof that the historical result is false.
+
+The source investigation covered 899 reachable commits in SFT v1/v2/v3, the platform, Fold-Go, Fold-Protein, FoldBot-Chess and ErnosLabs; branches, tags and advertised pull refs; source content under alternate paths; original transcripts and source archives. The computational-sciences repository's two commit trees were also inspected. The wider search did not recover a different producing source. This is a result about the searched material, not proof that no other copy exists.
+
+An earlier association was incorrect: the standalone paper's 2^20-node/24-worker description names task 3857 at depth two, while task 361 declares depth four. The July 9 and July 12 records describe task 3857 as 1–1. Those configurations are now separate; the paper settings were not inserted into the Lean engine.
+
+What was faithfully recreated
+The native Go application translates SFT-v3 tools/measure_go.py at 09502d69c0ef4e61673f7d7e7e665fa6e9dbf911, SHA-256 ef95aad582a395dc81cdeeca09d04db52972a25e79dd429c145158c6a5a847ea. Its 31 mapped operations preserve board connectivity, captures and ko behavior, retained positional history, symmetry and integer-set iteration, counted-command rational evaluation, packing base 65536, generation-stamped transposition tables, source move ordering, iterative deepening with its shared 2^19 node budget, GTP and referee behavior, integer komi seven and the 128-ply cutoff. The later 2efcc6b release remains separately preserved; its different search and rules were not blended into this version.
+
+Validation and limits
+verification/APPLICATION_GO1601/RESULT.json records 21 passing native fixtures and 79 audited declarations with empty axiom dependencies, plus retained native protocol and 1x1 fallback-tournament evidence. Record-score fixtures match the original scores; they do not establish that native search recreates the original games. winning_version_validation_complete remains false. No historical program or match was rerun under the Lean-only validation restriction. No new benchmark win, complete historical equivalence, or untested malformed-input parity is claimed. The source-correspondence file retains the validated host-input scope.
+
+References
+Native code: SFT/Applications/FoldGo/*.lean.
+Source mapping: applications/fold_go/SOURCE_CORRESPONDENCE.json.
+Source identity: applications/fold_go/SOURCE_BINDING.json.
+Original transcript: reference/applications/go-winning-2efcc6b/tools/recovered_go_19x19_task_361.log.
+Record distinction: verification/APPLICATION_GO1644/ORIGINAL_RECORD_TRACE.json.
+Search inventory: verification/APPLICATION_GO1649/SEARCH_RESULT.json.
+Chronology: TIMELINE.txt TURN1598–1601, TURN1641–1649.
+
+Handoff
+Chess, discovery and protein retain their completed translations and validation. Go is the validated archived-source recreation with the above author-accepted historical-source exception. Scientific coverage remains 1,146/2,781. On the author's next resume instruction, continue at SFT-ASTRO-PERIOD-TRANSIENT-001 in dependency order toward 1,250: 104 entries remain to that milestone. Reuse completed evidence and bounded process settings. Update the entire cumulative paper with mathematical derivations, original-source/Lean/timeline references, QA and publication package; push the review edition and pause at 1,250. Do not restart the Go search as a prerequisite to scientific continuation unless the author requests it or a new producing-source artifact is supplied. Do not begin scientific work during this handoff.

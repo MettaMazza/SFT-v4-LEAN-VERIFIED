@@ -1,5 +1,7 @@
 ## 1,146 / 2,781 V3 entries complete
 
+**Application handoff:** Chess, discovery and protein translations are complete. Go preserves the validated archived V3 implementation with a [documented historical-source exception](applications/fold_go/RECREATION_STATUS.txt). Ready to resume scientific derivations toward 1,250 on the author’s instruction.
+
 **Author contact:** [Maria.smith.sftoe@gmail.com](mailto:Maria.smith.sftoe@gmail.com) · **Join the SFT Discord community:** [discord.gg/QCNkzq6kZC](https://discord.gg/QCNkzq6kZC)
 
 

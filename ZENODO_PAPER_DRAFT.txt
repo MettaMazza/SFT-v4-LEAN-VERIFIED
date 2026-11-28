@@ -45188,3 +45188,23 @@ With flat electromagnetic coupling e=1/2, the two source closed forms are
 The native callback constructs both guarded differences, compares them with these forms and checks growth over the original ten depths. Scale invariance compares continuum spacing/tick ratios (1/1000)/(1/2000) and (1/1000000)/(1/2000000), both equal 2, and retains the source's bare-share and first-partial-sum comparisons.
 
 Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py and compare.py, with claims_physics.py and the previously bound constants, charge, particle and propagation dependencies. Native source: SFT/Applications/Discovery/RelationsCallbacks.lean and PhysicsRegistry.lean. Evidence: verification/APPLICATION_DISCOVERY1612 contains 30 native checks, 12 exact rational output rows, 308 metadata-field comparisons across 77 records and 67 declarations with empty Lean axiom dependencies. The remaining 257 physics bindings are explicitly enumerated. Chronological reference: TIMELINE.txt, TURN1612.
+
+
+1519. Native cosmological partition and prime-sector application callbacks
+
+The discovery implementation now binds 89 of 334 original physics records. The combined runner processes 111 records: 108 successful callbacks and three original definition-only skips. The leading cosmological split and the separate covering-tower refinement remain distinct source calculations.
+
+The leading source sets v=2/3 and m=1/3. At stretch a, E²(a)=v+ma³, giving E²(1)=1 and E²(2)=10/3. Matter–vacuum equality uses a³=v/m=2; acceleration onset uses a³=2v/m=4. The present acceleration magnitude is v−m/2=1/2. The matter fraction is Ω_m(a)=ma³/(v+ma³), producing 1/3 at a=1, 4/5 at a=2 and 27/29 at a=3. The callbacks retain these exact original comparisons.
+
+The separate tower operation begins at One and performs the original five doubling steps, with the first step explicitly constructing One+One. Thus T=32 at depth 5. It computes the vacuum numerator by strict removal T−2·5=22, then v_tower=22/32=11/16 and m_tower=1−v_tower=5/16. The native source check independently compares the constructed tower with five binary factors and the matter share with five divided by four binary factors, while checking that both shares sum to One. The single-ruler callback retains the two source checks 1−(m−1)/m=1/m at m=2,3 and calls the existing unit-scale comparison.
+
+For standing modes, the original local algorithm forms span=m−1, enumerates every integer j with 1≤j<span, constructs x=j/span, adds x to itself until m copies have accumulated, and retains x precisely when cast_out(mx)=x. The native implementation retains this enumeration. It returns no interior mode for m=2; {1/2} for m=3; {1/4,1/2,3/4} for m=5; and {1/6,1/3,1/2,2/3,5/6} for m=7. The shared-centre callback also checks 1−1/2=1/2 and fold(1/2)=1. This complementary magnitude is kept distinct from the positional antipodal map used elsewhere.
+
+The confining-ladder operation enumerates each interior kind j/p, constructs its complementary magnitude 1−j/p and checks their sum equals One. Its original callback covers p=3,5,7,11. The bounded-sector callback separately constructs the four original anchors 2,3,5,7, checks each is at most the declared deepest anchor 7, and checks that 7+(7−3)=11 exceeds it. The force-signature operation computes g=(p−1)/p and carry=(1−g)p, checks carry=1 and performs the original complementary-pair closure for each of 2,3,5,7. The coupling comparisons retain their increasing order.
+
+The unified-force operation accumulates shortfalls and span from the four sector values:
+  1/2+1/3+1/5+1/7=247/210,
+  span=2·3·5·7=210.
+It compares the accumulated span with the source product expression, checks increasing couplings and checks the exact reduced numerator and denominator of the sum. The flavour callback constructs generation positions 1/4,1/2,3/4, forms their guarded separations and obtains the adjacent/two-step amplitude ratio (1/4)/(1/2)=1/2. Squaring gives the rate ratio 1/4; the two adjacent separations are equal.
+
+Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py and compare.py, with claims_physics.py and the previously bound arithmetic dependencies. Native source: SFT/Applications/Discovery/CosmologySectorCallbacks.lean and PhysicsRegistry.lean. Evidence in verification/APPLICATION_DISCOVERY1613 includes 28 native checks, the complete retained mode lists and partition output, 356 original metadata-field comparisons across 89 records, and 37 declarations with empty Lean axiom dependencies. The remaining 245 physics bindings are explicitly enumerated. Chronological reference: TIMELINE.txt, TURN1613.

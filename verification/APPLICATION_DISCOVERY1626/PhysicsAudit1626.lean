@@ -1,0 +1,11 @@
+import SFT.Applications.Discovery.PeriodChargeCallbacks
+#print axioms SFT.Applications.Discovery.PeriodChargeCallbacks.jointState
+#print axioms SFT.Applications.Discovery.PeriodChargeCallbacks.jointLoop
+#print axioms SFT.Applications.Discovery.PeriodChargeCallbacks.nBodyPeriodicOnBoundedDenominatorsForced
+#print axioms SFT.Applications.Discovery.PeriodChargeCallbacks.inverseAlpha
+#print axioms SFT.Applications.Discovery.PeriodChargeCallbacks.chargePerGeneration
+#print axioms SFT.Applications.Discovery.PeriodChargeCallbacks.fineStructureInverseForcedCore
+#print axioms SFT.Applications.Discovery.PeriodChargeCallbacks.muonG2ExcessScalesAsMassSquaredForced
+#print axioms SFT.Applications.Discovery.PeriodChargeCallbacks.testG14NBodyPeriodicOnBoundedDenominatorsForced
+#print axioms SFT.Applications.Discovery.PeriodChargeCallbacks.testG13FineStructureInverseForcedCore
+#print axioms SFT.Applications.Discovery.PeriodChargeCallbacks.testG12MuonG2ExcessScalesAsMassSquaredForced

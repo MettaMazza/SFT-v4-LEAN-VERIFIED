@@ -45499,3 +45499,12 @@ The G15 gradient callback uses floor depths d=3,5,7. Starting at One and halving
 which gives 6,24,96 at the three source depths. Each is compared with the original bound 8⁴=4096. The translated depth operation preserves empty iteration for zero or negative integer depths; no additional depth or continuum claim is inserted into the callback.
 
 Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py, compare.py and claims_physics.py. Native source: SFT/Applications/Discovery/FrontierCallbacks.lean and PhysicsRegistry.lean. Evidence in verification/APPLICATION_DISCOVERY1625 contains 13 native checks, exact gradient exports, 952 metadata-field comparisons across 238 physics records and 11 declarations with empty Lean axiom dependencies. The remaining 96 bindings are enumerated, including four implemented audit bodies awaiting the full registry. Chronological reference: TIMELINE.txt, TURN1625.
+
+
+1532. Joint bounded-denominator recurrence and charge content
+
+The discovery programme constructs ten positions x_k=k/11 by adding One successively, then forms joint states S_n=(x_1,...,x_n) for n=4,5,10. Its transition applies Fold to every coordinate. The original algorithm checks whether the current state occurs in the retained history before appending and advancing, with60checks. Doubling modulo11 returns after10transitions:2^10=1024=1+93·11. Hence each of the three constructed joint states recurs; the native check observes that recurrence on check11, preserving the source order and bound.
+
+Its inverse-coupling computation forms2^7 by seven doublings,3^2=9 and5^3=125. Thus a^{-1}=2^7+3^2+3^2/(2·5^3)=128+9+9/250=34259/250. The source checks the same rational through ((128+9)·250+9)/250. The charge-squared content per generation is1+3(4/9+1/9)=8/3, and the sum across three generations is8. The muon-excess callback preserves the source's structural test g=2 and r^2=3·3 with its declared representative r=3.
+
+Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py, n_body_periodic_on_bounded_denominators_forced, fine_structure_inverse_forced_core and muon_g2_excess_scales_as_mass_squared_forced; pinned V2 f3a6ba7b7954c5943dca93c736b5180d902b1244. Native operations: SFT/Applications/Discovery/PeriodChargeCallbacks.lean. Evidence: verification/APPLICATION_DISCOVERY1626 contains17native checks, the fresh241-record source comparison and10declarations with empty axiom dependencies. Corresponding timeline:TURN1626.

@@ -45482,3 +45482,20 @@ Configuration count (I-2) starts at One and doubles d times. It checks W(3)W(4)=
 Mean throw (I-1) uses the original population 1/3,5/7,2/9,7/11,4/5,3/13. Its throw operation gives 2/3,3/7,4/9,3/11,3/5,6/13. Let S be their exact rational sum. The construction divides S by six to obtain the mean T=S/6 and checks S=6T, as well as every throw equal to or below One. No population input is changed.
 
 Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py, compare.py and claims_physics.py. Native source: SFT/Applications/Discovery/ThermalCallbacks.lean and PhysicsRegistry.lean. Evidence in verification/APPLICATION_DISCOVERY1624 contains 29 native checks, exact period/recurrence exports, 940 metadata-field comparisons across 235 physics records and 33 declarations with empty Lean axiom dependencies. The remaining 99 bindings are enumerated, including four implemented audit bodies awaiting the full registry. Chronological reference: TIMELINE.txt, TURN1624.
+
+
+1531. Native descent, forward-construction and floored-gradient callbacks
+
+The discovery application binds 238 of 334 original physics records. Its combined native runner processes 260 records, with 257 successful callbacks and three original definition-only skips. This batch translates the original G17, G16 and G15 application callbacks.
+
+The G17 descent operation performs at most 40 checks. At each check it first tests whether the current state is One; if so it returns true, otherwise it folds once. The trap operation also performs at most 40 checks, first returning false at One, then testing for a previously stored state, then appending and folding. The original dyadic inputs are 1/2,1/4,3/4,1/8; all reach One within those checks. The odd inputs are 1/3,2/3,1/5,1/7; each repeats before reaching One. The exact stopping order and finite bounds are retained, including the distinction between a return detected at the start of an iteration and a state reached only after the final permitted fold. This is the discovery corpus's descent callback; it is separate from the receipt-bound protein-structure application.
+
+The G16 forward construction forms powers by 10,5 and 7 successive doublings of One. Its neutrino ratio is
+  (2¹⁰−1)/(2⁵−1)=1023/31=33,
+compared with 33 constructed by 32 additions to One, together with 2¹⁰>2⁵. The Planck-exponent construction is (2⁷−1)/2=127/2, compared with a separately constructed ratio using the same guarded count. The dark/baryon operation forms 3·3·3=27 and divides by five, retaining the original equality of its two constructions of 27/5. No stored answer table replaces these operations.
+
+The G15 gradient callback uses floor depths d=3,5,7. Starting at One and halving d times gives spacing 2⁻ᵈ. The velocity list is 1/8,7/8,2/8,6/8, with positive adjacent gaps 6/8,5/8,4/8. Its maximum-gradient construction is therefore
+  max(gaps)/spacing=(3/4)2ᵈ,
+which gives 6,24,96 at the three source depths. Each is compared with the original bound 8⁴=4096. The translated depth operation preserves empty iteration for zero or negative integer depths; no additional depth or continuum claim is inserted into the callback.
+
+Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py, compare.py and claims_physics.py. Native source: SFT/Applications/Discovery/FrontierCallbacks.lean and PhysicsRegistry.lean. Evidence in verification/APPLICATION_DISCOVERY1625 contains 13 native checks, exact gradient exports, 952 metadata-field comparisons across 238 physics records and 11 declarations with empty Lean axiom dependencies. The remaining 96 bindings are enumerated, including four implemented audit bodies awaiting the full registry. Chronological reference: TIMELINE.txt, TURN1625.

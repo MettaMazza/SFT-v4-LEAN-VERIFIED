@@ -1,0 +1,12 @@
+import SFT.Applications.Discovery.FrontierCallbacks
+#print axioms SFT.Applications.Discovery.FrontierCallbacks.reachesLoop
+#print axioms SFT.Applications.Discovery.FrontierCallbacks.reachesFixedPoint
+#print axioms SFT.Applications.Discovery.FrontierCallbacks.trappedLoop
+#print axioms SFT.Applications.Discovery.FrontierCallbacks.cyclesTrapped
+#print axioms SFT.Applications.Discovery.FrontierCallbacks.proteinFoldingDescentToFixedPointForced
+#print axioms SFT.Applications.Discovery.FrontierCallbacks.forcedForwardPredictionsConsolidated
+#print axioms SFT.Applications.Discovery.FrontierCallbacks.gradientAtFloor
+#print axioms SFT.Applications.Discovery.FrontierCallbacks.navierStokesNoBlowupVorticityBoundedForced
+#print axioms SFT.Applications.Discovery.FrontierCallbacks.testG17ProteinFoldingDescentToFixedPointForced
+#print axioms SFT.Applications.Discovery.FrontierCallbacks.testG16ForcedForwardPredictionsConsolidated
+#print axioms SFT.Applications.Discovery.FrontierCallbacks.testG15NavierStokesNoBlowupVorticityBoundedForced

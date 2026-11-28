@@ -45166,3 +45166,25 @@ Each observational bit is One when 2s≥1 and absence otherwise. The moments ope
 The unification assembly retains five original fields: g*(m), colour_kinds(m+1), the carried-colour beta step at level 1, mixing_ratio(m), and weak_mass_ratio(m+1). In particular, the final field keeps the original m+1 argument. Separately, the relationship callback compares mixing_ratio(m)=weak_mass_ratio(m)=1/(m−1) for every integer m from 2 through 11. Electroweak sector count is the length of the explicit preimage pair at image 2/5; strong sector count is the size of the m=3 colour fibre.
 
 Original sources are reference/applications/discovery-SFT-v2/pure/particles.py, selfmodel.py, constants.py, opposition.py, correspondence.py, compare.py and claims_physics.py. Native files are SFT/Applications/Discovery/ParticleCallbacks.lean, SelfModelCallbacks.lean and PhysicsRegistry.lean, reusing the existing charge/foundation operations. Evidence in verification/APPLICATION_DISCOVERY1611 includes 44 native checks, 240 metadata-field comparisons across the 60 bound physics records, and 64 declarations with empty Lean axiom dependencies. The remaining 274 physics bindings are explicitly listed by original source wrapper and comparison. Chronological reference: TIMELINE.txt, TURN1611.
+
+
+1518. Native coupling relationships and running-scale application callbacks
+
+The discovery recreation now binds 77 of 334 original physics records. The combined runner processes 99 records, with 96 passing callbacks and three original definition-only skips. This batch retains the source's finite comparison ranges and exact rational arithmetic; the executable callbacks are translated with their original scope.
+
+The three U4–U6 relationships use g*=(m−1)/m. The charged channel and holding threshold both equal g*. If N is the size of the internal m-fold fibre, g*=(N−1)/N. The product of mixing and charged coupling is (1/(m−1))((m−1)/m)=1/m, the neutral channel. The original callbacks evaluate each relationship at m=2,…,11. The two-field coupling-structure callback uses m=2,…,7 and preserves its source branch: mixing is One at m≤2, otherwise 1/(m−1), after the critical-coupling guard. The colour and generation comparisons both retain the original tripling-fibre count. Measured colour count 3 is used only by the original external comparison.
+
+The electroweak source is built by positive addition: start with S=1, then add One L+1 times, giving S_L=L+2 for nonnegative level L. Charged coupling is c_L=(S_L−1)/S_L and neutral coupling is n=1/2. The squared-channel shares are w_L=n²/(c_L²+n²) and z_L=c_L²/(c_L²+n²). Therefore w_L+z_L=1. At L=0 both shares equal 1/2; the original 16-point callbacks verify decreasing w_L and increasing z_L. The measured rational 23113/100000 enters only the threshold-crossing comparison: the first current value at or below it must have a previous value strictly above it. That search retains levels 1,…,59.
+
+Fold depth d has 2^d places and spacing 1/2^d. Adjacent depth ratios are two, while adjacent spacings halve. The original B4 callback uses depths 1,…,7. B5 retains its separate depth-indexed curve w_k over k=0,…,11. B7 instead composes running level with place count, L=2^d, over d=0,…,6. Consequently fold depth 0 uses running level 1 and gives w₁=9/25; it does not use the bare level 0 value 1/2. Both original maps are preserved explicitly.
+
+On the fold-depth axis, sector source is S=m+2^d and coupling is g_m(d)=(S−1)/S. The strong–weak gap is evaluated both by guarded subtraction and by its closed form:
+  g₃(d)−g₂(d)=1/((2+2^d)(3+2^d)).
+The original convergence callback compares ten depths for decreasing gaps and increasing sector couplings. Its closed-form callback compares twelve depths. Accumulated separation is the exact rational partial sum A_N=Σ_(d=0)^(N−1)1/((2+2^d)(3+2^d)); for N≤0 the source returns absence. The original accumulation callback checks N=1,…,13 for increasing sums below 1/5. The first contribution is 1/12.
+
+With flat electromagnetic coupling e=1/2, the two source closed forms are
+  g₃(d)−e=(1+2^d)/(2(3+2^d)),
+  g₂(d)−e=2^d/(2(2+2^d)).
+The native callback constructs both guarded differences, compares them with these forms and checks growth over the original ten depths. Scale invariance compares continuum spacing/tick ratios (1/1000)/(1/2000) and (1/1000000)/(1/2000000), both equal 2, and retains the source's bare-share and first-partial-sum comparisons.
+
+Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py and compare.py, with claims_physics.py and the previously bound constants, charge, particle and propagation dependencies. Native source: SFT/Applications/Discovery/RelationsCallbacks.lean and PhysicsRegistry.lean. Evidence: verification/APPLICATION_DISCOVERY1612 contains 30 native checks, 12 exact rational output rows, 308 metadata-field comparisons across 77 records and 67 declarations with empty Lean axiom dependencies. The remaining 257 physics bindings are explicitly enumerated. Chronological reference: TIMELINE.txt, TURN1612.

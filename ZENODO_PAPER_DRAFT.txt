@@ -45353,3 +45353,33 @@ The gap operation preserves the original ordered guarded subtraction. At depths 
 Decay branching (VI-2) constructs rates r₁=1/2,r₂=3/10,r₃=2/10. The total width is Γ=r₁+r₂+r₃=1. Each branching share is bᵢ=rᵢ/Γ; the source checks bᵢ<1 and b₁+b₂+b₃=1, along with equality of the width to the constructed sum. No channel or numerical input is added.
 
 Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py, compare.py and claims_physics.py. Native source: SFT/Applications/Discovery/QuantumFieldCallbacks.lean and PhysicsRegistry.lean, with retained RelationsCallbacks.lean used for the existing-operation comparison. Evidence in verification/APPLICATION_DISCOVERY1619 contains 17 native checks, exact term/gap exports, 756 metadata-field comparisons across 189 physics records and 17 declarations with empty Lean axiom dependencies. The remaining 145 bindings are enumerated, including four implemented audit bodies awaiting the final full registry. Chronological reference: TIMELINE.txt, TURN1619.
+
+
+1526. Native scattering, nuclear binding and shell operations
+
+The discovery application binds 198 of 334 original physics records. Its combined runner processes 220 records, with 217 successful callbacks and three original definition-only skips. The following nine callbacks preserve the original source operations and comparison ranges.
+
+Scattering (VI-1). The Rutherford operation is R(s)=1/s⁴. At the source half-angle sine inputs 1/10,1/2,9/10 it returns 10000,16,10000/6561, respectively, and the callback checks the two successive decreases. The Compton operation is C(x)=x on the original one-minus-cosine argument; it compares the backscatter input 2 with the smaller input 1/5. Division at a zero sine retains the source error guard.
+
+Deuteron channels (V-8). The source represents aligned handedness by two One-units and anti-aligned handedness by One. Its attractive-channel comparison is 2>1. The deuteron-bound result retains that predicate and checks the aligned count against two. The di-nucleon branch retains its original singlet-restriction Boolean and checks the anti-aligned count below the aligned count. The translation preserves these exact source assignments and decisions.
+
+Fission and fusion (V-7). The source constructs ten by nine additions to One and uses B(w,t)=(10w+t)/10. Its binding inputs are deuterium 11/10, helium 7, mid-mass 85/10 and heavy nucleus 64/10. Guarded differences give
+  Δfusion=7−11/10=59/10,
+  Δfission=85/10−64/10=21/10.
+The callback checks both product bindings above their starting values and Δfusion>Δfission. The native exported values preserve these source ratios.
+
+Radioactive decay (V-6). Starting from One, four multiplications by 1/2 generate 1,1/2,1/4,1/8,1/16. Every adjacent pair is checked against the halving rule, and every value is checked to equal or lie below One. The three original transition tags are represented by distinct One-counts 1,2,3; all three pairwise inequalities are retained.
+
+Shell closures (V-5). For N=0 through 5, the operation constructs N+1 by successive additions, sets N+2=(N+1)+1 and forms degeneracy gN=(N+1)(N+2). The cumulative total begins absent and is initialized by the first degeneracy, then extended by addition. This produces
+  gN=2,6,12,20,30,42,
+  cumulative closures=2,8,20,40,70,112.
+The callback checks the first four closures, separately checks the first three, and retains the original higher-shell comparison 20<28<40 with 28≠40. All six generated closures are exported by the native check.
+
+Binding valley and residual range (V-4 and V-3). The binding-valley operation retains values 4/10,8/10,9/10,8/10,6/10. It checks the rise to 9/10, the subsequent fall and the middle maximum above both endpoints. The residual-force callback constructs pion count 140 by 139 increments from One and rho count 770 by 630 more increments. The range function Y(m)=1/m gives 1/140 and 1/770, both below One, with the heavier mediator's range shorter. Its denominator guard is preserved.
+
+Hadron counts and nucleon shares (V-2 and V-1). The hadron operation compares meson body count two and baryon body count three with their original constructions. Its squared-mass operation is M²(j)=j, so the guarded steps M²(2)−M²(1) and M²(3)−M²(2) both equal One. The nucleon operation constructs 938 by 937 increments from One, sets the valence sum to nine and forms
+  q=9/938,
+  b=1−q=929/938.
+The checks are q<1/10, b>q and q+b=1. The source values and partition are unchanged.
+
+Original source: reference/applications/discovery-SFT-v2/pure/correspondence.py, compare.py and claims_physics.py. Native source: SFT/Applications/Discovery/NuclearCallbacks.lean and PhysicsRegistry.lean. Evidence in verification/APPLICATION_DISCOVERY1620 contains 18 native checks, exact closure/survival/gain exports, 792 metadata-field comparisons across 198 physics records and 26 declarations with empty Lean axiom dependencies. The remaining 136 bindings are enumerated, including four implemented audit bodies awaiting the full registry. Chronological reference: TIMELINE.txt, TURN1620.

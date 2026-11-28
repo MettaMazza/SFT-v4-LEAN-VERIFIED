@@ -1,0 +1,17 @@
+import SFT.Applications.Discovery.NetworkCallbacks
+#print axioms SFT.Applications.Discovery.NetworkCallbacks.hubbleCorrection
+#print axioms SFT.Applications.Discovery.NetworkCallbacks.hubbleTensionCalibrationRatioForced
+#print axioms SFT.Applications.Discovery.NetworkCallbacks.threeBodyState
+#print axioms SFT.Applications.Discovery.NetworkCallbacks.threeBodyPeriodicOnBoundedDenominatorsForced
+#print axioms SFT.Applications.Discovery.NetworkCallbacks.compositeLockstep
+#print axioms SFT.Applications.Discovery.NetworkCallbacks.selfTravelsWholeAcrossUniversesForced
+#print axioms SFT.Applications.Discovery.NetworkCallbacks.networkCommunicationAndTravelForced
+#print axioms SFT.Applications.Discovery.NetworkCallbacks.order2Loop
+#print axioms SFT.Applications.Discovery.NetworkCallbacks.sourceOrder2
+#print axioms SFT.Applications.Discovery.NetworkCallbacks.foldUniversesEntangledThroughCompositesForced
+#print axioms SFT.Applications.Discovery.NetworkCallbacks.zeroPointPerpetualCycleForced
+#print axioms SFT.Applications.Discovery.NetworkCallbacks.stringModesOnFoldNoLandscapeForced
+#print axioms SFT.Applications.Discovery.NetworkCallbacks.quantumGravityOneLatticeFiniteForced
+#print axioms SFT.Applications.Discovery.NetworkCallbacks.quantumCommunicationBoundsForced
+#print axioms SFT.Applications.Discovery.NetworkCallbacks.entanglementNoSignallingForced
+#print axioms SFT.Applications.Discovery.NetworkCallbacks.measurementDefiniteOutcomeAndBornForced

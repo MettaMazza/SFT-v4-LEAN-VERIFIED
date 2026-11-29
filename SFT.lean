@@ -17627,3 +17627,13 @@ import SFT.SocialCollectiveSystems.SocialBioConscHandoffEvidence
 import SFT.SocialCollectiveSystems.SocialBioConscHandoffExperiment
 
 import SFT.SocialCollectiveSystems.SocialBioConscHandoffValidation
+
+import SFT.SocialCollectiveSystems.SocialMedicinePublicHealthHandoff
+
+import SFT.SocialCollectiveSystems.SocialMedicinePublicHealthHandoffGrammar
+
+import SFT.SocialCollectiveSystems.SocialMedicinePublicHealthHandoffEvidence
+
+import SFT.SocialCollectiveSystems.SocialMedicinePublicHealthHandoffExperiment
+
+import SFT.SocialCollectiveSystems.SocialMedicinePublicHealthHandoffValidation

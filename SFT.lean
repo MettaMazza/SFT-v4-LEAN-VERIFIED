@@ -17447,3 +17447,23 @@ import SFT.SocialCollectiveSystems.SocialLanguageCommunityEvidence
 import SFT.SocialCollectiveSystems.SocialLanguageCommunityExperiment
 
 import SFT.SocialCollectiveSystems.SocialLanguageCommunityValidation
+
+import SFT.SocialCollectiveSystems.SocialEducation
+
+import SFT.SocialCollectiveSystems.SocialEducationGrammar
+
+import SFT.SocialCollectiveSystems.SocialEducationEvidence
+
+import SFT.SocialCollectiveSystems.SocialEducationExperiment
+
+import SFT.SocialCollectiveSystems.SocialEducationValidation
+
+import SFT.SocialCollectiveSystems.SocialMedia
+
+import SFT.SocialCollectiveSystems.SocialMediaGrammar
+
+import SFT.SocialCollectiveSystems.SocialMediaEvidence
+
+import SFT.SocialCollectiveSystems.SocialMediaExperiment
+
+import SFT.SocialCollectiveSystems.SocialMediaValidation

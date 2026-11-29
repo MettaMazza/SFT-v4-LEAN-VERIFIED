@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-MEDIA-001-E1",
+  "claim_id": "SFT-SOCIAL-MEDIA-001",
+  "frozen_relation": "producers-content-platform-audience-carrier__media-system-bounded__production-selection-distribution-relation__ownership-algorithms-content-reach-responses-and-missing-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-MEDIA-001.json",
+  "source_snapshot_hash": "sha256:65d479ba5ac4146ed55be411ab3ccce38d17dcfa238fbac6b81a87d1f77c208f",
+  "target_ids": [
+    "sft-social-media-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-media-001-external-social-evidence",
+      "UNESCO-UIS-001",
+      "https://databrowser.uis.unesco.org/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-MEDIA-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:producers-content-platform-audience-carrier__production-selection-distribution-relation__ownership-algorithms-content-reach-responses-and-missing-held__media-system-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:producers-content-platform-audience-carrier__production-selection-distribution-relation__ownership-algorithms-content-reach-responses-and-missing-held__media-system-bounded",
+  "falsification_condition": "Reject published content as received information or platform metrics as all social response.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

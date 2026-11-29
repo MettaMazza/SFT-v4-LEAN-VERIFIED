@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-REPLICATION-001-E1",
+  "claim_id": "SFT-SOCIAL-REPLICATION-001",
+  "frozen_relation": "claim-contexts-protocol-outcomes-carrier__transportability-bounded__protocol-preserving-comparison-relation__populations-settings-measures-deviations-results-and-adverse-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-REPLICATION-001.json",
+  "source_snapshot_hash": "sha256:47a0e9af736ab1a5108346d4a2361c2e238481cad3640c156189ce8d24e9d57f",
+  "target_ids": [
+    "sft-social-replication-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-replication-001-external-social-evidence",
+      "UCDP-DOWNLOADS-001",
+      "https://ucdp.uu.se/downloads/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-REPLICATION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:claim-contexts-protocol-outcomes-carrier__protocol-preserving-comparison-relation__populations-settings-measures-deviations-results-and-adverse-held__transportability-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:claim-contexts-protocol-outcomes-carrier__protocol-preserving-comparison-relation__populations-settings-measures-deviations-results-and-adverse-held__transportability-bounded",
+  "falsification_condition": "Reject same label with changed construct as replication or one failure as universal impossibility.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

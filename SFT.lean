@@ -17577,3 +17577,23 @@ import SFT.SocialCollectiveSystems.SocialInterventionEvidence
 import SFT.SocialCollectiveSystems.SocialInterventionExperiment
 
 import SFT.SocialCollectiveSystems.SocialInterventionValidation
+
+import SFT.SocialCollectiveSystems.SocialReplication
+
+import SFT.SocialCollectiveSystems.SocialReplicationGrammar
+
+import SFT.SocialCollectiveSystems.SocialReplicationEvidence
+
+import SFT.SocialCollectiveSystems.SocialReplicationExperiment
+
+import SFT.SocialCollectiveSystems.SocialReplicationValidation
+
+import SFT.SocialCollectiveSystems.SocialEthicsBoundary
+
+import SFT.SocialCollectiveSystems.SocialEthicsBoundaryGrammar
+
+import SFT.SocialCollectiveSystems.SocialEthicsBoundaryEvidence
+
+import SFT.SocialCollectiveSystems.SocialEthicsBoundaryExperiment
+
+import SFT.SocialCollectiveSystems.SocialEthicsBoundaryValidation

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-ETHICS-BOUNDARY-001-E1",
+  "claim_id": "SFT-SOCIAL-ETHICS-BOUNDARY-001",
+  "frozen_relation": "affected-agents-values-actions-consequences-carrier__ethical-decision-bounded__normative-deliberation-and-rights-relation__stakeholders-values-rights-harms-benefits-disagreement-and-power-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-ETHICS-BOUNDARY-001.json",
+  "source_snapshot_hash": "sha256:864294562c9fd486b78b3ee1b60502fe7a736a2bdff0b67b5231e2c937ab475e",
+  "target_ids": [
+    "sft-social-ethics-boundary-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-ethics-boundary-001-external-social-evidence",
+      "UCDP-DOWNLOADS-001",
+      "https://ucdp.uu.se/downloads/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-ETHICS-BOUNDARY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:affected-agents-values-actions-consequences-carrier__normative-deliberation-and-rights-relation__stakeholders-values-rights-harms-benefits-disagreement-and-power-held__ethical-decision-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:affected-agents-values-actions-consequences-carrier__normative-deliberation-and-rights-relation__stakeholders-values-rights-harms-benefits-disagreement-and-power-held__ethical-decision-bounded",
+  "falsification_condition": "Reject empirical frequency as moral permission or moral commitment as measured causal fact.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

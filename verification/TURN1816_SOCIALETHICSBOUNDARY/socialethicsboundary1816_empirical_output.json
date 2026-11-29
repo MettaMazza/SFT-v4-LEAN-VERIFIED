@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-SOCIAL-ETHICS-BOUNDARY-001",
+    "expected_observation_label": "social:affected-agents-values-actions-consequences-carrier__normative-deliberation-and-rights-relation__stakeholders-values-rights-harms-benefits-disagreement-and-power-held__ethical-decision-bounded",
+    "experiment_id": "SFT-EXP-SOCIAL-ETHICS-BOUNDARY-001-E1",
+    "falsification_condition": "Reject empirical frequency as moral permission or moral commitment as measured causal fact.",
+    "frozen_relation": "affected-agents-values-actions-consequences-carrier__ethical-decision-bounded__normative-deliberation-and-rights-relation__stakeholders-values-rights-harms-benefits-disagreement-and-power-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "social:affected-agents-values-actions-consequences-carrier__normative-deliberation-and-rights-relation__stakeholders-values-rights-harms-benefits-disagreement-and-power-held__ethical-decision-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-SOCIAL-ETHICS-BOUNDARY-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:864294562c9fd486b78b3ee1b60502fe7a736a2bdff0b67b5231e2c937ab475e",
+    "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-ETHICS-BOUNDARY-001.json",
+    "target_ids": [
+      "sft-social-ethics-boundary-001-external-social-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-social-ethics-boundary-001-external-social-evidence",
+        "UCDP-DOWNLOADS-001",
+        "https://ucdp.uu.se/downloads/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "UCDP-DOWNLOADS-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:8645f5e575a934d76301498fb78f4de3bcbab4eaa88adbc73dac921a7df59105",
+    "falsification_condition": "Reject empirical frequency as moral permission or moral commitment as measured causal fact.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:ac0eebc35da8b2a07f68614bd795a3aa16b872d7d0d808e2e948d44f2b7227d2",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:bd4656b45ff01920c3f0db00aa09cb297ee58428f1f80d4edd1b13d4082dbfc7",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-SOCIAL-ETHICS-BOUNDARY-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:d7b5b05f0c6693c16779e01f46db443a0b15f99c40530d55156b3894b0a0240f",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:735dd36f59fd3c6a9e067b57e232df09f8bb4cbc463f10e61e427b3ac8ce4859",
+      "prediction_seal_hash": "sha256:ac7c716288b8287c498c4ef2653d91fdd7f7ef97ea5382e7a5ce32b7bcc11808",
+      "program_hash": "sha256:ac303a68635bf2f6473b65d7c57eb3230d9079778c5b313c4a77979567fe7193",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:4554a6b90dc3aa73e09ec758f38bf17b08263c5186fcf1be8d4fa339c2588c6e",
+      "target_material_present": false,
+      "trace_hash": "sha256:c3ed5d0205bce874e4956b1118067406e69feda6be9cb65d2f23c696b4a23f51"
+    },
+    "measurement_receipt_hash": "sha256:ce77d5e5742e4215bf7957b0e7e95e13af4b9ddd3f905c9190451d10456cae7c",
+    "measurements": [
+      "sft-social-ethics-boundary-001-external-social-evidence: predicted social:affected-agents-values-actions-consequences-carrier__normative-deliberation-and-rights-relation__stakeholders-values-rights-harms-benefits-disagreement-and-power-held__ethical-decision-bounded; observed social:affected-agents-values-actions-consequences-carrier__normative-deliberation-and-rights-relation__stakeholders-values-rights-harms-benefits-disagreement-and-power-held__ethical-decision-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:33ae0aa78ce4fccec6118a28f5dc3d4a52afb4f30a1ca55643fc59997716f0c3",
+      "custodian_id": "SFT-EXP-SOCIAL-ETHICS-BOUNDARY-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:8645f5e575a934d76301498fb78f4de3bcbab4eaa88adbc73dac921a7df59105",
+      "prediction_seal_hash": "sha256:ac7c716288b8287c498c4ef2653d91fdd7f7ef97ea5382e7a5ce32b7bcc11808",
+      "registered_target_identity_hash": "sha256:4554a6b90dc3aa73e09ec758f38bf17b08263c5186fcf1be8d4fa339c2588c6e",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:413b1527b253ad8102624190992cb50bdcc15ec32c2fdf25e21dda6a7c6ad73d"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-socialethicsboundary1816"
+  }
+}

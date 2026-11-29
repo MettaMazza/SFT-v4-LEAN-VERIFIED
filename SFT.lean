@@ -17497,3 +17497,23 @@ import SFT.SocialCollectiveSystems.SocialMacroMicroEvidence
 import SFT.SocialCollectiveSystems.SocialMacroMicroExperiment
 
 import SFT.SocialCollectiveSystems.SocialMacroMicroValidation
+
+import SFT.SocialCollectiveSystems.SocialEmergence
+
+import SFT.SocialCollectiveSystems.SocialEmergenceGrammar
+
+import SFT.SocialCollectiveSystems.SocialEmergenceEvidence
+
+import SFT.SocialCollectiveSystems.SocialEmergenceExperiment
+
+import SFT.SocialCollectiveSystems.SocialEmergenceValidation
+
+import SFT.SocialCollectiveSystems.SocialMultiAgent
+
+import SFT.SocialCollectiveSystems.SocialMultiAgentGrammar
+
+import SFT.SocialCollectiveSystems.SocialMultiAgentEvidence
+
+import SFT.SocialCollectiveSystems.SocialMultiAgentExperiment
+
+import SFT.SocialCollectiveSystems.SocialMultiAgentValidation

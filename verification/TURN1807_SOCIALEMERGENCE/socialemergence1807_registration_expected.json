@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-EMERGENCE-001-E1",
+  "claim_id": "SFT-SOCIAL-EMERGENCE-001",
+  "frozen_relation": "agents-relations-new-collective-property-carrier__emergence-definition-bounded__composition-and-nonidentity-relation__components-links-property-tests-alternatives-and-scale-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-EMERGENCE-001.json",
+  "source_snapshot_hash": "sha256:1444dcdeab21fd41d7a4d4061b579cea4067ff21097f40b5320dc037722ee8e3",
+  "target_ids": [
+    "sft-social-emergence-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-emergence-001-external-social-evidence",
+      "WORLD-BANK-WDI-001",
+      "https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-EMERGENCE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:agents-relations-new-collective-property-carrier__composition-and-nonidentity-relation__components-links-property-tests-alternatives-and-scale-held__emergence-definition-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:agents-relations-new-collective-property-carrier__composition-and-nonidentity-relation__components-links-property-tests-alternatives-and-scale-held__emergence-definition-bounded",
+  "falsification_condition": "Reject complexity language as proof or erase component contributions.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

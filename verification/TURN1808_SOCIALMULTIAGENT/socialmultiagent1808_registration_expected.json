@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-MULTI-AGENT-001-E1",
+  "claim_id": "SFT-SOCIAL-MULTI-AGENT-001",
+  "frozen_relation": "heterogeneous-agents-protocol-environment-carrier__system-and-deployment-bounded__interaction-adaptation-and-outcome-relation__agent-types-rules-resources-actions-failures-and-oversight-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-MULTI-AGENT-001.json",
+  "source_snapshot_hash": "sha256:235ba1dd0b24433878e1a70a111c08461d5aa74ee091e1b3c2a8e0969c9837c9",
+  "target_ids": [
+    "sft-social-multi-agent-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-multi-agent-001-external-social-evidence",
+      "WORLD-BANK-WDI-001",
+      "https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-MULTI-AGENT-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:heterogeneous-agents-protocol-environment-carrier__interaction-adaptation-and-outcome-relation__agent-types-rules-resources-actions-failures-and-oversight-held__system-and-deployment-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:heterogeneous-agents-protocol-environment-carrier__interaction-adaptation-and-outcome-relation__agent-types-rules-resources-actions-failures-and-oversight-held__system-and-deployment-bounded",
+  "falsification_condition": "Reject simulated coordination as real-world governance evidence or opaque agents as lawful social causes.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

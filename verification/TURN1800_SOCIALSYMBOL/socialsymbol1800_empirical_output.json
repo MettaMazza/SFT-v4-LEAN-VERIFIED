@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-SOCIAL-SYMBOL-001",
+    "expected_observation_label": "social:form-users-context-interpretation-carrier__form-to-meaning-relation__form-users-context-alternatives-history-and-change-held__interpretive-community-bounded",
+    "experiment_id": "SFT-EXP-SOCIAL-SYMBOL-001-E1",
+    "falsification_condition": "Reject a form as carrying one universal social meaning without a community bridge.",
+    "frozen_relation": "form-users-context-interpretation-carrier__interpretive-community-bounded__form-to-meaning-relation__form-users-context-alternatives-history-and-change-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "social:form-users-context-interpretation-carrier__form-to-meaning-relation__form-users-context-alternatives-history-and-change-held__interpretive-community-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-SOCIAL-SYMBOL-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:27946f20c6fd32237a8226e76a8c5aed442e937086e61fe8d31e0b365998662b",
+    "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-SYMBOL-001.json",
+    "target_ids": [
+      "sft-social-symbol-001-external-social-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-social-symbol-001-external-social-evidence",
+        "UNESCO-UIS-001",
+        "https://databrowser.uis.unesco.org/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "UNESCO-UIS-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:275af30f0dadde7b7b508531eed8a3895af9a2bb1f8cbcb59acf0f7a4d290cb9",
+    "falsification_condition": "Reject a form as carrying one universal social meaning without a community bridge.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:083cee8e777703b5ccc644fed9062316d6cfcb345473a3a0e673e6cbf6e9bda6",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:21f40542a861e72b05c6d22b84baaa3b9170bb2ed62a0a4e7c3a404be2e0f7db",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-SOCIAL-SYMBOL-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:077667f5c7025f65af572c37063177abedc569cf4c6674d5b147248217a5cf97",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:9e73d28046d07b7e17df16f256c6810e8ae01bfa08172a10941e6f16f98130f6",
+      "prediction_seal_hash": "sha256:c6d00c29679d4aace32978f00632d7fd7b4d6bed506cd8efb9d0ad1391de0f8f",
+      "program_hash": "sha256:973ab21b7370d171ce93775a260255f7e39c876ec0eee15a984a7d94b1c01f52",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:ee06482d0ed4c665c9d914539f18de06d72d20626899b1ff85c2936ca10a1aec",
+      "target_material_present": false,
+      "trace_hash": "sha256:26e7abb6a3794d9fa58caa08dadbc891aa0023b57c71f9a60b35611a10412e10"
+    },
+    "measurement_receipt_hash": "sha256:9e1f9898cc2444d14332bea2cdbb7c9b4b5978e70d22d66c99da095a09f9f321",
+    "measurements": [
+      "sft-social-symbol-001-external-social-evidence: predicted social:form-users-context-interpretation-carrier__form-to-meaning-relation__form-users-context-alternatives-history-and-change-held__interpretive-community-bounded; observed social:form-users-context-interpretation-carrier__form-to-meaning-relation__form-users-context-alternatives-history-and-change-held__interpretive-community-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:24f004fa8ba83caaf70e4f390cf67c31159aaafb2d35daa62002b3d0c29bcf9d",
+      "custodian_id": "SFT-EXP-SOCIAL-SYMBOL-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:275af30f0dadde7b7b508531eed8a3895af9a2bb1f8cbcb59acf0f7a4d290cb9",
+      "prediction_seal_hash": "sha256:c6d00c29679d4aace32978f00632d7fd7b4d6bed506cd8efb9d0ad1391de0f8f",
+      "registered_target_identity_hash": "sha256:ee06482d0ed4c665c9d914539f18de06d72d20626899b1ff85c2936ca10a1aec",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:a5cdb48ffe6deed178b04f9ada0787b7c5968e840b75cd94bcc8c938fb2249ec"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-socialsymbol1800"
+  }
+}

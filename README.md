@@ -1,6 +1,6 @@
-## 1,250 / 2,781 V3 entries complete
+## 1,251 / 2,781 V3 entries complete
 
-**Application handoff:** Chess, discovery and protein translations are complete. Go preserves the validated archived V3 implementation with a [documented historical-source exception](applications/fold_go/RECREATION_STATUS.txt). Scientific translation has reached the 1,250-entry review milestone.
+**Application handoff:** Chess, discovery and protein translations are complete. Go preserves the validated archived V3 implementation with a [documented historical-source exception](applications/fold_go/RECREATION_STATUS.txt). Scientific translation has resumed toward the 1,500-entry review milestone.
 
 **Author contact:** [Maria.smith.sftoe@gmail.com](mailto:Maria.smith.sftoe@gmail.com) · **Join the SFT Discord community:** [discord.gg/QCNkzq6kZC](https://discord.gg/QCNkzq6kZC)
 
@@ -10,7 +10,7 @@
 The reading guide links the published papers, worked examples and public review requests. Choose a paper’s recorded source and evidence edition when checking its results.
 
 <p align="center">
-  <img src="docs/assets/sft-banner.svg" alt="SFT - Chemistry, Earth, cosmic records and collective systems. 1,250 V3 entries verified in Lean, with zero axiom dependencies." width="100%" />
+  <img src="docs/assets/sft-banner.svg" alt="SFT - Chemistry, Earth, cosmic records and collective systems. 1,251 V3 entries verified in Lean, with zero axiom dependencies." width="100%" />
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@ The reading guide links the published papers, worked examples and public review 
 
 <p align="center">
   <img alt="Lean 4.35.0" src="https://img.shields.io/badge/Lean-4.35.0-163747?style=flat-square&amp;labelColor=0b1825" />
-  <img alt="72,120 audited results" src="https://img.shields.io/badge/Audited_results-72,120-163747?style=flat-square&amp;labelColor=0b1825" />
+  <img alt="72,166 audited results" src="https://img.shields.io/badge/Audited_results-72,166-163747?style=flat-square&amp;labelColor=0b1825" />
   <img alt="0 axiom dependencies in audited results" src="https://img.shields.io/badge/Axiom_dependencies-0-147d72?style=flat-square&amp;labelColor=0b1825" />
   <img alt="Full formalisation in progress" src="https://img.shields.io/badge/Full_formalisation-In_progress-b89143?style=flat-square&amp;labelColor=0b1825" />
 </p>
@@ -36,7 +36,7 @@ This cumulative edition adds 250 completed V3 entries: 55 chemistry, one materia
 
 **[Read the full paper](https://zenodo.org/records/24640113/files/SFT_PAPER.pdf)** · [Manuscript](ZENODO_PAPER_DRAFT.txt) · [Contents](publication/CONTENTS.txt) · [Edition guide](publication/REVIEW_GUIDE.txt) · [Release index](publication/RELEASE_INDEX.json)
 
-**Published edition 0.6: [Zenodo](https://doi.org/10.5281/zenodo.24640113).** Scientific work remains paused at this milestone. The next checkpoint is 1,500 only after explicit resumption, then every further 250 entries and final completion at 2,781.
+**Published edition 0.6: [Zenodo](https://doi.org/10.5281/zenodo.24640113).** Scientific work has resumed toward 1,500. At that milestone the full publication package will be prepared for author review; subsequent checkpoints remain every 250 entries and final completion at 2,781.
 
 Previously published: [1,000-entry edition 0.5](https://doi.org/10.5281/zenodo.24560920), with its [full PDF](https://zenodo.org/records/24560920/files/SFT_PAPER.pdf), and [750-entry edition 0.4](https://doi.org/10.5281/zenodo.24320778).
 
@@ -70,14 +70,14 @@ flowchart LR
 
 Entry completion means the entry’s actual pinned V3 content is formalised and its applicable checks pass. Entries are completed in registered dependency order. Missing work must identify a specific V3 source component; general host-library or unrelated platform tasks do not hold a scientific entry open.
 
-**72,120 proofs completed · 507,990 candidate records matched · 1250 model entries complete · Unified Constants milestone complete.**
+**72,166 proofs completed · 508,246 candidate records matched · 1251 model entries complete · Unified Constants milestone complete.**
 
 | Progress measure | Current result |
 | :--- | :--- |
-| Lean theorems proved | **72,120**, all with zero axiom dependencies |
-| Definitions and theorems audited | **172,449**, all with zero axiom dependencies |
-| Candidate records matched to v3 | **507,990 / 507,990** across 1250 completed source entries |
-| Complete model entries | **1250 / 2,781** — [latest completion evidence](verification/TURN1754_SOCIALCULTURE_COMPLETION.json) |
+| Lean theorems proved | **72,166**, all with zero axiom dependencies |
+| Definitions and theorems audited | **172,575**, all with zero axiom dependencies |
+| Candidate records matched to v3 | **508,246 / 508,246** across 1251 completed source entries |
+| Complete model entries | **1251 / 2,781** — [latest completion evidence](verification/TURN1800_SOCIALSYMBOL_COMPLETION.json) |
 
 | Source component | Verified work | Evidence |
 | :--- | :--- | :--- |
@@ -100,9 +100,9 @@ Entry completion means the entry’s actual pinned V3 content is formalised and 
 | **Form construction** | Exact finite productions, injective tuple encoding and acceptance of every generated form by the tuple/list/string validator | [Derivation](SFT/Foundation/FormConstruction.lean) |
 | **Source correspondence** | The retained 47,206-record checkpoint preserves source order, identifiers, exact forms, decisions and reasons; Root census, closure, decisions and all four control records match stored fields and hashes | [Correspondence map](reference/CORRESPONDENCE.json) · [Parity report](verification/TURN_279_PARITY_REPORT.json) |
 
-**Completed source entries: 1250 / 2,781.** 1,531 entries remain unfinished. The junction is complete against its original v3 derivation, with 171 audited declarations and all 256 original candidate comparisons retained. Running and staged work is tracked in [the continuation state](CONTINUATION_STATE.json). Exact source-component evidence is recorded in COVERAGE.json. Acceleration, inertia, momentum and force are complete in source dependency order. Their native derivations, full source-program comparisons and complete empirical checks are included in the registered totals.
+**Completed source entries: 1251 / 2,781.** 1,530 entries remain unfinished. The junction is complete against its original v3 derivation, with 171 audited declarations and all 256 original candidate comparisons retained. Running and staged work is tracked in [the continuation state](CONTINUATION_STATE.json). Exact source-component evidence is recorded in COVERAGE.json. Acceleration, inertia, momentum and force are complete in source dependency order. Their native derivations, full source-program comparisons and complete empirical checks are included in the registered totals.
 
-[Read the current axiom audit →](verification/TURN_1064_REGISTERED_DECLARATIONS_AUDIT.log) · [Inspect complete coverage →](COVERAGE.json) · [Root evidence/hash checks →](verification/TURN_013_EVIDENCE_REPORT.json) · [All 172,449 axiom audits →](verification/TURN_1064_REGISTERED_DECLARATIONS_AUDIT.log)
+[Read the current axiom audit →](verification/TURN_1064_REGISTERED_DECLARATIONS_AUDIT.log) · [Inspect complete coverage →](COVERAGE.json) · [Root evidence/hash checks →](verification/TURN_013_EVIDENCE_REPORT.json) · [All 172,575 axiom audits →](verification/TURN_1064_REGISTERED_DECLARATIONS_AUDIT.log)
 
 The translated forcing gate checks ordered identifiers, exactly one survivor, explicit reasons and canonical proof-hash identities. A general theorem proves that passing requires one survivor; Root’s tampered decisions are formally rejected. [Gate proofs](SFT/Engine/DecisionGate.lean) · [Root integration](SFT/Foundation/RootGate.lean) · [384-case comparison](verification/TURN_009_DECISION_GATE_REPORT.json)
 

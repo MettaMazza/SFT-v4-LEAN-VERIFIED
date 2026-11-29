@@ -17427,3 +17427,13 @@ import SFT.SocialCollectiveSystems.SocialCultureEvidence
 import SFT.SocialCollectiveSystems.SocialCultureExperiment
 
 import SFT.SocialCollectiveSystems.SocialCultureValidation
+
+import SFT.SocialCollectiveSystems.SocialSymbol
+
+import SFT.SocialCollectiveSystems.SocialSymbolGrammar
+
+import SFT.SocialCollectiveSystems.SocialSymbolEvidence
+
+import SFT.SocialCollectiveSystems.SocialSymbolExperiment
+
+import SFT.SocialCollectiveSystems.SocialSymbolValidation

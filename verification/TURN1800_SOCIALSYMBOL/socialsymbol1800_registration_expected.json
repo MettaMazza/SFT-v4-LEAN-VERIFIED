@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-SYMBOL-001-E1",
+  "claim_id": "SFT-SOCIAL-SYMBOL-001",
+  "frozen_relation": "form-users-context-interpretation-carrier__interpretive-community-bounded__form-to-meaning-relation__form-users-context-alternatives-history-and-change-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-SYMBOL-001.json",
+  "source_snapshot_hash": "sha256:27946f20c6fd32237a8226e76a8c5aed442e937086e61fe8d31e0b365998662b",
+  "target_ids": [
+    "sft-social-symbol-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-symbol-001-external-social-evidence",
+      "UNESCO-UIS-001",
+      "https://databrowser.uis.unesco.org/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-SYMBOL-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:form-users-context-interpretation-carrier__form-to-meaning-relation__form-users-context-alternatives-history-and-change-held__interpretive-community-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:form-users-context-interpretation-carrier__form-to-meaning-relation__form-users-context-alternatives-history-and-change-held__interpretive-community-bounded",
+  "falsification_condition": "Reject a form as carrying one universal social meaning without a community bridge.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

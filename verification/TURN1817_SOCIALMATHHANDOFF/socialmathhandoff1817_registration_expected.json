@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-MATH-HANDOFF-001-E1",
+  "claim_id": "SFT-SOCIAL-MATH-HANDOFF-001",
+  "frozen_relation": "social-carrier-abstract-structure-carrier__disciplinary-ownership-bounded__typed-abstraction-handoff__social-meaning-measurement-map-loss-and-use-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-MATH-HANDOFF-001.json",
+  "source_snapshot_hash": "sha256:50bc41aa662eef3b3c74890e59d1ed3d54b83bebab995067612e8a7b5afd86bc",
+  "target_ids": [
+    "sft-social-math-handoff-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-math-handoff-001-external-social-evidence",
+      "WHO-GHO-001",
+      "https://www.who.int/data/gho"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-MATH-HANDOFF-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:social-carrier-abstract-structure-carrier__typed-abstraction-handoff__social-meaning-measurement-map-loss-and-use-held__disciplinary-ownership-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:social-carrier-abstract-structure-carrier__typed-abstraction-handoff__social-meaning-measurement-map-loss-and-use-held__disciplinary-ownership-bounded",
+  "falsification_condition": "Reject an unlabeled graph as a social network law.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

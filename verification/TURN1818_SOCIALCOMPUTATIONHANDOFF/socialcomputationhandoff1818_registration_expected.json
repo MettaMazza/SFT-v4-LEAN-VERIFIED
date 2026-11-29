@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-COMPUTATION-HANDOFF-001-E1",
+  "claim_id": "SFT-SOCIAL-COMPUTATION-HANDOFF-001",
+  "frozen_relation": "social-process-computational-model-carrier__model-purpose-bounded__semantics-preserving-handoff__agents-rules-assumptions-model-errors-and-use-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-COMPUTATION-HANDOFF-001.json",
+  "source_snapshot_hash": "sha256:13d36abd95b2a015165a203d67775ac004e2319dd47378069e8e01fc5d6d0d25",
+  "target_ids": [
+    "sft-social-computation-handoff-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-computation-handoff-001-external-social-evidence",
+      "WHO-GHO-001",
+      "https://www.who.int/data/gho"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-COMPUTATION-HANDOFF-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:social-process-computational-model-carrier__semantics-preserving-handoff__agents-rules-assumptions-model-errors-and-use-held__model-purpose-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:social-process-computational-model-carrier__semantics-preserving-handoff__agents-rules-assumptions-model-errors-and-use-held__model-purpose-bounded",
+  "falsification_condition": "Reject platform behavior or consensus protocol as a universal human law.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

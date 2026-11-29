@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-SOCIAL-MATH-HANDOFF-001",
+    "expected_observation_label": "social:social-carrier-abstract-structure-carrier__typed-abstraction-handoff__social-meaning-measurement-map-loss-and-use-held__disciplinary-ownership-bounded",
+    "experiment_id": "SFT-EXP-SOCIAL-MATH-HANDOFF-001-E1",
+    "falsification_condition": "Reject an unlabeled graph as a social network law.",
+    "frozen_relation": "social-carrier-abstract-structure-carrier__disciplinary-ownership-bounded__typed-abstraction-handoff__social-meaning-measurement-map-loss-and-use-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "social:social-carrier-abstract-structure-carrier__typed-abstraction-handoff__social-meaning-measurement-map-loss-and-use-held__disciplinary-ownership-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-SOCIAL-MATH-HANDOFF-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:50bc41aa662eef3b3c74890e59d1ed3d54b83bebab995067612e8a7b5afd86bc",
+    "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-MATH-HANDOFF-001.json",
+    "target_ids": [
+      "sft-social-math-handoff-001-external-social-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-social-math-handoff-001-external-social-evidence",
+        "WHO-GHO-001",
+        "https://www.who.int/data/gho"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "WHO-GHO-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:89bd69faf9fa5c03de1eb253358e68e720da5ecf84fc6012b58c4d6ca5d9a851",
+    "falsification_condition": "Reject an unlabeled graph as a social network law.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:915960e87b5c407fef707e2bf6bedb14c8b25c571f01c42bd579f8e2fa529dd2",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:11b684650b7107768ba13162cc9397955ab7ec74b265d8ab09831adf1547b6dc",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-SOCIAL-MATH-HANDOFF-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:8cbfbb9a4af76715637fc4009f44ab407e7de9d247504653beb7f522a2fbfedf",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:89e0592f42a3af85c1c79d8d1862a243704ed90ac10a5319b4fc264eddb4ed48",
+      "prediction_seal_hash": "sha256:03b80949ca92872e56efc080a59aac2833d159ff74ea3b48313a32685b4a999c",
+      "program_hash": "sha256:e5a3773fd48e339541e0797ea16baccdff80b7a7745779228ed8a7cd888a2474",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:0134130f462f809309ee1495564efe1ea43ee3ad22a6709cc2671be0c80c1cdd",
+      "target_material_present": false,
+      "trace_hash": "sha256:5ec2b8f58b8f5ef8c7d1187d7c5f993526b79e285d922114759581e4f32739f1"
+    },
+    "measurement_receipt_hash": "sha256:7acec23c18835c34d4cd2117e5eb1069ac4ceb7ae2c6110f0d248a74c662810b",
+    "measurements": [
+      "sft-social-math-handoff-001-external-social-evidence: predicted social:social-carrier-abstract-structure-carrier__typed-abstraction-handoff__social-meaning-measurement-map-loss-and-use-held__disciplinary-ownership-bounded; observed social:social-carrier-abstract-structure-carrier__typed-abstraction-handoff__social-meaning-measurement-map-loss-and-use-held__disciplinary-ownership-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:2f469f952e22c66cdad5acd6bfd8aaee65ccfb617932dbd0ed03a87537203654",
+      "custodian_id": "SFT-EXP-SOCIAL-MATH-HANDOFF-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:89bd69faf9fa5c03de1eb253358e68e720da5ecf84fc6012b58c4d6ca5d9a851",
+      "prediction_seal_hash": "sha256:03b80949ca92872e56efc080a59aac2833d159ff74ea3b48313a32685b4a999c",
+      "registered_target_identity_hash": "sha256:0134130f462f809309ee1495564efe1ea43ee3ad22a6709cc2671be0c80c1cdd",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:ef922d491164707c6e129cc0260b5b89450b5931597e7a5dd734b8513ad053d6"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-socialmathhandoff1817"
+  }
+}

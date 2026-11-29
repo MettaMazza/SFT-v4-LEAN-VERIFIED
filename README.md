@@ -28,15 +28,15 @@ The reading guide links the published papers, worked examples and public review 
   <img alt="Full formalisation in progress" src="https://img.shields.io/badge/Full_formalisation-In_progress-b89143?style=flat-square&amp;labelColor=0b1825" />
 </p>
 
-## 1,250-entry milestone — review edition 0.6
+## 1,250-entry milestone — edition 0.6
 
 **Chemistry, Earth, cosmic records and collective systems. Zero axioms. Zero free scientific parameters.**
 
 This cumulative edition adds 250 completed V3 entries: 55 chemistry, one materials, 73 Earth/environment, 72 astronomy/cosmology and 49 social/collective systems. It retains the fine-structure derivation, Unified Constants, all 77 consciousness entries and the earlier completed sectors. Prose, intermediate mathematics, original-source references, Lean verification and chronological references accompany the results.
 
-**[Read the full review PDF](publication/SFT_REVIEW.pdf)** · [Manuscript](ZENODO_PAPER_DRAFT.txt) · [Contents](publication/CONTENTS.txt) · [Review guide](publication/REVIEW_GUIDE.txt) · [Release index](publication/RELEASE_INDEX.json)
+**[Read the full paper](https://zenodo.org/records/24640113/files/SFT_PAPER.pdf)** · [Manuscript](ZENODO_PAPER_DRAFT.txt) · [Contents](publication/CONTENTS.txt) · [Edition guide](publication/REVIEW_GUIDE.txt) · [Release index](publication/RELEASE_INDEX.json)
 
-**Edition 0.6 is unpublished and requires the author's review and explicit approval before Zenodo publication.** Scientific work stops at this milestone. The next checkpoint is 1,500 only after explicit resumption, then every further 250 entries and final completion at 2,781.
+**Published edition 0.6: [Zenodo](https://doi.org/10.5281/zenodo.24640113).** Scientific work remains paused at this milestone. The next checkpoint is 1,500 only after explicit resumption, then every further 250 entries and final completion at 2,781.
 
 Previously published: [1,000-entry edition 0.5](https://doi.org/10.5281/zenodo.24560920), with its [full PDF](https://zenodo.org/records/24560920/files/SFT_PAPER.pdf), and [750-entry edition 0.4](https://doi.org/10.5281/zenodo.24320778).
 

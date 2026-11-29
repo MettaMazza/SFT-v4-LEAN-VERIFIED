@@ -1,0 +1,74 @@
+Exact cyclic support transitions and relative orientation
+
+A pericyclic transition retains every atom and held support while changing the incidences of a positive finite support family within a closed cycle. Let A=(a₁,…,aₙ) be the ordered atom carrier, H its held-support carrier, and bₛ,bₜ:H→{{u,v}:u,v∈A,u≠v} the source and terminal incidence maps. The source and terminal must retain the same ordered A and the same held supports. For C=(c₁,…,cₖ), the original guards require k≥4, pairwise distinct cᵢ∈A, and the generated edge sequence
+
+\[E(C)=(\{c_1,c_2\},\ldots,\{c_{k-1},c_k\},\{c_k,c_1\}).\]
+
+Every generated edge must occur in the union of endpoint incidences. The moved-support family is
+
+\[M=\{h\in H:b_s(h)\ne b_t(h)\},\qquad |M|>0,\]
+
+with both bₛ(h) and bₜ(h) belonging to E(C) for every h∈M. The implementation retains the original support-label ordering, all endpoint guards and all ten fields of the transition result. These conditions do not select an observed product or introduce a numerical energy or orbital-sign rule.
+
+The six-occurrence construction uses A=(a,b,c,d,e,f), C=(a,b,c,d,f,e). Its cycle edges are
+
+\[(\{a,b\},\{b,c\},\{c,d\},\{d,f\},\{f,e\},\{e,a\}).\]
+
+Four base supports preserve their incidences. Three additional supports move as
+
+\[h_{ab}:\{a,b\}\to\{b,c\},\quad h_{cd}:\{c,d\}\to\{a,e\},\quad h_{ef}:\{e,f\}\to\{d,f\}.\]
+
+Consequently |H|=7, |M|=3 and |E(C)|=6, with neither atom nor support erased. These are the original construction's exact counts.
+
+The two Fold-fibre labels generate the complete ordered face product
+
+\[\begin{aligned}
+F\times F={}&((\mathrm{first},\mathrm{first}),(\mathrm{first},\mathrm{second}),\\
+ & (\mathrm{second},\mathrm{first}),(\mathrm{second},\mathrm{second})),\\
+|F\times F|={}&4.
+\end{aligned}\]
+
+The relative-class map assigns retained when the two labels agree and opposed otherwise. Its complete output is (retained,opposed,opposed,retained). Simultaneous complementation pairs assignments (0,3) and (1,2), respectively. Thus the two equivalence classes are
+
+\[\{(\mathrm{first},\mathrm{first}),(\mathrm{second},\mathrm{second})\},\quad\{(\mathrm{first},\mathrm{second}),(\mathrm{second},\mathrm{first})\}.\]
+
+Both classes remain in the result. Measurement does not choose one as the native law. Reversing the endpoints and cycle reconstructs the original transition with the same moved-support set and unordered cycle-edge set. Adding the same fresh atom and support at retained anchor b to both endpoints gives bₛ(h_new)=bₜ(h_new); therefore h_new∉M and the previous transition is retained. Removing the last required cycle occurrence fails the original edge guard.
+
+The native results completeFaceCount, relativeClassCount and originalTenWitnesses establish the exact four assignments, two relative classes and all ten original operational results, including reversal, successor preservation and the incomplete-cycle rejection.
+
+Complete grammar and original controls
+
+The eight coordinates are carrier, cycle, supports, transition, phase, stereochemistry, observation and extension. Each original coordinate provides one rejected and one admitted choice. Therefore
+
+\[G=\prod_{i=1}^{8}\{g_i^-,g_i^+\},\qquad |G|=2^8=256,\]
+\[A(g)\iff\bigwedge_{i=1}^{8}P_i(g_i)\iff g=(g_1^+,\ldots,g_8^+).\]
+
+The literal census retains every tuple in source order. The Lean grammar proves complete enumeration, the original decision predicate's equality to the coordinate criteria and uniqueness of the preserving tuple. The evidence module binds the ten computed witnesses, all original decision reasons, registration, closure and four original controls. No face assignment or relative class is removed when the unique grammar form is selected: the survivor contains the complete face product and both classes.
+
+Post-seal source comparison
+
+The source boundary retains 44 archive members, of which 43 are regular files, all 32 primary table rows, all 12 article pages, all 203 supplementary pages and the complete crystallographic file. The two IUPAC records, 32 rows and four complete-source surfaces give
+
+\[N_{\mathrm{targets}}=2+32+4=38.\]
+
+For each page, the original normalization removes soft hyphens and joins its whitespace-separated words. If Tₚ is this normalized text, its retained page record is
+
+\[(p,|T_p|,\operatorname{SHA256}(\operatorname{UTF8}(T_p)),T_p\ne\mathrm{empty}).\]
+
+The analysis compares the complete ordered page vectors. Table reconstruction preserves the original carried image reference: a ten-cell row supplies its first-cell graphic and nine remaining cells; subsequent nine-cell rows retain that graphic. Every reconstructed row is compared with the corresponding recorded ordinal, image, diene, adducts, conventional temperature, time, yield, experimental and calculated ratios, conformer distribution and energy-gap inscription. These conventional inscriptions remain downstream observations.
+
+The original measured counts are 28 reported and four unresolved experimental ratios. The reported preferences split into 22 first-class preferences, five second-class preferences and one equality:
+
+\[28+4=32,\qquad22+5+1=28.\]
+
+Both relative classes are retained in all 28 reported rows. The source explicitly retains the absence of a target-independent universal measured preference. The 12-field analysis summary preserves these counts and the complete-result-vector hash. The omitted-row control supplies 31 rows where the source requires the ordered ordinals 1,…,32 and is rejected.
+
+The empirical validator preserves the original capability-closed prediction and its trace, protected-source snapshots, package audit, prediction seal, target commitment and release, target identity, isolation and custody certificates, complete comparisons, seven measurement messages and final receipt. Its native output matches every field of the pinned original validator. The scientific transition and its grammar precede these empirical comparisons.
+
+Source and verification correspondence
+
+Original source, pinned at 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1: sft/chemistry/pericyclic_reaction_law_v1.py (incidence map, cycle, transform, face product, reverse, extension and witnesses); pericyclic_reaction_batch_v1.py (authorities, seal, target references and registered specification); pericyclic_reaction_validation_v1.py (complete analysis and validation); claims/SFT-CHEM-PERICYCLIC-REACTION-FAMILY-012/execution.py and independent_validator.py. The carrier reuses sft/chemistry/addition_reaction_law_v1.py.
+
+Lean correspondence: SFT/Chemistry/Pericyclic.lean; PericyclicWitnesses.lean; PericyclicGrammar.lean; PericyclicEvidence.lean; PericyclicSource.lean; PericyclicAnalysis.lean; PericyclicExperiment.lean; PericyclicValidation.lean. All 132 audited definitions and theorems in these eight modules have empty axiom dependencies. The core inventory separately records unused compiler-generated constructor injection equivalences; the audited scientific declarations do not depend on them.
+
+Chronological execution references: TIMELINE.txt TURN1940 (native transform and witnesses), TURN1941 (grammar and source binding), TURN1942 (complete native analysis), TURN1943 (full empirical validation), TURN1944 (source-bound audit assembly and manuscript exposition). Supporting evidence is retained in verification/TURN1940_PERICYCLIC_CORE, TURN1941_PERICYCLIC_SOURCE, TURN1941_PERICYCLIC_GRAMMAR, TURN1942_PERICYCLIC_ANALYSIS and TURN1943_PERICYCLIC_VALIDATION.

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-INTERVENTION-001-E1",
+  "claim_id": "SFT-SOCIAL-INTERVENTION-001",
+  "frozen_relation": "population-action-implementation-outcome-carrier__intervention-context-bounded__implementation-to-outcome-comparison__target-delivery-uptake-context-harms-and-missing-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-INTERVENTION-001.json",
+  "source_snapshot_hash": "sha256:17e9c1a1d0622e7654e5d1dd70c8938e946adbdaa29e953d22de80a189433f6b",
+  "target_ids": [
+    "sft-social-intervention-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-intervention-001-external-social-evidence",
+      "UCDP-DOWNLOADS-001",
+      "https://ucdp.uu.se/downloads/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-INTERVENTION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:population-action-implementation-outcome-carrier__implementation-to-outcome-comparison__target-delivery-uptake-context-harms-and-missing-held__intervention-context-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:population-action-implementation-outcome-carrier__implementation-to-outcome-comparison__target-delivery-uptake-context-harms-and-missing-held__intervention-context-bounded",
+  "falsification_condition": "Reject policy announcement as implementation or average benefit as absence of harm.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

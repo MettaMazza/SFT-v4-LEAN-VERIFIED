@@ -17647,3 +17647,13 @@ import SFT.SocialCollectiveSystems.SocialEarthHandoffEvidence
 import SFT.SocialCollectiveSystems.SocialEarthHandoffExperiment
 
 import SFT.SocialCollectiveSystems.SocialEarthHandoffValidation
+
+import SFT.SocialCollectiveSystems.SocialEngineeringHandoff
+
+import SFT.SocialCollectiveSystems.SocialEngineeringHandoffGrammar
+
+import SFT.SocialCollectiveSystems.SocialEngineeringHandoffEvidence
+
+import SFT.SocialCollectiveSystems.SocialEngineeringHandoffExperiment
+
+import SFT.SocialCollectiveSystems.SocialEngineeringHandoffValidation

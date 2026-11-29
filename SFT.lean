@@ -17637,3 +17637,13 @@ import SFT.SocialCollectiveSystems.SocialMedicinePublicHealthHandoffEvidence
 import SFT.SocialCollectiveSystems.SocialMedicinePublicHealthHandoffExperiment
 
 import SFT.SocialCollectiveSystems.SocialMedicinePublicHealthHandoffValidation
+
+import SFT.SocialCollectiveSystems.SocialEarthHandoff
+
+import SFT.SocialCollectiveSystems.SocialEarthHandoffGrammar
+
+import SFT.SocialCollectiveSystems.SocialEarthHandoffEvidence
+
+import SFT.SocialCollectiveSystems.SocialEarthHandoffExperiment
+
+import SFT.SocialCollectiveSystems.SocialEarthHandoffValidation

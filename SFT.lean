@@ -17681,3 +17681,13 @@ import SFT.EngineeringTranslation.EngineeringFunctionEvidence
 import SFT.EngineeringTranslation.EngineeringFunctionExperiment
 
 import SFT.EngineeringTranslation.EngineeringFunctionValidation
+
+import SFT.EngineeringTranslation.EngineeringConstraint
+
+import SFT.EngineeringTranslation.EngineeringConstraintGrammar
+
+import SFT.EngineeringTranslation.EngineeringConstraintEvidence
+
+import SFT.EngineeringTranslation.EngineeringConstraintExperiment
+
+import SFT.EngineeringTranslation.EngineeringConstraintValidation

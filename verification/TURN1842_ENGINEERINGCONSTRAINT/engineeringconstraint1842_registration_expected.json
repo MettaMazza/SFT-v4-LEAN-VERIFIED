@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-CONSTRAINT-001-E1",
+  "claim_id": "SFT-ENG-CONSTRAINT-001",
+  "frozen_relation": "design-variable-limit-source-carrier__constraint-authority-bounded__variable-to-admissible-region-relation__source-units-tolerance-context-version-and-conflict-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-CONSTRAINT-001.json",
+  "source_snapshot_hash": "sha256:90754e58be9521f0430cdf9a5533310d81640b87fbb5cb1d5e0c1f6ded1d3a10",
+  "target_ids": [
+    "sft-eng-constraint-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-constraint-001-external-engineering-record",
+      "NASA-SE-HANDBOOK-001",
+      "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-CONSTRAINT-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:design-variable-limit-source-carrier__variable-to-admissible-region-relation__source-units-tolerance-context-version-and-conflict-held__constraint-authority-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:design-variable-limit-source-carrier__variable-to-admissible-region-relation__source-units-tolerance-context-version-and-conflict-held__constraint-authority-bounded",
+  "falsification_condition": "Reject if a convenient target or hidden parameter is introduced as a necessary limit.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

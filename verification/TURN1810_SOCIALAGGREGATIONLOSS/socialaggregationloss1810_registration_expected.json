@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-AGGREGATION-LOSS-001-E1",
+  "claim_id": "SFT-SOCIAL-AGGREGATION-LOSS-001",
+  "frozen_relation": "individual-records-aggregate-carrier__aggregation-level-bounded__many-to-one-summary-relation__source-rows-rule-distribution-loss-and-uncertainty-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-AGGREGATION-LOSS-001.json",
+  "source_snapshot_hash": "sha256:c4f83dcf53282c60de42cf7a60e6ba92dc5ef69adcb6ce02147f4cf26775bd5f",
+  "target_ids": [
+    "sft-social-aggregation-loss-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-aggregation-loss-001-external-social-evidence",
+      "WORLD-BANK-WDI-001",
+      "https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-AGGREGATION-LOSS-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:individual-records-aggregate-carrier__many-to-one-summary-relation__source-rows-rule-distribution-loss-and-uncertainty-held__aggregation-level-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:individual-records-aggregate-carrier__many-to-one-summary-relation__source-rows-rule-distribution-loss-and-uncertainty-held__aggregation-level-bounded",
+  "falsification_condition": "Reject ecological or atomistic inference without a cross-level bridge.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

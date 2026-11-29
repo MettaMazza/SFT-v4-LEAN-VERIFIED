@@ -17517,3 +17517,23 @@ import SFT.SocialCollectiveSystems.SocialMultiAgentEvidence
 import SFT.SocialCollectiveSystems.SocialMultiAgentExperiment
 
 import SFT.SocialCollectiveSystems.SocialMultiAgentValidation
+
+import SFT.SocialCollectiveSystems.SocialCollectiveDecision
+
+import SFT.SocialCollectiveSystems.SocialCollectiveDecisionGrammar
+
+import SFT.SocialCollectiveSystems.SocialCollectiveDecisionEvidence
+
+import SFT.SocialCollectiveSystems.SocialCollectiveDecisionExperiment
+
+import SFT.SocialCollectiveSystems.SocialCollectiveDecisionValidation
+
+import SFT.SocialCollectiveSystems.SocialAggregationLoss
+
+import SFT.SocialCollectiveSystems.SocialAggregationLossGrammar
+
+import SFT.SocialCollectiveSystems.SocialAggregationLossEvidence
+
+import SFT.SocialCollectiveSystems.SocialAggregationLossExperiment
+
+import SFT.SocialCollectiveSystems.SocialAggregationLossValidation

@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-SOCIAL-COLLECTIVE-DECISION-001",
+    "expected_observation_label": "social:participants-options-rule-outcome-carrier__preference-input-to-decision-relation__eligibility-options-information-rule-participation-dissent-and-time-held__decision-procedure-bounded",
+    "experiment_id": "SFT-EXP-SOCIAL-COLLECTIVE-DECISION-001-E1",
+    "falsification_condition": "Reject majority outcome as unanimous preference, truth or ethical legitimacy.",
+    "frozen_relation": "participants-options-rule-outcome-carrier__decision-procedure-bounded__preference-input-to-decision-relation__eligibility-options-information-rule-participation-dissent-and-time-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "social:participants-options-rule-outcome-carrier__preference-input-to-decision-relation__eligibility-options-information-rule-participation-dissent-and-time-held__decision-procedure-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-SOCIAL-COLLECTIVE-DECISION-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:c6ea213d76b67023b553f448df86e10f1b4d2794a682b42e698b8403aef31e7a",
+    "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-COLLECTIVE-DECISION-001.json",
+    "target_ids": [
+      "sft-social-collective-decision-001-external-social-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-social-collective-decision-001-external-social-evidence",
+        "WORLD-BANK-WDI-001",
+        "https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "WORLD-BANK-WDI-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:23c5d83887254cf4c55a9cc700fe873f5ae663324a04e1d4301661c5fc451a7a",
+    "falsification_condition": "Reject majority outcome as unanimous preference, truth or ethical legitimacy.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:4f4d9e94815be7e9280192db734f947bdf5141f523a79e2c8db72ae9ee7ed1a0",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:83123b873e9817b5bd71939e89309f92bc0789caed5c3b155cd058652f3b0cc9",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-SOCIAL-COLLECTIVE-DECISION-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:6f6e9b8f6f7bd189ca7fcd83faba2e36209f067e8cf0294d9fd3d58a97d3ba94",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:fbf94ea7071a18cc7f28684fea9baa720ff2e6c70eee6f304d09b3ab23de25d9",
+      "prediction_seal_hash": "sha256:b747f188da012a668e4e556e5c078d4be51811cc3eff87cff7a861e3271e40d1",
+      "program_hash": "sha256:8471b0bf5e0ba5d4dfd15cde8b19da7a0cb177379605dfea57cfa680c130614a",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:758f97fd1333672f39ec3d70e4d7138cab6d95c4cde825ced4212fafc3d879a0",
+      "target_material_present": false,
+      "trace_hash": "sha256:9ba816a4d737e2a8c135b4d968fd093ab8c9aa4b68faf81ecc653e4b1810360b"
+    },
+    "measurement_receipt_hash": "sha256:8ed87d08f6446b6cecfafef7c01f602bd7c8bc80a39cc03af49075249ae8e05f",
+    "measurements": [
+      "sft-social-collective-decision-001-external-social-evidence: predicted social:participants-options-rule-outcome-carrier__preference-input-to-decision-relation__eligibility-options-information-rule-participation-dissent-and-time-held__decision-procedure-bounded; observed social:participants-options-rule-outcome-carrier__preference-input-to-decision-relation__eligibility-options-information-rule-participation-dissent-and-time-held__decision-procedure-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:d79d1a903671020c9198314ad085052ec0a60661d71173f9638ede6d2e7610d9",
+      "custodian_id": "SFT-EXP-SOCIAL-COLLECTIVE-DECISION-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:23c5d83887254cf4c55a9cc700fe873f5ae663324a04e1d4301661c5fc451a7a",
+      "prediction_seal_hash": "sha256:b747f188da012a668e4e556e5c078d4be51811cc3eff87cff7a861e3271e40d1",
+      "registered_target_identity_hash": "sha256:758f97fd1333672f39ec3d70e4d7138cab6d95c4cde825ced4212fafc3d879a0",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:cdd8a227ab1ec34a7c349c802855687f4803809c03150bff7c735285bd011744"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-socialcollectivedecision1809"
+  }
+}

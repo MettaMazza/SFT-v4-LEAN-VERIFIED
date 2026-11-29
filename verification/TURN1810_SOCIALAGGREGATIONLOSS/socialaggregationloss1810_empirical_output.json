@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-SOCIAL-AGGREGATION-LOSS-001",
+    "expected_observation_label": "social:individual-records-aggregate-carrier__many-to-one-summary-relation__source-rows-rule-distribution-loss-and-uncertainty-held__aggregation-level-bounded",
+    "experiment_id": "SFT-EXP-SOCIAL-AGGREGATION-LOSS-001-E1",
+    "falsification_condition": "Reject ecological or atomistic inference without a cross-level bridge.",
+    "frozen_relation": "individual-records-aggregate-carrier__aggregation-level-bounded__many-to-one-summary-relation__source-rows-rule-distribution-loss-and-uncertainty-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "social:individual-records-aggregate-carrier__many-to-one-summary-relation__source-rows-rule-distribution-loss-and-uncertainty-held__aggregation-level-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-SOCIAL-AGGREGATION-LOSS-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:c4f83dcf53282c60de42cf7a60e6ba92dc5ef69adcb6ce02147f4cf26775bd5f",
+    "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-AGGREGATION-LOSS-001.json",
+    "target_ids": [
+      "sft-social-aggregation-loss-001-external-social-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-social-aggregation-loss-001-external-social-evidence",
+        "WORLD-BANK-WDI-001",
+        "https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "WORLD-BANK-WDI-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:abcd96626fda66f8ef820ce4a3a388af8b6df84edf75b3e4915d50b10813929b",
+    "falsification_condition": "Reject ecological or atomistic inference without a cross-level bridge.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:0a55b4b8760baccca019a24c5d7106321a09321a743d7abb36193ede31abd747",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:c19d37b18147263efd39d532a7053dccff70d4a9af1e877012815fd390b90021",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-SOCIAL-AGGREGATION-LOSS-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:c3919b2404f7fa9bfc552e4e408a16ec214178f43989bf4bd353400bf4825381",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:1b2b5260ad114d48e1b2f58af413982791a8629f5ef217903029d457ebc9d514",
+      "prediction_seal_hash": "sha256:3eccd2dea8b153cc0a74a27ef2ba1ab8fa34c7aeefc7ec4a35a4fef531dae959",
+      "program_hash": "sha256:107de88edaa0b17e23c4542ccde1c17548eed551b9b03ef9506431518ceb8429",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:e542237c23612f9e8eea9d81751d203f1b56a7fab9b3378693ba6fc1db35328f",
+      "target_material_present": false,
+      "trace_hash": "sha256:ae1da67f112580ca5e4dc72f4acc13bb75a3b2ecbff96c2bfb5762d862dfb42a"
+    },
+    "measurement_receipt_hash": "sha256:242f1530d4eb9c9275c99fed0e8c7b9ecbb75eae32ea23e4f19493f979742f47",
+    "measurements": [
+      "sft-social-aggregation-loss-001-external-social-evidence: predicted social:individual-records-aggregate-carrier__many-to-one-summary-relation__source-rows-rule-distribution-loss-and-uncertainty-held__aggregation-level-bounded; observed social:individual-records-aggregate-carrier__many-to-one-summary-relation__source-rows-rule-distribution-loss-and-uncertainty-held__aggregation-level-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:2a9c7824537b2fad3a0c2ff4324c6bc3a266bb1b0f62e8aa1156944fb6daf45d",
+      "custodian_id": "SFT-EXP-SOCIAL-AGGREGATION-LOSS-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:abcd96626fda66f8ef820ce4a3a388af8b6df84edf75b3e4915d50b10813929b",
+      "prediction_seal_hash": "sha256:3eccd2dea8b153cc0a74a27ef2ba1ab8fa34c7aeefc7ec4a35a4fef531dae959",
+      "registered_target_identity_hash": "sha256:e542237c23612f9e8eea9d81751d203f1b56a7fab9b3378693ba6fc1db35328f",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:113406e2857637954efdb4bf07bdec4c6a7aa40ff7227da1f28745aad9d540ff"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-socialaggregationloss1810"
+  }
+}

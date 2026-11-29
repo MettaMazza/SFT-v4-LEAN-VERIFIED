@@ -1,0 +1,487 @@
+{
+  "claim_id": "SFT-CHEM-PERICYCLIC-REACTION-FAMILY-012",
+  "title": "Exact cyclic-transition and relative-orientation law",
+  "statement": "A pericyclic Fold transition retains the complete source and terminal carriers and every held support, changes a positive finite support family inside one generated closed cycle, and exhausts four joint face assignments into exactly two relative-orientation classes without selecting one from measured products.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-FOUNDATION-MEASURED-VALUE-BOUNDARY-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-MATH-DISCRETE-001",
+    "SFT-MATH-COMBINATORICS-001",
+    "SFT-MATH-GRAPH-NETWORK-001",
+    "SFT-INFO-CONSERVATION-LOSS-001",
+    "SFT-COMP-FORM-STATE-TRANSITION-001",
+    "SFT-QUANTUM-STATE-COMPOSITION-001",
+    "SFT-QUANTUM-PHASE-INTERFERENCE-001",
+    "SFT-CHEM-STOICH-COMPOSITION-001",
+    "SFT-CHEM-STOICH-CONSERVATION-001",
+    "SFT-CHEM-BOND-CHEMICAL-BOND-001",
+    "SFT-CHEM-BOND-ORDER-001",
+    "SFT-CHEM-MOL-MOLECULE-001",
+    "SFT-CHEM-RXN-IDENTITY-001",
+    "SFT-CHEM-RXN-MECHANISM-001",
+    "SFT-CHEM-ORGANIC-REACTION-FAMILY-001",
+    "SFT-CHEM-ADDITION-REACTION-FAMILY-009",
+    "SFT-CHEM-REARRANGEMENT-REACTION-FAMILY-011"
+  ],
+  "generation_rule": "Generate the literal product of carrier, cycle, support, transition, phase, stereochemistry, observation and extension coordinates; decide all 256 forms only from admitted Fold conservation and composition laws.",
+  "grammar_boundary": "Every positive finite retained source/terminal carrier; every generated closed transition cycle; every moved held support; all four two-fibre face assignments; both global-complement classes; two complete IUPAC records; all 32 primary rows, 44 archive members, 12 article pages, 203 supplementary pages and the complete CIF.",
+  "dimensions": [
+    {
+      "key": "carrier",
+      "choices": [
+        {
+          "name": "selected-product-fragment-or-missing-reactant",
+          "admitted": false,
+          "reason": "A partial carrier cannot establish a closed transformation."
+        },
+        {
+          "name": "complete-source-and-terminal-carriers",
+          "admitted": true,
+          "reason": "Every atom and support occurrence remains explicit at both endpoints."
+        }
+      ]
+    },
+    {
+      "key": "cycle",
+      "choices": [
+        {
+          "name": "open-path-or-named-reaction-assumed",
+          "admitted": false,
+          "reason": "An open or named path does not force cyclic support."
+        },
+        {
+          "name": "complete-generated-transition-cycle",
+          "admitted": true,
+          "reason": "Every cycle edge occurs in the exact source/terminal incidence union."
+        }
+      ]
+    },
+    {
+      "key": "supports",
+      "choices": [
+        {
+          "name": "support-created-erased-or-renamed",
+          "admitted": false,
+          "reason": "Unretained support destroys the exact transition trace."
+        },
+        {
+          "name": "every-held-support-retained-once",
+          "admitted": true,
+          "reason": "Every moved and unchanged support retains its identity."
+        }
+      ]
+    },
+    {
+      "key": "transition",
+      "choices": [
+        {
+          "name": "sequential-story-or-target-selected-edit",
+          "admitted": false,
+          "reason": "A story or observed product cannot select the native operation."
+        },
+        {
+          "name": "positive-finite-cycle-confined-incidence-change",
+          "admitted": true,
+          "reason": "Every moved support changes incidence inside one closed cycle."
+        }
+      ]
+    },
+    {
+      "key": "phase",
+      "choices": [
+        {
+          "name": "imported-orbital-sign-or-complex-scalar",
+          "admitted": false,
+          "reason": "An imported sign or complex value is outside native arithmetic."
+        },
+        {
+          "name": "complete-two-fibre-face-assignment-product",
+          "admitted": true,
+          "reason": "The two Fold fibres generate all four joint face assignments."
+        }
+      ]
+    },
+    {
+      "key": "stereochemistry",
+      "choices": [
+        {
+          "name": "single-preferred-product-or-erased-alternative",
+          "admitted": false,
+          "reason": "One preferred product omits lawful alternatives."
+        },
+        {
+          "name": "two-relative-classes-under-global-complement",
+          "admitted": true,
+          "reason": "Four assignments form retained and opposed relative classes without target selection."
+        }
+      ]
+    },
+    {
+      "key": "observation",
+      "choices": [
+        {
+          "name": "external-stereochemistry-open-before-seal",
+          "admitted": false,
+          "reason": "An opened target could select the law."
+        },
+        {
+          "name": "value-free-cycle-and-stereochemistry-seal",
+          "admitted": true,
+          "reason": "The exact law and complete target identities seal before payload outcomes."
+        }
+      ]
+    },
+    {
+      "key": "extension",
+      "choices": [
+        {
+          "name": "species-exception-or-recomputed-prefix",
+          "admitted": false,
+          "reason": "A reaction-specific exception is not a general law."
+        },
+        {
+          "name": "fresh-unchanged-successor-no-extra-rule",
+          "admitted": true,
+          "reason": "A fresh unchanged occurrence preserves the entire prior transition."
+        }
+      ]
+    }
+  ],
+  "exact_result": "complete-source-and-terminal-carriers__complete-generated-transition-cycle__every-held-support-retained-once__positive-finite-cycle-confined-incidence-change__complete-two-fibre-face-assignment-product__two-relative-classes-under-global-complement__value-free-cycle-and-stereochemistry-seal__fresh-unchanged-successor-no-extra-rule",
+  "induction_base": "One six-occurrence closed transition retains every atom and support, moves three exact support incidences, generates four face assignments and reconstructs exactly in reverse.",
+  "induction_step": "Appending one fresh unchanged atom and support preserves the complete prior closed cycle, moved-support family, face assignment product, relative classes and every candidate decision without an additional rule.",
+  "exclusions": [
+    "no native numerical zero; structural absence is EmptyOne and may be displayed as 0",
+    "no negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no orbital rule reaction name energy yield ratio temperature condition or measured product selects the survivor",
+    "all four face assignments and both relative classes remain generated without ranking",
+    "all favorable adverse equal absent unresolved computational and experimental rows remain preserved",
+    "the title abstract and general article conclusion are disclosed as development-observed and never called blind",
+    "conventional signed decimal zero energy ratio temperature time and yield inscriptions remain downstream evidence only"
+  ],
+  "operational_witnesses": [
+    [
+      "atom-conservation",
+      "Every atom occurrence remains in source order.",
+      true
+    ],
+    [
+      "support-conservation",
+      "Every held support remains exactly once.",
+      true
+    ],
+    [
+      "closed-cycle",
+      "All six generated transition edges occur in the endpoint union.",
+      true
+    ],
+    [
+      "positive-moved-family",
+      "Three exact support occurrences move inside the cycle.",
+      true
+    ],
+    [
+      "complete-face-product",
+      "Two forced fibres generate four face assignments.",
+      true
+    ],
+    [
+      "relative-classes",
+      "Global complement leaves two relative classes.",
+      true
+    ],
+    [
+      "complement-pairs",
+      "All four assignments occur in two complete complement pairs.",
+      true
+    ],
+    [
+      "reverse",
+      "The exact reversed cycle reconstructs the source.",
+      true
+    ],
+    [
+      "incomplete-cycle-control",
+      "Removing a required cycle occurrence halts.",
+      true
+    ],
+    [
+      "successor",
+      "A fresh unchanged occurrence preserves the complete prior transition.",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-PERICYCLIC-REACTION-FAMILY-012",
+  "expected_observation_label": "complete-pericyclic-observable-and-preservation-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-ORG-012-IUPAC-PERICYCLIC",
+      "source_id": "IUPAC:P04491",
+      "source_locator": "complete pericyclic-reaction record",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-001-016-family-v1/iupac-p04491.json",
+      "snapshot_hash": "sha256:cb5be92166e5a42b37710bccdc101f56e15c96e9925b02b9dec71af43892c968"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-IUPAC-CYCLOADDITION",
+      "source_id": "IUPAC:C01496",
+      "source_locator": "complete cycloaddition record",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-001-016-family-v1/iupac-c01496.json",
+      "snapshot_hash": "sha256:d74d74ee41c355e2d1776788094a7d4ad725229fb56e1d76a787a8bdeaa19535"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-01",
+      "source_id": "PMC8162770:TABLE-1:ROW:1",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-02",
+      "source_id": "PMC8162770:TABLE-1:ROW:2",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-03",
+      "source_id": "PMC8162770:TABLE-1:ROW:3",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-04",
+      "source_id": "PMC8162770:TABLE-1:ROW:4",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-05",
+      "source_id": "PMC8162770:TABLE-1:ROW:5",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-06",
+      "source_id": "PMC8162770:TABLE-1:ROW:6",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-07",
+      "source_id": "PMC8162770:TABLE-1:ROW:7",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-08",
+      "source_id": "PMC8162770:TABLE-1:ROW:8",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-09",
+      "source_id": "PMC8162770:TABLE-1:ROW:9",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-10",
+      "source_id": "PMC8162770:TABLE-1:ROW:10",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-11",
+      "source_id": "PMC8162770:TABLE-1:ROW:11",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-12",
+      "source_id": "PMC8162770:TABLE-1:ROW:12",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-13",
+      "source_id": "PMC8162770:TABLE-1:ROW:13",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-14",
+      "source_id": "PMC8162770:TABLE-1:ROW:14",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-15",
+      "source_id": "PMC8162770:TABLE-1:ROW:15",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-16",
+      "source_id": "PMC8162770:TABLE-1:ROW:16",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-17",
+      "source_id": "PMC8162770:TABLE-1:ROW:17",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-18",
+      "source_id": "PMC8162770:TABLE-1:ROW:18",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-19",
+      "source_id": "PMC8162770:TABLE-1:ROW:19",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-20",
+      "source_id": "PMC8162770:TABLE-1:ROW:20",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-21",
+      "source_id": "PMC8162770:TABLE-1:ROW:21",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-22",
+      "source_id": "PMC8162770:TABLE-1:ROW:22",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-23",
+      "source_id": "PMC8162770:TABLE-1:ROW:23",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-24",
+      "source_id": "PMC8162770:TABLE-1:ROW:24",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-25",
+      "source_id": "PMC8162770:TABLE-1:ROW:25",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-26",
+      "source_id": "PMC8162770:TABLE-1:ROW:26",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-27",
+      "source_id": "PMC8162770:TABLE-1:ROW:27",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-28",
+      "source_id": "PMC8162770:TABLE-1:ROW:28",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-29",
+      "source_id": "PMC8162770:TABLE-1:ROW:29",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-30",
+      "source_id": "PMC8162770:TABLE-1:ROW:30",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-31",
+      "source_id": "PMC8162770:TABLE-1:ROW:31",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-PRIMARY-ROW-32",
+      "source_id": "PMC8162770:TABLE-1:ROW:32",
+      "source_locator": "complete Table 1 row including conventional condition, yield, reported and absent ratio fields",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:93c98ac499a34a654e87e1e81fa3ae40d06a5ae8e0efc68ff5550951355b22a4"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-COMPLETE-ARTICLE",
+      "source_id": "PMC8162770:ARTICLE",
+      "source_locator": "complete 12-page article and XML",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/members/PMC8162770/SC-011-D0SC04553E.pdf",
+      "snapshot_hash": "sha256:4cf2aa95787ab44d9dca1b806e0c7318a13d746d1e5a0da01f39a5f4748b48bf"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-COMPLETE-SUPPLEMENT",
+      "source_id": "PMC8162770:SUPPLEMENT:S001",
+      "source_locator": "complete 203-page supporting information",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/members/PMC8162770/SC-011-D0SC04553E-s001.pdf",
+      "snapshot_hash": "sha256:26c5c09b6920c437538d0473b0acdd93da4050edf5e4becb1f8175cd87124fe6"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-COMPLETE-CIF",
+      "source_id": "PMC8162770:SUPPLEMENT:S002",
+      "source_locator": "complete crystallographic information file",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/members/PMC8162770/SC-011-D0SC04553E-s002.cif",
+      "snapshot_hash": "sha256:cd2a848715bd1d513de5d93de0d313c457a940028d1fc3b88cb78094b286abb2"
+    },
+    {
+      "target_id": "SFT-CHEM-ORG-012-COMPLETE-PACKAGE",
+      "source_id": "NCBI-OA:PMC8162770",
+      "source_locator": "complete 44-member official open-access archive",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/source-inventory-v1.json",
+      "snapshot_hash": "sha256:66d0b968d32a47fa48a58e6ce797e1a285b873f4c4011e50db49acf34f9a6f50"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/org-012-diels-alder-blind-v1/complete-postseal-analysis-v1.json",
+  "falsification_condition": "The claim fails if more than one generated form survives; any carrier, cycle edge, held support, face assignment, relative class or unchanged successor is omitted; any of 32 primary rows, 44 archive members, 12 article pages, 203 supplementary pages, the CIF, favorable, adverse, equal, absent or unresolved row is omitted; the reported vector lacks representatives of both generated classes; or any external outcome selects the native law."
+}

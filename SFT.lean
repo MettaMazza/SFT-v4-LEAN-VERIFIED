@@ -17671,3 +17671,13 @@ import SFT.EngineeringTranslation.EngineeringRequirementEvidence
 import SFT.EngineeringTranslation.EngineeringRequirementExperiment
 
 import SFT.EngineeringTranslation.EngineeringRequirementValidation
+
+import SFT.EngineeringTranslation.EngineeringFunction
+
+import SFT.EngineeringTranslation.EngineeringFunctionGrammar
+
+import SFT.EngineeringTranslation.EngineeringFunctionEvidence
+
+import SFT.EngineeringTranslation.EngineeringFunctionExperiment
+
+import SFT.EngineeringTranslation.EngineeringFunctionValidation

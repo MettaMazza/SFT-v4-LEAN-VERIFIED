@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-REQUIREMENT-001-E1",
+  "claim_id": "SFT-ENG-REQUIREMENT-001",
+  "frozen_relation": "stakeholder-need-purpose-context-carrier__requirement-scope-bounded__need-to-verifiable-condition-relation__source-purpose-priority-version-conflict-and-acceptance-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-REQUIREMENT-001.json",
+  "source_snapshot_hash": "sha256:63bf57eb3517da3b38971ad822db361fc76ee13c433fdbc4b26cced8421ad5e4",
+  "target_ids": [
+    "sft-eng-requirement-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-requirement-001-external-engineering-record",
+      "NASA-SE-HANDBOOK-001",
+      "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-REQUIREMENT-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:stakeholder-need-purpose-context-carrier__need-to-verifiable-condition-relation__source-purpose-priority-version-conflict-and-acceptance-held__requirement-scope-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:stakeholder-need-purpose-context-carrier__need-to-verifiable-condition-relation__source-purpose-priority-version-conflict-and-acceptance-held__requirement-scope-bounded",
+  "falsification_condition": "Reject if an unstated preference or implementation detail is presented as a scientific or stakeholder requirement.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

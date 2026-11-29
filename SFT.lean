@@ -17657,3 +17657,17 @@ import SFT.SocialCollectiveSystems.SocialEngineeringHandoffEvidence
 import SFT.SocialCollectiveSystems.SocialEngineeringHandoffExperiment
 
 import SFT.SocialCollectiveSystems.SocialEngineeringHandoffValidation
+
+import SFT.EngineeringTranslation.StructuralModel
+
+import SFT.EngineeringTranslation.Source
+
+import SFT.EngineeringTranslation.EngineeringRequirement
+
+import SFT.EngineeringTranslation.EngineeringRequirementGrammar
+
+import SFT.EngineeringTranslation.EngineeringRequirementEvidence
+
+import SFT.EngineeringTranslation.EngineeringRequirementExperiment
+
+import SFT.EngineeringTranslation.EngineeringRequirementValidation

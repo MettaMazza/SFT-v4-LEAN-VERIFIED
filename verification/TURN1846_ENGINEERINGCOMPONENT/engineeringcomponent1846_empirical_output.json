@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-COMPONENT-001",
+    "expected_observation_label": "engineering:bounded-part-state-capability-carrier__part-to-declared-function-relation__identity-version-input-output-state-and-failure-held__component-boundary-declared",
+    "experiment_id": "SFT-EXP-ENG-COMPONENT-001-E1",
+    "falsification_condition": "Reject if a name or vendor identity substitutes for measured behavior.",
+    "frozen_relation": "bounded-part-state-capability-carrier__component-boundary-declared__part-to-declared-function-relation__identity-version-input-output-state-and-failure-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:bounded-part-state-capability-carrier__part-to-declared-function-relation__identity-version-input-output-state-and-failure-held__component-boundary-declared"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-COMPONENT-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:d8c659ee581e3a01f855bfd351f6f0efabf4178b04fbe09d38e099eaa6b15539",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-COMPONENT-001.json",
+    "target_ids": [
+      "sft-eng-component-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-component-001-external-engineering-record",
+        "NASA-SE-HANDBOOK-001",
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NASA-SE-HANDBOOK-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:934ace8df700d61717e946e3cd68000591db0c66ca22cfa637c25267a2b65457",
+    "falsification_condition": "Reject if a name or vendor identity substitutes for measured behavior.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:c94cee7f959bbaf9b9dca0c97ae658098aef815ce9033929989e119d6c084efa",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:ae7776fa7eb9bb029571b655907a3d6375fadd405909497ce7511f8a3727129a",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-COMPONENT-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:aecece5acfc76ec33f09d409a71efd49e4252b52544fb5f8e24865a1c0e2d7f1",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:c999ca87d30473d795b2e85183e9243116b13eff67a27d493b6137749061b6e3",
+      "prediction_seal_hash": "sha256:77f6b9f329bfff14e21baf599cd9587d700f41bb2fb2b6beaa2a9c3a20ceee40",
+      "program_hash": "sha256:e55b620f80770752f15ef9d1a8a543db100e226c38b720f490c14a1eaacc8948",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:f7a01e0ed196f1cdeaed7495af0cdd1cb1d86515e1c34377aa1a288e0fe43c11",
+      "target_material_present": false,
+      "trace_hash": "sha256:8132fce406ec4e143b68ba0e9b8852d6b5d132cda71c8331566282af51c3896f"
+    },
+    "measurement_receipt_hash": "sha256:a32e3480aa2aabb3540ec2980bd1eb6c21e9b241b0c6099619ce1641fa2935fd",
+    "measurements": [
+      "sft-eng-component-001-external-engineering-record: predicted engineering:bounded-part-state-capability-carrier__part-to-declared-function-relation__identity-version-input-output-state-and-failure-held__component-boundary-declared; observed engineering:bounded-part-state-capability-carrier__part-to-declared-function-relation__identity-version-input-output-state-and-failure-held__component-boundary-declared; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:23e388a66239a24165b6bc3063a5a3083b2a99d5fa16c6100564252b2114f247",
+      "custodian_id": "SFT-EXP-ENG-COMPONENT-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:934ace8df700d61717e946e3cd68000591db0c66ca22cfa637c25267a2b65457",
+      "prediction_seal_hash": "sha256:77f6b9f329bfff14e21baf599cd9587d700f41bb2fb2b6beaa2a9c3a20ceee40",
+      "registered_target_identity_hash": "sha256:f7a01e0ed196f1cdeaed7495af0cdd1cb1d86515e1c34377aa1a288e0fe43c11",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:8d9222b7cb8b970d0f691b2fab82bfd06bf83b3a5d1cb540d929b4c6d3f430c8"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringcomponent1846"
+  }
+}

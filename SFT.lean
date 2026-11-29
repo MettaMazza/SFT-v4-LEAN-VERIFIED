@@ -17721,3 +17721,13 @@ import SFT.EngineeringTranslation.EngineeringAcceptanceBoundaryEvidence
 import SFT.EngineeringTranslation.EngineeringAcceptanceBoundaryExperiment
 
 import SFT.EngineeringTranslation.EngineeringAcceptanceBoundaryValidation
+
+import SFT.EngineeringTranslation.EngineeringComponent
+
+import SFT.EngineeringTranslation.EngineeringComponentGrammar
+
+import SFT.EngineeringTranslation.EngineeringComponentEvidence
+
+import SFT.EngineeringTranslation.EngineeringComponentExperiment
+
+import SFT.EngineeringTranslation.EngineeringComponentValidation

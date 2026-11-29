@@ -17437,3 +17437,13 @@ import SFT.SocialCollectiveSystems.SocialSymbolEvidence
 import SFT.SocialCollectiveSystems.SocialSymbolExperiment
 
 import SFT.SocialCollectiveSystems.SocialSymbolValidation
+
+import SFT.SocialCollectiveSystems.SocialLanguageCommunity
+
+import SFT.SocialCollectiveSystems.SocialLanguageCommunityGrammar
+
+import SFT.SocialCollectiveSystems.SocialLanguageCommunityEvidence
+
+import SFT.SocialCollectiveSystems.SocialLanguageCommunityExperiment
+
+import SFT.SocialCollectiveSystems.SocialLanguageCommunityValidation

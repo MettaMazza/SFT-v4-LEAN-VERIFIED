@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-LANGUAGE-COMMUNITY-001-E1",
+  "claim_id": "SFT-SOCIAL-LANGUAGE-COMMUNITY-001",
+  "frozen_relation": "speakers-practices-varieties-interactions-carrier__community-and-corpus-bounded__linguistic-transmission-and-coordination-relation__speakers-varieties-context-power-change-and-access-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-LANGUAGE-COMMUNITY-001.json",
+  "source_snapshot_hash": "sha256:2f0ed4e3802f9d6bc343854f3d99c3ddb18abe0c3652c7f6ad934a172f61c02b",
+  "target_ids": [
+    "sft-social-language-community-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-language-community-001-external-social-evidence",
+      "UNESCO-UIS-001",
+      "https://databrowser.uis.unesco.org/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-LANGUAGE-COMMUNITY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:speakers-practices-varieties-interactions-carrier__linguistic-transmission-and-coordination-relation__speakers-varieties-context-power-change-and-access-held__community-and-corpus-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:speakers-practices-varieties-interactions-carrier__linguistic-transmission-and-coordination-relation__speakers-varieties-context-power-change-and-access-held__community-and-corpus-bounded",
+  "falsification_condition": "Reject standard variety, dictionary or state boundary as the whole language community.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

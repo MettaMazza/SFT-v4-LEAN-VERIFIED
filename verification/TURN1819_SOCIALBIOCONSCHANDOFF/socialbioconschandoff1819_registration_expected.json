@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-BIO-CONSC-HANDOFF-001-E1",
+  "claim_id": "SFT-SOCIAL-BIO-CONSC-HANDOFF-001",
+  "frozen_relation": "individual-organism-mind-social-context-carrier__level-of-analysis-bounded__cross-level-evidence-handoff__mechanism-experience-behaviour-context-and-limit-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-BIO-CONSC-HANDOFF-001.json",
+  "source_snapshot_hash": "sha256:cbef6ecd5e3c8183e91529219a5fd2bbf977bd40d62e7879ccf5758fe48af5a6",
+  "target_ids": [
+    "sft-social-bio-consc-handoff-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-bio-consc-handoff-001-external-social-evidence",
+      "WHO-GHO-001",
+      "https://www.who.int/data/gho"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-BIO-CONSC-HANDOFF-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:individual-organism-mind-social-context-carrier__cross-level-evidence-handoff__mechanism-experience-behaviour-context-and-limit-held__level-of-analysis-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:individual-organism-mind-social-context-carrier__cross-level-evidence-handoff__mechanism-experience-behaviour-context-and-limit-held__level-of-analysis-bounded",
+  "falsification_condition": "Reject biological reduction of an institution or social attribution of a private quale without evidence.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-COLLECTIVE-MEMORY-001-E1",
+  "claim_id": "SFT-SOCIAL-COLLECTIVE-MEMORY-001",
+  "frozen_relation": "groups-records-narratives-practices-carrier__memory-community-bounded__selection-transmission-and-contestation-relation__sources-custody-omissions-versions-contestation-and-time-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-COLLECTIVE-MEMORY-001.json",
+  "source_snapshot_hash": "sha256:1f97f3574af0b518370ef50a69b7f3cd7a8a17ab096ef5f0c2a08ad2a46d5b33",
+  "target_ids": [
+    "sft-social-collective-memory-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-collective-memory-001-external-social-evidence",
+      "UNESCO-UIS-001",
+      "https://databrowser.uis.unesco.org/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-COLLECTIVE-MEMORY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:groups-records-narratives-practices-carrier__selection-transmission-and-contestation-relation__sources-custody-omissions-versions-contestation-and-time-held__memory-community-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:groups-records-narratives-practices-carrier__selection-transmission-and-contestation-relation__sources-custody-omissions-versions-contestation-and-time-held__memory-community-bounded",
+  "falsification_condition": "Reject dominant narrative as complete history or a destroyed record as evidence of no event.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

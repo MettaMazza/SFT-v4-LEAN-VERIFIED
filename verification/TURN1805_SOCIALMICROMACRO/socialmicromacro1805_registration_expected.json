@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-MICRO-MACRO-001-E1",
+  "claim_id": "SFT-SOCIAL-MICRO-MACRO-001",
+  "frozen_relation": "agents-relations-aggregate-carrier__composition-rule-bounded__composition-and-distribution-relation__agent-states-links-weights-aggregation-loss-and-time-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-MICRO-MACRO-001.json",
+  "source_snapshot_hash": "sha256:606de5165bb2d9717c0d980e16aac5257a0dfa3306bf8a7e9a8b1a50559f53b7",
+  "target_ids": [
+    "sft-social-micro-macro-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-micro-macro-001-external-social-evidence",
+      "WORLD-BANK-WDI-001",
+      "https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-MICRO-MACRO-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:agents-relations-aggregate-carrier__composition-and-distribution-relation__agent-states-links-weights-aggregation-loss-and-time-held__composition-rule-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:agents-relations-aggregate-carrier__composition-and-distribution-relation__agent-states-links-weights-aggregation-loss-and-time-held__composition-rule-bounded",
+  "falsification_condition": "Reject an average as a causal collective agent or infer each individual from the aggregate.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

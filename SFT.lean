@@ -17467,3 +17467,33 @@ import SFT.SocialCollectiveSystems.SocialMediaEvidence
 import SFT.SocialCollectiveSystems.SocialMediaExperiment
 
 import SFT.SocialCollectiveSystems.SocialMediaValidation
+
+import SFT.SocialCollectiveSystems.SocialCollectiveMemory
+
+import SFT.SocialCollectiveSystems.SocialCollectiveMemoryGrammar
+
+import SFT.SocialCollectiveSystems.SocialCollectiveMemoryEvidence
+
+import SFT.SocialCollectiveSystems.SocialCollectiveMemoryExperiment
+
+import SFT.SocialCollectiveSystems.SocialCollectiveMemoryValidation
+
+import SFT.SocialCollectiveSystems.SocialMicroMacro
+
+import SFT.SocialCollectiveSystems.SocialMicroMacroGrammar
+
+import SFT.SocialCollectiveSystems.SocialMicroMacroEvidence
+
+import SFT.SocialCollectiveSystems.SocialMicroMacroExperiment
+
+import SFT.SocialCollectiveSystems.SocialMicroMacroValidation
+
+import SFT.SocialCollectiveSystems.SocialMacroMicro
+
+import SFT.SocialCollectiveSystems.SocialMacroMicroGrammar
+
+import SFT.SocialCollectiveSystems.SocialMacroMicroEvidence
+
+import SFT.SocialCollectiveSystems.SocialMacroMicroExperiment
+
+import SFT.SocialCollectiveSystems.SocialMacroMicroValidation

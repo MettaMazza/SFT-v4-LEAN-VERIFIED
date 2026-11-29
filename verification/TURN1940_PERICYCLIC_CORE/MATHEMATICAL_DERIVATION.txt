@@ -1,0 +1,25 @@
+Exact cyclic support and relative orientation
+
+The original six-atom example retains A=(a,b,c,d,e,f) in both endpoints. Its generated transition order is C=(a,b,c,d,f,e), so successive pairs with wraparound give
+E(C)=({a,b},{b,c},{c,d},{d,f},{f,e},{e,a}).
+Every edge belongs to the union of source and terminal bond incidences. The source guards require at least four distinct cycle occurrences, all drawn from the retained atom carrier.
+
+Seven held supports are retained. Four base supports keep their incidences. The three moved supports are
+layer-ab: {a,b} -> {b,c},
+layer-cd: {c,d} -> {a,e},
+layer-ef: {e,f} -> {d,f}.
+Their source and terminal incidences all belong to E(C). Thus the original example has six cycle edges and exactly three moved supports, with neither an atom occurrence nor a held support removed.
+
+Let F={first,second} be the source's two Fold-fibre labels. The native product enumerates every element of F x F in source order:
+(first,first), (first,second), (second,first), (second,second).
+Equality of the two labels assigns the retained relative class; inequality assigns the opposed relative class. The class sequence is therefore
+(retained,opposed,opposed,retained).
+Simultaneous complementation exchanges first with second in both positions. Its complete pairs are assignments (0,3) and (1,2), giving the retained pair and opposed pair respectively. No measured product chooses between the two classes. The original indexed pairing and ordered deduplication are retained in the native implementation.
+
+Reversal exchanges source and terminal and reverses the cycle order. The original example's reversed construction preserves the sorted moved-support list, all four face assignments, both relative classes and the cycle's unordered edge set. Its unchanged extension adds the same fresh atom and support bond at retained anchor b to both endpoints. That new support has identical incidence at both endpoints, so the original three moved supports and the original bond prefixes remain intact. Removing the final cycle occurrence instead fails the original cycle-edge guard.
+
+Native kernel results: PericyclicWitnesses.completeFaceCount proves the exact product has four assignments; relativeClassCount proves two distinct relative classes; originalTenWitnesses proves all ten original operational results, including conservation, cycle closure, the positive moved-support count, complement pairs, reversal, incomplete-cycle rejection and unchanged extension. These three proofs have empty axiom dependencies.
+
+Original pinned source: 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/pericyclic_reaction_law_v1.py (_complete_face_assignments, forced_pericyclic_transition, exact_reverse, extend_unchanged_transition, _example, _witnesses), using sft/chemistry/addition_reaction_law_v1.py.
+Native files: SFT/Chemistry/Pericyclic.lean and SFT/Chemistry/PericyclicWitnesses.lean, reusing AdditionCarrier, AdditionGraph, AdditionTransform and MolecularGraphEnumeration.atIndex.
+Chronology: TIMELINE.txt TURN1940. Source hashes, native hashes and actual axiom inventory: verification/TURN1940_PERICYCLIC_CORE/CORE_STATUS.json and pericyclic1940_environment_inventory.json.

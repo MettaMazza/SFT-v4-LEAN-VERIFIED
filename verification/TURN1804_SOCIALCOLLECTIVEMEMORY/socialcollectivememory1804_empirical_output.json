@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-SOCIAL-COLLECTIVE-MEMORY-001",
+    "expected_observation_label": "social:groups-records-narratives-practices-carrier__selection-transmission-and-contestation-relation__sources-custody-omissions-versions-contestation-and-time-held__memory-community-bounded",
+    "experiment_id": "SFT-EXP-SOCIAL-COLLECTIVE-MEMORY-001-E1",
+    "falsification_condition": "Reject dominant narrative as complete history or a destroyed record as evidence of no event.",
+    "frozen_relation": "groups-records-narratives-practices-carrier__memory-community-bounded__selection-transmission-and-contestation-relation__sources-custody-omissions-versions-contestation-and-time-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "social:groups-records-narratives-practices-carrier__selection-transmission-and-contestation-relation__sources-custody-omissions-versions-contestation-and-time-held__memory-community-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-SOCIAL-COLLECTIVE-MEMORY-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:1f97f3574af0b518370ef50a69b7f3cd7a8a17ab096ef5f0c2a08ad2a46d5b33",
+    "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-COLLECTIVE-MEMORY-001.json",
+    "target_ids": [
+      "sft-social-collective-memory-001-external-social-evidence"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-social-collective-memory-001-external-social-evidence",
+        "UNESCO-UIS-001",
+        "https://databrowser.uis.unesco.org/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "UNESCO-UIS-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:67d319f37f66ca11076d833d993bdc2f19d2a0e68e0b8917115d116aec685b26",
+    "falsification_condition": "Reject dominant narrative as complete history or a destroyed record as evidence of no event.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:712385e839b93388080ec483a51e6b40ebcff40bdc6ead90042ed55789932e2f",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:91b06292e3013be0f4c5fe40c0a462da5ceed7e2e9112f14507c9219efe207eb",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-SOCIAL-COLLECTIVE-MEMORY-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:75797b2ffd0de510da46574b6eba056078ac2b76a997f6d309563551c7f98058",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:46abb2f1b73ab8412bad3ed5344c765dcd08bbbf1590808cacfb80737b1b95c9",
+      "prediction_seal_hash": "sha256:67a6a83c452dd0f8d49b77b44c0e608295671fbd7bff93bd874e0e2c714fc41b",
+      "program_hash": "sha256:e5c6d3acc31f4755d88b2bfff20cd5eed408982d0c7760d374b003cc39fcdf2f",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:42b5c7bbceccdbdabe382323ec02cc5ae95cd7a16c95b29ad138d5d4149a24ae",
+      "target_material_present": false,
+      "trace_hash": "sha256:76ee4801a820330d3ecfce05169f01515ffc0940e36337da9ac4cf66dcbc9e91"
+    },
+    "measurement_receipt_hash": "sha256:ff2ed839a6e175c51664a5b7370295afd689e529227330a31f6e549d18ab17ec",
+    "measurements": [
+      "sft-social-collective-memory-001-external-social-evidence: predicted social:groups-records-narratives-practices-carrier__selection-transmission-and-contestation-relation__sources-custody-omissions-versions-contestation-and-time-held__memory-community-bounded; observed social:groups-records-narratives-practices-carrier__selection-transmission-and-contestation-relation__sources-custody-omissions-versions-contestation-and-time-held__memory-community-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:0aba9ec2a37b63dcf452d95b2956d72de0338d9f7500982d4bf17e4f6b15cc6d",
+      "custodian_id": "SFT-EXP-SOCIAL-COLLECTIVE-MEMORY-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:67d319f37f66ca11076d833d993bdc2f19d2a0e68e0b8917115d116aec685b26",
+      "prediction_seal_hash": "sha256:67a6a83c452dd0f8d49b77b44c0e608295671fbd7bff93bd874e0e2c714fc41b",
+      "registered_target_identity_hash": "sha256:42b5c7bbceccdbdabe382323ec02cc5ae95cd7a16c95b29ad138d5d4149a24ae",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:f1d84f69b63f4fd85aeb1a34257159413ab751fc8414da8b8e3f8e47843d9c27"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-socialcollectivememory1804"
+  }
+}

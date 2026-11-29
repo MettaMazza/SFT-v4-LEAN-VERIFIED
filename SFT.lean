@@ -17537,3 +17537,23 @@ import SFT.SocialCollectiveSystems.SocialAggregationLossEvidence
 import SFT.SocialCollectiveSystems.SocialAggregationLossExperiment
 
 import SFT.SocialCollectiveSystems.SocialAggregationLossValidation
+
+import SFT.SocialCollectiveSystems.SocialHistoricalEvent
+
+import SFT.SocialCollectiveSystems.SocialHistoricalEventGrammar
+
+import SFT.SocialCollectiveSystems.SocialHistoricalEventEvidence
+
+import SFT.SocialCollectiveSystems.SocialHistoricalEventExperiment
+
+import SFT.SocialCollectiveSystems.SocialHistoricalEventValidation
+
+import SFT.SocialCollectiveSystems.SocialContingency
+
+import SFT.SocialCollectiveSystems.SocialContingencyGrammar
+
+import SFT.SocialCollectiveSystems.SocialContingencyEvidence
+
+import SFT.SocialCollectiveSystems.SocialContingencyExperiment
+
+import SFT.SocialCollectiveSystems.SocialContingencyValidation

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-CONTINGENCY-001-E1",
+  "claim_id": "SFT-SOCIAL-CONTINGENCY-001",
+  "frozen_relation": "prior-state-event-alternative-later-carrier__case-and-period-bounded__path-dependent-transition-relation__prior-options-events-sequence-mechanisms-and-unknowns-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-CONTINGENCY-001.json",
+  "source_snapshot_hash": "sha256:d55b417135424e1f4c8e32aaf6a3e3adb3c92b41f07dc0bfc61391b9e7fd668c",
+  "target_ids": [
+    "sft-social-contingency-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-contingency-001-external-social-evidence",
+      "UCDP-DOWNLOADS-001",
+      "https://ucdp.uu.se/downloads/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-CONTINGENCY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:prior-state-event-alternative-later-carrier__path-dependent-transition-relation__prior-options-events-sequence-mechanisms-and-unknowns-held__case-and-period-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:prior-state-event-alternative-later-carrier__path-dependent-transition-relation__prior-options-events-sequence-mechanisms-and-unknowns-held__case-and-period-bounded",
+  "falsification_condition": "Reject inevitability from hindsight or universal law from one historical path.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

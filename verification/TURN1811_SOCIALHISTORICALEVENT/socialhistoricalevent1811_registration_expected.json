@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-SOCIAL-HISTORICAL-EVENT-001-E1",
+  "claim_id": "SFT-SOCIAL-HISTORICAL-EVENT-001",
+  "frozen_relation": "actors-actions-records-context-carrier__event-and-source-bounded__source-to-event-reconstruction__sources-custody-dates-perspectives-gaps-and-alternatives-held__evidence-and-normative-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-contexts__no-extra-rule",
+  "source_snapshot_path": "experiments/social_collective_systems/targets/SFT-SOCIAL-HISTORICAL-EVENT-001.json",
+  "source_snapshot_hash": "sha256:c0f65c7e4661f83b72ca81186b5f46029be8098c5b299edac02d3c529ab36677",
+  "target_ids": [
+    "sft-social-historical-event-001-external-social-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-social-historical-event-001-external-social-evidence",
+      "UCDP-DOWNLOADS-001",
+      "https://ucdp.uu.se/downloads/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-SOCIAL-HISTORICAL-EVENT-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "social:actors-actions-records-context-carrier__source-to-event-reconstruction__sources-custody-dates-perspectives-gaps-and-alternatives-held__event-and-source-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "social:actors-actions-records-context-carrier__source-to-event-reconstruction__sources-custody-dates-perspectives-gaps-and-alternatives-held__event-and-source-bounded",
+  "falsification_condition": "Reject a single archive, victor narrative or later outcome as the complete event.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

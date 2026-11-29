@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-ACCEPTANCE-BOUNDARY-001",
+    "expected_observation_label": "engineering:requirement-test-evidence-decision-carrier__condition-to-acceptance-relation__criterion-method-result-uncertainty-failure-and-approver-held__acceptance-protocol-bounded",
+    "experiment_id": "SFT-EXP-ENG-ACCEPTANCE-BOUNDARY-001-E1",
+    "falsification_condition": "Reject if the criterion changes after outcome or authority alone declares compliance.",
+    "frozen_relation": "requirement-test-evidence-decision-carrier__acceptance-protocol-bounded__condition-to-acceptance-relation__criterion-method-result-uncertainty-failure-and-approver-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:requirement-test-evidence-decision-carrier__condition-to-acceptance-relation__criterion-method-result-uncertainty-failure-and-approver-held__acceptance-protocol-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-ACCEPTANCE-BOUNDARY-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:a901601838b39937a87d56c483bafa2064b51471bf43b56000b4105a51eb6d6c",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-ACCEPTANCE-BOUNDARY-001.json",
+    "target_ids": [
+      "sft-eng-acceptance-boundary-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-acceptance-boundary-001-external-engineering-record",
+        "NASA-SE-HANDBOOK-001",
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NASA-SE-HANDBOOK-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:42911e2ccc4ab2c76cf9d8ff65fb7a31aef72d9e56aebff2002cbc5341b6d129",
+    "falsification_condition": "Reject if the criterion changes after outcome or authority alone declares compliance.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:1f5ad97680f0b7ed6b4b90d08626c0f12fc26ecae64fc0cd9a883b4be80a5bca",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:5d75ac96bd79744eb05a6b7cca167b4aca285e7e8cf5e649eb1a9e222c0c35c0",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-ACCEPTANCE-BOUNDARY-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:6bb15b0fe4a5a6408657c33dc7f47c3e3c803e8680fa21275ff97574dc76e014",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:fe0735e8aa6a4974da31a25654d1b6d94eabc37ef2349decf3bc3007ef15ebf6",
+      "prediction_seal_hash": "sha256:ef8f4852d2951cdd96221f91af3c5e07a1fedc9ea8ad28fb9137d05b73a2779f",
+      "program_hash": "sha256:1e5a7b39db16720105874104f61155260daef35be25d3f3b192252f0aa6fc8f5",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:b3dd20d8fc049259fd277d1431051b20fdb7a98c4508f7fef95e41113b033d91",
+      "target_material_present": false,
+      "trace_hash": "sha256:fa482692a4499844476579dcbfc82a4c8d6b2a5caedd569de203dc117d9b0900"
+    },
+    "measurement_receipt_hash": "sha256:854aab371322d036b35674595514b6086abd9b373ecad4fbed9018aa642c4b6c",
+    "measurements": [
+      "sft-eng-acceptance-boundary-001-external-engineering-record: predicted engineering:requirement-test-evidence-decision-carrier__condition-to-acceptance-relation__criterion-method-result-uncertainty-failure-and-approver-held__acceptance-protocol-bounded; observed engineering:requirement-test-evidence-decision-carrier__condition-to-acceptance-relation__criterion-method-result-uncertainty-failure-and-approver-held__acceptance-protocol-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:6d39e29aa5a0cfd625530ed19ab40c7b4eff5fc69b1670594346a092365c11d4",
+      "custodian_id": "SFT-EXP-ENG-ACCEPTANCE-BOUNDARY-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:42911e2ccc4ab2c76cf9d8ff65fb7a31aef72d9e56aebff2002cbc5341b6d129",
+      "prediction_seal_hash": "sha256:ef8f4852d2951cdd96221f91af3c5e07a1fedc9ea8ad28fb9137d05b73a2779f",
+      "registered_target_identity_hash": "sha256:b3dd20d8fc049259fd277d1431051b20fdb7a98c4508f7fef95e41113b033d91",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:d7933c0d48bb00d68c238f7145f4929278b0c615d5aeb1bfc4d5a41725d2dd4f"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringacceptanceboundary1845"
+  }
+}

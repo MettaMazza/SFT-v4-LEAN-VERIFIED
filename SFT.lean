@@ -17711,3 +17711,13 @@ import SFT.EngineeringTranslation.EngineeringUseCaseEvidence
 import SFT.EngineeringTranslation.EngineeringUseCaseExperiment
 
 import SFT.EngineeringTranslation.EngineeringUseCaseValidation
+
+import SFT.EngineeringTranslation.EngineeringAcceptanceBoundary
+
+import SFT.EngineeringTranslation.EngineeringAcceptanceBoundaryGrammar
+
+import SFT.EngineeringTranslation.EngineeringAcceptanceBoundaryEvidence
+
+import SFT.EngineeringTranslation.EngineeringAcceptanceBoundaryExperiment
+
+import SFT.EngineeringTranslation.EngineeringAcceptanceBoundaryValidation

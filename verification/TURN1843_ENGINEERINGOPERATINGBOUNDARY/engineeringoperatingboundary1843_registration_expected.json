@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-OPERATING-BOUNDARY-001-E1",
+  "claim_id": "SFT-ENG-OPERATING-BOUNDARY-001",
+  "frozen_relation": "system-environment-state-limit-carrier__declared-operation-envelope__condition-to-valid-operation-relation__conditions-duration-loads-transients-exceptions-and-failures-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-OPERATING-BOUNDARY-001.json",
+  "source_snapshot_hash": "sha256:6e19bdfee20ddd5f0b69a668ace1bcedb5715acdcc430c5831490a2adca5b2a7",
+  "target_ids": [
+    "sft-eng-operating-boundary-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-operating-boundary-001-external-engineering-record",
+      "NASA-SE-HANDBOOK-001",
+      "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-OPERATING-BOUNDARY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:system-environment-state-limit-carrier__condition-to-valid-operation-relation__conditions-duration-loads-transients-exceptions-and-failures-held__declared-operation-envelope"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:system-environment-state-limit-carrier__condition-to-valid-operation-relation__conditions-duration-loads-transients-exceptions-and-failures-held__declared-operation-envelope",
+  "falsification_condition": "Reject if success inside one test envelope is universalized beyond its registered boundary.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

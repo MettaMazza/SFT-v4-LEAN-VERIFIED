@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-USE-CASE-001-E1",
+  "claim_id": "SFT-ENG-USE-CASE-001",
+  "frozen_relation": "actor-goal-system-context-carrier__use-context-bounded__action-to-system-response-relation__actors-preconditions-path-outcomes-misuse-and-harm-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-USE-CASE-001.json",
+  "source_snapshot_hash": "sha256:3335de645f4df8e78d6fed944244c82e145665507c2cca02f30acad29b20e943",
+  "target_ids": [
+    "sft-eng-use-case-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-use-case-001-external-engineering-record",
+      "NASA-SE-HANDBOOK-001",
+      "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-USE-CASE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:actor-goal-system-context-carrier__action-to-system-response-relation__actors-preconditions-path-outcomes-misuse-and-harm-held__use-context-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:actor-goal-system-context-carrier__action-to-system-response-relation__actors-preconditions-path-outcomes-misuse-and-harm-held__use-context-bounded",
+  "falsification_condition": "Reject if intended use erases observed or foreseeable misuse.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

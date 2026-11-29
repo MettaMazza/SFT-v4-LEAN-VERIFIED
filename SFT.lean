@@ -17701,3 +17701,13 @@ import SFT.EngineeringTranslation.EngineeringOperatingBoundaryEvidence
 import SFT.EngineeringTranslation.EngineeringOperatingBoundaryExperiment
 
 import SFT.EngineeringTranslation.EngineeringOperatingBoundaryValidation
+
+import SFT.EngineeringTranslation.EngineeringUseCase
+
+import SFT.EngineeringTranslation.EngineeringUseCaseGrammar
+
+import SFT.EngineeringTranslation.EngineeringUseCaseEvidence
+
+import SFT.EngineeringTranslation.EngineeringUseCaseExperiment
+
+import SFT.EngineeringTranslation.EngineeringUseCaseValidation

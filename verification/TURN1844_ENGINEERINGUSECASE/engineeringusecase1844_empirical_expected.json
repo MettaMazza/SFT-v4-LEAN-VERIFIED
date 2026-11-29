@@ -1,0 +1,57 @@
+{
+  "all_rows_preserved": true,
+  "data_source_ids": [
+    "NASA-SE-HANDBOOK-001"
+  ],
+  "evaluator_verified_seal": true,
+  "experiment_registration_hash": "sha256:3adbd2c4ad77d50c9d695287afb6b8e01953115b1c354d07a5d40a35bfe41d6c",
+  "falsification_condition": "Reject if intended use erases observed or foreseeable misuse.",
+  "isolation_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "attempted_forbidden_operations": [],
+    "certificate_hash": "sha256:c2dc96a8629aa8acb7f373a6301fbde17609b852c51c218c14eabcb14594c349",
+    "comparison_code_present": false,
+    "comparison_implementation_identity_hash": "sha256:cdeb57185f4f537e87d6a95d84894c9bfa018226ddd2267fa5c67cbbdb364557",
+    "completed": true,
+    "denied_capabilities": [
+      "clock",
+      "dynamic_import",
+      "environment",
+      "filesystem_read",
+      "filesystem_write",
+      "foreign_function",
+      "network",
+      "subprocess"
+    ],
+    "executor_id": "SFT-EXP-ENG-USE-CASE-001-E1-prediction-executor",
+    "host_platform": "Darwin",
+    "input_manifest_hash": "sha256:15591efe29328df24f0a46c2893cff0797f4c07bc389be2dbd6d9206c1cd98d3",
+    "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+    "output_hash": "sha256:9063f465a528c34aba0ea28822bd2a5031499569a81ec412a9adc78ce0d9246e",
+    "prediction_seal_hash": "sha256:114e8c57f536e1abf3f441fd6f25fbcd61141a24f812e593cd4d1e97936c466a",
+    "program_hash": "sha256:50b21f05710268afb9f64baff97b0459073c205d96af082edc3e4682f33f12c9",
+    "python_implementation": "CPython",
+    "registered_target_identity_hash": "sha256:68dce2b1e8fc979175e788717efe41c1aab634f91f70b9d231fe088b1725d9bd",
+    "target_material_present": false,
+    "trace_hash": "sha256:08607d7bed7493c3de9bb53c8ea4e6654f0e302e322a018c5a2a830194321e45"
+  },
+  "measurement_receipt_hash": "sha256:2336442e3844a33e28ec9a773bec523f410c7ee94e70f3969269912f8cb17e90",
+  "measurements": [
+    "sft-eng-use-case-001-external-engineering-record: predicted engineering:actor-goal-system-context-carrier__action-to-system-response-relation__actors-preconditions-path-outcomes-misuse-and-harm-held__use-context-bounded; observed engineering:actor-goal-system-context-carrier__action-to-system-response-relation__actors-preconditions-path-outcomes-misuse-and-harm-held__use-context-bounded; exact match True",
+    "deliberately tampered unfavorable control rejected"
+  ],
+  "passed": true,
+  "target_custody_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "certificate_hash": "sha256:ea1286f3c7022ba3312d5b75a9a5b25e00a4024003dc56bdc3b8d28a298fced2",
+    "custodian_id": "SFT-EXP-ENG-USE-CASE-001-E1-external-target-custodian",
+    "experiment_registration_hash": "sha256:3adbd2c4ad77d50c9d695287afb6b8e01953115b1c354d07a5d40a35bfe41d6c",
+    "prediction_seal_hash": "sha256:114e8c57f536e1abf3f441fd6f25fbcd61141a24f812e593cd4d1e97936c466a",
+    "registered_target_identity_hash": "sha256:68dce2b1e8fc979175e788717efe41c1aab634f91f70b9d231fe088b1725d9bd",
+    "released_after_prediction_seal": true,
+    "target_absent_until_prediction_seal": true,
+    "target_release_manifest_hash": "sha256:ffd38d04422e02aca87dbd190896c9ac0ec080c5bcf92dfececc2be82e4e0e39"
+  },
+  "target_opened_after_seal": true,
+  "validated_seal_hash": "native-engineeringusecase1844"
+}

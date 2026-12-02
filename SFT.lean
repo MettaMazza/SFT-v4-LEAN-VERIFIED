@@ -18311,3 +18311,13 @@ import SFT.EngineeringTranslation.EngineeringSimulationEvidence
 import SFT.EngineeringTranslation.EngineeringSimulationExperiment
 
 import SFT.EngineeringTranslation.EngineeringSimulationValidation
+
+import SFT.EngineeringTranslation.EngineeringDemonstration
+
+import SFT.EngineeringTranslation.EngineeringDemonstrationGrammar
+
+import SFT.EngineeringTranslation.EngineeringDemonstrationEvidence
+
+import SFT.EngineeringTranslation.EngineeringDemonstrationExperiment
+
+import SFT.EngineeringTranslation.EngineeringDemonstrationValidation

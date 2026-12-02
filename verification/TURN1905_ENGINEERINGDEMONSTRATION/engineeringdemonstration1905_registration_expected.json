@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-DEMONSTRATION-001-E1",
+  "claim_id": "SFT-ENG-DEMONSTRATION-001",
+  "frozen_relation": "artifact-scenario-observer-result-carrier__demonstration-scenario-bounded__declared-scenario-to-visible-behaviour-relation__version-setup-scenario-observations-failures-and-limits-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-DEMONSTRATION-001.json",
+  "source_snapshot_hash": "sha256:fc80eb9364743519db61fd60bb7087223e604cebc15686dce9a23dc97206effc",
+  "target_ids": [
+    "sft-eng-demonstration-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-demonstration-001-external-engineering-record",
+      "NASA-SE-APPENDIX-001",
+      "https://www.nasa.gov/reference/system-engineering-handbook-appendix/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-DEMONSTRATION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:artifact-scenario-observer-result-carrier__declared-scenario-to-visible-behaviour-relation__version-setup-scenario-observations-failures-and-limits-held__demonstration-scenario-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:artifact-scenario-observer-result-carrier__declared-scenario-to-visible-behaviour-relation__version-setup-scenario-observations-failures-and-limits-held__demonstration-scenario-bounded",
+  "falsification_condition": "Reject if a compelling display replaces complete testing or external evidence.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-FAULT-RESPONSE-001-E1",
+  "claim_id": "SFT-ENG-FAULT-RESPONSE-001",
+  "frozen_relation": "system-fault-sensor-response-carrier__fault-family-bounded__fault-evidence-to-bounded-response-relation__fault-detection-latency-action-state-recovery-and-misses-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-FAULT-RESPONSE-001.json",
+  "source_snapshot_hash": "sha256:128a55d7a6c0fd1db9d46acbccd104f4d5532facc4c4ee95b2c34f3de0ef163b",
+  "target_ids": [
+    "sft-eng-fault-response-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-fault-response-001-external-engineering-record",
+      "NASA-SE-HANDBOOK-001",
+      "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-FAULT-RESPONSE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:system-fault-sensor-response-carrier__fault-evidence-to-bounded-response-relation__fault-detection-latency-action-state-recovery-and-misses-held__fault-family-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:system-fault-sensor-response-carrier__fault-evidence-to-bounded-response-relation__fault-detection-latency-action-state-recovery-and-misses-held__fault-family-bounded",
+  "falsification_condition": "Reject if no alarm proves no fault or response success erases missed detections.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

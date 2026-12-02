@@ -18011,3 +18011,13 @@ import SFT.EngineeringTranslation.EngineeringControllabilityEvidence
 import SFT.EngineeringTranslation.EngineeringControllabilityExperiment
 
 import SFT.EngineeringTranslation.EngineeringControllabilityValidation
+
+import SFT.EngineeringTranslation.EngineeringFaultResponse
+
+import SFT.EngineeringTranslation.EngineeringFaultResponseGrammar
+
+import SFT.EngineeringTranslation.EngineeringFaultResponseEvidence
+
+import SFT.EngineeringTranslation.EngineeringFaultResponseExperiment
+
+import SFT.EngineeringTranslation.EngineeringFaultResponseValidation

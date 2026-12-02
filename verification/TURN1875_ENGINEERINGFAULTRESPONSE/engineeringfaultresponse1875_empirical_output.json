@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-FAULT-RESPONSE-001",
+    "expected_observation_label": "engineering:system-fault-sensor-response-carrier__fault-evidence-to-bounded-response-relation__fault-detection-latency-action-state-recovery-and-misses-held__fault-family-bounded",
+    "experiment_id": "SFT-EXP-ENG-FAULT-RESPONSE-001-E1",
+    "falsification_condition": "Reject if no alarm proves no fault or response success erases missed detections.",
+    "frozen_relation": "system-fault-sensor-response-carrier__fault-family-bounded__fault-evidence-to-bounded-response-relation__fault-detection-latency-action-state-recovery-and-misses-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:system-fault-sensor-response-carrier__fault-evidence-to-bounded-response-relation__fault-detection-latency-action-state-recovery-and-misses-held__fault-family-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-FAULT-RESPONSE-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:128a55d7a6c0fd1db9d46acbccd104f4d5532facc4c4ee95b2c34f3de0ef163b",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-FAULT-RESPONSE-001.json",
+    "target_ids": [
+      "sft-eng-fault-response-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-fault-response-001-external-engineering-record",
+        "NASA-SE-HANDBOOK-001",
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NASA-SE-HANDBOOK-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:c5da74cfc0a2074a2642ea87a88a5293a67a2a93c480430491861f67d97eaa9c",
+    "falsification_condition": "Reject if no alarm proves no fault or response success erases missed detections.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:f22ee508b9100faee65d57249345ad39749ae3c59b3f53c24d3ce3c97d79b596",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:a1582ae06b73324e63cfaa8cc0ff82d462ae2d89165570f86f570e7242654f43",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-FAULT-RESPONSE-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:e9685accc8485c8ba5ceec79c89e05fcaf39e2a2b2335ddbc7df4438817f326b",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:d20795609a8352e5622c4c57b0a09db1dca6127b026ffd3d4b052383ff2405b5",
+      "prediction_seal_hash": "sha256:03a929737cf3c0342c33e403558cff6e3a48cc4e8af35b83811af730800b8e63",
+      "program_hash": "sha256:a76895d1138f20592676dd526b99eac399a212e7536c16306fd328f4225c9ee2",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:2f4be6ee0dc5000fe1457552ba6653d44d564d6892348d0d1fc28283c345afd0",
+      "target_material_present": false,
+      "trace_hash": "sha256:45cefd82c788758aa5390b437813666a59d4c54b3ad9776255fe948d38187cc4"
+    },
+    "measurement_receipt_hash": "sha256:74fbb502b3dbb9226372af102b777bdd1bbcc928984e9758288f723b492d2ed3",
+    "measurements": [
+      "sft-eng-fault-response-001-external-engineering-record: predicted engineering:system-fault-sensor-response-carrier__fault-evidence-to-bounded-response-relation__fault-detection-latency-action-state-recovery-and-misses-held__fault-family-bounded; observed engineering:system-fault-sensor-response-carrier__fault-evidence-to-bounded-response-relation__fault-detection-latency-action-state-recovery-and-misses-held__fault-family-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:901299c87dd13cac54787302fa42215beb7b77d295ec5402dd8a88b82b3d5b69",
+      "custodian_id": "SFT-EXP-ENG-FAULT-RESPONSE-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:c5da74cfc0a2074a2642ea87a88a5293a67a2a93c480430491861f67d97eaa9c",
+      "prediction_seal_hash": "sha256:03a929737cf3c0342c33e403558cff6e3a48cc4e8af35b83811af730800b8e63",
+      "registered_target_identity_hash": "sha256:2f4be6ee0dc5000fe1457552ba6653d44d564d6892348d0d1fc28283c345afd0",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:ba8dde02f5affb809c628e02fc48240c8520c465e5afb96c82cee313dec2d726"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringfaultresponse1875"
+  }
+}

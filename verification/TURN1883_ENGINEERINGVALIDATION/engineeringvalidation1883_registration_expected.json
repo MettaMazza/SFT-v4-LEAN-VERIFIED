@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-VALIDATION-001-E1",
+  "claim_id": "SFT-ENG-VALIDATION-001",
+  "frozen_relation": "system-use-context-user-evidence-carrier__validation-use-bounded__implemented-system-to-intended-use-comparison__users-context-tasks-results-harms-limitations-and-review-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-VALIDATION-001.json",
+  "source_snapshot_hash": "sha256:422ed03feb9de538f06cc26036d8a8edde40a1f9d8ff3c29bb9aba57d9c603f6",
+  "target_ids": [
+    "sft-eng-validation-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-validation-001-external-engineering-record",
+      "NASA-SE-APPENDIX-001",
+      "https://www.nasa.gov/reference/system-engineering-handbook-appendix/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-VALIDATION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:system-use-context-user-evidence-carrier__implemented-system-to-intended-use-comparison__users-context-tasks-results-harms-limitations-and-review-held__validation-use-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:system-use-context-user-evidence-carrier__implemented-system-to-intended-use-comparison__users-context-tasks-results-harms-limitations-and-review-held__validation-use-bounded",
+  "falsification_condition": "Reject if verification alone proves fitness for every user or deployment.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

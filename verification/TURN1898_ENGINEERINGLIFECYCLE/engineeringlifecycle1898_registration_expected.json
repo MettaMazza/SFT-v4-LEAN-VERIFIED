@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-LIFECYCLE-001-E1",
+  "claim_id": "SFT-ENG-LIFECYCLE-001",
+  "frozen_relation": "need-design-build-use-retire-carrier__lifecycle-boundary-declared__versioned-lifecycle-transition-relation__resources-decisions-configurations-failures-impacts-and-ownership-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-LIFECYCLE-001.json",
+  "source_snapshot_hash": "sha256:5739a94fb5bfc4463e79f698cddced1b3bedb392b591ad9aeba3de4efedbeca7",
+  "target_ids": [
+    "sft-eng-lifecycle-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-lifecycle-001-external-engineering-record",
+      "EPA-LIFECYCLE-001",
+      "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10071L2.TXT"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-LIFECYCLE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:need-design-build-use-retire-carrier__versioned-lifecycle-transition-relation__resources-decisions-configurations-failures-impacts-and-ownership-held__lifecycle-boundary-declared"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:need-design-build-use-retire-carrier__versioned-lifecycle-transition-relation__resources-decisions-configurations-failures-impacts-and-ownership-held__lifecycle-boundary-declared",
+  "falsification_condition": "Reject if manufacturing, operation, maintenance or end-of-life is omitted from a whole-life claim.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

@@ -18241,3 +18241,13 @@ import SFT.EngineeringTranslation.EngineeringDecommissionEvidence
 import SFT.EngineeringTranslation.EngineeringDecommissionExperiment
 
 import SFT.EngineeringTranslation.EngineeringDecommissionValidation
+
+import SFT.EngineeringTranslation.EngineeringLifecycle
+
+import SFT.EngineeringTranslation.EngineeringLifecycleGrammar
+
+import SFT.EngineeringTranslation.EngineeringLifecycleEvidence
+
+import SFT.EngineeringTranslation.EngineeringLifecycleExperiment
+
+import SFT.EngineeringTranslation.EngineeringLifecycleValidation

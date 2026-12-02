@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-CROSS-PLATFORM-001-E1",
+  "claim_id": "SFT-ENG-CROSS-PLATFORM-001",
+  "frozen_relation": "artifact-platform-environment-result-carrier__declared-platform-matrix__same-specification-across-platforms-relation__platform-version-dependencies-commands-results-and-differences-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-CROSS-PLATFORM-001.json",
+  "source_snapshot_hash": "sha256:3f47afa7b601d490cb66bc549fa10892e6fb81f809fa5aba4eab708b6846e39f",
+  "target_ids": [
+    "sft-eng-cross-platform-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-cross-platform-001-external-engineering-record",
+      "W3C-WCAG22-001",
+      "https://www.w3.org/TR/WCAG22/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-CROSS-PLATFORM-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:artifact-platform-environment-result-carrier__same-specification-across-platforms-relation__platform-version-dependencies-commands-results-and-differences-held__declared-platform-matrix"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:artifact-platform-environment-result-carrier__same-specification-across-platforms-relation__platform-version-dependencies-commands-results-and-differences-held__declared-platform-matrix",
+  "falsification_condition": "Reject if success on one operating system proves portability.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

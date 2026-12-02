@@ -18141,3 +18141,13 @@ import SFT.EngineeringTranslation.EngineeringE2EEvidence
 import SFT.EngineeringTranslation.EngineeringE2EExperiment
 
 import SFT.EngineeringTranslation.EngineeringE2EValidation
+
+import SFT.EngineeringTranslation.EngineeringCrossPlatform
+
+import SFT.EngineeringTranslation.EngineeringCrossPlatformGrammar
+
+import SFT.EngineeringTranslation.EngineeringCrossPlatformEvidence
+
+import SFT.EngineeringTranslation.EngineeringCrossPlatformExperiment
+
+import SFT.EngineeringTranslation.EngineeringCrossPlatformValidation

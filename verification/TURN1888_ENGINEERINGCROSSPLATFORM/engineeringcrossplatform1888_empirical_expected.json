@@ -1,0 +1,57 @@
+{
+  "all_rows_preserved": true,
+  "data_source_ids": [
+    "W3C-WCAG22-001"
+  ],
+  "evaluator_verified_seal": true,
+  "experiment_registration_hash": "sha256:a43ebca3ee5697ecda620f792e26a890f6dafa7578220529e785cba97d9d465d",
+  "falsification_condition": "Reject if success on one operating system proves portability.",
+  "isolation_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "attempted_forbidden_operations": [],
+    "certificate_hash": "sha256:5080b825a90c6537b787841ebd1b78afa6bbff3788ee5f75a1f5c3db4c7f2067",
+    "comparison_code_present": false,
+    "comparison_implementation_identity_hash": "sha256:bc2f33de0e224137bf0660190f268078db83cbadb316855c6b1cd6bdca04ea4c",
+    "completed": true,
+    "denied_capabilities": [
+      "clock",
+      "dynamic_import",
+      "environment",
+      "filesystem_read",
+      "filesystem_write",
+      "foreign_function",
+      "network",
+      "subprocess"
+    ],
+    "executor_id": "SFT-EXP-ENG-CROSS-PLATFORM-001-E1-prediction-executor",
+    "host_platform": "Darwin",
+    "input_manifest_hash": "sha256:7a2c3d515a69ffc486eafa87d2825d65e4674114ed42ab7401e6315d4f2da9d3",
+    "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+    "output_hash": "sha256:54b064f8d044d65bb96d9f1049e55dd84c44d7b36faa65b9d877facb7bdde386",
+    "prediction_seal_hash": "sha256:cf49fcf2a2c4c4ccced3e8706a9ae771accd7381b394653b46659574de1915d7",
+    "program_hash": "sha256:c54e1cbd7f4bfba6fb4fe1f8af0215d0cc6b75774eb2136abf54cbf0338ad2f8",
+    "python_implementation": "CPython",
+    "registered_target_identity_hash": "sha256:c0ec99a466f4e505c2dfe92d5da1b262baa7b033c2362b29ac0415a35b28fe52",
+    "target_material_present": false,
+    "trace_hash": "sha256:f76b8dfb574c0846e179962f6aab207c0902ddd4aae6e34e8d3a82d4c04fc096"
+  },
+  "measurement_receipt_hash": "sha256:42b3a559192e11417b8b3519f4cfe0a58bd28eb4ab81a74e5e74322b490a1281",
+  "measurements": [
+    "sft-eng-cross-platform-001-external-engineering-record: predicted engineering:artifact-platform-environment-result-carrier__same-specification-across-platforms-relation__platform-version-dependencies-commands-results-and-differences-held__declared-platform-matrix; observed engineering:artifact-platform-environment-result-carrier__same-specification-across-platforms-relation__platform-version-dependencies-commands-results-and-differences-held__declared-platform-matrix; exact match True",
+    "deliberately tampered unfavorable control rejected"
+  ],
+  "passed": true,
+  "target_custody_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "certificate_hash": "sha256:a5fdadc87ead6473f6ba58ec0e327dde17d65d190dbec580edd3e3092e0fd685",
+    "custodian_id": "SFT-EXP-ENG-CROSS-PLATFORM-001-E1-external-target-custodian",
+    "experiment_registration_hash": "sha256:a43ebca3ee5697ecda620f792e26a890f6dafa7578220529e785cba97d9d465d",
+    "prediction_seal_hash": "sha256:cf49fcf2a2c4c4ccced3e8706a9ae771accd7381b394653b46659574de1915d7",
+    "registered_target_identity_hash": "sha256:c0ec99a466f4e505c2dfe92d5da1b262baa7b033c2362b29ac0415a35b28fe52",
+    "released_after_prediction_seal": true,
+    "target_absent_until_prediction_seal": true,
+    "target_release_manifest_hash": "sha256:f1585451e9bbaaa9babf64f56b2355535db5abd860dd8ccfafce32f6e40ba094"
+  },
+  "target_opened_after_seal": true,
+  "validated_seal_hash": "native-engineeringcrossplatform1888"
+}

@@ -18131,3 +18131,13 @@ import SFT.EngineeringTranslation.EngineeringIndependentCheckEvidence
 import SFT.EngineeringTranslation.EngineeringIndependentCheckExperiment
 
 import SFT.EngineeringTranslation.EngineeringIndependentCheckValidation
+
+import SFT.EngineeringTranslation.EngineeringE2E
+
+import SFT.EngineeringTranslation.EngineeringE2EGrammar
+
+import SFT.EngineeringTranslation.EngineeringE2EEvidence
+
+import SFT.EngineeringTranslation.EngineeringE2EExperiment
+
+import SFT.EngineeringTranslation.EngineeringE2EValidation

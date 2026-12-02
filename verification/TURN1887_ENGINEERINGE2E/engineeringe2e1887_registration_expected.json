@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-E2E-001-E1",
+  "claim_id": "SFT-ENG-E2E-001",
+  "frozen_relation": "source-input-complete-pipeline-output-carrier__pipeline-boundary-declared__declared-entry-to-final-result-relation__versions-stages-intermediates-failures-duration-and-receipts-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-E2E-001.json",
+  "source_snapshot_hash": "sha256:81a0ca977230b46dc95831679d8e86195dd24e2d5a43526244146e2ca0bf1768",
+  "target_ids": [
+    "sft-eng-e2e-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-e2e-001-external-engineering-record",
+      "NASA-SE-APPENDIX-001",
+      "https://www.nasa.gov/reference/system-engineering-handbook-appendix/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-E2E-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:source-input-complete-pipeline-output-carrier__declared-entry-to-final-result-relation__versions-stages-intermediates-failures-duration-and-receipts-held__pipeline-boundary-declared"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:source-input-complete-pipeline-output-carrier__declared-entry-to-final-result-relation__versions-stages-intermediates-failures-duration-and-receipts-held__pipeline-boundary-declared",
+  "falsification_condition": "Reject if mocks, placeholders, skipped stages or hidden manual corrections stand in for the pipeline.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

@@ -1,0 +1,81 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(* ::Notebook:: *)
+Notebook[{
+Cell["Smithian Fold Theory (SFT v4): Complete Human-Readable Symbolic Model", "Title"],
+
+Cell["Interactive Wolfram Mathematica Companion Notebook — All 1,280 Lean 4 Verified Entries Across 15 Scientific Branches", "Subtitle"],
+
+Cell["Scientific Author: Maria Smith (Ernos Labs) | Correspondence: Maria.smith.sftoe@gmail.com | Community: https://discord.gg/QCNkzq6kZC\nVerification Snapshot: 1,280 / 2,781 V3 entries formally verified in Lean 4.35.0 (73,501 zero-axiom theorems; 176,222 audited declarations; V3 source pin 76f1b34).\n\nHOW TO USE THIS NOTEBOOK:\n1. Keep SFT_FullModel.wl in the same folder as this notebook.\n2. Evaluate the Setup cell below (Shift+Enter) or choose Evaluation -> Evaluate Notebook.\n3. Every formula uses exact Integer, Rational, and algebraic Root arithmetic matching Lean 4 bit-for-bit. Wrap any result in N[expr, 25] to inspect high-precision decimals.", "Text"],
+
+Cell[CellGroupData[{
+  Cell["0. Package Setup & Instant Full-Model Verification", "Section"],
+  Cell["Load the companion Wolfram Language package SFT_FullModel.wl from the notebook directory and run all 70+ exact cross-branch assertions:", "Text"],
+  Cell["Get[FileNameJoin[{NotebookDirectory[], \"SFT_FullModel.wl\"}]];\nverifySummary = SFTVerifyAll[];\nKeyTake[verifySummary, {\"TotalChecks\", \"PassedChecks\", \"AllPassed\", \"FailedKeys\"}]", "Input"],
+  Cell["Inspect every individual assertion result as a scrollable Dataset:", "Text"],
+  Cell["Dataset[verifySummary[\"Details\"]]", "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+  Cell["Chapter 1: Foundations — From Operational Root to the Unique Least Generator (16 Entries)", "Section"],
+  Cell["The Primitive Fold map F(x) on (0, 1], its exact two-predecessor fibre F^(-1)(y) = {y/2, (y+1)/2}, the Half-One phase involution T(x) = K(x + 1/2), and the Unique Least Generator Theorem over {I, Q, C, F}:", "Text"],
+  Cell["(* Evaluate Fold on key structural points and preimage fibre at y = 1/2 *)\n<|\n  \"FoldOnKeyPoints\" -> AssociationMap[SFTFold, {1/4, 1/2, 3/4, 1, 1/3, 2/3, 1/7, 2/7, 4/7}],\n  \"PreimageFibreAtHalf\" -> SFTPreimageFibre[1/2],\n  \"PhaseInvolutionCheck\" -> (SFTPhaseShift[SFTPhaseShift[1/4]] == 1/4 && SFTFold[SFTPhaseShift[1/4]] == SFTFold[1/4]),\n  \"ComplementVsPhaseAtHalf\" -> {SFTTake[1, 1/2], SFTPhaseShift[1/2]},\n  \"LeastGenerator\" -> SFTLeastGeneratorCheck[],\n  \"EightAxisGrammar256\" -> SFTGrammarFilter[8]\n|>", "Input"],
+  Cell["Visualize the Fold map F(x) on (0, 1] highlighting the exact two-predecessor fibre F^(-1)(1/2) = {1/4, 3/4}:", "Text"],
+  Cell["Plot[Piecewise[{{2 x, x <= 1/2}, {2 x - 1, x > 1/2}}], {x, 0, 1},\n  PlotStyle -> {Thick, RGBColor[0.08, 0.38, 0.42]},\n  Exclusions -> {1/2},\n  Frame -> True,\n  FrameLabel -> {\"x in (0, 1]\", \"F(x)\"},\n  PlotLabel -> \"Primitive Fold Map F(x) and Fibre F^(-1)(1/2) = {1/4, 3/4}\",\n  Epilog -> {\n    Dashed, Gray, Line[{{0, 1/2}, {3/4, 1/2}}],\n    Line[{{1/4, 0}, {1/4, 1/2}}], Line[{{3/4, 0}, {3/4, 1/2}}],\n    RGBColor[0.72, 0.49, 0.08], PointSize[0.022], Point[{{1/4, 1/2}, {3/4, 1/2}}],\n    RGBColor[0.08, 0.38, 0.42], Point[{{1/2, 1}, {1, 1}}]\n  }\n]", "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+  Cell["Chapter 2: Constructive Finite Mathematics — Orbits, Censuses & Exact Machin Pi (27 Entries)", "Section"],
+  Cell["Fold Orbit Number Theory (multiplicative order ord_q(2) and cyclotomic tiling at q = 73), Dyadic Closure without completed infinity, Exact Finite Differences, Sqrt[2] Bisection, Bounded N-Body LCM period, Floored Fluid Bound, Twin Primes, Collatz, and 32-Term Certified Machin Pi:", "Text"],
+  Cell["<|\n  \"OrbitOrders_3_to_11\" -> AssociationMap[SFTOrbitOrder, {3, 5, 7, 9, 11}],\n  \"CyclotomicTiling_73\" -> KeyDrop[SFTCyclotomicOrbits[73], \"Orbits\"],\n  \"DyadicLedger_5\" -> SFTDyadicLedger[5],\n  \"FiniteDiffs_Depth5\" -> {SFTQuadraticDiff[5], SFTCubicDiff[5]},\n  \"Sqrt2_20Rounds\" -> SFTBisectSqrt2[20],\n  \"BoundedNBody_1over6_1over14\" -> SFTBoundedNBodyPeriod[{1/6, 1/14}],\n  \"FlooredFluid_Depth5\" -> SFTFlooredFluidBound[5],\n  \"TwinPrimesUpTo10000\" -> SFTTwinPrimeCount[10000],\n  \"CollatzSteps_27\" -> SFTCollatzSteps[27],\n  \"SelfSimilar11TermBound\" -> {SFTSelfSimilarSum[10], SFTSelfSimilarSum[10] < 11/60}\n|>", "Input"],
+  Cell["Verify the 32-term exact rational Machin Pi enclosure to 25 decimal digits:", "Text"],
+  Cell["piEnc = SFTMachinPiEnclosure[32];\n<|\n  \"ContainsPi\" -> piEnc[\"ContainsPi\"],\n  \"Low_25Digits\" -> N[piEnc[\"Low\"], 25],\n  \"High_25Digits\" -> N[piEnc[\"High\"], 25],\n  \"ExactWidth\" -> N[piEnc[\"Width\"], 6]\n|>", "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+  Cell["Chapter 3: Information Science (12), Computation (116) & Quantum Computation (22)", "Section"],
+  Cell["Pair-ledger conservation, zero-error channel capacity, universal shortening impossibility, native Fold Busy Beaver BB_F(k) = k, tight circuit lower bounds (k, 2^k, 2^(k+1) - 2), and the Quantum Fault-Tolerance Theorem (w_min(t) = 2t + 1, 4^t masks per label, and all smaller-width counterexamples for t = 2):", "Text"],
+  Cell["<|\n  \"PrefixCollapseLedger\" -> SFTPairLedger[{\"aa\", \"ab\", \"ba\", \"bb\"}, StringTake[#, 1] &],\n  \"ZeroErrorChannelCapacity\" -> SFTChannelCapacity[{\"a\" -> {\"x\"}, \"b\" -> {\"x\"}, \"c\" -> {\"z\"}}],\n  \"ShorteningImpossibility_8bit\" -> SFTShorteningBound[2, 8],\n  \"NativeBusyBeaver_14\" -> SFTNativeBusyBeaver[14],\n  \"NativeCircuitBounds_Depth3\" -> SFTNativeCircuitBounds[3],\n  \"QuantumFaultWidth_t2\" -> SFTQuantumFaultWidth[2],\n  \"QuantumMaskCounts_t1to6\" -> Table[SFTQuantumMaskCount[t][\"MasksPerLabel\"], {t, 1, 6}]\n|>", "Input"],
+  Cell["Inspect all 4 constructive failure counterexamples proving why 2 bit-flips cannot be corrected in fewer than 5 positions:", "Text"],
+  Cell["Dataset[SFTQuantumFailureCounterexamples[2]]", "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+  Cell["Chapter 4: Fundamental Constants, Particle Physics & The Unified Constants Object (128 Entries)", "Section"],
+  Cell["Flagship Derivation 1 — Fine-Structure Constant alpha^(-1): least binary covers (5, 7), forced blocks (128, 9, 250), 4-rung promotion ladder (125, 175, 245, 343), all 4 exact rational orders, and CODATA 2022 sigma margin:", "Text"],
+  Cell["alphaBlocks = SFTAlphaBlocks[3];\nalphaLadder = SFTAlphaLadder[3];\nordersTable = Table[\n  <|\"Order\" -> k, \"CoverD\" -> SFTAlphaEffectiveCover[k], \"ExactAlphaInv\" -> SFTInverseFineStructure[k], \"Decimal\" -> N[SFTInverseFineStructure[k], 18]|>,\n  {k, 1, 4}\n];\ncodataSigma = N[(SFTInverseFineStructure[4] - 137035999177/10^9) / (21/10^9), 6];\nPrint[\"Blocks: \", alphaBlocks];\nPrint[\"Promotion Ladder: \", alphaLadder];\nPrint[\"CODATA 2022 displacement (sigma): \", codataSigma];\nDataset[ordersTable]", "Input"],
+  Cell["Flagship Derivations 2-7 — Charged Leptons (Koide Q = 2/3), Electroweak Terminal, QED g-2 Anomalies (a_e, a_mu), CKM & Baryon-to-Photon eta, Neutrinos & 0vbb Noncancellation, and Higgs Mass:", "Text"],
+  Cell["<|\n  \"Leptons\" -> SFTLeptonMassRatios[16],\n  \"Electroweak\" -> <|\"ExactSin2\" -> SFTElectroweakTerminal[][\"Sin2ThetaW\"], \"DecimalSin2\" -> N[SFTElectroweakTerminal[][\"Sin2ThetaW\"], 12], \"DecimalMWMZSq\" -> N[SFTElectroweakTerminal[][\"MWOverMZSquared\"], 12]|>,\n  \"QED_ae_18d\" -> N[SFTElectronAnomaly[], 18],\n  \"QED_amu_18d\" -> N[SFTMuonAnomaly[], 18],\n  \"CKM_and_Eta\" -> SFTCKMParameters[12],\n  \"Neutrinos\" -> SFTNeutrinoSystem[],\n  \"Neutrinoless0vbb\" -> SFTNeutrinolessBounds[],\n  \"Higgs_GeV\" -> N[SFTHiggsSystem[][\"HiggsMassGeV\"], 12],\n  \"Higgs_Lambda\" -> N[SFTHiggsSystem[][\"SelfCouplingLambda\"], 12]\n|>", "Input"],
+  Cell["The Unified Constants Object (16-field G = 3 vs G = 4 Grand Lock Probe + Complete 26-Field Terminal Vector):", "Text"],
+  Cell["Print[\"Grand Lock G=3 -> G=4 Probe: \", SFTGrandLockProbe[]];\nDataset[AssociationMap[Function[k, <|\"G=3\" -> SFTUnifiedConstantsFoundation[3][k], \"G=4\" -> SFTUnifiedConstantsFoundation[4][k]|>], Keys[SFTUnifiedConstantsFoundation[3]]]]", "Input"],
+  Cell["Inspect all 26 exact rational fields of the admitted terminal Unified Constants vector:", "Text"],
+  Cell["Dataset[SFTUnifiedConstantsTerminal[]]", "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+  Cell["Chapter 5: Nuclear, Atomic, Relativistic, Thermal, Quantum, Gravity & Cosmology (222 Entries)", "Section"],
+  Cell["Proton mass ratio, Parker energy, proton charge radius, Regge slope, Nickel-62 global binding maximum, nuclear magic shells, Smithium (Z = 126, A = 310), periodic endpoint (Z_max = 137), and hydrogen Lamb/Fine/Hyperfine spectroscopy:", "Text"],
+  Cell["<|\n  \"ProtonElectronRatio\" -> SFTProtonElectronRatio[15],\n  \"ParkerProtonEnergy_keV\" -> SFTParkerProtonEnergy[],\n  \"ProtonChargeRadius_fm\" -> SFTProtonRadiusFactor[],\n  \"ReggeM2_J1to5\" -> Table[SFTReggeMassSquared[j], {j, 1, 5}],\n  \"Nickel62PeakScan\" -> SFTVerifyNickel62Peak[100],\n  \"MagicShells_1to10\" -> Table[SFTNuclearMagicShell[r], {r, 1, 10}],\n  \"Smithium\" -> SFTSmithiumRecord[],\n  \"PeriodicEndpoint\" -> SFTPeriodicEndpoint[],\n  \"HydrogenLamb_Hz\" -> SFTHydrogenLamb[][\"FrequencyHz\"],\n  \"HydrogenFine_Hz\" -> SFTHydrogenFine[][\"FrequencyHz\"],\n  \"Hydrogen21cm_Hz\" -> SFTHydrogenHyperfine[14][\"FrequencyHz\"]\n|>", "Input"],
+  Cell["Plot the zero-parameter SFT nuclear binding score B(A, Z) along the stability valley showing the unique Nickel-62 maximum:", "Text"],
+  Cell["valleyData = Table[\n  {A, Max[Table[N[SFTNuclearBindingScore[A, Z], 12], {Z, Max[1, Floor[A/3]], Min[A - 1, Ceiling[2 A/3]]}]]},\n  {A, 4, 120, 2}\n];\nListLinePlot[valleyData,\n  PlotStyle -> {Thick, RGBColor[0.08, 0.38, 0.42]},\n  Frame -> True,\n  FrameLabel -> {\"Mass Number A (even)\", \"Zero-Parameter SFT Binding Score B(A, Z)\"},\n  PlotLabel -> \"SFT Nuclear Binding Curve — Unique Global Peak at Nickel-62 (A=62, Z=28)\",\n  Epilog -> {Red, PointSize[0.02], Point[{62, N[SFTNuclearBindingScore[62, 28], 12]}],\n    Text[Style[\"Ni-62 (62, 28)\", Bold, 11], {78, N[SFTNuclearBindingScore[62, 28], 12] - 0.008}]}\n]", "Input"],
+  Cell["Relativity, Walsh Support Uncertainty (depth 3: 255 supports, 51 saturated), Compact Horizons, Post-Newtonian Fixed Point (1/4), Finite Quantum Gravity, 10-Field Cosmic Budget, Physical He-4 (59/240), Inflation (31/32, 1/32), and Scale-Separated Vacuum:", "Text"],
+  Cell["<|\n  \"VelocityCompose_Half_Third\" -> SFTVelocityCompose[1/2, 1/3],\n  \"DiracAndMaxwell\" -> SFTDiracSquares[],\n  \"WalshDepth3\" -> SFTWalshUncertaintyCheck[3],\n  \"CompactHorizon_m1\" -> SFTCompactHorizon[1],\n  \"PNFixedPoint_5steps\" -> SFTPostNewtonianFixedPoint[5],\n  \"FiniteQG_Depth5\" -> SFTFiniteQuantumGravity[5],\n  \"CosmicBudget\" -> SFTCosmicBudget[],\n  \"Helium4\" -> SFTHelium4Abundance[],\n  \"Inflation\" -> SFTInflationIndices[],\n  \"VacuumScales\" -> SFTVacuumScales[]\n|>", "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+  Cell["Chapters 6 & 7: Chemistry (196 Entries) & Materials Science (92 Entries)", "Section"],
+  Cell["Exact H2/D2 bond lengths, Gibbs Phase Rule, Crystal-Field Splitting & d^6 Spin Crossover, Hückel Aromaticity (4n+2 vs 4n), 3-Axis Chirality Census, Isotope Exchange, Pure Positive-Arithmetic Crystallographic Restriction (EulerPhi[n] <= 2), Quasicrystal Fibonacci Inflation, Diode Rectification, Flux Winding, and Primary Hall Hierarchy H_7:", "Text"],
+  Cell["<|\n  \"BondLengths_H2_D2\" -> Map[N[#, 12] &, SFTBondLengthH2D2[]],\n  \"GibbsPhaseRule_1Comp\" -> Table[{p, SFTGibbsPhaseRule[1, p]}, {p, 1, 3}],\n  \"CrystalField\" -> SFTCrystalFieldSplitting[],\n  \"D6SpinCrossover\" -> SFTD6SpinCrossover[],\n  \"Huckel_4_6_8_10\" -> Table[{e, SFTHuckelClassification[e, True, True]}, {e, {4, 6, 8, 10}}],\n  \"ChiralityCensus\" -> SFTChiralityCensus[],\n  \"IsotopeExchange\" -> SFTIsotopeExchange[4, 2, 6, 1],\n  \"CrystallographicAllowed_1to20\" -> Select[Range[20], SFTCrystallographicAdmittedQ],\n  \"QuasicrystalFibonacci_6\" -> SFTQuasicrystalFibonacci[6],\n  \"DiodeRectification\" -> {SFTRectification[3, 1], SFTRectification[3, 3]},\n  \"FluxWinding_d3_m6\" -> SFTFluxWinding[3, 6],\n  \"PrimaryHallHierarchy_H7\" -> SFTPrimaryHallHierarchy[7],\n  \"TopoEdgeCount_5_2\" -> SFTTopoEdgeCount[5, 2]\n|>", "Input"]
+}, Open]],
+
+Cell[CellGroupData[{
+  Cell["Chapters 8–10: Biology (75), Medicine (72), Consciousness (77), Earth (74), Astronomy (72), Social (72) & Engineering (7)", "Section"],
+  Cell["Exact Genetic Code Combinatorics (2 -> 4 -> 64 -> 16x4 boxes), Medicine 2x2 Table Certificates, Consciousness Two-Predecessor Lock, 2^n Backward Self-Opacity Tree, Four Nonordinary Laws (Synaesthesia, Three-Quality Orbit, Sleep-Dream Cycle, Cessation Anchor), Earth Unit-Exponent Earthquake Law, Astronomy, Social & Engineering Witnesses:", "Text"],
+  Cell["<|\n  \"GeneticCodeCombinatorics\" -> SFTGeneticCodeCombinatorics[],\n  \"MedicineTables\" -> KeyTake[SFTDiagnosticTable[], {\"DiagnosticCount\", \"TwoArmCount\"}],\n  \"ConsciousnessObserveRetained\" -> SFTObserveAct[3/4, True],\n  \"ConsciousnessObserveUnretained\" -> SFTObserveAct[3/4, False],\n  \"SelfOpacityTree_Depth3\" -> SFTPreimageTree[1/2, 3],\n  \"ObserverObservedLock\" -> SFTObserverObservedLock[],\n  \"NonordinaryLaws\" -> SFTNonordinaryLaws[],\n  \"EarthReservoirs_d3\" -> SFTEarthReservoirPartition[3],\n  \"EarthMagnitudeExponentCensus\" -> SFTEarthMagnitudeCensus[8],\n  \"EarthquakeTwoStageComparison\" -> SFTEarthquakeComparison[],\n  \"AstronomyWitnesses\" -> SFTAstronomyWitnesses[],\n  \"SocialWitnesses\" -> SFTSocialWitnesses[],\n  \"EngineeringWitnesses\" -> SFTEngineeringWitnesses[]\n|>", "Input"]
+}, Open]]
+},
+WindowSize -> {1120, 840},
+WindowTitle -> "Smithian Fold Theory (SFT v4) — Complete Symbolic Model",
+FrontEndVersion -> "14.0 for Mac OS X ARM (64-bit)",
+StyleDefinitions -> "Default.nb"
+]

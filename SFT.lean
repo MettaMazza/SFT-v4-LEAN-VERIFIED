@@ -18201,3 +18201,13 @@ import SFT.EngineeringTranslation.EngineeringLearnableUseEvidence
 import SFT.EngineeringTranslation.EngineeringLearnableUseExperiment
 
 import SFT.EngineeringTranslation.EngineeringLearnableUseValidation
+
+import SFT.EngineeringTranslation.EngineeringConfiguration
+
+import SFT.EngineeringTranslation.EngineeringConfigurationGrammar
+
+import SFT.EngineeringTranslation.EngineeringConfigurationEvidence
+
+import SFT.EngineeringTranslation.EngineeringConfigurationExperiment
+
+import SFT.EngineeringTranslation.EngineeringConfigurationValidation

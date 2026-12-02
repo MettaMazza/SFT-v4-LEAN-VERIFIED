@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-FAIL-SAFE-001",
+    "expected_observation_label": "engineering:system-fault-safe-state-carrier__detected-or-bounded-fault-to-safe-transition-relation__faults-detection-actions-safe-state-residual-harm-and-test-held__declared-fault-set-bounded",
+    "experiment_id": "SFT-EXP-ENG-FAIL-SAFE-001-E1",
+    "falsification_condition": "Reject if an untested fault or silent continuation is called fail-safe.",
+    "frozen_relation": "system-fault-safe-state-carrier__declared-fault-set-bounded__detected-or-bounded-fault-to-safe-transition-relation__faults-detection-actions-safe-state-residual-harm-and-test-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:system-fault-safe-state-carrier__detected-or-bounded-fault-to-safe-transition-relation__faults-detection-actions-safe-state-residual-harm-and-test-held__declared-fault-set-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-FAIL-SAFE-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:45068da56b88a58b9edc2e9f369951cd9ef9f4e74b56d4348bdf07b1e526cc74",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-FAIL-SAFE-001.json",
+    "target_ids": [
+      "sft-eng-fail-safe-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-fail-safe-001-external-engineering-record",
+        "HSE-COMAH-001",
+        "https://www.hse.gov.uk/comah/comah15.htm"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "HSE-COMAH-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:5ad12c8f16e8d16a51c76d99fd56494406f2018014f26cd8137c88a3ef5f4f88",
+    "falsification_condition": "Reject if an untested fault or silent continuation is called fail-safe.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:582110ad021000855b5de9ff4e1f7818b967bac9d25a7b54ff5472688c449749",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:7eac42849e9c21ee2d613a695b3995adbecf676736b9f97ed1c5664995d16844",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-FAIL-SAFE-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:ae9796906524e394abb387f44002a7e3e61a584c497a7e50fbb3205402aa0fc4",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:0b25bcd3d94dbbc00e7fb8a1a3c674d5111c88cd78516321d17a2c4f202cabf6",
+      "prediction_seal_hash": "sha256:dcbc686418db67e426856808680643dc857a03c72be1bd7129bcf290afc34a22",
+      "program_hash": "sha256:5203deb6b022c5e5122e62a2b391e7b7b4a75bbdb239ae63801b0113a601838b",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:7c72e269d7b8c87a3771cee1fc42e51f84d1a1460e57758d71f9914e53ae85c0",
+      "target_material_present": false,
+      "trace_hash": "sha256:e19d22da9304f6314e1dfaae76fbb79f337dcf2f50f5fbfcb8f0011853f3eb0a"
+    },
+    "measurement_receipt_hash": "sha256:e6accc952cc46b66643e2ed7b94f2a91eab606100ab0720897a6ab016109a12e",
+    "measurements": [
+      "sft-eng-fail-safe-001-external-engineering-record: predicted engineering:system-fault-safe-state-carrier__detected-or-bounded-fault-to-safe-transition-relation__faults-detection-actions-safe-state-residual-harm-and-test-held__declared-fault-set-bounded; observed engineering:system-fault-safe-state-carrier__detected-or-bounded-fault-to-safe-transition-relation__faults-detection-actions-safe-state-residual-harm-and-test-held__declared-fault-set-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:874b39d22de3f3596d7ceb9dfb99c1a8c67604606487bc183dc54bef7f127630",
+      "custodian_id": "SFT-EXP-ENG-FAIL-SAFE-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:5ad12c8f16e8d16a51c76d99fd56494406f2018014f26cd8137c88a3ef5f4f88",
+      "prediction_seal_hash": "sha256:dcbc686418db67e426856808680643dc857a03c72be1bd7129bcf290afc34a22",
+      "registered_target_identity_hash": "sha256:7c72e269d7b8c87a3771cee1fc42e51f84d1a1460e57758d71f9914e53ae85c0",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:6adb293406cd37f7c7e64ab64d72e194768950d67ca1aa2162dbaa55a63f3b43"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringfailsafe1879"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-VERIFICATION-001-E1",
+  "claim_id": "SFT-ENG-VERIFICATION-001",
+  "frozen_relation": "artifact-specification-evidence-carrier__verification-baseline-bounded__artifact-to-specified-condition-comparison__version-requirement-method-result-deviation-and-review-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-VERIFICATION-001.json",
+  "source_snapshot_hash": "sha256:86e9600def7e28d8fae28758432979705980e354c6c4e11901d5f647e55c9d14",
+  "target_ids": [
+    "sft-eng-verification-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-verification-001-external-engineering-record",
+      "NASA-SE-APPENDIX-001",
+      "https://www.nasa.gov/reference/system-engineering-handbook-appendix/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-VERIFICATION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:artifact-specification-evidence-carrier__artifact-to-specified-condition-comparison__version-requirement-method-result-deviation-and-review-held__verification-baseline-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:artifact-specification-evidence-carrier__artifact-to-specified-condition-comparison__version-requirement-method-result-deviation-and-review-held__verification-baseline-bounded",
+  "falsification_condition": "Reject if intended use, user approval or later performance substitutes for specification evidence.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

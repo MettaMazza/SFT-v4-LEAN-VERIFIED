@@ -18081,3 +18081,13 @@ import SFT.EngineeringTranslation.EngineeringDefenceInDepthEvidence
 import SFT.EngineeringTranslation.EngineeringDefenceInDepthExperiment
 
 import SFT.EngineeringTranslation.EngineeringDefenceInDepthValidation
+
+import SFT.EngineeringTranslation.EngineeringVerification
+
+import SFT.EngineeringTranslation.EngineeringVerificationGrammar
+
+import SFT.EngineeringTranslation.EngineeringVerificationEvidence
+
+import SFT.EngineeringTranslation.EngineeringVerificationExperiment
+
+import SFT.EngineeringTranslation.EngineeringVerificationValidation

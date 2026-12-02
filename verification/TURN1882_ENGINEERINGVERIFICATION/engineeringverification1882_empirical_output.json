@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-VERIFICATION-001",
+    "expected_observation_label": "engineering:artifact-specification-evidence-carrier__artifact-to-specified-condition-comparison__version-requirement-method-result-deviation-and-review-held__verification-baseline-bounded",
+    "experiment_id": "SFT-EXP-ENG-VERIFICATION-001-E1",
+    "falsification_condition": "Reject if intended use, user approval or later performance substitutes for specification evidence.",
+    "frozen_relation": "artifact-specification-evidence-carrier__verification-baseline-bounded__artifact-to-specified-condition-comparison__version-requirement-method-result-deviation-and-review-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:artifact-specification-evidence-carrier__artifact-to-specified-condition-comparison__version-requirement-method-result-deviation-and-review-held__verification-baseline-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-VERIFICATION-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:86e9600def7e28d8fae28758432979705980e354c6c4e11901d5f647e55c9d14",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-VERIFICATION-001.json",
+    "target_ids": [
+      "sft-eng-verification-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-verification-001-external-engineering-record",
+        "NASA-SE-APPENDIX-001",
+        "https://www.nasa.gov/reference/system-engineering-handbook-appendix/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NASA-SE-APPENDIX-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:b37e15d0f1698099375745f631eabb9f6c425d737bf7201b67b263ecf31c48bb",
+    "falsification_condition": "Reject if intended use, user approval or later performance substitutes for specification evidence.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:9e6924d1047fcf9226c78cbe35f9db1ff6010bda00a6f329d1f720712d14c0b9",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:6bd6312dd475168166056d9d2416038f315c713b6a1ed976dfd6c395db102d93",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-VERIFICATION-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:584ab437d6dbecd3a42f9512db72659b5c7c056b8db00d7141c229d3b21ca216",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:0b73c43257130e9f1d54c655b82c58e184061c238ecefbdf8f6e8a285b5179fa",
+      "prediction_seal_hash": "sha256:599588d338fd8b6532c233403c14562326a23a2a169ee32c8350fc74349f515e",
+      "program_hash": "sha256:ff8ca083140a293135f7e508b1dfc57193aedee9dc1182b06b2996dfeb353f9e",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:51f8533908c0d44af34162b3cc5f775c309baed01a4920fe6d548fd4380ed6ab",
+      "target_material_present": false,
+      "trace_hash": "sha256:3f1b5b536d98646fde2efec1aa1e0d5e64a8650ac5dc11a9e9ca109c3c053e63"
+    },
+    "measurement_receipt_hash": "sha256:7dd49d65e6ebecc53edfa266603d955b7fe413547a3c64b1b607a353358cc23d",
+    "measurements": [
+      "sft-eng-verification-001-external-engineering-record: predicted engineering:artifact-specification-evidence-carrier__artifact-to-specified-condition-comparison__version-requirement-method-result-deviation-and-review-held__verification-baseline-bounded; observed engineering:artifact-specification-evidence-carrier__artifact-to-specified-condition-comparison__version-requirement-method-result-deviation-and-review-held__verification-baseline-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:9a112552feb0950f8b062ff4a6fe1948cf398abaa9642ab6ad502832db79f168",
+      "custodian_id": "SFT-EXP-ENG-VERIFICATION-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:b37e15d0f1698099375745f631eabb9f6c425d737bf7201b67b263ecf31c48bb",
+      "prediction_seal_hash": "sha256:599588d338fd8b6532c233403c14562326a23a2a169ee32c8350fc74349f515e",
+      "registered_target_identity_hash": "sha256:51f8533908c0d44af34162b3cc5f775c309baed01a4920fe6d548fd4380ed6ab",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:a66e9c3432399e2a3b73b7f5fda894d0e77a1a74ca7e746b3a99995b8786044a"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringverification1882"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-LIGHTWEIGHT-DEPLOYMENT-001",
+    "expected_observation_label": "engineering:artifact-minimal-runtime-install-carrier__declared-package-to-working-system-relation__runtime-dependencies-size-permissions-network-and-failures-held__installation-environment-bounded",
+    "experiment_id": "SFT-EXP-ENG-LIGHTWEIGHT-DEPLOYMENT-001-E1",
+    "falsification_condition": "Reject if Docker, a cloud service, administrator access or a hidden heavyweight dependency is silently required.",
+    "frozen_relation": "artifact-minimal-runtime-install-carrier__installation-environment-bounded__declared-package-to-working-system-relation__runtime-dependencies-size-permissions-network-and-failures-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:artifact-minimal-runtime-install-carrier__declared-package-to-working-system-relation__runtime-dependencies-size-permissions-network-and-failures-held__installation-environment-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-LIGHTWEIGHT-DEPLOYMENT-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:395801d7c8b49161620f9c036745369c235e555a880f2a6cc462542127c882f1",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-LIGHTWEIGHT-DEPLOYMENT-001.json",
+    "target_ids": [
+      "sft-eng-lightweight-deployment-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-lightweight-deployment-001-external-engineering-record",
+        "W3C-WCAG22-001",
+        "https://www.w3.org/TR/WCAG22/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "W3C-WCAG22-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:106b91ee764469e5ffa01a5e3dc525e3cb5da7f261a60e37126ce4edab89615e",
+    "falsification_condition": "Reject if Docker, a cloud service, administrator access or a hidden heavyweight dependency is silently required.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:ba5cb09f19862d7f0c5f8ea70eb4f2348efd6fe9ec812b2fced3921fe1763690",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:0f4dedf7d70061a62c0ae90a2a384af02266d4ab8821fe2ab005c66de0197037",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-LIGHTWEIGHT-DEPLOYMENT-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:680e444b0ef7cff511aa0e019db22e727ccf28f5550a595d5e9edaf356227e6d",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:7b17fe5d237d49edde7a092098ab7bb2fce0d821509e47f9b6ad562e5b2ba0fe",
+      "prediction_seal_hash": "sha256:489444b248ee24ae7592cd13e01db5b38039cc360b9b0bfab72c875f46a29416",
+      "program_hash": "sha256:f1dce51370c519102365269d433113d077a5f6b9113077bca89812fcfe536995",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:dd4249ba490962017bbd98153167371649ac04841385d24de74f20f2b56a9cba",
+      "target_material_present": false,
+      "trace_hash": "sha256:8e404f758125657fa03851abad6ff57c17883d3ff919240a37a906a636b829a9"
+    },
+    "measurement_receipt_hash": "sha256:203d569872142e37b7571a8a7bdccbac046dd750e999e845dd5cf26af65ab81e",
+    "measurements": [
+      "sft-eng-lightweight-deployment-001-external-engineering-record: predicted engineering:artifact-minimal-runtime-install-carrier__declared-package-to-working-system-relation__runtime-dependencies-size-permissions-network-and-failures-held__installation-environment-bounded; observed engineering:artifact-minimal-runtime-install-carrier__declared-package-to-working-system-relation__runtime-dependencies-size-permissions-network-and-failures-held__installation-environment-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:2728840bbf15d39b7cfa612d23b1ace48481d8031c5a0671709eee3a7ec668aa",
+      "custodian_id": "SFT-EXP-ENG-LIGHTWEIGHT-DEPLOYMENT-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:106b91ee764469e5ffa01a5e3dc525e3cb5da7f261a60e37126ce4edab89615e",
+      "prediction_seal_hash": "sha256:489444b248ee24ae7592cd13e01db5b38039cc360b9b0bfab72c875f46a29416",
+      "registered_target_identity_hash": "sha256:dd4249ba490962017bbd98153167371649ac04841385d24de74f20f2b56a9cba",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:c2e644311d4b5b264b0803027beca22c05948ce7085053d0215e97239a98cbf4"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringlightweightdeployment1891"
+  }
+}

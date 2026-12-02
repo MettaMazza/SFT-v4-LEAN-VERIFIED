@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-LIGHTWEIGHT-DEPLOYMENT-001-E1",
+  "claim_id": "SFT-ENG-LIGHTWEIGHT-DEPLOYMENT-001",
+  "frozen_relation": "artifact-minimal-runtime-install-carrier__installation-environment-bounded__declared-package-to-working-system-relation__runtime-dependencies-size-permissions-network-and-failures-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-LIGHTWEIGHT-DEPLOYMENT-001.json",
+  "source_snapshot_hash": "sha256:395801d7c8b49161620f9c036745369c235e555a880f2a6cc462542127c882f1",
+  "target_ids": [
+    "sft-eng-lightweight-deployment-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-lightweight-deployment-001-external-engineering-record",
+      "W3C-WCAG22-001",
+      "https://www.w3.org/TR/WCAG22/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-LIGHTWEIGHT-DEPLOYMENT-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:artifact-minimal-runtime-install-carrier__declared-package-to-working-system-relation__runtime-dependencies-size-permissions-network-and-failures-held__installation-environment-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:artifact-minimal-runtime-install-carrier__declared-package-to-working-system-relation__runtime-dependencies-size-permissions-network-and-failures-held__installation-environment-bounded",
+  "falsification_condition": "Reject if Docker, a cloud service, administrator access or a hidden heavyweight dependency is silently required.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

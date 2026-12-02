@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-RISK-001",
+    "expected_observation_label": "engineering:hazard-population-consequence-carrier__scenario-to-consequence-comparison__scenarios-exposure-severity-frequency-uncertainty-and-values-held__risk-model-bounded",
+    "experiment_id": "SFT-EXP-ENG-RISK-001-E1",
+    "falsification_condition": "Reject if one scalar hides population distribution or ethical choice.",
+    "frozen_relation": "hazard-population-consequence-carrier__risk-model-bounded__scenario-to-consequence-comparison__scenarios-exposure-severity-frequency-uncertainty-and-values-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:hazard-population-consequence-carrier__scenario-to-consequence-comparison__scenarios-exposure-severity-frequency-uncertainty-and-values-held__risk-model-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-RISK-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:deea64fc17fd340a4d29665e6a3df55d443a7ff5aec7ea07c06362ff95b8f71a",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-RISK-001.json",
+    "target_ids": [
+      "sft-eng-risk-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-risk-001-external-engineering-record",
+        "HSE-COMAH-001",
+        "https://www.hse.gov.uk/comah/comah15.htm"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "HSE-COMAH-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:6b409d6e41d87532038ff4c311b668e2e3fadce9d2aa923032c3519645f4088f",
+    "falsification_condition": "Reject if one scalar hides population distribution or ethical choice.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:e85c7f411029a9b3f78bb73552b96550c6349a09663606a0c74b5c20a8a986e6",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:a1797866ef9e613bcce8769e5e8544cd8ada3c9cd6ef7de18f960e9e018c59aa",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-RISK-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:3440f16d4ebc97910bc36a290296f3e080f0316d13b9231f7f0922fa474a5b49",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:37bf58473801468d6b0294a2fac10b0c324e54d29fe0a7a8de8725af90eb5d5c",
+      "prediction_seal_hash": "sha256:06908840b2f3775257e2b01df0a771682b2c8f65f7d5ac8814bd9ea92ada0792",
+      "program_hash": "sha256:9384d6795a36f78b80aec79cdfce7674be7d4104527d140a8bb7cd80ab811ef9",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:a85fd1f9890439d05c6112be1ea1cb9bbdbad62aa45bee672a0622110f944f28",
+      "target_material_present": false,
+      "trace_hash": "sha256:b8ec280d1a6378ae312a0c53d9562224a20f716bb3b867f0346d86d7bc11f48a"
+    },
+    "measurement_receipt_hash": "sha256:05e3deb21cc284346041c5663e9d1962e71caa6cc0d1766764776092d4433eaa",
+    "measurements": [
+      "sft-eng-risk-001-external-engineering-record: predicted engineering:hazard-population-consequence-carrier__scenario-to-consequence-comparison__scenarios-exposure-severity-frequency-uncertainty-and-values-held__risk-model-bounded; observed engineering:hazard-population-consequence-carrier__scenario-to-consequence-comparison__scenarios-exposure-severity-frequency-uncertainty-and-values-held__risk-model-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:312ef5219136d371b96b684b49a0848c8b61257df081bbc03ca5c3d8e6e78940",
+      "custodian_id": "SFT-EXP-ENG-RISK-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:6b409d6e41d87532038ff4c311b668e2e3fadce9d2aa923032c3519645f4088f",
+      "prediction_seal_hash": "sha256:06908840b2f3775257e2b01df0a771682b2c8f65f7d5ac8814bd9ea92ada0792",
+      "registered_target_identity_hash": "sha256:a85fd1f9890439d05c6112be1ea1cb9bbdbad62aa45bee672a0622110f944f28",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:9dcf42701cabb3f4312f91081cf9d4188c220440379c7852ae8ecc5b20fe4508"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringrisk1877"
+  }
+}

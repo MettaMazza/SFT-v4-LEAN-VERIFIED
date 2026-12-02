@@ -1,0 +1,57 @@
+{
+  "all_rows_preserved": true,
+  "data_source_ids": [
+    "CISA-SECURE-BY-DESIGN-001"
+  ],
+  "evaluator_verified_seal": true,
+  "experiment_registration_hash": "sha256:0d62eb536d18cbfea970719a5eb0393425ff52b6175c340dd86f4aa053bc7e0a",
+  "falsification_condition": "Reject if surprise, noise, undocumented configuration or post-hoc expectation is called an anomaly.",
+  "isolation_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "attempted_forbidden_operations": [],
+    "certificate_hash": "sha256:25a42b7137f998dd979bd1721529a1734a791239d4954a369219135e20f4b700",
+    "comparison_code_present": false,
+    "comparison_implementation_identity_hash": "sha256:1c50e706817626444ea5470d2e098df992ff16e9ceacf16b76373f6b3ab4e8b4",
+    "completed": true,
+    "denied_capabilities": [
+      "clock",
+      "dynamic_import",
+      "environment",
+      "filesystem_read",
+      "filesystem_write",
+      "foreign_function",
+      "network",
+      "subprocess"
+    ],
+    "executor_id": "SFT-EXP-ENG-ANOMALY-001-E1-prediction-executor",
+    "host_platform": "Darwin",
+    "input_manifest_hash": "sha256:f879276e5928fc02fddb0795d0c50fecc9f58a57c86bbeb4790ef2b32113dcb3",
+    "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+    "output_hash": "sha256:b8c23d535372e084f7fff6e15edf4838b846f05354cac2b52bb6adcbb22f3997",
+    "prediction_seal_hash": "sha256:a905a8e4719bcaf845075728f894cf5c85015f4673f5e6723b1b24229ddce304",
+    "program_hash": "sha256:489459fbe727abf2b48e688f395330a3dfb450c40e60a0fa3c994ce24653f600",
+    "python_implementation": "CPython",
+    "registered_target_identity_hash": "sha256:8484279a0d41a8ad0b79d1ee96d13d1cf789244c1168913e0799a92a2cae5e29",
+    "target_material_present": false,
+    "trace_hash": "sha256:56c41d0229784f99494654f26ffe188bc7949d125be5f8e89cae86bf164f737e"
+  },
+  "measurement_receipt_hash": "sha256:614b1438f67f7c87efe10638f00652afa7792bd09f0bc9af3381a3fff98974ac",
+  "measurements": [
+    "sft-eng-anomaly-001-external-engineering-record: predicted engineering:artifact-expected-observed-context-carrier__registered-expectation-to-deviation-relation__versions-setup-raw-data-controls-repeats-and-uncertainty-held__anomaly-protocol-bounded; observed engineering:artifact-expected-observed-context-carrier__registered-expectation-to-deviation-relation__versions-setup-raw-data-controls-repeats-and-uncertainty-held__anomaly-protocol-bounded; exact match True",
+    "deliberately tampered unfavorable control rejected"
+  ],
+  "passed": true,
+  "target_custody_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "certificate_hash": "sha256:8c04ae25fcda2df8d1730dd2872baf850491fe2ef13bed70386960b95ee7a9a2",
+    "custodian_id": "SFT-EXP-ENG-ANOMALY-001-E1-external-target-custodian",
+    "experiment_registration_hash": "sha256:0d62eb536d18cbfea970719a5eb0393425ff52b6175c340dd86f4aa053bc7e0a",
+    "prediction_seal_hash": "sha256:a905a8e4719bcaf845075728f894cf5c85015f4673f5e6723b1b24229ddce304",
+    "registered_target_identity_hash": "sha256:8484279a0d41a8ad0b79d1ee96d13d1cf789244c1168913e0799a92a2cae5e29",
+    "released_after_prediction_seal": true,
+    "target_absent_until_prediction_seal": true,
+    "target_release_manifest_hash": "sha256:5fa5c313a4d861191e303a75efce0d948752a73aebc08482438fe61a149f4b8b"
+  },
+  "target_opened_after_seal": true,
+  "validated_seal_hash": "native-engineeringanomaly1906"
+}

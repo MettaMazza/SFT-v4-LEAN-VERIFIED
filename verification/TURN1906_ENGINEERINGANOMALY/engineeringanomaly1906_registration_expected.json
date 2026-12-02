@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-ANOMALY-001-E1",
+  "claim_id": "SFT-ENG-ANOMALY-001",
+  "frozen_relation": "artifact-expected-observed-context-carrier__anomaly-protocol-bounded__registered-expectation-to-deviation-relation__versions-setup-raw-data-controls-repeats-and-uncertainty-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-ANOMALY-001.json",
+  "source_snapshot_hash": "sha256:5f31bd07ee7177ba284d47d7733e7ef3c4e44cbb6b0f93059a4646c76916bf18",
+  "target_ids": [
+    "sft-eng-anomaly-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-anomaly-001-external-engineering-record",
+      "CISA-SECURE-BY-DESIGN-001",
+      "https://www.cisa.gov/securebydesign"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-ANOMALY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:artifact-expected-observed-context-carrier__registered-expectation-to-deviation-relation__versions-setup-raw-data-controls-repeats-and-uncertainty-held__anomaly-protocol-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:artifact-expected-observed-context-carrier__registered-expectation-to-deviation-relation__versions-setup-raw-data-controls-repeats-and-uncertainty-held__anomaly-protocol-bounded",
+  "falsification_condition": "Reject if surprise, noise, undocumented configuration or post-hoc expectation is called an anomaly.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

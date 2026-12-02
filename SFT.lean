@@ -18321,3 +18321,13 @@ import SFT.EngineeringTranslation.EngineeringDemonstrationEvidence
 import SFT.EngineeringTranslation.EngineeringDemonstrationExperiment
 
 import SFT.EngineeringTranslation.EngineeringDemonstrationValidation
+
+import SFT.EngineeringTranslation.EngineeringAnomaly
+
+import SFT.EngineeringTranslation.EngineeringAnomalyGrammar
+
+import SFT.EngineeringTranslation.EngineeringAnomalyEvidence
+
+import SFT.EngineeringTranslation.EngineeringAnomalyExperiment
+
+import SFT.EngineeringTranslation.EngineeringAnomalyValidation

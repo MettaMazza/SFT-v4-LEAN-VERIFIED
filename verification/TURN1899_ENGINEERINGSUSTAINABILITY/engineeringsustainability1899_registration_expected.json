@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-SUSTAINABILITY-001-E1",
+  "claim_id": "SFT-ENG-SUSTAINABILITY-001",
+  "frozen_relation": "system-lifecycle-resources-affected-carrier__declared-lifecycle-boundary__lifecycle-input-output-impact-relation__boundary-resources-emissions-labour-distribution-uncertainty-and-tradeoffs-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-SUSTAINABILITY-001.json",
+  "source_snapshot_hash": "sha256:638883ae77640eeca954e7437a6b8983778aceda48464ee5a2e3ed842f3df382",
+  "target_ids": [
+    "sft-eng-sustainability-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-sustainability-001-external-engineering-record",
+      "EPA-LIFECYCLE-001",
+      "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10071L2.TXT"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-SUSTAINABILITY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:system-lifecycle-resources-affected-carrier__lifecycle-input-output-impact-relation__boundary-resources-emissions-labour-distribution-uncertainty-and-tradeoffs-held__declared-lifecycle-boundary"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:system-lifecycle-resources-affected-carrier__lifecycle-input-output-impact-relation__boundary-resources-emissions-labour-distribution-uncertainty-and-tradeoffs-held__declared-lifecycle-boundary",
+  "falsification_condition": "Reject if one favorable indicator, offset or displaced harm proves sustainability.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

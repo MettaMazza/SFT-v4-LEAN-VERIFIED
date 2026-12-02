@@ -18251,3 +18251,13 @@ import SFT.EngineeringTranslation.EngineeringLifecycleEvidence
 import SFT.EngineeringTranslation.EngineeringLifecycleExperiment
 
 import SFT.EngineeringTranslation.EngineeringLifecycleValidation
+
+import SFT.EngineeringTranslation.EngineeringSustainability
+
+import SFT.EngineeringTranslation.EngineeringSustainabilityGrammar
+
+import SFT.EngineeringTranslation.EngineeringSustainabilityEvidence
+
+import SFT.EngineeringTranslation.EngineeringSustainabilityExperiment
+
+import SFT.EngineeringTranslation.EngineeringSustainabilityValidation

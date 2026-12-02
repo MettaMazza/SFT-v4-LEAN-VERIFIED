@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-SUSTAINABILITY-001",
+    "expected_observation_label": "engineering:system-lifecycle-resources-affected-carrier__lifecycle-input-output-impact-relation__boundary-resources-emissions-labour-distribution-uncertainty-and-tradeoffs-held__declared-lifecycle-boundary",
+    "experiment_id": "SFT-EXP-ENG-SUSTAINABILITY-001-E1",
+    "falsification_condition": "Reject if one favorable indicator, offset or displaced harm proves sustainability.",
+    "frozen_relation": "system-lifecycle-resources-affected-carrier__declared-lifecycle-boundary__lifecycle-input-output-impact-relation__boundary-resources-emissions-labour-distribution-uncertainty-and-tradeoffs-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:system-lifecycle-resources-affected-carrier__lifecycle-input-output-impact-relation__boundary-resources-emissions-labour-distribution-uncertainty-and-tradeoffs-held__declared-lifecycle-boundary"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-SUSTAINABILITY-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:638883ae77640eeca954e7437a6b8983778aceda48464ee5a2e3ed842f3df382",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-SUSTAINABILITY-001.json",
+    "target_ids": [
+      "sft-eng-sustainability-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-sustainability-001-external-engineering-record",
+        "EPA-LIFECYCLE-001",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10071L2.TXT"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "EPA-LIFECYCLE-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:79814010637084be6c74fdf78ae3d2bc183af2a209fb1de2e78dd0812c893b08",
+    "falsification_condition": "Reject if one favorable indicator, offset or displaced harm proves sustainability.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:c52a48a899f36092a412328353147885e35d9de63b26d1c09ba3d5acb7fb036e",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:8b30c7c8c31bc477b6d46e3b88921d2bdc8166b9edcbd8de54eb11070d2a6fae",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-SUSTAINABILITY-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:12ac06a398a85dff42ff2a8bea60ee279945311dd5f602202d10b1292778a493",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:b9f79b5eefb07e03c74881a6af6f6fad396dbec2e8cbc3545d412bf8e0e5041d",
+      "prediction_seal_hash": "sha256:a9152849d91fa86664c7e08a5cfe98e2c2045db66a332726a07b2c255a2a12f3",
+      "program_hash": "sha256:bee1d75f26cee3e818f52cd3e24633d4e4fa4e7cc4bcb7bd85100fe3cd4f582b",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:028990a90a874540efa8a2962f4e3adcdf997c0fba5ea6a543582a7aaa8bf5c9",
+      "target_material_present": false,
+      "trace_hash": "sha256:ebcb45e2414bd9a38cd05e81ef9eb16f686975c8d3c3ba42071fe95e2bcc9f86"
+    },
+    "measurement_receipt_hash": "sha256:7d0ea9816baef8aa03ffc66a042c191310c830372c268ff651120346689780b8",
+    "measurements": [
+      "sft-eng-sustainability-001-external-engineering-record: predicted engineering:system-lifecycle-resources-affected-carrier__lifecycle-input-output-impact-relation__boundary-resources-emissions-labour-distribution-uncertainty-and-tradeoffs-held__declared-lifecycle-boundary; observed engineering:system-lifecycle-resources-affected-carrier__lifecycle-input-output-impact-relation__boundary-resources-emissions-labour-distribution-uncertainty-and-tradeoffs-held__declared-lifecycle-boundary; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:116f84aa4522872d8248445cccbf6daaee3d5dcf0c52688f9f95d0da35d1973d",
+      "custodian_id": "SFT-EXP-ENG-SUSTAINABILITY-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:79814010637084be6c74fdf78ae3d2bc183af2a209fb1de2e78dd0812c893b08",
+      "prediction_seal_hash": "sha256:a9152849d91fa86664c7e08a5cfe98e2c2045db66a332726a07b2c255a2a12f3",
+      "registered_target_identity_hash": "sha256:028990a90a874540efa8a2962f4e3adcdf997c0fba5ea6a543582a7aaa8bf5c9",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:c5d452f045a9a0afb451ad3f70914188ee1dc81bf75b7857172228070faaba26"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringsustainability1899"
+  }
+}

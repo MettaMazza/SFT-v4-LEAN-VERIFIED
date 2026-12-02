@@ -18061,3 +18061,13 @@ import SFT.EngineeringTranslation.EngineeringFailSafeEvidence
 import SFT.EngineeringTranslation.EngineeringFailSafeExperiment
 
 import SFT.EngineeringTranslation.EngineeringFailSafeValidation
+
+import SFT.EngineeringTranslation.EngineeringResilience
+
+import SFT.EngineeringTranslation.EngineeringResilienceGrammar
+
+import SFT.EngineeringTranslation.EngineeringResilienceEvidence
+
+import SFT.EngineeringTranslation.EngineeringResilienceExperiment
+
+import SFT.EngineeringTranslation.EngineeringResilienceValidation

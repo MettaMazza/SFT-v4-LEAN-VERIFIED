@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-RESILIENCE-001-E1",
+  "claim_id": "SFT-ENG-RESILIENCE-001",
+  "frozen_relation": "system-disruption-service-recovery-carrier__disruption-family-bounded__disruption-to-bounded-recovery-relation__service-loss-adaptation-resources-time-residual-and-learning-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-RESILIENCE-001.json",
+  "source_snapshot_hash": "sha256:f2ed9b2d21e1370f7b074e42cd00f63200d0b8cb90ce6e76df68280ae6b94b24",
+  "target_ids": [
+    "sft-eng-resilience-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-resilience-001-external-engineering-record",
+      "HSE-COMAH-001",
+      "https://www.hse.gov.uk/comah/comah15.htm"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-RESILIENCE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:system-disruption-service-recovery-carrier__disruption-to-bounded-recovery-relation__service-loss-adaptation-resources-time-residual-and-learning-held__disruption-family-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:system-disruption-service-recovery-carrier__disruption-to-bounded-recovery-relation__service-loss-adaptation-resources-time-residual-and-learning-held__disruption-family-bounded",
+  "falsification_condition": "Reject if survival alone proves full recovery or hidden external aid is omitted.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

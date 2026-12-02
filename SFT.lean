@@ -18191,3 +18191,13 @@ import SFT.EngineeringTranslation.EngineeringOneCommandEvidence
 import SFT.EngineeringTranslation.EngineeringOneCommandExperiment
 
 import SFT.EngineeringTranslation.EngineeringOneCommandValidation
+
+import SFT.EngineeringTranslation.EngineeringLearnableUse
+
+import SFT.EngineeringTranslation.EngineeringLearnableUseGrammar
+
+import SFT.EngineeringTranslation.EngineeringLearnableUseEvidence
+
+import SFT.EngineeringTranslation.EngineeringLearnableUseExperiment
+
+import SFT.EngineeringTranslation.EngineeringLearnableUseValidation

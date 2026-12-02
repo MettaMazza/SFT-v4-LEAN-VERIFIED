@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-LEARNABLE-USE-001-E1",
+  "claim_id": "SFT-ENG-LEARNABLE-USE-001",
+  "frozen_relation": "new-user-task-guidance-feedback-carrier__declared-audience-bounded__instruction-and-feedback-to-correct-use-relation__audience-prerequisites-steps-errors-examples-and-tests-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-LEARNABLE-USE-001.json",
+  "source_snapshot_hash": "sha256:2a46573adc4da6ef6d9e317159256476b4cd25dcea943456faee75c48e4ea2f2",
+  "target_ids": [
+    "sft-eng-learnable-use-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-learnable-use-001-external-engineering-record",
+      "W3C-WCAG22-001",
+      "https://www.w3.org/TR/WCAG22/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-LEARNABLE-USE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:new-user-task-guidance-feedback-carrier__instruction-and-feedback-to-correct-use-relation__audience-prerequisites-steps-errors-examples-and-tests-held__declared-audience-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:new-user-task-guidance-feedback-carrier__instruction-and-feedback-to-correct-use-relation__audience-prerequisites-steps-errors-examples-and-tests-held__declared-audience-bounded",
+  "falsification_condition": "Reject if expert familiarity is treated as evidence that any person can use the system.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

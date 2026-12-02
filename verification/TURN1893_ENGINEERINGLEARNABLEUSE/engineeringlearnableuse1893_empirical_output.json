@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-LEARNABLE-USE-001",
+    "expected_observation_label": "engineering:new-user-task-guidance-feedback-carrier__instruction-and-feedback-to-correct-use-relation__audience-prerequisites-steps-errors-examples-and-tests-held__declared-audience-bounded",
+    "experiment_id": "SFT-EXP-ENG-LEARNABLE-USE-001-E1",
+    "falsification_condition": "Reject if expert familiarity is treated as evidence that any person can use the system.",
+    "frozen_relation": "new-user-task-guidance-feedback-carrier__declared-audience-bounded__instruction-and-feedback-to-correct-use-relation__audience-prerequisites-steps-errors-examples-and-tests-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:new-user-task-guidance-feedback-carrier__instruction-and-feedback-to-correct-use-relation__audience-prerequisites-steps-errors-examples-and-tests-held__declared-audience-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-LEARNABLE-USE-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:2a46573adc4da6ef6d9e317159256476b4cd25dcea943456faee75c48e4ea2f2",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-LEARNABLE-USE-001.json",
+    "target_ids": [
+      "sft-eng-learnable-use-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-learnable-use-001-external-engineering-record",
+        "W3C-WCAG22-001",
+        "https://www.w3.org/TR/WCAG22/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "W3C-WCAG22-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:37ec77dd60663d22d3497f769a6f78a5a8c9c815708c295647be706072219da0",
+    "falsification_condition": "Reject if expert familiarity is treated as evidence that any person can use the system.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:ef60b61d41284d93e0f31189d0031ea0e6805fbaf86e3983395ff5b8bd39ef1e",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:3eb4a05aa9cd90f989c18163da8f2a2f834833a1c98a9498f8321fe656ee2ddd",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-LEARNABLE-USE-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:724c6b4cc8d5bddd52db2b56b5827fdf98c36f36b4b7aa8fc003d66d3c9f97eb",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:49d66ae21676eeccaf2a8c85a244e9745e99d8d5021fbfab0294f43ace3635ab",
+      "prediction_seal_hash": "sha256:7bacfe79f2d06cc58d1acd91fc21611b1fccab80c581b5ef46422214d7cf7f2f",
+      "program_hash": "sha256:05ed7c89f70a887ea755481e6cc0fbea28de3042835639cf5d0fe75baa33faa1",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:81a5625e7eedcd37efe8148202e483a7f6e16ffed360d08d72893bea21012218",
+      "target_material_present": false,
+      "trace_hash": "sha256:ae3c23620963603d662724de53f50c1b87aba20b96a89a0c14e96353d3d0184f"
+    },
+    "measurement_receipt_hash": "sha256:977eca7d8aa761124be444bcf09bd242d6c64f6e78dd08a92a834a2ce8779e63",
+    "measurements": [
+      "sft-eng-learnable-use-001-external-engineering-record: predicted engineering:new-user-task-guidance-feedback-carrier__instruction-and-feedback-to-correct-use-relation__audience-prerequisites-steps-errors-examples-and-tests-held__declared-audience-bounded; observed engineering:new-user-task-guidance-feedback-carrier__instruction-and-feedback-to-correct-use-relation__audience-prerequisites-steps-errors-examples-and-tests-held__declared-audience-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:42d177cb4d5bc35c3512434eefd930a44200facc376852d7d422b465a18ac1d7",
+      "custodian_id": "SFT-EXP-ENG-LEARNABLE-USE-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:37ec77dd60663d22d3497f769a6f78a5a8c9c815708c295647be706072219da0",
+      "prediction_seal_hash": "sha256:7bacfe79f2d06cc58d1acd91fc21611b1fccab80c581b5ef46422214d7cf7f2f",
+      "registered_target_identity_hash": "sha256:81a5625e7eedcd37efe8148202e483a7f6e16ffed360d08d72893bea21012218",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:51e18096fe37e508979e955dde6a7129954a147a7243234ea395c3f1f33aa1f8"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringlearnableuse1893"
+  }
+}

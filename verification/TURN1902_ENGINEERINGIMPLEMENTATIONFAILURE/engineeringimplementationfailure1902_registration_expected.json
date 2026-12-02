@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-IMPLEMENTATION-FAILURE-001-E1",
+  "claim_id": "SFT-ENG-IMPLEMENTATION-FAILURE-001",
+  "frozen_relation": "design-condition-failure-record-carrier__implementation-version-bounded__implementation-path-to-failed-result-relation__requirements-choices-build-state-test-cause-and-uncertainty-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-IMPLEMENTATION-FAILURE-001.json",
+  "source_snapshot_hash": "sha256:cd6f98d1f2226bfce9d5c689c68b901a681e48a399d67ae9d24bcc8be7aed3fe",
+  "target_ids": [
+    "sft-eng-implementation-failure-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-implementation-failure-001-external-engineering-record",
+      "NASA-SE-APPENDIX-001",
+      "https://www.nasa.gov/reference/system-engineering-handbook-appendix/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-IMPLEMENTATION-FAILURE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:design-condition-failure-record-carrier__implementation-path-to-failed-result-relation__requirements-choices-build-state-test-cause-and-uncertainty-held__implementation-version-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:design-condition-failure-record-carrier__implementation-path-to-failed-result-relation__requirements-choices-build-state-test-cause-and-uncertainty-held__implementation-version-bounded",
+  "falsification_condition": "Reject if engineering failure is automatically relabelled scientific falsification.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

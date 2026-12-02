@@ -18281,3 +18281,13 @@ import SFT.EngineeringTranslation.EngineeringPerformanceEvidence
 import SFT.EngineeringTranslation.EngineeringPerformanceExperiment
 
 import SFT.EngineeringTranslation.EngineeringPerformanceValidation
+
+import SFT.EngineeringTranslation.EngineeringImplementationFailure
+
+import SFT.EngineeringTranslation.EngineeringImplementationFailureGrammar
+
+import SFT.EngineeringTranslation.EngineeringImplementationFailureEvidence
+
+import SFT.EngineeringTranslation.EngineeringImplementationFailureExperiment
+
+import SFT.EngineeringTranslation.EngineeringImplementationFailureValidation

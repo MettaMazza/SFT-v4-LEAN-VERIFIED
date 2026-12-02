@@ -18151,3 +18151,13 @@ import SFT.EngineeringTranslation.EngineeringCrossPlatformEvidence
 import SFT.EngineeringTranslation.EngineeringCrossPlatformExperiment
 
 import SFT.EngineeringTranslation.EngineeringCrossPlatformValidation
+
+import SFT.EngineeringTranslation.EngineeringPortableData
+
+import SFT.EngineeringTranslation.EngineeringPortableDataGrammar
+
+import SFT.EngineeringTranslation.EngineeringPortableDataEvidence
+
+import SFT.EngineeringTranslation.EngineeringPortableDataExperiment
+
+import SFT.EngineeringTranslation.EngineeringPortableDataValidation

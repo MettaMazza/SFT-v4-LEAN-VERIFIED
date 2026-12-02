@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-DEFENCE-IN-DEPTH-001-E1",
+  "claim_id": "SFT-ENG-DEFENCE-IN-DEPTH-001",
+  "frozen_relation": "hazard-barrier-chain-carrier__threat-and-hazard-bounded__independent-barrier-to-residual-path-relation__barriers-dependencies-common-causes-bypasses-tests-and-failures-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-DEFENCE-IN-DEPTH-001.json",
+  "source_snapshot_hash": "sha256:f12687d8dff8d1596ed88c2d5f79d17b1f37d84efbce7eeeb2f5eeb706d9b9b7",
+  "target_ids": [
+    "sft-eng-defence-in-depth-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-defence-in-depth-001-external-engineering-record",
+      "HSE-COMAH-001",
+      "https://www.hse.gov.uk/comah/comah15.htm"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-DEFENCE-IN-DEPTH-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:hazard-barrier-chain-carrier__independent-barrier-to-residual-path-relation__barriers-dependencies-common-causes-bypasses-tests-and-failures-held__threat-and-hazard-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:hazard-barrier-chain-carrier__independent-barrier-to-residual-path-relation__barriers-dependencies-common-causes-bypasses-tests-and-failures-held__threat-and-hazard-bounded",
+  "falsification_condition": "Reject if repeated copies with one common failure are called independent layers.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

@@ -1,0 +1,57 @@
+{
+  "all_rows_preserved": true,
+  "data_source_ids": [
+    "EPA-LIFECYCLE-001"
+  ],
+  "evaluator_verified_seal": true,
+  "experiment_registration_hash": "sha256:97f905e785a5000499fc5978c35f0922d022b359b5433100a7addf3f06ac39c6",
+  "falsification_condition": "Reject if a changed dependency is declared irrelevant without trace evidence.",
+  "isolation_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "attempted_forbidden_operations": [],
+    "certificate_hash": "sha256:aa6b79805ca9555ffcd2cce9c6e6497c3ca4654945e3af80de143f4fab332081",
+    "comparison_code_present": false,
+    "comparison_implementation_identity_hash": "sha256:442002639a73dba5e026b38fa77d7ee4550a37a42fb7927d0d88c1394a2847cb",
+    "completed": true,
+    "denied_capabilities": [
+      "clock",
+      "dynamic_import",
+      "environment",
+      "filesystem_read",
+      "filesystem_write",
+      "foreign_function",
+      "network",
+      "subprocess"
+    ],
+    "executor_id": "SFT-EXP-ENG-CHANGE-IMPACT-001-E1-prediction-executor",
+    "host_platform": "Darwin",
+    "input_manifest_hash": "sha256:5cfb4c218f3dfebbe1acf90bc2b735aa972cc9b8dad4f31303c8a3e4bcd32c1a",
+    "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+    "output_hash": "sha256:d1dd99854aa02dd3e7b8a39122400999f35ac78f5d3be0dad3f2aa6fbeb1e1fa",
+    "prediction_seal_hash": "sha256:31a6ddad9808dfef3193cf2dc5fec15afe7461c8fe346b8740c64263ca5dcee2",
+    "program_hash": "sha256:ba421bb31bb5a4802955025fc9c7e62971761fadaf58aa2ed0c2180c16a87ce5",
+    "python_implementation": "CPython",
+    "registered_target_identity_hash": "sha256:1c02fee2bdc77fc7006309d8e2d84a5b9000b98eb0fde94b63dff0dd09ecfc21",
+    "target_material_present": false,
+    "trace_hash": "sha256:01a6fbf2df05086df69d1c77fadb92f1c9f1c5c482308a189dad5b8bb18d7df4"
+  },
+  "measurement_receipt_hash": "sha256:6f3f580d1f5809791da41f80ff13e3e0df83207b74bf02d523a837c0d2faae09",
+  "measurements": [
+    "sft-eng-change-impact-001-external-engineering-record: predicted engineering:baseline-change-dependency-carrier__changed-element-to-affected-evidence-relation__proposal-links-risks-tests-results-and-rollback-held__dependency-graph-bounded; observed engineering:baseline-change-dependency-carrier__changed-element-to-affected-evidence-relation__proposal-links-risks-tests-results-and-rollback-held__dependency-graph-bounded; exact match True",
+    "deliberately tampered unfavorable control rejected"
+  ],
+  "passed": true,
+  "target_custody_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "certificate_hash": "sha256:1f909f7fa6223d0bd862e5c8a670ca6916469404e7f2cf5af77f3da8bf22c445",
+    "custodian_id": "SFT-EXP-ENG-CHANGE-IMPACT-001-E1-external-target-custodian",
+    "experiment_registration_hash": "sha256:97f905e785a5000499fc5978c35f0922d022b359b5433100a7addf3f06ac39c6",
+    "prediction_seal_hash": "sha256:31a6ddad9808dfef3193cf2dc5fec15afe7461c8fe346b8740c64263ca5dcee2",
+    "registered_target_identity_hash": "sha256:1c02fee2bdc77fc7006309d8e2d84a5b9000b98eb0fde94b63dff0dd09ecfc21",
+    "released_after_prediction_seal": true,
+    "target_absent_until_prediction_seal": true,
+    "target_release_manifest_hash": "sha256:cec4587860b8300612a61dec0f016ed43e9e48da2c96ff52cc213179c78e0ab6"
+  },
+  "target_opened_after_seal": true,
+  "validated_seal_hash": "native-engineeringchangeimpact1896"
+}

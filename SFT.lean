@@ -18221,3 +18221,13 @@ import SFT.EngineeringTranslation.EngineeringMaintenanceEvidence
 import SFT.EngineeringTranslation.EngineeringMaintenanceExperiment
 
 import SFT.EngineeringTranslation.EngineeringMaintenanceValidation
+
+import SFT.EngineeringTranslation.EngineeringChangeImpact
+
+import SFT.EngineeringTranslation.EngineeringChangeImpactGrammar
+
+import SFT.EngineeringTranslation.EngineeringChangeImpactEvidence
+
+import SFT.EngineeringTranslation.EngineeringChangeImpactExperiment
+
+import SFT.EngineeringTranslation.EngineeringChangeImpactValidation

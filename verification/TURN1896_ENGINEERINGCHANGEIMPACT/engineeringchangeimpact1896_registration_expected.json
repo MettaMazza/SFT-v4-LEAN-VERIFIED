@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-CHANGE-IMPACT-001-E1",
+  "claim_id": "SFT-ENG-CHANGE-IMPACT-001",
+  "frozen_relation": "baseline-change-dependency-carrier__dependency-graph-bounded__changed-element-to-affected-evidence-relation__proposal-links-risks-tests-results-and-rollback-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-CHANGE-IMPACT-001.json",
+  "source_snapshot_hash": "sha256:6a63cbf29ea276c245ea052771daa622e080f42c603f00dffcc3e2e193a85154",
+  "target_ids": [
+    "sft-eng-change-impact-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-change-impact-001-external-engineering-record",
+      "EPA-LIFECYCLE-001",
+      "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10071L2.TXT"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-CHANGE-IMPACT-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:baseline-change-dependency-carrier__changed-element-to-affected-evidence-relation__proposal-links-risks-tests-results-and-rollback-held__dependency-graph-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:baseline-change-dependency-carrier__changed-element-to-affected-evidence-relation__proposal-links-risks-tests-results-and-rollback-held__dependency-graph-bounded",
+  "falsification_condition": "Reject if a changed dependency is declared irrelevant without trace evidence.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

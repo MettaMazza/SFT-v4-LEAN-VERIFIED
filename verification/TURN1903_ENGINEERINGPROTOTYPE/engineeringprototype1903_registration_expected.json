@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-PROTOTYPE-001-E1",
+  "claim_id": "SFT-ENG-PROTOTYPE-001",
+  "frozen_relation": "prototype-version-purpose-test-carrier__prototype-purpose-bounded__partial-implementation-to-bounded-learning-relation__omissions-fidelity-setup-results-failures-and-next-decision-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-PROTOTYPE-001.json",
+  "source_snapshot_hash": "sha256:23b6c579e2e852926e6d36acfaed6860ec4bdccac8f9b7165214d39337e5900b",
+  "target_ids": [
+    "sft-eng-prototype-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-prototype-001-external-engineering-record",
+      "NASA-SE-APPENDIX-001",
+      "https://www.nasa.gov/reference/system-engineering-handbook-appendix/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-PROTOTYPE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:prototype-version-purpose-test-carrier__partial-implementation-to-bounded-learning-relation__omissions-fidelity-setup-results-failures-and-next-decision-held__prototype-purpose-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:prototype-version-purpose-test-carrier__partial-implementation-to-bounded-learning-relation__omissions-fidelity-setup-results-failures-and-next-decision-held__prototype-purpose-bounded",
+  "falsification_condition": "Reject if a prototype demonstration is called production validation or universal proof.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

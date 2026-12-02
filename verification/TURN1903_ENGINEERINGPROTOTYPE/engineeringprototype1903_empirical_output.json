@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-PROTOTYPE-001",
+    "expected_observation_label": "engineering:prototype-version-purpose-test-carrier__partial-implementation-to-bounded-learning-relation__omissions-fidelity-setup-results-failures-and-next-decision-held__prototype-purpose-bounded",
+    "experiment_id": "SFT-EXP-ENG-PROTOTYPE-001-E1",
+    "falsification_condition": "Reject if a prototype demonstration is called production validation or universal proof.",
+    "frozen_relation": "prototype-version-purpose-test-carrier__prototype-purpose-bounded__partial-implementation-to-bounded-learning-relation__omissions-fidelity-setup-results-failures-and-next-decision-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:prototype-version-purpose-test-carrier__partial-implementation-to-bounded-learning-relation__omissions-fidelity-setup-results-failures-and-next-decision-held__prototype-purpose-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-PROTOTYPE-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:23b6c579e2e852926e6d36acfaed6860ec4bdccac8f9b7165214d39337e5900b",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-PROTOTYPE-001.json",
+    "target_ids": [
+      "sft-eng-prototype-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-prototype-001-external-engineering-record",
+        "NASA-SE-APPENDIX-001",
+        "https://www.nasa.gov/reference/system-engineering-handbook-appendix/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NASA-SE-APPENDIX-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:331b0cb09ad125f7bb52af258eeccd887f3cfe6ecc04cb4c5c42cd446623c45a",
+    "falsification_condition": "Reject if a prototype demonstration is called production validation or universal proof.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:e443797e3dcde971cfbc04ecfb1115922843576894d683e20219d5d2ea2fd682",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:66e9da138cf42e95d09b87e3b2c351269a5dcb57474e46320fe2dcda77146709",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-PROTOTYPE-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:402d304887919bc7279b1750db754b77ca43d9ff9d02818cea144c8ab02808d3",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:f8ab02e01b077ce1acfa9150f6e818c4a4866285c3209d1d4131e5bf416255f2",
+      "prediction_seal_hash": "sha256:e3917ba20ee92db7bd1619f10cde6c191c8e37072c14d845b53df3d79a1aeeb3",
+      "program_hash": "sha256:7fcbcdafd838b6467a327b5f8defb451e2d367cb5a1f81981c6608b669a366ea",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:3ce7e10dab14360d1d577933368f10e2c73de0672186afecb297015a60e630ef",
+      "target_material_present": false,
+      "trace_hash": "sha256:f0ff5379a20789b7ce704866afb7366fd1a63b3a6e1740b415c0b2a8071f5704"
+    },
+    "measurement_receipt_hash": "sha256:9a9502d6baf9e17d40c4fb78e07afac8b8cd7724fb49a74dc02ce0cfe7922dad",
+    "measurements": [
+      "sft-eng-prototype-001-external-engineering-record: predicted engineering:prototype-version-purpose-test-carrier__partial-implementation-to-bounded-learning-relation__omissions-fidelity-setup-results-failures-and-next-decision-held__prototype-purpose-bounded; observed engineering:prototype-version-purpose-test-carrier__partial-implementation-to-bounded-learning-relation__omissions-fidelity-setup-results-failures-and-next-decision-held__prototype-purpose-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:9fd45eb86408e89d7167958dab64e2ada7d53d865de465bfd2cad7b55cace7f2",
+      "custodian_id": "SFT-EXP-ENG-PROTOTYPE-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:331b0cb09ad125f7bb52af258eeccd887f3cfe6ecc04cb4c5c42cd446623c45a",
+      "prediction_seal_hash": "sha256:e3917ba20ee92db7bd1619f10cde6c191c8e37072c14d845b53df3d79a1aeeb3",
+      "registered_target_identity_hash": "sha256:3ce7e10dab14360d1d577933368f10e2c73de0672186afecb297015a60e630ef",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:b9f259c4741de944066a3387246805842180872fbec88f7373a19a06db95af62"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringprototype1903"
+  }
+}

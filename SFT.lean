@@ -18021,3 +18021,13 @@ import SFT.EngineeringTranslation.EngineeringFaultResponseEvidence
 import SFT.EngineeringTranslation.EngineeringFaultResponseExperiment
 
 import SFT.EngineeringTranslation.EngineeringFaultResponseValidation
+
+import SFT.EngineeringTranslation.EngineeringHazard
+
+import SFT.EngineeringTranslation.EngineeringHazardGrammar
+
+import SFT.EngineeringTranslation.EngineeringHazardEvidence
+
+import SFT.EngineeringTranslation.EngineeringHazardExperiment
+
+import SFT.EngineeringTranslation.EngineeringHazardValidation

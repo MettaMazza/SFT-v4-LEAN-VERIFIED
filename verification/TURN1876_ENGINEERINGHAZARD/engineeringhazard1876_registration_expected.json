@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-HAZARD-001-E1",
+  "claim_id": "SFT-ENG-HAZARD-001",
+  "frozen_relation": "source-condition-exposed-carrier__hazard-scenario-bounded__hazard-to-harm-path-relation__source-path-exposure-severity-likelihood-and-uncertainty-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-HAZARD-001.json",
+  "source_snapshot_hash": "sha256:106c71c07807511f03d2dfa064f784b9311ce83e74b6b70bc2a257830ba864a5",
+  "target_ids": [
+    "sft-eng-hazard-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-hazard-001-external-engineering-record",
+      "HSE-COMAH-001",
+      "https://www.hse.gov.uk/comah/comah15.htm"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-HAZARD-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:source-condition-exposed-carrier__hazard-to-harm-path-relation__source-path-exposure-severity-likelihood-and-uncertainty-held__hazard-scenario-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:source-condition-exposed-carrier__hazard-to-harm-path-relation__source-path-exposure-severity-likelihood-and-uncertainty-held__hazard-scenario-bounded",
+  "falsification_condition": "Reject if absence of prior harm proves safety or hazard is equated with realised harm.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

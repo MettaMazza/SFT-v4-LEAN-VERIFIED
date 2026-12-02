@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-SAFETY-001-E1",
+  "claim_id": "SFT-ENG-SAFETY-001",
+  "frozen_relation": "system-claim-argument-evidence-carrier__safety-case-bounded__evidence-to-bounded-safety-claim-relation__claim-scope-hazards-controls-evidence-gaps-and-review-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-SAFETY-001.json",
+  "source_snapshot_hash": "sha256:0239a2d7efc453ad6992504ce437b020491dccb268f20edc6b34084b304fd5b0",
+  "target_ids": [
+    "sft-eng-safety-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-safety-001-external-engineering-record",
+      "HSE-COMAH-001",
+      "https://www.hse.gov.uk/comah/comah15.htm"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-SAFETY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:system-claim-argument-evidence-carrier__evidence-to-bounded-safety-claim-relation__claim-scope-hazards-controls-evidence-gaps-and-review-held__safety-case-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:system-claim-argument-evidence-carrier__evidence-to-bounded-safety-claim-relation__claim-scope-hazards-controls-evidence-gaps-and-review-held__safety-case-bounded",
+  "falsification_condition": "Reject if compliance, past success or authority alone proves safety.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

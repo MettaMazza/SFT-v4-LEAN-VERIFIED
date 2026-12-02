@@ -1,0 +1,57 @@
+{
+  "all_rows_preserved": true,
+  "data_source_ids": [
+    "EPA-LIFECYCLE-001"
+  ],
+  "evaluator_verified_seal": true,
+  "experiment_registration_hash": "sha256:228692108d768faede6518c93dd82803f405f0718def1f3aec98a20aaebf3c6f",
+  "falsification_condition": "Reject if maintenance history or induced failures are erased.",
+  "isolation_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "attempted_forbidden_operations": [],
+    "certificate_hash": "sha256:1385e719a2d1bef73a2439fd42c7f1bc50bc7cc17d4d9dcd0b5e6dbdcab08862",
+    "comparison_code_present": false,
+    "comparison_implementation_identity_hash": "sha256:2d9fcf2795bee67928127eae9dbf481fed65b20a532b40338ebf405a5cfe02d6",
+    "completed": true,
+    "denied_capabilities": [
+      "clock",
+      "dynamic_import",
+      "environment",
+      "filesystem_read",
+      "filesystem_write",
+      "foreign_function",
+      "network",
+      "subprocess"
+    ],
+    "executor_id": "SFT-EXP-ENG-MAINTENANCE-001-E1-prediction-executor",
+    "host_platform": "Darwin",
+    "input_manifest_hash": "sha256:4fba389bdf2f0ba8b8b0f7f73b19e754c9321be70b4e9425c35ef740305f3b73",
+    "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+    "output_hash": "sha256:ac23b4f9fe36b3da09c441c4601c412d14c9de70bbb241af1c033e818ffc0a1d",
+    "prediction_seal_hash": "sha256:5444918f765373ecde6e416c04c2568bf32bfbc7593621db147732f9781e74e4",
+    "program_hash": "sha256:c009d8d4c8f4832183e0f0b3b5e67f32308160c3e4bf26bade1f2569ec56b5ac",
+    "python_implementation": "CPython",
+    "registered_target_identity_hash": "sha256:0702d9d93ea645534f529f71e1bd8a956af140c3e088213f3d94599e6fc37e04",
+    "target_material_present": false,
+    "trace_hash": "sha256:a8d30eb486f0d08d317decb431d9a082b0b921ff71807e37623e16fa7cbd2875"
+  },
+  "measurement_receipt_hash": "sha256:d4785e0ba3bb25246f23b75ffa5a653c43566af7c0137d5bbdfbaf464b1e54de",
+  "measurements": [
+    "sft-eng-maintenance-001-external-engineering-record: predicted engineering:system-condition-action-result-carrier__observed-condition-to-restorative-action-relation__condition-diagnosis-parts-action-tests-downtime-and-result-held__maintenance-event-bounded; observed engineering:system-condition-action-result-carrier__observed-condition-to-restorative-action-relation__condition-diagnosis-parts-action-tests-downtime-and-result-held__maintenance-event-bounded; exact match True",
+    "deliberately tampered unfavorable control rejected"
+  ],
+  "passed": true,
+  "target_custody_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "certificate_hash": "sha256:2311923f80630a9b0f8c2ba24330059ca9084445e8911893473cac4aa03347e8",
+    "custodian_id": "SFT-EXP-ENG-MAINTENANCE-001-E1-external-target-custodian",
+    "experiment_registration_hash": "sha256:228692108d768faede6518c93dd82803f405f0718def1f3aec98a20aaebf3c6f",
+    "prediction_seal_hash": "sha256:5444918f765373ecde6e416c04c2568bf32bfbc7593621db147732f9781e74e4",
+    "registered_target_identity_hash": "sha256:0702d9d93ea645534f529f71e1bd8a956af140c3e088213f3d94599e6fc37e04",
+    "released_after_prediction_seal": true,
+    "target_absent_until_prediction_seal": true,
+    "target_release_manifest_hash": "sha256:5511a99344ca560d5a148fa4f21fb0077e29c259a744d5715e51f2891a3a1185"
+  },
+  "target_opened_after_seal": true,
+  "validated_seal_hash": "native-engineeringmaintenance1895"
+}

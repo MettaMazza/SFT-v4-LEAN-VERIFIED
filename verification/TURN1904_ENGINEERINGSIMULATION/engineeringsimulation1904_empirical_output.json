@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-SIMULATION-001",
+    "expected_observation_label": "engineering:model-input-assumption-output-carrier__declared-model-to-computed-result-relation__equations-discretization-inputs-assumptions-errors-and-comparison-held__model-and-resolution-bounded",
+    "experiment_id": "SFT-EXP-ENG-SIMULATION-001-E1",
+    "falsification_condition": "Reject if simulated output is relabelled measured performance.",
+    "frozen_relation": "model-input-assumption-output-carrier__model-and-resolution-bounded__declared-model-to-computed-result-relation__equations-discretization-inputs-assumptions-errors-and-comparison-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:model-input-assumption-output-carrier__declared-model-to-computed-result-relation__equations-discretization-inputs-assumptions-errors-and-comparison-held__model-and-resolution-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-SIMULATION-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:b10c8f0e9e79db53049288ad96c4b269264a6d790712276cf845d47ca5477fe1",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-SIMULATION-001.json",
+    "target_ids": [
+      "sft-eng-simulation-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-simulation-001-external-engineering-record",
+        "NASA-SE-APPENDIX-001",
+        "https://www.nasa.gov/reference/system-engineering-handbook-appendix/"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NASA-SE-APPENDIX-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:3922a31e369d68b5617b0519563563b03a4cca1cc96784db012572a118b002e1",
+    "falsification_condition": "Reject if simulated output is relabelled measured performance.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:b60dfbcfcb5e586144ebba74080f98737725281af82ffefc3a595dd95717e4ea",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:4b2377e1da658efa17c8edea349a509636b8db29d61a4ccb27ff3ea295b3f727",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-SIMULATION-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:1700f9de7cfc83c8720495f58999ef699d5ee9e341a30c24bc1bfee5bbce2a4e",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:c7952c7fae3d6c8588781131907620baaba2906d3acecfd69294978cac4c82c6",
+      "prediction_seal_hash": "sha256:7e79bf4045d7444c7a8267bd071281053dbf020731654fbac54058654028ab87",
+      "program_hash": "sha256:f9be0f4794a3616101a6c5110da2f46d3f44d14aa38b4b33375aba4dc03e7d66",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:6cc9bb02c7f2a06443ab69da0fcd6f1af372694e77d15bfe836910a9267554b4",
+      "target_material_present": false,
+      "trace_hash": "sha256:e9e19c0d8b1b5d214cbf2db9981758a2495fb227e23287e756f7075eeb2bceaf"
+    },
+    "measurement_receipt_hash": "sha256:ec1101c54569cbefbf94b0f486bbf5bd92c7291208a54f866728327959912e06",
+    "measurements": [
+      "sft-eng-simulation-001-external-engineering-record: predicted engineering:model-input-assumption-output-carrier__declared-model-to-computed-result-relation__equations-discretization-inputs-assumptions-errors-and-comparison-held__model-and-resolution-bounded; observed engineering:model-input-assumption-output-carrier__declared-model-to-computed-result-relation__equations-discretization-inputs-assumptions-errors-and-comparison-held__model-and-resolution-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:7d9f96a900ceafc57bf64f1977fe3fb3598405777b923012930d0f9b6f4c0ebb",
+      "custodian_id": "SFT-EXP-ENG-SIMULATION-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:3922a31e369d68b5617b0519563563b03a4cca1cc96784db012572a118b002e1",
+      "prediction_seal_hash": "sha256:7e79bf4045d7444c7a8267bd071281053dbf020731654fbac54058654028ab87",
+      "registered_target_identity_hash": "sha256:6cc9bb02c7f2a06443ab69da0fcd6f1af372694e77d15bfe836910a9267554b4",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:4d6c143261bfeee46be02a67430fc3067a0f76f594aa05bbb0f56fb089a28811"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringsimulation1904"
+  }
+}

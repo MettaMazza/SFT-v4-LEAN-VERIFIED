@@ -18301,3 +18301,13 @@ import SFT.EngineeringTranslation.EngineeringPrototypeEvidence
 import SFT.EngineeringTranslation.EngineeringPrototypeExperiment
 
 import SFT.EngineeringTranslation.EngineeringPrototypeValidation
+
+import SFT.EngineeringTranslation.EngineeringSimulation
+
+import SFT.EngineeringTranslation.EngineeringSimulationGrammar
+
+import SFT.EngineeringTranslation.EngineeringSimulationEvidence
+
+import SFT.EngineeringTranslation.EngineeringSimulationExperiment
+
+import SFT.EngineeringTranslation.EngineeringSimulationValidation

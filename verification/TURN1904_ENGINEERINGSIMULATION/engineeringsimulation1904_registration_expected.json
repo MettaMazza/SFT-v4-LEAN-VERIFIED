@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-SIMULATION-001-E1",
+  "claim_id": "SFT-ENG-SIMULATION-001",
+  "frozen_relation": "model-input-assumption-output-carrier__model-and-resolution-bounded__declared-model-to-computed-result-relation__equations-discretization-inputs-assumptions-errors-and-comparison-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-SIMULATION-001.json",
+  "source_snapshot_hash": "sha256:b10c8f0e9e79db53049288ad96c4b269264a6d790712276cf845d47ca5477fe1",
+  "target_ids": [
+    "sft-eng-simulation-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-simulation-001-external-engineering-record",
+      "NASA-SE-APPENDIX-001",
+      "https://www.nasa.gov/reference/system-engineering-handbook-appendix/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-SIMULATION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:model-input-assumption-output-carrier__declared-model-to-computed-result-relation__equations-discretization-inputs-assumptions-errors-and-comparison-held__model-and-resolution-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:model-input-assumption-output-carrier__declared-model-to-computed-result-relation__equations-discretization-inputs-assumptions-errors-and-comparison-held__model-and-resolution-bounded",
+  "falsification_condition": "Reject if simulated output is relabelled measured performance.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

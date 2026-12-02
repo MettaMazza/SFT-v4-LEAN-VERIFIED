@@ -18111,3 +18111,13 @@ import SFT.EngineeringTranslation.EngineeringTraceabilityEvidence
 import SFT.EngineeringTranslation.EngineeringTraceabilityExperiment
 
 import SFT.EngineeringTranslation.EngineeringTraceabilityValidation
+
+import SFT.EngineeringTranslation.EngineeringReproducibility
+
+import SFT.EngineeringTranslation.EngineeringReproducibilityGrammar
+
+import SFT.EngineeringTranslation.EngineeringReproducibilityEvidence
+
+import SFT.EngineeringTranslation.EngineeringReproducibilityExperiment
+
+import SFT.EngineeringTranslation.EngineeringReproducibilityValidation

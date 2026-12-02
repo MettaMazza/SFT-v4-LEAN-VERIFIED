@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-INDEPENDENT-CHECK-001-E1",
+  "claim_id": "SFT-ENG-INDEPENDENT-CHECK-001",
+  "frozen_relation": "claim-first-implementation-second-implementation-carrier__independence-criterion-bounded__independent-reconstruction-comparison__specifications-codepaths-results-disagreements-and-provenance-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-INDEPENDENT-CHECK-001.json",
+  "source_snapshot_hash": "sha256:def6c9cf86d0ce2dd118bc3961feff5c456fd5b897ca9e0297e16ffdb56df08d",
+  "target_ids": [
+    "sft-eng-independent-check-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-independent-check-001-external-engineering-record",
+      "NASA-SE-APPENDIX-001",
+      "https://www.nasa.gov/reference/system-engineering-handbook-appendix/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-INDEPENDENT-CHECK-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:claim-first-implementation-second-implementation-carrier__independent-reconstruction-comparison__specifications-codepaths-results-disagreements-and-provenance-held__independence-criterion-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:claim-first-implementation-second-implementation-carrier__independent-reconstruction-comparison__specifications-codepaths-results-disagreements-and-provenance-held__independence-criterion-bounded",
+  "falsification_condition": "Reject if the checker imports the first implementation\u2019s survivor or output.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

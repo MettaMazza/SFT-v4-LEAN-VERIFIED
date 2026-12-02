@@ -18121,3 +18121,13 @@ import SFT.EngineeringTranslation.EngineeringReproducibilityEvidence
 import SFT.EngineeringTranslation.EngineeringReproducibilityExperiment
 
 import SFT.EngineeringTranslation.EngineeringReproducibilityValidation
+
+import SFT.EngineeringTranslation.EngineeringIndependentCheck
+
+import SFT.EngineeringTranslation.EngineeringIndependentCheckGrammar
+
+import SFT.EngineeringTranslation.EngineeringIndependentCheckEvidence
+
+import SFT.EngineeringTranslation.EngineeringIndependentCheckExperiment
+
+import SFT.EngineeringTranslation.EngineeringIndependentCheckValidation

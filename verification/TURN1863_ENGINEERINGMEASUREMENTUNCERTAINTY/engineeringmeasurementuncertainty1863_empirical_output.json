@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-MEASUREMENT-UNCERTAINTY-001",
+    "expected_observation_label": "engineering:result-source-variation-bound-carrier__sources-to-declared-result-region-relation__components-method-correlation-coverage-boundary-and-version-held__uncertainty-model-bounded",
+    "experiment_id": "SFT-EXP-ENG-MEASUREMENT-UNCERTAINTY-001-E1",
+    "falsification_condition": "Reject if uncertainty is omitted, tuned to force agreement or treated as proof error.",
+    "frozen_relation": "result-source-variation-bound-carrier__uncertainty-model-bounded__sources-to-declared-result-region-relation__components-method-correlation-coverage-boundary-and-version-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:result-source-variation-bound-carrier__sources-to-declared-result-region-relation__components-method-correlation-coverage-boundary-and-version-held__uncertainty-model-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-MEASUREMENT-UNCERTAINTY-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:2388398b3d30944fa424b97d4a7a550f2a4f6b441ae6a0242759f17b403f8020",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-MEASUREMENT-UNCERTAINTY-001.json",
+    "target_ids": [
+      "sft-eng-measurement-uncertainty-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-measurement-uncertainty-001-external-engineering-record",
+        "NIST-TRACEABILITY-001",
+        "https://www.nist.gov/metrology/metrological-traceability"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NIST-TRACEABILITY-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:eacbef3d5adff0151be2bc5c0d5dd87a23955b47b780fe16c4754162761c63ca",
+    "falsification_condition": "Reject if uncertainty is omitted, tuned to force agreement or treated as proof error.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:2cd2c175f588c141f660170f43868e653f66c09162fe30c47bcd8da071441c69",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:d6115a153256d70a475de39bcc22bd7e9349df0a9c43485c372220fc4fa776d4",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-MEASUREMENT-UNCERTAINTY-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:8474436dd9e91ecff20087b188f8c2d1cee855d2a6c34e6c245cc412f6db9d10",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:67f1205930ac1c88dca5ff3a9af4db5c3b258c0fad76c8e98a8f367824d7b35f",
+      "prediction_seal_hash": "sha256:807b593504329b3de4fab8d398be52f4f730440c0c0015d574fa495ce777fbbe",
+      "program_hash": "sha256:77a5e04525d76356fbf117fab0761cad274f39d5d9b7f4d32325d99ce00442b9",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:66d10ebf128c4a7c1bdeaf25d3618c1584ba097c94c186200969425202c2b49e",
+      "target_material_present": false,
+      "trace_hash": "sha256:39bafa46c71e7030ea02625595f6c573a52ca90dbe96106dd50b16642531be01"
+    },
+    "measurement_receipt_hash": "sha256:41716716a6ed62331cfa9fe3f2e583b8aa6d921a8a410aadd8581c81538ebbe1",
+    "measurements": [
+      "sft-eng-measurement-uncertainty-001-external-engineering-record: predicted engineering:result-source-variation-bound-carrier__sources-to-declared-result-region-relation__components-method-correlation-coverage-boundary-and-version-held__uncertainty-model-bounded; observed engineering:result-source-variation-bound-carrier__sources-to-declared-result-region-relation__components-method-correlation-coverage-boundary-and-version-held__uncertainty-model-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:dd5fa658eaff2db926838bad517c06d1d228de83ef74774cfb2cff7a798ff04f",
+      "custodian_id": "SFT-EXP-ENG-MEASUREMENT-UNCERTAINTY-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:eacbef3d5adff0151be2bc5c0d5dd87a23955b47b780fe16c4754162761c63ca",
+      "prediction_seal_hash": "sha256:807b593504329b3de4fab8d398be52f4f730440c0c0015d574fa495ce777fbbe",
+      "registered_target_identity_hash": "sha256:66d10ebf128c4a7c1bdeaf25d3618c1584ba097c94c186200969425202c2b49e",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:5474fb996700eab04a87fd1f73c3810f61b9cf958df36f2ae8eee3053c23c562"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringmeasurementuncertainty1863"
+  }
+}

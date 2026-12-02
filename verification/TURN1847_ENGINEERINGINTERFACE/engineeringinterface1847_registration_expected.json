@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-INTERFACE-001-E1",
+  "claim_id": "SFT-ENG-INTERFACE-001",
+  "frozen_relation": "component-pair-exchange-contract-carrier__interface-contract-bounded__typed-transfer-and-coordination-relation__endpoints-signals-units-timing-errors-and-version-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-INTERFACE-001.json",
+  "source_snapshot_hash": "sha256:e82d05fb250feb21fa4abc8f4aa798812c83adac72f2ed9238de36eb779bab09",
+  "target_ids": [
+    "sft-eng-interface-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-interface-001-external-engineering-record",
+      "NASA-SE-HANDBOOK-001",
+      "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-INTERFACE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:component-pair-exchange-contract-carrier__typed-transfer-and-coordination-relation__endpoints-signals-units-timing-errors-and-version-held__interface-contract-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:component-pair-exchange-contract-carrier__typed-transfer-and-coordination-relation__endpoints-signals-units-timing-errors-and-version-held__interface-contract-bounded",
+  "falsification_condition": "Reject if physical contact or a call name proves compatible exchange.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-RELIABILITY-001-E1",
+  "claim_id": "SFT-ENG-RELIABILITY-001",
+  "frozen_relation": "system-demand-time-population-carrier__reliability-population-bounded__required-service-over-trials-relation__units-demands-duration-failures-censoring-and-repair-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-RELIABILITY-001.json",
+  "source_snapshot_hash": "sha256:e7b00bc5536e4131f958223b60f231495cd64196bbc73437b505cb5f97449573",
+  "target_ids": [
+    "sft-eng-reliability-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-reliability-001-external-engineering-record",
+      "EPA-LIFECYCLE-001",
+      "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10071L2.TXT"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-RELIABILITY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:system-demand-time-population-carrier__required-service-over-trials-relation__units-demands-duration-failures-censoring-and-repair-held__reliability-population-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:system-demand-time-population-carrier__required-service-over-trials-relation__units-demands-duration-failures-censoring-and-repair-held__reliability-population-bounded",
+  "falsification_condition": "Reject if demonstrations omit failures, censored units or changed operating conditions.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-STABILITY-001-E1",
+  "claim_id": "SFT-ENG-STABILITY-001",
+  "frozen_relation": "system-perturbation-bound-return-carrier__stability-region-bounded__perturbed-trajectory-to-operating-region-relation__initial-state-disturbance-time-bound-overshoot-and-failure-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-STABILITY-001.json",
+  "source_snapshot_hash": "sha256:93dbe8b1980bb6de862557708508a9636b7350987b5f08faeedea8520cd2b5ef",
+  "target_ids": [
+    "sft-eng-stability-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-stability-001-external-engineering-record",
+      "NASA-SE-HANDBOOK-001",
+      "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-STABILITY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:system-perturbation-bound-return-carrier__perturbed-trajectory-to-operating-region-relation__initial-state-disturbance-time-bound-overshoot-and-failure-held__stability-region-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:system-perturbation-bound-return-carrier__perturbed-trajectory-to-operating-region-relation__initial-state-disturbance-time-bound-overshoot-and-failure-held__stability-region-bounded",
+  "falsification_condition": "Reject if one settled trace proves global or infinite-time stability.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

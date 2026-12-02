@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-ARCHITECTURE-001-E1",
+  "claim_id": "SFT-ENG-ARCHITECTURE-001",
+  "frozen_relation": "components-interfaces-allocation-carrier__architecture-scope-bounded__composition-and-dependency-relation__parts-links-responsibilities-failures-versions-and-rationale-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-ARCHITECTURE-001.json",
+  "source_snapshot_hash": "sha256:b01c5e76cb8c8cc62c3b11c20c12e6ad373bac559b5b4367b4e5a50d05456baa",
+  "target_ids": [
+    "sft-eng-architecture-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-architecture-001-external-engineering-record",
+      "NASA-SE-HANDBOOK-001",
+      "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-ARCHITECTURE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:components-interfaces-allocation-carrier__composition-and-dependency-relation__parts-links-responsibilities-failures-versions-and-rationale-held__architecture-scope-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:components-interfaces-allocation-carrier__composition-and-dependency-relation__parts-links-responsibilities-failures-versions-and-rationale-held__architecture-scope-bounded",
+  "falsification_condition": "Reject if a diagram omits dependency, failure propagation or unrepresented components.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

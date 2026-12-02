@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-MULTI-CRITERIA-001",
+    "expected_observation_label": "engineering:alternatives-criteria-decision-maker-carrier__evidence-and-value-to-decision-relation__evidence-values-priorities-conflicts-dissent-and-version-held__decision-context-bounded",
+    "experiment_id": "SFT-EXP-ENG-MULTI-CRITERIA-001-E1",
+    "falsification_condition": "Reject if the decision is presented as a uniquely forced scientific truth.",
+    "frozen_relation": "alternatives-criteria-decision-maker-carrier__decision-context-bounded__evidence-and-value-to-decision-relation__evidence-values-priorities-conflicts-dissent-and-version-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:alternatives-criteria-decision-maker-carrier__evidence-and-value-to-decision-relation__evidence-values-priorities-conflicts-dissent-and-version-held__decision-context-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-MULTI-CRITERIA-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:ed7478687eb381862561142e302d763f33303b07a41266f7177a942e1afc7a02",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-MULTI-CRITERIA-001.json",
+    "target_ids": [
+      "sft-eng-multi-criteria-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-multi-criteria-001-external-engineering-record",
+        "EPA-LIFECYCLE-001",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10071L2.TXT"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "EPA-LIFECYCLE-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:017d8a9db49853f8435ff1325a69d62975885ce816944716bb0d3f72ca2775cd",
+    "falsification_condition": "Reject if the decision is presented as a uniquely forced scientific truth.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:edcb5f54cd1eb84ec25f3bbaf34daa2085a7a5489b85e3e1a464996ebeee3fc9",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:16f3be8a2aa1c1d1b0aefe1a0dc66899e71e57c478fc2d88a0f2a07786f1e28c",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-MULTI-CRITERIA-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:c1a14eb6ea7d746541652dbd7194c985cd3054f091846279d1f08d9c92d9bcfb",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:724aca5095bc298ee235817648418ab63ad57139ced38e89ec0d2c797cc034ec",
+      "prediction_seal_hash": "sha256:ae6d47914bdc2950c2289159ff9fa0c9530050c36eb436d187890d4f3c489711",
+      "program_hash": "sha256:b2d63b12ec4c8180f3d2c27237ead4b2f994ae975241412134aeb44f3d6fef5c",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:9135bb018b762ebda9b323e1e37615698aa1c98795bbf66d18398d6b0385cdcc",
+      "target_material_present": false,
+      "trace_hash": "sha256:be517c97e838e68062ab73a3e48ac57401b940796b772131d132f217656f5e92"
+    },
+    "measurement_receipt_hash": "sha256:ee7c6bd5b18e850183968ab92611ffb74ad6c338b7679d98d6bb948d5a5b2e0f",
+    "measurements": [
+      "sft-eng-multi-criteria-001-external-engineering-record: predicted engineering:alternatives-criteria-decision-maker-carrier__evidence-and-value-to-decision-relation__evidence-values-priorities-conflicts-dissent-and-version-held__decision-context-bounded; observed engineering:alternatives-criteria-decision-maker-carrier__evidence-and-value-to-decision-relation__evidence-values-priorities-conflicts-dissent-and-version-held__decision-context-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:8d0d62c25158956a51b090f506a186b3b252209e4e24788473e984585f4bc7a1",
+      "custodian_id": "SFT-EXP-ENG-MULTI-CRITERIA-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:017d8a9db49853f8435ff1325a69d62975885ce816944716bb0d3f72ca2775cd",
+      "prediction_seal_hash": "sha256:ae6d47914bdc2950c2289159ff9fa0c9530050c36eb436d187890d4f3c489711",
+      "registered_target_identity_hash": "sha256:9135bb018b762ebda9b323e1e37615698aa1c98795bbf66d18398d6b0385cdcc",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:b6023dca4e13e857ad1ce015777ff7fa83164863451551f3398ffc36e1a74d55"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringmulticriteria1867"
+  }
+}

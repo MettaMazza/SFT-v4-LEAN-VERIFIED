@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-ROBUST-DESIGN-001-E1",
+  "claim_id": "SFT-ENG-ROBUST-DESIGN-001",
+  "frozen_relation": "design-condition-family-performance-carrier__registered-variation-bounded__condition-variation-to-performance-relation__conditions-uncertainties-failures-margins-and-boundary-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-ROBUST-DESIGN-001.json",
+  "source_snapshot_hash": "sha256:49601f1bf7498ee35b794a0b3abec6906bf870cc44c77550b0f7f2f6bf18405a",
+  "target_ids": [
+    "sft-eng-robust-design-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-robust-design-001-external-engineering-record",
+      "EPA-LIFECYCLE-001",
+      "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10071L2.TXT"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-ROBUST-DESIGN-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:design-condition-family-performance-carrier__condition-variation-to-performance-relation__conditions-uncertainties-failures-margins-and-boundary-held__registered-variation-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:design-condition-family-performance-carrier__condition-variation-to-performance-relation__conditions-uncertainties-failures-margins-and-boundary-held__registered-variation-bounded",
+  "falsification_condition": "Reject if favorable nominal operation proves robustness.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

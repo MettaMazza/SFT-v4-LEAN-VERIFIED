@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-ROBUST-DESIGN-001",
+    "expected_observation_label": "engineering:design-condition-family-performance-carrier__condition-variation-to-performance-relation__conditions-uncertainties-failures-margins-and-boundary-held__registered-variation-bounded",
+    "experiment_id": "SFT-EXP-ENG-ROBUST-DESIGN-001-E1",
+    "falsification_condition": "Reject if favorable nominal operation proves robustness.",
+    "frozen_relation": "design-condition-family-performance-carrier__registered-variation-bounded__condition-variation-to-performance-relation__conditions-uncertainties-failures-margins-and-boundary-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:design-condition-family-performance-carrier__condition-variation-to-performance-relation__conditions-uncertainties-failures-margins-and-boundary-held__registered-variation-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-ROBUST-DESIGN-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:49601f1bf7498ee35b794a0b3abec6906bf870cc44c77550b0f7f2f6bf18405a",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-ROBUST-DESIGN-001.json",
+    "target_ids": [
+      "sft-eng-robust-design-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-robust-design-001-external-engineering-record",
+        "EPA-LIFECYCLE-001",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10071L2.TXT"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "EPA-LIFECYCLE-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:874fdd9c3ca63c4500e524d048cd9606604249ef1f1ba685c84789767d5a6e51",
+    "falsification_condition": "Reject if favorable nominal operation proves robustness.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:b4968058b4d558a4d72d7963e7a602619a92dc34a7935586b0d183bb891d215d",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:e04ea543e00be87d2bb8a6595de74d792d6603852a8ac31ba74d3356ed45eaed",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-ROBUST-DESIGN-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:bc97cd1e5d5c971506fcbac9d527c1f3189c2d06617e9a1b14fc8e0797ee95d9",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:45f7ab414eafb6d656e8625fd5959a4b826844f9ee2736abdfd1413876292f47",
+      "prediction_seal_hash": "sha256:e6c7abf7b8021c7463962b70d032a4c2cc4173286157d82b1a8d65ee17a3bdf9",
+      "program_hash": "sha256:27de9eedc78c8d0f04a20b0f286451a244eb503988b3a9dd154af70ecae9bd6b",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:433a788df56a2687dfdc998a59b072edbc11acad26d6180bf8495ab2ba11a025",
+      "target_material_present": false,
+      "trace_hash": "sha256:00d26dd9b5eb8bdef6c8d09c586cdd13fcef58cf0d80d652a78a84390b221982"
+    },
+    "measurement_receipt_hash": "sha256:915104468f5b0dd1d6079702a31cdb4d32cbad305275db40fb0b14b21a538d4d",
+    "measurements": [
+      "sft-eng-robust-design-001-external-engineering-record: predicted engineering:design-condition-family-performance-carrier__condition-variation-to-performance-relation__conditions-uncertainties-failures-margins-and-boundary-held__registered-variation-bounded; observed engineering:design-condition-family-performance-carrier__condition-variation-to-performance-relation__conditions-uncertainties-failures-margins-and-boundary-held__registered-variation-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:1b11b720d817e95d95416858c3dfc12a1aad9c61bccf4bf36d153c45b07ee43e",
+      "custodian_id": "SFT-EXP-ENG-ROBUST-DESIGN-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:874fdd9c3ca63c4500e524d048cd9606604249ef1f1ba685c84789767d5a6e51",
+      "prediction_seal_hash": "sha256:e6c7abf7b8021c7463962b70d032a4c2cc4173286157d82b1a8d65ee17a3bdf9",
+      "registered_target_identity_hash": "sha256:433a788df56a2687dfdc998a59b072edbc11acad26d6180bf8495ab2ba11a025",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:065f904dc90082f7d674750ee5d647da2c770057ab6123c835387b24074bd34c"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringrobustdesign1868"
+  }
+}

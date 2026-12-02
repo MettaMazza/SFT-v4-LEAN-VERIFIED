@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-ACCEPTANCE-TEST-001",
+    "expected_observation_label": "engineering:requirement-test-result-decision-carrier__registered-criterion-to-result-relation__requirement-method-threshold-uncertainty-result-and-decision-held__acceptance-test-bounded",
+    "experiment_id": "SFT-EXP-ENG-ACCEPTANCE-TEST-001-E1",
+    "falsification_condition": "Reject if target identity, threshold or scoring rule changes after the result opens.",
+    "frozen_relation": "requirement-test-result-decision-carrier__acceptance-test-bounded__registered-criterion-to-result-relation__requirement-method-threshold-uncertainty-result-and-decision-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:requirement-test-result-decision-carrier__registered-criterion-to-result-relation__requirement-method-threshold-uncertainty-result-and-decision-held__acceptance-test-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-ACCEPTANCE-TEST-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:a2185f89a113d68622040387aa1afb58682ee9e596da0239a6585c4ed8b34426",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-ACCEPTANCE-TEST-001.json",
+    "target_ids": [
+      "sft-eng-acceptance-test-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-acceptance-test-001-external-engineering-record",
+        "NIST-TRACEABILITY-001",
+        "https://www.nist.gov/metrology/metrological-traceability"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NIST-TRACEABILITY-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:fb6a6c76be7747f8d1067e369c135ff5b05788675f931759f702d2d6688e88f4",
+    "falsification_condition": "Reject if target identity, threshold or scoring rule changes after the result opens.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:81367c6aec6f819bd23e37e4541c1f2efa60a7da38cd14c946d4a700af3cff50",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:60bdcc49a6acdbc7ca2633bb75e154733f3162fbd5924061fb8f8e713b6bf40b",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-ACCEPTANCE-TEST-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:32addc5378426f7236d284503118e8ad81f0c4df3df73cdb1c2bc9debeead1f1",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:10bd75ef544333cd149c45d0caaf97d8fd5ac100bb2e059950a5cca5455ce732",
+      "prediction_seal_hash": "sha256:41da19c45c83463207f6c07c095c4c41b36a7db5929c8058d5a768deec369979",
+      "program_hash": "sha256:e1f968079b5c8c250c8ea59a8bc6f99196b60319709e7d4e3148d6049a299b92",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:640c5ac3ed311c103dbc3e7174808fcd27cbe17cd959e21340e5a053743a077c",
+      "target_material_present": false,
+      "trace_hash": "sha256:79e3f13d8d747953e6b6b0c5a2b300d9294487f24cf3d96236f462fdf5646473"
+    },
+    "measurement_receipt_hash": "sha256:88e9176ec1d55d6764e78ba7332878d80cd306c30352f114a9e4cd51be60eb82",
+    "measurements": [
+      "sft-eng-acceptance-test-001-external-engineering-record: predicted engineering:requirement-test-result-decision-carrier__registered-criterion-to-result-relation__requirement-method-threshold-uncertainty-result-and-decision-held__acceptance-test-bounded; observed engineering:requirement-test-result-decision-carrier__registered-criterion-to-result-relation__requirement-method-threshold-uncertainty-result-and-decision-held__acceptance-test-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:3ef700fdfa32c34a6d44562e7dbb34bb278ace049da6e746ad7a9a798c8eacb8",
+      "custodian_id": "SFT-EXP-ENG-ACCEPTANCE-TEST-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:fb6a6c76be7747f8d1067e369c135ff5b05788675f931759f702d2d6688e88f4",
+      "prediction_seal_hash": "sha256:41da19c45c83463207f6c07c095c4c41b36a7db5929c8058d5a768deec369979",
+      "registered_target_identity_hash": "sha256:640c5ac3ed311c103dbc3e7174808fcd27cbe17cd959e21340e5a053743a077c",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:a4b5ab4dd689e59537d0cde372c7bd61b18c73684918b55fb2df4bc29c2cdcf4"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringacceptancetest1862"
+  }
+}

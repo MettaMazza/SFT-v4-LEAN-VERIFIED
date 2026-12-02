@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-SYSTEM-001-E1",
+  "claim_id": "SFT-ENG-SYSTEM-001",
+  "frozen_relation": "parts-relations-boundary-purpose-carrier__system-purpose-bounded__joint-operation-relation__parts-environment-state-resources-users-and-failures-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-SYSTEM-001.json",
+  "source_snapshot_hash": "sha256:5c3409487643a4d0684b2f3d83233bbf978f649683d13bb17c72e12bb068d03d",
+  "target_ids": [
+    "sft-eng-system-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-system-001-external-engineering-record",
+      "NASA-SE-HANDBOOK-001",
+      "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-SYSTEM-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:parts-relations-boundary-purpose-carrier__joint-operation-relation__parts-environment-state-resources-users-and-failures-held__system-purpose-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:parts-relations-boundary-purpose-carrier__joint-operation-relation__parts-environment-state-resources-users-and-failures-held__system-purpose-bounded",
+  "falsification_condition": "Reject if system-level success is inferred from isolated component success.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

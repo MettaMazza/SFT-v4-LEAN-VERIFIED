@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-AVAILABILITY-001",
+    "expected_observation_label": "engineering:system-service-time-state-carrier__serviceable-time-relation__uptime-downtime-cause-maintenance-demand-and-window-held__availability-window-bounded",
+    "experiment_id": "SFT-EXP-ENG-AVAILABILITY-001-E1",
+    "falsification_condition": "Reject if scheduled observation or missing monitoring becomes uptime.",
+    "frozen_relation": "system-service-time-state-carrier__availability-window-bounded__serviceable-time-relation__uptime-downtime-cause-maintenance-demand-and-window-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:system-service-time-state-carrier__serviceable-time-relation__uptime-downtime-cause-maintenance-demand-and-window-held__availability-window-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-AVAILABILITY-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:b959cb5f9f3ce6ce3146841b01198c67ea632f3cc92e3fb74195b34dfd98f4c6",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-AVAILABILITY-001.json",
+    "target_ids": [
+      "sft-eng-availability-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-availability-001-external-engineering-record",
+        "EPA-LIFECYCLE-001",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10071L2.TXT"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "EPA-LIFECYCLE-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:a94f093f426ad408c061a126a374ed1fc9ee6a3c08787469336558b188a46520",
+    "falsification_condition": "Reject if scheduled observation or missing monitoring becomes uptime.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:df82c09b9948eac32d681e9608e25b09e4504bab296ba58bbf055bc5edc02f24",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:516d25ce14cd014461496a335663638266038f29f4513808abd266e6b331d5cd",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-AVAILABILITY-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:1d235b6134bcabcccfca57d8402eb4a4a325a661d6d32f4482b9536ceb4ca1b4",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:5dcc4a58232a5222f102bf6b3e0fd51c0fc4eadca4a27477ac81dd987b1d9568",
+      "prediction_seal_hash": "sha256:3cccf2be71303b1d5d7859c462118da40d3afdf3e3038ffd0fa7e3e2392aeb31",
+      "program_hash": "sha256:3ff09f8d7c2a529aeeeba4778f57a78f3b030522e68dfc81292f15a3ce4a95a7",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:ec833bddb3580600a9d5dd7f8a53054a84078569ffd8dd6157b241f13541b137",
+      "target_material_present": false,
+      "trace_hash": "sha256:d0b2e38126467649b171e7430591e455b0338675f652a1f2bc281ccb8d909a72"
+    },
+    "measurement_receipt_hash": "sha256:40310880aef0414fc81afe19970912272b1963d28c1c3f12723bfe972e34a55b",
+    "measurements": [
+      "sft-eng-availability-001-external-engineering-record: predicted engineering:system-service-time-state-carrier__serviceable-time-relation__uptime-downtime-cause-maintenance-demand-and-window-held__availability-window-bounded; observed engineering:system-service-time-state-carrier__serviceable-time-relation__uptime-downtime-cause-maintenance-demand-and-window-held__availability-window-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:45a2c0d2248c58f1addb7e57cc93d2a921466ab019a5a8e5a5c11ccc9634e038",
+      "custodian_id": "SFT-EXP-ENG-AVAILABILITY-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:a94f093f426ad408c061a126a374ed1fc9ee6a3c08787469336558b188a46520",
+      "prediction_seal_hash": "sha256:3cccf2be71303b1d5d7859c462118da40d3afdf3e3038ffd0fa7e3e2392aeb31",
+      "registered_target_identity_hash": "sha256:ec833bddb3580600a9d5dd7f8a53054a84078569ffd8dd6157b241f13541b137",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:cbb11ea11244fa881a860747c83c49d9e0f66f55181aa844fb39694edae32791"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringavailability1856"
+  }
+}

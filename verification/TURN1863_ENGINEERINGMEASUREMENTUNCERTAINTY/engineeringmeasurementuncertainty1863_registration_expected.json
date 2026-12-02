@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-MEASUREMENT-UNCERTAINTY-001-E1",
+  "claim_id": "SFT-ENG-MEASUREMENT-UNCERTAINTY-001",
+  "frozen_relation": "result-source-variation-bound-carrier__uncertainty-model-bounded__sources-to-declared-result-region-relation__components-method-correlation-coverage-boundary-and-version-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-MEASUREMENT-UNCERTAINTY-001.json",
+  "source_snapshot_hash": "sha256:2388398b3d30944fa424b97d4a7a550f2a4f6b441ae6a0242759f17b403f8020",
+  "target_ids": [
+    "sft-eng-measurement-uncertainty-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-measurement-uncertainty-001-external-engineering-record",
+      "NIST-TRACEABILITY-001",
+      "https://www.nist.gov/metrology/metrological-traceability"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-MEASUREMENT-UNCERTAINTY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:result-source-variation-bound-carrier__sources-to-declared-result-region-relation__components-method-correlation-coverage-boundary-and-version-held__uncertainty-model-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:result-source-variation-bound-carrier__sources-to-declared-result-region-relation__components-method-correlation-coverage-boundary-and-version-held__uncertainty-model-bounded",
+  "falsification_condition": "Reject if uncertainty is omitted, tuned to force agreement or treated as proof error.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

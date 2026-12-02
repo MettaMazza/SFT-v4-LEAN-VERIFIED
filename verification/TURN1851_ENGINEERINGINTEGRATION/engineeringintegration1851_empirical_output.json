@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-INTEGRATION-001",
+    "expected_observation_label": "engineering:components-build-sequence-system-carrier__assembly-to-joint-behaviour-relation__versions-order-interfaces-tests-failures-and-rollbacks-held__integration-build-bounded",
+    "experiment_id": "SFT-EXP-ENG-INTEGRATION-001-E1",
+    "falsification_condition": "Reject if a final demonstration erases failed intermediate integrations.",
+    "frozen_relation": "components-build-sequence-system-carrier__integration-build-bounded__assembly-to-joint-behaviour-relation__versions-order-interfaces-tests-failures-and-rollbacks-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:components-build-sequence-system-carrier__assembly-to-joint-behaviour-relation__versions-order-interfaces-tests-failures-and-rollbacks-held__integration-build-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-INTEGRATION-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:ac6ecce27709bf65e523cd42f7746ea4a2317a518557a19b01d3125137518d0b",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-INTEGRATION-001.json",
+    "target_ids": [
+      "sft-eng-integration-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-integration-001-external-engineering-record",
+        "NASA-SE-HANDBOOK-001",
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NASA-SE-HANDBOOK-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:e39cc342975e50238b9350977207ffbbfc74fa22bf08c2f05f9f422b37705b51",
+    "falsification_condition": "Reject if a final demonstration erases failed intermediate integrations.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:f9160e7b4c15e9787edf082a7959dd44b25b7c4bdd3422336625d21486613b79",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:141c5022ef10f78a40b56975eca35bf46a7efef151fe31cb58c4f64b0f6f4df3",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-INTEGRATION-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:966fc14448a5d40c15612bb452cf66dc62c6c57bf6028b1970a10ce4349ddac7",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:e9dfb6b40d3a6787d2d05f9edf657759b81e256e6178d75b0138624643b076c3",
+      "prediction_seal_hash": "sha256:509b797954b9b320abc04246bb1c1b94c71f0a2746a715d33729524720b96a43",
+      "program_hash": "sha256:ac6de74e513238705793da2168cc16f94ba7826c153d8a16768e1ea112c7964a",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:b7b65110dec99ff41c13e2e92c7607d540d2069718a8704b9c89e764a1d80d61",
+      "target_material_present": false,
+      "trace_hash": "sha256:86331957deaa08fa8771c09561358a52636f7bd749b06a8765581b7fb599ae5f"
+    },
+    "measurement_receipt_hash": "sha256:7b23e48f7a0de34f067a9b5b24504aea2ff724c1a3c12276fda79b119cdbf2e7",
+    "measurements": [
+      "sft-eng-integration-001-external-engineering-record: predicted engineering:components-build-sequence-system-carrier__assembly-to-joint-behaviour-relation__versions-order-interfaces-tests-failures-and-rollbacks-held__integration-build-bounded; observed engineering:components-build-sequence-system-carrier__assembly-to-joint-behaviour-relation__versions-order-interfaces-tests-failures-and-rollbacks-held__integration-build-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:8b5a0fc535a34e7b913c1ef9a706a9838619cf2516485da2d43303ede22f2a86",
+      "custodian_id": "SFT-EXP-ENG-INTEGRATION-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:e39cc342975e50238b9350977207ffbbfc74fa22bf08c2f05f9f422b37705b51",
+      "prediction_seal_hash": "sha256:509b797954b9b320abc04246bb1c1b94c71f0a2746a715d33729524720b96a43",
+      "registered_target_identity_hash": "sha256:b7b65110dec99ff41c13e2e92c7607d540d2069718a8704b9c89e764a1d80d61",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:48cb94b2a18746ff4c31055ea98a30771dd5109a97d347f7ebefd0960e4d5926"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringintegration1851"
+  }
+}

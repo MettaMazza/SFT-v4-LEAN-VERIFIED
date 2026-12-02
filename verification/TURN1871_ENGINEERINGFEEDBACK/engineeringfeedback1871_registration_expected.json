@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-FEEDBACK-001-E1",
+  "claim_id": "SFT-ENG-FEEDBACK-001",
+  "frozen_relation": "plant-sensor-controller-actuator-carrier__loop-configuration-bounded__output-record-to-next-action-relation__components-delays-gains-bounds-noise-and-failures-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-FEEDBACK-001.json",
+  "source_snapshot_hash": "sha256:66ff74ce66dbe329e0fd10a455d214e541a85bdafe5ac1a93428d220773d9f02",
+  "target_ids": [
+    "sft-eng-feedback-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-feedback-001-external-engineering-record",
+      "NASA-SE-HANDBOOK-001",
+      "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-FEEDBACK-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:plant-sensor-controller-actuator-carrier__output-record-to-next-action-relation__components-delays-gains-bounds-noise-and-failures-held__loop-configuration-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:plant-sensor-controller-actuator-carrier__output-record-to-next-action-relation__components-delays-gains-bounds-noise-and-failures-held__loop-configuration-bounded",
+  "falsification_condition": "Reject if correlation or repeated adjustment proves closed-loop feedback.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

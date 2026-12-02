@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-ALTERNATIVE-001-E1",
+  "claim_id": "SFT-ENG-ALTERNATIVE-001",
+  "frozen_relation": "requirement-generated-design-carrier__alternative-grammar-bounded__design-to-evaluation-relation__generator-assumptions-resources-results-failures-and-rejection-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-ALTERNATIVE-001.json",
+  "source_snapshot_hash": "sha256:55d2e0ddf29b047580d568b82e7b888fccbb892a5eef1b04d6362ecf83b0c2bf",
+  "target_ids": [
+    "sft-eng-alternative-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-alternative-001-external-engineering-record",
+      "EPA-LIFECYCLE-001",
+      "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10071L2.TXT"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-ALTERNATIVE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:requirement-generated-design-carrier__design-to-evaluation-relation__generator-assumptions-resources-results-failures-and-rejection-held__alternative-grammar-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:requirement-generated-design-carrier__design-to-evaluation-relation__generator-assumptions-resources-results-failures-and-rejection-held__alternative-grammar-bounded",
+  "falsification_condition": "Reject if only the preferred design is generated or alternatives are invented after outcome.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

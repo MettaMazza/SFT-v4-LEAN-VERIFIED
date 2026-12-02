@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-STABILITY-001",
+    "expected_observation_label": "engineering:system-perturbation-bound-return-carrier__perturbed-trajectory-to-operating-region-relation__initial-state-disturbance-time-bound-overshoot-and-failure-held__stability-region-bounded",
+    "experiment_id": "SFT-EXP-ENG-STABILITY-001-E1",
+    "falsification_condition": "Reject if one settled trace proves global or infinite-time stability.",
+    "frozen_relation": "system-perturbation-bound-return-carrier__stability-region-bounded__perturbed-trajectory-to-operating-region-relation__initial-state-disturbance-time-bound-overshoot-and-failure-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:system-perturbation-bound-return-carrier__perturbed-trajectory-to-operating-region-relation__initial-state-disturbance-time-bound-overshoot-and-failure-held__stability-region-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-STABILITY-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:93dbe8b1980bb6de862557708508a9636b7350987b5f08faeedea8520cd2b5ef",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-STABILITY-001.json",
+    "target_ids": [
+      "sft-eng-stability-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-stability-001-external-engineering-record",
+        "NASA-SE-HANDBOOK-001",
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NASA-SE-HANDBOOK-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:511de1824d5845edf4b59c251c7464bbdbcee849954fce687e7dd899187e0b73",
+    "falsification_condition": "Reject if one settled trace proves global or infinite-time stability.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:0671aecb8b446aa8af0d5589a5b68a64a2dde47fa11fb45690c473765bbee6cd",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:b83f29faafa506117856a8c80ca341f4e178c98cd7b99ea1227e53ffcb8235fc",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-STABILITY-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:274aa82e14d2a83c853e353c16cbda8ad8691a85e9ba5cf85509b1147c1798b0",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:3514e8e9107fa00939fdaef77a4c4d26ab551f1f9f8213f4acf90c21050b0540",
+      "prediction_seal_hash": "sha256:178cc771dabf7ea6f8d6f8928b42c6350bae778331c184e3c9cc65c229ccdc1b",
+      "program_hash": "sha256:42fddd8633830c209f84179432a4c671af596a7240b80b2d90ccd51900190011",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:32dfb52b5a4a658f10cf724ebbf616319460d7a743647f15208e66f68d17a84d",
+      "target_material_present": false,
+      "trace_hash": "sha256:8fd356aeb9915f31d99e5f8e83e08914ad0762f97617788a17d8ca48180ea10e"
+    },
+    "measurement_receipt_hash": "sha256:90551bc78a05b9bd49e831c56f2ff5fe3ae8ec874b7cc2268bf3f209ae79eb7b",
+    "measurements": [
+      "sft-eng-stability-001-external-engineering-record: predicted engineering:system-perturbation-bound-return-carrier__perturbed-trajectory-to-operating-region-relation__initial-state-disturbance-time-bound-overshoot-and-failure-held__stability-region-bounded; observed engineering:system-perturbation-bound-return-carrier__perturbed-trajectory-to-operating-region-relation__initial-state-disturbance-time-bound-overshoot-and-failure-held__stability-region-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:690b0b075e126eec625cb244f36c60b4c3db7d8250e082a3b228772c60d0ccc6",
+      "custodian_id": "SFT-EXP-ENG-STABILITY-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:511de1824d5845edf4b59c251c7464bbdbcee849954fce687e7dd899187e0b73",
+      "prediction_seal_hash": "sha256:178cc771dabf7ea6f8d6f8928b42c6350bae778331c184e3c9cc65c229ccdc1b",
+      "registered_target_identity_hash": "sha256:32dfb52b5a4a658f10cf724ebbf616319460d7a743647f15208e66f68d17a84d",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:925d68fbb1938a432e600f5ad2882796c34c15d6432b1c4d59354fa9674763e6"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringstability1872"
+  }
+}

@@ -17731,3 +17731,283 @@ import SFT.EngineeringTranslation.EngineeringComponentEvidence
 import SFT.EngineeringTranslation.EngineeringComponentExperiment
 
 import SFT.EngineeringTranslation.EngineeringComponentValidation
+
+import SFT.EngineeringTranslation.EngineeringInterface
+
+import SFT.EngineeringTranslation.EngineeringInterfaceGrammar
+
+import SFT.EngineeringTranslation.EngineeringInterfaceEvidence
+
+import SFT.EngineeringTranslation.EngineeringInterfaceExperiment
+
+import SFT.EngineeringTranslation.EngineeringInterfaceValidation
+
+import SFT.EngineeringTranslation.EngineeringArchitecture
+
+import SFT.EngineeringTranslation.EngineeringArchitectureGrammar
+
+import SFT.EngineeringTranslation.EngineeringArchitectureEvidence
+
+import SFT.EngineeringTranslation.EngineeringArchitectureExperiment
+
+import SFT.EngineeringTranslation.EngineeringArchitectureValidation
+
+import SFT.EngineeringTranslation.EngineeringSystem
+
+import SFT.EngineeringTranslation.EngineeringSystemGrammar
+
+import SFT.EngineeringTranslation.EngineeringSystemEvidence
+
+import SFT.EngineeringTranslation.EngineeringSystemExperiment
+
+import SFT.EngineeringTranslation.EngineeringSystemValidation
+
+import SFT.EngineeringTranslation.EngineeringModularity
+
+import SFT.EngineeringTranslation.EngineeringModularityGrammar
+
+import SFT.EngineeringTranslation.EngineeringModularityEvidence
+
+import SFT.EngineeringTranslation.EngineeringModularityExperiment
+
+import SFT.EngineeringTranslation.EngineeringModularityValidation
+
+import SFT.EngineeringTranslation.EngineeringIntegration
+
+import SFT.EngineeringTranslation.EngineeringIntegrationGrammar
+
+import SFT.EngineeringTranslation.EngineeringIntegrationEvidence
+
+import SFT.EngineeringTranslation.EngineeringIntegrationExperiment
+
+import SFT.EngineeringTranslation.EngineeringIntegrationValidation
+
+import SFT.EngineeringTranslation.EngineeringResource
+
+import SFT.EngineeringTranslation.EngineeringResourceGrammar
+
+import SFT.EngineeringTranslation.EngineeringResourceEvidence
+
+import SFT.EngineeringTranslation.EngineeringResourceExperiment
+
+import SFT.EngineeringTranslation.EngineeringResourceValidation
+
+import SFT.EngineeringTranslation.EngineeringCapacity
+
+import SFT.EngineeringTranslation.EngineeringCapacityGrammar
+
+import SFT.EngineeringTranslation.EngineeringCapacityEvidence
+
+import SFT.EngineeringTranslation.EngineeringCapacityExperiment
+
+import SFT.EngineeringTranslation.EngineeringCapacityValidation
+
+import SFT.EngineeringTranslation.EngineeringEfficiency
+
+import SFT.EngineeringTranslation.EngineeringEfficiencyGrammar
+
+import SFT.EngineeringTranslation.EngineeringEfficiencyEvidence
+
+import SFT.EngineeringTranslation.EngineeringEfficiencyExperiment
+
+import SFT.EngineeringTranslation.EngineeringEfficiencyValidation
+
+import SFT.EngineeringTranslation.EngineeringReliability
+
+import SFT.EngineeringTranslation.EngineeringReliabilityGrammar
+
+import SFT.EngineeringTranslation.EngineeringReliabilityEvidence
+
+import SFT.EngineeringTranslation.EngineeringReliabilityExperiment
+
+import SFT.EngineeringTranslation.EngineeringReliabilityValidation
+
+import SFT.EngineeringTranslation.EngineeringAvailability
+
+import SFT.EngineeringTranslation.EngineeringAvailabilityGrammar
+
+import SFT.EngineeringTranslation.EngineeringAvailabilityEvidence
+
+import SFT.EngineeringTranslation.EngineeringAvailabilityExperiment
+
+import SFT.EngineeringTranslation.EngineeringAvailabilityValidation
+
+import SFT.EngineeringTranslation.EngineeringFailureMode
+
+import SFT.EngineeringTranslation.EngineeringFailureModeGrammar
+
+import SFT.EngineeringTranslation.EngineeringFailureModeEvidence
+
+import SFT.EngineeringTranslation.EngineeringFailureModeExperiment
+
+import SFT.EngineeringTranslation.EngineeringFailureModeValidation
+
+import SFT.EngineeringTranslation.EngineeringMeasurement
+
+import SFT.EngineeringTranslation.EngineeringMeasurementGrammar
+
+import SFT.EngineeringTranslation.EngineeringMeasurementEvidence
+
+import SFT.EngineeringTranslation.EngineeringMeasurementExperiment
+
+import SFT.EngineeringTranslation.EngineeringMeasurementValidation
+
+import SFT.EngineeringTranslation.EngineeringCalibration
+
+import SFT.EngineeringTranslation.EngineeringCalibrationGrammar
+
+import SFT.EngineeringTranslation.EngineeringCalibrationEvidence
+
+import SFT.EngineeringTranslation.EngineeringCalibrationExperiment
+
+import SFT.EngineeringTranslation.EngineeringCalibrationValidation
+
+import SFT.EngineeringTranslation.EngineeringTolerance
+
+import SFT.EngineeringTranslation.EngineeringToleranceGrammar
+
+import SFT.EngineeringTranslation.EngineeringToleranceEvidence
+
+import SFT.EngineeringTranslation.EngineeringToleranceExperiment
+
+import SFT.EngineeringTranslation.EngineeringToleranceValidation
+
+import SFT.EngineeringTranslation.EngineeringTest
+
+import SFT.EngineeringTranslation.EngineeringTestGrammar
+
+import SFT.EngineeringTranslation.EngineeringTestEvidence
+
+import SFT.EngineeringTranslation.EngineeringTestExperiment
+
+import SFT.EngineeringTranslation.EngineeringTestValidation
+
+import SFT.EngineeringTranslation.EngineeringAcceptanceTest
+
+import SFT.EngineeringTranslation.EngineeringAcceptanceTestGrammar
+
+import SFT.EngineeringTranslation.EngineeringAcceptanceTestEvidence
+
+import SFT.EngineeringTranslation.EngineeringAcceptanceTestExperiment
+
+import SFT.EngineeringTranslation.EngineeringAcceptanceTestValidation
+
+import SFT.EngineeringTranslation.EngineeringMeasurementUncertainty
+
+import SFT.EngineeringTranslation.EngineeringMeasurementUncertaintyGrammar
+
+import SFT.EngineeringTranslation.EngineeringMeasurementUncertaintyEvidence
+
+import SFT.EngineeringTranslation.EngineeringMeasurementUncertaintyExperiment
+
+import SFT.EngineeringTranslation.EngineeringMeasurementUncertaintyValidation
+
+import SFT.EngineeringTranslation.EngineeringAlternative
+
+import SFT.EngineeringTranslation.EngineeringAlternativeGrammar
+
+import SFT.EngineeringTranslation.EngineeringAlternativeEvidence
+
+import SFT.EngineeringTranslation.EngineeringAlternativeExperiment
+
+import SFT.EngineeringTranslation.EngineeringAlternativeValidation
+
+import SFT.EngineeringTranslation.EngineeringTradeoff
+
+import SFT.EngineeringTranslation.EngineeringTradeoffGrammar
+
+import SFT.EngineeringTranslation.EngineeringTradeoffEvidence
+
+import SFT.EngineeringTranslation.EngineeringTradeoffExperiment
+
+import SFT.EngineeringTranslation.EngineeringTradeoffValidation
+
+import SFT.EngineeringTranslation.EngineeringOptimization
+
+import SFT.EngineeringTranslation.EngineeringOptimizationGrammar
+
+import SFT.EngineeringTranslation.EngineeringOptimizationEvidence
+
+import SFT.EngineeringTranslation.EngineeringOptimizationExperiment
+
+import SFT.EngineeringTranslation.EngineeringOptimizationValidation
+
+import SFT.EngineeringTranslation.EngineeringMultiCriteria
+
+import SFT.EngineeringTranslation.EngineeringMultiCriteriaGrammar
+
+import SFT.EngineeringTranslation.EngineeringMultiCriteriaEvidence
+
+import SFT.EngineeringTranslation.EngineeringMultiCriteriaExperiment
+
+import SFT.EngineeringTranslation.EngineeringMultiCriteriaValidation
+
+import SFT.EngineeringTranslation.EngineeringRobustDesign
+
+import SFT.EngineeringTranslation.EngineeringRobustDesignGrammar
+
+import SFT.EngineeringTranslation.EngineeringRobustDesignEvidence
+
+import SFT.EngineeringTranslation.EngineeringRobustDesignExperiment
+
+import SFT.EngineeringTranslation.EngineeringRobustDesignValidation
+
+import SFT.EngineeringTranslation.EngineeringDesignFreeze
+
+import SFT.EngineeringTranslation.EngineeringDesignFreezeGrammar
+
+import SFT.EngineeringTranslation.EngineeringDesignFreezeEvidence
+
+import SFT.EngineeringTranslation.EngineeringDesignFreezeExperiment
+
+import SFT.EngineeringTranslation.EngineeringDesignFreezeValidation
+
+import SFT.EngineeringTranslation.EngineeringControl
+
+import SFT.EngineeringTranslation.EngineeringControlGrammar
+
+import SFT.EngineeringTranslation.EngineeringControlEvidence
+
+import SFT.EngineeringTranslation.EngineeringControlExperiment
+
+import SFT.EngineeringTranslation.EngineeringControlValidation
+
+import SFT.EngineeringTranslation.EngineeringFeedback
+
+import SFT.EngineeringTranslation.EngineeringFeedbackGrammar
+
+import SFT.EngineeringTranslation.EngineeringFeedbackEvidence
+
+import SFT.EngineeringTranslation.EngineeringFeedbackExperiment
+
+import SFT.EngineeringTranslation.EngineeringFeedbackValidation
+
+import SFT.EngineeringTranslation.EngineeringStability
+
+import SFT.EngineeringTranslation.EngineeringStabilityGrammar
+
+import SFT.EngineeringTranslation.EngineeringStabilityEvidence
+
+import SFT.EngineeringTranslation.EngineeringStabilityExperiment
+
+import SFT.EngineeringTranslation.EngineeringStabilityValidation
+
+import SFT.EngineeringTranslation.EngineeringObservability
+
+import SFT.EngineeringTranslation.EngineeringObservabilityGrammar
+
+import SFT.EngineeringTranslation.EngineeringObservabilityEvidence
+
+import SFT.EngineeringTranslation.EngineeringObservabilityExperiment
+
+import SFT.EngineeringTranslation.EngineeringObservabilityValidation
+
+import SFT.EngineeringTranslation.EngineeringControllability
+
+import SFT.EngineeringTranslation.EngineeringControllabilityGrammar
+
+import SFT.EngineeringTranslation.EngineeringControllabilityEvidence
+
+import SFT.EngineeringTranslation.EngineeringControllabilityExperiment
+
+import SFT.EngineeringTranslation.EngineeringControllabilityValidation

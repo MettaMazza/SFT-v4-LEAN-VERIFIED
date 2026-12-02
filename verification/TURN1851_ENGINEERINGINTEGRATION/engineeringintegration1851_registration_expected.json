@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-INTEGRATION-001-E1",
+  "claim_id": "SFT-ENG-INTEGRATION-001",
+  "frozen_relation": "components-build-sequence-system-carrier__integration-build-bounded__assembly-to-joint-behaviour-relation__versions-order-interfaces-tests-failures-and-rollbacks-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-INTEGRATION-001.json",
+  "source_snapshot_hash": "sha256:ac6ecce27709bf65e523cd42f7746ea4a2317a518557a19b01d3125137518d0b",
+  "target_ids": [
+    "sft-eng-integration-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-integration-001-external-engineering-record",
+      "NASA-SE-HANDBOOK-001",
+      "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-INTEGRATION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:components-build-sequence-system-carrier__assembly-to-joint-behaviour-relation__versions-order-interfaces-tests-failures-and-rollbacks-held__integration-build-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:components-build-sequence-system-carrier__assembly-to-joint-behaviour-relation__versions-order-interfaces-tests-failures-and-rollbacks-held__integration-build-bounded",
+  "falsification_condition": "Reject if a final demonstration erases failed intermediate integrations.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

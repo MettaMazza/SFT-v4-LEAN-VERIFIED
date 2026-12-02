@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-MEASUREMENT-001-E1",
+  "claim_id": "SFT-ENG-MEASUREMENT-001",
+  "frozen_relation": "measurand-instrument-method-record-carrier__measurement-procedure-bounded__property-to-record-relation__definition-unit-instrument-condition-uncertainty-and-custody-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-MEASUREMENT-001.json",
+  "source_snapshot_hash": "sha256:c9331979a7bd6fa5aa8ad7ee6b82fa563c21aba1ed06bd04e4c0bf54a2938bb9",
+  "target_ids": [
+    "sft-eng-measurement-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-measurement-001-external-engineering-record",
+      "NIST-TRACEABILITY-001",
+      "https://www.nist.gov/metrology/metrological-traceability"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-MEASUREMENT-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:measurand-instrument-method-record-carrier__property-to-record-relation__definition-unit-instrument-condition-uncertainty-and-custody-held__measurement-procedure-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:measurand-instrument-method-record-carrier__property-to-record-relation__definition-unit-instrument-condition-uncertainty-and-custody-held__measurement-procedure-bounded",
+  "falsification_condition": "Reject if display output alone proves the measurand or uncertainty is erased.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

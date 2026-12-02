@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-TRADEOFF-001",
+    "expected_observation_label": "engineering:alternatives-criteria-context-carrier__criteria-wise-comparison-relation__criteria-units-evidence-conflicts-stakeholders-and-losses-held__tradeoff-context-bounded",
+    "experiment_id": "SFT-EXP-ENG-TRADEOFF-001-E1",
+    "falsification_condition": "Reject if an unexplained weight converts value judgment into an exact law.",
+    "frozen_relation": "alternatives-criteria-context-carrier__tradeoff-context-bounded__criteria-wise-comparison-relation__criteria-units-evidence-conflicts-stakeholders-and-losses-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:alternatives-criteria-context-carrier__criteria-wise-comparison-relation__criteria-units-evidence-conflicts-stakeholders-and-losses-held__tradeoff-context-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-TRADEOFF-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:53e9c47314888a79f9a96823dd31502a5a3baeccd83486b0f4a1da5bf9b32aa9",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-TRADEOFF-001.json",
+    "target_ids": [
+      "sft-eng-tradeoff-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-tradeoff-001-external-engineering-record",
+        "EPA-LIFECYCLE-001",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10071L2.TXT"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "EPA-LIFECYCLE-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:f514d4980112f6e7747207b0862820c1c5bcb60199a3d9836aa65ea904da168f",
+    "falsification_condition": "Reject if an unexplained weight converts value judgment into an exact law.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:5893c8e91c236ad758c51a1c8a9b9e4d46697ddb4a24b8ce0e60bfa54af940f8",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:411d491b3fc08559eebd2d4b9422ce32a8250737d2bfd3773c0349f364f95974",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-TRADEOFF-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:4831f71cfe9f13d2a0ebe5b7fe3bd867c499e842f8597bd4677423aa0ff98e32",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:1dbde5f9100a713e91065a5904bd7140634949ba793119b7b43200a00e49b670",
+      "prediction_seal_hash": "sha256:952607106678bd2f9907cca24fde19063fd37df9c977592ee48ce2423dda08a2",
+      "program_hash": "sha256:f8408fb7c84bbc70aa4ba83f8a895cbc1d31f1382025bb146102f029a731dc94",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:82798c3a3a5db4b8e75153c82455be43211f8ac90d55d3be789d5e70687251ac",
+      "target_material_present": false,
+      "trace_hash": "sha256:95a27f43175d44f4a46b1e58d6607f856299eaf538f0c2fe26ef0c1c8725fdcf"
+    },
+    "measurement_receipt_hash": "sha256:de909f7ab583448b9edb39638cf796f73a6d74b777e4b1f31948a3d34c3f632c",
+    "measurements": [
+      "sft-eng-tradeoff-001-external-engineering-record: predicted engineering:alternatives-criteria-context-carrier__criteria-wise-comparison-relation__criteria-units-evidence-conflicts-stakeholders-and-losses-held__tradeoff-context-bounded; observed engineering:alternatives-criteria-context-carrier__criteria-wise-comparison-relation__criteria-units-evidence-conflicts-stakeholders-and-losses-held__tradeoff-context-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:616c8ca133f4f2b1c560ea9a070afdd1925f68ff1498d9a2cd8c80d3aeea5565",
+      "custodian_id": "SFT-EXP-ENG-TRADEOFF-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:f514d4980112f6e7747207b0862820c1c5bcb60199a3d9836aa65ea904da168f",
+      "prediction_seal_hash": "sha256:952607106678bd2f9907cca24fde19063fd37df9c977592ee48ce2423dda08a2",
+      "registered_target_identity_hash": "sha256:82798c3a3a5db4b8e75153c82455be43211f8ac90d55d3be789d5e70687251ac",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:d06591e1702eb003f0286fcc9415dd3ee2664bb53c1d92614a0d669e4f82ad8c"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringtradeoff1865"
+  }
+}

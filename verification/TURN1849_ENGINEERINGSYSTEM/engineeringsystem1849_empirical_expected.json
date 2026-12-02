@@ -1,0 +1,57 @@
+{
+  "all_rows_preserved": true,
+  "data_source_ids": [
+    "NASA-SE-HANDBOOK-001"
+  ],
+  "evaluator_verified_seal": true,
+  "experiment_registration_hash": "sha256:0be35bda2a5b6aeed288c342dc33231993a328d933435d94c47f6c461117c192",
+  "falsification_condition": "Reject if system-level success is inferred from isolated component success.",
+  "isolation_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "attempted_forbidden_operations": [],
+    "certificate_hash": "sha256:28c2c06cf826451bde93e231687a1617d00abbd6ceb1e79bb886166618f3b195",
+    "comparison_code_present": false,
+    "comparison_implementation_identity_hash": "sha256:a2e0849541368a2f2570442b7b088946e9cf161721718925b38c8c08bb6c4473",
+    "completed": true,
+    "denied_capabilities": [
+      "clock",
+      "dynamic_import",
+      "environment",
+      "filesystem_read",
+      "filesystem_write",
+      "foreign_function",
+      "network",
+      "subprocess"
+    ],
+    "executor_id": "SFT-EXP-ENG-SYSTEM-001-E1-prediction-executor",
+    "host_platform": "Darwin",
+    "input_manifest_hash": "sha256:5ed7d7d93bc6e0da8c39e6515bd18836c88b76a610baefbb3c122f679f00ab04",
+    "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+    "output_hash": "sha256:b82a917ee3b2563a570141471953032d6dcee4e2912533eea30fbbf0ae78b7ec",
+    "prediction_seal_hash": "sha256:fc517c69f3c7848e8f29a2c7aedc641ad579d14e04454c547262a7b210c81edd",
+    "program_hash": "sha256:aa92e1d8d05fa5491d27e6099a3fb9fbc0c961eb075aa918c829228a84e6bb16",
+    "python_implementation": "CPython",
+    "registered_target_identity_hash": "sha256:19b6b8d228895c631f5b30781071cd56c5a5c10499634c764274ee2522c7ae4f",
+    "target_material_present": false,
+    "trace_hash": "sha256:0c0d4a0a403125e39a6538e72caebe421d908de73c597b8db185aa3c2480a8e4"
+  },
+  "measurement_receipt_hash": "sha256:903797bbcfd19be66cf58234db814e2ce15a1d9b87f2057cf647935cd0bbb395",
+  "measurements": [
+    "sft-eng-system-001-external-engineering-record: predicted engineering:parts-relations-boundary-purpose-carrier__joint-operation-relation__parts-environment-state-resources-users-and-failures-held__system-purpose-bounded; observed engineering:parts-relations-boundary-purpose-carrier__joint-operation-relation__parts-environment-state-resources-users-and-failures-held__system-purpose-bounded; exact match True",
+    "deliberately tampered unfavorable control rejected"
+  ],
+  "passed": true,
+  "target_custody_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "certificate_hash": "sha256:b5656f23f6a2ca3038be4cddb227d7b3d811bf7b78596d52462cca1d2adf70ed",
+    "custodian_id": "SFT-EXP-ENG-SYSTEM-001-E1-external-target-custodian",
+    "experiment_registration_hash": "sha256:0be35bda2a5b6aeed288c342dc33231993a328d933435d94c47f6c461117c192",
+    "prediction_seal_hash": "sha256:fc517c69f3c7848e8f29a2c7aedc641ad579d14e04454c547262a7b210c81edd",
+    "registered_target_identity_hash": "sha256:19b6b8d228895c631f5b30781071cd56c5a5c10499634c764274ee2522c7ae4f",
+    "released_after_prediction_seal": true,
+    "target_absent_until_prediction_seal": true,
+    "target_release_manifest_hash": "sha256:a0e810e73f0350dc303860308a4e5f159bac5a2411ff21326683d7ee3591a4a6"
+  },
+  "target_opened_after_seal": true,
+  "validated_seal_hash": "native-engineeringsystem1849"
+}

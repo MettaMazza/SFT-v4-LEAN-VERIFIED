@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-CAPACITY-001-E1",
+  "claim_id": "SFT-ENG-CAPACITY-001",
+  "frozen_relation": "system-demand-capability-carrier__load-profile-bounded__load-to-service-relation__demand-capacity-duration-queue-degradation-and-failure-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-CAPACITY-001.json",
+  "source_snapshot_hash": "sha256:91de970fd7337579282e09881af820644d586b06ae86913222059a891f9f7080",
+  "target_ids": [
+    "sft-eng-capacity-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-capacity-001-external-engineering-record",
+      "EPA-LIFECYCLE-001",
+      "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10071L2.TXT"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-CAPACITY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:system-demand-capability-carrier__load-to-service-relation__demand-capacity-duration-queue-degradation-and-failure-held__load-profile-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:system-demand-capability-carrier__load-to-service-relation__demand-capacity-duration-queue-degradation-and-failure-held__load-profile-bounded",
+  "falsification_condition": "Reject if peak, average or one successful load is universalized.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

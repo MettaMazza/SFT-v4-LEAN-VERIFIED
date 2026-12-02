@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-CALIBRATION-001-E1",
+  "claim_id": "SFT-ENG-CALIBRATION-001",
+  "frozen_relation": "instrument-reference-condition-result-carrier__calibration-range-bounded__reference-to-indication-comparison__reference-traceability-range-condition-result-and-date-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-CALIBRATION-001.json",
+  "source_snapshot_hash": "sha256:44f20af3fe09b35ae2534581d2b7deae7c5813dac7c66ae6f2d179f6fb362fcd",
+  "target_ids": [
+    "sft-eng-calibration-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-calibration-001-external-engineering-record",
+      "NIST-TRACEABILITY-001",
+      "https://www.nist.gov/metrology/metrological-traceability"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-CALIBRATION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:instrument-reference-condition-result-carrier__reference-to-indication-comparison__reference-traceability-range-condition-result-and-date-held__calibration-range-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:instrument-reference-condition-result-carrier__reference-to-indication-comparison__reference-traceability-range-condition-result-and-date-held__calibration-range-bounded",
+  "falsification_condition": "Reject if adjustment, self-test or manufacturer status is called calibration without comparison.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

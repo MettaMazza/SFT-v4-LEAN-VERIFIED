@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-OBSERVABILITY-001-E1",
+  "claim_id": "SFT-ENG-OBSERVABILITY-001",
+  "frozen_relation": "internal-state-output-history-carrier__observation-depth-bounded__state-distinction-to-record-relation__state-set-sensors-history-resolution-and-ambiguity-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-OBSERVABILITY-001.json",
+  "source_snapshot_hash": "sha256:e79a3c382b2f36775ccb9d8c656b901d1ed6efea1c5045d0563f8370f86d2a03",
+  "target_ids": [
+    "sft-eng-observability-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-observability-001-external-engineering-record",
+      "NASA-SE-HANDBOOK-001",
+      "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-OBSERVABILITY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:internal-state-output-history-carrier__state-distinction-to-record-relation__state-set-sensors-history-resolution-and-ambiguity-held__observation-depth-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:internal-state-output-history-carrier__state-distinction-to-record-relation__state-set-sensors-history-resolution-and-ambiguity-held__observation-depth-bounded",
+  "falsification_condition": "Reject if an unheld predecessor is claimed recoverable from a merged output.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

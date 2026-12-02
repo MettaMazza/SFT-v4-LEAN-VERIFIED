@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-MULTI-CRITERIA-001-E1",
+  "claim_id": "SFT-ENG-MULTI-CRITERIA-001",
+  "frozen_relation": "alternatives-criteria-decision-maker-carrier__decision-context-bounded__evidence-and-value-to-decision-relation__evidence-values-priorities-conflicts-dissent-and-version-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-MULTI-CRITERIA-001.json",
+  "source_snapshot_hash": "sha256:ed7478687eb381862561142e302d763f33303b07a41266f7177a942e1afc7a02",
+  "target_ids": [
+    "sft-eng-multi-criteria-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-multi-criteria-001-external-engineering-record",
+      "EPA-LIFECYCLE-001",
+      "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10071L2.TXT"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-MULTI-CRITERIA-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:alternatives-criteria-decision-maker-carrier__evidence-and-value-to-decision-relation__evidence-values-priorities-conflicts-dissent-and-version-held__decision-context-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:alternatives-criteria-decision-maker-carrier__evidence-and-value-to-decision-relation__evidence-values-priorities-conflicts-dissent-and-version-held__decision-context-bounded",
+  "falsification_condition": "Reject if the decision is presented as a uniquely forced scientific truth.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

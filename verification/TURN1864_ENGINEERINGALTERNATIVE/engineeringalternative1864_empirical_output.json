@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-ALTERNATIVE-001",
+    "expected_observation_label": "engineering:requirement-generated-design-carrier__design-to-evaluation-relation__generator-assumptions-resources-results-failures-and-rejection-held__alternative-grammar-bounded",
+    "experiment_id": "SFT-EXP-ENG-ALTERNATIVE-001-E1",
+    "falsification_condition": "Reject if only the preferred design is generated or alternatives are invented after outcome.",
+    "frozen_relation": "requirement-generated-design-carrier__alternative-grammar-bounded__design-to-evaluation-relation__generator-assumptions-resources-results-failures-and-rejection-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:requirement-generated-design-carrier__design-to-evaluation-relation__generator-assumptions-resources-results-failures-and-rejection-held__alternative-grammar-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-ALTERNATIVE-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:55d2e0ddf29b047580d568b82e7b888fccbb892a5eef1b04d6362ecf83b0c2bf",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-ALTERNATIVE-001.json",
+    "target_ids": [
+      "sft-eng-alternative-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-alternative-001-external-engineering-record",
+        "EPA-LIFECYCLE-001",
+        "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10071L2.TXT"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "EPA-LIFECYCLE-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:1725626c81812947519a8b58c582472d89747e26c8d5d398c2bad5817aaa2d1b",
+    "falsification_condition": "Reject if only the preferred design is generated or alternatives are invented after outcome.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:7cf55a1002ae7545f3ff063dc0c63a3253dc234f0143fa286d350b8c170e689d",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:fbb244d52930c6487c92c1516870e3b38bee1be86d926047bea5f9b55db47778",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-ALTERNATIVE-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:a844a31629e43d960d4b569d0e423aa443fb8f4ce1eb35c899068765872c398d",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:2d0d5f98d42fe50838021eee131b5e1bd5429be1d912e74d73fae205cbf96cb9",
+      "prediction_seal_hash": "sha256:95097616033581813967ca5a0b065a1aa418556f3cc1ef4725434a626102f89a",
+      "program_hash": "sha256:f95a5ce7b0cac01976bc540eae40ab6d0b5ef9f94eef92464bd82e0a311941c9",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:3ba5dae12ec4ea906b17020e0d3e174a660eede03f8ac75427454acd85959561",
+      "target_material_present": false,
+      "trace_hash": "sha256:fd2476f99159179800cbaa7ac369abd82e625d51b6f92c847f5bc01e5c6ef9a6"
+    },
+    "measurement_receipt_hash": "sha256:399f656ed91b6049d4b095c7b4e35e2a745e83040676ea61aaf4d8a77d2d38ff",
+    "measurements": [
+      "sft-eng-alternative-001-external-engineering-record: predicted engineering:requirement-generated-design-carrier__design-to-evaluation-relation__generator-assumptions-resources-results-failures-and-rejection-held__alternative-grammar-bounded; observed engineering:requirement-generated-design-carrier__design-to-evaluation-relation__generator-assumptions-resources-results-failures-and-rejection-held__alternative-grammar-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:d8583a42dcc055880dfde42c5a8c974aef93ff1e943da03e8091d045517b0463",
+      "custodian_id": "SFT-EXP-ENG-ALTERNATIVE-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:1725626c81812947519a8b58c582472d89747e26c8d5d398c2bad5817aaa2d1b",
+      "prediction_seal_hash": "sha256:95097616033581813967ca5a0b065a1aa418556f3cc1ef4725434a626102f89a",
+      "registered_target_identity_hash": "sha256:3ba5dae12ec4ea906b17020e0d3e174a660eede03f8ac75427454acd85959561",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:4dc1bebf9e90c5b54354c206dfd909eb17c32075b62423d714150bd449b5c82c"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringalternative1864"
+  }
+}

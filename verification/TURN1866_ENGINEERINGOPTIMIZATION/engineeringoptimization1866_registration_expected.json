@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-OPTIMIZATION-001-E1",
+  "claim_id": "SFT-ENG-OPTIMIZATION-001",
+  "frozen_relation": "finite-design-set-objective-constraint-carrier__finite-search-bounded__enumeration-to-admissible-optimum-relation__designs-objective-constraints-ties-failures-and-boundary-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-OPTIMIZATION-001.json",
+  "source_snapshot_hash": "sha256:7b7b854ebde76c7db9b0330f637af89f8fbfa2165566b6766a4623cf3500c6e1",
+  "target_ids": [
+    "sft-eng-optimization-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-optimization-001-external-engineering-record",
+      "EPA-LIFECYCLE-001",
+      "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10071L2.TXT"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-OPTIMIZATION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:finite-design-set-objective-constraint-carrier__enumeration-to-admissible-optimum-relation__designs-objective-constraints-ties-failures-and-boundary-held__finite-search-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:finite-design-set-objective-constraint-carrier__enumeration-to-admissible-optimum-relation__designs-objective-constraints-ties-failures-and-boundary-held__finite-search-bounded",
+  "falsification_condition": "Reject if an ungenerated design space, fitted weight or opaque oracle selects the optimum.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

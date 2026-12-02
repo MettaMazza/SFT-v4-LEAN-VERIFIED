@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-TOLERANCE-001-E1",
+  "claim_id": "SFT-ENG-TOLERANCE-001",
+  "frozen_relation": "target-allowed-region-measurement-carrier__tolerance-purpose-bounded__measurement-to-acceptance-region-relation__nominal-bounds-unit-uncertainty-rationale-and-version-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-TOLERANCE-001.json",
+  "source_snapshot_hash": "sha256:7d533443aed714ff6d3079537d75b5173cfd1cf2902e2ab98154a73c48bfa507",
+  "target_ids": [
+    "sft-eng-tolerance-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-tolerance-001-external-engineering-record",
+      "NIST-TRACEABILITY-001",
+      "https://www.nist.gov/metrology/metrological-traceability"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-TOLERANCE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:target-allowed-region-measurement-carrier__measurement-to-acceptance-region-relation__nominal-bounds-unit-uncertainty-rationale-and-version-held__tolerance-purpose-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:target-allowed-region-measurement-carrier__measurement-to-acceptance-region-relation__nominal-bounds-unit-uncertainty-rationale-and-version-held__tolerance-purpose-bounded",
+  "falsification_condition": "Reject if tolerance is widened after measurement or used as a fitted physical constant.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

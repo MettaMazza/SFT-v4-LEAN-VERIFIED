@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-MODULARITY-001-E1",
+  "claim_id": "SFT-ENG-MODULARITY-001",
+  "frozen_relation": "system-partition-interface-carrier__decomposition-boundary-declared__decomposition-recomposition-relation__partition-contract-coupling-state-loss-and-tests-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-MODULARITY-001.json",
+  "source_snapshot_hash": "sha256:962e671c93a916691fea1f012b61a3fdd4b1deae2dce7efc526950c07cbc8fc1",
+  "target_ids": [
+    "sft-eng-modularity-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-modularity-001-external-engineering-record",
+      "NASA-SE-HANDBOOK-001",
+      "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-MODULARITY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:system-partition-interface-carrier__decomposition-recomposition-relation__partition-contract-coupling-state-loss-and-tests-held__decomposition-boundary-declared"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:system-partition-interface-carrier__decomposition-recomposition-relation__partition-contract-coupling-state-loss-and-tests-held__decomposition-boundary-declared",
+  "falsification_condition": "Reject if decomposition hides cross-module state or failure coupling.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

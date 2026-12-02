@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-TEST-001-E1",
+  "claim_id": "SFT-ENG-TEST-001",
+  "frozen_relation": "article-condition-procedure-observation-carrier__test-protocol-bounded__stimulus-to-response-comparison__article-version-setup-procedure-raw-data-failures-and-deviations-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-TEST-001.json",
+  "source_snapshot_hash": "sha256:e24d0c87f21249c2f32d3bfb3472b9655581147cc74a6a11aafe57ae2aae31f0",
+  "target_ids": [
+    "sft-eng-test-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-test-001-external-engineering-record",
+      "NIST-TRACEABILITY-001",
+      "https://www.nist.gov/metrology/metrological-traceability"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-TEST-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:article-condition-procedure-observation-carrier__stimulus-to-response-comparison__article-version-setup-procedure-raw-data-failures-and-deviations-held__test-protocol-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:article-condition-procedure-observation-carrier__stimulus-to-response-comparison__article-version-setup-procedure-raw-data-failures-and-deviations-held__test-protocol-bounded",
+  "falsification_condition": "Reject if a demonstration without a criterion or preserved raw record is called a passed test.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

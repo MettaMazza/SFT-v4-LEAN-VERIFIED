@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-ARCHITECTURE-001",
+    "expected_observation_label": "engineering:components-interfaces-allocation-carrier__composition-and-dependency-relation__parts-links-responsibilities-failures-versions-and-rationale-held__architecture-scope-bounded",
+    "experiment_id": "SFT-EXP-ENG-ARCHITECTURE-001-E1",
+    "falsification_condition": "Reject if a diagram omits dependency, failure propagation or unrepresented components.",
+    "frozen_relation": "components-interfaces-allocation-carrier__architecture-scope-bounded__composition-and-dependency-relation__parts-links-responsibilities-failures-versions-and-rationale-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:components-interfaces-allocation-carrier__composition-and-dependency-relation__parts-links-responsibilities-failures-versions-and-rationale-held__architecture-scope-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-ARCHITECTURE-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:b01c5e76cb8c8cc62c3b11c20c12e6ad373bac559b5b4367b4e5a50d05456baa",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-ARCHITECTURE-001.json",
+    "target_ids": [
+      "sft-eng-architecture-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-architecture-001-external-engineering-record",
+        "NASA-SE-HANDBOOK-001",
+        "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NASA-SE-HANDBOOK-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:cf122937b953aaff145554f4da0e49bcfe558152a56c87034203d59f028a94b3",
+    "falsification_condition": "Reject if a diagram omits dependency, failure propagation or unrepresented components.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:d667fd38c0cf2ae2768688deec6fbe3ce4f9a07f5901c1e90e19952eeafdc802",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:20ff274c5e3cec1950fe1ddb1291ab253a8c815af5f7f210b109f5ab71c22120",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-ARCHITECTURE-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:2f150b6a1a1e6cf6fb7776098274a1a3d8820f6e065b65622d1d1feb2921ac98",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:1d2771b38694fc3085077165375959466c3d54e36fb1614405793f63da53695f",
+      "prediction_seal_hash": "sha256:fea66d9c1e1b9000a5db5300f96cea91236d164c4b223a6fcb2c53632263ea9e",
+      "program_hash": "sha256:13d99dd37ea6c8ba23cd2f1a77cb991cf698e6cf87300b4e994d4041a94f7a1f",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:896bc827a679c8d0a53defc09aff9c3a12c1f18e8bfddb85247fb4251f958db6",
+      "target_material_present": false,
+      "trace_hash": "sha256:bddf46ec8f03d172d45ee45d0be0edcefb101d2478ddbbe3dee57e2ec63a6944"
+    },
+    "measurement_receipt_hash": "sha256:ff4e451e23aa763a0d4c08565a24cbfd826360aaad5fccfea6750e0bfdfc7009",
+    "measurements": [
+      "sft-eng-architecture-001-external-engineering-record: predicted engineering:components-interfaces-allocation-carrier__composition-and-dependency-relation__parts-links-responsibilities-failures-versions-and-rationale-held__architecture-scope-bounded; observed engineering:components-interfaces-allocation-carrier__composition-and-dependency-relation__parts-links-responsibilities-failures-versions-and-rationale-held__architecture-scope-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:ce9d117066d3009d589f83fd5e8bbdf4a68479f5c07875b945bfe42fd234ca91",
+      "custodian_id": "SFT-EXP-ENG-ARCHITECTURE-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:cf122937b953aaff145554f4da0e49bcfe558152a56c87034203d59f028a94b3",
+      "prediction_seal_hash": "sha256:fea66d9c1e1b9000a5db5300f96cea91236d164c4b223a6fcb2c53632263ea9e",
+      "registered_target_identity_hash": "sha256:896bc827a679c8d0a53defc09aff9c3a12c1f18e8bfddb85247fb4251f958db6",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:74605b0ea75343fe52fdefa19c11ef61b2eff37bb2a5e0222c6444b714bd43fb"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringarchitecture1848"
+  }
+}

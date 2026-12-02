@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-CONTROLLABILITY-001-E1",
+  "claim_id": "SFT-ENG-CONTROLLABILITY-001",
+  "frozen_relation": "initial-target-action-sequence-carrier__reachable-set-bounded__bounded-input-to-state-transition-relation__states-actions-limits-duration-path-and-failures-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-CONTROLLABILITY-001.json",
+  "source_snapshot_hash": "sha256:fc59bfcd6d2eed2138e8db47587f9cd7899c56fcfc74c3ee901933c3e57aeeb8",
+  "target_ids": [
+    "sft-eng-controllability-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-controllability-001-external-engineering-record",
+      "NASA-SE-HANDBOOK-001",
+      "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-CONTROLLABILITY-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:initial-target-action-sequence-carrier__bounded-input-to-state-transition-relation__states-actions-limits-duration-path-and-failures-held__reachable-set-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:initial-target-action-sequence-carrier__bounded-input-to-state-transition-relation__states-actions-limits-duration-path-and-failures-held__reachable-set-bounded",
+  "falsification_condition": "Reject if an unreachable state is assumed or an unlimited actuator proves reachability.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

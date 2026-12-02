@@ -1,0 +1,57 @@
+{
+  "all_rows_preserved": true,
+  "data_source_ids": [
+    "NASA-SE-HANDBOOK-001"
+  ],
+  "evaluator_verified_seal": true,
+  "experiment_registration_hash": "sha256:713a6aae1150babaff84e1fd458ea3d3560a631e1791418eea178bac51002142",
+  "falsification_condition": "Reject if correlation or repeated adjustment proves closed-loop feedback.",
+  "isolation_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "attempted_forbidden_operations": [],
+    "certificate_hash": "sha256:e5b6d31fd9816481398638adbad5043bc5b8f9d95bc7d3db8616c2ad2d349acd",
+    "comparison_code_present": false,
+    "comparison_implementation_identity_hash": "sha256:dfbd3a15ab645e7410f08fddafa5b573fa9f415136dc7339dec287d9a287c63c",
+    "completed": true,
+    "denied_capabilities": [
+      "clock",
+      "dynamic_import",
+      "environment",
+      "filesystem_read",
+      "filesystem_write",
+      "foreign_function",
+      "network",
+      "subprocess"
+    ],
+    "executor_id": "SFT-EXP-ENG-FEEDBACK-001-E1-prediction-executor",
+    "host_platform": "Darwin",
+    "input_manifest_hash": "sha256:03699a5653c4dc4e9983aac69163e7e5f8896cea9518655f8da5907d383a0ae9",
+    "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+    "output_hash": "sha256:452a2cfbae0acbe9c8f64a8ff33b4e039451b40926553bb6ca1c03afb6d02169",
+    "prediction_seal_hash": "sha256:469f798bc58f9c5e90b9db9da460c9686660d42258f3d8547b85cf91a006ff2e",
+    "program_hash": "sha256:8cdaa139729726b273dad9880ea46ca6eeae293d97d0cdcd0f507c5eef71a8df",
+    "python_implementation": "CPython",
+    "registered_target_identity_hash": "sha256:ec589c9ccd5138b11b51d39c6244015c205a775967e59499652b57fa7f4f8e67",
+    "target_material_present": false,
+    "trace_hash": "sha256:b8b7b2c87cdd61d9f2adcf50dffb81a5ec96f70431a33e705abe02fe1809ff28"
+  },
+  "measurement_receipt_hash": "sha256:3f6a3a784fcbf60a049934579b62850688a8d828e5b28686fc77529dd8120931",
+  "measurements": [
+    "sft-eng-feedback-001-external-engineering-record: predicted engineering:plant-sensor-controller-actuator-carrier__output-record-to-next-action-relation__components-delays-gains-bounds-noise-and-failures-held__loop-configuration-bounded; observed engineering:plant-sensor-controller-actuator-carrier__output-record-to-next-action-relation__components-delays-gains-bounds-noise-and-failures-held__loop-configuration-bounded; exact match True",
+    "deliberately tampered unfavorable control rejected"
+  ],
+  "passed": true,
+  "target_custody_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "certificate_hash": "sha256:a9cba22ecc0e81195bb64c2637326d9aac14ec03180f5b7caf4af7d828109b19",
+    "custodian_id": "SFT-EXP-ENG-FEEDBACK-001-E1-external-target-custodian",
+    "experiment_registration_hash": "sha256:713a6aae1150babaff84e1fd458ea3d3560a631e1791418eea178bac51002142",
+    "prediction_seal_hash": "sha256:469f798bc58f9c5e90b9db9da460c9686660d42258f3d8547b85cf91a006ff2e",
+    "registered_target_identity_hash": "sha256:ec589c9ccd5138b11b51d39c6244015c205a775967e59499652b57fa7f4f8e67",
+    "released_after_prediction_seal": true,
+    "target_absent_until_prediction_seal": true,
+    "target_release_manifest_hash": "sha256:14e990b25290085dedcc6f0e9c15f63d86bc4d3583fbc8b0b9e7fa0fec9541dd"
+  },
+  "target_opened_after_seal": true,
+  "validated_seal_hash": "native-engineeringfeedback1871"
+}

@@ -1,0 +1,57 @@
+{
+  "all_rows_preserved": true,
+  "data_source_ids": [
+    "NASA-SE-HANDBOOK-001"
+  ],
+  "evaluator_verified_seal": true,
+  "experiment_registration_hash": "sha256:bc3933947bb6935be60a622dfc49ed9de67aaa3264f0e70f2186cc5eabae2704",
+  "falsification_condition": "Reject if decomposition hides cross-module state or failure coupling.",
+  "isolation_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "attempted_forbidden_operations": [],
+    "certificate_hash": "sha256:3e1c289a2f8d80bcbb68a03f30695f69793bf14a61d11f17ef16b9fc623a676f",
+    "comparison_code_present": false,
+    "comparison_implementation_identity_hash": "sha256:98270128eb33e5b9995bbb4b826ca9b2c367ae47caae7e721127c52eb8b6d046",
+    "completed": true,
+    "denied_capabilities": [
+      "clock",
+      "dynamic_import",
+      "environment",
+      "filesystem_read",
+      "filesystem_write",
+      "foreign_function",
+      "network",
+      "subprocess"
+    ],
+    "executor_id": "SFT-EXP-ENG-MODULARITY-001-E1-prediction-executor",
+    "host_platform": "Darwin",
+    "input_manifest_hash": "sha256:056cb17bb5ade1bf5d1e3e6d2e23d14d128175b045b253de162d8d066037efc4",
+    "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+    "output_hash": "sha256:e4160bb71a28921af54d832e29757f666fcd5dad60ab74c691323ba89e6d0ae8",
+    "prediction_seal_hash": "sha256:d6edec6d92bb25053f61737b00141df111fa83d32867360d9a2c27692e7de508",
+    "program_hash": "sha256:845550b8552502af22641d32038a2d76a138268a15be414b1be2ad63cdca453a",
+    "python_implementation": "CPython",
+    "registered_target_identity_hash": "sha256:7162e56f3711b74141fe66ea285e6da8fcd5b04c2aff4842f4f4149914706d7e",
+    "target_material_present": false,
+    "trace_hash": "sha256:eb007671fd5d6abae4b31e003dacffc216de225121b4b62f5973f675771ad425"
+  },
+  "measurement_receipt_hash": "sha256:b5b1d401ec94539c2fcc5ee1e81e82c8aea4caeb5ae712a1676166f368df7078",
+  "measurements": [
+    "sft-eng-modularity-001-external-engineering-record: predicted engineering:system-partition-interface-carrier__decomposition-recomposition-relation__partition-contract-coupling-state-loss-and-tests-held__decomposition-boundary-declared; observed engineering:system-partition-interface-carrier__decomposition-recomposition-relation__partition-contract-coupling-state-loss-and-tests-held__decomposition-boundary-declared; exact match True",
+    "deliberately tampered unfavorable control rejected"
+  ],
+  "passed": true,
+  "target_custody_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "certificate_hash": "sha256:e91ea6cc5b1d3a622f3798ebb99db9e7d3d57fde8622c66de9f05c271b7937cb",
+    "custodian_id": "SFT-EXP-ENG-MODULARITY-001-E1-external-target-custodian",
+    "experiment_registration_hash": "sha256:bc3933947bb6935be60a622dfc49ed9de67aaa3264f0e70f2186cc5eabae2704",
+    "prediction_seal_hash": "sha256:d6edec6d92bb25053f61737b00141df111fa83d32867360d9a2c27692e7de508",
+    "registered_target_identity_hash": "sha256:7162e56f3711b74141fe66ea285e6da8fcd5b04c2aff4842f4f4149914706d7e",
+    "released_after_prediction_seal": true,
+    "target_absent_until_prediction_seal": true,
+    "target_release_manifest_hash": "sha256:2297289a07fab2c920a735b0da27cf9498b6a7c9cc346791f981e2518859747e"
+  },
+  "target_opened_after_seal": true,
+  "validated_seal_hash": "native-engineeringmodularity1850"
+}

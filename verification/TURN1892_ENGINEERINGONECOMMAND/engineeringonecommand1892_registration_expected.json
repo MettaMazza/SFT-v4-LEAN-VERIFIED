@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-ONE-COMMAND-001-E1",
+  "claim_id": "SFT-ENG-ONE-COMMAND-001",
+  "frozen_relation": "repository-public-command-result-carrier__repository-version-bounded__single-entry-to-complete-verification-relation__command-platform-stages-progress-duration-failures-and-receipt-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-ONE-COMMAND-001.json",
+  "source_snapshot_hash": "sha256:49744acd01f73445b4d4c7ad6ecb3d9cf76936243cb29a6f8de62385e3a2791a",
+  "target_ids": [
+    "sft-eng-one-command-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-one-command-001-external-engineering-record",
+      "W3C-WCAG22-001",
+      "https://www.w3.org/TR/WCAG22/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-ONE-COMMAND-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:repository-public-command-result-carrier__single-entry-to-complete-verification-relation__command-platform-stages-progress-duration-failures-and-receipt-held__repository-version-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:repository-public-command-result-carrier__single-entry-to-complete-verification-relation__command-platform-stages-progress-duration-failures-and-receipt-held__repository-version-bounded",
+  "falsification_condition": "Reject if the command skips claims, mutates authority or needs undisclosed setup.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

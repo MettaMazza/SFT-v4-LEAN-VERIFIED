@@ -18181,3 +18181,13 @@ import SFT.EngineeringTranslation.EngineeringLightweightDeploymentEvidence
 import SFT.EngineeringTranslation.EngineeringLightweightDeploymentExperiment
 
 import SFT.EngineeringTranslation.EngineeringLightweightDeploymentValidation
+
+import SFT.EngineeringTranslation.EngineeringOneCommand
+
+import SFT.EngineeringTranslation.EngineeringOneCommandGrammar
+
+import SFT.EngineeringTranslation.EngineeringOneCommandEvidence
+
+import SFT.EngineeringTranslation.EngineeringOneCommandExperiment
+
+import SFT.EngineeringTranslation.EngineeringOneCommandValidation

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-DECOMMISSION-001-E1",
+  "claim_id": "SFT-ENG-DECOMMISSION-001",
+  "frozen_relation": "system-service-end-assets-record-carrier__retirement-scope-bounded__active-to-retired-state-relation__authority-users-data-materials-hazards-recovery-and-custody-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-DECOMMISSION-001.json",
+  "source_snapshot_hash": "sha256:3ba9719296157122c1c06f807bd235f426bbc50115a7e892f6ec5b6f4855d266",
+  "target_ids": [
+    "sft-eng-decommission-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-decommission-001-external-engineering-record",
+      "EPA-LIFECYCLE-001",
+      "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10071L2.TXT"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-DECOMMISSION-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:system-service-end-assets-record-carrier__active-to-retired-state-relation__authority-users-data-materials-hazards-recovery-and-custody-held__retirement-scope-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:system-service-end-assets-record-carrier__active-to-retired-state-relation__authority-users-data-materials-hazards-recovery-and-custody-held__retirement-scope-bounded",
+  "falsification_condition": "Reject if disabling a service proves data, hazard or dependency removal.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

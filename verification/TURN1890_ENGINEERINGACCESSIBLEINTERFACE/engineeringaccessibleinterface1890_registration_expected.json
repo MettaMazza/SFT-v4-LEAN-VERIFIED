@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-ACCESSIBLE-INTERFACE-001-E1",
+  "claim_id": "SFT-ENG-ACCESSIBLE-INTERFACE-001",
+  "frozen_relation": "user-task-interface-context-carrier__user-and-task-bounded__action-to-understandable-result-relation__users-input-modes-output-modes-errors-guidance-and-testing-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-ACCESSIBLE-INTERFACE-001.json",
+  "source_snapshot_hash": "sha256:9138a79261099f83ccb8bad4c2aaf105cddbd4ff286d0662e9bf95601699afa6",
+  "target_ids": [
+    "sft-eng-accessible-interface-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-accessible-interface-001-external-engineering-record",
+      "W3C-WCAG22-001",
+      "https://www.w3.org/TR/WCAG22/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-ACCESSIBLE-INTERFACE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:user-task-interface-context-carrier__action-to-understandable-result-relation__users-input-modes-output-modes-errors-guidance-and-testing-held__user-and-task-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:user-task-interface-context-carrier__action-to-understandable-result-relation__users-input-modes-output-modes-errors-guidance-and-testing-held__user-and-task-bounded",
+  "falsification_condition": "Reject if developer usability or visual presentation alone proves accessibility.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

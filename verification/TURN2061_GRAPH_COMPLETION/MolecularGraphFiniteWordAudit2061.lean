@@ -1,0 +1,6 @@
+import SFT.Chemistry.MolecularGraphFiniteWord
+#print axioms SFT.Chemistry.MolecularGraphFiniteWord.generatedOrderWithin
+#print axioms SFT.Chemistry.MolecularGraphFiniteWord.finiteWordRenaming
+#print axioms SFT.Chemistry.MolecularGraphFiniteWord.finiteCandidatesRenaming
+#print axioms SFT.Chemistry.MolecularGraphFiniteWord.finiteEnumerationRenaming
+#print axioms SFT.Chemistry.MolecularGraphFiniteWord.returnedCanonicalWordCorrespondence

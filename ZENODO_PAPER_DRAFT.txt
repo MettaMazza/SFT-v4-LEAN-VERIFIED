@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,378 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,379 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,378 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,379 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -61387,3 +61387,32 @@ runSteps(G,k,Initial)=Finished(C) ⇒ ∀Cᵢ∈C, ∀p∈Cᵢ, p∈D.
 This result binds subsequent exact-word enumeration to the original held carrier rather than out-of-domain list-adapter lookups.
 
 Original source: pinned sft/chemistry/computational_chemistry_laws_v1.py, MolecularGraph.__post_init__, MolecularGraph.neighbours and _refined_cells. Native operations: MolecularGraphCarrier.lean, MolecularGraphRefinement.lean and MolecularGraphCanonical.lean. Proofs: SFT/Chemistry/MolecularGraphFiniteRefinement.lean, especially constructorEndpointsHeld, initialSuccessorFinite, laterSuccessorFinite, stepCorrespondence, runStepsCorrespondence, returnedCellsCorrespondence and returnedCellsWithin. All32exported definitions/theorems in this module have empty transitive Lean axiom dependencies. Evidence: verification/TURN2060_GRAPH_FINITE_LOOP. Chronological source connection: TIMELINE.txt TURN2060.
+
+Canonical molecular-graph encoding: final source-connected enumeration
+
+The completed cell-product census satisfies
+
+P∈cellOrders(C) ⇔ ∃(P₁,…,Pₘ), Pᵢ∼Cᵢ for every i and P=P₁++⋯++Pₘ.
+
+Every returned cell position belongs to the held carrier D. Permutation preserves occurrence membership, and concatenation introduces no new position, so every position of every generated P lies in D. Atom-label correspondence is therefore required only at the original admitted positions.
+
+For a carrier renaming ρ preserving complete atom labels and bond endpoint/order/orientation fields, the source zip-index search gives newPosition(ρp,map(ρ,P))=newPosition(p,P). Applying this to each bond preserves its two final endpoint indices, order and orientation; the atom-word map preserves every complete label. Hence
+
+wordForOrder(ρG,map(ρ,P))=wordForOrder(G,P), P∈cellOrders(C).
+
+The original complete cell-product generator commutes with position renaming, so mapping these word equations over every generated order gives equality of the entire candidate lists. Cell lengths are unchanged, giving the same resource count N(C)=∏ᵢ|Cᵢ|!. Per-cell presentation permutations preserve candidate membership, and the already-proved lexicographic order and least-word theorem preserve the selected result. Thus
+
+enumerateCode(ρG,C′,L)=enumerateCode(G,C,L)
+
+when C′ corresponds to the source-returned cells under ρ. This equation includes the original resource-exhaustion and empty-candidate outcomes; the source limit L is unchanged.
+
+Combining the actual refinement trace correspondence with returned-cell support establishes
+
+runSteps(G,k,Initial)=Finished(C)
+ ⇒ canonicalGraphCodeAt(ρG,k,L)=canonicalGraphCodeAt(G,k,L).
+
+The proof is on the actual finite carrier and complete original enumeration, and uses no out-of-domain lookup premise. The native unbounded-loop translation retains original execution behavior; the kernel theorem expresses correspondence of returned source traces without introducing an iteration cutoff.
+
+The canonical molecular-graph entry is registered complete, bringing the cumulative source-entry count to1379of2781. Its363audited component declarations have empty transitive Lean axiom dependencies. Retained native comparisons cover the complete256-form programme and original controls,162refinement/enumeration cases,205constructor cases,12paired records,59source-prefix artifacts and applicable downstream validator components. The original TargetVault constructor exception remains preserved and separately recorded; this outcome is not represented as a successful full empirical replay.
+
+Original source: pinned sft/chemistry/computational_chemistry_laws_v1.py, _refined_cells, _permutation_count and canonical_graph_code; computational_chemistry_validation_v1.py and original COMP-001 registration/programme. Native final proofs: SFT/Chemistry/MolecularGraphFiniteWord.lean, generatedOrderWithin, finiteWordRenaming, finiteCandidatesRenaming, finiteEnumerationRenaming and returnedCanonicalWordCorrespondence. Completion/source mapping: verification/TURN2061_MOLECULAR_GRAPH_COMPLETION.json. Chronological implementation and registration: TIMELINE.txt TURN2061.

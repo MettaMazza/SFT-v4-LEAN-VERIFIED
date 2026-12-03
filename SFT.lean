@@ -18783,3 +18783,41 @@ import SFT.Chemistry.AnalyticalPerformanceBudgetAnalysis
 import SFT.Chemistry.AnalyticalPerformanceBudgetExperiment
 
 import SFT.Chemistry.AnalyticalPerformanceBudgetValidation
+
+import SFT.Chemistry.MolecularGraphCarrier
+
+import SFT.Chemistry.MolecularGraphEnumeration
+
+import SFT.Chemistry.MolecularGraphRefinement
+
+import SFT.Chemistry.MolecularGraphGrammar
+
+import SFT.Chemistry.MolecularGraphEvidence
+
+import SFT.Chemistry.MolecularGraphCanonical
+
+import SFT.Chemistry.MolecularGraphAnalysis
+
+import SFT.Chemistry.MolecularGraphRuntime
+
+import SFT.Chemistry.MolecularGraphExperiment
+
+import SFT.Chemistry.MolecularGraphValidation
+
+import SFT.Chemistry.MolecularGraphExhaustion
+
+import SFT.Chemistry.MolecularGraphWordOrder
+
+import SFT.Chemistry.MolecularGraphMinimum
+
+import SFT.Chemistry.MolecularGraphRelabelling
+
+import SFT.Chemistry.MolecularGraphRefinementOrder
+
+import SFT.Chemistry.MolecularGraphNeighbourTransport
+
+import SFT.Chemistry.MolecularGraphCellTransport
+
+import SFT.Chemistry.MolecularGraphFiniteRefinement
+
+import SFT.Chemistry.MolecularGraphFiniteWord

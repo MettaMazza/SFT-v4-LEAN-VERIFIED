@@ -1,0 +1,7 @@
+import SFT.Chemistry.PolymerConformationSizeAnalysis
+#print axioms SFT.Chemistry.PolymerConformationSizeAnalysis.claimId
+#print axioms SFT.Chemistry.PolymerConformationSizeAnalysis.targetIds
+#print axioms SFT.Chemistry.PolymerConformationSizeAnalysis.sourcePrefix
+#print axioms SFT.Chemistry.PolymerConformationSizeAnalysis.familyMeasurement
+#print axioms SFT.Chemistry.PolymerConformationSizeAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.PolymerConformationSizeAnalysis.exactAnalysis

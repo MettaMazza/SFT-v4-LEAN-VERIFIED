@@ -1,0 +1,16 @@
+import SFT.Chemistry.PolymerConformationSizeExperiment
+#print axioms SFT.Chemistry.PolymerConformationSizeExperiment.claimId
+#print axioms SFT.Chemistry.PolymerConformationSizeExperiment.experimentId
+#print axioms SFT.Chemistry.PolymerConformationSizeExperiment.expectedLabel
+#print axioms SFT.Chemistry.PolymerConformationSizeExperiment.falsification
+#print axioms SFT.Chemistry.PolymerConformationSizeExperiment.sourceIds
+#print axioms SFT.Chemistry.PolymerConformationSizeExperiment.targetIds
+#print axioms SFT.Chemistry.PolymerConformationSizeExperiment.snapshotHashes
+#print axioms SFT.Chemistry.PolymerConformationSizeExperiment.predictionDocument
+#print axioms SFT.Chemistry.PolymerConformationSizeExperiment.registration
+#print axioms SFT.Chemistry.PolymerConformationSizeExperiment.programFields
+#print axioms SFT.Chemistry.PolymerConformationSizeExperiment.labelValue
+#print axioms SFT.Chemistry.PolymerConformationSizeExperiment.envelope
+#print axioms SFT.Chemistry.PolymerConformationSizeExperiment.dimensions
+#print axioms SFT.Chemistry.PolymerConformationSizeExperiment.distinct
+#print axioms SFT.Chemistry.PolymerConformationSizeExperiment.validateSpec

@@ -1,0 +1,252 @@
+{
+  "claim_id": "SFT-CHEM-POLYMER-CONFORMATION-SIZE-010",
+  "title": "Fold polymer conformation and size law",
+  "statement": "A finite chain conformation is a generated ordered position word and its squared size is the exact mean squared displacement from its exact centroid; no continuum random walk or irrational root enters the native result.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-MATH-GRAPH-NETWORK-001",
+    "SFT-CHEM-MOL-MOLECULE-001",
+    "SFT-CHEM-BOND-CHEMICAL-BOND-001",
+    "SFT-CHEM-POLYMER-CHAIN-001",
+    "SFT-CHEM-POLYMER-DISTRIBUTION-001",
+    "SFT-CHEM-POLYMER-ARCHITECTURE-008",
+    "SFT-CHEM-CONFORMER-ENUMERATION-006"
+  ],
+  "generation_rule": "Generate the literal product of the eight frozen POLY-010 decisions.",
+  "grammar_boundary": "The eight POLY-010 dimensions exhaust the registered carrier, operation, boundary and certificate distinctions.",
+  "dimensions": [
+    {
+      "key": "chain",
+      "choices": [
+        {
+          "name": "mass-only-chain",
+          "admitted": false,
+          "reason": "mass-only-chain closes a distinction required by chain."
+        },
+        {
+          "name": "complete-ordered-chain-carrier",
+          "admitted": true,
+          "reason": "complete-ordered-chain-carrier retains the complete chain distinction."
+        }
+      ]
+    },
+    {
+      "key": "states",
+      "choices": [
+        {
+          "name": "one-equilibrium-shape",
+          "admitted": false,
+          "reason": "one-equilibrium-shape closes a distinction required by states."
+        },
+        {
+          "name": "complete-generated-finite-conformation-support",
+          "admitted": true,
+          "reason": "complete-generated-finite-conformation-support retains the complete states distinction."
+        }
+      ]
+    },
+    {
+      "key": "positions",
+      "choices": [
+        {
+          "name": "continuum-coordinate-field",
+          "admitted": false,
+          "reason": "continuum-coordinate-field closes a distinction required by positions."
+        },
+        {
+          "name": "exact-rational-position-word",
+          "admitted": true,
+          "reason": "exact-rational-position-word retains the complete positions distinction."
+        }
+      ]
+    },
+    {
+      "key": "centre",
+      "choices": [
+        {
+          "name": "assumed-origin",
+          "admitted": false,
+          "reason": "assumed-origin closes a distinction required by centre."
+        },
+        {
+          "name": "exact-finite-centroid",
+          "admitted": true,
+          "reason": "exact-finite-centroid retains the complete centre distinction."
+        }
+      ]
+    },
+    {
+      "key": "size",
+      "choices": [
+        {
+          "name": "root-mean-radius",
+          "admitted": false,
+          "reason": "root-mean-radius closes a distinction required by size."
+        },
+        {
+          "name": "exact-mean-squared-centroid-distance",
+          "admitted": true,
+          "reason": "exact-mean-squared-centroid-distance retains the complete size distinction."
+        }
+      ]
+    },
+    {
+      "key": "ensemble",
+      "choices": [
+        {
+          "name": "random-walk-premise",
+          "admitted": false,
+          "reason": "random-walk-premise closes a distinction required by ensemble."
+        },
+        {
+          "name": "explicit-state-and-weight-census",
+          "admitted": true,
+          "reason": "explicit-state-and-weight-census retains the complete ensemble distinction."
+        }
+      ]
+    },
+    {
+      "key": "scope",
+      "choices": [
+        {
+          "name": "asymptotic-universal-law",
+          "admitted": false,
+          "reason": "asymptotic-universal-law closes a distinction required by scope."
+        },
+        {
+          "name": "declared-chain-state-and-resolution-boundary",
+          "admitted": true,
+          "reason": "declared-chain-state-and-resolution-boundary retains the complete scope distinction."
+        }
+      ]
+    },
+    {
+      "key": "certificate",
+      "choices": [
+        {
+          "name": "size-scalar-only",
+          "admitted": false,
+          "reason": "size-scalar-only closes a distinction required by certificate."
+        },
+        {
+          "name": "positions-centroid-squares-weights-and-boundary-trace",
+          "admitted": true,
+          "reason": "positions-centroid-squares-weights-and-boundary-trace retains the complete certificate distinction."
+        }
+      ]
+    }
+  ],
+  "exact_result": "complete-ordered-chain-carrier__complete-generated-finite-conformation-support__exact-rational-position-word__exact-finite-centroid__exact-mean-squared-centroid-distance__explicit-state-and-weight-census__declared-chain-state-and-resolution-boundary__positions-centroid-squares-weights-and-boundary-trace",
+  "induction_base": "One complete finite POLY-010 carrier supplies the first registered witness.",
+  "induction_step": "Every successor retains all earlier carriers, distinctions, paths, resources and ownership boundaries before appending one lawful transition.",
+  "exclusions": [
+    "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no measured polymer value equation distribution trend or favorable row selects the survivor",
+    "no first extraction failure source defect adverse row or unresolved record retires an obligation"
+  ],
+  "operational_witnesses": [
+    [
+      "chain",
+      "complete-ordered-chain-carrier",
+      true
+    ],
+    [
+      "states",
+      "complete-generated-finite-conformation-support",
+      true
+    ],
+    [
+      "positions",
+      "exact-rational-position-word",
+      true
+    ],
+    [
+      "centre",
+      "exact-finite-centroid",
+      true
+    ],
+    [
+      "size",
+      "exact-mean-squared-centroid-distance",
+      true
+    ],
+    [
+      "ensemble",
+      "explicit-state-and-weight-census",
+      true
+    ],
+    [
+      "scope",
+      "declared-chain-state-and-resolution-boundary",
+      true
+    ],
+    [
+      "certificate",
+      "positions-centroid-squares-weights-and-boundary-trace",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-POLY-010",
+  "expected_observation_label": "complete-poly-010-postseal-source-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-POLY-010-CHAIN-WORD",
+      "source_id": "NIST-QUINTUPLE-DETECTOR-COPOLYMER",
+      "source_locator": "word",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-010-FINITE-POSITIONS",
+      "source_id": "NIST-BRANCH-PLACEMENT-DILUTE-SOLUTION",
+      "source_locator": "positions",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-010-EXACT-CENTROID",
+      "source_id": "NIST-QUINTUPLE-DETECTOR-COPOLYMER",
+      "source_locator": "centroid",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-010-SQUARED-SIZE",
+      "source_id": "NIST-BRANCH-PLACEMENT-DILUTE-SOLUTION",
+      "source_locator": "size",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-010-CONFORMATION-SUPPORT",
+      "source_id": "NIST-QUINTUPLE-DETECTOR-COPOLYMER",
+      "source_locator": "support",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-010-ARCHITECTURE-SIZE",
+      "source_id": "NIST-BRANCH-PLACEMENT-DILUTE-SOLUTION",
+      "source_locator": "size",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-010-METHOD-BOUNDARY",
+      "source_id": "NIST-QUINTUPLE-DETECTOR-COPOLYMER",
+      "source_locator": "boundary",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-010-ADVERSE-CONTINUUM-ROOT",
+      "source_id": "NIST-BRANCH-PLACEMENT-DILUTE-SOLUTION",
+      "source_locator": "root",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+  "falsification_condition": "POLY-010 halts if its survivor is nonunique; a registered target, source byte, measured value, unit, uncertainty, adverse, absent, unavailable, inconsistent or unresolved row is omitted; a source outcome selects the native law; or the reconstruction retry is erased."
+}

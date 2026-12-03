@@ -1,0 +1,19 @@
+import SFT.Chemistry.PolymerConformationSize
+#print axioms SFT.Chemistry.PolymerConformationSize.sum
+#print axioms SFT.Chemistry.PolymerConformationSize.coordinate
+#print axioms SFT.Chemistry.PolymerConformationSize.centre
+#print axioms SFT.Chemistry.PolymerConformationSize.square
+#print axioms SFT.Chemistry.PolymerConformationSize.distanceSquared
+#print axioms SFT.Chemistry.PolymerConformationSize.meanSquared
+#print axioms SFT.Chemistry.PolymerConformationSize.squaredRadius
+#print axioms SFT.Chemistry.PolymerConformationSize.emptyRejected
+#print axioms SFT.Chemistry.PolymerConformationSize.zeroRankRejected
+#print axioms SFT.Chemistry.PolymerConformationSize.acceptedPositive
+#print axioms SFT.Chemistry.PolymerConformationSize.squareEmpty
+#print axioms SFT.Chemistry.PolymerConformationSize.squareOrientation
+#print axioms SFT.Chemistry.PolymerConformationSize.equalCoordinateSquare
+#print axioms SFT.Chemistry.PolymerConformationSize.coordinateCentreFormula
+#print axioms SFT.Chemistry.PolymerConformationSize.one
+#print axioms SFT.Chemistry.PolymerConformationSize.three
+#print axioms SFT.Chemistry.PolymerConformationSize.originalPoints
+#print axioms SFT.Chemistry.PolymerConformationSize.originalSquaredRadius

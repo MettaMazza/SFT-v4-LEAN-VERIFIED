@@ -1,0 +1,22 @@
+import SFT.Chemistry.PolymerConformationSizeEvidence
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.witnesses
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.claimId
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.dependencies
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.candidateRecord
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.completenessRecord
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.registrationData
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.registration
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.censusData
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.census
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.decisionData
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.decideCandidate
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.closureValue
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.exclusions
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.closureData
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.closure
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.control
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.runControls
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.PolymerConformationSizeEvidence.decisionSurvival

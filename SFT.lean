@@ -19097,3 +19097,15 @@ import SFT.Chemistry.PolymerGelationAnalysis
 import SFT.Chemistry.PolymerGelationExperiment
 
 import SFT.Chemistry.PolymerGelationValidation
+
+import SFT.Chemistry.PolymerConformationSize
+
+import SFT.Chemistry.PolymerConformationSizeGrammar
+
+import SFT.Chemistry.PolymerConformationSizeEvidence
+
+import SFT.Chemistry.PolymerConformationSizeAnalysis
+
+import SFT.Chemistry.PolymerConformationSizeExperiment
+
+import SFT.Chemistry.PolymerConformationSizeValidation

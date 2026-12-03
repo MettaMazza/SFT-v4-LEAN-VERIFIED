@@ -1,0 +1,9 @@
+import SFT.Chemistry.PolymerConformationSizeValidation
+#print axioms SFT.Chemistry.PolymerConformationSizeValidation.inputValues
+#print axioms SFT.Chemistry.PolymerConformationSizeValidation.sealPrediction
+#print axioms SFT.Chemistry.PolymerConformationSizeValidation.certificate
+#print axioms SFT.Chemistry.PolymerConformationSizeValidation.isolation
+#print axioms SFT.Chemistry.PolymerConformationSizeValidation.custodyCertificate
+#print axioms SFT.Chemistry.PolymerConformationSizeValidation.predictionLabel
+#print axioms SFT.Chemistry.PolymerConformationSizeValidation.validateResolved
+#print axioms SFT.Chemistry.PolymerConformationSizeValidation.validate

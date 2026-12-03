@@ -122411,9 +122411,16 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-CHEM-POLYMER-CONFORMATION-SIZE-010-ebdb8895ec6882a4.json",
       "statement": "A finite chain conformation is a generated ordered position word and its squared size is the exact mean squared displacement from its exact centroid; no continuum random walk or irrational root enters the native result.",
       "title": "Fold polymer conformation and size law",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Chemistry/PolymerConformationSize.lean",
+        "SFT/Chemistry/PolymerConformationSizeGrammar.lean",
+        "SFT/Chemistry/PolymerConformationSizeEvidence.lean",
+        "SFT/Chemistry/PolymerConformationSizeAnalysis.lean",
+        "SFT/Chemistry/PolymerConformationSizeExperiment.lean",
+        "SFT/Chemistry/PolymerConformationSizeValidation.lean"
+      ],
+      "artifact_runtime_parity": "PASS 3586 exact operation outputs; complete256programme; original independent validator and3adverses; original21artifact surface,8targets,omission rejection and full validator output.",
       "registration_sha256": "f4c42822a8d3ed2f9197b9533908cc42ea75437bbc2217967f81ea35be2ace26",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -122460,6 +122467,16 @@
         "statement": "A finite chain conformation is a generated ordered position word and its squared size is the exact mean squared displacement from its exact centroid; no continuum random walk or irrational root enters the native result.",
         "status": "empirically_tested",
         "title": "Fold polymer conformation and size law"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2084_POLYMER_CONFORMATION_SIZE_COMPLETION.json",
+      "source_translation": "Complete source-bound POLY010 translation;127 own audited empty-axiom declarations; existing exact scalar and conformer derivations reused.",
+      "verified_scope": "Exact squared_radius_of_gyration over signed rational coordinates, including zero. Original empty/rank guards, full coordinate centroid, squared deviations and mean; original strictly-positive output guard and exact source error messages. Reused proved FoldScalar arithmetic and positive count division. Proved square orientation, cancellation of identical coordinates, centroid formula, domain rejections and original points1,3 squared radius1. Complete256grammar/controls, own010native witness and all source anchors, original8targets and full original validator. Shared sourcePrefix reused with unchanged source/input hashes.",
+      "component_verification": {
+        "audit": "verification/TURN2084_POLYMER_CONFORMATION_SIZE/polymer2084_full_audit_report.json",
+        "empty_axiom_declarations": 127,
+        "entry_complete": true,
+        "original_full_empirical_replay_passed": true
       }
     },
     {
@@ -207495,13 +207512,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-03T17:26:52.635782+00:00",
+  "updated_at": "2026-12-03T17:39:30.817674+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1381,
-    "fully_reconstructed_claims": 1400,
-    "axiom_free_exported_results": 79227,
-    "axiom_free_audited_definitions_and_theorems": 191371
+    "pending": 1380,
+    "fully_reconstructed_claims": 1401,
+    "axiom_free_exported_results": 79277,
+    "axiom_free_audited_definitions_and_theorems": 191498
   }
 }

@@ -18919,3 +18919,17 @@ import SFT.Chemistry.AtomMappingBalanceAnalysis
 import SFT.Chemistry.AtomMappingBalanceExperiment
 
 import SFT.Chemistry.AtomMappingBalanceValidation
+
+import SFT.Chemistry.MolecularSimilarity
+
+import SFT.Chemistry.MolecularSimilaritySets
+
+import SFT.Chemistry.MolecularSimilarityGrammar
+
+import SFT.Chemistry.MolecularSimilarityEvidence
+
+import SFT.Chemistry.MolecularSimilarityAnalysis
+
+import SFT.Chemistry.MolecularSimilarityExperiment
+
+import SFT.Chemistry.MolecularSimilarityValidation

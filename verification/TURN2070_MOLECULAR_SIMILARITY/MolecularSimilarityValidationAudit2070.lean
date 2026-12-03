@@ -1,0 +1,11 @@
+import SFT.Chemistry.MolecularSimilarityValidation
+#print axioms SFT.Chemistry.MolecularSimilarityValidation.inputValues
+#print axioms SFT.Chemistry.MolecularSimilarityValidation.sealPrediction
+#print axioms SFT.Chemistry.MolecularSimilarityValidation.certificate
+#print axioms SFT.Chemistry.MolecularSimilarityValidation.isolation
+#print axioms SFT.Chemistry.MolecularSimilarityValidation.custodyCertificate
+#print axioms SFT.Chemistry.MolecularSimilarityValidation.predictionLabel
+#print axioms SFT.Chemistry.MolecularSimilarityValidation.validateResolved
+#print axioms SFT.Chemistry.MolecularSimilarityValidation.vaultBinding
+#print axioms SFT.Chemistry.MolecularSimilarityValidation.validate
+#print axioms SFT.Chemistry.MolecularSimilarityValidation.originalVaultBinding

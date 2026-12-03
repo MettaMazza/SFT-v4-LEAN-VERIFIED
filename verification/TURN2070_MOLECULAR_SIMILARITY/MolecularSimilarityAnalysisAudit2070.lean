@@ -1,0 +1,7 @@
+import SFT.Chemistry.MolecularSimilarityAnalysis
+#print axioms SFT.Chemistry.MolecularSimilarityAnalysis.claimId
+#print axioms SFT.Chemistry.MolecularSimilarityAnalysis.targetIds
+#print axioms SFT.Chemistry.MolecularSimilarityAnalysis.similarityPath
+#print axioms SFT.Chemistry.MolecularSimilarityAnalysis.independentSurface
+#print axioms SFT.Chemistry.MolecularSimilarityAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.MolecularSimilarityAnalysis.exactAnalysis

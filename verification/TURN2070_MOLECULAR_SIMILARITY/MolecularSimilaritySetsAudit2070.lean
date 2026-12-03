@@ -1,0 +1,4 @@
+import SFT.Chemistry.MolecularSimilaritySets
+#print axioms SFT.Chemistry.MolecularSimilaritySets.uniqueHasNoDuplicates
+#print axioms SFT.Chemistry.MolecularSimilaritySets.intersectionCountsDistinct
+#print axioms SFT.Chemistry.MolecularSimilaritySets.differenceCountsDistinct

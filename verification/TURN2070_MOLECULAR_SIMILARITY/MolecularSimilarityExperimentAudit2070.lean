@@ -1,0 +1,16 @@
+import SFT.Chemistry.MolecularSimilarityExperiment
+#print axioms SFT.Chemistry.MolecularSimilarityExperiment.claimId
+#print axioms SFT.Chemistry.MolecularSimilarityExperiment.experimentId
+#print axioms SFT.Chemistry.MolecularSimilarityExperiment.expectedLabel
+#print axioms SFT.Chemistry.MolecularSimilarityExperiment.falsification
+#print axioms SFT.Chemistry.MolecularSimilarityExperiment.sourceIds
+#print axioms SFT.Chemistry.MolecularSimilarityExperiment.targetIds
+#print axioms SFT.Chemistry.MolecularSimilarityExperiment.snapshotHashes
+#print axioms SFT.Chemistry.MolecularSimilarityExperiment.predictionDocument
+#print axioms SFT.Chemistry.MolecularSimilarityExperiment.registration
+#print axioms SFT.Chemistry.MolecularSimilarityExperiment.programFields
+#print axioms SFT.Chemistry.MolecularSimilarityExperiment.labelValue
+#print axioms SFT.Chemistry.MolecularSimilarityExperiment.envelope
+#print axioms SFT.Chemistry.MolecularSimilarityExperiment.dimensions
+#print axioms SFT.Chemistry.MolecularSimilarityExperiment.distinct
+#print axioms SFT.Chemistry.MolecularSimilarityExperiment.validateSpec

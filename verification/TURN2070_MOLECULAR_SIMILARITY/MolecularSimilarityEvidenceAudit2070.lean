@@ -1,0 +1,22 @@
+import SFT.Chemistry.MolecularSimilarityEvidence
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.witnesses
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.claimId
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.dependencies
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.candidateRecord
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.completenessRecord
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.registrationData
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.registration
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.censusData
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.census
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.decisionData
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.decideCandidate
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.closureValue
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.exclusions
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.closureData
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.closure
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.control
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.runControls
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.MolecularSimilarityEvidence.decisionSurvival

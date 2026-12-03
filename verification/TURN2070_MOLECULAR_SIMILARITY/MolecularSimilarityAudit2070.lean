@@ -1,0 +1,22 @@
+import SFT.Chemistry.MolecularSimilarity
+#print axioms SFT.Chemistry.MolecularSimilarity.labelsEqual
+#print axioms SFT.Chemistry.MolecularSimilarity.kindEqual
+#print axioms SFT.Chemistry.MolecularSimilarity.contains
+#print axioms SFT.Chemistry.MolecularSimilarity.unique
+#print axioms SFT.Chemistry.MolecularSimilarity.atomKinds
+#print axioms SFT.Chemistry.MolecularSimilarity.bondKinds
+#print axioms SFT.Chemistry.MolecularSimilarity.intersection
+#print axioms SFT.Chemistry.MolecularSimilarity.difference
+#print axioms SFT.Chemistry.MolecularSimilarity.exactOrEmpty
+#print axioms SFT.Chemistry.MolecularSimilarity.assemble
+#print axioms SFT.Chemistry.MolecularSimilarity.exactSimilarityVector
+#print axioms SFT.Chemistry.MolecularSimilarity.labelsEqualSound
+#print axioms SFT.Chemistry.MolecularSimilarity.labelsEqualReflexive
+#print axioms SFT.Chemistry.MolecularSimilarity.kindEqualSound
+#print axioms SFT.Chemistry.MolecularSimilarity.kindEqualReflexive
+#print axioms SFT.Chemistry.MolecularSimilarity.containsExact
+#print axioms SFT.Chemistry.MolecularSimilarity.uniqueExact
+#print axioms SFT.Chemistry.MolecularSimilarity.intersectionExact
+#print axioms SFT.Chemistry.MolecularSimilarity.differenceExact
+#print axioms SFT.Chemistry.MolecularSimilarity.emptyIsStructural
+#print axioms SFT.Chemistry.MolecularSimilarity.positiveIsExact

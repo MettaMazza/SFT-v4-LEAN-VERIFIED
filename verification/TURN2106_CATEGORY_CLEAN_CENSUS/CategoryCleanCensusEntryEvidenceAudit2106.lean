@@ -1,0 +1,18 @@
+import SFT.Physics.CategoryCleanCensusEntryEvidence
+#print axioms SFT.Physics.CategoryCleanCensusEntryEvidence.candidateRecord
+#print axioms SFT.Physics.CategoryCleanCensusEntryEvidence.completenessRecord
+#print axioms SFT.Physics.CategoryCleanCensusEntryEvidence.registrationData
+#print axioms SFT.Physics.CategoryCleanCensusEntryEvidence.registration
+#print axioms SFT.Physics.CategoryCleanCensusEntryEvidence.generatedCandidateData
+#print axioms SFT.Physics.CategoryCleanCensusEntryEvidence.censusData
+#print axioms SFT.Physics.CategoryCleanCensusEntryEvidence.census
+#print axioms SFT.Physics.CategoryCleanCensusEntryEvidence.decisionData
+#print axioms SFT.Physics.CategoryCleanCensusEntryEvidence.decision
+#print axioms SFT.Physics.CategoryCleanCensusEntryEvidence.decideCandidate
+#print axioms SFT.Physics.CategoryCleanCensusEntryEvidence.closureData
+#print axioms SFT.Physics.CategoryCleanCensusEntryEvidence.closure
+#print axioms SFT.Physics.CategoryCleanCensusEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Physics.CategoryCleanCensusEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Physics.CategoryCleanCensusEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Physics.CategoryCleanCensusEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Physics.CategoryCleanCensusEntryEvidence.lookupDependsOnlyOnIdentifier

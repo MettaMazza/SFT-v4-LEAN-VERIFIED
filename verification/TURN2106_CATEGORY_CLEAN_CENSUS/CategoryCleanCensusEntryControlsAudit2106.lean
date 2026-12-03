@@ -1,0 +1,15 @@
+import SFT.Physics.CategoryCleanCensusEntryControls
+#print axioms SFT.Physics.CategoryCleanCensusEntryControls.exclusions
+#print axioms SFT.Physics.CategoryCleanCensusEntryControls.closureValue
+#print axioms SFT.Physics.CategoryCleanCensusEntryControls.falseCandidate
+#print axioms SFT.Physics.CategoryCleanCensusEntryControls.survivorIds
+#print axioms SFT.Physics.CategoryCleanCensusEntryControls.record
+#print axioms SFT.Physics.CategoryCleanCensusEntryControls.falsePremise
+#print axioms SFT.Physics.CategoryCleanCensusEntryControls.tamperedSource
+#print axioms SFT.Physics.CategoryCleanCensusEntryControls.tamperedArtifact
+#print axioms SFT.Physics.CategoryCleanCensusEntryControls.boundary
+#print axioms SFT.Physics.CategoryCleanCensusEntryControls.falsePremisePassed
+#print axioms SFT.Physics.CategoryCleanCensusEntryControls.boundaryPassed
+#print axioms SFT.Physics.CategoryCleanCensusEntryControls.controlRecords
+#print axioms SFT.Physics.CategoryCleanCensusEntryControls.resultData
+#print axioms SFT.Physics.CategoryCleanCensusEntryControls.runControls

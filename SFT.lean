@@ -19295,3 +19295,13 @@ import SFT.Physics.HeptaBetaEntryGrammar
 import SFT.Physics.HeptaBetaEntryControls
 
 import SFT.Physics.HeptaBetaEntryEvidence
+
+import SFT.Physics.CategoryCleanParticleCensus
+
+import SFT.Physics.CategoryCleanCensusEntryWitnesses
+
+import SFT.Physics.CategoryCleanCensusEntryGrammar
+
+import SFT.Physics.CategoryCleanCensusEntryControls
+
+import SFT.Physics.CategoryCleanCensusEntryEvidence

@@ -1,0 +1,11 @@
+import SFT.Physics.CategoryCleanCensusEntryWitnesses
+#print axioms SFT.Physics.CategoryCleanCensusEntryWitnesses.sectorCheck
+#print axioms SFT.Physics.CategoryCleanCensusEntryWitnesses.fermionCheck
+#print axioms SFT.Physics.CategoryCleanCensusEntryWitnesses.smithionCheck
+#print axioms SFT.Physics.CategoryCleanCensusEntryWitnesses.totalCheck
+#print axioms SFT.Physics.CategoryCleanCensusEntryWitnesses.witnesses
+#print axioms SFT.Physics.CategoryCleanCensusEntryWitnesses.sectorCheckPassed
+#print axioms SFT.Physics.CategoryCleanCensusEntryWitnesses.fermionCheckPassed
+#print axioms SFT.Physics.CategoryCleanCensusEntryWitnesses.smithionCheckPassed
+#print axioms SFT.Physics.CategoryCleanCensusEntryWitnesses.totalCheckPassed
+#print axioms SFT.Physics.CategoryCleanCensusEntryWitnesses.allWitnessesPass

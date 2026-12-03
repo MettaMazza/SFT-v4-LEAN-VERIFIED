@@ -19325,3 +19325,17 @@ import SFT.Physics.SmithionSearchEntryGrammar
 import SFT.Physics.SmithionSearchEntryControls
 
 import SFT.Physics.SmithionSearchEntryEvidence
+
+import SFT.Physics.NewSectorObservationWitnesses
+
+import SFT.Physics.NewSectorObservationGrammar
+
+import SFT.Physics.NewSectorObservationEvidence
+
+import SFT.Physics.NewSectorObservationDirect
+
+import SFT.Physics.NewSectorObservationExperiment
+
+import SFT.Physics.NewSectorObservationBaseValidation
+
+import SFT.Physics.NewSectorObservationValidation

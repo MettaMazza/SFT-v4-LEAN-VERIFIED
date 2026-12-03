@@ -1,0 +1,4 @@
+import SFT.Physics.NewSectorObservationValidation
+#print axioms SFT.Physics.NewSectorObservationValidation.merge
+#print axioms SFT.Physics.NewSectorObservationValidation.validate
+#print axioms SFT.Physics.NewSectorObservationValidation.failedSourcePreventsMeasurement

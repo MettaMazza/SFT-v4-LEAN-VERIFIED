@@ -1,0 +1,11 @@
+import SFT.Physics.NewSectorObservationBaseValidation
+#print axioms SFT.Physics.NewSectorObservationBaseValidation.inputValues
+#print axioms SFT.Physics.NewSectorObservationBaseValidation.sealPrediction
+#print axioms SFT.Physics.NewSectorObservationBaseValidation.programFields
+#print axioms SFT.Physics.NewSectorObservationBaseValidation.observation
+#print axioms SFT.Physics.NewSectorObservationBaseValidation.certificate
+#print axioms SFT.Physics.NewSectorObservationBaseValidation.isolation
+#print axioms SFT.Physics.NewSectorObservationBaseValidation.custodyCertificate
+#print axioms SFT.Physics.NewSectorObservationBaseValidation.receipt
+#print axioms SFT.Physics.NewSectorObservationBaseValidation.validate
+#print axioms SFT.Physics.NewSectorObservationBaseValidation.resealRejected

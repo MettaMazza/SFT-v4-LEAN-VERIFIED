@@ -1,0 +1,13 @@
+import SFT.Physics.NewSectorObservationWitnesses
+#print axioms SFT.Physics.NewSectorObservationWitnesses.phenotypesCheck
+#print axioms SFT.Physics.NewSectorObservationWitnesses.slopesCheck
+#print axioms SFT.Physics.NewSectorObservationWitnesses.censusCheck
+#print axioms SFT.Physics.NewSectorObservationWitnesses.boundaryCheck
+#print axioms SFT.Physics.NewSectorObservationWitnesses.signaturesCheck
+#print axioms SFT.Physics.NewSectorObservationWitnesses.witnesses
+#print axioms SFT.Physics.NewSectorObservationWitnesses.phenotypesCheckPassed
+#print axioms SFT.Physics.NewSectorObservationWitnesses.slopesCheckPassed
+#print axioms SFT.Physics.NewSectorObservationWitnesses.censusCheckPassed
+#print axioms SFT.Physics.NewSectorObservationWitnesses.boundaryCheckPassed
+#print axioms SFT.Physics.NewSectorObservationWitnesses.signaturesCheckPassed
+#print axioms SFT.Physics.NewSectorObservationWitnesses.allWitnessesPass

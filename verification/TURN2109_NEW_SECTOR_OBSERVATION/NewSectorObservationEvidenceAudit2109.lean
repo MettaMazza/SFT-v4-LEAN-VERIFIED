@@ -1,0 +1,22 @@
+import SFT.Physics.NewSectorObservationEvidence
+#print axioms SFT.Physics.NewSectorObservationEvidence.witnesses
+#print axioms SFT.Physics.NewSectorObservationEvidence.claimId
+#print axioms SFT.Physics.NewSectorObservationEvidence.dependencies
+#print axioms SFT.Physics.NewSectorObservationEvidence.candidateRecord
+#print axioms SFT.Physics.NewSectorObservationEvidence.completenessRecord
+#print axioms SFT.Physics.NewSectorObservationEvidence.registrationData
+#print axioms SFT.Physics.NewSectorObservationEvidence.registration
+#print axioms SFT.Physics.NewSectorObservationEvidence.generatedCandidateData
+#print axioms SFT.Physics.NewSectorObservationEvidence.censusData
+#print axioms SFT.Physics.NewSectorObservationEvidence.census
+#print axioms SFT.Physics.NewSectorObservationEvidence.decisionData
+#print axioms SFT.Physics.NewSectorObservationEvidence.decideCandidate
+#print axioms SFT.Physics.NewSectorObservationEvidence.closureValue
+#print axioms SFT.Physics.NewSectorObservationEvidence.exclusions
+#print axioms SFT.Physics.NewSectorObservationEvidence.closureData
+#print axioms SFT.Physics.NewSectorObservationEvidence.closure
+#print axioms SFT.Physics.NewSectorObservationEvidence.control
+#print axioms SFT.Physics.NewSectorObservationEvidence.runControls
+#print axioms SFT.Physics.NewSectorObservationEvidence.registrationNoAxioms
+#print axioms SFT.Physics.NewSectorObservationEvidence.registrationNoFreeParameters
+#print axioms SFT.Physics.NewSectorObservationEvidence.decisionSurvival

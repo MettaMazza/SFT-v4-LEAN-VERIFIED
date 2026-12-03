@@ -19155,3 +19155,13 @@ import SFT.Physics.TeslaBoundedCavityEntryGrammar
 import SFT.Physics.TeslaBoundedCavityEntryControls
 
 import SFT.Physics.TeslaBoundedCavityEntryEvidence
+
+import SFT.Physics.TeslaOddQuarter
+
+import SFT.Physics.TeslaOddQuarterEntryWitnesses
+
+import SFT.Physics.TeslaOddQuarterEntryGrammar
+
+import SFT.Physics.TeslaOddQuarterEntryControls
+
+import SFT.Physics.TeslaOddQuarterEntryEvidence

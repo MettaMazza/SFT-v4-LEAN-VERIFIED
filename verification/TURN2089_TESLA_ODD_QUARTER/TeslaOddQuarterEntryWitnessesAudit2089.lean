@@ -1,0 +1,9 @@
+import SFT.Physics.TeslaOddQuarterEntryWitnesses
+#print axioms SFT.Physics.TeslaOddQuarterEntryWitnesses.oddPrefixCheck
+#print axioms SFT.Physics.TeslaOddQuarterEntryWitnesses.roleClosureCheck
+#print axioms SFT.Physics.TeslaOddQuarterEntryWitnesses.evenExclusionCheck
+#print axioms SFT.Physics.TeslaOddQuarterEntryWitnesses.witnesses
+#print axioms SFT.Physics.TeslaOddQuarterEntryWitnesses.oddPrefixPassed
+#print axioms SFT.Physics.TeslaOddQuarterEntryWitnesses.roleClosurePassed
+#print axioms SFT.Physics.TeslaOddQuarterEntryWitnesses.evenExclusionPassed
+#print axioms SFT.Physics.TeslaOddQuarterEntryWitnesses.allWitnessesPass

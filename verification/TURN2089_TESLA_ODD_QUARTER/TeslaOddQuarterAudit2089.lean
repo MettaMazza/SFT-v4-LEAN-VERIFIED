@@ -1,0 +1,21 @@
+import SFT.Physics.TeslaOddQuarter
+#print axioms SFT.Physics.TeslaOddQuarter.positiveCount
+#print axioms SFT.Physics.TeslaOddQuarter.predecessor
+#print axioms SFT.Physics.TeslaOddQuarter.oddQuarterCount
+#print axioms SFT.Physics.TeslaOddQuarter.boundaryRoles
+#print axioms SFT.Physics.TeslaOddQuarter.predecessorBeyondOne
+#print axioms SFT.Physics.TeslaOddQuarter.oneRejected
+#print axioms SFT.Physics.TeslaOddQuarter.booleanRejected
+#print axioms SFT.Physics.TeslaOddQuarter.predecessorFirst
+#print axioms SFT.Physics.TeslaOddQuarter.oddQuarterValue
+#print axioms SFT.Physics.TeslaOddQuarter.successorClosure
+#print axioms SFT.Physics.TeslaOddQuarter.originalBoundaryRoles
+#print axioms SFT.Physics.TeslaOddQuarter.opposite
+#print axioms SFT.Physics.TeslaOddQuarter.roleAfter
+#print axioms SFT.Physics.TeslaOddQuarter.oppositeTwice
+#print axioms SFT.Physics.TeslaOddQuarter.evenRole
+#print axioms SFT.Physics.TeslaOddQuarter.oddRole
+#print axioms SFT.Physics.TeslaOddQuarter.generatedOpposedRole
+#print axioms SFT.Physics.TeslaOddQuarter.adjacentEvenExcluded
+#print axioms SFT.Physics.TeslaOddQuarter.nextModeAddsTwo
+#print axioms SFT.Physics.TeslaOddQuarter.firstMode

@@ -1,0 +1,18 @@
+import SFT.Physics.TeslaOddQuarterEntryEvidence
+#print axioms SFT.Physics.TeslaOddQuarterEntryEvidence.candidateRecord
+#print axioms SFT.Physics.TeslaOddQuarterEntryEvidence.completenessRecord
+#print axioms SFT.Physics.TeslaOddQuarterEntryEvidence.registrationData
+#print axioms SFT.Physics.TeslaOddQuarterEntryEvidence.registration
+#print axioms SFT.Physics.TeslaOddQuarterEntryEvidence.generatedCandidateData
+#print axioms SFT.Physics.TeslaOddQuarterEntryEvidence.censusData
+#print axioms SFT.Physics.TeslaOddQuarterEntryEvidence.census
+#print axioms SFT.Physics.TeslaOddQuarterEntryEvidence.decisionData
+#print axioms SFT.Physics.TeslaOddQuarterEntryEvidence.decision
+#print axioms SFT.Physics.TeslaOddQuarterEntryEvidence.decideCandidate
+#print axioms SFT.Physics.TeslaOddQuarterEntryEvidence.closureData
+#print axioms SFT.Physics.TeslaOddQuarterEntryEvidence.closure
+#print axioms SFT.Physics.TeslaOddQuarterEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Physics.TeslaOddQuarterEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Physics.TeslaOddQuarterEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Physics.TeslaOddQuarterEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Physics.TeslaOddQuarterEntryEvidence.lookupDependsOnlyOnIdentifier

@@ -1,0 +1,29 @@
+"""Verify all frozen checkpoint paths against the actual public commit tree."""
+from pathlib import Path
+import json
+import sys
+import urllib.request
+
+w = Path(__file__).resolve().parent
+commit_sha = sys.argv[1]
+manifest_name = sys.argv[2]
+receipt_name = sys.argv[3]
+api = 'https://api.github.com/repos/MettaMazza/SFT-v4-LEAN-VERIFIED'
+def get(path):
+    with urllib.request.urlopen(api + path, timeout=60) as response:
+        return json.load(response)
+commit = get('/git/commits/' + commit_sha)
+assert commit['sha'] == commit_sha
+tree = get('/git/trees/' + commit['tree']['sha'] + '?recursive=1')
+assert not tree['truncated']
+actual = {x['path']: x['sha'] for x in tree['tree'] if x['type'] == 'blob'}
+manifest = json.loads((w / manifest_name).read_text())
+for entry in manifest:
+    assert actual.get(entry['path']) == entry['sha'], entry['path']
+assert get('/git/ref/heads/main')['object']['sha'] == commit_sha
+receipt = dict(status='PASS', commit=commit_sha, tree=commit['tree']['sha'],
+               paths=len(manifest), completed_entries=json.loads(Path(next(x['file'] for x in manifest if x['path']=='COVERAGE.json')).read_text())['summary']['fully_reconstructed_claims'] if any(x['path']=='COVERAGE.json' for x in manifest) else None,
+               method='Every frozen file Git blob SHA matches the complete public commit tree; main head confirmed')
+(w / receipt_name).write_text(json.dumps(receipt, indent=2) + '\n')
+(w / (receipt_name + '.tree.json')).write_text(json.dumps(tree) + '\n')
+print(json.dumps(receipt))

@@ -1,0 +1,148 @@
+{
+  "program": {
+    "instructions": [
+      {
+        "arguments": [
+          "registered-premise"
+        ],
+        "destination": "premise",
+        "opcode": "input"
+      },
+      {
+        "arguments": [
+          "chemical-observation",
+          "complete-anal-020-postseal-source-vector"
+        ],
+        "destination": "prediction",
+        "opcode": "label"
+      },
+      {
+        "arguments": [
+          "premise",
+          "prediction"
+        ],
+        "destination": "bound-result",
+        "opcode": "pair"
+      },
+      {
+        "arguments": [
+          "prediction"
+        ],
+        "destination": "",
+        "opcode": "emit"
+      }
+    ],
+    "program_id": "SFT-EXP-CHEM-ELECTROANALYTICAL-RESPONSE-020-prediction",
+    "schema": "sft-v3-fold-program/1"
+  },
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-CHEM-ELECTROANALYTICAL-RESPONSE-020",
+    "comparison_implementation_inaccessible_to_prediction_execution": true,
+    "development_observation_disclosed": true,
+    "experiment_id": "SFT-EXP-CHEM-ELECTROANALYTICAL-RESPONSE-020",
+    "external_target_api_absent_from_candidate_generator_and_eliminator": true,
+    "falsification_condition": "ANAL-020 halts if its survivor is nonunique; any registered source, target, value, line, page, condition, unit, uncertainty, favorable, adverse, absent, unavailable, unresolved, fitted, superseded or transport row is omitted; the implementation-distinct reconstruction disagrees; any dependency is missing; or external evidence selects the native law.",
+    "frozen_relation": "held-analyte-electrode-cell-identity__held-ordered-applied-potential-path__held-oxidation-reduction-current-side__exact-positive-current-magnitude-or-EmptyOne__held-electrode-reaction-correspondence__held-scan-medium-reference-condition__complete-trace-error-background-custody__successor-appends-path-without-changing-prior-response",
+    "not_claimed_as_unknown-target_forward_prediction": true,
+    "observation_may_have_informed_question_and_candidate_relation": true,
+    "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "chemical-observation",
+            "complete-anal-020-postseal-source-vector"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-CHEM-ELECTROANALYTICAL-RESPONSE-020-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "provenance": "observational_derivation",
+    "sealed_consequence_label": "complete-anal-020-postseal-source-vector",
+    "target_content_inaccessible_to_prediction_execution": true,
+    "target_references": [
+      [
+        "SFT-CHEM-ANAL-020-ANALYTE-ELECTRODE-CELL-IDENTITY",
+        "IUPAC-ELECTROCHEMICAL-METHODS-2019",
+        "sft chem anal 020 analyte electrode cell identity",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-020-ORDERED-POTENTIAL-PATH",
+        "NIST-VOLTAMMETRIC-LOD-STUDY",
+        "sft chem anal 020 ordered potential path",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-020-COMPLETE-CURRENT-TRACE",
+        "IUPAC-ELECTROCHEMICAL-METHODS-2019",
+        "sft chem anal 020 complete current trace",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-020-REACTION-CORRESPONDENCE",
+        "NIST-VOLTAMMETRIC-LOD-STUDY",
+        "sft chem anal 020 reaction correspondence",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-020-SCAN-MEDIUM-REFERENCE-CONDITION",
+        "IUPAC-ELECTROCHEMICAL-METHODS-2019",
+        "sft chem anal 020 scan medium reference condition",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-020-BACKGROUND-UNCERTAINTY",
+        "NIST-VOLTAMMETRIC-LOD-STUDY",
+        "sft chem anal 020 background uncertainty",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-020-STATUS-ADVERSE-ABSENT",
+        "IUPAC-ELECTROCHEMICAL-METHODS-2019",
+        "sft chem anal 020 status adverse absent",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-020-COMPLETE-SOURCE",
+        "NIST-VOLTAMMETRIC-LOD-STUDY",
+        "sft chem anal 020 complete source",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ]
+    ]
+  }
+}

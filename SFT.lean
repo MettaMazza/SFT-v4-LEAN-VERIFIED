@@ -18753,3 +18753,13 @@ import SFT.Chemistry.ElectrophoreticMobilitySeparationAnalysis
 import SFT.Chemistry.ElectrophoreticMobilitySeparationExperiment
 
 import SFT.Chemistry.ElectrophoreticMobilitySeparationValidation
+
+import SFT.Chemistry.ElectroanalyticalResponseGrammar
+
+import SFT.Chemistry.ElectroanalyticalResponseEvidence
+
+import SFT.Chemistry.ElectroanalyticalResponseAnalysis
+
+import SFT.Chemistry.ElectroanalyticalResponseExperiment
+
+import SFT.Chemistry.ElectroanalyticalResponseValidation

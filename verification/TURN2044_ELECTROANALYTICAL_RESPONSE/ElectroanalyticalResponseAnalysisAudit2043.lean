@@ -1,0 +1,6 @@
+import SFT.Chemistry.ElectroanalyticalResponseAnalysis
+#print axioms SFT.Chemistry.ElectroanalyticalResponseAnalysis.claimId
+#print axioms SFT.Chemistry.ElectroanalyticalResponseAnalysis.targetIds
+#print axioms SFT.Chemistry.ElectroanalyticalResponseAnalysis.independentSurface
+#print axioms SFT.Chemistry.ElectroanalyticalResponseAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.ElectroanalyticalResponseAnalysis.exactAnalysis

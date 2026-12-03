@@ -1,0 +1,24 @@
+import SFT.Chemistry.ElectroanalyticalResponseEvidence
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.witnessPassed
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.witnesses
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.claimId
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.dependencies
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.candidateRecord
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.completenessRecord
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.registrationData
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.registration
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.censusData
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.census
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.decisionData
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.decideCandidate
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.closureValue
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.exclusions
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.closureData
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.closure
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.control
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.runControls
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.decisionSurvival
+#print axioms SFT.Chemistry.ElectroanalyticalResponseEvidence.originalEightWitnesses

@@ -1,0 +1,249 @@
+{
+  "claim_id": "SFT-CHEM-ELECTROANALYTICAL-RESPONSE-020",
+  "title": "Fold electroanalytical response law",
+  "statement": "Held analyte/electrode/cell identities and an ordered applied-potential path force a complete exact current-response trace with reaction and adverse custody.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-CHEM-ANALYTICAL-COMPLETE-RECORD-001",
+    "SFT-CHEM-ELECTRODE-POTENTIAL-CHEMICAL-RELATION-002",
+    "SFT-CHEM-CELL-POTENTIAL-COMPOSITION-003",
+    "SFT-CHEM-ELECTRODE-REACTION-RATE-009"
+  ],
+  "generation_rule": "Generate the literal product of the eight frozen ANAL-020 custody decisions.",
+  "grammar_boundary": "Eight binary dimensions exhaust the registered ANAL-020 carrier, relation, exact-support, condition, custody and extension forms; 2^8 = 256 generated candidates.",
+  "dimensions": [
+    {
+      "key": "system",
+      "choices": [
+        {
+          "name": "current-curve-without-system",
+          "admitted": false,
+          "reason": "A curve alone loses analyte and cell identity."
+        },
+        {
+          "name": "held-analyte-electrode-cell-identity",
+          "admitted": true,
+          "reason": "Complete system identity remains."
+        }
+      ]
+    },
+    {
+      "key": "path",
+      "choices": [
+        {
+          "name": "unordered-potential-points",
+          "admitted": false,
+          "reason": "An unordered set loses scan causality."
+        },
+        {
+          "name": "held-ordered-applied-potential-path",
+          "admitted": true,
+          "reason": "Potential order remains."
+        }
+      ]
+    },
+    {
+      "key": "orientation",
+      "choices": [
+        {
+          "name": "signed-current-as-native-number",
+          "admitted": false,
+          "reason": "A signed number conflates direction and magnitude."
+        },
+        {
+          "name": "held-oxidation-reduction-current-side",
+          "admitted": true,
+          "reason": "Current direction is held."
+        }
+      ]
+    },
+    {
+      "key": "response",
+      "choices": [
+        {
+          "name": "floating-current",
+          "admitted": false,
+          "reason": "A float is not native exact support."
+        },
+        {
+          "name": "exact-positive-current-magnitude-or-EmptyOne",
+          "admitted": true,
+          "reason": "Current magnitude is exact or absent."
+        }
+      ]
+    },
+    {
+      "key": "reaction",
+      "choices": [
+        {
+          "name": "peak-without-electrode-reaction",
+          "admitted": false,
+          "reason": "A peak alone loses chemical transition identity."
+        },
+        {
+          "name": "held-electrode-reaction-correspondence",
+          "admitted": true,
+          "reason": "Reaction correspondence remains."
+        }
+      ]
+    },
+    {
+      "key": "condition",
+      "choices": [
+        {
+          "name": "scan-rate-free-curve",
+          "admitted": false,
+          "reason": "Scan rate, medium and reference affect response."
+        },
+        {
+          "name": "held-scan-medium-reference-condition",
+          "admitted": true,
+          "reason": "All conditions remain."
+        }
+      ]
+    },
+    {
+      "key": "custody",
+      "choices": [
+        {
+          "name": "selected-peak-values",
+          "admitted": false,
+          "reason": "Peak selection erases baseline and adverse trace rows."
+        },
+        {
+          "name": "complete-trace-error-background-custody",
+          "admitted": true,
+          "reason": "Every trace row remains."
+        }
+      ]
+    },
+    {
+      "key": "extension",
+      "choices": [
+        {
+          "name": "refitted-longer-scan",
+          "admitted": false,
+          "reason": "Refitting changes prior trace points."
+        },
+        {
+          "name": "successor-appends-path-without-changing-prior-response",
+          "admitted": true,
+          "reason": "Extension is append-only."
+        }
+      ]
+    }
+  ],
+  "exact_result": "held-analyte-electrode-cell-identity__held-ordered-applied-potential-path__held-oxidation-reduction-current-side__exact-positive-current-magnitude-or-EmptyOne__held-electrode-reaction-correspondence__held-scan-medium-reference-condition__complete-trace-error-background-custody__successor-appends-path-without-changing-prior-response",
+  "induction_base": "One complete held ANAL-020 record supplies the first lawful exact support or structural EmptyOne case.",
+  "induction_step": "Every successor appends a complete held record without changing any earlier carrier, condition, comparison, adverse result or uncertainty custody.",
+  "exclusions": [
+    "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no external value equation model fit sign zero outcome prominent row or favorable subset selects the survivor",
+    "all favorable adverse absent unavailable unresolved predicted fitted uncertain superseded and transport rows remain"
+  ],
+  "operational_witnesses": [
+    [
+      "system",
+      "Complete system identity remains.",
+      true
+    ],
+    [
+      "path",
+      "Potential order remains.",
+      true
+    ],
+    [
+      "orientation",
+      "Current direction is held.",
+      true
+    ],
+    [
+      "response",
+      "Current magnitude is exact or absent.",
+      true
+    ],
+    [
+      "reaction",
+      "Reaction correspondence remains.",
+      true
+    ],
+    [
+      "condition",
+      "All conditions remain.",
+      true
+    ],
+    [
+      "custody",
+      "Every trace row remains.",
+      true
+    ],
+    [
+      "extension",
+      "Extension is append-only.",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-ELECTROANALYTICAL-RESPONSE-020",
+  "expected_observation_label": "complete-anal-020-postseal-source-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-ANAL-020-ANALYTE-ELECTRODE-CELL-IDENTITY",
+      "source_id": "IUPAC-ELECTROCHEMICAL-METHODS-2019",
+      "source_locator": "sft chem anal 020 analyte electrode cell identity",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-020-ORDERED-POTENTIAL-PATH",
+      "source_id": "NIST-VOLTAMMETRIC-LOD-STUDY",
+      "source_locator": "sft chem anal 020 ordered potential path",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-020-COMPLETE-CURRENT-TRACE",
+      "source_id": "IUPAC-ELECTROCHEMICAL-METHODS-2019",
+      "source_locator": "sft chem anal 020 complete current trace",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-020-REACTION-CORRESPONDENCE",
+      "source_id": "NIST-VOLTAMMETRIC-LOD-STUDY",
+      "source_locator": "sft chem anal 020 reaction correspondence",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-020-SCAN-MEDIUM-REFERENCE-CONDITION",
+      "source_id": "IUPAC-ELECTROCHEMICAL-METHODS-2019",
+      "source_locator": "sft chem anal 020 scan medium reference condition",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-020-BACKGROUND-UNCERTAINTY",
+      "source_id": "NIST-VOLTAMMETRIC-LOD-STUDY",
+      "source_locator": "sft chem anal 020 background uncertainty",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-020-STATUS-ADVERSE-ABSENT",
+      "source_id": "IUPAC-ELECTROCHEMICAL-METHODS-2019",
+      "source_locator": "sft chem anal 020 status adverse absent",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-020-COMPLETE-SOURCE",
+      "source_id": "NIST-VOLTAMMETRIC-LOD-STUDY",
+      "source_locator": "sft chem anal 020 complete source",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+  "falsification_condition": "ANAL-020 halts if its survivor is nonunique; any registered source, target, value, line, page, condition, unit, uncertainty, favorable, adverse, absent, unavailable, unresolved, fitted, superseded or transport row is omitted; the implementation-distinct reconstruction disagrees; any dependency is missing; or external evidence selects the native law."
+}

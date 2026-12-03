@@ -1,0 +1,16 @@
+import SFT.Chemistry.ElectroanalyticalResponseExperiment
+#print axioms SFT.Chemistry.ElectroanalyticalResponseExperiment.claimId
+#print axioms SFT.Chemistry.ElectroanalyticalResponseExperiment.experimentId
+#print axioms SFT.Chemistry.ElectroanalyticalResponseExperiment.expectedLabel
+#print axioms SFT.Chemistry.ElectroanalyticalResponseExperiment.falsification
+#print axioms SFT.Chemistry.ElectroanalyticalResponseExperiment.sourceIds
+#print axioms SFT.Chemistry.ElectroanalyticalResponseExperiment.targetIds
+#print axioms SFT.Chemistry.ElectroanalyticalResponseExperiment.snapshotHashes
+#print axioms SFT.Chemistry.ElectroanalyticalResponseExperiment.predictionDocument
+#print axioms SFT.Chemistry.ElectroanalyticalResponseExperiment.registration
+#print axioms SFT.Chemistry.ElectroanalyticalResponseExperiment.programFields
+#print axioms SFT.Chemistry.ElectroanalyticalResponseExperiment.labelValue
+#print axioms SFT.Chemistry.ElectroanalyticalResponseExperiment.envelope
+#print axioms SFT.Chemistry.ElectroanalyticalResponseExperiment.dimensions
+#print axioms SFT.Chemistry.ElectroanalyticalResponseExperiment.distinct
+#print axioms SFT.Chemistry.ElectroanalyticalResponseExperiment.validateSpec

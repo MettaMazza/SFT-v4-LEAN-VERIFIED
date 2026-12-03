@@ -1,0 +1,174 @@
+{
+  "claim_id": "SFT-CHEM-SMITHIUM-ION-OXIDATION-LADDER-001",
+  "title": "Exact Smithium positive-ion and oxidation ladder",
+  "statement": "The sealed 8s2 5g6 active support forces seven retained +2 through +8 oxidation/ion records by removing the 8s pair before the six 5g carriers.",
+  "dependencies": [
+    "SFT-CHEM-SMITHIUM-LIFETIME-BOUNDARY-001",
+    "SFT-CHEM-REDOX-OXIDATION-STATE-001",
+    "SFT-CHEM-MOLECULAR-IONIZATION-ENERGY-007"
+  ],
+  "evidence_mode": "formal",
+  "generation_rule": "Generate all 256 ion-ladder forms and every positive removal count from the 8s pair through the six 5g carriers.",
+  "grammar_boundary": "The seven structurally admissible positive oxidation counts +2 through +8 of the sealed 8s2 5g6 Smithium active configuration.",
+  "axes": [
+    {
+      "key": "coordinate",
+      "question": "Which element carrier is retained?",
+      "choices": [
+        {
+          "name": "selected-element-name",
+          "admitted": false,
+          "reason": "A selected name does not reconstruct a nuclear/electronic coordinate."
+        },
+        {
+          "name": "sealed-126-184-310-coordinate",
+          "admitted": true,
+          "reason": "The admitted Smithium predecessor fixes all three positive coordinates."
+        }
+      ]
+    },
+    {
+      "key": "conservation",
+      "question": "Which transformations are lawful?",
+      "choices": [
+        {
+          "name": "outcome-only-transformation",
+          "admitted": false,
+          "reason": "An outcome without the complete carrier ledger can hide loss or invention."
+        },
+        {
+          "name": "complete-positive-carrier-ledger",
+          "admitted": true,
+          "reason": "Every proton, neutron, mass and electron carrier is retained or explicitly transferred."
+        }
+      ]
+    },
+    {
+      "key": "relation",
+      "question": "Which family relation survives?",
+      "choices": [
+        {
+          "name": "free-or-imported-relation",
+          "admitted": false,
+          "reason": "A free or imported relation is not forced by the dependencies."
+        },
+        {
+          "name": "ordered-8s-then-5g-removal-with-identity-retained",
+          "admitted": true,
+          "reason": "The admitted active support fixes the two 8s carriers and six 5g carriers and retains the proton identity at every removal."
+        }
+      ]
+    },
+    {
+      "key": "enumeration",
+      "question": "How are alternatives exhausted?",
+      "choices": [
+        {
+          "name": "selected-favourable-example",
+          "admitted": false,
+          "reason": "One favourable example cannot establish uniqueness."
+        },
+        {
+          "name": "complete-declared-product",
+          "admitted": true,
+          "reason": "Every form inside the frozen grammar occurs exactly once."
+        }
+      ]
+    },
+    {
+      "key": "measurement",
+      "question": "May an observed value select the law?",
+      "choices": [
+        {
+          "name": "target-before-seal",
+          "admitted": false,
+          "reason": "Target access before the derivation seal is fitting."
+        },
+        {
+          "name": "formal-seal-before-target-access",
+          "admitted": true,
+          "reason": "The exact law closes before any external outcome is opened."
+        }
+      ]
+    },
+    {
+      "key": "record",
+      "question": "Which external outcomes remain?",
+      "choices": [
+        {
+          "name": "favourable-only-record",
+          "admitted": false,
+          "reason": "Selective retention destroys empirical falsifiability."
+        },
+        {
+          "name": "favourable-adverse-absent-unresolved-held",
+          "admitted": true,
+          "reason": "Every result class remains visible and separately typed."
+        }
+      ]
+    },
+    {
+      "key": "absence",
+      "question": "How is an unavailable magnitude represented?",
+      "choices": [
+        {
+          "name": "invented-numerical-placeholder",
+          "admitted": false,
+          "reason": "A placeholder turns absence into a false number."
+        },
+        {
+          "name": "structural-absence-and-explicit-halt",
+          "admitted": true,
+          "reason": "The unavailable value is held as absence and numerical evaluation halts."
+        }
+      ]
+    },
+    {
+      "key": "extension",
+      "question": "Is an exception required?",
+      "choices": [
+        {
+          "name": "free-extra-rule",
+          "admitted": false,
+          "reason": "An exception is an unforced parameter."
+        },
+        {
+          "name": "no-extra-rule",
+          "admitted": true,
+          "reason": "The admitted dependencies exhaust the frozen boundary."
+        }
+      ]
+    }
+  ],
+  "exact_result": "The exact structural ladder has seven records: +2 leaves [Og]5g6 with 124 electrons; each successor removes one further 5g carrier; +8 leaves the [Og] core with 118 electrons. These are structural admissibility classes, not measured abundances or guaranteed isolable compounds.",
+  "induction_base": "Removing the complete 8s pair yields the +2 record with six 5g carriers retained.",
+  "induction_step": "Each positive successor removes one held 5g carrier, reduces the electron count by one and preserves Z=126 until +8 closes the active support.",
+  "exclusions": [
+    "no apparatus, projectile, target, beam energy, cross-section or production yield selected as a law",
+    "no lifetime, branching ratio, transition energy, wavelength or line intensity invented without measurement",
+    "no current non-observation relabelled as disproof and no standing prediction relabelled as discovery",
+    "no numerical absence used as a proof value; absence is a held structural record",
+    "no negative, irrational, imaginary, floating, fitted, free or target-selected proof magnitude",
+    "no V1/V2 answer used to select a survivor; prior work supplies only the reconstruction question"
+  ],
+  "witnesses": [
+    {
+      "name": "seven-states",
+      "statement": "Seven positive ladder states are generated.",
+      "passed": true
+    },
+    {
+      "name": "plus-two",
+      "statement": "The +2 state retains six 5g carriers and 124 electrons.",
+      "passed": true
+    },
+    {
+      "name": "plus-eight",
+      "statement": "The +8 state closes the active support at 118 electrons.",
+      "passed": true
+    }
+  ],
+  "provenance": [
+    "forward_forcing"
+  ]
+}

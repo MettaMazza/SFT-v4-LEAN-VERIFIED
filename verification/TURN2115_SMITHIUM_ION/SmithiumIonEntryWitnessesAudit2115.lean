@@ -1,0 +1,9 @@
+import SFT.Chemistry.SmithiumIonEntryWitnesses
+#print axioms SFT.Chemistry.SmithiumIonEntryWitnesses.sevenCheck
+#print axioms SFT.Chemistry.SmithiumIonEntryWitnesses.plusTwoCheck
+#print axioms SFT.Chemistry.SmithiumIonEntryWitnesses.plusEightCheck
+#print axioms SFT.Chemistry.SmithiumIonEntryWitnesses.witnesses
+#print axioms SFT.Chemistry.SmithiumIonEntryWitnesses.sevenCheckPassed
+#print axioms SFT.Chemistry.SmithiumIonEntryWitnesses.plusTwoCheckPassed
+#print axioms SFT.Chemistry.SmithiumIonEntryWitnesses.plusEightCheckPassed
+#print axioms SFT.Chemistry.SmithiumIonEntryWitnesses.allWitnessesPass

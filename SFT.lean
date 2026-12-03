@@ -18821,3 +18821,17 @@ import SFT.Chemistry.MolecularGraphCellTransport
 import SFT.Chemistry.MolecularGraphFiniteRefinement
 
 import SFT.Chemistry.MolecularGraphFiniteWord
+
+import SFT.Chemistry.MolecularGraphIsomorphism
+
+import SFT.Chemistry.MolecularGraphIsomorphismGrammar
+
+import SFT.Chemistry.MolecularGraphIsomorphismEvidence
+
+import SFT.Chemistry.MolecularGraphIsomorphismAnalysis
+
+import SFT.Chemistry.MolecularGraphIsomorphismExperiment
+
+import SFT.Chemistry.MolecularGraphIsomorphismValidation
+
+import SFT.Chemistry.MolecularGraphIsomorphismWitness

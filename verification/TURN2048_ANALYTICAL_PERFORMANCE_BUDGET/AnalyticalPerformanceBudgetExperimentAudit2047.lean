@@ -1,0 +1,16 @@
+import SFT.Chemistry.AnalyticalPerformanceBudgetExperiment
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetExperiment.claimId
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetExperiment.experimentId
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetExperiment.expectedLabel
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetExperiment.falsification
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetExperiment.sourceIds
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetExperiment.targetIds
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetExperiment.snapshotHashes
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetExperiment.predictionDocument
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetExperiment.registration
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetExperiment.programFields
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetExperiment.labelValue
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetExperiment.envelope
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetExperiment.dimensions
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetExperiment.distinct
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetExperiment.validateSpec

@@ -1,0 +1,252 @@
+{
+  "claim_id": "SFT-CHEM-ANALYTICAL-PERFORMANCE-BUDGET-022",
+  "title": "Fold complete analytical performance and uncertainty budget",
+  "statement": "One analytical result is admissible only with jointly retained traceability, trueness, precision, sensitivity, selectivity, detection/quantification and uncertainty custody.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-CHEM-ANALYTICAL-COMPLETE-RECORD-001",
+    "SFT-CHEM-ANALYTICAL-ACCURACY-TRUENESS-001",
+    "SFT-CHEM-ANALYTICAL-PRECISION-REPEATABILITY-002",
+    "SFT-CHEM-ANALYTICAL-SENSITIVITY-003",
+    "SFT-CHEM-ANALYTICAL-DETECTION-QUANTIFICATION-004",
+    "SFT-CHEM-ANALYTICAL-SELECTIVITY-INTERFERENCE-005",
+    "SFT-CHEM-MULTIMODAL-MOLECULAR-IDENTITY-021"
+  ],
+  "generation_rule": "Generate the literal product of the eight frozen ANAL-022 custody decisions.",
+  "grammar_boundary": "Eight binary dimensions exhaust the registered ANAL-022 carrier, relation, exact-support, condition, custody and extension forms; 2^8 = 256 generated candidates.",
+  "dimensions": [
+    {
+      "key": "result",
+      "choices": [
+        {
+          "name": "detached-final-number",
+          "admitted": false,
+          "reason": "A final number loses its analytical carrier."
+        },
+        {
+          "name": "held-result-sample-measurand-method",
+          "admitted": true,
+          "reason": "Complete result identity remains."
+        }
+      ]
+    },
+    {
+      "key": "traceability",
+      "choices": [
+        {
+          "name": "untraced-reference",
+          "admitted": false,
+          "reason": "An untraced result has no comparison chain."
+        },
+        {
+          "name": "complete-reference-traceability-chain",
+          "admitted": true,
+          "reason": "Traceability remains."
+        }
+      ]
+    },
+    {
+      "key": "trueness",
+      "choices": [
+        {
+          "name": "precision-as-trueness",
+          "admitted": false,
+          "reason": "Repeatability cannot establish reference agreement."
+        },
+        {
+          "name": "exact-trueness-relation-or-EmptyOne",
+          "admitted": true,
+          "reason": "Trueness remains separate."
+        }
+      ]
+    },
+    {
+      "key": "precision",
+      "choices": [
+        {
+          "name": "single-observation-precision",
+          "admitted": false,
+          "reason": "One observation cannot establish repeatability."
+        },
+        {
+          "name": "complete-replicate-precision-relation",
+          "admitted": true,
+          "reason": "Replicate structure remains."
+        }
+      ]
+    },
+    {
+      "key": "response",
+      "choices": [
+        {
+          "name": "sensitivity-without-domain",
+          "admitted": false,
+          "reason": "A slope without support/domain is incomplete."
+        },
+        {
+          "name": "exact-sensitivity-selectivity-domain",
+          "admitted": true,
+          "reason": "Response and interference domain remain."
+        }
+      ]
+    },
+    {
+      "key": "decision",
+      "choices": [
+        {
+          "name": "single-detection-threshold",
+          "admitted": false,
+          "reason": "Detection cannot substitute for quantification."
+        },
+        {
+          "name": "separate-detection-quantification-custody",
+          "admitted": true,
+          "reason": "Decision classes remain separate."
+        }
+      ]
+    },
+    {
+      "key": "uncertainty",
+      "choices": [
+        {
+          "name": "single-combined-error-number",
+          "admitted": false,
+          "reason": "One scalar hides components and alternatives."
+        },
+        {
+          "name": "complete-component-dependency-uncertainty-budget",
+          "admitted": true,
+          "reason": "Every uncertainty component remains."
+        }
+      ]
+    },
+    {
+      "key": "extension",
+      "choices": [
+        {
+          "name": "replaced-validation-study",
+          "admitted": false,
+          "reason": "Replacement loses prior evidence."
+        },
+        {
+          "name": "successor-retains-and-appends-validation-records",
+          "admitted": true,
+          "reason": "Validation evidence appends."
+        }
+      ]
+    }
+  ],
+  "exact_result": "held-result-sample-measurand-method__complete-reference-traceability-chain__exact-trueness-relation-or-EmptyOne__complete-replicate-precision-relation__exact-sensitivity-selectivity-domain__separate-detection-quantification-custody__complete-component-dependency-uncertainty-budget__successor-retains-and-appends-validation-records",
+  "induction_base": "One complete held ANAL-022 record supplies the first lawful exact support or structural EmptyOne case.",
+  "induction_step": "Every successor appends a complete held record without changing any earlier carrier, condition, comparison, adverse result or uncertainty custody.",
+  "exclusions": [
+    "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no external value equation model fit sign zero outcome prominent row or favorable subset selects the survivor",
+    "all favorable adverse absent unavailable unresolved predicted fitted uncertain superseded and transport rows remain"
+  ],
+  "operational_witnesses": [
+    [
+      "result",
+      "Complete result identity remains.",
+      true
+    ],
+    [
+      "traceability",
+      "Traceability remains.",
+      true
+    ],
+    [
+      "trueness",
+      "Trueness remains separate.",
+      true
+    ],
+    [
+      "precision",
+      "Replicate structure remains.",
+      true
+    ],
+    [
+      "response",
+      "Response and interference domain remain.",
+      true
+    ],
+    [
+      "decision",
+      "Decision classes remain separate.",
+      true
+    ],
+    [
+      "uncertainty",
+      "Every uncertainty component remains.",
+      true
+    ],
+    [
+      "extension",
+      "Validation evidence appends.",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-ANALYTICAL-PERFORMANCE-BUDGET-022",
+  "expected_observation_label": "complete-anal-022-postseal-source-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-ANAL-022-RESULT-TRACEABILITY-IDENTITY",
+      "source_id": "SFT-V3-ANAL-001-011-IMMUTABLE-EVIDENCE",
+      "source_locator": "sft chem anal 022 result traceability identity",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-022-ACCURACY-TRUENESS",
+      "source_id": "NIST-VOLTAMMETRIC-LOD-STUDY",
+      "source_locator": "sft chem anal 022 accuracy trueness",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-022-PRECISION-REPEATABILITY",
+      "source_id": "NIST-SRM-1980-ELECTROPHORETIC-MOBILITY",
+      "source_locator": "sft chem anal 022 precision repeatability",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-022-SENSITIVITY-SELECTIVITY",
+      "source_id": "SFT-V3-ANAL-001-011-IMMUTABLE-EVIDENCE",
+      "source_locator": "sft chem anal 022 sensitivity selectivity",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-022-DETECTION-QUANTIFICATION",
+      "source_id": "NIST-VOLTAMMETRIC-LOD-STUDY",
+      "source_locator": "sft chem anal 022 detection quantification",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-022-COMPLETE-UNCERTAINTY-BUDGET",
+      "source_id": "NIST-SRM-1980-ELECTROPHORETIC-MOBILITY",
+      "source_locator": "sft chem anal 022 complete uncertainty budget",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-022-STATUS-ADVERSE-ABSENT",
+      "source_id": "SFT-V3-ANAL-001-011-IMMUTABLE-EVIDENCE",
+      "source_locator": "sft chem anal 022 status adverse absent",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-022-COMPLETE-SOURCE",
+      "source_id": "NIST-VOLTAMMETRIC-LOD-STUDY",
+      "source_locator": "sft chem anal 022 complete source",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+  "falsification_condition": "ANAL-022 halts if its survivor is nonunique; any registered source, target, value, line, page, condition, unit, uncertainty, favorable, adverse, absent, unavailable, unresolved, fitted, superseded or transport row is omitted; the implementation-distinct reconstruction disagrees; any dependency is missing; or external evidence selects the native law."
+}

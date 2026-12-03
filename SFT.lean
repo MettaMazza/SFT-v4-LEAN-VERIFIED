@@ -18773,3 +18773,13 @@ import SFT.Chemistry.MultimodalMolecularIdentityAnalysis
 import SFT.Chemistry.MultimodalMolecularIdentityExperiment
 
 import SFT.Chemistry.MultimodalMolecularIdentityValidation
+
+import SFT.Chemistry.AnalyticalPerformanceBudgetGrammar
+
+import SFT.Chemistry.AnalyticalPerformanceBudgetEvidence
+
+import SFT.Chemistry.AnalyticalPerformanceBudgetAnalysis
+
+import SFT.Chemistry.AnalyticalPerformanceBudgetExperiment
+
+import SFT.Chemistry.AnalyticalPerformanceBudgetValidation

@@ -1,0 +1,10 @@
+import SFT.Chemistry.AnalyticalPerformanceBudgetAnalysis
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetAnalysis.claimId
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetAnalysis.targetIds
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetAnalysis.priorNumbers
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetAnalysis.rowLength
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetAnalysis.surfaceChecks
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetAnalysis.targetChecks
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetAnalysis.independentSurface
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.AnalyticalPerformanceBudgetAnalysis.exactAnalysis

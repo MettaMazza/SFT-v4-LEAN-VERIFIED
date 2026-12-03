@@ -19355,3 +19355,13 @@ import SFT.Chemistry.SmithiumSynthesisEntryGrammar
 import SFT.Chemistry.SmithiumSynthesisEntryControls
 
 import SFT.Chemistry.SmithiumSynthesisEntryEvidence
+
+import SFT.Chemistry.SmithiumDecayLedger
+
+import SFT.Chemistry.SmithiumDecayEntryWitnesses
+
+import SFT.Chemistry.SmithiumDecayEntryGrammar
+
+import SFT.Chemistry.SmithiumDecayEntryControls
+
+import SFT.Chemistry.SmithiumDecayEntryEvidence

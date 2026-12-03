@@ -1,0 +1,18 @@
+import SFT.Chemistry.SmithiumDecayEntryEvidence
+#print axioms SFT.Chemistry.SmithiumDecayEntryEvidence.candidateRecord
+#print axioms SFT.Chemistry.SmithiumDecayEntryEvidence.completenessRecord
+#print axioms SFT.Chemistry.SmithiumDecayEntryEvidence.registrationData
+#print axioms SFT.Chemistry.SmithiumDecayEntryEvidence.registration
+#print axioms SFT.Chemistry.SmithiumDecayEntryEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.SmithiumDecayEntryEvidence.censusData
+#print axioms SFT.Chemistry.SmithiumDecayEntryEvidence.census
+#print axioms SFT.Chemistry.SmithiumDecayEntryEvidence.decisionData
+#print axioms SFT.Chemistry.SmithiumDecayEntryEvidence.decision
+#print axioms SFT.Chemistry.SmithiumDecayEntryEvidence.decideCandidate
+#print axioms SFT.Chemistry.SmithiumDecayEntryEvidence.closureData
+#print axioms SFT.Chemistry.SmithiumDecayEntryEvidence.closure
+#print axioms SFT.Chemistry.SmithiumDecayEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Chemistry.SmithiumDecayEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Chemistry.SmithiumDecayEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Chemistry.SmithiumDecayEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Chemistry.SmithiumDecayEntryEvidence.lookupDependsOnlyOnIdentifier

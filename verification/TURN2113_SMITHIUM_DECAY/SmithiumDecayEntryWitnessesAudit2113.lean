@@ -1,0 +1,9 @@
+import SFT.Chemistry.SmithiumDecayEntryWitnesses
+#print axioms SFT.Chemistry.SmithiumDecayEntryWitnesses.alphaCheck
+#print axioms SFT.Chemistry.SmithiumDecayEntryWitnesses.betaCheck
+#print axioms SFT.Chemistry.SmithiumDecayEntryWitnesses.fissionCheck
+#print axioms SFT.Chemistry.SmithiumDecayEntryWitnesses.witnesses
+#print axioms SFT.Chemistry.SmithiumDecayEntryWitnesses.alphaCheckPassed
+#print axioms SFT.Chemistry.SmithiumDecayEntryWitnesses.betaCheckPassed
+#print axioms SFT.Chemistry.SmithiumDecayEntryWitnesses.fissionCheckPassed
+#print axioms SFT.Chemistry.SmithiumDecayEntryWitnesses.allWitnessesPass

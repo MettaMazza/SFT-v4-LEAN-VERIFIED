@@ -1,0 +1,18 @@
+import SFT.Physics.HeptaPhenotypeEntryEvidence
+#print axioms SFT.Physics.HeptaPhenotypeEntryEvidence.candidateRecord
+#print axioms SFT.Physics.HeptaPhenotypeEntryEvidence.completenessRecord
+#print axioms SFT.Physics.HeptaPhenotypeEntryEvidence.registrationData
+#print axioms SFT.Physics.HeptaPhenotypeEntryEvidence.registration
+#print axioms SFT.Physics.HeptaPhenotypeEntryEvidence.generatedCandidateData
+#print axioms SFT.Physics.HeptaPhenotypeEntryEvidence.censusData
+#print axioms SFT.Physics.HeptaPhenotypeEntryEvidence.census
+#print axioms SFT.Physics.HeptaPhenotypeEntryEvidence.decisionData
+#print axioms SFT.Physics.HeptaPhenotypeEntryEvidence.decision
+#print axioms SFT.Physics.HeptaPhenotypeEntryEvidence.decideCandidate
+#print axioms SFT.Physics.HeptaPhenotypeEntryEvidence.closureData
+#print axioms SFT.Physics.HeptaPhenotypeEntryEvidence.closure
+#print axioms SFT.Physics.HeptaPhenotypeEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Physics.HeptaPhenotypeEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Physics.HeptaPhenotypeEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Physics.HeptaPhenotypeEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Physics.HeptaPhenotypeEntryEvidence.lookupDependsOnlyOnIdentifier

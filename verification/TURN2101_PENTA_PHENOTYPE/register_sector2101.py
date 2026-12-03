@@ -15,7 +15,7 @@ for artifact in manifest['artifacts']:assert 'sha256:'+H(w/'pinned1312'/artifact
 audit=dict(status='PASS',total=len(declarations),declarations=declarations,source_sha256=hashes,axiom_dependencies=[]);(w/'sector2101_full_audit_report.json').write_text(json.dumps(audit,indent=2)+'\n');reports.append('sector2101_full_audit_report.json')
 c=json.load(open(r/'COVERAGE.json'));by={x['claim_id']:x for x in c['claims']};x=by[cid];s=json.load(open(r/'CONTINUATION_STATE.json'));assert s['scientific_cursor']['next']==cid and x['lean_status']=='pending';assert all(by[d]['lean_status']=='complete'for d in x['v3_registration']['dependencies']);old=c['summary'].copy();assert old['fully_reconstructed_claims']==1414
 receipt='verification/TURN2101_PENTA_PHENOTYPE_COMPLETION.json';e=r/'verification/TURN2101_PENTA_PHENOTYPE';e.mkdir(exist_ok=True)
-for pat in ['*sector2101*.py','sector2101*json','sector2101*log','NewSectorPhenotype*2101*','recover_vacuum2097_build.py','vacuum2097_recovery_build.log']:
+for pat in ['*sector2101*.py','sector2101*json','sector2101*log','NewSectorPhenotype*2101*','PentaPhenotypeEntry*2101*']:
  for p in w.glob(pat):
   if p.is_file()and p.suffix in ['.py','.json','.log','.lean']:shutil.copyfile(p,e/p.name)
 oldNames=set(re.findall(r'^#print axioms (\S+)',(r/'Audit.lean').read_text(),re.M));newNames=[];corr=json.load(open(r/'reference/CORRESPONDENCE.json'));existing={row.get('lean_module')for row in corr['modules']};newAudit=[n for n in declarations if '/'.join(n.split('.')[:-1])+'.lean' not in existing];corr['modules']=[row for row in corr['modules']if row.get('v3_claim')!=cid];scopes={}

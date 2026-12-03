@@ -1,0 +1,11 @@
+import SFT.Physics.PentaPhenotypeEntryWitnesses
+#print axioms SFT.Physics.PentaPhenotypeEntryWitnesses.countsCheck
+#print axioms SFT.Physics.PentaPhenotypeEntryWitnesses.neutralPairsCheck
+#print axioms SFT.Physics.PentaPhenotypeEntryWitnesses.carrierCheck
+#print axioms SFT.Physics.PentaPhenotypeEntryWitnesses.neutralFibreCheck
+#print axioms SFT.Physics.PentaPhenotypeEntryWitnesses.witnesses
+#print axioms SFT.Physics.PentaPhenotypeEntryWitnesses.countsCheckPassed
+#print axioms SFT.Physics.PentaPhenotypeEntryWitnesses.neutralPairsCheckPassed
+#print axioms SFT.Physics.PentaPhenotypeEntryWitnesses.carrierCheckPassed
+#print axioms SFT.Physics.PentaPhenotypeEntryWitnesses.neutralFibreCheckPassed
+#print axioms SFT.Physics.PentaPhenotypeEntryWitnesses.allWitnessesPass

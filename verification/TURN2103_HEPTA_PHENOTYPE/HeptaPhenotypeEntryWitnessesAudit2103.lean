@@ -1,0 +1,11 @@
+import SFT.Physics.HeptaPhenotypeEntryWitnesses
+#print axioms SFT.Physics.HeptaPhenotypeEntryWitnesses.countsCheck
+#print axioms SFT.Physics.HeptaPhenotypeEntryWitnesses.neutralPairsCheck
+#print axioms SFT.Physics.HeptaPhenotypeEntryWitnesses.carrierCheck
+#print axioms SFT.Physics.HeptaPhenotypeEntryWitnesses.neutralFibreCheck
+#print axioms SFT.Physics.HeptaPhenotypeEntryWitnesses.witnesses
+#print axioms SFT.Physics.HeptaPhenotypeEntryWitnesses.countsCheckPassed
+#print axioms SFT.Physics.HeptaPhenotypeEntryWitnesses.neutralPairsCheckPassed
+#print axioms SFT.Physics.HeptaPhenotypeEntryWitnesses.carrierCheckPassed
+#print axioms SFT.Physics.HeptaPhenotypeEntryWitnesses.neutralFibreCheckPassed
+#print axioms SFT.Physics.HeptaPhenotypeEntryWitnesses.allWitnessesPass

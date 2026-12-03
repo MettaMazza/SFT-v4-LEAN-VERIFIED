@@ -1,0 +1,18 @@
+import SFT.Physics.PentaPhenotypeEntryEvidence
+#print axioms SFT.Physics.PentaPhenotypeEntryEvidence.candidateRecord
+#print axioms SFT.Physics.PentaPhenotypeEntryEvidence.completenessRecord
+#print axioms SFT.Physics.PentaPhenotypeEntryEvidence.registrationData
+#print axioms SFT.Physics.PentaPhenotypeEntryEvidence.registration
+#print axioms SFT.Physics.PentaPhenotypeEntryEvidence.generatedCandidateData
+#print axioms SFT.Physics.PentaPhenotypeEntryEvidence.censusData
+#print axioms SFT.Physics.PentaPhenotypeEntryEvidence.census
+#print axioms SFT.Physics.PentaPhenotypeEntryEvidence.decisionData
+#print axioms SFT.Physics.PentaPhenotypeEntryEvidence.decision
+#print axioms SFT.Physics.PentaPhenotypeEntryEvidence.decideCandidate
+#print axioms SFT.Physics.PentaPhenotypeEntryEvidence.closureData
+#print axioms SFT.Physics.PentaPhenotypeEntryEvidence.closure
+#print axioms SFT.Physics.PentaPhenotypeEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Physics.PentaPhenotypeEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Physics.PentaPhenotypeEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Physics.PentaPhenotypeEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Physics.PentaPhenotypeEntryEvidence.lookupDependsOnlyOnIdentifier

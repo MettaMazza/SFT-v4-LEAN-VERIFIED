@@ -1,0 +1,18 @@
+import SFT.Chemistry.SmithiumSpectroscopyEntryEvidence
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryEvidence.candidateRecord
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryEvidence.completenessRecord
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryEvidence.registrationData
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryEvidence.registration
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryEvidence.censusData
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryEvidence.census
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryEvidence.decisionData
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryEvidence.decision
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryEvidence.decideCandidate
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryEvidence.closureData
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryEvidence.closure
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryEvidence.lookupDependsOnlyOnIdentifier

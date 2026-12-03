@@ -1,0 +1,9 @@
+import SFT.Chemistry.SmithiumSpectroscopyEntryWitnesses
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryWitnesses.capacityCheck
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryWitnesses.holesCheck
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryWitnesses.classesCheck
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryWitnesses.witnesses
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryWitnesses.capacityCheckPassed
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryWitnesses.holesCheckPassed
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryWitnesses.classesCheckPassed
+#print axioms SFT.Chemistry.SmithiumSpectroscopyEntryWitnesses.allWitnessesPass

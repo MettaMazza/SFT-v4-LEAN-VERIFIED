@@ -1,0 +1,63 @@
+import SFT.Chemistry.SmithiumIonLadder
+namespace SFT.Chemistry.SmithiumSpectroscopicClasses
+open SFT.Physics
+set_option maxRecDepth 20000
+set_option maxHeartbeats 100000000
+structure Record where
+ conventionalOrbitalLabel : String
+ conventionalOrbitalRank : Nat
+ foldOrbitRank : Nat
+ capacity : Nat
+ occupation : Nat
+ holes : Nat
+ electricDipoleAdjacentClasses : List String
+ lineEnergy : String
+ wavelength : String
+
+def spectroscopicClassRecord : Except String Record := do
+ let capacity ← AtomicOrbitCapacity.orbitCapacity (.integer 5)
+ let holeCapacity ← AtomicOrbitCapacity.orbitCapacity (.integer 5)
+ pure ⟨"g",4,5,capacity,6,holeCapacity-6,["g-to-f","g-to-h","f-to-g","h-to-g"],
+ "unselected-standing-measurement","unselected-standing-measurement"⟩
+
+theorem exactRecord : spectroscopicClassRecord = .ok
+ ⟨"g",4,5,18,6,12,["g-to-f","g-to-h","f-to-g","h-to-g"],
+ "unselected-standing-measurement","unselected-standing-measurement"⟩ := rfl
+
+theorem generatedEighteenStates : (AtomicOrbitCapacity.states (AtomicOrbitCapacity.orientations 4)).length = 18 :=
+ AtomicOrbitCapacity.generatedCapacity 4
+
+theorem predecessorOccupation : (do
+ let record ← spectroscopicClassRecord
+ GBlockOperations.subshellOccupation (.integer 126) (.integer 5) (.integer (.ofNat record.foldOrbitRank))) = .ok [6] := by
+ rw [exactRecord]
+ exact Smithium.fiveGSix
+
+theorem completeOccupationAndHoles (record : Record) (h : spectroscopicClassRecord = .ok record) :
+ record.occupation+record.holes = record.capacity := by
+ rw [exactRecord] at h
+ cases Except.ok.inj h
+ rfl
+
+theorem foldConventionalRank (record : Record) (h : spectroscopicClassRecord = .ok record) :
+ record.foldOrbitRank = record.conventionalOrbitalRank+1 := by
+ rw [exactRecord] at h
+ cases Except.ok.inj h
+ rfl
+
+def adjacentRankPairs : List (Nat × Nat) := [(4,3),(4,5),(3,4),(5,4)]
+def oneRankApart (p : Nat × Nat) : Bool := p.1+1 == p.2 || p.2+1 == p.1
+
+theorem allFourE1Directions : adjacentRankPairs.all oneRankApart = true := rfl
+theorem exactlyFourClasses : (do let r ← spectroscopicClassRecord; pure r.electricDipoleAdjacentClasses.length) = .ok 4 := rfl
+
+theorem noLineValueInvented (record : Record) (h : spectroscopicClassRecord = .ok record) :
+ record.lineEnergy = "unselected-standing-measurement" ∧
+ record.wavelength = "unselected-standing-measurement" := by
+ rw [exactRecord] at h
+ cases Except.ok.inj h
+ exact ⟨rfl,rfl⟩
+
+theorem ionOccupationDoesNotChangeAdjacency (record : Record) (occupation : Nat) :
+ ({record with occupation := occupation}).electricDipoleAdjacentClasses = record.electricDipoleAdjacentClasses := rfl
+end SFT.Chemistry.SmithiumSpectroscopicClasses

@@ -1,0 +1,22 @@
+import SFT.Chemistry.AtomMappingBalanceEvidence
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.witnesses
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.claimId
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.dependencies
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.candidateRecord
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.completenessRecord
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.registrationData
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.registration
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.censusData
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.census
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.decisionData
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.decideCandidate
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.closureValue
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.exclusions
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.closureData
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.closure
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.control
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.runControls
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.AtomMappingBalanceEvidence.decisionSurvival

@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,385 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,386 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,385 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,386 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -61653,3 +61653,53 @@ The original eight binary grammar axes generate all 256 alternatives. Native dec
 Reaction Graph Generation is complete. The cumulative count is 1,385 of 2,781 source entries. All 145 own audited declarations have empty transitive Lean axiom dependencies; the established network, family, carrier and graph proofs are reused.
 
 Original source: commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/computational_chemistry_laws_v1.py:ReactionGraph and LAW_ROWS007; computational_chemistry_batch_v1.py:SPECS_BY_NUMBER007; computational_chemistry_validation_v1.py:_independent_surface007,exact_analysis,ComputationalChemistryValidator.validate; catalysis_interfaces_derivation.py:SFT-CHEM-NET-REACTION-001; stereochemistry_organic_polymer_derivation.py:SFT-CHEM-ORGANIC-REACTION-FAMILY-001. Lean: SFT/Chemistry/ReactionGraphCarrier.lean (construct,elementInventory,balanced,mappingComplete,balanceExact); ReactionGraphGeneration.lean (generatedProducts,generatedProductExact,transitionsSourceBound,generatedCarrierConservation,extensionRetainsProducts,completeBondChangeTrace,changedRowsExactly,mechanismRecordSeparate); ReactionGraphGenerationGrammar.lean, ReactionGraphGenerationEvidence.lean, ReactionGraphGenerationAnalysis.lean, ReactionGraphGenerationExperiment.lean and ReactionGraphGenerationValidation.lean. Reused derivations: ReactionNetwork.lean and ReactionFamily.lean; reused external parser: MechanismSearchAnalysis.lean. Evidence: verification/TURN2068_REACTION_GRAPH_COMPLETION.json and verification/TURN2068_REACTION_GRAPH. Chronology: TIMELINE.txt TURN2068.
+
+Atom mapping and reaction balance: complete support and carrier custody
+
+The original operation retains every reactant and product component. For reactant graphs G₁,…,G_p and product graphs H₁,…,H_q, its atom-position supports are
+
+S={(i,j):1≤i≤p, 1≤j≤|atoms(G_i)|},
+T={(i,j):1≤i≤q, 1≤j≤|atoms(H_i)|}.
+
+Each stored mapping row (i,j,k,l) has source projection (i,j) and terminal projection (k,l). Writing M for the complete ordered mapping list, the native mappingCriteriaExact theorem proves that the original Boolean mapping_complete is true exactly when
+
+∀x, x∈S ⇔ x∈π_s(M),
+∀y, y∈T ⇔ y∈π_t(M),
+|M|=|S|,
+|S|=|T|.
+
+These are the source's complete-support and cardinality criteria for the atom bijection. Equality is established constructively for both integer coordinates and then for coordinate pairs. The list-containment theorem identifies its Boolean test with actual membership; applying it in both directions establishes the exact source set equalities. Combining those equalities with the two cardinality comparisons yields the complete mapping criterion. Source and terminal supports include every component and every atom position. Integer zero and negative values are retained as possible raw mapping inputs and are evaluated by the original support test, without adding a different constructor guard.
+
+The associated element inventory is the exact sorted count of each held element identity across all components. Reusing the verified ReactionGraph carrier gives
+
+balanced(R)=true ⇔ elementInventory(R.reactants)=elementInventory(R.products).
+
+The original stoichiometric derivation supplies the corresponding complete species totals. For element e and held side σ,
+
+T_σ(e)=Σ_{species on σ} coefficient(species)·elementCount_e(species),
+closed(word) ⇔ ∀e,T_reactant(e)=T_product(e).
+
+Its paired successor retains the prior word and the complete per-element equality. This is element-by-element accounting, rather than a comparison of a single mass total.
+
+The source reaction derivation separately retains the complete carrier identities, including their held distinctions, through its placement ledger. Let L be that full source sequence and F the generated flows. The existing full-sequence theorem, reused here, proves
+
+map(carrier,destinations(F))=L.
+
+For every test χ on those held carriers, the corresponding count identity is
+
+inputCount_χ(F)=outputCount_χ(F).
+
+This retains the complete identity sequence, and therefore supports each element, isotope and held charge-hand/magnitude class without erasing distinctions into a signed net total. Across a mechanism, the original construction concatenates every elementary reaction's placement ledger; the same conservation theorem applies to that entire concatenation. No selected main component replaces the complete trace. The mapping-support test, element inventory and complete-carrier ledger keep their respective original definitions and roles.
+
+The source's empty-reactant/empty-product guard, stored integer mappings, sorted inventories and balance operation are reused unchanged from ReactionGraphCarrier. The retained 847 exact constructor/method comparisons cover complete and reordered mappings, duplicates, omissions, zero/negative coordinates, empty sides and distinct element labels. No completed carrier implementation is reconstructed for this entry.
+
+The eight original binary axes enumerate all 256 candidate forms. Native decisions, controls, closure and registration match the pinned source programme. The external comparison reads the complete remapped USPTO file and computes
+
+mappedRows=physicalLineCount(file)−1,
+mappedRows=claims[008].row_count=1,065,119.
+
+The native scan preserves Python's CR, CRLF and LF physical-line conventions and the final unterminated-line case, using bounded memory. Empty input retains the source result −1. All 7 summary fields and 8 target checks match; omitted targets, absent files, truncated data and empty data are rejected. The original TargetVault binding exception is preserved, while the 12 downstream component fields are independently compared with the original component execution.
+
+Atom Mapping and Reaction Balance is complete. The cumulative count is 1,386 of 2,781 source entries. All 124 own audited declarations have empty transitive Lean axiom dependencies, with the previously verified carrier and conservation work reused.
+
+Original source: commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/computational_chemistry_laws_v1.py:ReactionGraph.mapping_complete,element_inventory,balanced and LAW_ROWS008; computational_chemistry_batch_v1.py:SPECS_BY_NUMBER008; computational_chemistry_validation_v1.py:_independent_surface008,exact_analysis,ComputationalChemistryValidator.validate; composition_stoichiometry_batch_1.py:_side_totals,reaction_is_balanced and SFT-CHEM-STOICH-CONSERVATION-001; reaction_kinetics_derivation.py:reaction identity and mechanism. Lean: SFT/Chemistry/AtomMappingBalance.lean (integerEquality,pairEquality,containsExactly,setsExactly,mappingCriteriaExact,fullCarrierSequence,everyCarrierClassConserved,allMechanismComponentsConserved,inventoryBalanceExact), AtomMappingBalanceGrammar.lean, AtomMappingBalanceEvidence.lean, AtomMappingBalanceAnalysis.lean, AtomMappingBalanceExperiment.lean and AtomMappingBalanceValidation.lean. Reused implementations: ReactionGraphCarrier.lean, ReactionTotals.lean, ReactionIdentity.lean and ReactionMechanism.lean. Evidence: verification/TURN2069_ATOM_MAPPING_COMPLETION.json, verification/TURN2069_ATOM_MAPPING and verification/TURN2068_REACTION_GRAPH_COMPLETION.json. Chronology: TIMELINE.txt TURN2069.

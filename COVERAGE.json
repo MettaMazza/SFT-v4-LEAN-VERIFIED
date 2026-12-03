@@ -121201,9 +121201,16 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-CHEM-ATOM-MAPPING-REACTION-BALANCE-008-377ac33f481e02a1.json",
       "statement": "A lawful reaction requires a complete source-to-product carrier bijection and exact elemental, isotope and charge-hand custody across every component.",
       "title": "Fold atom-mapping and reaction-balance law",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Chemistry/AtomMappingBalance.lean",
+        "SFT/Chemistry/AtomMappingBalanceGrammar.lean",
+        "SFT/Chemistry/AtomMappingBalanceEvidence.lean",
+        "SFT/Chemistry/AtomMappingBalanceAnalysis.lean",
+        "SFT/Chemistry/AtomMappingBalanceExperiment.lean",
+        "SFT/Chemistry/AtomMappingBalanceValidation.lean"
+      ],
+      "artifact_runtime_parity": "PASS complete256programme/ownmanifest/3independentadverses,mapped-record bytes/8targets/7analysisfields/4analysisadverses,4instructions/16registrationfields/12downstreamfields;originalTargetVaultexceptionpreserved.",
       "registration_sha256": "5b9d4aa756445f6324ee83bfe2ca52bb48cedb3696f3fc0cc3144523ccc33d70",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -121246,6 +121253,16 @@
         "statement": "A lawful reaction requires a complete source-to-product carrier bijection and exact elemental, isotope and charge-hand custody across every component.",
         "status": "empirically_tested",
         "title": "Fold atom-mapping and reaction-balance law"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2069_ATOM_MAPPING_COMPLETION.json",
+      "source_translation": "Complete source-bound COMP008translation;124own audited empty-axiom declarations and completed molecular-carrier and order proofs reused.",
+      "verified_scope": "Exact original ReactionGraph.mapping_complete criteria: source/terminal membership equivalence and original cardinality equalities, using constructive integer/pair equality. Full conserved-carrier sequence and all carrier-class counts retained through the original reaction and mechanism ledgers. Existing ReactionGraph operations and847exact source comparisons reused unchanged.",
+      "component_verification": {
+        "audit": "verification/TURN2069_ATOM_MAPPING/atommapping2069_full_audit_report.json",
+        "empty_axiom_declarations": 124,
+        "entry_complete": true,
+        "original_full_empirical_replay_passed": false
       }
     },
     {
@@ -207235,13 +207252,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-03T12:41:48.838084+00:00",
+  "updated_at": "2026-12-03T12:57:59.626911+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1396,
-    "fully_reconstructed_claims": 1385,
-    "axiom_free_exported_results": 78454,
-    "axiom_free_audited_definitions_and_theorems": 189468
+    "pending": 1395,
+    "fully_reconstructed_claims": 1386,
+    "axiom_free_exported_results": 78506,
+    "axiom_free_audited_definitions_and_theorems": 189592
   }
 }

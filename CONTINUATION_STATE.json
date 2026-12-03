@@ -168619,17 +168619,75 @@
     "sha256": "e6ea8554feb78e36ff0f9c20de0fde15541fa67ac08ee544561a4880d66edbd3",
     "axiom_dependencies": [],
     "audited_declarations": 9,
-    "grammar_job": {
-      "session": 43735,
-      "controller": 63991,
-      "child": 63995,
-      "log": "work/radical2003_grammar_build.log"
-    },
+    "grammar_job": null,
     "remaining": [
-      "grammar build and audit",
-      "full batch evidence and controls",
-      "native source analysis and empirical validator",
-      "entry registration"
-    ]
+      "fresh native256candidate programme comparison (running)",
+      "native full exact_analysis and empirical validator",
+      "independent validator binding",
+      "final entry registration"
+    ],
+    "grammar_audit_session": null,
+    "evidence_builder": "work/build_radical_evidence2003.py",
+    "grammar_status": "PASS256candidates39theorems_zero_axioms",
+    "evidence_status": "PASS22declarations_zero_axioms",
+    "evidence_builder_status": "terminal PASS",
+    "program_job": {
+      "session": 10359,
+      "script": "work/run_radical2004_program.py",
+      "log": "work/radical2004_program_execution.log",
+      "report": "work/radical2004_program_report.json"
+    },
+    "source_pin": "work/radical2004_source_pin.json"
+  },
+  "last_remote_checkpoint2003": {
+    "status": "PASS",
+    "commit": "ecf5ca197fccf34688f5727d4e7140a4c1eb39b5",
+    "tree": "cd2177ab4a07d2dfc64f396d4c4c03777a847027",
+    "paths": 10,
+    "completed_entries": 1346,
+    "method": "Every frozen file Git blob SHA matches the complete public commit tree; main head confirmed"
+  },
+  "radical2004": {
+    "status": "FULL_SOURCE_TRANSLATION_AUDITED_NATIVE_COMPARISONS_RUNNING",
+    "declarations": 136,
+    "modules": 7,
+    "axiom_dependencies": [],
+    "analysis_comparison": "PASS original summary,73checks and omitted-table rejection",
+    "source_manifest": "PASS original44file order/hash",
+    "jobs": [
+      {
+        "session": 10359,
+        "pid": 64937,
+        "script": "work/run_radical2004_program.py"
+      },
+      {
+        "session": 85750,
+        "script": "work/finalize_radical2004_program.py"
+      },
+      {
+        "session": 57733,
+        "script": "work/build_radical2004_validation_native.py --link-only"
+      },
+      {
+        "session": 54004,
+        "script": "work/check_radical2004_validation.py"
+      },
+      {
+        "session": 38536,
+        "script": "work/finish_radical2004.py"
+      },
+      {
+        "session": 20404,
+        "script": "work/archive_frozen_checkpoints2004.py"
+      }
+    ],
+    "completion_registrar": "work/register_radical2004.py",
+    "remaining": [
+      "programme comparison",
+      "independent comparison",
+      "full empirical comparison",
+      "gated registration and push"
+    ],
+    "storage_recovery": "Original link terminal errno28 internal disk full. Preserve compiled objects; relink executable to One Touch. Old frozen checkpoint directories being copied/hashverified to external archive with symlinks preserving paths,4GiB target."
   }
 }

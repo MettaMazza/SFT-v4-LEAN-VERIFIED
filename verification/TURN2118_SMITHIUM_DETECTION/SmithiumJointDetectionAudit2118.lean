@@ -1,0 +1,19 @@
+import SFT.Chemistry.SmithiumJointDetection
+#print axioms SFT.Chemistry.SmithiumJointDetection.className
+#print axioms SFT.Chemistry.SmithiumJointDetection.requiredClasses
+#print axioms SFT.Chemistry.SmithiumJointDetection.jointDetectionRecord
+#print axioms SFT.Chemistry.SmithiumJointDetection.exactRequiredRecords
+#print axioms SFT.Chemistry.SmithiumJointDetection.fiveRecords
+#print axioms SFT.Chemistry.SmithiumJointDetection.everyClassRequired
+#print axioms SFT.Chemistry.SmithiumJointDetection.classesDistinct
+#print axioms SFT.Chemistry.SmithiumJointDetection.Complete
+#print axioms SFT.Chemistry.SmithiumJointDetection.completeIffAllFive
+#print axioms SFT.Chemistry.SmithiumJointDetection.originalRecordComplete
+#print axioms SFT.Chemistry.SmithiumJointDetection.missingAnyClassIncomplete
+#print axioms SFT.Chemistry.SmithiumJointDetection.nuclearAloneIncomplete
+#print axioms SFT.Chemistry.SmithiumJointDetection.CommonSupport
+#print axioms SFT.Chemistry.SmithiumJointDetection.appendSupport
+#print axioms SFT.Chemistry.SmithiumJointDetection.appendedRecordNarrowsIdentity
+#print axioms SFT.Chemistry.SmithiumJointDetection.appendedRecordRetainsCustody
+#print axioms SFT.Chemistry.SmithiumJointDetection.originalScope
+#print axioms SFT.Chemistry.SmithiumJointDetection.standingPrediction

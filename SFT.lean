@@ -19405,3 +19405,13 @@ import SFT.Chemistry.SmithiumSeparationEntryGrammar
 import SFT.Chemistry.SmithiumSeparationEntryControls
 
 import SFT.Chemistry.SmithiumSeparationEntryEvidence
+
+import SFT.Chemistry.SmithiumJointDetection
+
+import SFT.Chemistry.SmithiumJointDetectionEntryWitnesses
+
+import SFT.Chemistry.SmithiumJointDetectionEntryGrammar
+
+import SFT.Chemistry.SmithiumJointDetectionEntryControls
+
+import SFT.Chemistry.SmithiumJointDetectionEntryEvidence

@@ -1,0 +1,15 @@
+import SFT.Chemistry.SmithiumJointDetectionEntryControls
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryControls.exclusions
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryControls.closureValue
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryControls.falseCandidate
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryControls.survivorIds
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryControls.record
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryControls.falsePremise
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryControls.tamperedSource
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryControls.tamperedArtifact
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryControls.boundary
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryControls.falsePremisePassed
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryControls.boundaryPassed
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryControls.controlRecords
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryControls.resultData
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryControls.runControls

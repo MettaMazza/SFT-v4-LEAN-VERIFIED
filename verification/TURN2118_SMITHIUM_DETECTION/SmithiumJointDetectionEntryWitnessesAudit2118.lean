@@ -1,0 +1,9 @@
+import SFT.Chemistry.SmithiumJointDetectionEntryWitnesses
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryWitnesses.fiveRecordsCheck
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryWitnesses.scopeCheck
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryWitnesses.standingCheck
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryWitnesses.witnesses
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryWitnesses.fiveRecordsCheckPassed
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryWitnesses.scopeCheckPassed
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryWitnesses.standingCheckPassed
+#print axioms SFT.Chemistry.SmithiumJointDetectionEntryWitnesses.allWitnessesPass

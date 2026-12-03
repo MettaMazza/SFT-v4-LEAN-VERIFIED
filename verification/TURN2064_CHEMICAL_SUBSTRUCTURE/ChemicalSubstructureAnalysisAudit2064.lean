@@ -1,0 +1,8 @@
+import SFT.Chemistry.ChemicalSubstructureAnalysis
+#print axioms SFT.Chemistry.ChemicalSubstructureAnalysis.claimId
+#print axioms SFT.Chemistry.ChemicalSubstructureAnalysis.targetIds
+#print axioms SFT.Chemistry.ChemicalSubstructureAnalysis.identifiersPath
+#print axioms SFT.Chemistry.ChemicalSubstructureAnalysis.distinctIdentifiers
+#print axioms SFT.Chemistry.ChemicalSubstructureAnalysis.independentSurface
+#print axioms SFT.Chemistry.ChemicalSubstructureAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.ChemicalSubstructureAnalysis.exactAnalysis

@@ -1,0 +1,11 @@
+import SFT.Chemistry.ChemicalSubstructureValidation
+#print axioms SFT.Chemistry.ChemicalSubstructureValidation.inputValues
+#print axioms SFT.Chemistry.ChemicalSubstructureValidation.sealPrediction
+#print axioms SFT.Chemistry.ChemicalSubstructureValidation.certificate
+#print axioms SFT.Chemistry.ChemicalSubstructureValidation.isolation
+#print axioms SFT.Chemistry.ChemicalSubstructureValidation.custodyCertificate
+#print axioms SFT.Chemistry.ChemicalSubstructureValidation.predictionLabel
+#print axioms SFT.Chemistry.ChemicalSubstructureValidation.validateResolved
+#print axioms SFT.Chemistry.ChemicalSubstructureValidation.vaultBinding
+#print axioms SFT.Chemistry.ChemicalSubstructureValidation.validate
+#print axioms SFT.Chemistry.ChemicalSubstructureValidation.originalVaultBinding

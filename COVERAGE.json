@@ -120825,9 +120825,17 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-CHEM-CHEMICAL-SUBSTRUCTURE-RELATION-003-81874d352c9c1247.json",
       "statement": "A chemical graph is a substructure of another exactly when at least one generated injective carrier map preserves every registered query atom, bond and held-state distinction.",
       "title": "Fold chemical substructure law",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Chemistry/ChemicalSubstructure.lean",
+        "SFT/Chemistry/ChemicalSubstructureExhaustion.lean",
+        "SFT/Chemistry/ChemicalSubstructureGrammar.lean",
+        "SFT/Chemistry/ChemicalSubstructureEvidence.lean",
+        "SFT/Chemistry/ChemicalSubstructureAnalysis.lean",
+        "SFT/Chemistry/ChemicalSubstructureExperiment.lean",
+        "SFT/Chemistry/ChemicalSubstructureValidation.lean"
+      ],
+      "artifact_runtime_parity": "PASS complete256programme/ownmanifest/3independentadverses,own100identifierrows/8targets/7analysisfields/3analysisadverses,4instructions/16registrationfields/12downstreamfields;originalTargetVaultexceptionpreserved.",
       "registration_sha256": "12cd2f6092bdbd3887522f30684d6858d92d787aa6e2c64e99f87097bd52301a",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -120869,6 +120877,16 @@
         "statement": "A chemical graph is a substructure of another exactly when at least one generated injective carrier map preserves every registered query atom, bond and held-state distinction.",
         "status": "empirically_tested",
         "title": "Fold chemical substructure law"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2064_CHEMICAL_SUBSTRUCTURE_COMPLETION.json",
+      "source_translation": "Complete source-bound COMP003translation;136own audited empty-axiom declarations and completed molecular-carrier and order proofs reused.",
+      "verified_scope": "Exact subgraph_embeddings operation, exhaustive Cartesian product soundness/completeness, accepted witness equivalence through sorting/deduplication, complete atom-label preservation, injectivity and every query bond preservation. No first-hit restriction or induced-subgraph requirement added.",
+      "component_verification": {
+        "audit": "verification/TURN2064_CHEMICAL_SUBSTRUCTURE/substructure2064_full_audit_report.json",
+        "empty_axiom_declarations": 136,
+        "entry_complete": true,
+        "original_full_empirical_replay_passed": false
       }
     },
     {
@@ -207144,13 +207162,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-03T10:47:40.190944+00:00",
+  "updated_at": "2026-12-03T11:09:24.641132+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1401,
-    "fully_reconstructed_claims": 1380,
-    "axiom_free_exported_results": 78176,
-    "axiom_free_audited_definitions_and_theorems": 188770
+    "pending": 1400,
+    "fully_reconstructed_claims": 1381,
+    "axiom_free_exported_results": 78231,
+    "axiom_free_audited_definitions_and_theorems": 188906
   }
 }

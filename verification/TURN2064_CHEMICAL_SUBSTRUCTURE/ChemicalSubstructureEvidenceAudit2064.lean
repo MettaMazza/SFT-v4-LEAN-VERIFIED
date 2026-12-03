@@ -1,0 +1,22 @@
+import SFT.Chemistry.ChemicalSubstructureEvidence
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.witnesses
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.claimId
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.dependencies
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.candidateRecord
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.completenessRecord
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.registrationData
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.registration
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.censusData
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.census
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.decisionData
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.decideCandidate
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.closureValue
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.exclusions
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.closureData
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.closure
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.control
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.runControls
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.ChemicalSubstructureEvidence.decisionSurvival

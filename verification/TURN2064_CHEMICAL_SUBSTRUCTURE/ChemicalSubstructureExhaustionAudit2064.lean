@@ -1,0 +1,7 @@
+import SFT.Chemistry.ChemicalSubstructureExhaustion
+#print axioms SFT.Chemistry.ChemicalSubstructureExhaustion.rawWitnessExact
+#print axioms SFT.Chemistry.ChemicalSubstructureExhaustion.completeEmbeddingCensus
+#print axioms SFT.Chemistry.ChemicalSubstructureExhaustion.acceptedRetainsInjectionAndBonds
+#print axioms SFT.Chemistry.ChemicalSubstructureExhaustion.candidateRetainsCompleteAtomLabel
+#print axioms SFT.Chemistry.ChemicalSubstructureExhaustion.distinctImagesInjective
+#print axioms SFT.Chemistry.ChemicalSubstructureExhaustion.everyQueryBondPreserved

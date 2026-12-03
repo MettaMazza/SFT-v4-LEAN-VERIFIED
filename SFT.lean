@@ -18835,3 +18835,17 @@ import SFT.Chemistry.MolecularGraphIsomorphismExperiment
 import SFT.Chemistry.MolecularGraphIsomorphismValidation
 
 import SFT.Chemistry.MolecularGraphIsomorphismWitness
+
+import SFT.Chemistry.ChemicalSubstructure
+
+import SFT.Chemistry.ChemicalSubstructureExhaustion
+
+import SFT.Chemistry.ChemicalSubstructureGrammar
+
+import SFT.Chemistry.ChemicalSubstructureEvidence
+
+import SFT.Chemistry.ChemicalSubstructureAnalysis
+
+import SFT.Chemistry.ChemicalSubstructureExperiment
+
+import SFT.Chemistry.ChemicalSubstructureValidation

@@ -1,0 +1,19 @@
+import SFT.Chemistry.ChemicalSubstructure
+#print axioms SFT.Chemistry.ChemicalSubstructure.samePair
+#print axioms SFT.Chemistry.ChemicalSubstructure.bondTable
+#print axioms SFT.Chemistry.ChemicalSubstructure.atomCandidates
+#print axioms SFT.Chemistry.ChemicalSubstructure.candidateRows
+#print axioms SFT.Chemistry.ChemicalSubstructure.imageProduct
+#print axioms SFT.Chemistry.ChemicalSubstructure.distinctImages
+#print axioms SFT.Chemistry.ChemicalSubstructure.imageAt
+#print axioms SFT.Chemistry.ChemicalSubstructure.bondPreserved
+#print axioms SFT.Chemistry.ChemicalSubstructure.acceptedImages
+#print axioms SFT.Chemistry.ChemicalSubstructure.rawWitnesses
+#print axioms SFT.Chemistry.ChemicalSubstructure.witnessLE
+#print axioms SFT.Chemistry.ChemicalSubstructure.subgraphEmbeddings
+#print axioms SFT.Chemistry.ChemicalSubstructure.imageProductSound
+#print axioms SFT.Chemistry.ChemicalSubstructure.imageProductComplete
+#print axioms SFT.Chemistry.ChemicalSubstructure.imageProductExact
+#print axioms SFT.Chemistry.ChemicalSubstructure.chosenSupport
+#print axioms SFT.Chemistry.ChemicalSubstructure.largerQueryReturnsEmpty
+#print axioms SFT.Chemistry.ChemicalSubstructure.witnessOrder

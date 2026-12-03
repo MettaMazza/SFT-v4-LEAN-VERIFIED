@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,380 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,381 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,380 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,381 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -61460,3 +61460,32 @@ These words retain the source's complete admitted labels, endpoint indices, bond
 COMP002is registered complete, bringing the cumulative count to1380of2781source entries. Its124own exported declarations have empty transitive Lean axiom dependencies, with the completed canonical/refinement/permutation work reused. Its full256-candidate programme and original three adverse validator controls match. Fresh native002analysis matches12paired records,8target rows and8summaryfields and rejects all3analysis adverse cases. The12downstream receipt fields and original programme/registration fields match the original component harness. The original TargetVault constructor exception is preserved; full empirical entrypoint success is not asserted.
 
 Original source: pinned sft/chemistry/computational_chemistry_laws_v1.py, canonical_graph_code and graph_isomorphic; computational_chemistry_validation_v1.py, exact_analysis and ComputationalChemistryValidator.validate. Native proofs: SFT/Chemistry/MolecularGraphIsomorphismWitness.lean, enumeratedWordHasOrder, acceptedGeneratedOrders, acceptedOrdersRetainAllWords and returnedTraceHasOrder. Execution: MolecularGraphIsomorphismAnalysisProgram2063.lean and MolecularGraphIsomorphismCustodyProgram2063.lean. Completion mapping: verification/TURN2063_MOLECULAR_ISOMORPHISM_COMPLETION.json. Chronology: TIMELINE.txt TURN2063.
+
+Chemical substructure: complete injective embedding census
+
+Let Q and T be the original admitted molecular graphs. Their positive carrier domains are I_Q={1,…,|Q.atoms|} and I_T={1,…,|T.atoms|}. Each atom carries its complete source label L: element, isotope support, charge orientation, charge magnitude and held orientation. For each q∈I_Q, the source forces the candidate image set
+
+C_q={t∈I_T : L_Q(q)=L_T(t)}.
+
+The complete image census is the Cartesian product P=∏_{q∈I_Q}C_q, in ascending query-position order. Its recursive construction is
+
+P([])=[[]],
+P(C::R)=[t::u : t∈C, u∈P(R)].
+
+The native proof establishes both directions: an image tuple occurs in imageProduct precisely when it chooses one member from every corresponding candidate row. Consequently its length equals the query support, and every selected image preserves the full atom label. This is an exhaustive census, with no first-hit truncation.
+
+For u=(u₁,…,u_n), the carrier map is f_u(q_i)=u_i. The original repeated-image guard requires u_i≠u_j for distinct positions i,j. The proved distinctImagesInjective theorem gives this pairwise distinction directly from the executable guard. Query and target bond tables use unordered endpoint keys and retain each complete (bond order, held orientation) label. If B_Q(a,b)=ℓ, acceptance requires
+
+B_T(min(f_u(a),f_u(b)),max(f_u(a),f_u(b)))=ℓ.
+
+This condition is checked for every query bond. Extra target bonds do not invalidate a mapping: the source tests substructure, rather than requiring an induced graph. The resulting witness set is
+
+E(Q,T)=sort(set{zip(I_Q,u) : u∈P, distinct(u), every query bond is preserved}).
+
+If |I_Q|>|I_T|, the source returns the empty tuple immediately. Otherwise completeEmbeddingCensus proves exact membership in E: a returned witness exists if and only if it is the mapping of an accepted tuple from the full Cartesian census. The proof follows the actual filter, map, sorting and duplicate-removal operations in both directions. Thus every accepted generated mapping is retained and every reported mapping comes from the original construction. No additional scientific parameter or graph-selection rule is introduced.
+
+The complete native witness lists agree with the pinned original operation in 2,820 comparisons, including multiple embeddings, no embeddings, all simple carbon graphs through four target vertices, and explicit isotope,charge,orientation and bond-label distinctions. COMP003's original eight binary grammar axes generate 256 alternatives, with its native decisions,closure,controls and registration matching the original programme. Its original independent validator accepts the native result and rejects all three tested tamper controls. The empirical comparison reconstructs the original 100 distinct substructure identifiers, including 2244, retains all eight registered targets and reproduces all seven summary fields. The original TargetVault constructor-binding exception is retained, with twelve downstream component fields checked separately; this is not described as successful full-entrypoint empirical replay.
+
+Chemical Substructure Relation is complete. The cumulative count is 1,381 of 2,781 source entries. All 136 own audited declarations have empty transitive Lean axiom dependencies; the existing molecular carrier and exact order proofs are reused.
+
+Original source: commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/computational_chemistry_laws_v1.py:159–181 (subgraph_embeddings), LAW_ROWS003; computational_chemistry_batch_v1.py:SPECS_BY_NUMBER003; computational_chemistry_validation_v1.py:_independent_surface003, exact_analysis and ComputationalChemistryValidator.validate. Native implementation and proofs: SFT/Chemistry/ChemicalSubstructure.lean, ChemicalSubstructureExhaustion.lean (imageProductExact is in ChemicalSubstructure; completeEmbeddingCensus, candidateRetainsCompleteAtomLabel, distinctImagesInjective and everyQueryBondPreserved are in ChemicalSubstructureExhaustion), ChemicalSubstructureGrammar.lean, ChemicalSubstructureEvidence.lean, ChemicalSubstructureAnalysis.lean, ChemicalSubstructureExperiment.lean and ChemicalSubstructureValidation.lean. Evidence: verification/TURN2064_CHEMICAL_SUBSTRUCTURE_COMPLETION.json and verification/TURN2064_CHEMICAL_SUBSTRUCTURE. Chronology: TIMELINE.txt TURN2064.

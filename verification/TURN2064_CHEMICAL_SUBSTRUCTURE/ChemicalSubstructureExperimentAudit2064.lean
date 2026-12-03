@@ -1,0 +1,16 @@
+import SFT.Chemistry.ChemicalSubstructureExperiment
+#print axioms SFT.Chemistry.ChemicalSubstructureExperiment.claimId
+#print axioms SFT.Chemistry.ChemicalSubstructureExperiment.experimentId
+#print axioms SFT.Chemistry.ChemicalSubstructureExperiment.expectedLabel
+#print axioms SFT.Chemistry.ChemicalSubstructureExperiment.falsification
+#print axioms SFT.Chemistry.ChemicalSubstructureExperiment.sourceIds
+#print axioms SFT.Chemistry.ChemicalSubstructureExperiment.targetIds
+#print axioms SFT.Chemistry.ChemicalSubstructureExperiment.snapshotHashes
+#print axioms SFT.Chemistry.ChemicalSubstructureExperiment.predictionDocument
+#print axioms SFT.Chemistry.ChemicalSubstructureExperiment.registration
+#print axioms SFT.Chemistry.ChemicalSubstructureExperiment.programFields
+#print axioms SFT.Chemistry.ChemicalSubstructureExperiment.labelValue
+#print axioms SFT.Chemistry.ChemicalSubstructureExperiment.envelope
+#print axioms SFT.Chemistry.ChemicalSubstructureExperiment.dimensions
+#print axioms SFT.Chemistry.ChemicalSubstructureExperiment.distinct
+#print axioms SFT.Chemistry.ChemicalSubstructureExperiment.validateSpec

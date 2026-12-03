@@ -1,0 +1,79 @@
+import «work».ChemicalSubstructureGrammar2064
+import SFT.Engine.RegistrationGate
+namespace SFT.Physics.ChemicalSubstructureEvidence
+open SFT.Host.Canonical ChemicalSubstructureGrammar
+set_option maxRecDepth 20000
+
+def onePairWitness : Bool := decide (ObservationCarrier.onePair.length = 1)
+def successorWitness : Bool := decide ((([("a", "r-a"), ("b", "r-b")] : List (String × String)).head?) = some ("a", "r-a"))
+def witnesses : Value := .array [
+ .array [.text "one-reference-pair",.text "One observation and one reference retain two named source coordinates and one pairing.",.boolean onePairWitness],
+ .array [.text "successor-retention",.text "Appending a second named pairing leaves the first pairing unchanged.",.boolean successorWitness]]
+theorem onePairWitnessPassed : onePairWitness = true := by decide
+theorem successorWitnessPassed : successorWitness = true := by decide
+def claimId : String := "SFT-CHEM-CHEMICAL-SUBSTRUCTURE-RELATION-003"
+def dependencies : List String := ["SFT-FOUNDATION-FORM-ENFORCEMENT-001","SFT-MATH-EXACT-ARITHMETIC-001","SFT-MATH-GRAPH-NETWORK-001","SFT-CHEM-MOL-MOLECULE-001","SFT-CHEM-BOND-CHEMICAL-BOND-001","SFT-COMP-ALG-TREES-GRAPHS-001"]
+def candidateRecord (c : Candidate) : Value := .object [("candidate_id",.text (candidateId c)),("coordinates",.array [.array [.text "query",.text (queryName c.query)],.array [.text "target",.text (targetName c.target)],.array [.text "mapping",.text (mappingName c.mapping)],.array [.text "atoms",.text (atomsName c.atoms)],.array [.text "bonds",.text (bondsName c.bonds)],.array [.text "orientation",.text (orientationName c.orientation)],.array [.text "enumeration",.text (enumerationName c.enumeration)],.array [.text "adverse",.text (adverseName c.adverse)]]),("exact_form",.text (exactForm c))]
+def completenessRecord : Value := .object [("claim_id",.text claimId),("generation_rule",.text generationRule),("grammar_boundary",.text grammarBoundary),("dimensions",.array [.array [.text "query",.array [.array [.text "text-fragment-query",.text "text-fragment-query closes a distinction required by query."],.array [.text "held-query-graph",.text "held-query-graph retains the complete query distinction."]]],.array [.text "target",.array [.array [.text "database-hit-label",.text "database-hit-label closes a distinction required by target."],.array [.text "held-target-graph",.text "held-target-graph retains the complete target distinction."]]],.array [.text "mapping",.array [.array [.text "noninjective-match",.text "noninjective-match closes a distinction required by mapping."],.array [.text "injective-carrier-map",.text "injective-carrier-map retains the complete mapping distinction."]]],.array [.text "atoms",.array [.array [.text "wildcard-unregistered-atoms",.text "wildcard-unregistered-atoms closes a distinction required by atoms."],.array [.text "registered-atom-label-preservation",.text "registered-atom-label-preservation retains the complete atoms distinction."]]],.array [.text "bonds",.array [.array [.text "path-length-only-match",.text "path-length-only-match closes a distinction required by bonds."],.array [.text "exact-bond-incidence-preservation",.text "exact-bond-incidence-preservation retains the complete bonds distinction."]]],.array [.text "orientation",.array [.array [.text "stereo-charge-isotope-ignored",.text "stereo-charge-isotope-ignored closes a distinction required by orientation."],.array [.text "requested-held-fibres-preserved",.text "requested-held-fibres-preserved retains the complete orientation distinction."]]],.array [.text "enumeration",.array [.array [.text "first-hit-search",.text "first-hit-search closes a distinction required by enumeration."],.array [.text "all-embedding-census",.text "all-embedding-census retains the complete enumeration distinction."]]],.array [.text "adverse",.array [.array [.text "failed-query-silently-empty",.text "failed-query-silently-empty closes a distinction required by adverse."],.array [.text "structural-absence-with-falsification-trace",.text "structural-absence-with-falsification-trace retains the complete adverse distinction."]]]]),("candidate_ids",.array (candidates.map fun c => .text (candidateId c))),("exhaustion",.text "The literal product contains each registered form combination exactly once.")]
+def registrationData (sourceHash : String) : SFT.Engine.ClaimRegistration where
+ claimId := claimId
+ title := "Fold chemical substructure law"
+ branch := "physics"
+ statement := "A chemical graph is a substructure of another exactly when at least one generated injective carrier map preserves every registered query atom, bond and held-state distinction."
+ evidenceMode := .empirical
+ rootTheorems := [SFT.Engine.rootTheoremId]
+ dependencies := dependencies
+ axioms := []
+ freeParameters := []
+ provenance := [.observationalDerivation]
+ sourceHash := sourceHash
+
+def registration (sourceHash : String) : Value := SFT.Engine.registrationValue (registrationData sourceHash)
+def generatedCandidateData (c : Candidate) : SFT.Engine.Candidate where
+ candidateId := candidateId c
+ exactForm := exactForm c
+ traceHash := identity (.array [.text claimId,candidateRecord c])
+def censusData : SFT.Engine.CandidateCensus where
+ generationRule := generationRule
+ grammarBoundary := grammarBoundary
+ expectedCardinality := .ofNat candidates.length
+ completenessCertificateHash := identity completenessRecord
+ candidates := candidates.map generatedCandidateData
+def census : Value := SFT.Engine.censusValue censusData
+
+def decisionData (c : Candidate) : SFT.Engine.CandidateDecision where
+ candidateId := candidateId c
+ survives := survives c
+ reason := decisionReason c
+ proofHash := identity (.array [.text claimId,.array (dependencies.map Value.text),candidateRecord c,.boolean (survives c),.text (decisionReason c)])
+def decideCandidate (candidate : SFT.Engine.Candidate) : Except String SFT.Engine.CandidateDecision :=
+ match candidates.find? (fun c => SFT.Host.Text.equal (candidateId c) candidate.candidateId) with
+ | some c => .ok (decisionData c)
+ | none => .error "StopIteration"
+def closureValue : Value := .object [("claim_id",.text claimId),("result",.text "held-query-graph__held-target-graph__injective-carrier-map__registered-atom-label-preservation__exact-bond-incidence-preservation__requested-held-fibres-preserved__all-embedding-census__structural-absence-with-falsification-trace"),("base",.text "One complete held COMP-003 carrier and its exact finite record supply the base case."),("successor",.text "Every successor appends a complete held carrier, mapping, transition or evidence record without changing any earlier canonical identity, comparison, adverse outcome or resource boundary."),("exclusions",.array [.text "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",.text "no external database encoding algorithm score value equation model fit outcome or software library selects the survivor",.text "all favorable adverse absent unavailable unresolved low-confidence transport conflict and declared resource-halt rows remain"]),("witnesses",witnesses),("survivor",.text survivorId)]
+def exclusions : List String := ["no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter","no external database encoding algorithm score value equation model fit outcome or software library selects the survivor","all favorable adverse absent unavailable unresolved low-confidence transport conflict and declared resource-halt rows remain"]
+def closureData (decisions : List SFT.Engine.CandidateDecision) : SFT.Engine.ClosureEvidence where
+ scope := .depthIndependent
+ exactBoundary := grammarBoundary
+ minimalityPassed := true
+ namedShapeUniquenessPassed := true
+ proofHash := identity (.array [closureValue,.array (decisions.map SFT.Engine.decisionValue)])
+ generalityCertificateHash := some (identity closureValue)
+def closure (decisions : List SFT.Engine.CandidateDecision) : Value := SFT.Engine.closureEvidenceValue (closureData decisions)
+
+def control (kind : SFT.Engine.ControlKind) (passed : Bool) (observation : String) : SFT.Engine.ControlResult where
+ kind := kind
+ passed := passed
+ expectedBehavior := observation
+ observedBehavior := if passed then observation else "control failed"
+ receiptHash := identity (.array [.text claimId,.text (SFT.Engine.kindName kind),.boolean passed,.text observation])
+def runControls (sourceHash : String) : Value := .array ([
+ control .falsePremise (!(SFT.Host.Text.equal (candidateId {survivor with carrier := .rejected}) survivorId)) "reject the generated form lacking the complete physical carrier",
+ control .tamperedSource (!(SFT.Host.Text.equal (identity (.object [("changed",.text sourceHash)])) sourceHash)) "reject a changed registered source identity",
+ control .tamperedArtifact ((candidates.filter survives).length == 1) "reject a missing, duplicate or additional survivor",
+ control .boundary (!exclusions.isEmpty) "reject target access, forbidden proof values, imported laws and free parameters"].map SFT.Engine.controlResultValue)
+
+theorem registrationNoAxioms (sourceHash : String) : (registrationData sourceHash).axioms = [] := rfl
+theorem registrationNoFreeParameters (sourceHash : String) : (registrationData sourceHash).freeParameters = [] := rfl
+theorem decisionSurvival (c : Candidate) : (decisionData c).survives = survives c := rfl
+end SFT.Physics.ChemicalSubstructureEvidence

@@ -1,0 +1,10 @@
+from pathlib import Path
+w=Path('work')
+s=(w/'register_electroanalytical2044.py').read_text().replace('ElectroanalyticalResponse','MultimodalMolecularIdentity').replace('electroanalytical2043','multimodal2045').replace('electroanalytical2044','multimodal2046').replace('TURN2044','TURN2046').replace('ELECTROANALYTICAL_RESPONSE','MULTIMODAL_MOLECULAR_IDENTITY').replace('SFT-CHEM-ELECTROANALYTICAL-RESPONSE-020','SFT-CHEM-MULTIMODAL-MOLECULAR-IDENTITY-021').replace('== 1375','== 1376').replace('==9','==8').replace('[020]','[021]').replace('instantiated at020','instantiated at021')
+s=s.replace("'analytical2029_core_report.json', ",'');s='\n'.join(l for l in s.splitlines()if "assert json.loads((w/'analytical2029_core_report.json')" not in l)+'\n'
+s=s.replace("['pdf_pages']==80","['candidate_identities']==3")
+a=s.index("scopes={'AnalyticalTerminalCoordinate'");b=s.index("'MultimodalMolecularIdentityGrammar':",a);s=s[:a]+"scopes={"+s[b:]
+s=s.replace('Original registration/dependencies/closure/controls and native operational witness binding.','Original registration/dependencies/closure/controls and the exact three typed identity-set intersection/union, singleton-selection, exclusion and extension witnesses.')
+s=s.replace('Original two complete PDF page projections, exact sum90 check, eight targets, exact failure/omission and nine summary fields.','Original lexical candidate sorting, sealed hexadecimal identity modulo candidate count, exact withheld/intersection/incidence checks, eight targets and ten summary fields.')
+s=s.replace('440 core cases / two PDF projections with 63 and 27 pages / 218 artifacts / nine-field analysis','original three-set witness construction / hash-modulo selection / 218 artifacts / ten-field analysis').replace('Verified nine source hashes (five new entry modules, four reused modules)','Verified eight source hashes (five new entry modules, three reused modules)')
+s=s.replace(",'multimodal2045_source_views_report.json'",'');(w/'register_multimodal2046.py').write_text(s)

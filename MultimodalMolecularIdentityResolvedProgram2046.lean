@@ -1,0 +1,68 @@
+import SFT.Chemistry.MultimodalMolecularIdentityValidation
+import Lean
+open SFT.Chemistry SFT.Physics
+abbrev CJ := SFT.Host.Canonical.Value
+def convert : Nat → Lean.Json → Except String CJ
+ | 0,_ => .error "JSON nesting exceeds input byte count"
+ | n+1,j => match j with
+  | .null => .ok .null
+  | .bool b => .ok (.boolean b)
+  | .num _ => do return .integer (← j.getInt?)
+  | .str s => .ok (.text s)
+  | .arr xs => do return .array (← xs.toList.mapM (convert n))
+  | .obj fs => do return .object (← fs.toList.mapM fun (k,v) => do return (k,← convert n v))
+def field (j : Lean.Json) (name : String) := j.getObjVal? name
+def text (j : Lean.Json) (name : String) := j.getObjValAs? String name
+def items (j : Lean.Json) (name : String) : Except String (List Lean.Json) := do
+ return (← (← field j name).getArr?).toList
+def protectedSnapshot (j : Lean.Json) : Except String HostilePackage.Snapshot := do
+ let pairs ← (← items j "file_hashes").mapM fun row => do
+  let a ← row.getArr?
+  return (← a[0]!.getStr?,← a[1]!.getStr?)
+ return ⟨← text j "root_identity",pairs,← text j "snapshot_hash"⟩
+
+def decodeDocument : Nat → Lean.Json → Except String XrayDiffractionJSON.Document
+ | 0,_ => .error "document nesting exceeds input byte count"
+ | n+1,j => do
+  let a ← j.getArr?
+  let tag ← a[0]!.getStr?
+  if tag=="null" then return .scalar .null
+  else if tag=="text" then return .scalar (.text (← a[1]!.getStr?))
+  else if tag=="integer" then return .scalar (.integer (← a[1]!.getInt?))
+  else if tag=="boolean" then return .scalar (.boolean (← a[1]!.getBool?))
+  else if tag=="decimal" then return .decimal (← a[1]!.getStr?)
+  else if tag=="array" then
+   let xs ← a[1]!.getArr?
+   return .array (← xs.toList.mapM (decodeDocument n))
+  else if tag=="object" then
+   let fs ← a[1]!.getArr?
+   return .object (← fs.toList.mapM fun field => do
+    let pair ← field.getArr?
+    return (← pair[0]!.getStr?,← decodeDocument n pair[1]!))
+  else throw "unknown external document node"
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 100000000
+open SFT.Chemistry.NuclideCarrierAnalysis
+def main : IO Unit := do
+ let raw ← IO.FS.readFile "work/multimodal2046_resolved_input.json"
+ let input ← IO.ofExcept (Lean.Json.parse raw)
+ let analysis ← IO.ofExcept (field input "analysis_document" >>= decodeDocument (raw.utf8ByteSize+1))
+ let before ← IO.ofExcept (field input "before" >>= protectedSnapshot)
+ let after ← IO.ofExcept (field input "after" >>= protectedSnapshot)
+ let derivationSeal ← IO.ofExcept (text input "derivation_seal")
+ let host ← IO.ofExcept (text input "host")
+ let implementation ← IO.ofExcept (text input "implementation")
+ let held ← IO.ofExcept (field input "source_prefix")
+ let source : XrayDiffractionAnalysis.SourcePrefix := ⟨← IO.ofExcept (held.getObjValAs? Nat "count"),
+  ← IO.ofExcept (held.getObjValAs? Nat "bytes"),← IO.ofExcept (field held "pages" >>= convert 10),
+  ← IO.ofExcept (field held "htmls" >>= convert 10),← IO.ofExcept (text held "vector_hash")⟩
+ let (summary,checks) ← IO.ofExcept (MultimodalMolecularIdentityAnalysis.resolvedAnalysis source (XrayDiffractionJSON.view analysis))
+ let omission := match MultimodalMolecularIdentityAnalysis.resolvedAnalysis source (XrayDiffractionJSON.view analysis) true with
+  | .error _=>true
+  | .ok _=>false
+ let result ← IO.ofExcept (MultimodalMolecularIdentityValidation.validateResolved summary checks omission derivationSeal host implementation before after)
+ let output : CJ := .object [("summary",summary),("checks",.object (checks.map (fun (k,v)=>(k,.boolean v)))),
+  ("omission_rejected",.boolean omission),("empirical",result),("program",MultimodalMolecularIdentityExperiment.predictionDocument),
+  ("registration",MultimodalMolecularIdentityExperiment.registration)]
+ IO.println (SFT.Host.Canonical.render output)

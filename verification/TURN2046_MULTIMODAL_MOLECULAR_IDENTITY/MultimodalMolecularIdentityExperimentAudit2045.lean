@@ -1,0 +1,16 @@
+import SFT.Chemistry.MultimodalMolecularIdentityExperiment
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityExperiment.claimId
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityExperiment.experimentId
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityExperiment.expectedLabel
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityExperiment.falsification
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityExperiment.sourceIds
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityExperiment.targetIds
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityExperiment.snapshotHashes
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityExperiment.predictionDocument
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityExperiment.registration
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityExperiment.programFields
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityExperiment.labelValue
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityExperiment.envelope
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityExperiment.dimensions
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityExperiment.distinct
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityExperiment.validateSpec

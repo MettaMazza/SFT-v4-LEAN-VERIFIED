@@ -1,0 +1,9 @@
+import SFT.Chemistry.MultimodalMolecularIdentityValidation
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityValidation.inputValues
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityValidation.sealPrediction
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityValidation.certificate
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityValidation.isolation
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityValidation.custodyCertificate
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityValidation.predictionLabel
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityValidation.validateResolved
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityValidation.validate

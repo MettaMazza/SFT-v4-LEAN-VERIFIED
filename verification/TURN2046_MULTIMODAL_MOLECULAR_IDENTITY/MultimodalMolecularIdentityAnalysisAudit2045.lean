@@ -1,0 +1,7 @@
+import SFT.Chemistry.MultimodalMolecularIdentityAnalysis
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityAnalysis.claimId
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityAnalysis.targetIds
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityAnalysis.selectionInteger
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityAnalysis.independentSurface
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.MultimodalMolecularIdentityAnalysis.exactAnalysis

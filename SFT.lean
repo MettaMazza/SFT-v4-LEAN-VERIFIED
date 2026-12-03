@@ -18763,3 +18763,13 @@ import SFT.Chemistry.ElectroanalyticalResponseAnalysis
 import SFT.Chemistry.ElectroanalyticalResponseExperiment
 
 import SFT.Chemistry.ElectroanalyticalResponseValidation
+
+import SFT.Chemistry.MultimodalMolecularIdentityGrammar
+
+import SFT.Chemistry.MultimodalMolecularIdentityEvidence
+
+import SFT.Chemistry.MultimodalMolecularIdentityAnalysis
+
+import SFT.Chemistry.MultimodalMolecularIdentityExperiment
+
+import SFT.Chemistry.MultimodalMolecularIdentityValidation

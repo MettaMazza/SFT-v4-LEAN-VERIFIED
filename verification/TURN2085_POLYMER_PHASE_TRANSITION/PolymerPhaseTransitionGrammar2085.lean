@@ -1,0 +1,255 @@
+import «work».PolymerPhaseTransitionCarrier2085
+import SFT.Foundation.CommonRefinement
+namespace SFT.Physics.PolymerPhaseTransitionGrammar
+open SFT.Foundation
+set_option maxRecDepth 20000
+
+inductive Carrier where
+  | rejected | admitted
+
+def carrierName : Carrier → String
+  | .rejected => "material-name-only"
+  | .admitted => "complete-polymer-molecular-carrier"
+
+inductive States where
+  | rejected | admitted
+
+def statesName : States → String
+  | .rejected => "single-transition-temperature"
+  | .admitted => "ordered-complete-condition-state-record"
+
+inductive Phase where
+  | rejected | admitted
+
+def phaseName : Phase → String
+  | .rejected => "scalar-property-change-only"
+  | .admitted => "held-molecular-phase-label-change"
+
+inductive Composition where
+  | rejected | admitted
+
+def compositionName : Composition → String
+  | .rejected => "composition-erased"
+  | .admitted => "composition-and-architecture-retained"
+
+inductive Direction where
+  | rejected | admitted
+
+def directionName : Direction → String
+  | .rejected => "heating-cooling-conflated"
+  | .admitted => "transition-direction-and-hysteresis-held"
+
+inductive Boundary where
+  | rejected | admitted
+
+def boundaryName : Boundary → String
+  | .rejected => "bulk-performance-imported"
+  | .admitted => "chemistry-transition-materials-performance-separated"
+
+inductive Adverse where
+  | rejected | admitted
+
+def adverseName : Adverse → String
+  | .rejected => "no-change-row-discarded"
+  | .admitted => "all-no-change-and-multiple-change-rows-retained"
+
+inductive Certificate where
+  | rejected | admitted
+
+def certificateName : Certificate → String
+  | .rejected => "temperature-only-output"
+  | .admitted => "carrier-states-label-change-direction-and-ownership-trace"
+
+structure Candidate where
+  carrier : Carrier
+  states : States
+  phase : Phase
+  composition : Composition
+  direction : Direction
+  boundary : Boundary
+  adverse : Adverse
+  certificate : Certificate
+
+def sourceFields (c : Candidate) : List String := [carrierName c.carrier, statesName c.states, phaseName c.phase, compositionName c.composition, directionName c.direction, boundaryName c.boundary, adverseName c.adverse, certificateName c.certificate]
+
+def candidateId (c : Candidate) : String := SFT.Host.Text.intercalate "__" (sourceFields c)
+def exactForm (c : Candidate) : String := SFT.Host.Text.intercalate "; " [SFT.Host.Text.append "carrier=" (carrierName c.carrier), SFT.Host.Text.append "states=" (statesName c.states), SFT.Host.Text.append "phase=" (phaseName c.phase), SFT.Host.Text.append "composition=" (compositionName c.composition), SFT.Host.Text.append "direction=" (directionName c.direction), SFT.Host.Text.append "boundary=" (boundaryName c.boundary), SFT.Host.Text.append "adverse=" (adverseName c.adverse), SFT.Host.Text.append "certificate=" (certificateName c.certificate)]
+def survivorId : String := "complete-polymer-molecular-carrier__ordered-complete-condition-state-record__held-molecular-phase-label-change__composition-and-architecture-retained__transition-direction-and-hysteresis-held__chemistry-transition-materials-performance-separated__all-no-change-and-multiple-change-rows-retained__carrier-states-label-change-direction-and-ownership-trace"
+def survives (c : Candidate) : Bool := SFT.Host.Text.equal (candidateId c) survivorId
+def criteriaDecision (c : Candidate) : Bool :=
+  SFT.Host.Text.equal (carrierName c.carrier) "complete-polymer-molecular-carrier" &&
+  SFT.Host.Text.equal (statesName c.states) "ordered-complete-condition-state-record" &&
+  SFT.Host.Text.equal (phaseName c.phase) "held-molecular-phase-label-change" &&
+  SFT.Host.Text.equal (compositionName c.composition) "composition-and-architecture-retained" &&
+  SFT.Host.Text.equal (directionName c.direction) "transition-direction-and-hysteresis-held" &&
+  SFT.Host.Text.equal (boundaryName c.boundary) "chemistry-transition-materials-performance-separated" &&
+  SFT.Host.Text.equal (adverseName c.adverse) "all-no-change-and-multiple-change-rows-retained" &&
+  SFT.Host.Text.equal (certificateName c.certificate) "carrier-states-label-change-direction-and-ownership-trace"
+
+def decisionReason (c : Candidate) : String :=
+  if !(SFT.Host.Text.equal (carrierName c.carrier) "complete-polymer-molecular-carrier") then "material-name-only closes a distinction required by carrier." else
+  if !(SFT.Host.Text.equal (statesName c.states) "ordered-complete-condition-state-record") then "single-transition-temperature closes a distinction required by states." else
+  if !(SFT.Host.Text.equal (phaseName c.phase) "held-molecular-phase-label-change") then "scalar-property-change-only closes a distinction required by phase." else
+  if !(SFT.Host.Text.equal (compositionName c.composition) "composition-and-architecture-retained") then "composition-erased closes a distinction required by composition." else
+  if !(SFT.Host.Text.equal (directionName c.direction) "transition-direction-and-hysteresis-held") then "heating-cooling-conflated closes a distinction required by direction." else
+  if !(SFT.Host.Text.equal (boundaryName c.boundary) "chemistry-transition-materials-performance-separated") then "bulk-performance-imported closes a distinction required by boundary." else
+  if !(SFT.Host.Text.equal (adverseName c.adverse) "all-no-change-and-multiple-change-rows-retained") then "no-change-row-discarded closes a distinction required by adverse." else
+  if !(SFT.Host.Text.equal (certificateName c.certificate) "carrier-states-label-change-direction-and-ownership-trace") then "temperature-only-output closes a distinction required by certificate." else
+  "complete-polymer-molecular-carrier__ordered-complete-condition-state-record__held-molecular-phase-label-change__composition-and-architecture-retained__transition-direction-and-hysteresis-held__chemistry-transition-materials-performance-separated__all-no-change-and-multiple-change-rows-retained__carrier-states-label-change-direction-and-ownership-trace"
+
+def generationRule : String := "Generate the literal product of the eight frozen POLY-011 decisions."
+def grammarBoundary : String := "The eight POLY-011 dimensions exhaust the registered carrier, operation, boundary and certificate distinctions."
+
+def candidates : List Candidate :=
+  ([Carrier.rejected,Carrier.admitted]).flatMap fun carrier =>
+  ([States.rejected,States.admitted]).flatMap fun states =>
+  ([Phase.rejected,Phase.admitted]).flatMap fun phase =>
+  ([Composition.rejected,Composition.admitted]).flatMap fun composition =>
+  ([Direction.rejected,Direction.admitted]).flatMap fun direction =>
+  ([Boundary.rejected,Boundary.admitted]).flatMap fun boundary =>
+  ([Adverse.rejected,Adverse.admitted]).flatMap fun adverse =>
+  ([Certificate.rejected,Certificate.admitted]).map fun certificate =>
+  ⟨carrier,states,phase,composition,direction,boundary,adverse,certificate⟩
+
+def survivor : Candidate := ⟨.admitted,.admitted,.admitted,.admitted,.admitted,.admitted,.admitted,.admitted⟩
+
+theorem generatedCardinality : candidates.length = 256 := rfl
+
+theorem candidatesComplete (c : Candidate) : c ∈ candidates := by
+  cases c with
+  | mk carrier states phase composition direction boundary adverse certificate =>
+    have hcarrier : carrier ∈ [Carrier.rejected,Carrier.admitted] := by
+      cases carrier <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hstates : states ∈ [States.rejected,States.admitted] := by
+      cases states <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hphase : phase ∈ [Phase.rejected,Phase.admitted] := by
+      cases phase <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hcomposition : composition ∈ [Composition.rejected,Composition.admitted] := by
+      cases composition <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hdirection : direction ∈ [Direction.rejected,Direction.admitted] := by
+      cases direction <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hboundary : boundary ∈ [Boundary.rejected,Boundary.admitted] := by
+      cases boundary <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hadverse : adverse ∈ [Adverse.rejected,Adverse.admitted] := by
+      cases adverse <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hcertificate : certificate ∈ [Certificate.rejected,Certificate.admitted] := by
+      cases certificate <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    unfold candidates
+    apply CommonRefinement.memFlatMap _ _ carrier _ hcarrier
+    apply CommonRefinement.memFlatMap _ _ states _ hstates
+    apply CommonRefinement.memFlatMap _ _ phase _ hphase
+    apply CommonRefinement.memFlatMap _ _ composition _ hcomposition
+    apply CommonRefinement.memFlatMap _ _ direction _ hdirection
+    apply CommonRefinement.memFlatMap _ _ boundary _ hboundary
+    apply CommonRefinement.memFlatMap _ _ adverse _ hadverse
+    exact Count.TraceDerivation.memMap _ extension _ hextension
+
+set_option maxHeartbeats 20000000 in
+theorem sourceDecisionMatchesCriteria (c : Candidate) : survives c = criteriaDecision c := by
+  cases c with
+  | mk carrier states phase composition direction boundary adverse certificate =>
+    cases carrier <;> cases states <;> cases phase <;> cases composition <;> cases direction <;> cases boundary <;> cases adverse <;> cases certificate
+    all_goals rfl
+
+set_option maxHeartbeats 10000000 in
+theorem uniqueCriteriaSurvivor (c : Candidate) : criteriaDecision c = true ↔ c = survivor := by
+  cases c with
+  | mk carrier states phase composition direction boundary adverse certificate =>
+    cases carrier <;> cases states <;> cases phase <;> cases composition <;> cases direction <;> cases boundary <;> cases adverse <;> cases certificate
+    all_goals constructor <;> intro h <;> first | rfl | cases h
+
+theorem uniqueSurvivor (c : Candidate) : survives c = true ↔ c = survivor := by
+  rw [sourceDecisionMatchesCriteria]
+  exact uniqueCriteriaSurvivor c
+
+theorem survivorAccepted : survives survivor = true := rfl
+
+def ExactCriteria (c : Candidate) : Prop :=
+  c.carrier = .admitted ∧ c.states = .admitted ∧ c.phase = .admitted ∧ c.composition = .admitted ∧ c.direction = .admitted ∧ c.boundary = .admitted ∧ c.adverse = .admitted ∧ c.certificate = .admitted
+
+theorem acceptanceIffExactCriteria (c : Candidate) : survives c = true ↔ ExactCriteria c := by
+  constructor
+  · intro h
+    have eq := (uniqueSurvivor c).mp h
+    cases eq
+    exact ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+  · intro h
+    cases c with
+    | mk carrier states phase composition direction boundary adverse certificate =>
+      obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7⟩ := h
+      cases h0; cases h1; cases h2; cases h3; cases h4; cases h5; cases h6; cases h7
+      rfl
+
+theorem carrier_rejected_rejected (c : Candidate) (h : c.carrier = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.carrier eq
+    rw [h] at field
+    cases field
+
+theorem states_rejected_rejected (c : Candidate) (h : c.states = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.states eq
+    rw [h] at field
+    cases field
+
+theorem phase_rejected_rejected (c : Candidate) (h : c.phase = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.phase eq
+    rw [h] at field
+    cases field
+
+theorem composition_rejected_rejected (c : Candidate) (h : c.composition = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.composition eq
+    rw [h] at field
+    cases field
+
+theorem direction_rejected_rejected (c : Candidate) (h : c.direction = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.direction eq
+    rw [h] at field
+    cases field
+
+theorem boundary_rejected_rejected (c : Candidate) (h : c.boundary = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.boundary eq
+    rw [h] at field
+    cases field
+
+theorem adverse_rejected_rejected (c : Candidate) (h : c.adverse = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.adverse eq
+    rw [h] at field
+    cases field
+
+theorem certificate_rejected_rejected (c : Candidate) (h : c.certificate = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.certificate eq
+    rw [h] at field
+    cases field
+
+end SFT.Physics.PolymerPhaseTransitionGrammar

@@ -1,0 +1,22 @@
+import SFT.Chemistry.PolymerPhaseTransitionEvidence
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.witnesses
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.claimId
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.dependencies
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.candidateRecord
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.completenessRecord
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.registrationData
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.registration
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.censusData
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.census
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.decisionData
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.decideCandidate
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.closureValue
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.exclusions
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.closureData
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.closure
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.control
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.runControls
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.PolymerPhaseTransitionEvidence.decisionSurvival

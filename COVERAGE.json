@@ -122489,9 +122489,16 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-CHEM-POLYMER-PHASE-TRANSITION-011-ee2dba715ca2a3b6.json",
       "statement": "A polymer molecular transition is the first ordered registered state at which a held molecular phase label changes, with composition, architecture, condition and hysteresis direction retained; bulk performance remains Materials-owned.",
       "title": "Fold polymer phase and transition law",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Chemistry/PolymerPhaseTransition.lean",
+        "SFT/Chemistry/PolymerPhaseTransitionGrammar.lean",
+        "SFT/Chemistry/PolymerPhaseTransitionEvidence.lean",
+        "SFT/Chemistry/PolymerPhaseTransitionAnalysis.lean",
+        "SFT/Chemistry/PolymerPhaseTransitionExperiment.lean",
+        "SFT/Chemistry/PolymerPhaseTransitionValidation.lean"
+      ],
+      "artifact_runtime_parity": "PASS 1553 exact operation outputs; complete256programme; original independent validator and3adverses; original21artifact surface,8targets,omission rejection and full validator output.",
       "registration_sha256": "05e21b41f334ee6f07c105e6aeb913d62a6588f4308c2170d69a6a349f721a09",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -122539,6 +122546,16 @@
         "statement": "A polymer molecular transition is the first ordered registered state at which a held molecular phase label changes, with composition, architecture, condition and hysteresis direction retained; bulk performance remains Materials-owned.",
         "status": "empirically_tested",
         "title": "Fold polymer phase and transition law"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2085_POLYMER_PHASE_TRANSITION_COMPLETION.json",
+      "source_translation": "Complete source-bound POLY011 translation;125 own audited empty-axiom declarations; existing ordered-state and phase-boundary derivations reused.",
+      "verified_scope": "Exact phase_transition_trace: original nonempty sorted positive state guard, repeated indices accepted, held phase equality includes family and label, all changed adjacent pairs retained in order, each emitted tuple has current index and previous/current label text. Proved unchanged omission, changed retention, exact complete adjacency recursion, append law and original1a2b3b trace. Original256grammar/controls and own011eight PVOH rows, six blend compositions and224-to123 as-cast endpoints. Complete8targets and full original validator; verified common sourcePrefix reused without replay.",
+      "component_verification": {
+        "audit": "verification/TURN2085_POLYMER_PHASE_TRANSITION/polymer2085_full_audit_report.json",
+        "empty_axiom_declarations": 125,
+        "entry_complete": true,
+        "original_full_empirical_replay_passed": true
       }
     },
     {
@@ -207512,13 +207529,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-03T17:39:30.817674+00:00",
+  "updated_at": "2026-12-03T17:48:33.719692+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1380,
-    "fully_reconstructed_claims": 1401,
-    "axiom_free_exported_results": 79277,
-    "axiom_free_audited_definitions_and_theorems": 191498
+    "pending": 1379,
+    "fully_reconstructed_claims": 1402,
+    "axiom_free_exported_results": 79326,
+    "axiom_free_audited_definitions_and_theorems": 191623
   }
 }

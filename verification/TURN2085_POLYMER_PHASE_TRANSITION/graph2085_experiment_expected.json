@@ -1,0 +1,148 @@
+{
+  "program": {
+    "instructions": [
+      {
+        "arguments": [
+          "registered-premise"
+        ],
+        "destination": "premise",
+        "opcode": "input"
+      },
+      {
+        "arguments": [
+          "chemical-observation",
+          "complete-poly-011-postseal-source-vector"
+        ],
+        "destination": "prediction",
+        "opcode": "label"
+      },
+      {
+        "arguments": [
+          "premise",
+          "prediction"
+        ],
+        "destination": "bound-result",
+        "opcode": "pair"
+      },
+      {
+        "arguments": [
+          "prediction"
+        ],
+        "destination": "",
+        "opcode": "emit"
+      }
+    ],
+    "program_id": "SFT-EXP-CHEM-POLY-011-prediction",
+    "schema": "sft-v3-fold-program/1"
+  },
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-CHEM-POLYMER-PHASE-TRANSITION-011",
+    "comparison_implementation_inaccessible_to_prediction_execution": true,
+    "development_observation_disclosed": true,
+    "experiment_id": "SFT-EXP-CHEM-POLY-011",
+    "external_target_api_absent_from_candidate_generator_and_eliminator": true,
+    "falsification_condition": "POLY-011 halts if its survivor is nonunique; a registered target, source byte, measured value, unit, uncertainty, adverse, absent, unavailable, inconsistent or unresolved row is omitted; a source outcome selects the native law; or the reconstruction retry is erased.",
+    "frozen_relation": "complete-polymer-molecular-carrier__ordered-complete-condition-state-record__held-molecular-phase-label-change__composition-and-architecture-retained__transition-direction-and-hysteresis-held__chemistry-transition-materials-performance-separated__all-no-change-and-multiple-change-rows-retained__carrier-states-label-change-direction-and-ownership-trace",
+    "not_claimed_as_unknown-target_forward_prediction": true,
+    "observation_may_have_informed_question_and_candidate_relation": true,
+    "observation_registry_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "chemical-observation",
+            "complete-poly-011-postseal-source-vector"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-CHEM-POLY-011-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "provenance": "observational_derivation",
+    "sealed_consequence_label": "complete-poly-011-postseal-source-vector",
+    "target_content_inaccessible_to_prediction_execution": true,
+    "target_references": [
+      [
+        "SFT-CHEM-POLY-011-POLYMER-CARRIER",
+        "NIST-PVOH-IONIC-LIQUID-GELATION",
+        "carrier",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-011-ORDERED-CONDITIONS",
+        "NIST-CROSSLINKED-PHOTOPOLYMER-CONVERSION",
+        "conditions",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-011-PHASE-LABELS",
+        "NIST-PVOH-IONIC-LIQUID-GELATION",
+        "labels",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-011-TRANSITION-STATE",
+        "NIST-CROSSLINKED-PHOTOPOLYMER-CONVERSION",
+        "state",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-011-DIRECTION",
+        "NIST-PVOH-IONIC-LIQUID-GELATION",
+        "direction",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-011-HYSTERESIS",
+        "NIST-CROSSLINKED-PHOTOPOLYMER-CONVERSION",
+        "hysteresis",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-011-NO-CHANGE-ROWS",
+        "NIST-PVOH-IONIC-LIQUID-GELATION",
+        "rows",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-011-CHEMISTRY-MATERIALS-BOUNDARY",
+        "NIST-CROSSLINKED-PHOTOPOLYMER-CONVERSION",
+        "boundary",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ]
+    ]
+  }
+}

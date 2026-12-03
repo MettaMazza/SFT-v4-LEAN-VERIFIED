@@ -19109,3 +19109,15 @@ import SFT.Chemistry.PolymerConformationSizeAnalysis
 import SFT.Chemistry.PolymerConformationSizeExperiment
 
 import SFT.Chemistry.PolymerConformationSizeValidation
+
+import SFT.Chemistry.PolymerPhaseTransition
+
+import SFT.Chemistry.PolymerPhaseTransitionGrammar
+
+import SFT.Chemistry.PolymerPhaseTransitionEvidence
+
+import SFT.Chemistry.PolymerPhaseTransitionAnalysis
+
+import SFT.Chemistry.PolymerPhaseTransitionExperiment
+
+import SFT.Chemistry.PolymerPhaseTransitionValidation

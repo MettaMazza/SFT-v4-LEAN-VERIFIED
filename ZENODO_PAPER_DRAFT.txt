@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,401 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,402 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,401 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,402 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -62345,3 +62345,27 @@ Lean verification: SFT/Chemistry/PolymerConformationSize.lean, PolymerConformati
 Chronological implementation and verification: TIMELINE.txt, TURN2084. Completion evidence: verification/TURN2084_POLYMER_CONFORMATION_SIZE_COMPLETION.json.
 
 Verification: 127 declarations across six entry modules have empty axiom dependencies. All 3,586 exact-operation cases, all 256 original grammar alternatives and controls, the native entry analysis and full original validator agree with V3. The original independent validator accepts the native programme and rejects the three original adverse variants.
+
+Polymer molecular phase transitions (POLY011)
+
+The retained state record is R=((k_1,L_1),...,(k_n,L_n)), with n>0, positive counted indices k_i and held labels L_i=(f_i,l_i). V3 requires the entire index sequence to equal its sorted sequence. Repeated indices remain admitted; their record order is retained.
+
+For every adjacent pair, compare the complete held labels, including both family and label text. Define
+
+  C_i = []                                  if L_{i-1}=L_i,
+  C_i = [(k_i,l_{i-1},l_i)]                 otherwise,
+  T(R) = C_2 ++ C_3 ++ ... ++ C_n.
+
+The recorded transition index is k_i, the current state at which the change first appears in that adjacent pair. Equal consecutive labels contribute an empty list; every subsequent change contributes its own tuple. The complete scan therefore preserves all transitions and their direction. Its append law is
+
+  T(R ++ [(k,L)]) = T(R) ++ C(last(R),(k,L)).
+
+For the original record ((1,a),(2,b),(3,b)), the first adjacent pair contributes (2,a,b) and the second contributes nothing, so T=[(2,a,b)]. If the family changes while the label text remains equal, V3 still records a transition; the output retains the original label-text tuple exactly.
+
+The eight grammar axes retain the full molecular carrier, ordered condition record, held phase change, composition and architecture, direction and hysteresis, Chemistry/Materials ownership boundary, no-change/multiple-change rows and complete trace. Their 256 alternatives are enumerated with the original elimination decisions, controls and closure. The empirical binding retains all eight PVOH compositions, six blend compositions and the source's as-cast melting-temperature endpoint inscriptions 224 and 123°C. Bulk performance remains in the separately owned Materials record, as specified by the original entry.
+
+Original source: pinned commit76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/polymer_chemistry_laws_v1.py:phase_transition_trace and LAW_ROWS011; polymer_chemistry_batch_v1.py:SPEC_BY_NUMBER011; polymer_chemistry_validation_v1.py:_family_measurement_check011, exact_analysis and PolymerChemistryValidator; claims/SFT-CHEM-POLYMER-PHASE-TRANSITION-011/independent_validator.py.
+Lean verification: SFT/Chemistry/PolymerPhaseTransition.lean and the corresponding Grammar, Evidence, Analysis, Experiment and Validation modules. The exact state sorting reuses PolymerArchitecture.sorted; held strings use SFT.Host.Text.equal.
+Chronological implementation and verification: TIMELINE.txt, TURN2085. Completion evidence: verification/TURN2085_POLYMER_PHASE_TRANSITION_COMPLETION.json.
+
+Verification: 125 declarations across six modules have empty axiom dependencies. The current Lean programme agrees with all 1,553 exact source cases, complete 256-candidate programme, original controls, own analysis and full original validator. The original independent validator accepts its output and rejects all three adverse variants.

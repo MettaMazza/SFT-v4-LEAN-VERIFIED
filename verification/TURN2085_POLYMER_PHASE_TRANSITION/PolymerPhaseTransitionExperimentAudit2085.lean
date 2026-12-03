@@ -1,0 +1,16 @@
+import SFT.Chemistry.PolymerPhaseTransitionExperiment
+#print axioms SFT.Chemistry.PolymerPhaseTransitionExperiment.claimId
+#print axioms SFT.Chemistry.PolymerPhaseTransitionExperiment.experimentId
+#print axioms SFT.Chemistry.PolymerPhaseTransitionExperiment.expectedLabel
+#print axioms SFT.Chemistry.PolymerPhaseTransitionExperiment.falsification
+#print axioms SFT.Chemistry.PolymerPhaseTransitionExperiment.sourceIds
+#print axioms SFT.Chemistry.PolymerPhaseTransitionExperiment.targetIds
+#print axioms SFT.Chemistry.PolymerPhaseTransitionExperiment.snapshotHashes
+#print axioms SFT.Chemistry.PolymerPhaseTransitionExperiment.predictionDocument
+#print axioms SFT.Chemistry.PolymerPhaseTransitionExperiment.registration
+#print axioms SFT.Chemistry.PolymerPhaseTransitionExperiment.programFields
+#print axioms SFT.Chemistry.PolymerPhaseTransitionExperiment.labelValue
+#print axioms SFT.Chemistry.PolymerPhaseTransitionExperiment.envelope
+#print axioms SFT.Chemistry.PolymerPhaseTransitionExperiment.dimensions
+#print axioms SFT.Chemistry.PolymerPhaseTransitionExperiment.distinct
+#print axioms SFT.Chemistry.PolymerPhaseTransitionExperiment.validateSpec

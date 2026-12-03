@@ -1,0 +1,7 @@
+import SFT.Chemistry.PolymerPhaseTransitionAnalysis
+#print axioms SFT.Chemistry.PolymerPhaseTransitionAnalysis.claimId
+#print axioms SFT.Chemistry.PolymerPhaseTransitionAnalysis.targetIds
+#print axioms SFT.Chemistry.PolymerPhaseTransitionAnalysis.sourcePrefix
+#print axioms SFT.Chemistry.PolymerPhaseTransitionAnalysis.familyMeasurement
+#print axioms SFT.Chemistry.PolymerPhaseTransitionAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.PolymerPhaseTransitionAnalysis.exactAnalysis

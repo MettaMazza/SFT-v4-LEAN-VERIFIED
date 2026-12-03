@@ -1,0 +1,9 @@
+import SFT.Chemistry.PolymerPhaseTransitionValidation
+#print axioms SFT.Chemistry.PolymerPhaseTransitionValidation.inputValues
+#print axioms SFT.Chemistry.PolymerPhaseTransitionValidation.sealPrediction
+#print axioms SFT.Chemistry.PolymerPhaseTransitionValidation.certificate
+#print axioms SFT.Chemistry.PolymerPhaseTransitionValidation.isolation
+#print axioms SFT.Chemistry.PolymerPhaseTransitionValidation.custodyCertificate
+#print axioms SFT.Chemistry.PolymerPhaseTransitionValidation.predictionLabel
+#print axioms SFT.Chemistry.PolymerPhaseTransitionValidation.validateResolved
+#print axioms SFT.Chemistry.PolymerPhaseTransitionValidation.validate

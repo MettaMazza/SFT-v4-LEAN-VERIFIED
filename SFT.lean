@@ -19011,3 +19011,15 @@ import SFT.Chemistry.PolymerNumberAverageAnalysis
 import SFT.Chemistry.PolymerNumberAverageExperiment
 
 import SFT.Chemistry.PolymerNumberAverageValidation
+
+import SFT.Chemistry.PolymerMassAverage
+
+import SFT.Chemistry.PolymerMassAverageGrammar
+
+import SFT.Chemistry.PolymerMassAverageEvidence
+
+import SFT.Chemistry.PolymerMassAverageAnalysis
+
+import SFT.Chemistry.PolymerMassAverageExperiment
+
+import SFT.Chemistry.PolymerMassAverageValidation

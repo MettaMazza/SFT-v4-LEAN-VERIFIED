@@ -1,0 +1,9 @@
+import SFT.Chemistry.PolymerMassAverageValidation
+#print axioms SFT.Chemistry.PolymerMassAverageValidation.inputValues
+#print axioms SFT.Chemistry.PolymerMassAverageValidation.sealPrediction
+#print axioms SFT.Chemistry.PolymerMassAverageValidation.certificate
+#print axioms SFT.Chemistry.PolymerMassAverageValidation.isolation
+#print axioms SFT.Chemistry.PolymerMassAverageValidation.custodyCertificate
+#print axioms SFT.Chemistry.PolymerMassAverageValidation.predictionLabel
+#print axioms SFT.Chemistry.PolymerMassAverageValidation.validateResolved
+#print axioms SFT.Chemistry.PolymerMassAverageValidation.validate

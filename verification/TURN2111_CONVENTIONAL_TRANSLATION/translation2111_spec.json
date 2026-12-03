@@ -1,0 +1,192 @@
+{
+  "claim_id": "SFT-COMP-CPLX-CONVENTIONAL-TRANSLATION-003",
+  "group": "complexity",
+  "slug": "conventional_translation",
+  "title": "Conditional conventional decision-family transport law",
+  "statement": "A conventionally presented decision family inherits the admitted native Fold P_F=NP_F equality only when a registered total encoding covers every declared instance, preserves verdicts, deterministic traces and sound-complete certificates in both directions, and retains explicit polynomial size and execution bounds on a common input-size carrier. The theorem executes one complete external word family by an exact bijective translation; without those conditions no conclusion about arbitrary conventional P versus NP is admitted.",
+  "dependencies": [
+    "SFT-COMP-CPLX-FOLD-P-NP-EQUALITY-002",
+    "SFT-COMP-FORM-MODEL-EQUIVALENCE-001",
+    "SFT-COMP-CBL-REDUCTION-001",
+    "SFT-COMP-CPLX-INPUT-SIZE-001",
+    "SFT-COMP-CPLX-BOUNDS-001",
+    "SFT-COMP-SEM-VERIFICATION-001"
+  ],
+  "generation_rule": "Generate the literal product of source-domain, encoding, answer, deterministic-trace, certificate, resource, successor and conclusion-boundary coordinates.",
+  "grammar_boundary": "One complete generated external two-label word family and every later external family carrying separately registered total answer-, certificate- and polynomial-resource-preserving translations into the admitted native Fold process grammar.",
+  "dimensions": [
+    {
+      "key": "domain",
+      "question": "Which external inputs are covered?",
+      "choices": [
+        {
+          "name": "sampled-external-instances",
+          "admitted": false,
+          "reason": "Samples cannot establish a family translation."
+        },
+        {
+          "name": "complete-registered-external-family",
+          "admitted": true,
+          "reason": "Every declared external word through the supplied depth is generated."
+        }
+      ]
+    },
+    {
+      "key": "encoding",
+      "question": "What connects the external and native descriptions?",
+      "choices": [
+        {
+          "name": "partial-or-colliding-encoding",
+          "admitted": false,
+          "reason": "A partial or colliding map can erase instances or distinctions."
+        },
+        {
+          "name": "total-bijective-source-bound-encoding",
+          "admitted": true,
+          "reason": "Every source word has one native image and exact reverse reconstruction."
+        }
+      ]
+    },
+    {
+      "key": "answer",
+      "question": "How are decisions preserved?",
+      "choices": [
+        {
+          "name": "asserted-verdict-correspondence",
+          "admitted": false,
+          "reason": "Naming equal answers is not a commuting decision proof."
+        },
+        {
+          "name": "exact-bidirectional-verdict-preservation",
+          "admitted": true,
+          "reason": "External and native verdict functions agree on every generated source."
+        }
+      ]
+    },
+    {
+      "key": "trace",
+      "question": "How is deterministic evaluation transported?",
+      "choices": [
+        {
+          "name": "terminal-result-only",
+          "admitted": false,
+          "reason": "A terminal result hides steps and cost."
+        },
+        {
+          "name": "complete-stepwise-trace-translation",
+          "admitted": true,
+          "reason": "Every native suffix state decodes to the exact external suffix state."
+        }
+      ]
+    },
+    {
+      "key": "certificate",
+      "question": "How is nondeterministic verification transported?",
+      "choices": [
+        {
+          "name": "one-way-or-unsound-certificate-map",
+          "admitted": false,
+          "reason": "One-way or unsound mapping cannot transport NP membership."
+        },
+        {
+          "name": "sound-complete-bidirectional-certificate-map",
+          "admitted": true,
+          "reason": "Accepted certificates translate and reconstruct exactly with tampered traces rejected."
+        }
+      ]
+    },
+    {
+      "key": "resource",
+      "question": "How are complexity resources compared?",
+      "choices": [
+        {
+          "name": "unmatched-size-and-cost-carriers",
+          "admitted": false,
+          "reason": "Unmatched resources cannot transport a polynomial class claim."
+        },
+        {
+          "name": "explicit-common-size-polynomial-overhead",
+          "admitted": true,
+          "reason": "The registered map preserves size and step count exactly, a unit polynomial bound."
+        }
+      ]
+    },
+    {
+      "key": "successor",
+      "question": "How is every supplied finite depth covered?",
+      "choices": [
+        {
+          "name": "fixed-depth-examples",
+          "admitted": false,
+          "reason": "Examples do not cover a generated family."
+        },
+        {
+          "name": "prepend-label-translation-successor",
+          "admitted": true,
+          "reason": "Prepending either external label adds one mapped label and one translated trace edge."
+        }
+      ]
+    },
+    {
+      "key": "conclusion",
+      "question": "What conclusion may be exported?",
+      "choices": [
+        {
+          "name": "arbitrary-conventional-p-equals-np",
+          "admitted": false,
+          "reason": "Unregistered languages, encodings and resource conventions are absent."
+        },
+        {
+          "name": "conditional-family-transport-only",
+          "admitted": true,
+          "reason": "Only a family satisfying every registered translation condition inherits the native equality."
+        }
+      ]
+    }
+  ],
+  "exact_result": "The sole all-preserving kernel transports P_F=NP_F to the complete registered external two-label decision family with identity size and trace overhead, and proves that arbitrary conventional P-versus-NP export is inadmissible without the same complete translation certificate.",
+  "laws": [
+    "total reverse-reconstructible encoding preserves every source distinction",
+    "the external and native verdict diagrams commute on complete generated support",
+    "deterministic traces and accepted certificates translate stepwise in both directions",
+    "common exact input length and trace length supply a unit polynomial overhead",
+    "native class equality transports only under all four preservation relations"
+  ],
+  "induction_base": "At external depth One, both registered labels encode bijectively, preserve their terminal verdict and carry one exact closing edge and verifier check.",
+  "induction_step": "Prepending either external label prepends its unique native label, preserves the previous translated suffix trace and adds exactly one source position, evaluator edge and verifier check.",
+  "boundary_exclusions": [
+    "no arbitrary conventional P-versus-NP conclusion",
+    "no partial, sampled or answer-changing encoding",
+    "no unmatched input-size or resource convention",
+    "no hidden advice, oracle or nondeterministic machine import",
+    "no completed infinite language object"
+  ],
+  "witnesses": [
+    {
+      "name": "complete-depth-seven",
+      "statement": "Every registered external word through depth seven round-trips and preserves verdict, trace, certificate, input size and step resource.",
+      "passed": true
+    },
+    {
+      "name": "successor-through-fourteen",
+      "statement": "The exact translation and unit-overhead successor execute through depth fourteen.",
+      "passed": true
+    },
+    {
+      "name": "changed-encoding-control",
+      "statement": "A changed source encoding breaks both reverse identity and the registered verdict diagram.",
+      "passed": true
+    }
+  ],
+  "why": "The native Fold equality cannot be exported by analogy. A complete conditional transport theorem must enumerate the exact encoding, semantic, certificate and resource obligations and execute at least one non-native presentation end to end.",
+  "derivation": "Model equivalence supplies exact bidirectional simulation, reduction supplies answer preservation, input-size and bounds supply comparable resources, and verification supplies sound-complete certificates. Their conjunction is both the sufficient transport route and the exact boundary preventing an unsupported broader conclusion.",
+  "check": "Generate all 256 structural candidates; execute every external word through depth seven and the structural successor through fourteen; compare source and native verdicts, decoded traces, certificates and unit overhead; reject a changed encoding; independently regenerate the complete candidate vector.",
+  "limitations": "This theorem closes the operational translation boundary and one complete registered external family. It does not prove conventional P=NP for arbitrary languages, Turing machines, encodings or polynomial conventions lacking the required translation certificate.",
+  "correspondence_terms": [
+    "P versus NP",
+    "complexity-class transport",
+    "many-one reduction",
+    "simulation overhead",
+    "certificate preservation"
+  ]
+}

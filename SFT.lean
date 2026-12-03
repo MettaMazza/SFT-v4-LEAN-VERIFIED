@@ -19339,3 +19339,9 @@ import SFT.Physics.NewSectorObservationExperiment
 import SFT.Physics.NewSectorObservationBaseValidation
 
 import SFT.Physics.NewSectorObservationValidation
+
+import SFT.Computation.ConventionalTranslation
+
+import SFT.Computation.ConventionalTranslationGrammar
+
+import SFT.Computation.ConventionalTranslationEvidence

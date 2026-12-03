@@ -1,0 +1,16 @@
+import SFT.Chemistry.SelectivityDistributionExperiment
+#print axioms SFT.Chemistry.SelectivityDistributionExperiment.claimId
+#print axioms SFT.Chemistry.SelectivityDistributionExperiment.experimentId
+#print axioms SFT.Chemistry.SelectivityDistributionExperiment.expectedLabel
+#print axioms SFT.Chemistry.SelectivityDistributionExperiment.falsification
+#print axioms SFT.Chemistry.SelectivityDistributionExperiment.sourceIds
+#print axioms SFT.Chemistry.SelectivityDistributionExperiment.targetIds
+#print axioms SFT.Chemistry.SelectivityDistributionExperiment.snapshotHashes
+#print axioms SFT.Chemistry.SelectivityDistributionExperiment.predictionDocument
+#print axioms SFT.Chemistry.SelectivityDistributionExperiment.registration
+#print axioms SFT.Chemistry.SelectivityDistributionExperiment.programFields
+#print axioms SFT.Chemistry.SelectivityDistributionExperiment.labelValue
+#print axioms SFT.Chemistry.SelectivityDistributionExperiment.envelope
+#print axioms SFT.Chemistry.SelectivityDistributionExperiment.dimensions
+#print axioms SFT.Chemistry.SelectivityDistributionExperiment.distinct
+#print axioms SFT.Chemistry.SelectivityDistributionExperiment.validateSpec

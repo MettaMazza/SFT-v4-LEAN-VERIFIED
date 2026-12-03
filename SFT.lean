@@ -18411,3 +18411,19 @@ import SFT.Chemistry.RadicalNetworkAnalysis
 import SFT.Chemistry.RadicalNetworkExperiment
 
 import SFT.Chemistry.RadicalNetworkValidation
+
+import SFT.Chemistry.SelectivityDistribution
+
+import SFT.Chemistry.SelectivityDistributionGrammar
+
+import SFT.Chemistry.SelectivityDistributionEvidence
+
+import SFT.Chemistry.SelectivityDistributionSource
+
+import SFT.Chemistry.SelectivityDistributionObservation
+
+import SFT.Chemistry.SelectivityDistributionAnalysis
+
+import SFT.Chemistry.SelectivityDistributionExperiment
+
+import SFT.Chemistry.SelectivityDistributionValidation

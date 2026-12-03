@@ -1,0 +1,28 @@
+
+Complete selectivity grammar, source reconstruction and sealed validation
+
+The selectivity entry enumerates eight binary decisions: carrier support, chemo partition, regio partition, stereo partition, amount custody, observation completeness, arithmetic and successor extension. If A_i is the original two-choice axis i, its candidate set is
+ C = A_1 × A_2 × ⋯ × A_8,       |C| = ∏_{i=1}^8 |A_i| = 2^8 = 256.
+A candidate survives precisely when its eight coordinates are the preserving choices specified by the original law. Writing P_i(c_i) for the original coordinate decision gives
+ survive(c) = ∧_{i=1}^8 P_i(c_i),
+with exactly one preserving coordinate on each axis. Consequently the surviving tuple is unique. The native grammar retains the complete product in the source order, the rejection reasons for every alternative and the source's four controls. Its evidence is generated from the ten operational witnesses of the product-support construction, rather than from measurement values.
+
+The observation boundary retains all 130 preregistered reaction rows. A raw reaction payload b_i is decoded into its complete ordered outcomes O_i; each outcome retains its complete ordered product list P_ij. Native reconstruction forms
+ R_i = (i, reaction_id_i, SHA256(b_i), (O_ij)_j, |O_i|, ∑_j |P_ij|).
+Each outcome record contains its ordinal, complete decoded record, SHA256 of its compact sorted-key JSON encoding, and ordered reconstructed products. Each product record similarly contains its ordinal, complete decoded record and its JSON digest, together with the number of identifiers and measurement records in the original protobuf product. All six reaction fields, four outcome fields and five product fields are retained. No selection of a major product occurs in this operation.
+
+External numeric inscriptions are preserved as observations. The adapter retains both their exact Python JSON spelling and their exact rational value n/d. Serialization uses the original spelling; numerical comparison uses n·e=m·d for two numbers n/d and m/e. This allows a measured value to remain unchanged in source hashing while retaining the original numerical equality behavior. These values do not enter the generated support or its elimination rule. The source decoder remains the Parquet/protobuf library boundary; the native reconstruction performs the row assembly, payload hashing, complete-record hashing, counts and comparisons.
+
+For the registered dataset, the complete surface satisfies
+ ∑_i 1 = 130,   ∑_i |O_i| = 130,   ∑_{i,j}|P_ij| = 152,
+ ∑_{i,j,k} identifiers(P_ijk) = 302,
+ ∑_{i,j,k} measurements(P_ijk) = 195.
+Nineteen reaction rows contain multiple reported products. The recorded amount-sign inventory is (negative, positive, zero)=(0,147,0); these are external inscription counts, not fitted quantities. The validator preserves all amount absences and requires the recorded major-product-filter flag to be false.
+
+The analysis verifies eleven pinned authority hashes and the digest of the complete analysis vector with its digest field removed. It requires equality of the full reconstructed and registered row sequences, and precisely 130 rows. Three complete IUPAC definitions supply the original chemo-, regio- and stereoselectivity text checks. The 130 reaction checks retain their original identity/order condition. Their ordered target set therefore has
+ 3 + 130 = 133
+members. The original omission control removes the final row and must produce the source's reconstruction rejection.
+
+The completeness certificate binds the claim identity, the complete ordered target identities, counts 130,152,302,195, complete-result-vector digest and exact structural result. The prediction programme is sealed before target release. Its custody nonce is the hash of the pair (experiment-registration hash, complete-result-vector hash). The capability execution, protected-tree audit, target release and comparison preserve the original twelve-field empirical report and five measurement messages. The complete candidate programme, original independent validator and its three adverse cases, reconstructed source rows, eight-field analysis summary and full empirical report are compared separately against their original source outputs.
+
+Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/selectivity_distribution_law_v1.py (DIMENSIONS and operational witnesses), selectivity_distribution_batch_v1.py (AUTHORITIES, TARGET_REFERENCES, registered specification and COMPLETENESS_CERTIFICATE), selectivity_distribution_validation_v1.py (_reconstruct_rows, exact_analysis and SelectivityDistributionValidator.validate), and claims/SFT-CHEM-SELECTIVITY-COMPLETE-DISTRIBUTION-014/execution.py and independent_validator.py. Lean: SFT/Chemistry/SelectivityDistributionGrammar.lean, SelectivityDistributionEvidence.lean, SelectivityDistributionSource.lean, SelectivityDistributionObservation.lean, SelectivityDistributionAnalysis.lean, SelectivityDistributionExperiment.lean and SelectivityDistributionValidation.lean. Evidence: verification/TURN2009_SELECTIVITY_COMPLETE. Chronology: TIMELINE.txt, TURN2008–TURN2009.

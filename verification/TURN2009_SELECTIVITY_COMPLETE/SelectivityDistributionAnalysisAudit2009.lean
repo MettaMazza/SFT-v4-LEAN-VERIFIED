@@ -1,0 +1,9 @@
+import SFT.Chemistry.SelectivityDistributionAnalysis
+#print axioms SFT.Chemistry.SelectivityDistributionAnalysis.numeric
+#print axioms SFT.Chemistry.SelectivityDistributionAnalysis.negative
+#print axioms SFT.Chemistry.SelectivityDistributionAnalysis.numericEqual
+#print axioms SFT.Chemistry.SelectivityDistributionAnalysis.equal
+#print axioms SFT.Chemistry.SelectivityDistributionAnalysis.truthy
+#print axioms SFT.Chemistry.SelectivityDistributionAnalysis.removeHash
+#print axioms SFT.Chemistry.SelectivityDistributionAnalysis.checks
+#print axioms SFT.Chemistry.SelectivityDistributionAnalysis.exactAnalysis

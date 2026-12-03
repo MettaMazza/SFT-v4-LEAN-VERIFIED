@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,347 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,348 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60486,3 +60486,49 @@ The experimental registration fixes all 73 target identities before release. The
 Pinned sources: commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/radical_reaction_network_law_v1.py, radical_reaction_network_batch_v1.py and radical_reaction_network_validation_v1.py; claims/SFT-CHEM-RADICAL-REACTION-NETWORK-013/execution.py and independent_validator.py. The actual execution defines an ordered 44-file manifest. Native verification: SFT/Chemistry/RadicalNetwork.lean, RadicalNetworkGrammar.lean, RadicalNetworkEvidence.lean, RadicalNetworkSource.lean, RadicalNetworkAnalysis.lean, RadicalNetworkExperiment.lean and RadicalNetworkValidation.lean. Chronological record: TIMELINE.txt, TURN2003–TURN2004. Source-bound evidence: verification/TURN2004_RADICAL_ANALYSIS.
 
 Registered complete at 1,347 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2004_RADICAL_COMPLETION.json; chronology TURN2004.
+
+Complete product support and exact selectivity partitions
+
+For a positive finite generated support G, each alternative p retains an identity and three held coordinates c(p), r(p) and s(p). They belong respectively to the chemo-, regio- and stereo-site families. A reported row attaches either a held external amount record or EmptyOne to one of these exact alternatives. The distribution constructor requires distinct generated identities, distinct reported identities and
+ Id(R) ⊆ Id(G).
+For each reported row q, its complete alternative must equal the generated alternative bearing that identity: identity membership alone does not permit changing any of the three coordinates after generation. No requirement that every generated alternative already have a reported row is added.
+
+For axis a∈{chemo,regio,stereo}, the native operation groups the complete support by equality of its held coordinate:
+ C_a(k)={Id(p):p∈G and a(p)=k}.
+It returns the nonempty groups for coordinates actually present in G, sorted by their label as in the original source. Group members retain set membership, while the enclosing tuple retains the source’s ordered class sequence. The forced-distribution operation retains all three explicit partitions. Its generated count is the positive count |G|.
+
+The original example generates the full Cartesian product
+ {a,b} × {left,right} × {held-1,held-2},
+so |G|=2·2·2=8. Each of the three coordinate projections produces two classes of four alternatives. Every example alternative receives its own held amount record; the amount values do not select G. The ten original source witnesses include the eight-product count, the three two-class counts, retained reported rows, structural amount absence, absence of a major-product field, rejection of an omitted generated product still present in the reported rows, rejection of a changed reported coordinate and the original identity-preservation comparison. The native theorem originalTenWitnesses proves their complete Boolean vector equals ten true values, with an empty axiom dependency set.
+
+Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/selectivity_distribution_law_v1.py, ProductAlternative, ReportedProduct, ExactProductDistribution, classes, forced_distribution, _example and _witnesses. Lean: SFT/Chemistry/SelectivityDistribution.lean. Evidence: verification/TURN2007_SELECTIVITY_CORE. Chronology: TIMELINE.txt, TURN2007. This subsection describes the native core and original operational witnesses; the complete source grammar and empirical registration are separate entry components.
+
+Complete selectivity grammar, source reconstruction and sealed validation
+
+The selectivity entry enumerates eight binary decisions: carrier support, chemo partition, regio partition, stereo partition, amount custody, observation completeness, arithmetic and successor extension. If A_i is the original two-choice axis i, its candidate set is
+ C = A_1 × A_2 × ⋯ × A_8,       |C| = ∏_{i=1}^8 |A_i| = 2^8 = 256.
+A candidate survives precisely when its eight coordinates are the preserving choices specified by the original law. Writing P_i(c_i) for the original coordinate decision gives
+ survive(c) = ∧_{i=1}^8 P_i(c_i),
+with exactly one preserving coordinate on each axis. Consequently the surviving tuple is unique. The native grammar retains the complete product in the source order, the rejection reasons for every alternative and the source's four controls. Its evidence is generated from the ten operational witnesses of the product-support construction, rather than from measurement values.
+
+The observation boundary retains all 130 preregistered reaction rows. A raw reaction payload b_i is decoded into its complete ordered outcomes O_i; each outcome retains its complete ordered product list P_ij. Native reconstruction forms
+ R_i = (i, reaction_id_i, SHA256(b_i), (O_ij)_j, |O_i|, ∑_j |P_ij|).
+Each outcome record contains its ordinal, complete decoded record, SHA256 of its compact sorted-key JSON encoding, and ordered reconstructed products. Each product record similarly contains its ordinal, complete decoded record and its JSON digest, together with the number of identifiers and measurement records in the original protobuf product. All six reaction fields, four outcome fields and five product fields are retained. No selection of a major product occurs in this operation.
+
+External numeric inscriptions are preserved as observations. The adapter retains both their exact Python JSON spelling and their exact rational value n/d. Serialization uses the original spelling; numerical comparison uses n·e=m·d for two numbers n/d and m/e. This allows a measured value to remain unchanged in source hashing while retaining the original numerical equality behavior. These values do not enter the generated support or its elimination rule. The source decoder remains the Parquet/protobuf library boundary; the native reconstruction performs the row assembly, payload hashing, complete-record hashing, counts and comparisons.
+
+For the registered dataset, the complete surface satisfies
+ ∑_i 1 = 130,   ∑_i |O_i| = 130,   ∑_{i,j}|P_ij| = 152,
+ ∑_{i,j,k} identifiers(P_ijk) = 302,
+ ∑_{i,j,k} measurements(P_ijk) = 195.
+Nineteen reaction rows contain multiple reported products. The recorded amount-sign inventory is (negative, positive, zero)=(0,147,0); these are external inscription counts, not fitted quantities. The validator preserves all amount absences and requires the recorded major-product-filter flag to be false.
+
+The analysis verifies eleven pinned authority hashes and the digest of the complete analysis vector with its digest field removed. It requires equality of the full reconstructed and registered row sequences, and precisely 130 rows. Three complete IUPAC definitions supply the original chemo-, regio- and stereoselectivity text checks. The 130 reaction checks retain their original identity/order condition. Their ordered target set therefore has
+ 3 + 130 = 133
+members. The original omission control removes the final row and must produce the source's reconstruction rejection.
+
+The completeness certificate binds the claim identity, the complete ordered target identities, counts 130,152,302,195, complete-result-vector digest and exact structural result. The prediction programme is sealed before target release. Its custody nonce is the hash of the pair (experiment-registration hash, complete-result-vector hash). The capability execution, protected-tree audit, target release and comparison preserve the original twelve-field empirical report and five measurement messages. The complete candidate programme, original independent validator and its three adverse cases, reconstructed source rows, eight-field analysis summary and full empirical report are compared separately against their original source outputs.
+
+Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/selectivity_distribution_law_v1.py (DIMENSIONS and operational witnesses), selectivity_distribution_batch_v1.py (AUTHORITIES, TARGET_REFERENCES, registered specification and COMPLETENESS_CERTIFICATE), selectivity_distribution_validation_v1.py (_reconstruct_rows, exact_analysis and SelectivityDistributionValidator.validate), and claims/SFT-CHEM-SELECTIVITY-COMPLETE-DISTRIBUTION-014/execution.py and independent_validator.py. Lean: SFT/Chemistry/SelectivityDistributionGrammar.lean, SelectivityDistributionEvidence.lean, SelectivityDistributionSource.lean, SelectivityDistributionObservation.lean, SelectivityDistributionAnalysis.lean, SelectivityDistributionExperiment.lean and SelectivityDistributionValidation.lean. Evidence: verification/TURN2009_SELECTIVITY_COMPLETE. Chronology: TIMELINE.txt, TURN2008–TURN2009.
+
+Registered complete at 1,348 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2009_SELECTIVITY_COMPLETION.json; chronology TURN2009.

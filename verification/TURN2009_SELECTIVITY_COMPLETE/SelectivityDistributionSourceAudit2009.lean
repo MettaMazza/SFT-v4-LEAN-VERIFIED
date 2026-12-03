@@ -1,0 +1,11 @@
+import SFT.Chemistry.SelectivityDistributionSource
+#print axioms SFT.Chemistry.SelectivityDistributionSource.authorities
+#print axioms SFT.Chemistry.SelectivityDistributionSource.authority
+#print axioms SFT.Chemistry.SelectivityDistributionSource.batchBoundary
+#print axioms SFT.Chemistry.SelectivityDistributionSource.paddedOrdinal
+#print axioms SFT.Chemistry.SelectivityDistributionSource.targetReferences
+#print axioms SFT.Chemistry.SelectivityDistributionSource.completenessCertificate
+#print axioms SFT.Chemistry.SelectivityDistributionSource.targetCount
+#print axioms SFT.Chemistry.SelectivityDistributionSource.authorityCount
+#print axioms SFT.Chemistry.SelectivityDistributionSource.firstOrdinal
+#print axioms SFT.Chemistry.SelectivityDistributionSource.lastOrdinal

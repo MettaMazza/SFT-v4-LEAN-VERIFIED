@@ -1,0 +1,10 @@
+import SFT.Chemistry.SelectivityDistributionObservation
+#print axioms SFT.Chemistry.SelectivityDistributionObservation.integer
+#print axioms SFT.Chemistry.SelectivityDistributionObservation.digest
+#print axioms SFT.Chemistry.SelectivityDistributionObservation.get
+#print axioms SFT.Chemistry.SelectivityDistributionObservation.array
+#print axioms SFT.Chemistry.SelectivityDistributionObservation.sequenceLength
+#print axioms SFT.Chemistry.SelectivityDistributionObservation.productValue
+#print axioms SFT.Chemistry.SelectivityDistributionObservation.outcomeValue
+#print axioms SFT.Chemistry.SelectivityDistributionObservation.rowValue
+#print axioms SFT.Chemistry.SelectivityDistributionObservation.reconstructRows

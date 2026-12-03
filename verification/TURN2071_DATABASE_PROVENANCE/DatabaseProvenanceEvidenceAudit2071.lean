@@ -1,0 +1,22 @@
+import SFT.Chemistry.DatabaseProvenanceEvidence
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.witnesses
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.claimId
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.dependencies
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.candidateRecord
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.completenessRecord
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.registrationData
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.registration
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.censusData
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.census
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.decisionData
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.decideCandidate
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.closureValue
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.exclusions
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.closureData
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.closure
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.control
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.runControls
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.DatabaseProvenanceEvidence.decisionSurvival

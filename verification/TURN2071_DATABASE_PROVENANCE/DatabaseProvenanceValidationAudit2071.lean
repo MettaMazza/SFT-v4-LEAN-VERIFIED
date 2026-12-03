@@ -1,0 +1,11 @@
+import SFT.Chemistry.DatabaseProvenanceValidation
+#print axioms SFT.Chemistry.DatabaseProvenanceValidation.inputValues
+#print axioms SFT.Chemistry.DatabaseProvenanceValidation.sealPrediction
+#print axioms SFT.Chemistry.DatabaseProvenanceValidation.certificate
+#print axioms SFT.Chemistry.DatabaseProvenanceValidation.isolation
+#print axioms SFT.Chemistry.DatabaseProvenanceValidation.custodyCertificate
+#print axioms SFT.Chemistry.DatabaseProvenanceValidation.predictionLabel
+#print axioms SFT.Chemistry.DatabaseProvenanceValidation.validateResolved
+#print axioms SFT.Chemistry.DatabaseProvenanceValidation.vaultBinding
+#print axioms SFT.Chemistry.DatabaseProvenanceValidation.validate
+#print axioms SFT.Chemistry.DatabaseProvenanceValidation.originalVaultBinding

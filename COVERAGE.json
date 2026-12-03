@@ -121417,9 +121417,16 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-CHEM-DATABASE-IDENTITY-PROVENANCE-011-287ab043a5207336.json",
       "statement": "Every external representation must bind reversibly to one held chemical carrier, its exact source identity, transformation trace, version and observation boundary.",
       "title": "Fold chemical database identity and provenance law",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Chemistry/DatabaseProvenance.lean",
+        "SFT/Chemistry/DatabaseProvenanceGrammar.lean",
+        "SFT/Chemistry/DatabaseProvenanceEvidence.lean",
+        "SFT/Chemistry/DatabaseProvenanceAnalysis.lean",
+        "SFT/Chemistry/DatabaseProvenanceExperiment.lean",
+        "SFT/Chemistry/DatabaseProvenanceValidation.lean"
+      ],
+      "artifact_runtime_parity": "PASS complete256programme/ownmanifest/3independentadverses,own four cross-source identities/8targets/7analysisfields/4analysisadverses,4instructions/16registrationfields/12downstreamfields;originalTargetVaultexceptionpreserved.",
       "registration_sha256": "9e7570322b60a6a003994efbdac95ebde86157957f72f2229c05413c9624b3e4",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -121461,6 +121468,16 @@
         "statement": "Every external representation must bind reversibly to one held chemical carrier, its exact source identity, transformation trace, version and observation boundary.",
         "status": "empirically_tested",
         "title": "Fold chemical database identity and provenance law"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2071_DATABASE_PROVENANCE_COMPLETION.json",
+      "source_translation": "Complete source-bound COMP011translation;125own audited empty-axiom declarations and completed molecular-carrier and multimodal-identity proofs reused.",
+      "verified_scope": "Original ProvenanceRecord retains every carrier element, ordered source identity and translation pair; nonempty pairwise-distinct source list and nonempty endpoints are its exact guards. Constructive source-membership and distinctness equivalence proofs; accepted-field and rejection proofs; original four ChEBI/PubChem identity comparisons, byte-version source custody, full grammar and entry bindings",
+      "component_verification": {
+        "audit": "verification/TURN2071_DATABASE_PROVENANCE/provenance2071_full_audit_report.json",
+        "empty_axiom_declarations": 125,
+        "entry_complete": true,
+        "original_full_empirical_replay_passed": false
       }
     },
     {
@@ -207270,13 +207287,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-03T13:23:00.717717+00:00",
+  "updated_at": "2026-12-03T13:40:09.329469+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1394,
-    "fully_reconstructed_claims": 1387,
-    "axiom_free_exported_results": 78562,
-    "axiom_free_audited_definitions_and_theorems": 189727
+    "pending": 1393,
+    "fully_reconstructed_claims": 1388,
+    "axiom_free_exported_results": 78612,
+    "axiom_free_audited_definitions_and_theorems": 189852
   }
 }

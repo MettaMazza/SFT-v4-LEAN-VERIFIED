@@ -1,0 +1,20 @@
+from pathlib import Path
+import json,hashlib,datetime,shutil
+w=Path('work');r=w/'turn1064_recovery';now=datetime.datetime.now(datetime.timezone.utc).isoformat();e=r/'verification/TURN2071_DATABASE_PROVENANCE'
+assert json.load(open(r/'verification/TURN2071_DATABASE_PROVENANCE_COMPLETION.json'))['status']=='complete'
+with (r/'ZENODO_PAPER_DRAFT.txt').open('a')as f:f.write((w/'provenance2071_paper_section.txt').read_text())
+with (r/'TIMELINE.txt').open('a')as f:f.write(f"""
+TURN2071 — {now} — Database Identity and Provenance complete; 1,388 entries
+1. Read attached goal and canonical AGENTS; ran current_step against turn1064_recovery. Confirmed current011 cursor and1387 complete from deterministic state. Checked actual process commands; previous core and grammar jobs had finished, so no running work was restarted. Core11,Grammar59,Evidence21 audits retained.
+2. Read original ProvenanceRecord and source011 law/axes. Preserved unrestricted carrier sequence, nonempty distinct source list, exact translation endpoint guards, source-error precedence and field order. Reused completed canonical/multimodal identity and source-prefix evidence. No extra inverse law, input normalisation or scientific parameter introduced.
+3. Finished own cross-source analysis: original four ChEBI/PubChem pairs, sorted12PubChem captures, exact Standard InChIKey property selection and last assignment, own4ChEBi captures. Renamed local variable matches to identityMatches because matches is a Lean keyword. Analysis9,Experiment15,Validation10 compiled and passed empty-axiom audits. This was a translation syntax correction, not a source change.
+4. Compiled four bounded native runners using retained hash-bound objects. Constructed2295provenance inputs from original constructor; native outputs match all exact fields/errors. Complete256candidate output matches pinned original. First native entry invocation omitted required manifest argument; reran only retained executable with source pin manifest hash. Original independent validator accepts native output and rejects omittedcandidate,extrasurvivor,failedcontrol.
+5. Native7analysisfields/8targets match original; omittedtarget,missingrequiredrecord,changedkey,andemptyrecords rejected. Native12downstreamfields,programme,registration and originalTargetVaultexception match. Original full empirical replay remainsfalse. Shared59artifact prefix reused, not recomputed. Some aggregate checks were attempted before custody runner completed; their missing/empty-output failures were not scientific failures and did not restart the live runner. Final checks waited for terminal output.
+6. Fresh current-source audit and comparisons pass125own empty-axiom declarations. Registered011 immediately1387→1388complete,1393pending,0in_progress. Updated exact correspondence,counts,imports/audit,paper mathematical derivation andthis timeline. Prepared frozen verified checkpoint forGitHub. No goal-status change orZenodo publication; continue toward1500 andpause only with full review package.
+""")
+mods=list(json.load(open(w/'provenance2071_full_audit_report.json'))['source_sha256'])
+paths=mods+['ProvenanceProgram2071.lean','ProvenanceEntryProgram2071.lean','ProvenanceAnalysisProgram2071.lean','ProvenanceCustodyProgram2071.lean','SFT.lean','Audit.lean','reference/CORRESPONDENCE.json','COVERAGE.json','README.md','docs/assets/sft-banner.svg','TIMELINE.txt','ZENODO_PAPER_DRAFT.txt','CONTINUATION_STATE.json','verification/TURN2071_DATABASE_PROVENANCE_COMPLETION.json']+[str(p.relative_to(r))for p in e.iterdir()if p.is_file()]
+frozen=Path('/Volumes/One Touch/SFT native runtime/checkpoint2071_files');manifest=[]
+for rel in dict.fromkeys(paths):
+ b=(r/rel).read_bytes();p=frozen/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b);manifest.append(dict(path=rel,file=str(p),bytes=len(b),sha=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()))
+(w/'checkpoint2071_manifest.json').write_text(json.dumps(manifest,indent=2));print('Frozen',len(manifest),'paths',sum(x['bytes']for x in manifest),'bytes')

@@ -1,0 +1,10 @@
+uncaught exception: Pass the pinned source manifest hash
+{"resource_receipt": "work/lean_resource_50008.json", "exit": 1, "peak_rss_mib": 10.33, "resource_stop": null}
+Traceback (most recent call last):
+  File "/Users/dolltrading/Documents/Codex/2026-10-26/p/work/build_provenance2071_entry_native.py", line 23, in <module>
+    c_command([receipt['executable'],*sys.argv[sys.argv.index('--execute')+1:]]);raise SystemExit(0)
+  File "/Users/dolltrading/Documents/Codex/2026-10-26/p/work/build_provenance2071_entry_native.py", line 16, in c_command
+    subprocess.run([sys.executable,str(w/'run_lean_guarded.py'),*map(str,args)],env=env,check=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Library/Developer/CommandLineTools/usr/bin/python3', '/Users/dolltrading/Documents/Codex/2026-10-26/p/work/run_lean_guarded.py', '/Volumes/One Touch/SFT native runtime/ProvenanceEntryProgram2071']' returned non-zero exit status 1.

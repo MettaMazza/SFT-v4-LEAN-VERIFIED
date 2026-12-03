@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,387 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,388 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,387 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,388 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -61756,3 +61756,42 @@ The native reconstruction reproduces all 7 summary fields and 8 target checks; o
 Exact Molecular Similarity and Distinction is complete. The cumulative count is 1,387 of 2,781 source entries. All 135 own audited declarations have empty transitive Lean axiom dependencies. Existing molecular-carrier and canonical-isomorphism proofs are reused.
 
 Original source: commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/computational_chemistry_laws_v1.py:ExactSimilarityVector,exact_similarity_vector,ExactAtom.label and LAW_ROWS010; computational_chemistry_batch_v1.py:SPECS_BY_NUMBER010; computational_chemistry_validation_v1.py:_independent_surface010,exact_analysis,ComputationalChemistryValidator.validate. Lean: SFT/Chemistry/MolecularSimilarity.lean (labelsEqualSound,kindEqualSound,containsExact,uniqueExact,intersectionExact,differenceExact,exactOrEmpty,assemble,exactSimilarityVector), MolecularSimilaritySets.lean (uniqueHasNoDuplicates,intersectionCountsDistinct,differenceCountsDistinct), MolecularSimilarityGrammar.lean, MolecularSimilarityEvidence.lean, MolecularSimilarityAnalysis.lean, MolecularSimilarityExperiment.lean and MolecularSimilarityValidation.lean. Reused identity proof: MolecularGraphIsomorphism.lean. Evidence: verification/TURN2070_MOLECULAR_SIMILARITY_COMPLETION.json and verification/TURN2070_MOLECULAR_SIMILARITY. Chronology: TIMELINE.txt TURN2070.
+
+Chemical database identity and provenance
+
+A database representation is bound to a held chemical carrier rather than used as a replacement for that carrier. The original provenance record is the triple P=(C,S,T), where C is the carrier-code sequence, S is the ordered sequence of source identities and T is the ordered sequence of recorded translation endpoint pairs. Its native constructor preserves all three fields exactly.
+
+For S=[s₀,…,sₙ₋₁], the original admission conditions are
+
+n>0,
+∀ i<j<n, sᵢ≠sⱼ,
+∀ (a,b)∈T, a≠"" ∧ b≠"".
+
+The constructive source-membership and distinctness proofs give
+
+hasSource(s,S)=true ⇔ s∈S,
+distinctSources(S)=true ⇔ Pairwise(≠,S).
+
+The second equivalence follows by induction. For a head s and tail R, distinctness is the conjunction s∉R and Pairwise(≠,R); the membership equivalence identifies the constructor's executable membership test with that proposition. The empty tail satisfies the condition directly.
+
+The constructor first rejects an empty or repeated source list. It then rejects a translation pair with an empty endpoint. Under the admitted conditions, its result is exactly
+
+construct(C,S,T)=Ok(C,S,T).
+
+This equality preserves carrier order, source order and every translation pair, including repeated translation pairs. V3 imposes no nonempty-carrier or nonempty-translation-list guard here. Empty source strings are retained when the source list itself is nonempty and distinct; whitespace endpoints also retain their original acceptance. The translation follows these exact domains rather than silently normalising input strings or adding an inverse-function test to a record of translation endpoints. Native comparison covers 2,295 constructor inputs, including empty and repeated source lists, empty and whitespace endpoints, Unicode identities and repeated translation records, with identical returned fields or source errors.
+
+Carrier identity reuses the completed canonical molecular-carrier and multimodal molecular-identity derivations. Captured source versions and bytes, post-seal observation boundaries and retained adverse records use the existing source-prefix and custody operations. For this entry, the eight original binary axes are carrier, source, version, representation, crosswalk, history, observation and adverse. The full product has 2⁸=256 candidates. Its accepted choices retain the held carrier, exact source identity, captured byte version, reversible format-to-carrier translation, carrier-preserving cross-source map, append-only supersession history, explicit post-seal observation boundary and all conflicts or unavailable records. The native implementation retains every original elimination decision, control and closure result.
+
+The independent source comparison uses four original ChEBI-to-PubChem pairs:
+
+Q={(15377,962),(16236,702),(15347,180),(16716,241)}.
+
+Let K_C(h) denote the standard InChIKey in the captured ChEBI record h, and K_P(c) the Standard InChIKey property in captured PubChem compound c. The PubChem property traversal retains the original last-assignment behavior and value-field precedence. The cross-source result is
+
+m=Σ_(h,c)∈Q 1[K_C(h)=K_P(c)]=4.
+
+All four comparisons are reconstructed from the original captured records. The native result matches all seven analysis fields and eight registered target rows. Omitted targets, an absent required ChEBI record, a changed identity key and absence of all records are rejected. The complete candidate output also passes the original independent validator, which rejects an omitted candidate, an additional survivor and a failed control.
+
+Database Identity and Provenance is complete, bringing the cumulative translation to 1,388 of 2,781 source entries. All 125 own audited declarations have empty transitive Lean axiom dependencies. The original empirical entrypoint's TargetVault constructor exception is reproduced; its 12 downstream component fields are checked separately against the original downstream statements, preserving the distinction between faithful source translation and successful execution of that original entrypoint.
+
+Original source: commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/computational_chemistry_laws_v1.py:ProvenanceRecord and LAW_ROWS011; computational_chemistry_batch_v1.py:SPECS_BY_NUMBER011; computational_chemistry_validation_v1.py:_independent_surface011,exact_analysis,ComputationalChemistryValidator.validate. Lean: SFT/Chemistry/DatabaseProvenance.lean (construct,hasSourceExact,distinctSourcesExact,emptySourcesRejected,rejectedDuplicate,acceptedFields,emptyTranslationListRetained,blankIdentityNotSilentlyChanged), DatabaseProvenanceGrammar.lean, DatabaseProvenanceEvidence.lean, DatabaseProvenanceAnalysis.lean (crosswalk,pubchemReadings,independentSurface,resolvedAnalysis), DatabaseProvenanceExperiment.lean and DatabaseProvenanceValidation.lean. Reused identity: MultimodalMolecularIdentityAnalysis.lean and MolecularGraphIsomorphism.lean. Evidence: verification/TURN2071_DATABASE_PROVENANCE_COMPLETION.json and verification/TURN2071_DATABASE_PROVENANCE. Chronology: TIMELINE.txt TURN2071.

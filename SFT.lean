@@ -18933,3 +18933,15 @@ import SFT.Chemistry.MolecularSimilarityAnalysis
 import SFT.Chemistry.MolecularSimilarityExperiment
 
 import SFT.Chemistry.MolecularSimilarityValidation
+
+import SFT.Chemistry.DatabaseProvenance
+
+import SFT.Chemistry.DatabaseProvenanceGrammar
+
+import SFT.Chemistry.DatabaseProvenanceEvidence
+
+import SFT.Chemistry.DatabaseProvenanceAnalysis
+
+import SFT.Chemistry.DatabaseProvenanceExperiment
+
+import SFT.Chemistry.DatabaseProvenanceValidation

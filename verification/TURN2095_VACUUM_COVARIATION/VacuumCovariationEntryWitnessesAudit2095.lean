@@ -1,0 +1,9 @@
+import SFT.Physics.VacuumCovariationEntryWitnesses
+#print axioms SFT.Physics.VacuumCovariationEntryWitnesses.changesCheck
+#print axioms SFT.Physics.VacuumCovariationEntryWitnesses.initialCheck
+#print axioms SFT.Physics.VacuumCovariationEntryWitnesses.drivenCheck
+#print axioms SFT.Physics.VacuumCovariationEntryWitnesses.witnesses
+#print axioms SFT.Physics.VacuumCovariationEntryWitnesses.changesPassed
+#print axioms SFT.Physics.VacuumCovariationEntryWitnesses.initialPassed
+#print axioms SFT.Physics.VacuumCovariationEntryWitnesses.drivenPassed
+#print axioms SFT.Physics.VacuumCovariationEntryWitnesses.allWitnessesPass

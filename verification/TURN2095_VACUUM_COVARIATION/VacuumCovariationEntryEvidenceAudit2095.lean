@@ -1,0 +1,18 @@
+import SFT.Physics.VacuumCovariationEntryEvidence
+#print axioms SFT.Physics.VacuumCovariationEntryEvidence.candidateRecord
+#print axioms SFT.Physics.VacuumCovariationEntryEvidence.completenessRecord
+#print axioms SFT.Physics.VacuumCovariationEntryEvidence.registrationData
+#print axioms SFT.Physics.VacuumCovariationEntryEvidence.registration
+#print axioms SFT.Physics.VacuumCovariationEntryEvidence.generatedCandidateData
+#print axioms SFT.Physics.VacuumCovariationEntryEvidence.censusData
+#print axioms SFT.Physics.VacuumCovariationEntryEvidence.census
+#print axioms SFT.Physics.VacuumCovariationEntryEvidence.decisionData
+#print axioms SFT.Physics.VacuumCovariationEntryEvidence.decision
+#print axioms SFT.Physics.VacuumCovariationEntryEvidence.decideCandidate
+#print axioms SFT.Physics.VacuumCovariationEntryEvidence.closureData
+#print axioms SFT.Physics.VacuumCovariationEntryEvidence.closure
+#print axioms SFT.Physics.VacuumCovariationEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Physics.VacuumCovariationEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Physics.VacuumCovariationEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Physics.VacuumCovariationEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Physics.VacuumCovariationEntryEvidence.lookupDependsOnlyOnIdentifier

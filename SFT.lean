@@ -19211,3 +19211,13 @@ import SFT.Physics.VacuumLocalDriveEntryGrammar
 import SFT.Physics.VacuumLocalDriveEntryControls
 
 import SFT.Physics.VacuumLocalDriveEntryEvidence
+
+import SFT.Physics.VacuumCovariation
+
+import SFT.Physics.VacuumCovariationEntryWitnesses
+
+import SFT.Physics.VacuumCovariationEntryGrammar
+
+import SFT.Physics.VacuumCovariationEntryControls
+
+import SFT.Physics.VacuumCovariationEntryEvidence

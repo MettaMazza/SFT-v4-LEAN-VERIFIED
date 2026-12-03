@@ -1,0 +1,15 @@
+import SFT.Physics.VacuumCovariationEntryControls
+#print axioms SFT.Physics.VacuumCovariationEntryControls.exclusions
+#print axioms SFT.Physics.VacuumCovariationEntryControls.closureValue
+#print axioms SFT.Physics.VacuumCovariationEntryControls.falseCandidate
+#print axioms SFT.Physics.VacuumCovariationEntryControls.survivorIds
+#print axioms SFT.Physics.VacuumCovariationEntryControls.record
+#print axioms SFT.Physics.VacuumCovariationEntryControls.falsePremise
+#print axioms SFT.Physics.VacuumCovariationEntryControls.tamperedSource
+#print axioms SFT.Physics.VacuumCovariationEntryControls.tamperedArtifact
+#print axioms SFT.Physics.VacuumCovariationEntryControls.boundary
+#print axioms SFT.Physics.VacuumCovariationEntryControls.falsePremisePassed
+#print axioms SFT.Physics.VacuumCovariationEntryControls.boundaryPassed
+#print axioms SFT.Physics.VacuumCovariationEntryControls.controlRecords
+#print axioms SFT.Physics.VacuumCovariationEntryControls.resultData
+#print axioms SFT.Physics.VacuumCovariationEntryControls.runControls

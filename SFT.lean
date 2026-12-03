@@ -19345,3 +19345,13 @@ import SFT.Computation.ConventionalTranslation
 import SFT.Computation.ConventionalTranslationGrammar
 
 import SFT.Computation.ConventionalTranslationEvidence
+
+import SFT.Chemistry.SmithiumSynthesisConservation
+
+import SFT.Chemistry.SmithiumSynthesisEntryWitnesses
+
+import SFT.Chemistry.SmithiumSynthesisEntryGrammar
+
+import SFT.Chemistry.SmithiumSynthesisEntryControls
+
+import SFT.Chemistry.SmithiumSynthesisEntryEvidence

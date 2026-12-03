@@ -1,0 +1,22 @@
+import SFT.Chemistry.SmithiumSynthesisConservation
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.protonCount
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.neutronCount
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.massCount
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.entrance
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.positiveEntrancePartitions
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.predecessorCoordinate
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.protonConservation
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.neutronConservation
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.massConservation
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.positiveComplement
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.generatedEntrance
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.firstPartition
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.distinctEntrances
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.completePositivePair
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.rowLength
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.entranceRowsLength
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.exactCardinality
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.everyGeneratedHasOrigins
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.allGeneratedConserve
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.allGeneratedPositive
+#print axioms SFT.Chemistry.SmithiumSynthesisConservation.lastPartition

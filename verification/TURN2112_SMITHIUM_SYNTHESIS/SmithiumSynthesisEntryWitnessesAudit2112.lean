@@ -1,0 +1,9 @@
+import SFT.Chemistry.SmithiumSynthesisEntryWitnesses
+#print axioms SFT.Chemistry.SmithiumSynthesisEntryWitnesses.cardinalityCheck
+#print axioms SFT.Chemistry.SmithiumSynthesisEntryWitnesses.firstCheck
+#print axioms SFT.Chemistry.SmithiumSynthesisEntryWitnesses.lastCheck
+#print axioms SFT.Chemistry.SmithiumSynthesisEntryWitnesses.witnesses
+#print axioms SFT.Chemistry.SmithiumSynthesisEntryWitnesses.cardinalityCheckPassed
+#print axioms SFT.Chemistry.SmithiumSynthesisEntryWitnesses.firstCheckPassed
+#print axioms SFT.Chemistry.SmithiumSynthesisEntryWitnesses.lastCheckPassed
+#print axioms SFT.Chemistry.SmithiumSynthesisEntryWitnesses.allWitnessesPass

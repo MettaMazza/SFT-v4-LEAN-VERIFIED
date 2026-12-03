@@ -19201,3 +19201,13 @@ import SFT.Physics.TeslaFamilyObservationDirect
 import SFT.Physics.TeslaFamilyObservationValidation
 
 import SFT.Physics.TeslaFamilyObservationStreaming
+
+import SFT.Physics.VacuumLocalDrive
+
+import SFT.Physics.VacuumLocalDriveEntryWitnesses
+
+import SFT.Physics.VacuumLocalDriveEntryGrammar
+
+import SFT.Physics.VacuumLocalDriveEntryControls
+
+import SFT.Physics.VacuumLocalDriveEntryEvidence

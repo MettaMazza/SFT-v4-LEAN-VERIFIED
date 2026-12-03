@@ -1,0 +1,18 @@
+import SFT.Physics.VacuumLocalDriveEntryEvidence
+#print axioms SFT.Physics.VacuumLocalDriveEntryEvidence.candidateRecord
+#print axioms SFT.Physics.VacuumLocalDriveEntryEvidence.completenessRecord
+#print axioms SFT.Physics.VacuumLocalDriveEntryEvidence.registrationData
+#print axioms SFT.Physics.VacuumLocalDriveEntryEvidence.registration
+#print axioms SFT.Physics.VacuumLocalDriveEntryEvidence.generatedCandidateData
+#print axioms SFT.Physics.VacuumLocalDriveEntryEvidence.censusData
+#print axioms SFT.Physics.VacuumLocalDriveEntryEvidence.census
+#print axioms SFT.Physics.VacuumLocalDriveEntryEvidence.decisionData
+#print axioms SFT.Physics.VacuumLocalDriveEntryEvidence.decision
+#print axioms SFT.Physics.VacuumLocalDriveEntryEvidence.decideCandidate
+#print axioms SFT.Physics.VacuumLocalDriveEntryEvidence.closureData
+#print axioms SFT.Physics.VacuumLocalDriveEntryEvidence.closure
+#print axioms SFT.Physics.VacuumLocalDriveEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Physics.VacuumLocalDriveEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Physics.VacuumLocalDriveEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Physics.VacuumLocalDriveEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Physics.VacuumLocalDriveEntryEvidence.lookupDependsOnlyOnIdentifier

@@ -1,0 +1,9 @@
+import SFT.Chemistry.SmithiumLifetimeEntryWitnesses
+#print axioms SFT.Chemistry.SmithiumLifetimeEntryWitnesses.closureCheck
+#print axioms SFT.Chemistry.SmithiumLifetimeEntryWitnesses.requirementsCheck
+#print axioms SFT.Chemistry.SmithiumLifetimeEntryWitnesses.haltCheck
+#print axioms SFT.Chemistry.SmithiumLifetimeEntryWitnesses.witnesses
+#print axioms SFT.Chemistry.SmithiumLifetimeEntryWitnesses.closureCheckPassed
+#print axioms SFT.Chemistry.SmithiumLifetimeEntryWitnesses.requirementsCheckPassed
+#print axioms SFT.Chemistry.SmithiumLifetimeEntryWitnesses.haltCheckPassed
+#print axioms SFT.Chemistry.SmithiumLifetimeEntryWitnesses.allWitnessesPass

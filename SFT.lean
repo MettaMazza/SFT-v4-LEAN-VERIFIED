@@ -19365,3 +19365,13 @@ import SFT.Chemistry.SmithiumDecayEntryGrammar
 import SFT.Chemistry.SmithiumDecayEntryControls
 
 import SFT.Chemistry.SmithiumDecayEntryEvidence
+
+import SFT.Chemistry.SmithiumLifetimeBoundary
+
+import SFT.Chemistry.SmithiumLifetimeEntryWitnesses
+
+import SFT.Chemistry.SmithiumLifetimeEntryGrammar
+
+import SFT.Chemistry.SmithiumLifetimeEntryControls
+
+import SFT.Chemistry.SmithiumLifetimeEntryEvidence

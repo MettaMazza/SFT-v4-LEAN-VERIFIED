@@ -1,0 +1,19 @@
+import SFT.Chemistry.SmithiumLifetimeBoundary
+#print axioms SFT.Chemistry.SmithiumLifetimeBoundary.requirementName
+#print axioms SFT.Chemistry.SmithiumLifetimeBoundary.requirements
+#print axioms SFT.Chemistry.SmithiumLifetimeBoundary.registeredDecayClasses
+#print axioms SFT.Chemistry.SmithiumLifetimeBoundary.lifetimeIdentifiabilityRecord
+#print axioms SFT.Chemistry.SmithiumLifetimeBoundary.sourceClosure
+#print axioms SFT.Chemistry.SmithiumLifetimeBoundary.sourceClasses
+#print axioms SFT.Chemistry.SmithiumLifetimeBoundary.sourceRequirements
+#print axioms SFT.Chemistry.SmithiumLifetimeBoundary.sourceHalt
+#print axioms SFT.Chemistry.SmithiumLifetimeBoundary.boundaryClosed
+#print axioms SFT.Chemistry.SmithiumLifetimeBoundary.RequiredRecordsPresent
+#print axioms SFT.Chemistry.SmithiumLifetimeBoundary.bothRecordsNecessary
+#print axioms SFT.Chemistry.SmithiumLifetimeBoundary.bothRecordsSufficient
+#print axioms SFT.Chemistry.SmithiumLifetimeBoundary.missingWidthHalts
+#print axioms SFT.Chemistry.SmithiumLifetimeBoundary.missingUnitHalts
+#print axioms SFT.Chemistry.SmithiumLifetimeBoundary.addingChannelsRetainsHalt
+#print axioms SFT.Chemistry.SmithiumLifetimeBoundary.addingChannelsRetainsRequirements
+#print axioms SFT.Chemistry.SmithiumLifetimeBoundary.atomicLifetimeRejectsMissingRates
+#print axioms SFT.Chemistry.SmithiumLifetimeBoundary.elementaryRateRejectsMissingAccount

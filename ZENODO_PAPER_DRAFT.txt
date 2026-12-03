@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,394 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,395 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,394 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,395 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -62101,3 +62101,51 @@ The original empirical comparison reads the separately retained mass-average rec
 Original source: V3 commit76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/polymer_chemistry_laws_v1.py, PolymerPopulation.mass_average and LAW_ROWS['003']; polymer_chemistry_batch_v1.py, SPEC_BY_NUMBER['003']; polymer_chemistry_validation_v1.py, _family_measurement_check('003'), exact_analysis and PolymerChemistryValidator.validate; claims/SFT-CHEM-MASS-WEIGHTED-MOLECULAR-SIZE-003/independent_validator.py. Lean verification: SFT/Chemistry/PolymerMassAverage.lean (secondContributionExact, secondAppend, secondTotalSuccessor, firstMomentPositive, massAverageExact), PolymerMassAverageGrammar.lean, PolymerMassAverageEvidence.lean, PolymerMassAverageAnalysis.lean, PolymerMassAverageExperiment.lean and PolymerMassAverageValidation.lean; reused PolymerNumberAverage.lean and DegreeOfPolymerizationAnalysis.sourcePrefix. Chronology: TIMELINE.txt, TURN2077.
 
 Verification: 118 declarations across the six entry modules have empty Lean axiom dependencies. All 602 exact population/count/mass-average comparisons, the complete 256-candidate programme, the original independent validator with three adverse variants, the entry-specific analysis and the full original validator result match V3. The unchanged complete source prefix is reused from its hash-bound native verification.
+
+Polymer dispersity from the same complete population
+
+Dispersity uses the separately derived number-average and mass-weighted readings of one unchanged population. With positive multiplicities n_i and exact positive sizes m_i, retain
+
+    N = Σ_i n_i,
+    W_1 = Σ_i n_i m_i,
+    W_2 = Σ_i n_i m_i²,
+    M_n = W_1/N,
+    M_w = W_2/W_1.
+
+The original dispersity operation composes these existing results:
+
+    Đ = M_w/M_n
+      = (W_2/W_1)/(W_1/N)
+      = N W_2/W_1².
+
+Both mean readings are computed from the same population carrier. Their positive exact fractions make the quotient admissible, without a distribution-shape assumption or fitted spread parameter.
+
+Write the reduced readings as M_w = a/b and M_n = c/d, and the returned dispersity as p/q. Exact division gives
+
+    Đ = (a/b)/(c/d) = (a d)/(b c),
+    (a d)q = p(b c).
+
+The dispersityExact theorem establishes this normalized identity for every admitted population. numberAveragePositive supplies c > 0, and dispersityPositive establishes positivity of the result. The finite population, first and second moments, and both mean derivations are reused directly from the preceding entries.
+
+For the original two-row population (2,3), (5,2), the retained readings are M_n = 16/5 and M_w = 31/8. Therefore
+
+    Đ = (31/8)/(16/5)
+      = (31×5)/(8×16)
+      = 155/128,
+    (155/128)×(16/5) = 31/8.
+
+The original evidence also retains a printed-source arithmetic discrepancy. The inscriptions 1011/890 and 124/100 are distinct:
+
+    1011×100 = 101100,
+    124×890 = 110360,
+    101100 ≠ 110360.
+
+retainedSourceArithmeticDistinction proves that exact comparison. The discrepancy remains an external-source record; the population quotient and the printed record are both preserved as the source requires.
+
+The complete eight-axis grammar retains one population, the number-average derivation, the mass-average derivation, their quotient, exact arithmetic, absence of a distribution-shape assumption, adverse-record custody and the full certificate. All 256 alternatives remain enumerated, with their original elimination decisions, closure and controls.
+
+The entry-specific empirical check preserves the SRM 2886 inscriptions 121/100 before column-broadening correction and 28/25 after correction. It also retains all 20 PAMS table rows and the single recorded arithmetic defect at conversion 2.9 percent. These measured records and corrections remain downstream provenance. The complete frozen source surface and eight registered target comparisons are retained, including omission rejection.
+
+Original source: V3 commit76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/polymer_chemistry_laws_v1.py, PolymerPopulation.dispersity and LAW_ROWS['004']; polymer_chemistry_batch_v1.py, SPEC_BY_NUMBER['004']; polymer_chemistry_validation_v1.py, _family_measurement_check('004'), exact_analysis and PolymerChemistryValidator.validate; claims/SFT-CHEM-POLYMER-DISPERSITY-004/independent_validator.py. Lean verification: SFT/Chemistry/PolymerDispersity.lean (dispersity, numberAveragePositive, dispersityPositive, dispersityExact, retainedSourceArithmeticDistinction), PolymerDispersityGrammar.lean, PolymerDispersityEvidence.lean, PolymerDispersityAnalysis.lean, PolymerDispersityExperiment.lean and PolymerDispersityValidation.lean; reused PolymerNumberAverage.lean, PolymerMassAverage.lean and DegreeOfPolymerizationAnalysis.sourcePrefix. Chronology: TIMELINE.txt, TURN2078.
+
+Verification: 114 declarations across the six entry modules have empty Lean axiom dependencies. All 602 exact population/count/dispersity comparisons, the complete 256-candidate programme, the original independent validator with three adverse variants, the entry-specific analysis and full original validator result match V3. The unchanged complete source prefix is reused from its hash-bound native verification.

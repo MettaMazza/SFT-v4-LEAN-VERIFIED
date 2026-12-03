@@ -1,0 +1,22 @@
+import SFT.Chemistry.PolymerDispersityEvidence
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.witnesses
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.claimId
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.dependencies
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.candidateRecord
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.completenessRecord
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.registrationData
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.registration
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.censusData
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.census
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.decisionData
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.decideCandidate
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.closureValue
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.exclusions
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.closureData
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.closure
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.control
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.runControls
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.PolymerDispersityEvidence.decisionSurvival

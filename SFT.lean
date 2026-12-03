@@ -19023,3 +19023,15 @@ import SFT.Chemistry.PolymerMassAverageAnalysis
 import SFT.Chemistry.PolymerMassAverageExperiment
 
 import SFT.Chemistry.PolymerMassAverageValidation
+
+import SFT.Chemistry.PolymerDispersity
+
+import SFT.Chemistry.PolymerDispersityGrammar
+
+import SFT.Chemistry.PolymerDispersityEvidence
+
+import SFT.Chemistry.PolymerDispersityAnalysis
+
+import SFT.Chemistry.PolymerDispersityExperiment
+
+import SFT.Chemistry.PolymerDispersityValidation

@@ -1,0 +1,251 @@
+{
+  "claim_id": "SFT-CHEM-POLYMER-DISPERSITY-004",
+  "title": "Fold polymer dispersity law",
+  "statement": "Polymer dispersity is the exact positive ratio of the separately forced mass-weighted and number-average molecular sizes for the same complete source-bound population.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-MATH-GRAPH-NETWORK-001",
+    "SFT-CHEM-MOL-MOLECULE-001",
+    "SFT-CHEM-BOND-CHEMICAL-BOND-001",
+    "SFT-CHEM-POLYMER-CHAIN-001",
+    "SFT-CHEM-POLYMER-DISTRIBUTION-001",
+    "SFT-CHEM-MASS-WEIGHTED-MOLECULAR-SIZE-003"
+  ],
+  "generation_rule": "Generate the literal product of the eight frozen POLY-004 decisions.",
+  "grammar_boundary": "The eight POLY-004 dimensions exhaust the registered carrier, operation, boundary and certificate distinctions.",
+  "dimensions": [
+    {
+      "key": "population",
+      "choices": [
+        {
+          "name": "different-populations-for-moments",
+          "admitted": false,
+          "reason": "different-populations-for-moments closes a distinction required by population."
+        },
+        {
+          "name": "one-shared-complete-population",
+          "admitted": true,
+          "reason": "one-shared-complete-population retains the complete population distinction."
+        }
+      ]
+    },
+    {
+      "key": "number",
+      "choices": [
+        {
+          "name": "number-average-untraced",
+          "admitted": false,
+          "reason": "number-average-untraced closes a distinction required by number."
+        },
+        {
+          "name": "forced-number-average-with-trace",
+          "admitted": true,
+          "reason": "forced-number-average-with-trace retains the complete number distinction."
+        }
+      ]
+    },
+    {
+      "key": "mass",
+      "choices": [
+        {
+          "name": "mass-average-untraced",
+          "admitted": false,
+          "reason": "mass-average-untraced closes a distinction required by mass."
+        },
+        {
+          "name": "forced-mass-average-with-trace",
+          "admitted": true,
+          "reason": "forced-mass-average-with-trace retains the complete mass distinction."
+        }
+      ]
+    },
+    {
+      "key": "ratio",
+      "choices": [
+        {
+          "name": "subtracted-spread",
+          "admitted": false,
+          "reason": "subtracted-spread closes a distinction required by ratio."
+        },
+        {
+          "name": "mass-average-over-number-average",
+          "admitted": true,
+          "reason": "mass-average-over-number-average retains the complete ratio distinction."
+        }
+      ]
+    },
+    {
+      "key": "arithmetic",
+      "choices": [
+        {
+          "name": "floating-fit-statistic",
+          "admitted": false,
+          "reason": "floating-fit-statistic closes a distinction required by arithmetic."
+        },
+        {
+          "name": "exact-positive-rational-result",
+          "admitted": true,
+          "reason": "exact-positive-rational-result retains the complete arithmetic distinction."
+        }
+      ]
+    },
+    {
+      "key": "distribution",
+      "choices": [
+        {
+          "name": "named-distribution-assumption",
+          "admitted": false,
+          "reason": "named-distribution-assumption closes a distinction required by distribution."
+        },
+        {
+          "name": "no-distribution-shape-assumed",
+          "admitted": true,
+          "reason": "no-distribution-shape-assumed retains the complete distribution distinction."
+        }
+      ]
+    },
+    {
+      "key": "adverse",
+      "choices": [
+        {
+          "name": "unresolved-rows-discarded",
+          "admitted": false,
+          "reason": "unresolved-rows-discarded closes a distinction required by adverse."
+        },
+        {
+          "name": "all-source-bound-rows-retained",
+          "admitted": true,
+          "reason": "all-source-bound-rows-retained retains the complete adverse distinction."
+        }
+      ]
+    },
+    {
+      "key": "certificate",
+      "choices": [
+        {
+          "name": "scalar-only-output",
+          "admitted": false,
+          "reason": "scalar-only-output closes a distinction required by certificate."
+        },
+        {
+          "name": "population-both-moments-ratio-and-boundary-trace",
+          "admitted": true,
+          "reason": "population-both-moments-ratio-and-boundary-trace retains the complete certificate distinction."
+        }
+      ]
+    }
+  ],
+  "exact_result": "one-shared-complete-population__forced-number-average-with-trace__forced-mass-average-with-trace__mass-average-over-number-average__exact-positive-rational-result__no-distribution-shape-assumed__all-source-bound-rows-retained__population-both-moments-ratio-and-boundary-trace",
+  "induction_base": "One complete finite POLY-004 carrier supplies the first registered witness.",
+  "induction_step": "Every successor retains all earlier carriers, distinctions, paths, resources and ownership boundaries before appending one lawful transition.",
+  "exclusions": [
+    "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no measured polymer value equation distribution trend or favorable row selects the survivor",
+    "no first extraction failure source defect adverse row or unresolved record retires an obligation"
+  ],
+  "operational_witnesses": [
+    [
+      "population",
+      "one-shared-complete-population",
+      true
+    ],
+    [
+      "number",
+      "forced-number-average-with-trace",
+      true
+    ],
+    [
+      "mass",
+      "forced-mass-average-with-trace",
+      true
+    ],
+    [
+      "ratio",
+      "mass-average-over-number-average",
+      true
+    ],
+    [
+      "arithmetic",
+      "exact-positive-rational-result",
+      true
+    ],
+    [
+      "distribution",
+      "no-distribution-shape-assumed",
+      true
+    ],
+    [
+      "adverse",
+      "all-source-bound-rows-retained",
+      true
+    ],
+    [
+      "certificate",
+      "population-both-moments-ratio-and-boundary-trace",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-POLY-004",
+  "expected_observation_label": "complete-poly-004-postseal-source-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-POLY-004-SHARED-POPULATION",
+      "source_id": "NIST-SRM-2886-POLYETHYLENE-CERTIFICATION",
+      "source_locator": "population",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-004-NUMBER-AVERAGE",
+      "source_id": "NIST-MONODISPERSE-PAMS-KINETIC-NETWORK",
+      "source_locator": "average",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-004-MASS-AVERAGE",
+      "source_id": "NIST-SRM-2886-POLYETHYLENE-CERTIFICATION",
+      "source_locator": "average",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-004-DISPERSITY-RATIO",
+      "source_id": "NIST-MONODISPERSE-PAMS-KINETIC-NETWORK",
+      "source_locator": "ratio",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-004-EXACT-RATIONAL",
+      "source_id": "NIST-SRM-2886-POLYETHYLENE-CERTIFICATION",
+      "source_locator": "rational",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-004-UNCERTAINTY-CUSTODY",
+      "source_id": "NIST-MONODISPERSE-PAMS-KINETIC-NETWORK",
+      "source_locator": "custody",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-004-ADVERSE-METHOD-ROW",
+      "source_id": "NIST-SRM-2886-POLYETHYLENE-CERTIFICATION",
+      "source_locator": "row",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-004-CROSS-SOURCE-RECORD",
+      "source_id": "NIST-MONODISPERSE-PAMS-KINETIC-NETWORK",
+      "source_locator": "record",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+  "falsification_condition": "POLY-004 halts if its survivor is nonunique; a registered target, source byte, measured value, unit, uncertainty, adverse, absent, unavailable, inconsistent or unresolved row is omitted; a source outcome selects the native law; or the reconstruction retry is erased."
+}

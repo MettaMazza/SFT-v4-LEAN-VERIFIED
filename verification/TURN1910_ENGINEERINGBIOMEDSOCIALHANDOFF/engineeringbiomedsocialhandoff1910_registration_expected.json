@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-BIO-MED-SOCIAL-HANDOFF-001-E1",
+  "claim_id": "SFT-ENG-BIO-MED-SOCIAL-HANDOFF-001",
+  "frozen_relation": "organism-user-population-device-carrier__human-use-bounded__science-and-context-to-intervention-relation__biological-clinical-social-receipts-users-ethics-harms-and-access-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-BIO-MED-SOCIAL-HANDOFF-001.json",
+  "source_snapshot_hash": "sha256:df588320e8dfc049883584b196dcf4b5de8fd3071702871f2fbe3859f4c422da",
+  "target_ids": [
+    "sft-eng-bio-med-social-handoff-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-bio-med-social-handoff-001-external-engineering-record",
+      "CISA-SECURE-BY-DESIGN-001",
+      "https://www.cisa.gov/securebydesign"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-BIO-MED-SOCIAL-HANDOFF-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:organism-user-population-device-carrier__science-and-context-to-intervention-relation__biological-clinical-social-receipts-users-ethics-harms-and-access-held__human-use-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:organism-user-population-device-carrier__science-and-context-to-intervention-relation__biological-clinical-social-receipts-users-ethics-harms-and-access-held__human-use-bounded",
+  "falsification_condition": "Reject if device performance proves diagnosis, subjective experience, equal access or ethical legitimacy.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

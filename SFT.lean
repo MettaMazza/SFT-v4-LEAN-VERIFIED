@@ -18361,3 +18361,13 @@ import SFT.EngineeringTranslation.EngineeringPhysicalHandoffEvidence
 import SFT.EngineeringTranslation.EngineeringPhysicalHandoffExperiment
 
 import SFT.EngineeringTranslation.EngineeringPhysicalHandoffValidation
+
+import SFT.EngineeringTranslation.EngineeringBioMedSocialHandoff
+
+import SFT.EngineeringTranslation.EngineeringBioMedSocialHandoffGrammar
+
+import SFT.EngineeringTranslation.EngineeringBioMedSocialHandoffEvidence
+
+import SFT.EngineeringTranslation.EngineeringBioMedSocialHandoffExperiment
+
+import SFT.EngineeringTranslation.EngineeringBioMedSocialHandoffValidation

@@ -1,0 +1,16 @@
+import SFT.Chemistry.ConformerEnumerationExperiment
+#print axioms SFT.Chemistry.ConformerEnumerationExperiment.claimId
+#print axioms SFT.Chemistry.ConformerEnumerationExperiment.experimentId
+#print axioms SFT.Chemistry.ConformerEnumerationExperiment.expectedLabel
+#print axioms SFT.Chemistry.ConformerEnumerationExperiment.falsification
+#print axioms SFT.Chemistry.ConformerEnumerationExperiment.sourceIds
+#print axioms SFT.Chemistry.ConformerEnumerationExperiment.targetIds
+#print axioms SFT.Chemistry.ConformerEnumerationExperiment.snapshotHashes
+#print axioms SFT.Chemistry.ConformerEnumerationExperiment.predictionDocument
+#print axioms SFT.Chemistry.ConformerEnumerationExperiment.registration
+#print axioms SFT.Chemistry.ConformerEnumerationExperiment.programFields
+#print axioms SFT.Chemistry.ConformerEnumerationExperiment.labelValue
+#print axioms SFT.Chemistry.ConformerEnumerationExperiment.envelope
+#print axioms SFT.Chemistry.ConformerEnumerationExperiment.dimensions
+#print axioms SFT.Chemistry.ConformerEnumerationExperiment.distinct
+#print axioms SFT.Chemistry.ConformerEnumerationExperiment.validateSpec

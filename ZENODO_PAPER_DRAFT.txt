@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,383 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,384 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,383 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,384 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -61569,3 +61569,34 @@ That observational comparison is retained downstream of the model's generated gr
 Stereoisomer Enumeration is complete. The cumulative count is 1,383 of 2,781 source entries. All 133 own audited declarations have empty transitive Lean axiom dependencies. Existing molecular-carrier,canonical-code,order and first-representative proofs are reused.
 
 Original source: commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/computational_chemistry_laws_v1.py:enumerate_stereoisomers,ExactAtom,MolecularGraph and LAW_ROWS005; computational_chemistry_batch_v1.py:SPECS_BY_NUMBER005; computational_chemistry_validation_v1.py:_props,_independent_surface005,exact_analysis and ComputationalChemistryValidator.validate. Native implementation/proofs: SFT/Chemistry/StereoisomerEnumeration.lean (handCensusSound,handCensusComplete,handCensusExact,assignmentLength), StereoisomerFields.lean (atomReconstruction,candidateRetainsBonds,fibreWordCount), StereoisomerCollection.lean (collectedStereoKeysExact,collectedStereoRowOrigin,everyReturnedStereoGenerated,everyGeneratedStereoClassReturned), StereoisomerEnumerationGrammar.lean, StereoisomerEnumerationEvidence.lean, StereoisomerEnumerationAnalysis.lean, StereoisomerEnumerationExperiment.lean and StereoisomerEnumerationValidation.lean. Reused collection proofs: SFT/Chemistry/ConstitutionalIsomerCollection.lean. Evidence: verification/TURN2066_STEREOISOMER_COMPLETION.json and verification/TURN2066_STEREOISOMER. Chronology: TIMELINE.txt TURN2066.
+
+Conformer enumeration: exact rotor support and complete fibre words
+
+For the source operation enumerate_conformer_words, the input is the held rotor tuple R=(b₁,…,b_n). Each bond supplies normalized endpoints e(b)=(min(left,right),max(left,right)). The original support guard is
+
+|{e(b):b∈R}|=|R|.
+
+Thus endpoint reversal does not create a second rotor; a different bond order or orientation on the same endpoints also does not evade duplicate rejection. The native distinctRotors operation checks each normalized endpoint pair against the remaining rotor list and recurses. Failure returns the original “rotor support contains duplicates” error.
+
+For accepted support, let a=HeldLabel("fold-fibre","fibre-a") and b=HeldLabel("fold-fibre","fibre-b"). The complete original ordered product is
+
+W₀=[[]],
+W_{n+1}=map(cons(a),W_n) ++ map(cons(b),W_n).
+
+The first block contains every suffix prefixed by a; the second contains every suffix prefixed by b. Induction on the rotor count proves both directions of the census: a word is returned exactly when it is generated by n successive choices from these two held source fibres. Induction on that same construction proves every word has length n. Taking list lengths yields
+
+|W₀|=1,
+|W_{n+1}|=|W_n|+|W_n|=2|W_n|,
+|W_n|=2^n.
+
+The empty rotor tuple therefore returns one empty word. The theorem concerns the exact raw fibre-word operation in this entry; it neither inserts a graph quotient into that function nor changes the previously established conformer-generation and equivalence operations used by the registered dependencies. Its HeldLabel objects, order, support guard and error are preserved exactly.
+
+All 939 native comparisons reproduce the full ordered labels or original error, including endpoint reversals, order/orientation variants and support lengths through ten. The original 256-candidate entry programme, elimination decisions, controls, closure and registration agree with the native output. The source-specific external check reads the pinned aspirin compound and conformer responses. With r the Count/Rotatable Bond property and C the listed ConformerID values, its test is
+
+r=3 ∧ |C|=10 ∧ |set(C)|=10.
+
+The native projection preserves the source property default precedence and last assignment. All 8 summary fields and 8 registered target checks match; missing records, omitted targets, repeated IDs and missing rotor properties are rejected. These measured inputs remain the original external comparison. The original TargetVault constructor exception is retained; the separately callable downstream assembly matches all 12 source component fields and is not described as a successful full empirical entrypoint replay.
+
+Conformer Enumeration is complete, bringing the cumulative count to 1,384 of 2,781 source entries. All 129 own audited definitions and theorems have empty transitive Lean axiom dependencies.
+
+Original source: commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/computational_chemistry_laws_v1.py:enumerate_conformer_words,ExactBond and LAW_ROWS006; computational_chemistry_batch_v1.py:SPECS_BY_NUMBER006; computational_chemistry_validation_v1.py:_props,_independent_surface006,exact_analysis and ComputationalChemistryValidator.validate. Lean: SFT/Chemistry/ConformerEnumeration.lean (sameEndpoints,distinctRotors,conformerWords,enumerateConformerWords,censusSound,censusComplete,censusExact,wordLength,wordCount,acceptedCensus,duplicatesRejected,emptyRotorCensus), ConformerEnumerationGrammar.lean, ConformerEnumerationEvidence.lean, ConformerEnumerationAnalysis.lean, ConformerEnumerationExperiment.lean and ConformerEnumerationValidation.lean. Evidence: verification/TURN2067_CONFORMER_COMPLETION.json and verification/TURN2067_CONFORMER. Chronology: TIMELINE.txt TURN2067.

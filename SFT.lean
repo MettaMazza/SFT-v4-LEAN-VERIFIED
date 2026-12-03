@@ -18881,3 +18881,15 @@ import SFT.Chemistry.StereoisomerEnumerationAnalysis
 import SFT.Chemistry.StereoisomerEnumerationExperiment
 
 import SFT.Chemistry.StereoisomerEnumerationValidation
+
+import SFT.Chemistry.ConformerEnumeration
+
+import SFT.Chemistry.ConformerEnumerationGrammar
+
+import SFT.Chemistry.ConformerEnumerationEvidence
+
+import SFT.Chemistry.ConformerEnumerationAnalysis
+
+import SFT.Chemistry.ConformerEnumerationExperiment
+
+import SFT.Chemistry.ConformerEnumerationValidation

@@ -1,0 +1,22 @@
+import SFT.Chemistry.ConformerEnumerationEvidence
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.witnesses
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.claimId
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.dependencies
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.candidateRecord
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.completenessRecord
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.registrationData
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.registration
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.censusData
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.census
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.decisionData
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.decideCandidate
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.closureValue
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.exclusions
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.closureData
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.closure
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.control
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.runControls
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.ConformerEnumerationEvidence.decisionSurvival

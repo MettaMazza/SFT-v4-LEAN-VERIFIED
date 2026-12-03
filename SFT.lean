@@ -18371,3 +18371,29 @@ import SFT.EngineeringTranslation.EngineeringBioMedSocialHandoffEvidence
 import SFT.EngineeringTranslation.EngineeringBioMedSocialHandoffExperiment
 
 import SFT.EngineeringTranslation.EngineeringBioMedSocialHandoffValidation
+
+import SFT.EngineeringTranslation.EngineeringV4Handoff
+
+import SFT.EngineeringTranslation.EngineeringV4HandoffGrammar
+
+import SFT.EngineeringTranslation.EngineeringV4HandoffEvidence
+
+import SFT.EngineeringTranslation.EngineeringV4HandoffExperiment
+
+import SFT.EngineeringTranslation.EngineeringV4HandoffValidation
+
+import SFT.Chemistry.Pericyclic
+
+import SFT.Chemistry.PericyclicWitnesses
+
+import SFT.Chemistry.PericyclicGrammar
+
+import SFT.Chemistry.PericyclicEvidence
+
+import SFT.Chemistry.PericyclicSource
+
+import SFT.Chemistry.PericyclicAnalysis
+
+import SFT.Chemistry.PericyclicExperiment
+
+import SFT.Chemistry.PericyclicValidation

@@ -19257,3 +19257,13 @@ import SFT.Physics.VacuumFamilyObservationDirect
 import SFT.Physics.VacuumFamilyObservationValidation
 
 import SFT.Physics.VacuumFamilyObservationStreaming
+
+import SFT.Physics.NewSectorPhenotype
+
+import SFT.Physics.PentaPhenotypeEntryWitnesses
+
+import SFT.Physics.PentaPhenotypeEntryGrammar
+
+import SFT.Physics.PentaPhenotypeEntryControls
+
+import SFT.Physics.PentaPhenotypeEntryEvidence

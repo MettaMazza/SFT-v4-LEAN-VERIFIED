@@ -1,0 +1,27 @@
+import SFT.Physics.NewSectorPhenotype
+#print axioms SFT.Physics.NewSectorPhenotype.number
+#print axioms SFT.Physics.NewSectorPhenotype.positive
+#print axioms SFT.Physics.NewSectorPhenotype.admit
+#print axioms SFT.Physics.NewSectorPhenotype.fraction
+#print axioms SFT.Physics.NewSectorPhenotype.one
+#print axioms SFT.Physics.NewSectorPhenotype.half
+#print axioms SFT.Physics.NewSectorPhenotype.pairs
+#print axioms SFT.Physics.NewSectorPhenotype.phenotype
+#print axioms SFT.Physics.NewSectorPhenotype.sectorPhenotype
+#print axioms SFT.Physics.NewSectorPhenotype.pentaAdmitted
+#print axioms SFT.Physics.NewSectorPhenotype.heptaAdmitted
+#print axioms SFT.Physics.NewSectorPhenotype.booleanRejected
+#print axioms SFT.Physics.NewSectorPhenotype.completePairs
+#print axioms SFT.Physics.NewSectorPhenotype.completeAntipodalNeutrality
+#print axioms SFT.Physics.NewSectorPhenotype.pentaPairCoverage
+#print axioms SFT.Physics.NewSectorPhenotype.pentaCounts
+#print axioms SFT.Physics.NewSectorPhenotype.pentaRatios
+#print axioms SFT.Physics.NewSectorPhenotype.everyCompleteFibreNeutral
+#print axioms SFT.Physics.NewSectorPhenotype.everyTubeCloses
+#print axioms SFT.Physics.NewSectorPhenotype.everyCarrierRecord
+#print axioms SFT.Physics.NewSectorPhenotype.pentaMediatorsFromGeneratedLadder
+#print axioms SFT.Physics.NewSectorPhenotype.pentaCouplingFromGeneratedLadder
+#print axioms SFT.Physics.NewSectorPhenotype.pentaChargeKindsFromInventory
+#print axioms SFT.Physics.NewSectorPhenotype.retainedCausalCarrier
+#print axioms SFT.Physics.NewSectorPhenotype.retainedCausalSuccessor
+#print axioms SFT.Physics.NewSectorPhenotype.retainedTubeBoundary

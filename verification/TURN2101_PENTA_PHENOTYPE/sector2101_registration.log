@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/dolltrading/Documents/Codex/2026-10-26/p/work/register_sector2101.py", line 16, in <module>
+    c=json.load(open(r/'COVERAGE.json'));by={x['claim_id']:x for x in c['claims']};x=by[cid];s=json.load(open(r/'CONTINUATION_STATE.json'));assert s['scientific_cursor']['next']==cid and x['lean_status']=='pending';assert all(by[d]['lean_status']=='complete'for d in x['v3_registration']['dependencies']);old=c['summary'].copy();assert old['fully_reconstructed_claims']==1214
+AssertionError
+Traceback (most recent call last):
+  File "/Users/dolltrading/Documents/Codex/2026-10-26/p/work/register_sector2101_when_ready.py", line 8, in <module>
+    subprocess.run([sys.executable,'work/register_sector2101.py'],check=True)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Library/Developer/CommandLineTools/usr/bin/python3', 'work/register_sector2101.py']' returned non-zero exit status 1.

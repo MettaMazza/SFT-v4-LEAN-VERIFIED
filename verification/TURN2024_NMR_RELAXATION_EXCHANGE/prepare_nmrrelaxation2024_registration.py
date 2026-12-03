@@ -1,0 +1,14 @@
+from pathlib import Path
+import ast
+w=Path('work');old=(w/'register_nmrcoupling2023.py').read_text();s=old.replace('nmrcoupling2023','nmrrelaxation2024').replace('nmrcoupling2022_core','nmrrelaxation2024_core').replace('NMRSpinCoupling','NMRRelaxationExchange').replace('SFT-CHEM-NMR-SPIN-COUPLING-007','SFT-CHEM-NMR-RELAXATION-EXCHANGE-008').replace('TURN2023_NMR_SPIN_COUPLING','TURN2024_NMR_RELAXATION_EXCHANGE').replace('TURN2023','TURN2024').replace('== 1364','== 1365').replace('==440','==1297').replace('==10','==11').replace('440 core','1297 core').replace('Verified 10 source hashes (six new entry modules, four reused shared modules)','Verified 11 source hashes (six new entry modules, five reused shared modules)').replace("s.setdefault('nmrcoupling2022',{})","s.setdefault('nmrrelaxation2024',{})")
+originalScopes=next(ast.literal_eval(n.value)for n in ast.parse(old).body if isinstance(n,ast.Assign)and any(isinstance(t,ast.Name)and t.id=='scopes'for t in n.targets))
+scopes={k:v for k,v in originalScopes.items()if k in ['NMRSourceLoops','NMRExactTranslations','NMRSourceSurface','NMRChemicalShiftAnalysis']}
+scopes.update({
+'NMRRelaxationExchange':('sft/chemistry/nmr_relaxation_exchange_law_v1.py:NMRTimedTransitionRecord,exact_transition_rate,complete_transition_vector,OPERATIONAL_WITNESSES','Original eleven-field transition, eight label families, fourprocesses/fourstatuses, exact positive counted-event rate, complete process-state identity vector and eight witnesses.'),
+'NMRRelaxationExchangeGrammar':('sft/chemistry/nmr_relaxation_exchange_law_v1.py:DIMENSIONS','Original eight binary axes, complete256alternatives and original decisions.'),
+'NMRRelaxationExchangeEvidence':('sft/chemistry/nmr_family_batch_v1.py:RELAXATION_SPEC;generated_observational_law.py','Original registration, dependencies, closure and controls; witnesses bound to native transition core.'),
+'NMRRelaxationExchangeAnalysis':('sft/chemistry/nmr_family_validation_v1.py:exact_analysis RELAXATION_SPEC branch','Original148T1/148T1rho/138exchange rows, full saveframe distributions, two frequency settings, apo/lactose source text, exchange range, units, errors, eleven external-zero inscriptions and sixteen-field summary with omission control.'),
+'NMRRelaxationExchangeExperiment':originalScopes['NMRSpinCouplingExperiment'],
+'NMRRelaxationExchangeValidation':('sft/chemistry/nmr_family_validation_v1.py:_Validator.validate,RelaxationValidator','Original twelve-field four-message empirical result and all custody, isolation and source disclosure fields.'),
+'NMRSpinCouplingAnalysis':('sft/chemistry/nmr_family_validation_v1.py:Counter and set operations','Reused original-compatible counter and unique operations only; coupling-specific branch is not substituted for relaxation analysis.')})
+a=s.index(';scopes=')+1;b=s.index('\noldNames=',a);s=s[:a]+'scopes='+repr(scopes)+s[b:];(w/'register_nmrrelaxation2024.py').write_text(s)

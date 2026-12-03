@@ -18641,3 +18641,15 @@ import SFT.Chemistry.NMRSpinCouplingAnalysis
 import SFT.Chemistry.NMRSpinCouplingExperiment
 
 import SFT.Chemistry.NMRSpinCouplingValidation
+
+import SFT.Chemistry.NMRRelaxationExchange
+
+import SFT.Chemistry.NMRRelaxationExchangeGrammar
+
+import SFT.Chemistry.NMRRelaxationExchangeEvidence
+
+import SFT.Chemistry.NMRRelaxationExchangeAnalysis
+
+import SFT.Chemistry.NMRRelaxationExchangeExperiment
+
+import SFT.Chemistry.NMRRelaxationExchangeValidation

@@ -1,0 +1,249 @@
+{
+  "claim_id": "SFT-CHEM-NMR-RELAXATION-EXCHANGE-008",
+  "title": "Fold NMR relaxation and exchange law",
+  "statement": "Held sites, states, processes and finite observation conditions force exact positive relaxation-time or exchange-rate records with complete absence custody.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-MATH-DYNAMICAL-SYSTEMS-001",
+    "SFT-COMP-FORM-STATE-TRANSITION-001",
+    "SFT-CHEM-ELEMENTARY-TRANSITION-RATE-001",
+    "SFT-CHEM-NMR-SPIN-COUPLING-007"
+  ],
+  "generation_rule": "Generate the literal product of eight registered NMR-custody decisions.",
+  "grammar_boundary": "Eight dimensions exhaust carrier/site, states, process, finite resource, exact relation, observation, adversity and extension.",
+  "dimensions": [
+    {
+      "key": "carrier",
+      "choices": [
+        {
+          "name": "detached-relaxation-or-exchange-number",
+          "admitted": false,
+          "reason": "A number alone cannot identify the relaxing or exchanging molecule."
+        },
+        {
+          "name": "held-molecular-carrier-and-site",
+          "admitted": true,
+          "reason": "Molecule and observed site remain held."
+        }
+      ]
+    },
+    {
+      "key": "states",
+      "choices": [
+        {
+          "name": "single-state-decay-label",
+          "admitted": false,
+          "reason": "A transition requires source and destination states."
+        },
+        {
+          "name": "held-source-and-destination-states",
+          "admitted": true,
+          "reason": "Both molecular states remain."
+        }
+      ]
+    },
+    {
+      "key": "process",
+      "choices": [
+        {
+          "name": "generic-dynamics-label",
+          "admitted": false,
+          "reason": "Different NMR processes cannot be conflated."
+        },
+        {
+          "name": "held-relaxation-or-exchange-process",
+          "admitted": true,
+          "reason": "T1, T2, T1rho and exchange remain distinct process classes."
+        }
+      ]
+    },
+    {
+      "key": "resource",
+      "choices": [
+        {
+          "name": "continuous-time-premise",
+          "admitted": false,
+          "reason": "An ungenerated continuum is not an observation ledger."
+        },
+        {
+          "name": "finite-positive-observation-interval",
+          "admitted": true,
+          "reason": "Every value is bound to a finite measured interval or rate unit."
+        }
+      ]
+    },
+    {
+      "key": "relation",
+      "choices": [
+        {
+          "name": "imported-exponential-or-fitted-rate",
+          "admitted": false,
+          "reason": "A fitted decay form cannot force the transition law."
+        },
+        {
+          "name": "exact-positive-time-or-counted-transition-rate",
+          "admitted": true,
+          "reason": "The relation is an exact time or counted-event rate."
+        }
+      ]
+    },
+    {
+      "key": "observation",
+      "choices": [
+        {
+          "name": "unconditioned-universal-dynamics",
+          "admitted": false,
+          "reason": "Relaxation and exchange are method and condition bound."
+        },
+        {
+          "name": "held-condition-unit-and-uncertainty",
+          "admitted": true,
+          "reason": "Condition, unit and uncertainty remain."
+        }
+      ]
+    },
+    {
+      "key": "adversity",
+      "choices": [
+        {
+          "name": "missing-or-unfavorable-rows-erased",
+          "admitted": false,
+          "reason": "Erasure manufactures a complete trend."
+        },
+        {
+          "name": "measured-bounded-unavailable-unresolved-custody",
+          "admitted": true,
+          "reason": "All outcome classes remain, with EmptyOne for absent magnitudes."
+        }
+      ]
+    },
+    {
+      "key": "extension",
+      "choices": [
+        {
+          "name": "refitted-added-timescale",
+          "admitted": false,
+          "reason": "Refitting changes prior evidence."
+        },
+        {
+          "name": "successor-retains-and-appends-complete-transitions",
+          "admitted": true,
+          "reason": "New process rows append without altering earlier records."
+        }
+      ]
+    }
+  ],
+  "exact_result": "held-molecular-carrier-and-site__held-source-and-destination-states__held-relaxation-or-exchange-process__finite-positive-observation-interval__exact-positive-time-or-counted-transition-rate__held-condition-unit-and-uncertainty__measured-bounded-unavailable-unresolved-custody__successor-retains-and-appends-complete-transitions",
+  "induction_base": "One held site/process/state observation supplies the first timed transition.",
+  "induction_step": "Every successor appends one complete transition without changing earlier evidence.",
+  "exclusions": [
+    "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no external value reference equation conventional model threshold or selected successful row chooses the survivor",
+    "all measured adverse absent unavailable unresolved error ambiguity bound condition unit and historical inscriptions remain"
+  ],
+  "operational_witnesses": [
+    [
+      "carrier",
+      "Carrier and sites retained.",
+      true
+    ],
+    [
+      "states",
+      "Source and destination states retained.",
+      true
+    ],
+    [
+      "process",
+      "Relaxation and exchange remain distinct.",
+      true
+    ],
+    [
+      "resource",
+      "Finite positive interval retained.",
+      true
+    ],
+    [
+      "relation",
+      "Counted rate exact.",
+      true
+    ],
+    [
+      "observation",
+      "Condition, unit and uncertainty retained.",
+      true
+    ],
+    [
+      "adversity",
+      "Unavailable row remains EmptyOne.",
+      true
+    ],
+    [
+      "extension",
+      "Complete successor appends transition.",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-NMR-RELAXATION-EXCHANGE-008",
+  "expected_observation_label": "complete-nmr-relaxation-exchange-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-ANAL-008-IDENTITY",
+      "source_id": "IUPAC-NMR-NOMENCLATURE-2001",
+      "source_locator": "identity",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-008-RELAXATION-PROCESSES",
+      "source_id": "BMRB-ENTRY-52365-RELAXATION",
+      "source_locator": "relaxation processes",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-008-COMPLETE-RELAXATION-VECTOR",
+      "source_id": "BMRB-ENTRY-27257-H-EXCHANGE",
+      "source_locator": "complete relaxation vector",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-008-EXCHANGE-STATES",
+      "source_id": "IUPAC-NMR-NOMENCLATURE-2001",
+      "source_locator": "exchange states",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-008-COMPLETE-EXCHANGE-VECTOR",
+      "source_id": "BMRB-ENTRY-52365-RELAXATION",
+      "source_locator": "complete exchange vector",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-008-TIME-RATE-UNITS-ERRORS",
+      "source_id": "BMRB-ENTRY-27257-H-EXCHANGE",
+      "source_locator": "time rate units errors",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-008-STATUS-ADVERSE-ABSENT",
+      "source_id": "IUPAC-NMR-NOMENCLATURE-2001",
+      "source_locator": "status adverse absent",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-008-COMPLETE-SOURCE",
+      "source_id": "ANAL-006-008-NMR-SOURCE-INVENTORY",
+      "source_locator": "complete source",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+  "falsification_condition": "The claim halts if its survivor is nonunique; any registered NMR value, site, reference, condition, unit, uncertainty, ambiguity, absent field, adverse orientation, page or source byte is omitted; the independent reconstruction disagrees; or any external result selects the law. Eight dimensions exhaust carrier/site, states, process, finite resource, exact relation, observation, adversity and extension."
+}

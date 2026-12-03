@@ -1,0 +1,16 @@
+import SFT.Chemistry.CopolymerCompositionExperiment
+#print axioms SFT.Chemistry.CopolymerCompositionExperiment.claimId
+#print axioms SFT.Chemistry.CopolymerCompositionExperiment.experimentId
+#print axioms SFT.Chemistry.CopolymerCompositionExperiment.expectedLabel
+#print axioms SFT.Chemistry.CopolymerCompositionExperiment.falsification
+#print axioms SFT.Chemistry.CopolymerCompositionExperiment.sourceIds
+#print axioms SFT.Chemistry.CopolymerCompositionExperiment.targetIds
+#print axioms SFT.Chemistry.CopolymerCompositionExperiment.snapshotHashes
+#print axioms SFT.Chemistry.CopolymerCompositionExperiment.predictionDocument
+#print axioms SFT.Chemistry.CopolymerCompositionExperiment.registration
+#print axioms SFT.Chemistry.CopolymerCompositionExperiment.programFields
+#print axioms SFT.Chemistry.CopolymerCompositionExperiment.labelValue
+#print axioms SFT.Chemistry.CopolymerCompositionExperiment.envelope
+#print axioms SFT.Chemistry.CopolymerCompositionExperiment.dimensions
+#print axioms SFT.Chemistry.CopolymerCompositionExperiment.distinct
+#print axioms SFT.Chemistry.CopolymerCompositionExperiment.validateSpec

@@ -1,0 +1,22 @@
+import SFT.Chemistry.CopolymerCompositionEvidence
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.witnesses
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.claimId
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.dependencies
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.candidateRecord
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.completenessRecord
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.registrationData
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.registration
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.censusData
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.census
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.decisionData
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.decideCandidate
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.closureValue
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.exclusions
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.closureData
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.closure
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.control
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.runControls
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.CopolymerCompositionEvidence.decisionSurvival

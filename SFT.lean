@@ -19061,3 +19061,15 @@ import SFT.Chemistry.PolymerStepGrowthAnalysis
 import SFT.Chemistry.PolymerStepGrowthExperiment
 
 import SFT.Chemistry.PolymerStepGrowthValidation
+
+import SFT.Chemistry.CopolymerComposition
+
+import SFT.Chemistry.CopolymerCompositionGrammar
+
+import SFT.Chemistry.CopolymerCompositionEvidence
+
+import SFT.Chemistry.CopolymerCompositionAnalysis
+
+import SFT.Chemistry.CopolymerCompositionExperiment
+
+import SFT.Chemistry.CopolymerCompositionValidation

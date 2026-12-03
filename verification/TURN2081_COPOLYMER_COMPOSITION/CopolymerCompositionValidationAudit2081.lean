@@ -1,0 +1,9 @@
+import SFT.Chemistry.CopolymerCompositionValidation
+#print axioms SFT.Chemistry.CopolymerCompositionValidation.inputValues
+#print axioms SFT.Chemistry.CopolymerCompositionValidation.sealPrediction
+#print axioms SFT.Chemistry.CopolymerCompositionValidation.certificate
+#print axioms SFT.Chemistry.CopolymerCompositionValidation.isolation
+#print axioms SFT.Chemistry.CopolymerCompositionValidation.custodyCertificate
+#print axioms SFT.Chemistry.CopolymerCompositionValidation.predictionLabel
+#print axioms SFT.Chemistry.CopolymerCompositionValidation.validateResolved
+#print axioms SFT.Chemistry.CopolymerCompositionValidation.validate

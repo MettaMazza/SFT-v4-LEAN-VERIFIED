@@ -1,0 +1,7 @@
+import SFT.Chemistry.CopolymerCompositionAnalysis
+#print axioms SFT.Chemistry.CopolymerCompositionAnalysis.claimId
+#print axioms SFT.Chemistry.CopolymerCompositionAnalysis.targetIds
+#print axioms SFT.Chemistry.CopolymerCompositionAnalysis.sourcePrefix
+#print axioms SFT.Chemistry.CopolymerCompositionAnalysis.familyMeasurement
+#print axioms SFT.Chemistry.CopolymerCompositionAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.CopolymerCompositionAnalysis.exactAnalysis

@@ -18667,3 +18667,15 @@ import SFT.Chemistry.RamanTransitionIntensityAnalysis
 import SFT.Chemistry.RamanTransitionIntensityExperiment
 
 import SFT.Chemistry.RamanTransitionIntensityValidation
+
+import SFT.Chemistry.FluorescenceYieldLifetime
+
+import SFT.Chemistry.FluorescenceYieldLifetimeGrammar
+
+import SFT.Chemistry.FluorescenceYieldLifetimeEvidence
+
+import SFT.Chemistry.FluorescenceYieldLifetimeAnalysis
+
+import SFT.Chemistry.FluorescenceYieldLifetimeExperiment
+
+import SFT.Chemistry.FluorescenceYieldLifetimeValidation

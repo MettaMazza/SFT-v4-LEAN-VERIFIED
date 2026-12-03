@@ -1,0 +1,148 @@
+{
+  "program": {
+    "instructions": [
+      {
+        "arguments": [
+          "registered-premise"
+        ],
+        "destination": "premise",
+        "opcode": "input"
+      },
+      {
+        "arguments": [
+          "chemical-observation",
+          "complete-fluorescence-yield-lifetime-vector"
+        ],
+        "destination": "prediction",
+        "opcode": "label"
+      },
+      {
+        "arguments": [
+          "premise",
+          "prediction"
+        ],
+        "destination": "bound-result",
+        "opcode": "pair"
+      },
+      {
+        "arguments": [
+          "prediction"
+        ],
+        "destination": "",
+        "opcode": "emit"
+      }
+    ],
+    "program_id": "SFT-EXP-CHEM-FLUORESCENCE-YIELD-LIFETIME-010-prediction",
+    "schema": "sft-v3-fold-program/1"
+  },
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-CHEM-FLUORESCENCE-YIELD-LIFETIME-010",
+    "comparison_implementation_inaccessible_to_prediction_execution": true,
+    "development_observation_disclosed": true,
+    "experiment_id": "SFT-EXP-CHEM-FLUORESCENCE-YIELD-LIFETIME-010",
+    "external_target_api_absent_from_candidate_generator_and_eliminator": true,
+    "falsification_condition": "The claim halts if its survivor is nonunique; any registered value, line, coefficient, curve, condition, unit, uncertainty, adverse, absent, unavailable, unresolved or source surface is omitted; the separate reconstruction disagrees; or an external result selects the native law. Eight dimensions exhaust carrier, transition, channels, emission, yield, lifetime, custody and extension.",
+    "frozen_relation": "held-molecular-carrier-and-excitation__held-initial-and-final-molecular-states__complete-radiative-nonradiative-partition__exact-positive-emission-support-or-EmptyOne__exact-outcome-over-excitation-ratio__exact-positive-observation-lifetime-or-EmptyOne__complete-emission-yield-lifetime-condition-custody__successor-retains-and-repartitions-complete-counts",
+    "not_claimed_as_unknown-target_forward_prediction": true,
+    "observation_may_have_informed_question_and_candidate_relation": true,
+    "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "chemical-observation",
+            "complete-fluorescence-yield-lifetime-vector"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-CHEM-FLUORESCENCE-YIELD-LIFETIME-010-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "provenance": "observational_derivation",
+    "sealed_consequence_label": "complete-fluorescence-yield-lifetime-vector",
+    "target_content_inaccessible_to_prediction_execution": true,
+    "target_references": [
+      [
+        "SFT-CHEM-ANAL-010-IDENTITY-STATE-CHANNEL",
+        "IUPAC-FLUORESCENCE-STANDARDS-2010",
+        "identity state channel",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-010-EMISSION-SUPPORT",
+        "IUPAC-PHOTOLUMINESCENCE-QUANTUM-YIELD-2011",
+        "emission support",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-010-COMPLETE-QUANTUM-YIELD-VECTOR",
+        "NIST-SRM-2941A-FLUORESCENCE-GREEN",
+        "complete quantum yield vector",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-010-COMPLETE-LIFETIME-VECTOR",
+        "NIST-IR-7458-FLUORESCENCE-GUIDE",
+        "complete lifetime vector",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-010-COMPLETE-CHANNEL-PARTITION",
+        "NIST-NLM-PASH-PHOSPHORESCENCE-2018",
+        "complete channel partition",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-010-UNCERTAINTY-CONDITION",
+        "IUPAC-FLUORESCENCE-STANDARDS-2010",
+        "uncertainty condition",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-010-STATUS-ADVERSE-ABSENT",
+        "IUPAC-PHOTOLUMINESCENCE-QUANTUM-YIELD-2011",
+        "status adverse absent",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-010-COMPLETE-SOURCE",
+        "ANAL-009-011-COMPLETE-SOURCE-INVENTORY",
+        "complete source",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ]
+    ]
+  }
+}

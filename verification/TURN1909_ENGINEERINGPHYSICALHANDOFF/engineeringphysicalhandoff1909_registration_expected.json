@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-PHYSICAL-HANDOFF-001-E1",
+  "claim_id": "SFT-ENG-PHYSICAL-HANDOFF-001",
+  "frozen_relation": "physical-law-component-environment-carrier__physical-design-bounded__law-to-physical-implementation-relation__law-receipts-materials-geometry-boundary-measurements-and-failures-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-PHYSICAL-HANDOFF-001.json",
+  "source_snapshot_hash": "sha256:a07c5391c15af2b30ac858f6d11aa638a0cda6b0e7b84de2cb6ace7fc5e3b659",
+  "target_ids": [
+    "sft-eng-physical-handoff-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-physical-handoff-001-external-engineering-record",
+      "CISA-SECURE-BY-DESIGN-001",
+      "https://www.cisa.gov/securebydesign"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-PHYSICAL-HANDOFF-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:physical-law-component-environment-carrier__law-to-physical-implementation-relation__law-receipts-materials-geometry-boundary-measurements-and-failures-held__physical-design-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:physical-law-component-environment-carrier__law-to-physical-implementation-relation__law-receipts-materials-geometry-boundary-measurements-and-failures-held__physical-design-bounded",
+  "falsification_condition": "Reject if material or environmental behavior is inferred from product success without scientific admission.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

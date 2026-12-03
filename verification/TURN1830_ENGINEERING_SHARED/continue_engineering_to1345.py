@@ -51,7 +51,12 @@ for i,row in enumerate(ENGINEERING_OBLIGATIONS):
  assert coverage['summary']['fully_reconstructed_claims']==count
  assert all(by[d]['lean_status']=='complete'for d in entry['v3_registration']['dependencies'])
  def adapt(s):
-  for a,b in [('socialculture',tag),('SocialCulture',module),('SOCIALCULTURE',tag.upper()),('SFT-SOCIAL-CULTURE-001',row.claim_id),('1754',str(n)),('SocialCollectiveSystems','EngineeringTranslation'),('social_collective_systems','engineering_translation'),('social_collective_foundation_complete','engineering_translation_foundation_complete'),('social1705_structural','engineering1830_structural'),('SOCIAL','ENGINEERING'),('Social','Engineering')]:s=s.replace(a,b)
+  protected={}
+  for a,b in [('socialculture',tag),('SocialCulture',module),('SOCIALCULTURE',tag.upper()),('SFT-SOCIAL-CULTURE-001',row.claim_id),('1754',str(n)),('SocialCollectiveSystems','EngineeringTranslation'),('social_collective_systems','engineering_translation'),('social_collective_foundation_complete','engineering_translation_foundation_complete'),('social1705_structural','engineering1830_structural'),('SOCIAL','ENGINEERING'),('Social','Engineering')]:
+   if b in [tag,module,tag.upper(),row.claim_id]:
+    token="__INSERTED_ID_"+str(len(protected))+"__";protected[token]=b;s=s.replace(a,token)
+   else:s=s.replace(a,b)
+  for token,value in protected.items():s=s.replace(token,value)
   return s
  for name in names:
   s=adapt((w/name).read_text()).replace("['carrierWitness','relationWitness','boundaryWitness','exactFoldWitness']","['carrierWitness','boundaryWitness','relationWitness','exactFoldWitness']").replace('original.carrier original.relation','original.relation original.retained_record')

@@ -18351,3 +18351,13 @@ import SFT.EngineeringTranslation.EngineeringSoftwareHandoffEvidence
 import SFT.EngineeringTranslation.EngineeringSoftwareHandoffExperiment
 
 import SFT.EngineeringTranslation.EngineeringSoftwareHandoffValidation
+
+import SFT.EngineeringTranslation.EngineeringPhysicalHandoff
+
+import SFT.EngineeringTranslation.EngineeringPhysicalHandoffGrammar
+
+import SFT.EngineeringTranslation.EngineeringPhysicalHandoffEvidence
+
+import SFT.EngineeringTranslation.EngineeringPhysicalHandoffExperiment
+
+import SFT.EngineeringTranslation.EngineeringPhysicalHandoffValidation

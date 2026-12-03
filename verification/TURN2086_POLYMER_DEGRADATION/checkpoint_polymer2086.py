@@ -1,0 +1,18 @@
+from pathlib import Path
+import json,hashlib,datetime
+w=Path('work');r=w/'turn1064_recovery';now=datetime.datetime.now(datetime.timezone.utc).isoformat();e=r/'verification/TURN2086_POLYMER_DEGRADATION';assert json.load(open(r/'verification/TURN2086_POLYMER_DEGRADATION_COMPLETION.json'))['status']=='complete'
+with (r/'ZENODO_PAPER_DRAFT.txt').open('a') as f:
+ f.write((w/'polymer2086_paper_section.txt').read_text()+'\nVerification: 119 declarations across six modules have empty axiom dependencies. All 1,443 exact operation cases, complete 256-candidate programme and original controls, own analysis and full original validator agree with V3. The original independent validator accepts the native output and rejects all three adverse variants.\n')
+with (r/'TIMELINE.txt').open('a') as f:
+ f.write(f"""
+TURN2086 completion — {now} — Polymer degradation complete;1,403 entries
+1. Previous goal turn made substantive progress:1400to1402registered, mathematical paper/timeline updated and verified public commits; began actual012core. On continuation ran mandatorycurrent_step2086 in preserved38013session and read actualauthorized_action/scientific_cursor. Preserved grammar29000, confirmed1402canonicalsync11343PASS. Did not rerun completed core or1443source comparisons or infer missing work from historical records.
+2. Read exact012family predicate and native source outputs. Implemented short-circuit extraction checks: exactly1row,15pages,1140OCRlines and equality of the fullfive-anchor set, preserving originalanchorlist in returnedsummary. Bound original8targets and omitted-target rejection. Reused frozen commonprefix after exactmodule,input andall41sourcefile hashes. Prepared current nativeentry/analysis/custody drivers from retained builders, retainingboundedresourcegate and hash-bound nativeobjects. Ownanalysis/core source outputs, not prose, determined readiness.
+3. Sixmodule audits,total119declarations, allhaveemptyaxiomdependencies. Currentnativeprogram matchesall256candidates/decisions/controls/closure, ownanalysis andoriginalfullvalidator. Originalindependentvalidator acceptsactualnativeoutputandrejectsomittedcandidate,additionalsurvivorandfailedcontrol. Existing complete network/path derivation reused with current sourcehashes; no rebuilding retained routes or addingoperationrestrictions.
+4. RegisteredafteractualdependencyandcheckPASS:1402to1403,1378pending. Updatedcoverage,imports,audit,sourcecorrespondence,displayedcounts andfullmathematicalpapersection for fragments/release/conservation androuteenumeration with originalsource/Lean/timeline references. FrozencheckpointforauthorizedGitHubpush. Goalremainsactivetoward1500fullreviewpackage; noZenodopublicationorpause.
+""")
+a=json.load(open(w/'polymer2086_full_audit_report.json'));paths=list(a['source_sha256'])+['PolymerProgram2086.lean','PolymerEntryProgram2086.lean','PolymerAnalysisProgram2086.lean','PolymerCustodyProgram2086.lean','SFT.lean','Audit.lean','reference/CORRESPONDENCE.json','COVERAGE.json','README.md','docs/assets/sft-banner.svg','TIMELINE.txt','ZENODO_PAPER_DRAFT.txt','CONTINUATION_STATE.json','verification/TURN2086_POLYMER_DEGRADATION_COMPLETION.json']+[str(p.relative_to(r))for p in e.iterdir()if p.is_file()]
+frozen=Path('/Volumes/One Touch/SFT native runtime/checkpoint2086_files');manifest=[]
+for rel in dict.fromkeys(paths):
+ b=(r/rel).read_bytes();p=frozen/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b);manifest.append(dict(path=rel,file=str(p),bytes=len(b),sha=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()))
+(w/'checkpoint2086_manifest.json').write_text(json.dumps(manifest,indent=2));print('Frozen',len(manifest),'paths',sum(x['bytes']for x in manifest),'bytes')

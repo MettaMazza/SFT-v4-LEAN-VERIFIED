@@ -1,0 +1,50 @@
+import SFT.Chemistry.PolymerDegradationAnalysis
+import Lean
+open SFT.Chemistry SFT.Physics
+abbrev CJ := SFT.Host.Canonical.Value
+def convert : Nat → Lean.Json → Except String CJ
+ | 0,_ => .error "JSON nesting exceeds input byte count"
+ | n+1,j => match j with
+  | .null => .ok .null
+  | .bool b => .ok (.boolean b)
+  | .num _ => do return .integer (← j.getInt?)
+  | .str s => .ok (.text s)
+  | .arr xs => do return .array (← xs.toList.mapM (convert n))
+  | .obj fs => do return .object (← fs.toList.mapM fun (k,v) => do return (k,← convert n v))
+def field (j : Lean.Json) (name : String) := j.getObjVal? name
+def text (j : Lean.Json) (name : String) := j.getObjValAs? String name
+def items (j : Lean.Json) (name : String) : Except String (List Lean.Json) := do
+ return (← (← field j name).getArr?).toList
+def decodeDocument : Nat → Lean.Json → Except String XrayDiffractionJSON.Document
+ | 0,_ => .error "document nesting exceeds input byte count"
+ | n+1,j => do
+  let a ← j.getArr?
+  let tag ← a[0]!.getStr?
+  if tag=="null" then return .scalar .null
+  else if tag=="text" then return .scalar (.text (← a[1]!.getStr?))
+  else if tag=="integer" then return .scalar (.integer (← a[1]!.getInt?))
+  else if tag=="boolean" then return .scalar (.boolean (← a[1]!.getBool?))
+  else if tag=="decimal" then return .decimal (← a[1]!.getStr?)
+  else if tag=="array" then
+   let xs ← a[1]!.getArr?
+   return .array (← xs.toList.mapM (decodeDocument n))
+  else if tag=="object" then
+   let fs ← a[1]!.getArr?
+   return .object (← fs.toList.mapM fun field => do
+    let pair ← field.getArr?
+    return (← pair[0]!.getStr?,← decodeDocument n pair[1]!))
+  else throw "unknown external document node"
+
+set_option maxRecDepth 100000
+open SFT.Chemistry.PolymerDegradationAnalysis
+ def main : IO Unit := do
+ let raw ← IO.FS.readFile "work/polymer2086_analysis_input.json"
+ let input ← IO.ofExcept (Lean.Json.parse raw)
+ let document ← IO.ofExcept (field input "analysis_document" >>= decodeDocument (raw.utf8ByteSize+1))
+ let prefixHash ← IO.ofExcept (NuclideCarrierAnalysis.field (XrayDiffractionJSON.view document) "complete_result_vector_sha256" >>= NuclideCarrierAnalysis.text)
+ let (summary,checks) ← IO.ofExcept (resolvedAnalysis prefixHash (XrayDiffractionJSON.view document))
+ let recorded ← IO.ofExcept (NuclideCarrierAnalysis.field summary "complete_result_vector_sha256" >>= NuclideCarrierAnalysis.text)
+ let omitted := match resolvedAnalysis recorded (XrayDiffractionJSON.view document) true with
+  | .error _=>true
+  | .ok _=>false
+ IO.println (SFT.Host.Canonical.render (.object [("surface",summary),("checks",.object (checks.map fun (k,v)=>(k,.boolean v))),("omission_rejected",.boolean omitted)]))

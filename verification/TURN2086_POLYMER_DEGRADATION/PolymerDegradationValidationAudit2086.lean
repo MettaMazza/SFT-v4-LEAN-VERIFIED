@@ -1,0 +1,9 @@
+import SFT.Chemistry.PolymerDegradationValidation
+#print axioms SFT.Chemistry.PolymerDegradationValidation.inputValues
+#print axioms SFT.Chemistry.PolymerDegradationValidation.sealPrediction
+#print axioms SFT.Chemistry.PolymerDegradationValidation.certificate
+#print axioms SFT.Chemistry.PolymerDegradationValidation.isolation
+#print axioms SFT.Chemistry.PolymerDegradationValidation.custodyCertificate
+#print axioms SFT.Chemistry.PolymerDegradationValidation.predictionLabel
+#print axioms SFT.Chemistry.PolymerDegradationValidation.validateResolved
+#print axioms SFT.Chemistry.PolymerDegradationValidation.validate

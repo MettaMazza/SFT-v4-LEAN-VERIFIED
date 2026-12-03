@@ -1,0 +1,252 @@
+{
+  "claim_id": "SFT-CHEM-POLYMER-DEGRADATION-NETWORK-012",
+  "title": "Fold polymer degradation and depolymerization-network law",
+  "statement": "Polymer degradation is the complete finite network of held scission, transfer, unzipping, crosslink and product transitions in which every repeat-unit carrier is retained in a terminal fragment or an explicitly released product.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-MATH-GRAPH-NETWORK-001",
+    "SFT-CHEM-MOL-MOLECULE-001",
+    "SFT-CHEM-BOND-CHEMICAL-BOND-001",
+    "SFT-CHEM-POLYMER-CHAIN-001",
+    "SFT-CHEM-POLYMER-DISTRIBUTION-001",
+    "SFT-CHEM-POLYMER-PHASE-TRANSITION-011",
+    "SFT-CHEM-REACTION-GRAPH-GENERATION-007"
+  ],
+  "generation_rule": "Generate the literal product of the eight frozen POLY-012 decisions.",
+  "grammar_boundary": "The eight POLY-012 dimensions exhaust the registered carrier, operation, boundary and certificate distinctions.",
+  "dimensions": [
+    {
+      "key": "source",
+      "choices": [
+        {
+          "name": "mass-loss-curve-only",
+          "admitted": false,
+          "reason": "mass-loss-curve-only closes a distinction required by source."
+        },
+        {
+          "name": "complete-held-polymer-source-carrier",
+          "admitted": true,
+          "reason": "complete-held-polymer-source-carrier retains the complete source distinction."
+        }
+      ]
+    },
+    {
+      "key": "moves",
+      "choices": [
+        {
+          "name": "one-global-degradation-rate",
+          "admitted": false,
+          "reason": "one-global-degradation-rate closes a distinction required by moves."
+        },
+        {
+          "name": "registered-scission-transfer-unzip-and-crosslink-transitions",
+          "admitted": true,
+          "reason": "registered-scission-transfer-unzip-and-crosslink-transitions retains the complete moves distinction."
+        }
+      ]
+    },
+    {
+      "key": "paths",
+      "choices": [
+        {
+          "name": "dominant-product-path",
+          "admitted": false,
+          "reason": "dominant-product-path closes a distinction required by paths."
+        },
+        {
+          "name": "all-simple-generated-product-paths",
+          "admitted": true,
+          "reason": "all-simple-generated-product-paths retains the complete paths distinction."
+        }
+      ]
+    },
+    {
+      "key": "fragments",
+      "choices": [
+        {
+          "name": "unidentified-residue",
+          "admitted": false,
+          "reason": "unidentified-residue closes a distinction required by fragments."
+        },
+        {
+          "name": "complete-terminal-fragment-identities",
+          "admitted": true,
+          "reason": "complete-terminal-fragment-identities retains the complete fragments distinction."
+        }
+      ]
+    },
+    {
+      "key": "released",
+      "choices": [
+        {
+          "name": "lost-mass-placeholder",
+          "admitted": false,
+          "reason": "lost-mass-placeholder closes a distinction required by released."
+        },
+        {
+          "name": "explicit-released-product-carriers",
+          "admitted": true,
+          "reason": "explicit-released-product-carriers retains the complete released distinction."
+        }
+      ]
+    },
+    {
+      "key": "balance",
+      "choices": [
+        {
+          "name": "approximate-mass-closure",
+          "admitted": false,
+          "reason": "approximate-mass-closure closes a distinction required by balance."
+        },
+        {
+          "name": "exact-repeat-unit-carrier-conservation",
+          "admitted": true,
+          "reason": "exact-repeat-unit-carrier-conservation retains the complete balance distinction."
+        }
+      ]
+    },
+    {
+      "key": "conditions",
+      "choices": [
+        {
+          "name": "condition-free-mechanism",
+          "admitted": false,
+          "reason": "condition-free-mechanism closes a distinction required by conditions."
+        },
+        {
+          "name": "time-temperature-environment-boundary-retained",
+          "admitted": true,
+          "reason": "time-temperature-environment-boundary-retained retains the complete conditions distinction."
+        }
+      ]
+    },
+    {
+      "key": "certificate",
+      "choices": [
+        {
+          "name": "remaining-mass-only",
+          "admitted": false,
+          "reason": "remaining-mass-only closes a distinction required by certificate."
+        },
+        {
+          "name": "source-moves-paths-products-balance-and-condition-trace",
+          "admitted": true,
+          "reason": "source-moves-paths-products-balance-and-condition-trace retains the complete certificate distinction."
+        }
+      ]
+    }
+  ],
+  "exact_result": "complete-held-polymer-source-carrier__registered-scission-transfer-unzip-and-crosslink-transitions__all-simple-generated-product-paths__complete-terminal-fragment-identities__explicit-released-product-carriers__exact-repeat-unit-carrier-conservation__time-temperature-environment-boundary-retained__source-moves-paths-products-balance-and-condition-trace",
+  "induction_base": "One complete finite POLY-012 carrier supplies the first registered witness.",
+  "induction_step": "Every successor retains all earlier carriers, distinctions, paths, resources and ownership boundaries before appending one lawful transition.",
+  "exclusions": [
+    "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no measured polymer value equation distribution trend or favorable row selects the survivor",
+    "no first extraction failure source defect adverse row or unresolved record retires an obligation"
+  ],
+  "operational_witnesses": [
+    [
+      "source",
+      "complete-held-polymer-source-carrier",
+      true
+    ],
+    [
+      "moves",
+      "registered-scission-transfer-unzip-and-crosslink-transitions",
+      true
+    ],
+    [
+      "paths",
+      "all-simple-generated-product-paths",
+      true
+    ],
+    [
+      "fragments",
+      "complete-terminal-fragment-identities",
+      true
+    ],
+    [
+      "released",
+      "explicit-released-product-carriers",
+      true
+    ],
+    [
+      "balance",
+      "exact-repeat-unit-carrier-conservation",
+      true
+    ],
+    [
+      "conditions",
+      "time-temperature-environment-boundary-retained",
+      true
+    ],
+    [
+      "certificate",
+      "source-moves-paths-products-balance-and-condition-trace",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-POLY-012",
+  "expected_observation_label": "complete-poly-012-postseal-source-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-POLY-012-SOURCE-CARRIER",
+      "source_id": "NIST-POLYMER-PYROLYSIS-NETWORK",
+      "source_locator": "carrier",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-012-SCISSION",
+      "source_id": "NIST-POLYMER-DEPOLYMERIZATION-KINETICS",
+      "source_locator": "scission",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-012-TRANSFER",
+      "source_id": "NIST-POLYMER-PYROLYSIS-NETWORK",
+      "source_locator": "transfer",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-012-UNZIPPING",
+      "source_id": "NIST-POLYMER-DEPOLYMERIZATION-KINETICS",
+      "source_locator": "unzipping",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-012-CROSSLINKING",
+      "source_id": "NIST-POLYMER-PYROLYSIS-NETWORK",
+      "source_locator": "crosslinking",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-012-PRODUCT-PATHS",
+      "source_id": "NIST-POLYMER-DEPOLYMERIZATION-KINETICS",
+      "source_locator": "paths",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-012-CARRIER-BALANCE",
+      "source_id": "NIST-POLYMER-PYROLYSIS-NETWORK",
+      "source_locator": "balance",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-012-TIME-TEMPERATURE-ENVIRONMENT",
+      "source_id": "NIST-POLYMER-DEPOLYMERIZATION-KINETICS",
+      "source_locator": "environment",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+  "falsification_condition": "POLY-012 halts if its survivor is nonunique; a registered target, source byte, measured value, unit, uncertainty, adverse, absent, unavailable, inconsistent or unresolved row is omitted; a source outcome selects the native law; or the reconstruction retry is erased."
+}

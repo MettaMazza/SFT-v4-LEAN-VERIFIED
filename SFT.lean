@@ -19121,3 +19121,15 @@ import SFT.Chemistry.PolymerPhaseTransitionAnalysis
 import SFT.Chemistry.PolymerPhaseTransitionExperiment
 
 import SFT.Chemistry.PolymerPhaseTransitionValidation
+
+import SFT.Chemistry.PolymerDegradation
+
+import SFT.Chemistry.PolymerDegradationGrammar
+
+import SFT.Chemistry.PolymerDegradationEvidence
+
+import SFT.Chemistry.PolymerDegradationAnalysis
+
+import SFT.Chemistry.PolymerDegradationExperiment
+
+import SFT.Chemistry.PolymerDegradationValidation

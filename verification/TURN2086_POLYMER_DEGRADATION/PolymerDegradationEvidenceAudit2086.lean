@@ -1,0 +1,22 @@
+import SFT.Chemistry.PolymerDegradationEvidence
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.witnesses
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.claimId
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.dependencies
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.candidateRecord
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.completenessRecord
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.registrationData
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.registration
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.censusData
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.census
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.decisionData
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.decideCandidate
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.closureValue
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.exclusions
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.closureData
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.closure
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.control
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.runControls
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.PolymerDegradationEvidence.decisionSurvival

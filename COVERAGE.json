@@ -122568,9 +122568,16 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-CHEM-POLYMER-DEGRADATION-NETWORK-012-bcc3b5f0f762be03.json",
       "statement": "Polymer degradation is the complete finite network of held scission, transfer, unzipping, crosslink and product transitions in which every repeat-unit carrier is retained in a terminal fragment or an explicitly released product.",
       "title": "Fold polymer degradation and depolymerization-network law",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Chemistry/PolymerDegradation.lean",
+        "SFT/Chemistry/PolymerDegradationGrammar.lean",
+        "SFT/Chemistry/PolymerDegradationEvidence.lean",
+        "SFT/Chemistry/PolymerDegradationAnalysis.lean",
+        "SFT/Chemistry/PolymerDegradationExperiment.lean",
+        "SFT/Chemistry/PolymerDegradationValidation.lean"
+      ],
+      "artifact_runtime_parity": "PASS 1443 exact operation outputs; complete256programme; original independent validator and3adverses; original21artifact surface,8targets,omission rejection and full validator output.",
       "registration_sha256": "3b5e9d4815a4ed3948e2014b36645039479c154fb5dce5debde644d1432660be",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -122617,6 +122624,16 @@
         "statement": "Polymer degradation is the complete finite network of held scission, transfer, unzipping, crosslink and product transitions in which every repeat-unit carrier is retained in a terminal fragment or an explicitly released product.",
         "status": "empirically_tested",
         "title": "Fold polymer degradation and depolymerization-network law"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2086_POLYMER_DEGRADATION_COMPLETION.json",
+      "source_translation": "Complete source-bound POLY012 translation;119 own audited empty-axiom declarations; existing complete transition and path derivations reused.",
+      "verified_scope": "Exact degradation_balance original domain: nonempty positive fragments, positive initial carrier and optional released count, EmptyOne translated as absent release. Proved complete carrier equation and both directions of accepted conservation; original5=2+3 witness and explicit released-product examples. Reused actual complete PolymerGrowthNetwork and PolymerGrowthPaths operations/proofs for original finite network and all simple routes, without restricted operation labels. Complete256grammar/controls, own012resolved extraction predicate:1row,15pages,1140OCRlines, exact five-anchor set with original list returned in summary. Complete8targets and full original validator; hash-bound native common sourcePrefix reused.",
+      "component_verification": {
+        "audit": "verification/TURN2086_POLYMER_DEGRADATION/polymer2086_full_audit_report.json",
+        "empty_axiom_declarations": 119,
+        "entry_complete": true,
+        "original_full_empirical_replay_passed": true
       }
     },
     {
@@ -207529,13 +207546,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-03T17:48:33.719692+00:00",
+  "updated_at": "2026-12-03T17:58:39.479091+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1379,
-    "fully_reconstructed_claims": 1402,
-    "axiom_free_exported_results": 79326,
-    "axiom_free_audited_definitions_and_theorems": 191623
+    "pending": 1378,
+    "fully_reconstructed_claims": 1403,
+    "axiom_free_exported_results": 79375,
+    "axiom_free_audited_definitions_and_theorems": 191742
   }
 }

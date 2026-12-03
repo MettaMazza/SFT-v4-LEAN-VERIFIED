@@ -1,0 +1,18 @@
+import SFT.Physics.NoExtraBoundaryEntryEvidence
+#print axioms SFT.Physics.NoExtraBoundaryEntryEvidence.candidateRecord
+#print axioms SFT.Physics.NoExtraBoundaryEntryEvidence.completenessRecord
+#print axioms SFT.Physics.NoExtraBoundaryEntryEvidence.registrationData
+#print axioms SFT.Physics.NoExtraBoundaryEntryEvidence.registration
+#print axioms SFT.Physics.NoExtraBoundaryEntryEvidence.generatedCandidateData
+#print axioms SFT.Physics.NoExtraBoundaryEntryEvidence.censusData
+#print axioms SFT.Physics.NoExtraBoundaryEntryEvidence.census
+#print axioms SFT.Physics.NoExtraBoundaryEntryEvidence.decisionData
+#print axioms SFT.Physics.NoExtraBoundaryEntryEvidence.decision
+#print axioms SFT.Physics.NoExtraBoundaryEntryEvidence.decideCandidate
+#print axioms SFT.Physics.NoExtraBoundaryEntryEvidence.closureData
+#print axioms SFT.Physics.NoExtraBoundaryEntryEvidence.closure
+#print axioms SFT.Physics.NoExtraBoundaryEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Physics.NoExtraBoundaryEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Physics.NoExtraBoundaryEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Physics.NoExtraBoundaryEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Physics.NoExtraBoundaryEntryEvidence.lookupDependsOnlyOnIdentifier

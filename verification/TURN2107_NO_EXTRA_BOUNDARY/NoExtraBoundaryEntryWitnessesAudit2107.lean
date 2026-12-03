@@ -1,0 +1,9 @@
+import SFT.Physics.NoExtraBoundaryEntryWitnesses
+#print axioms SFT.Physics.NoExtraBoundaryEntryWitnesses.ceilingCheck
+#print axioms SFT.Physics.NoExtraBoundaryEntryWitnesses.falsifiersCheck
+#print axioms SFT.Physics.NoExtraBoundaryEntryWitnesses.totalCheck
+#print axioms SFT.Physics.NoExtraBoundaryEntryWitnesses.witnesses
+#print axioms SFT.Physics.NoExtraBoundaryEntryWitnesses.ceilingCheckPassed
+#print axioms SFT.Physics.NoExtraBoundaryEntryWitnesses.falsifiersCheckPassed
+#print axioms SFT.Physics.NoExtraBoundaryEntryWitnesses.totalCheckPassed
+#print axioms SFT.Physics.NoExtraBoundaryEntryWitnesses.allWitnessesPass

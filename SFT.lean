@@ -19305,3 +19305,13 @@ import SFT.Physics.CategoryCleanCensusEntryGrammar
 import SFT.Physics.CategoryCleanCensusEntryControls
 
 import SFT.Physics.CategoryCleanCensusEntryEvidence
+
+import SFT.Physics.NoExtraSectorBoundary
+
+import SFT.Physics.NoExtraBoundaryEntryWitnesses
+
+import SFT.Physics.NoExtraBoundaryEntryGrammar
+
+import SFT.Physics.NoExtraBoundaryEntryControls
+
+import SFT.Physics.NoExtraBoundaryEntryEvidence

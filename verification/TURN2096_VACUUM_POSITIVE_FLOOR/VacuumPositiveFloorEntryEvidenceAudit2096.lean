@@ -1,0 +1,18 @@
+import SFT.Physics.VacuumPositiveFloorEntryEvidence
+#print axioms SFT.Physics.VacuumPositiveFloorEntryEvidence.candidateRecord
+#print axioms SFT.Physics.VacuumPositiveFloorEntryEvidence.completenessRecord
+#print axioms SFT.Physics.VacuumPositiveFloorEntryEvidence.registrationData
+#print axioms SFT.Physics.VacuumPositiveFloorEntryEvidence.registration
+#print axioms SFT.Physics.VacuumPositiveFloorEntryEvidence.generatedCandidateData
+#print axioms SFT.Physics.VacuumPositiveFloorEntryEvidence.censusData
+#print axioms SFT.Physics.VacuumPositiveFloorEntryEvidence.census
+#print axioms SFT.Physics.VacuumPositiveFloorEntryEvidence.decisionData
+#print axioms SFT.Physics.VacuumPositiveFloorEntryEvidence.decision
+#print axioms SFT.Physics.VacuumPositiveFloorEntryEvidence.decideCandidate
+#print axioms SFT.Physics.VacuumPositiveFloorEntryEvidence.closureData
+#print axioms SFT.Physics.VacuumPositiveFloorEntryEvidence.closure
+#print axioms SFT.Physics.VacuumPositiveFloorEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Physics.VacuumPositiveFloorEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Physics.VacuumPositiveFloorEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Physics.VacuumPositiveFloorEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Physics.VacuumPositiveFloorEntryEvidence.lookupDependsOnlyOnIdentifier

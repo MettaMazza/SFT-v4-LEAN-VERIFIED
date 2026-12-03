@@ -1,0 +1,23 @@
+import SFT.Physics.VacuumPositiveFloor
+#print axioms SFT.Physics.VacuumPositiveFloor.support
+#print axioms SFT.Physics.VacuumPositiveFloor.supportPositive
+#print axioms SFT.Physics.VacuumPositiveFloor.supportFormula
+#print axioms SFT.Physics.VacuumPositiveFloor.floor
+#print axioms SFT.Physics.VacuumPositiveFloor.finiteDepthFloor
+#print axioms SFT.Physics.VacuumPositiveFloor.bound
+#print axioms SFT.Physics.VacuumPositiveFloor.boundedDrivenCarrier
+#print axioms SFT.Physics.VacuumPositiveFloor.finiteDepthAccepted
+#print axioms SFT.Physics.VacuumPositiveFloor.zeroDepthRejected
+#print axioms SFT.Physics.VacuumPositiveFloor.booleanDepthRejected
+#print axioms SFT.Physics.VacuumPositiveFloor.floorPositive
+#print axioms SFT.Physics.VacuumPositiveFloor.exactFloorValue
+#print axioms SFT.Physics.VacuumPositiveFloor.sourceOscillatorFloor
+#print axioms SFT.Physics.VacuumPositiveFloor.completeBinarySupport
+#print axioms SFT.Physics.VacuumPositiveFloor.successorSupport
+#print axioms SFT.Physics.VacuumPositiveFloor.acceptedBound
+#print axioms SFT.Physics.VacuumPositiveFloor.rejectedBelowFloor
+#print axioms SFT.Physics.VacuumPositiveFloor.pairedFloor
+#print axioms SFT.Physics.VacuumPositiveFloor.depthOne
+#print axioms SFT.Physics.VacuumPositiveFloor.depthThree
+#print axioms SFT.Physics.VacuumPositiveFloor.originalBound
+#print axioms SFT.Physics.VacuumPositiveFloor.originalBelowRejected

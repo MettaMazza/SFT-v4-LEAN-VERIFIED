@@ -1,0 +1,15 @@
+import SFT.Physics.VacuumPositiveFloorEntryControls
+#print axioms SFT.Physics.VacuumPositiveFloorEntryControls.exclusions
+#print axioms SFT.Physics.VacuumPositiveFloorEntryControls.closureValue
+#print axioms SFT.Physics.VacuumPositiveFloorEntryControls.falseCandidate
+#print axioms SFT.Physics.VacuumPositiveFloorEntryControls.survivorIds
+#print axioms SFT.Physics.VacuumPositiveFloorEntryControls.record
+#print axioms SFT.Physics.VacuumPositiveFloorEntryControls.falsePremise
+#print axioms SFT.Physics.VacuumPositiveFloorEntryControls.tamperedSource
+#print axioms SFT.Physics.VacuumPositiveFloorEntryControls.tamperedArtifact
+#print axioms SFT.Physics.VacuumPositiveFloorEntryControls.boundary
+#print axioms SFT.Physics.VacuumPositiveFloorEntryControls.falsePremisePassed
+#print axioms SFT.Physics.VacuumPositiveFloorEntryControls.boundaryPassed
+#print axioms SFT.Physics.VacuumPositiveFloorEntryControls.controlRecords
+#print axioms SFT.Physics.VacuumPositiveFloorEntryControls.resultData
+#print axioms SFT.Physics.VacuumPositiveFloorEntryControls.runControls

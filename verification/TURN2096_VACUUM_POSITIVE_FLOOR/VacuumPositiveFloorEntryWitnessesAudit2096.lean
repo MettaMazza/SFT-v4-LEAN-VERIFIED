@@ -1,0 +1,9 @@
+import SFT.Physics.VacuumPositiveFloorEntryWitnesses
+#print axioms SFT.Physics.VacuumPositiveFloorEntryWitnesses.depthOneCheck
+#print axioms SFT.Physics.VacuumPositiveFloorEntryWitnesses.depthThreeCheck
+#print axioms SFT.Physics.VacuumPositiveFloorEntryWitnesses.boundCheck
+#print axioms SFT.Physics.VacuumPositiveFloorEntryWitnesses.witnesses
+#print axioms SFT.Physics.VacuumPositiveFloorEntryWitnesses.depthOnePassed
+#print axioms SFT.Physics.VacuumPositiveFloorEntryWitnesses.depthThreePassed
+#print axioms SFT.Physics.VacuumPositiveFloorEntryWitnesses.boundPassed
+#print axioms SFT.Physics.VacuumPositiveFloorEntryWitnesses.allWitnessesPass

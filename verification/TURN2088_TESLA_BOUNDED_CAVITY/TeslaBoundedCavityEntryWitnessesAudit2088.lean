@@ -1,0 +1,9 @@
+import SFT.Physics.TeslaBoundedCavityEntryWitnesses
+#print axioms SFT.Physics.TeslaBoundedCavityEntryWitnesses.roundCheck
+#print axioms SFT.Physics.TeslaBoundedCavityEntryWitnesses.modesCheck
+#print axioms SFT.Physics.TeslaBoundedCavityEntryWitnesses.successorCheck
+#print axioms SFT.Physics.TeslaBoundedCavityEntryWitnesses.witnesses
+#print axioms SFT.Physics.TeslaBoundedCavityEntryWitnesses.roundCheckPassed
+#print axioms SFT.Physics.TeslaBoundedCavityEntryWitnesses.modesCheckPassed
+#print axioms SFT.Physics.TeslaBoundedCavityEntryWitnesses.successorCheckPassed
+#print axioms SFT.Physics.TeslaBoundedCavityEntryWitnesses.allWitnessesPass

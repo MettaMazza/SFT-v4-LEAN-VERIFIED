@@ -1,0 +1,18 @@
+import SFT.Physics.TeslaBoundedCavityEntryEvidence
+#print axioms SFT.Physics.TeslaBoundedCavityEntryEvidence.candidateRecord
+#print axioms SFT.Physics.TeslaBoundedCavityEntryEvidence.completenessRecord
+#print axioms SFT.Physics.TeslaBoundedCavityEntryEvidence.registrationData
+#print axioms SFT.Physics.TeslaBoundedCavityEntryEvidence.registration
+#print axioms SFT.Physics.TeslaBoundedCavityEntryEvidence.generatedCandidateData
+#print axioms SFT.Physics.TeslaBoundedCavityEntryEvidence.censusData
+#print axioms SFT.Physics.TeslaBoundedCavityEntryEvidence.census
+#print axioms SFT.Physics.TeslaBoundedCavityEntryEvidence.decisionData
+#print axioms SFT.Physics.TeslaBoundedCavityEntryEvidence.decision
+#print axioms SFT.Physics.TeslaBoundedCavityEntryEvidence.decideCandidate
+#print axioms SFT.Physics.TeslaBoundedCavityEntryEvidence.closureData
+#print axioms SFT.Physics.TeslaBoundedCavityEntryEvidence.closure
+#print axioms SFT.Physics.TeslaBoundedCavityEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Physics.TeslaBoundedCavityEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Physics.TeslaBoundedCavityEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Physics.TeslaBoundedCavityEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Physics.TeslaBoundedCavityEntryEvidence.lookupDependsOnlyOnIdentifier

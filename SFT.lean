@@ -19145,3 +19145,13 @@ import SFT.Chemistry.PolymerMaterialsHandoffAnalysis
 import SFT.Chemistry.PolymerMaterialsHandoffExperiment
 
 import SFT.Chemistry.PolymerMaterialsHandoffValidation
+
+import SFT.Physics.TeslaBoundedCavity
+
+import SFT.Physics.TeslaBoundedCavityEntryWitnesses
+
+import SFT.Physics.TeslaBoundedCavityEntryGrammar
+
+import SFT.Physics.TeslaBoundedCavityEntryControls
+
+import SFT.Physics.TeslaBoundedCavityEntryEvidence

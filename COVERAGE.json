@@ -122940,9 +122940,15 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-PHYS-TESLA-BOUNDED-CAVITY-078-52164b45a1cd9eac.json",
       "statement": "A positive finite connected propagation path bounded at both ends has one exact outward-return period and a whole-counted discrete mode family.",
       "title": "Exact bounded-cavity recurrence and discrete mode law",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Physics/TeslaBoundedCavity.lean",
+        "SFT/Physics/TeslaBoundedCavityEntryWitnesses.lean",
+        "SFT/Physics/TeslaBoundedCavityEntryGrammar.lean",
+        "SFT/Physics/TeslaBoundedCavityEntryControls.lean",
+        "SFT/Physics/TeslaBoundedCavityEntryEvidence.lean"
+      ],
+      "artifact_runtime_parity": "PASS1237 exact operation outputs; complete256native programme and alloriginal hashes; originalgeneratedindependentvalidator andthreeadverses;16pinnedmanifestartifacts.",
       "registration_sha256": "420e78d4c378f0e04cc647a81219a448b03dd4821b9b2f67973bef704394044b",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -122983,6 +122989,16 @@
         "statement": "For every positive finite cavity length q, the least complete outward-return period is 2q cells. Every generated positive mode n has exact period 2qn, so distinct supported modes form a discrete positive whole-indexed family. Appending one path cell changes the round trip from 2q to 2(q+1) while preserving bounded recurrence.",
         "status": "independently_replicated",
         "title": "Exact bounded-cavity recurrence and discrete mode law"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2088_TESLA_BOUNDED_CAVITY_COMPLETION.json",
+      "source_translation": "Complete source-bound Tesla078formal translation;117 own audited empty-axiom declarations; existing boundary reversal and finite enumeration proofs reused.",
+      "verified_scope": "Exact bounded_round_trip q+q, positive whole mode period (q+q)n, full mode prefix for every positive supplied depth. Proved positivity, successor adds2, mode-index injectivity, both held-boundary return and one-boundary insufficiency via existing mechanical reversal proofs, exact two-traversal cost, every/only supported modes, complete cardinality and least generated period. Three original source witnesses bound to actual operations. Original256 StructuralPhysicsProgram grammar, decisions, controls, closure and formal registration compared in full. Original generated external validator accepts and rejects allthree adverse variants. All16source/dependency manifest artifacts pinned unchanged.",
+      "component_verification": {
+        "audit": "verification/TURN2088_TESLA_BOUNDED_CAVITY/tesla2088_full_audit_report.json",
+        "empty_axiom_declarations": 117,
+        "entry_complete": true,
+        "original_independent_validation_passed": true
       }
     },
     {
@@ -207563,13 +207579,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-03T18:06:09.145421+00:00",
+  "updated_at": "2026-12-03T18:25:21.752710+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1377,
-    "fully_reconstructed_claims": 1404,
-    "axiom_free_exported_results": 79423,
-    "axiom_free_audited_definitions_and_theorems": 191860
+    "pending": 1376,
+    "fully_reconstructed_claims": 1405,
+    "axiom_free_exported_results": 79488,
+    "axiom_free_audited_definitions_and_theorems": 191977
   }
 }

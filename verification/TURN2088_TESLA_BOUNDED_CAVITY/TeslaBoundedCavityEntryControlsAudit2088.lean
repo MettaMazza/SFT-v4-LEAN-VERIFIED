@@ -1,0 +1,15 @@
+import SFT.Physics.TeslaBoundedCavityEntryControls
+#print axioms SFT.Physics.TeslaBoundedCavityEntryControls.exclusions
+#print axioms SFT.Physics.TeslaBoundedCavityEntryControls.closureValue
+#print axioms SFT.Physics.TeslaBoundedCavityEntryControls.falseCandidate
+#print axioms SFT.Physics.TeslaBoundedCavityEntryControls.survivorIds
+#print axioms SFT.Physics.TeslaBoundedCavityEntryControls.record
+#print axioms SFT.Physics.TeslaBoundedCavityEntryControls.falsePremise
+#print axioms SFT.Physics.TeslaBoundedCavityEntryControls.tamperedSource
+#print axioms SFT.Physics.TeslaBoundedCavityEntryControls.tamperedArtifact
+#print axioms SFT.Physics.TeslaBoundedCavityEntryControls.boundary
+#print axioms SFT.Physics.TeslaBoundedCavityEntryControls.falsePremisePassed
+#print axioms SFT.Physics.TeslaBoundedCavityEntryControls.boundaryPassed
+#print axioms SFT.Physics.TeslaBoundedCavityEntryControls.controlRecords
+#print axioms SFT.Physics.TeslaBoundedCavityEntryControls.resultData
+#print axioms SFT.Physics.TeslaBoundedCavityEntryControls.runControls

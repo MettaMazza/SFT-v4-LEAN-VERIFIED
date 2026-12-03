@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,404 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,405 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,404 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,405 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -62418,3 +62418,37 @@ Lean verification: SFT/Chemistry/PolymerMaterialsHandoff.lean and the correspond
 Chronological implementation and verification: TIMELINE.txt, TURN2087. Completion evidence: verification/TURN2087_POLYMER_MATERIALS_HANDOFF_COMPLETION.json.
 
 Verification: 118 declarations across six modules have empty axiom dependencies. All 1,936 original paired-record cases, the complete 256-candidate programme and controls, own analysis and full original validator agree with V3. The original independent validator accepts native output and rejects all three adverse variants.
+
+Bounded-cavity recurrence and the complete whole-mode family (Tesla078)
+
+The admitted finite propagation path contains q positive counted cells and two held endpoint roles. The existing mechanical reversal derivation establishes that one reversal changes the held orientation and cannot return the original carrier; the second reversal restores it. With q cells retained in each traversal, the complete outward-return count is therefore
+
+  P(q)=q+q=2q,                  q≥1.
+
+The translation connects this count to the actual two-reversal path: count(path(o))=2, the intermediate carrier differs from the initial carrier, and the final carrier equals the initial carrier. Charging q retained cells to each traversal gives count(path(o))q=2q=P(q). The one-cell base has P(1)=2. Appending one connected cell adds one outward cell and one return cell:
+
+  P(q+1)=(q+1)+(q+1)=P(q)+2.
+
+V3's mode operation counts complete positive whole repetitions of this bounded return. For each positive mode index n,
+
+  P_n(q)=P(q)n=2qn.
+
+Positivity of q and n gives P_n(q)>0. The first whole mode has P_1(q)=P(q), and every positive whole index satisfies P_n(q)≥P(q). Since P(q)>0, cancellation gives
+
+  P_n(q)=P_m(q)  implies  n=m.
+
+Thus the supported mode indices are distinct. For every supplied positive depth D, the original programme generates the complete ordered prefix
+
+  M(q,D)=[P(q),2P(q),...,DP(q)].
+
+The Lean proofs establish that this list has exactly D entries, contains P(q)(i+1) for every host index 0≤i<D, and contains only such entries. These quantified statements preserve every positive mode at every finite supplied depth. The host index zero is the start of enumeration; the represented mode count is always i+1.
+
+The original witnesses are P(7)=14, M(3,4)=[6,12,18,24], and P(6)+2=P(7). Each witness is computed from the actual native operations and proved in Lean. The source's mode quantity is the counted period P_n(q) as defined above.
+
+The eight structural axes retain the finite path, held endpoint roles, two-boundary whole-mode recurrence, complete product, all required carriers, formal sealing before comparison, complete trace ledger and absence of an extra rule. The original 2^8=256 alternatives are enumerated, with the source's exact first-failing-axis decisions, unique preserving form, four controls and depth-independent closure. The source evidence mode is formal. Its independent validator uses the exact mode witnesses and the six dependency registration/certificate pairs; the execution's source manifest binds those twelve dependency files and its four programme/execution files.
+
+Original source: pinned commit76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/physics/tesla_resonance_family_law_v1.py:bounded_round_trip, bounded_mode_period, complete_bounded_mode_prefix and BOUNDED_CAVITY_SPEC; tesla_resonance_family_execution_v1.py:build_execution; structural_constants.py:StructuralPhysicsProgram; generated/physics/tesla_resonance_family_validator_v1.py.
+Lean verification: SFT/Physics/TeslaBoundedCavity.lean and TeslaBoundedCavityEntryWitnesses, Grammar, Controls and Evidence modules. Boundary derivation reuses MechanicalConstraintOscillation.forcedCarrierReturn, intermediateCarrierDistinct and exactTransitionCount; complete finite enumeration reuses SFT/Foundation/CommonRefinement.lean.
+Chronological implementation and verification: TIMELINE.txt, TURN2088. Completion evidence: verification/TURN2088_TESLA_BOUNDED_CAVITY_COMPLETION.json.
+
+Verification: 117 declarations across five entry modules have empty axiom dependencies. All 1,237 exact operation cases, the complete 256-candidate native programme and all original hashes match V3. The original generated independent validator accepts the native output and rejects all three adverse variants. All 16 manifest artifacts match the pinned source.

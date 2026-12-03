@@ -1,0 +1,20 @@
+import SFT.Physics.TeslaBoundedCavity
+#print axioms SFT.Physics.TeslaBoundedCavity.roundTrip
+#print axioms SFT.Physics.TeslaBoundedCavity.modePeriod
+#print axioms SFT.Physics.TeslaBoundedCavity.modePrefix
+#print axioms SFT.Physics.TeslaBoundedCavity.successor
+#print axioms SFT.Physics.TeslaBoundedCavity.roundTripPositive
+#print axioms SFT.Physics.TeslaBoundedCavity.modePositive
+#print axioms SFT.Physics.TeslaBoundedCavity.twoHeldTraversals
+#print axioms SFT.Physics.TeslaBoundedCavity.successorAddsTwo
+#print axioms SFT.Physics.TeslaBoundedCavity.distinctModeIndices
+#print axioms SFT.Physics.TeslaBoundedCavity.boundaryReturn
+#print axioms SFT.Physics.TeslaBoundedCavity.oneBoundaryInsufficient
+#print axioms SFT.Physics.TeslaBoundedCavity.heldTraversalCost
+#print axioms SFT.Physics.TeslaBoundedCavity.everyModeInPrefix
+#print axioms SFT.Physics.TeslaBoundedCavity.onlySupportedModes
+#print axioms SFT.Physics.TeslaBoundedCavity.completePrefixCardinality
+#print axioms SFT.Physics.TeslaBoundedCavity.leastGeneratedPeriod
+#print axioms SFT.Physics.TeslaBoundedCavity.originalRoundTrip
+#print axioms SFT.Physics.TeslaBoundedCavity.originalModePrefix
+#print axioms SFT.Physics.TeslaBoundedCavity.originalSuccessor

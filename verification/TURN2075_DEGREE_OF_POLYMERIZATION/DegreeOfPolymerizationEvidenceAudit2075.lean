@@ -1,0 +1,22 @@
+import SFT.Chemistry.DegreeOfPolymerizationEvidence
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.witnesses
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.claimId
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.dependencies
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.candidateRecord
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.completenessRecord
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.registrationData
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.registration
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.censusData
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.census
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.decisionData
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.decideCandidate
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.closureValue
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.exclusions
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.closureData
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.closure
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.control
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.runControls
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.DegreeOfPolymerizationEvidence.decisionSurvival

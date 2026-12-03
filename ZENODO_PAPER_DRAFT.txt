@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,391 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,392 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,391 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,392 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -61965,3 +61965,45 @@ The original eight binary grammar axes retain all 256 alternatives and the exact
 Classical/Quantum Algorithm Correspondence is complete. The cumulative translation is 1,391 of 2,781 source entries. All 123 own audited declarations have empty transitive Lean axiom dependencies; existing canonical and operational-correspondence proofs are reused.
 
 Original source: commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/computational_chemistry_laws_v1.py:classical_quantum_correspondence,canonical_graph_code and LAW_ROWS014; computational_chemistry_batch_v1.py:SPECS_BY_NUMBER014; computational_chemistry_validation_v1.py:_independent_surface014,exact_analysis,ComputationalChemistryValidator.validate. Operational dependency: classical_quantum_correspondence_law_v1.py. Lean: SFT/Chemistry/ChemicalAlgorithmCorrespondence.lean (permutationAdmitted,transformed,pairedCanonicalExact,correspondenceExact), ChemicalAlgorithmPermutation.lean (naturalListEqualSound,naturalListEqualReflexive,permutationGuardExact), ChemicalAlgorithmCorrespondenceGrammar.lean, ChemicalAlgorithmCorrespondenceEvidence.lean, ChemicalAlgorithmCorrespondenceAnalysis.lean, ChemicalAlgorithmCorrespondenceExperiment.lean and ChemicalAlgorithmCorrespondenceValidation.lean. Reused proofs: MolecularGraphRelabelling.lean (exactEnumerationRenaming,refinedCellEnumerationRenaming), MolecularCorrespondence.lean (completeDecodedCorrespondence), MolecularCorrespondenceDerivation.lean (constructedRoundTrip,generatedMeasurementsExist,constructedExecution). Evidence: verification/TURN2074_CHEMICAL_ALGORITHM_COMPLETION.json, verification/TURN2074_CHEMICAL_ALGORITHM and verification/TURN1308_CORRESPONDENCE_COMPLETION.json. Chronology: TIMELINE.txt TURN2074.
+
+Degree of polymerization from retained repeat mass
+
+A finite chain keeps its repeat-unit identity, its complete ordered occurrences and its terminal support separately. Let n be the length of the retained occurrence list, m > 0 the exact mass of one repeat unit, M > 0 the complete chain mass, and e the separately retained end-group mass. Absence of end-group support is represented by EmptyOne and contributes no mass; an explicitly supplied end-group mass must be positive. The source checks M > e before removing that support. Its degree operation is
+
+    M_r = M - e,
+    D = M_r / m.
+
+Here M_r is the mass attributable to repeats. The finite-chain reading is M_r = n m, hence
+
+    D = (n m)/m = n,       n = length(copies(chain)) > 0.
+
+The positive occurrence count is supplied by the established PolymerChain.positiveExtent result; the new chainMassReading theorem connects that same count to the mass reading. The executable source accepts exact positive rational mass ratios. It does not impose an additional integer-rounding or integer-admission test: when a record supplies complete n-repeat mass custody, the equality above proves its integer count. Individual chain readings precede the separately retained population summary.
+
+To expose the exact arithmetic, write retained mass as a/b and repeat mass as c/d, with a,b,c,d positive. Division forms (ad)/(bc), followed by exact common-factor reduction. If the normalized result is p/q, quotientExact proves
+
+    (a d) q = p (b c).
+
+Under complete n-repeat custody a d = n (b c), substitution gives
+
+    n (b c) q = p (b c),
+    n q = p,
+
+where cancellation is justified by b c > 0. No approximate division, fitted coefficient or selected decimal result enters the construction. With terminal support e = u/v and total M = A/B, retainedMassExact preserves the exact subtraction
+
+    M_r = (A v - u B)/(B v),       u B < A v.
+
+The original operational witness uses M = 1042, m = 104, e = 2:
+
+    M_r = 1042 - 2 = 1040,
+    D = 1040/104 = 10,
+    104 × 10 + 2 = 1042.
+
+Its second complete chain gives (522 - 2)/104 = 5. These are the declared witness constructions, not fitted physical constants.
+
+The eight registered binary grammar distinctions retain the chain carrier, repeat identity, positive exact extent, separation of repeat and terminal mass, exact rational quotient, terminal support, per-chain scope and complete trace. Their Cartesian product contains 2^8 = 256 candidates. candidatesComplete proves that every constructor combination occurs in the generated product; sourceDecisionBlock0000 through sourceDecisionBlock1111 and their assembly preserve every original elimination decision. The admitted form retains all eight distinctions. The four original programme controls retain their false-premise, source-tampering, artifact-tampering and boundary behavior.
+
+Empirical comparison retains the frozen 21-artifact, 28,928,563-byte, 279-page source surface. The original degree-specific check reads the NIST SRM 2888 classical number-average inscription 6960 g/mol, its reported uncertainty 400 g/mol, the separately retained end-group inscription 58 u, and four complete deuterated compositions. These measured records remain downstream comparison inputs. Their custody neither selects the grammar nor changes the exact mass derivation. First-attempt extraction records, the completed retry and the recorded source-table arithmetic defect remain in the original evidence trail.
+
+Original source: pinned V3 sft/chemistry/polymer_chemistry_laws_v1.py, degree_of_polymerization and LAW_ROWS['001']; polymer_chemistry_batch_v1.py, SPEC_BY_NUMBER['001']; polymer_chemistry_validation_v1.py, _family_measurement_check('001'), exact_analysis and PolymerChemistryValidator.validate; claims/SFT-CHEM-DEGREE-OF-POLYMERIZATION-001/independent_validator.py. Lean verification: SFT/Chemistry/DegreeOfPolymerization.lean (positiveFraction, terminalRemainder, degree, quotientExact, retainedMassExact, completeRepeatCount, chainMassReading), DegreeOfPolymerizationGrammar.lean, DegreeOfPolymerizationEvidence.lean, DegreeOfPolymerizationAnalysis.lean, DegreeOfPolymerizationExperiment.lean and DegreeOfPolymerizationValidation.lean; reused PolymerChain.lean, PolymerDistribution.lean, FoldScalar.lean and ExactRatioRelations.lean. Chronology: TIMELINE.txt, TURN2075.
+
+Verification: 129 declarations across the six entry modules have empty Lean axiom dependencies. All 5,105 exact operation comparisons, the complete 256-candidate programme, the original independent validator with three adverse variants, the complete frozen empirical surface and the full original validator output agree with V3.

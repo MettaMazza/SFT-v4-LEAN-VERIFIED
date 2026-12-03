@@ -1,0 +1,16 @@
+import SFT.Chemistry.DegreeOfPolymerizationExperiment
+#print axioms SFT.Chemistry.DegreeOfPolymerizationExperiment.claimId
+#print axioms SFT.Chemistry.DegreeOfPolymerizationExperiment.experimentId
+#print axioms SFT.Chemistry.DegreeOfPolymerizationExperiment.expectedLabel
+#print axioms SFT.Chemistry.DegreeOfPolymerizationExperiment.falsification
+#print axioms SFT.Chemistry.DegreeOfPolymerizationExperiment.sourceIds
+#print axioms SFT.Chemistry.DegreeOfPolymerizationExperiment.targetIds
+#print axioms SFT.Chemistry.DegreeOfPolymerizationExperiment.snapshotHashes
+#print axioms SFT.Chemistry.DegreeOfPolymerizationExperiment.predictionDocument
+#print axioms SFT.Chemistry.DegreeOfPolymerizationExperiment.registration
+#print axioms SFT.Chemistry.DegreeOfPolymerizationExperiment.programFields
+#print axioms SFT.Chemistry.DegreeOfPolymerizationExperiment.labelValue
+#print axioms SFT.Chemistry.DegreeOfPolymerizationExperiment.envelope
+#print axioms SFT.Chemistry.DegreeOfPolymerizationExperiment.dimensions
+#print axioms SFT.Chemistry.DegreeOfPolymerizationExperiment.distinct
+#print axioms SFT.Chemistry.DegreeOfPolymerizationExperiment.validateSpec

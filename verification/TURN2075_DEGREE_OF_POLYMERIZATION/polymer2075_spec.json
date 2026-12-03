@@ -1,0 +1,250 @@
+{
+  "claim_id": "SFT-CHEM-DEGREE-OF-POLYMERIZATION-001",
+  "title": "Fold degree-of-polymerization law",
+  "statement": "A complete finite chain forces its degree of polymerization as the exact positive repeat-unit count, equivalently the exact repeat-supported chain mass after separately retained end-group support is removed.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-MATH-GRAPH-NETWORK-001",
+    "SFT-CHEM-MOL-MOLECULE-001",
+    "SFT-CHEM-BOND-CHEMICAL-BOND-001",
+    "SFT-CHEM-POLYMER-CHAIN-001",
+    "SFT-CHEM-POLYMER-DISTRIBUTION-001"
+  ],
+  "generation_rule": "Generate the literal product of the eight frozen POLY-001 decisions.",
+  "grammar_boundary": "The eight POLY-001 dimensions exhaust the registered carrier, operation, boundary and certificate distinctions.",
+  "dimensions": [
+    {
+      "key": "carrier",
+      "choices": [
+        {
+          "name": "sample-average-without-chain",
+          "admitted": false,
+          "reason": "sample-average-without-chain closes a distinction required by carrier."
+        },
+        {
+          "name": "one-complete-finite-chain-carrier",
+          "admitted": true,
+          "reason": "one-complete-finite-chain-carrier retains the complete carrier distinction."
+        }
+      ]
+    },
+    {
+      "key": "repeat",
+      "choices": [
+        {
+          "name": "anonymous-backbone-mass",
+          "admitted": false,
+          "reason": "anonymous-backbone-mass closes a distinction required by repeat."
+        },
+        {
+          "name": "held-repeat-unit-identity",
+          "admitted": true,
+          "reason": "held-repeat-unit-identity retains the complete repeat distinction."
+        }
+      ]
+    },
+    {
+      "key": "extent",
+      "choices": [
+        {
+          "name": "continuum-chain-length",
+          "admitted": false,
+          "reason": "continuum-chain-length closes a distinction required by extent."
+        },
+        {
+          "name": "positive-exact-repeat-count",
+          "admitted": true,
+          "reason": "positive-exact-repeat-count retains the complete extent distinction."
+        }
+      ]
+    },
+    {
+      "key": "mass",
+      "choices": [
+        {
+          "name": "total-mass-with-ends-conflated",
+          "admitted": false,
+          "reason": "total-mass-with-ends-conflated closes a distinction required by mass."
+        },
+        {
+          "name": "repeat-supported-mass-separated-from-ends",
+          "admitted": true,
+          "reason": "repeat-supported-mass-separated-from-ends retains the complete mass distinction."
+        }
+      ]
+    },
+    {
+      "key": "ratio",
+      "choices": [
+        {
+          "name": "rounded-decimal-quotient",
+          "admitted": false,
+          "reason": "rounded-decimal-quotient closes a distinction required by ratio."
+        },
+        {
+          "name": "exact-positive-rational-relation",
+          "admitted": true,
+          "reason": "exact-positive-rational-relation retains the complete ratio distinction."
+        }
+      ]
+    },
+    {
+      "key": "ends",
+      "choices": [
+        {
+          "name": "terminal-groups-erased",
+          "admitted": false,
+          "reason": "terminal-groups-erased closes a distinction required by ends."
+        },
+        {
+          "name": "terminal-support-retained",
+          "admitted": true,
+          "reason": "terminal-support-retained retains the complete ends distinction."
+        }
+      ]
+    },
+    {
+      "key": "population",
+      "choices": [
+        {
+          "name": "single-value-replaces-population",
+          "admitted": false,
+          "reason": "single-value-replaces-population closes a distinction required by population."
+        },
+        {
+          "name": "per-chain-result-before-population-summary",
+          "admitted": true,
+          "reason": "per-chain-result-before-population-summary retains the complete population distinction."
+        }
+      ]
+    },
+    {
+      "key": "certificate",
+      "choices": [
+        {
+          "name": "degree-only-output",
+          "admitted": false,
+          "reason": "degree-only-output closes a distinction required by certificate."
+        },
+        {
+          "name": "chain-repeat-end-and-ratio-trace",
+          "admitted": true,
+          "reason": "chain-repeat-end-and-ratio-trace retains the complete certificate distinction."
+        }
+      ]
+    }
+  ],
+  "exact_result": "one-complete-finite-chain-carrier__held-repeat-unit-identity__positive-exact-repeat-count__repeat-supported-mass-separated-from-ends__exact-positive-rational-relation__terminal-support-retained__per-chain-result-before-population-summary__chain-repeat-end-and-ratio-trace",
+  "induction_base": "One complete finite POLY-001 carrier supplies the first registered witness.",
+  "induction_step": "Every successor retains all earlier carriers, distinctions, paths, resources and ownership boundaries before appending one lawful transition.",
+  "exclusions": [
+    "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no measured polymer value equation distribution trend or favorable row selects the survivor",
+    "no first extraction failure source defect adverse row or unresolved record retires an obligation"
+  ],
+  "operational_witnesses": [
+    [
+      "carrier",
+      "one-complete-finite-chain-carrier",
+      true
+    ],
+    [
+      "repeat",
+      "held-repeat-unit-identity",
+      true
+    ],
+    [
+      "extent",
+      "positive-exact-repeat-count",
+      true
+    ],
+    [
+      "mass",
+      "repeat-supported-mass-separated-from-ends",
+      true
+    ],
+    [
+      "ratio",
+      "exact-positive-rational-relation",
+      true
+    ],
+    [
+      "ends",
+      "terminal-support-retained",
+      true
+    ],
+    [
+      "population",
+      "per-chain-result-before-population-summary",
+      true
+    ],
+    [
+      "certificate",
+      "chain-repeat-end-and-ratio-trace",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-POLY-001",
+  "expected_observation_label": "complete-poly-001-postseal-source-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-POLY-001-CHAIN-CARRIER",
+      "source_id": "NIST-SRM-2888-POLYSTYRENE-CERTIFICATION",
+      "source_locator": "carrier",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-001-REPEAT-IDENTITY",
+      "source_id": "NIST-PRECISION-DEUTERATED-POLYETHYLENE",
+      "source_locator": "identity",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-001-REPEAT-COUNT",
+      "source_id": "NIST-SRM-2888-POLYSTYRENE-CERTIFICATION",
+      "source_locator": "count",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-001-CHAIN-MASS",
+      "source_id": "NIST-PRECISION-DEUTERATED-POLYETHYLENE",
+      "source_locator": "mass",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-001-END-MASS",
+      "source_id": "NIST-SRM-2888-POLYSTYRENE-CERTIFICATION",
+      "source_locator": "mass",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-001-EXACT-RATIO",
+      "source_id": "NIST-PRECISION-DEUTERATED-POLYETHYLENE",
+      "source_locator": "ratio",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-001-POPULATION-BOUNDARY",
+      "source_id": "NIST-SRM-2888-POLYSTYRENE-CERTIFICATION",
+      "source_locator": "boundary",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-001-ADVERSE-MASS-CUSTODY",
+      "source_id": "NIST-PRECISION-DEUTERATED-POLYETHYLENE",
+      "source_locator": "custody",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+  "falsification_condition": "POLY-001 halts if its survivor is nonunique; a registered target, source byte, measured value, unit, uncertainty, adverse, absent, unavailable, inconsistent or unresolved row is omitted; a source outcome selects the native law; or the reconstruction retry is erased."
+}

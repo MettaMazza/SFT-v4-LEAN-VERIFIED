@@ -18987,3 +18987,15 @@ import SFT.Chemistry.ChemicalAlgorithmCorrespondenceAnalysis
 import SFT.Chemistry.ChemicalAlgorithmCorrespondenceExperiment
 
 import SFT.Chemistry.ChemicalAlgorithmCorrespondenceValidation
+
+import SFT.Chemistry.DegreeOfPolymerization
+
+import SFT.Chemistry.DegreeOfPolymerizationGrammar
+
+import SFT.Chemistry.DegreeOfPolymerizationEvidence
+
+import SFT.Chemistry.DegreeOfPolymerizationAnalysis
+
+import SFT.Chemistry.DegreeOfPolymerizationExperiment
+
+import SFT.Chemistry.DegreeOfPolymerizationValidation

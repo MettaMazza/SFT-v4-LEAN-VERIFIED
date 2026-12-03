@@ -1,0 +1,9 @@
+import SFT.Chemistry.DegreeOfPolymerizationValidation
+#print axioms SFT.Chemistry.DegreeOfPolymerizationValidation.inputValues
+#print axioms SFT.Chemistry.DegreeOfPolymerizationValidation.sealPrediction
+#print axioms SFT.Chemistry.DegreeOfPolymerizationValidation.certificate
+#print axioms SFT.Chemistry.DegreeOfPolymerizationValidation.isolation
+#print axioms SFT.Chemistry.DegreeOfPolymerizationValidation.custodyCertificate
+#print axioms SFT.Chemistry.DegreeOfPolymerizationValidation.predictionLabel
+#print axioms SFT.Chemistry.DegreeOfPolymerizationValidation.validateResolved
+#print axioms SFT.Chemistry.DegreeOfPolymerizationValidation.validate

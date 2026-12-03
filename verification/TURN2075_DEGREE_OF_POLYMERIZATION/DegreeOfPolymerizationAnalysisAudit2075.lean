@@ -1,0 +1,11 @@
+import SFT.Chemistry.DegreeOfPolymerizationAnalysis
+#print axioms SFT.Chemistry.DegreeOfPolymerizationAnalysis.authorities
+#print axioms SFT.Chemistry.DegreeOfPolymerizationAnalysis.claimId
+#print axioms SFT.Chemistry.DegreeOfPolymerizationAnalysis.targetIds
+#print axioms SFT.Chemistry.DegreeOfPolymerizationAnalysis.sourceTruth
+#print axioms SFT.Chemistry.DegreeOfPolymerizationAnalysis.withoutResultHash
+#print axioms SFT.Chemistry.DegreeOfPolymerizationAnalysis.sourcePrefix
+#print axioms SFT.Chemistry.DegreeOfPolymerizationAnalysis.familyMeasurement
+#print axioms SFT.Chemistry.DegreeOfPolymerizationAnalysis.insertCheck
+#print axioms SFT.Chemistry.DegreeOfPolymerizationAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.DegreeOfPolymerizationAnalysis.exactAnalysis

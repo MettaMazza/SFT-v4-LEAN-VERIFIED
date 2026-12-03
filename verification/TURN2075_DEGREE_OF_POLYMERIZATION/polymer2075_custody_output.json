@@ -1,0 +1,209 @@
+{
+  "program": {
+    "instructions": [
+      {
+        "arguments": [
+          "registered-premise"
+        ],
+        "destination": "premise",
+        "opcode": "input"
+      },
+      {
+        "arguments": [
+          "chemical-observation",
+          "complete-poly-001-postseal-source-vector"
+        ],
+        "destination": "prediction",
+        "opcode": "label"
+      },
+      {
+        "arguments": [
+          "premise",
+          "prediction"
+        ],
+        "destination": "bound-result",
+        "opcode": "pair"
+      },
+      {
+        "arguments": [
+          "prediction"
+        ],
+        "destination": "",
+        "opcode": "emit"
+      }
+    ],
+    "program_id": "SFT-EXP-CHEM-POLY-001-prediction",
+    "schema": "sft-v3-fold-program/1"
+  },
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-CHEM-DEGREE-OF-POLYMERIZATION-001",
+    "comparison_implementation_inaccessible_to_prediction_execution": true,
+    "development_observation_disclosed": true,
+    "experiment_id": "SFT-EXP-CHEM-POLY-001",
+    "external_target_api_absent_from_candidate_generator_and_eliminator": true,
+    "falsification_condition": "POLY-001 halts if its survivor is nonunique; a registered target, source byte, measured value, unit, uncertainty, adverse, absent, unavailable, inconsistent or unresolved row is omitted; a source outcome selects the native law; or the reconstruction retry is erased.",
+    "frozen_relation": "one-complete-finite-chain-carrier__held-repeat-unit-identity__positive-exact-repeat-count__repeat-supported-mass-separated-from-ends__exact-positive-rational-relation__terminal-support-retained__per-chain-result-before-population-summary__chain-repeat-end-and-ratio-trace",
+    "not_claimed_as_unknown-target_forward_prediction": true,
+    "observation_may_have_informed_question_and_candidate_relation": true,
+    "observation_registry_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "chemical-observation",
+            "complete-poly-001-postseal-source-vector"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-CHEM-POLY-001-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "provenance": "observational_derivation",
+    "sealed_consequence_label": "complete-poly-001-postseal-source-vector",
+    "target_content_inaccessible_to_prediction_execution": true,
+    "target_references": [
+      [
+        "SFT-CHEM-POLY-001-CHAIN-CARRIER",
+        "NIST-SRM-2888-POLYSTYRENE-CERTIFICATION",
+        "carrier",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-001-REPEAT-IDENTITY",
+        "NIST-PRECISION-DEUTERATED-POLYETHYLENE",
+        "identity",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-001-REPEAT-COUNT",
+        "NIST-SRM-2888-POLYSTYRENE-CERTIFICATION",
+        "count",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-001-CHAIN-MASS",
+        "NIST-PRECISION-DEUTERATED-POLYETHYLENE",
+        "mass",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-001-END-MASS",
+        "NIST-SRM-2888-POLYSTYRENE-CERTIFICATION",
+        "mass",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-001-EXACT-RATIO",
+        "NIST-PRECISION-DEUTERATED-POLYETHYLENE",
+        "ratio",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-001-POPULATION-BOUNDARY",
+        "NIST-SRM-2888-POLYSTYRENE-CERTIFICATION",
+        "boundary",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-001-ADVERSE-MASS-CUSTODY",
+        "NIST-PRECISION-DEUTERATED-POLYETHYLENE",
+        "custody",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ]
+    ]
+  },
+  "validator": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NIST-SRM-2888-POLYSTYRENE-CERTIFICATION",
+      "NIST-PRECISION-DEUTERATED-POLYETHYLENE"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:a881093863b4741cd4287bcce0ed78cba328d8909466ebd8acee7fcf2538f0a0",
+    "falsification_condition": "POLY-001 halts if its survivor is nonunique; a registered target, source byte, measured value, unit, uncertainty, adverse, absent, unavailable, inconsistent or unresolved row is omitted; a source outcome selects the native law; or the reconstruction retry is erased.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:8139b4dd1134c5739ddc8fef7f9ba05e185fc3ac97044a88f96ea4f90a8965fe",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:16f792aa4c66a168333104e1fe1fcbf8d2cff74c78c1d7fcf4b5c7799a366462",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-CHEM-POLY-001-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:5c6954cc34b7d6284d75c1686b8d5dab5c9ff1938bd39df55dbd8e85f6b2d6cd",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:b2abcdec63840fcc984f15b4afa140c53de9bfb20b7c38bb7fb5acd000e58a23",
+      "prediction_seal_hash": "sha256:4ed9ba8f35a15f778e4bedbb44d421cd27c5cc514247af02faccdca7d0972d32",
+      "program_hash": "sha256:e7ccc0510729c3978c7b061fcde60e5d27cd93b31f5dd5ec838747a480bef7b1",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:a9419e38711360d4e7c648a2725547ab1cdaacd28dc59ab7f9f11204dc186446",
+      "target_material_present": false,
+      "trace_hash": "sha256:2b29a5d65e3d82eca19ccb0bbb9da866b3036a05976ed6f80862ba46bed9dce4"
+    },
+    "measurement_receipt_hash": "sha256:ba17f76b4631913cde77acb3e5b55353d192c12a3d152773e8ff2c7f32640d0a",
+    "measurements": [
+      "complete 21-artifact, 28,928,563-byte and 279-page Polymer Chemistry source surface retained",
+      "all eight separately registered claim targets reconstructed",
+      "first extraction failure retried by full rendered-page OCR; the original failure remains in the evidence trail",
+      "the one irreconcilable printed source-table arithmetic cell is retained as an external-source defect and never treated as an SFT failure",
+      "all measured values units uncertainties corrections method disagreements favorable adverse absent unavailable inconsistent and unresolved rows remain downstream provenance"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:4d2cfdeb1ffdea85563c4922cea341139b63fde7ef060c3dd881aa55bc338d7f",
+      "custodian_id": "SFT-EXP-CHEM-POLY-001-external-target-custodian",
+      "experiment_registration_hash": "sha256:a881093863b4741cd4287bcce0ed78cba328d8909466ebd8acee7fcf2538f0a0",
+      "prediction_seal_hash": "sha256:4ed9ba8f35a15f778e4bedbb44d421cd27c5cc514247af02faccdca7d0972d32",
+      "registered_target_identity_hash": "sha256:a9419e38711360d4e7c648a2725547ab1cdaacd28dc59ab7f9f11204dc186446",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:4cd3bf239ccf899ce1893dab121ea823c98f0f20ed28368555d2c4a9e9b01c4a"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-polymer2075"
+  }
+}

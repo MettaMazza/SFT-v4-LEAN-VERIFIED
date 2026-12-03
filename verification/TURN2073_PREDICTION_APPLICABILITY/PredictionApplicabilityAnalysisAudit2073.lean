@@ -1,0 +1,7 @@
+import SFT.Chemistry.PredictionApplicabilityAnalysis
+#print axioms SFT.Chemistry.PredictionApplicabilityAnalysis.claimId
+#print axioms SFT.Chemistry.PredictionApplicabilityAnalysis.targetIds
+#print axioms SFT.Chemistry.PredictionApplicabilityAnalysis.propertyPath
+#print axioms SFT.Chemistry.PredictionApplicabilityAnalysis.independentSurface
+#print axioms SFT.Chemistry.PredictionApplicabilityAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.PredictionApplicabilityAnalysis.exactAnalysis

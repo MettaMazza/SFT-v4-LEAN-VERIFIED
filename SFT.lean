@@ -18959,3 +18959,17 @@ import SFT.Chemistry.SymbolicPropertyAnalysis
 import SFT.Chemistry.SymbolicPropertyExperiment
 
 import SFT.Chemistry.SymbolicPropertyValidation
+
+import SFT.Chemistry.PredictionApplicability
+
+import SFT.Chemistry.PredictionApplicabilitySets
+
+import SFT.Chemistry.PredictionApplicabilityGrammar
+
+import SFT.Chemistry.PredictionApplicabilityEvidence
+
+import SFT.Chemistry.PredictionApplicabilityAnalysis
+
+import SFT.Chemistry.PredictionApplicabilityExperiment
+
+import SFT.Chemistry.PredictionApplicabilityValidation

@@ -1,0 +1,67 @@
+{
+  "all_rows_preserved": true,
+  "data_source_ids": [
+    "PUBCHEM-PUG-REST-AUTHORITY",
+    "PUBCHEM-C3H8O-FORMULA-CENSUS",
+    "PUBCHEM-ASPIRIN-CONFORMERS",
+    "PUBCHEM-ASPIRIN-SUBSTRUCTURE",
+    "PUBCHEM-ASPIRIN-SIMILARITY",
+    "CHEBI-REST-AUTHORITY",
+    "RHEA-IMMUTABLE-REACTION-SMILES",
+    "USPTO-IMMUTABLE-REACTION-SURFACE"
+  ],
+  "evaluator_verified_seal": true,
+  "experiment_registration_hash": "sha256:573c6098b6d6c4ddcd005341586fbfcb65fe3d3e97aabf11491e5d8a0ccb7db4",
+  "falsification_condition": "COMP-013 halts if its survivor is nonunique; a registered target, source route, graph, atom, bond, orientation, mapping, reaction row, provenance record, database conflict, adverse result or resource halt is omitted; the implementation-distinct reconstruction disagrees; a dependency is absent; or external data selects the native law.",
+  "isolation_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "attempted_forbidden_operations": [],
+    "certificate_hash": "sha256:751b73f6e8aed011f894373977d6f40f8fe0ea23827d292e4817e534651e143c",
+    "comparison_code_present": false,
+    "comparison_implementation_identity_hash": "sha256:ce84ca9ed45cf0b1822dfa887b6f9bd3341d84d93d38aab56d407d9da6073e7e",
+    "completed": true,
+    "denied_capabilities": [
+      "clock",
+      "dynamic_import",
+      "environment",
+      "filesystem_read",
+      "filesystem_write",
+      "foreign_function",
+      "network",
+      "subprocess"
+    ],
+    "executor_id": "SFT-EXP-CHEM-PREDICTION-UNCERTAINTY-APPLICABILITY-013-prediction-executor",
+    "host_platform": "Darwin",
+    "input_manifest_hash": "sha256:de8b525e3ecd9acbfc799c7ffe123170d32d9f5dcb7b75635aade701d74fa3ff",
+    "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+    "output_hash": "sha256:ae291d79a1b26ba9f6fd18588dd058b09df082ed5ded4df9ba34df1abd5aa5dd",
+    "prediction_seal_hash": "sha256:6b48fc18f96d1a054c2b56e9dc2e141dffdc74d3240da5a027ceabe767a034c0",
+    "program_hash": "sha256:8d6af07d963198da5f3fa21059267483b9e561df83d7e96c755080b386ef6a88",
+    "python_implementation": "CPython",
+    "registered_target_identity_hash": "sha256:8921cca85cba5daef315d6216d51f8d5946619cfa8e301b77ce37b98ad12394f",
+    "target_material_present": false,
+    "trace_hash": "sha256:714fa6703d7a56b0bf435c359e17edb3aac7c518814555cf85506d9294b84f27"
+  },
+  "measurement_receipt_hash": "sha256:629681e9fa2edacba087f2b1748722fb1c4f8ea5a06c0545eaea97b13e3a1779",
+  "measurements": [
+    "complete 59-artifact 444,644,830-byte post-seal surface retained",
+    "12 PubChem records, four ChEBI cross-source records, 36,444 Rhea reactions, 50,016 USPTO reactions and 1,065,119 atom-mapped reactions retained",
+    "all twelve registered invalid-property responses, low-confidence rows, conflicts, unavailable records and resource halts retained",
+    "all 8 separately registered claim targets retained",
+    "external formats, algorithms, scores and outcomes never select the Fold-native survivor"
+  ],
+  "passed": true,
+  "target_custody_certificate": {
+    "adapter_id": "sft-portable-capability-custody/1",
+    "certificate_hash": "sha256:197fc97fd5681ed46aaff9ccc671b22285b77210594ceb4cec98c61ccec291da",
+    "custodian_id": "SFT-EXP-CHEM-PREDICTION-UNCERTAINTY-APPLICABILITY-013-external-target-custodian",
+    "experiment_registration_hash": "sha256:573c6098b6d6c4ddcd005341586fbfcb65fe3d3e97aabf11491e5d8a0ccb7db4",
+    "prediction_seal_hash": "sha256:6b48fc18f96d1a054c2b56e9dc2e141dffdc74d3240da5a027ceabe767a034c0",
+    "registered_target_identity_hash": "sha256:8921cca85cba5daef315d6216d51f8d5946619cfa8e301b77ce37b98ad12394f",
+    "released_after_prediction_seal": true,
+    "target_absent_until_prediction_seal": true,
+    "target_release_manifest_hash": "sha256:2276b4559d0b27eeb04d257521b1484018c05c7508f1a0954d4fe94107a42fd5"
+  },
+  "target_opened_after_seal": true,
+  "validated_seal_hash": "native-applicability2073"
+}

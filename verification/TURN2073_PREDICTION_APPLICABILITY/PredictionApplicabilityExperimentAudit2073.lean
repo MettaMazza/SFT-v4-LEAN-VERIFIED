@@ -1,0 +1,16 @@
+import SFT.Chemistry.PredictionApplicabilityExperiment
+#print axioms SFT.Chemistry.PredictionApplicabilityExperiment.claimId
+#print axioms SFT.Chemistry.PredictionApplicabilityExperiment.experimentId
+#print axioms SFT.Chemistry.PredictionApplicabilityExperiment.expectedLabel
+#print axioms SFT.Chemistry.PredictionApplicabilityExperiment.falsification
+#print axioms SFT.Chemistry.PredictionApplicabilityExperiment.sourceIds
+#print axioms SFT.Chemistry.PredictionApplicabilityExperiment.targetIds
+#print axioms SFT.Chemistry.PredictionApplicabilityExperiment.snapshotHashes
+#print axioms SFT.Chemistry.PredictionApplicabilityExperiment.predictionDocument
+#print axioms SFT.Chemistry.PredictionApplicabilityExperiment.registration
+#print axioms SFT.Chemistry.PredictionApplicabilityExperiment.programFields
+#print axioms SFT.Chemistry.PredictionApplicabilityExperiment.labelValue
+#print axioms SFT.Chemistry.PredictionApplicabilityExperiment.envelope
+#print axioms SFT.Chemistry.PredictionApplicabilityExperiment.dimensions
+#print axioms SFT.Chemistry.PredictionApplicabilityExperiment.distinct
+#print axioms SFT.Chemistry.PredictionApplicabilityExperiment.validateSpec

@@ -1,0 +1,22 @@
+import SFT.Chemistry.PredictionApplicabilityEvidence
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.witnesses
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.claimId
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.dependencies
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.candidateRecord
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.completenessRecord
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.registrationData
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.registration
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.censusData
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.census
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.decisionData
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.decideCandidate
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.closureValue
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.exclusions
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.closureData
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.closure
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.control
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.runControls
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.PredictionApplicabilityEvidence.decisionSurvival

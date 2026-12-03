@@ -1,0 +1,11 @@
+import SFT.Chemistry.PredictionApplicabilityValidation
+#print axioms SFT.Chemistry.PredictionApplicabilityValidation.inputValues
+#print axioms SFT.Chemistry.PredictionApplicabilityValidation.sealPrediction
+#print axioms SFT.Chemistry.PredictionApplicabilityValidation.certificate
+#print axioms SFT.Chemistry.PredictionApplicabilityValidation.isolation
+#print axioms SFT.Chemistry.PredictionApplicabilityValidation.custodyCertificate
+#print axioms SFT.Chemistry.PredictionApplicabilityValidation.predictionLabel
+#print axioms SFT.Chemistry.PredictionApplicabilityValidation.validateResolved
+#print axioms SFT.Chemistry.PredictionApplicabilityValidation.vaultBinding
+#print axioms SFT.Chemistry.PredictionApplicabilityValidation.validate
+#print axioms SFT.Chemistry.PredictionApplicabilityValidation.originalVaultBinding

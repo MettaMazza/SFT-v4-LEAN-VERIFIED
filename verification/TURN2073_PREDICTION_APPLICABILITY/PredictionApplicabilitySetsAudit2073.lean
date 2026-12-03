@@ -1,0 +1,5 @@
+import SFT.Chemistry.PredictionApplicabilitySets
+#print axioms SFT.Chemistry.PredictionApplicabilitySets.uniqueHasNoDuplicates
+#print axioms SFT.Chemistry.PredictionApplicabilitySets.differenceContainsNoDuplicates
+#print axioms SFT.Chemistry.PredictionApplicabilitySets.completeSupportIff
+#print axioms SFT.Chemistry.PredictionApplicabilitySets.acceptedWhenComplete

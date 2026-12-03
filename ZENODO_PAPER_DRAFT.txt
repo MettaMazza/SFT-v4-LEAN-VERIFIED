@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,389 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,390 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,389 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,390 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -61855,3 +61855,51 @@ All eight analysis fields and eight target checks match the original source. Omi
 Symbolic Chemical-Property Evaluation is complete, bringing the cumulative translation to 1,389 of 2,781 source entries. Its 142 own audited declarations have empty transitive Lean axiom dependencies.
 
 Original source: commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/computational_chemistry_laws_v1.py:symbolic_property_vector,MolecularGraph.connected,MolecularGraph.neighbours and LAW_ROWS012; computational_chemistry_batch_v1.py:SPECS_BY_NUMBER012; computational_chemistry_validation_v1.py:_independent_surface012,exact_analysis,ComputationalChemistryValidator.validate. Lean: SFT/Chemistry/SymbolicPropertyCounts.lean (incrementReading,setReading,accumulated,assemble), SymbolicPropertyConnectivity.lean (unavailableIff,removedPermutation,discoverySize,scanSize,advanceSmaller,walkEquation,terminalVisited,sourceStep,symbolicPropertyVector), SymbolicPropertyGrammar.lean, SymbolicPropertyEvidence.lean, SymbolicPropertyAnalysis.lean, SymbolicPropertyExperiment.lean and SymbolicPropertyValidation.lean. Reused source reconstruction: MolecularGraphAnalysis.lean. Evidence: verification/TURN2072_SYMBOLIC_PROPERTY_COMPLETION.json and verification/TURN2072_SYMBOLIC_PROPERTY. Chronology: TIMELINE.txt TURN2072.
+
+Chemical prediction uncertainty and applicability
+
+The original applicability boundary compares two finite sequences: required distinctions R and present distinctions P. It retains the complete set difference, rather than replacing that difference by a confidence score or similarity threshold:
+
+M=sort(set(R)\set(P)).
+
+The native contains operation is linked constructively to membership:
+
+contains(x,X)=true ⇔ x∈X.
+
+Its unique operation removes repetitions while preserving exactly the original support. Filtering that support against P gives
+
+x∈difference(R,P) ⇔ x∈R ∧ x∉P.
+
+The duplicate-free proof establishes that each missing distinction occurs once. Sorting is proved to preserve the list by permutation, so it neither adds nor removes distinctions. Combining these results gives the complete returned-support statement
+
+x∈M ⇔ x∈R ∧ x∉P.
+
+The boundary returns exactly one of the original results:
+
+M=[] ⇒ (HeldLabel("chemical-applicability","accepted-complete-support"),EmptyOne),
+M≠[] ⇒ (HeldLabel("chemical-applicability","halt-missing-distinction"),M).
+
+The native completeness theorem proves the source admission condition in both directions:
+
+M=[] ⇔ ∀ x∈R, x∈P.
+
+For the forward direction, a required distinction absent from P would, by the missing-set equivalence, belong to M, contradicting emptiness. In the reverse direction, the head of any nonempty M would be required and absent, contradicting complete support. The accepted-result theorem then substitutes this equivalence into the original constructor and returns precisely the original label and structural EmptyOne.
+
+No extra restrictions are imposed on distinction strings. Empty strings, whitespace, Unicode and repeated input distinctions retain their exact source behavior. An empty required sequence is accepted for every present sequence. Repetitions affect neither set membership nor the returned missing tuple. Native execution reproduces all fields of 1,849 original applicability results across empty, repeated and ordered inputs together with Unicode, whitespace and case-sensitive distinctions.
+
+The original eight binary grammar axes are domain, input, uncertainty, applicability, extrapolation, adverse, extension and certificate. All 256 alternatives remain enumerated, with exact original elimination decisions, controls, closure and registration. The measurement-uncertainty and learning-limits dependencies are reused. The accepted support must be registered and complete; unsupported states retain their missing distinctions and halt, while new evidence extends the recorded domain rather than rewriting prior records.
+
+The entry's independent source comparison retains the twelve captured PubChem property-route responses. For each response r, define
+
+f(r)=1 if r.Fault.Message="Invalid property", and f(r)=0 otherwise.
+
+The original registered comparison requires
+
+Σ_r f(r)=12,
+recorded_transport_failure_count=12.
+
+The native implementation reconstructs these values from the original records and reproduces all seven analysis fields and eight target rows. Omitted targets, absent records, changed fault messages and an empty record collection are rejected. The original independent candidate validator accepts the full native output and rejects an omitted candidate, an additional survivor and a failed control. All twelve downstream custody fields match separately; the original TargetVault constructor exception is preserved as the original full-entrypoint outcome.
+
+Prediction Uncertainty and Applicability is complete. The cumulative translation is 1,390 of 2,781 source entries. All 128 own audited declarations have empty transitive Lean axiom dependencies.
+
+Original source: commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/computational_chemistry_laws_v1.py:applicability_boundary and LAW_ROWS013; computational_chemistry_batch_v1.py:SPECS_BY_NUMBER013; computational_chemistry_validation_v1.py:_independent_surface013,exact_analysis,ComputationalChemistryValidator.validate. Lean: SFT/Chemistry/PredictionApplicability.lean (containsExact,uniqueExact,differenceExact,insertPermutation,sortedPermutation,missingExact,applicabilityBoundary), PredictionApplicabilitySets.lean (uniqueHasNoDuplicates,differenceContainsNoDuplicates,completeSupportIff,acceptedWhenComplete), PredictionApplicabilityGrammar.lean, PredictionApplicabilityEvidence.lean, PredictionApplicabilityAnalysis.lean, PredictionApplicabilityExperiment.lean and PredictionApplicabilityValidation.lean. Evidence: verification/TURN2073_PREDICTION_APPLICABILITY_COMPLETION.json and verification/TURN2073_PREDICTION_APPLICABILITY. Chronology: TIMELINE.txt TURN2073.

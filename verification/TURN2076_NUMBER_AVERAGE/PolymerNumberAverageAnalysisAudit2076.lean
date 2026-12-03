@@ -1,0 +1,7 @@
+import SFT.Chemistry.PolymerNumberAverageAnalysis
+#print axioms SFT.Chemistry.PolymerNumberAverageAnalysis.claimId
+#print axioms SFT.Chemistry.PolymerNumberAverageAnalysis.targetIds
+#print axioms SFT.Chemistry.PolymerNumberAverageAnalysis.sourcePrefix
+#print axioms SFT.Chemistry.PolymerNumberAverageAnalysis.familyMeasurement
+#print axioms SFT.Chemistry.PolymerNumberAverageAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.PolymerNumberAverageAnalysis.exactAnalysis

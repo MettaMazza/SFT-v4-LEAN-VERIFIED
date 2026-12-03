@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,392 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,393 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,392 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,393 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -62007,3 +62007,47 @@ Empirical comparison retains the frozen 21-artifact, 28,928,563-byte, 279-page s
 Original source: pinned V3 sft/chemistry/polymer_chemistry_laws_v1.py, degree_of_polymerization and LAW_ROWS['001']; polymer_chemistry_batch_v1.py, SPEC_BY_NUMBER['001']; polymer_chemistry_validation_v1.py, _family_measurement_check('001'), exact_analysis and PolymerChemistryValidator.validate; claims/SFT-CHEM-DEGREE-OF-POLYMERIZATION-001/independent_validator.py. Lean verification: SFT/Chemistry/DegreeOfPolymerization.lean (positiveFraction, terminalRemainder, degree, quotientExact, retainedMassExact, completeRepeatCount, chainMassReading), DegreeOfPolymerizationGrammar.lean, DegreeOfPolymerizationEvidence.lean, DegreeOfPolymerizationAnalysis.lean, DegreeOfPolymerizationExperiment.lean and DegreeOfPolymerizationValidation.lean; reused PolymerChain.lean, PolymerDistribution.lean, FoldScalar.lean and ExactRatioRelations.lean. Chronology: TIMELINE.txt, TURN2075.
 
 Verification: 129 declarations across the six entry modules have empty Lean axiom dependencies. All 5,105 exact operation comparisons, the complete 256-candidate programme, the original independent validator with three adverse variants, the complete frozen empirical surface and the full original validator output agree with V3.
+
+Number-average molecular size of a complete polymer population
+
+The population carrier retains every distinct exact positive molecular size m_i together with its positive multiplicity n_i. Repeated copies of the same size belong to one multiplicity row; the constructor rejects duplicate size rows rather than silently merging or discarding them. It also rejects an empty population and nonpositive sizes. Equality of sizes is exact fraction equality, so 1/2 and 2/4 identify the same size. These are the original PolymerPopulation admission rules.
+
+For k retained rows, the complete chain count and multiplicity-weighted size total are
+
+    N = Σ_(i=1)^k n_i,
+    W = Σ_(i=1)^k n_i m_i,
+    M_n = W/N.
+
+Since k ≥ 1 and each n_i > 0, N > 0. The total counts every retained chain, while the numerator counts each chain's size once per copy. A mass-total denominator would define a different quantity and is eliminated by the registered grammar.
+
+The accumulation is finite and exact. For the first row, N_1 = n_1 and W_1 = n_1 m_1. Appending a retained row gives
+
+    N_(j+1) = N_j + n_(j+1),
+    W_(j+1) = W_j + n_(j+1)m_(j+1).
+
+No earlier row is replaced. If m_i = a_i/b_i, then a contribution is n_i a_i/b_i. For a previous total A/B, the next exact sum is
+
+    A/B + n_i a_i/b_i = (A b_i + n_i a_i B)/(B b_i).
+
+Common-factor reduction changes neither contribution nor sum. contributionExact proves the row-level identity, accumulationAppend and weightedTotalSuccessor establish the finite successor operation, and completeCount and completeCountPositive retain the complete positive denominator.
+
+Write the reduced weighted total as W = A/B and the returned mean as p/q. The averageExact theorem establishes the full quotient identity
+
+    A q = p (B N),
+
+hence p/q = (A/B)/N. Positivity of N and B makes the division admissible. The original independent witness is the two-row population (m_1,n_1) = (2,3), (m_2,n_2) = (5,2):
+
+    N = 3 + 2 = 5,
+    W = 3×2 + 2×5 = 16,
+    M_n = 16/5,
+    (16/5)×5 = 16.
+
+The sample and method boundary belongs to the retained population and observation records; the calculation makes no assertion about unobserved chains. The existing PolymerDistribution construction preserves those records, each row's chain and multiplicity, exact mass contributions and successor totals. The new number-average operation reuses that finite arithmetic without introducing a distribution shape, fitting coefficient or representative-chain selection.
+
+The eight binary grammar axes are population, sizes, multiplicity, numerator, denominator, arithmetic, scope and certificate. All 2^8 = 256 combinations are generated. Completeness covers every constructor combination; the source decision equivalence preserves the original acceptance and elimination decisions. The unique retained form uses the complete population, positive multiplicities, weighted numerator, chain-count denominator, exact rational quotient and complete boundary trace.
+
+The original post-seal comparison checks all five individual NMR number-average rows and the MALDI interlaboratory record: a number-average inscription of 6610 g/mol, reported uncertainty 120 g/mol, and 23 laboratories. The full common polymer source surface, its extraction retry and its source-table defect remain unchanged. These measurements are comparison records, not inputs used to select the mathematical quotient or candidate grammar. The eight entry-specific targets retain their original order and omission control.
+
+Original source: V3 commit76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/polymer_chemistry_laws_v1.py, PolymerPopulation.__post_init__, chain_count, number_average and LAW_ROWS['002']; polymer_chemistry_batch_v1.py, SPEC_BY_NUMBER['002']; polymer_chemistry_validation_v1.py, _family_measurement_check('002'), exact_analysis and PolymerChemistryValidator.validate; claims/SFT-CHEM-NUMBER-AVERAGE-MOLECULAR-SIZE-002/independent_validator.py. Lean verification: SFT/Chemistry/PolymerNumberAverage.lean (makePopulation, completeCount, completeCountPositive, contributionExact, accumulationAppend, weightedTotalSuccessor, averageExact), PolymerNumberAverageGrammar.lean, PolymerNumberAverageEvidence.lean, PolymerNumberAverageAnalysis.lean, PolymerNumberAverageExperiment.lean and PolymerNumberAverageValidation.lean. Reused source verification: PolymerDistribution.lean and DegreeOfPolymerizationAnalysis.sourcePrefix. Chronology: TIMELINE.txt, TURN2076.
+
+Verification: 129 declarations across the six entry modules have empty Lean axiom dependencies. All 602 exact constructor/count/mean comparisons, the complete 256-candidate programme, the original independent validator with three adverse variants, the entry-specific analysis and the full original validator result match V3. The unchanged complete source prefix is reused from its hash-bound native verification.

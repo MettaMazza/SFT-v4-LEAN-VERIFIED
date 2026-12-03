@@ -1,0 +1,21 @@
+import SFT.Chemistry.PolymerNumberAverage
+#print axioms SFT.Chemistry.PolymerNumberAverage.rows
+#print axioms SFT.Chemistry.PolymerNumberAverage.fractionEqual
+#print axioms SFT.Chemistry.PolymerNumberAverage.distinctMasses
+#print axioms SFT.Chemistry.PolymerNumberAverage.makePopulation
+#print axioms SFT.Chemistry.PolymerNumberAverage.restCount
+#print axioms SFT.Chemistry.PolymerNumberAverage.chainCount
+#print axioms SFT.Chemistry.PolymerNumberAverage.countFraction
+#print axioms SFT.Chemistry.PolymerNumberAverage.contribution
+#print axioms SFT.Chemistry.PolymerNumberAverage.accumulate
+#print axioms SFT.Chemistry.PolymerNumberAverage.weightedTotal
+#print axioms SFT.Chemistry.PolymerNumberAverage.numberAverage
+#print axioms SFT.Chemistry.PolymerNumberAverage.append
+#print axioms SFT.Chemistry.PolymerNumberAverage.emptyPopulationRejected
+#print axioms SFT.Chemistry.PolymerNumberAverage.completeCount
+#print axioms SFT.Chemistry.PolymerNumberAverage.completeCountPositive
+#print axioms SFT.Chemistry.PolymerNumberAverage.countFractionExact
+#print axioms SFT.Chemistry.PolymerNumberAverage.contributionExact
+#print axioms SFT.Chemistry.PolymerNumberAverage.accumulationAppend
+#print axioms SFT.Chemistry.PolymerNumberAverage.weightedTotalSuccessor
+#print axioms SFT.Chemistry.PolymerNumberAverage.averageExact

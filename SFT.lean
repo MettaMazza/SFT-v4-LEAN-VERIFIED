@@ -18999,3 +18999,15 @@ import SFT.Chemistry.DegreeOfPolymerizationAnalysis
 import SFT.Chemistry.DegreeOfPolymerizationExperiment
 
 import SFT.Chemistry.DegreeOfPolymerizationValidation
+
+import SFT.Chemistry.PolymerNumberAverage
+
+import SFT.Chemistry.PolymerNumberAverageGrammar
+
+import SFT.Chemistry.PolymerNumberAverageEvidence
+
+import SFT.Chemistry.PolymerNumberAverageAnalysis
+
+import SFT.Chemistry.PolymerNumberAverageExperiment
+
+import SFT.Chemistry.PolymerNumberAverageValidation

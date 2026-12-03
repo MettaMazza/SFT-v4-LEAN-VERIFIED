@@ -1,0 +1,22 @@
+import SFT.Chemistry.PolymerNumberAverageEvidence
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.witnesses
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.claimId
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.dependencies
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.candidateRecord
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.completenessRecord
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.registrationData
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.registration
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.censusData
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.census
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.decisionData
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.decideCandidate
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.closureValue
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.exclusions
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.closureData
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.closure
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.control
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.runControls
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.PolymerNumberAverageEvidence.decisionSurvival

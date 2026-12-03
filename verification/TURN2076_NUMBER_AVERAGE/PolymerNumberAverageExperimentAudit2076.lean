@@ -1,0 +1,16 @@
+import SFT.Chemistry.PolymerNumberAverageExperiment
+#print axioms SFT.Chemistry.PolymerNumberAverageExperiment.claimId
+#print axioms SFT.Chemistry.PolymerNumberAverageExperiment.experimentId
+#print axioms SFT.Chemistry.PolymerNumberAverageExperiment.expectedLabel
+#print axioms SFT.Chemistry.PolymerNumberAverageExperiment.falsification
+#print axioms SFT.Chemistry.PolymerNumberAverageExperiment.sourceIds
+#print axioms SFT.Chemistry.PolymerNumberAverageExperiment.targetIds
+#print axioms SFT.Chemistry.PolymerNumberAverageExperiment.snapshotHashes
+#print axioms SFT.Chemistry.PolymerNumberAverageExperiment.predictionDocument
+#print axioms SFT.Chemistry.PolymerNumberAverageExperiment.registration
+#print axioms SFT.Chemistry.PolymerNumberAverageExperiment.programFields
+#print axioms SFT.Chemistry.PolymerNumberAverageExperiment.labelValue
+#print axioms SFT.Chemistry.PolymerNumberAverageExperiment.envelope
+#print axioms SFT.Chemistry.PolymerNumberAverageExperiment.dimensions
+#print axioms SFT.Chemistry.PolymerNumberAverageExperiment.distinct
+#print axioms SFT.Chemistry.PolymerNumberAverageExperiment.validateSpec

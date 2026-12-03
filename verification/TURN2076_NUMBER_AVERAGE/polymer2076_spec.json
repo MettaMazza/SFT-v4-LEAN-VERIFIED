@@ -1,0 +1,251 @@
+{
+  "claim_id": "SFT-CHEM-NUMBER-AVERAGE-MOLECULAR-SIZE-002",
+  "title": "Fold number-average molecular-size law",
+  "statement": "For a complete finite polymer population, the number-average molecular size is the exact sum of every chain size repeated by its positive multiplicity divided by the complete positive chain count.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-MATH-GRAPH-NETWORK-001",
+    "SFT-CHEM-MOL-MOLECULE-001",
+    "SFT-CHEM-BOND-CHEMICAL-BOND-001",
+    "SFT-CHEM-POLYMER-CHAIN-001",
+    "SFT-CHEM-POLYMER-DISTRIBUTION-001",
+    "SFT-CHEM-DEGREE-OF-POLYMERIZATION-001"
+  ],
+  "generation_rule": "Generate the literal product of the eight frozen POLY-002 decisions.",
+  "grammar_boundary": "The eight POLY-002 dimensions exhaust the registered carrier, operation, boundary and certificate distinctions.",
+  "dimensions": [
+    {
+      "key": "population",
+      "choices": [
+        {
+          "name": "selected-representative-chains",
+          "admitted": false,
+          "reason": "selected-representative-chains closes a distinction required by population."
+        },
+        {
+          "name": "complete-resolved-chain-population",
+          "admitted": true,
+          "reason": "complete-resolved-chain-population retains the complete population distinction."
+        }
+      ]
+    },
+    {
+      "key": "sizes",
+      "choices": [
+        {
+          "name": "binned-or-rounded-sizes",
+          "admitted": false,
+          "reason": "binned-or-rounded-sizes closes a distinction required by sizes."
+        },
+        {
+          "name": "exact-positive-chain-sizes",
+          "admitted": true,
+          "reason": "exact-positive-chain-sizes retains the complete sizes distinction."
+        }
+      ]
+    },
+    {
+      "key": "multiplicity",
+      "choices": [
+        {
+          "name": "duplicate-carriers-collapsed",
+          "admitted": false,
+          "reason": "duplicate-carriers-collapsed closes a distinction required by multiplicity."
+        },
+        {
+          "name": "positive-multiplicity-per-size",
+          "admitted": true,
+          "reason": "positive-multiplicity-per-size retains the complete multiplicity distinction."
+        }
+      ]
+    },
+    {
+      "key": "numerator",
+      "choices": [
+        {
+          "name": "unweighted-size-total",
+          "admitted": false,
+          "reason": "unweighted-size-total closes a distinction required by numerator."
+        },
+        {
+          "name": "multiplicity-weighted-size-total",
+          "admitted": true,
+          "reason": "multiplicity-weighted-size-total retains the complete numerator distinction."
+        }
+      ]
+    },
+    {
+      "key": "denominator",
+      "choices": [
+        {
+          "name": "mass-total-denominator",
+          "admitted": false,
+          "reason": "mass-total-denominator closes a distinction required by denominator."
+        },
+        {
+          "name": "complete-chain-count-denominator",
+          "admitted": true,
+          "reason": "complete-chain-count-denominator retains the complete denominator distinction."
+        }
+      ]
+    },
+    {
+      "key": "arithmetic",
+      "choices": [
+        {
+          "name": "floating-average",
+          "admitted": false,
+          "reason": "floating-average closes a distinction required by arithmetic."
+        },
+        {
+          "name": "exact-positive-rational-average",
+          "admitted": true,
+          "reason": "exact-positive-rational-average retains the complete arithmetic distinction."
+        }
+      ]
+    },
+    {
+      "key": "scope",
+      "choices": [
+        {
+          "name": "unbounded-population-claim",
+          "admitted": false,
+          "reason": "unbounded-population-claim closes a distinction required by scope."
+        },
+        {
+          "name": "sample-and-method-boundary-retained",
+          "admitted": true,
+          "reason": "sample-and-method-boundary-retained retains the complete scope distinction."
+        }
+      ]
+    },
+    {
+      "key": "certificate",
+      "choices": [
+        {
+          "name": "mean-only-output",
+          "admitted": false,
+          "reason": "mean-only-output closes a distinction required by certificate."
+        },
+        {
+          "name": "all-rows-sums-ratio-and-boundary-trace",
+          "admitted": true,
+          "reason": "all-rows-sums-ratio-and-boundary-trace retains the complete certificate distinction."
+        }
+      ]
+    }
+  ],
+  "exact_result": "complete-resolved-chain-population__exact-positive-chain-sizes__positive-multiplicity-per-size__multiplicity-weighted-size-total__complete-chain-count-denominator__exact-positive-rational-average__sample-and-method-boundary-retained__all-rows-sums-ratio-and-boundary-trace",
+  "induction_base": "One complete finite POLY-002 carrier supplies the first registered witness.",
+  "induction_step": "Every successor retains all earlier carriers, distinctions, paths, resources and ownership boundaries before appending one lawful transition.",
+  "exclusions": [
+    "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no measured polymer value equation distribution trend or favorable row selects the survivor",
+    "no first extraction failure source defect adverse row or unresolved record retires an obligation"
+  ],
+  "operational_witnesses": [
+    [
+      "population",
+      "complete-resolved-chain-population",
+      true
+    ],
+    [
+      "sizes",
+      "exact-positive-chain-sizes",
+      true
+    ],
+    [
+      "multiplicity",
+      "positive-multiplicity-per-size",
+      true
+    ],
+    [
+      "numerator",
+      "multiplicity-weighted-size-total",
+      true
+    ],
+    [
+      "denominator",
+      "complete-chain-count-denominator",
+      true
+    ],
+    [
+      "arithmetic",
+      "exact-positive-rational-average",
+      true
+    ],
+    [
+      "scope",
+      "sample-and-method-boundary-retained",
+      true
+    ],
+    [
+      "certificate",
+      "all-rows-sums-ratio-and-boundary-trace",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-POLY-002",
+  "expected_observation_label": "complete-poly-002-postseal-source-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-POLY-002-COMPLETE-POPULATION",
+      "source_id": "NIST-SRM-2888-POLYSTYRENE-CERTIFICATION",
+      "source_locator": "population",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-002-CHAIN-SIZES",
+      "source_id": "NIST-QUINTUPLE-DETECTOR-COPOLYMER",
+      "source_locator": "sizes",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-002-MULTIPLICITIES",
+      "source_id": "NIST-SRM-2888-POLYSTYRENE-CERTIFICATION",
+      "source_locator": "multiplicities",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-002-WEIGHTED-SUM",
+      "source_id": "NIST-QUINTUPLE-DETECTOR-COPOLYMER",
+      "source_locator": "sum",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-002-CHAIN-COUNT",
+      "source_id": "NIST-SRM-2888-POLYSTYRENE-CERTIFICATION",
+      "source_locator": "count",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-002-NUMBER-AVERAGE",
+      "source_id": "NIST-QUINTUPLE-DETECTOR-COPOLYMER",
+      "source_locator": "average",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-002-METHOD-BOUNDARY",
+      "source_id": "NIST-SRM-2888-POLYSTYRENE-CERTIFICATION",
+      "source_locator": "boundary",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-002-CROSS-METHOD-RECORD",
+      "source_id": "NIST-QUINTUPLE-DETECTOR-COPOLYMER",
+      "source_locator": "record",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+  "falsification_condition": "POLY-002 halts if its survivor is nonunique; a registered target, source byte, measured value, unit, uncertainty, adverse, absent, unavailable, inconsistent or unresolved row is omitted; a source outcome selects the native law; or the reconstruction retry is erased."
+}

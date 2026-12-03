@@ -1,0 +1,22 @@
+import SFT.Chemistry.SymbolicPropertyEvidence
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.witnesses
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.claimId
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.dependencies
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.candidateRecord
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.completenessRecord
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.registrationData
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.registration
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.censusData
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.census
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.decisionData
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.decideCandidate
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.closureValue
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.exclusions
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.closureData
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.closure
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.control
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.runControls
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.SymbolicPropertyEvidence.decisionSurvival

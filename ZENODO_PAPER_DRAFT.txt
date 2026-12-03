@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,388 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,389 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,388 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,389 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -61795,3 +61795,63 @@ All four comparisons are reconstructed from the original captured records. The n
 Database Identity and Provenance is complete, bringing the cumulative translation to 1,388 of 2,781 source entries. All 125 own audited declarations have empty transitive Lean axiom dependencies. The original empirical entrypoint's TargetVault constructor exception is reproduced; its 12 downstream component fields are checked separately against the original downstream statements, preserving the distinction between faithful source translation and successful execution of that original entrypoint.
 
 Original source: commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/computational_chemistry_laws_v1.py:ProvenanceRecord and LAW_ROWS011; computational_chemistry_batch_v1.py:SPECS_BY_NUMBER011; computational_chemistry_validation_v1.py:_independent_surface011,exact_analysis,ComputationalChemistryValidator.validate. Lean: SFT/Chemistry/DatabaseProvenance.lean (construct,hasSourceExact,distinctSourcesExact,emptySourcesRejected,rejectedDuplicate,acceptedFields,emptyTranslationListRetained,blankIdentityNotSilentlyChanged), DatabaseProvenanceGrammar.lean, DatabaseProvenanceEvidence.lean, DatabaseProvenanceAnalysis.lean (crosswalk,pubchemReadings,independentSurface,resolvedAnalysis), DatabaseProvenanceExperiment.lean and DatabaseProvenanceValidation.lean. Reused identity: MultimodalMolecularIdentityAnalysis.lean and MolecularGraphIsomorphism.lean. Evidence: verification/TURN2071_DATABASE_PROVENANCE_COMPLETION.json and verification/TURN2071_DATABASE_PROVENANCE. Chronology: TIMELINE.txt TURN2071.
+
+Symbolic chemical-property evaluation
+
+For a held molecular graph G=(A,B), the original evaluator accumulates exact integer multiplicities. Each atom contributes one to its element key and each bond contributes one to its order key. Let e(a) be an atom's element and o(b) a bond's positive order. The resulting counts are
+
+C_atom(x)=Σ_(a∈A) 1[e(a)=x],
+C_bond(k)=Σ_(b∈B) 1[o(b)=k].
+
+Only keys actually encountered are inserted. The native update uses the original dictionary behavior: increment the first existing matching key, or insert a new key with value one if no key is present. Starting from the empty collection therefore produces one row per encountered key. The proved update relation is
+
+reading(k,increment(k,C))=reading(k,C)+1.
+
+The separate assignment operation has the exact property
+
+reading(k,set(k,v,C))=v.
+
+Atom keys are the exact string "atom:" followed by the element. Bond keys are "bond-order:" followed by the positive order's decimal representation. The source performs all atom increments, then all bond increments, then assigns its connectivity reading and sorts the key/value pairs lexicographically. The native implementation preserves that sequence.
+
+Connectivity begins at position one with visited set V={1} and stack Q=[1]. At each iteration the last source stack position is popped. Its neighbors are processed in the original sorted order. A neighbor already in V causes no change; otherwise it is added to V and pushed onto Q. The native stack is represented in reverse list order, so popping the last source item is taking the native list head and each source append is a native head insertion.
+
+The termination representation retains the undiscovered support U={2,…,|A|}. Removing a newly discovered position carries its exact length equation. The native availability theorem and removal theorem state
+
+takePosition(k,U)=None ⇔ k∉U,
+takePosition(k,U)=Some(U′) ⇒ U ~ [k]++U′,
+|U′|+1=|U|,
+
+where ~ is list permutation. Thus a successful discovery removes precisely that position while retaining every other support position. Starting with the admitted molecular carrier, U and V partition its positions; a newly discovered position transfers from U to V. The existing graph-constructor bounds ensure that every encountered endpoint belongs to this carrier.
+
+The well-founded measure is
+
+μ(U,Q)=|U|+|Q|.
+
+Discovering a new neighbor decreases |U| by one and increases |Q| by one, preserving μ. Ignoring an already visited neighbor also preserves μ. Popping the current stack item decreases μ by one. The proved discovery, scan and advance equations therefore establish a strictly decreasing traversal without any arbitrary search-fuel limit. Explicit well-founded recursion yields the original terminal visited list and the step equation for every stack state.
+
+The source connectivity decision is
+
+connected(G) ⇔ |V_terminal|=|A|.
+
+Its property named "connected-components" is defined by the source as
+
+κ(G)=1 if connected(G),
+κ(G)=|A| otherwise.
+
+This is the exact original reading. For a disconnected graph it returns the atom count, including when that differs from a separate census of connected components. The complete vector is
+
+sort({("atom:"++x,C_atom(x))} ∪ {("bond-order:"++decimal(k),C_bond(k))} ∪ {("connected-components",κ(G))}).
+
+Native execution reproduces every full sorted vector across all 1,099 simple carbon graphs through five vertices and twelve element, isotope, charge, orientation, Unicode and reversed-endpoint variants: 1,111 source comparisons in total. No count, absent key, returned key order or connectivity reading is replaced by a stored answer table.
+
+The original eight binary grammar axes—input, property, arithmetic, dependencies, units, uncertainty, unsupported and certificate—retain all 256 alternatives and their original decisions and controls. The registered symbolic-evaluation and cross-property molecular-vector dependencies are reused. The empirical comparison reconstructs atom and bond counts independently from twelve captured PubChem JSON records and their SDF counterparts:
+
+∀ r∈R, atomCount_SDF(r)=|atomIds_JSON(r)|,
+∀ r∈R, bondCount_SDF(r)=|bondLeftIds_JSON(r)|,
+|R|=12.
+
+All eight analysis fields and eight target checks match the original source. Omitted targets, absent records, changed SDF contents and an empty record collection are rejected. The original independent candidate validator accepts the full native result and rejects omitted candidates, additional survivors and failed controls. All twelve downstream custody fields match separately; the original TargetVault constructor exception remains the exact original full-entrypoint outcome.
+
+Symbolic Chemical-Property Evaluation is complete, bringing the cumulative translation to 1,389 of 2,781 source entries. Its 142 own audited declarations have empty transitive Lean axiom dependencies.
+
+Original source: commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/computational_chemistry_laws_v1.py:symbolic_property_vector,MolecularGraph.connected,MolecularGraph.neighbours and LAW_ROWS012; computational_chemistry_batch_v1.py:SPECS_BY_NUMBER012; computational_chemistry_validation_v1.py:_independent_surface012,exact_analysis,ComputationalChemistryValidator.validate. Lean: SFT/Chemistry/SymbolicPropertyCounts.lean (incrementReading,setReading,accumulated,assemble), SymbolicPropertyConnectivity.lean (unavailableIff,removedPermutation,discoverySize,scanSize,advanceSmaller,walkEquation,terminalVisited,sourceStep,symbolicPropertyVector), SymbolicPropertyGrammar.lean, SymbolicPropertyEvidence.lean, SymbolicPropertyAnalysis.lean, SymbolicPropertyExperiment.lean and SymbolicPropertyValidation.lean. Reused source reconstruction: MolecularGraphAnalysis.lean. Evidence: verification/TURN2072_SYMBOLIC_PROPERTY_COMPLETION.json and verification/TURN2072_SYMBOLIC_PROPERTY. Chronology: TIMELINE.txt TURN2072.

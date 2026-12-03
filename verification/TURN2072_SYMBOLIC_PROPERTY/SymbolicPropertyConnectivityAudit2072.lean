@@ -1,0 +1,20 @@
+import SFT.Chemistry.SymbolicPropertyConnectivity
+#print axioms SFT.Chemistry.SymbolicPropertyConnectivity.takePosition
+#print axioms SFT.Chemistry.SymbolicPropertyConnectivity.unavailableIff
+#print axioms SFT.Chemistry.SymbolicPropertyConnectivity.removedPermutation
+#print axioms SFT.Chemistry.SymbolicPropertyConnectivity.size
+#print axioms SFT.Chemistry.SymbolicPropertyConnectivity.discover
+#print axioms SFT.Chemistry.SymbolicPropertyConnectivity.discoverySize
+#print axioms SFT.Chemistry.SymbolicPropertyConnectivity.scan
+#print axioms SFT.Chemistry.SymbolicPropertyConnectivity.scanSize
+#print axioms SFT.Chemistry.SymbolicPropertyConnectivity.advance
+#print axioms SFT.Chemistry.SymbolicPropertyConnectivity.advanceSmaller
+#print axioms SFT.Chemistry.SymbolicPropertyConnectivity.walkOrder
+#print axioms SFT.Chemistry.SymbolicPropertyConnectivity.walkBody
+#print axioms SFT.Chemistry.SymbolicPropertyConnectivity.walk
+#print axioms SFT.Chemistry.SymbolicPropertyConnectivity.walkEquation
+#print axioms SFT.Chemistry.SymbolicPropertyConnectivity.initial
+#print axioms SFT.Chemistry.SymbolicPropertyConnectivity.connected
+#print axioms SFT.Chemistry.SymbolicPropertyConnectivity.symbolicPropertyVector
+#print axioms SFT.Chemistry.SymbolicPropertyConnectivity.terminalVisited
+#print axioms SFT.Chemistry.SymbolicPropertyConnectivity.sourceStep

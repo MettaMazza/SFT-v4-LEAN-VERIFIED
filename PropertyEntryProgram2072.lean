@@ -1,0 +1,21 @@
+import SFT.Chemistry.SymbolicPropertyEvidence
+open SFT.Host.Canonical SFT.Chemistry
+
+def main (args : List String) : IO Unit := do
+  let sourceHash := args.headD ""
+  if sourceHash.isEmpty then throw (IO.userError "Pass the pinned source manifest hash")
+  let mut decisions : List SFT.Engine.CandidateDecision := []
+  for c in SymbolicPropertyGrammar.candidates do
+    match SymbolicPropertyEvidence.decideCandidate (SymbolicPropertyEvidence.generatedCandidateData c) with
+    | .ok decision => decisions := decisions ++ [decision]
+    | .error e => throw (IO.userError e)
+  let unknown := match SymbolicPropertyEvidence.decideCandidate ⟨"unregistered","ignored","ignored"⟩ with
+    | .error e => e
+    | .ok _ => "incorrectly accepted"
+  IO.println (render (.object [
+    ("registration",SymbolicPropertyEvidence.registration sourceHash),
+    ("census",SymbolicPropertyEvidence.census),
+    ("decisions",.array (decisions.map SFT.Engine.decisionValue)),
+    ("closure",SymbolicPropertyEvidence.closure decisions),
+    ("controls",SymbolicPropertyEvidence.runControls sourceHash),
+    ("unknown_id",.text unknown)]))

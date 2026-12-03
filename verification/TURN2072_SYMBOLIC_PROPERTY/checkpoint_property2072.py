@@ -1,0 +1,20 @@
+from pathlib import Path
+import json,hashlib,datetime,shutil
+w=Path('work');r=w/'turn1064_recovery';now=datetime.datetime.now(datetime.timezone.utc).isoformat();e=r/'verification/TURN2072_SYMBOLIC_PROPERTY'
+assert json.load(open(r/'verification/TURN2072_SYMBOLIC_PROPERTY_COMPLETION.json'))['status']=='complete'
+with (r/'ZENODO_PAPER_DRAFT.txt').open('a')as f:f.write((w/'property2072_paper_section.txt').read_text())
+with (r/'TIMELINE.txt').open('a')as f:f.write(f"""
+TURN2072 — {now} — Symbolic Chemical-Property Evaluation complete;1,389entries
+1. Previous goalturn made progress: COMP011 completed,count1388,paper/timeline updated,109filecheckpoint20e265272c8af26eb9b468116ff108499c612f8b publicly andcanonically verified. Ran current_step; preserved live012analysis builder2594/actualcompiler. Priorbindings completed; no restart. All8analysisfields/8targets and4adversechecks passed. Existing59artifactprefix and12JSON/SDF operations reused.
+2. Continued originalsymbolic_property_vector/MolecularGraph.connected. Counts13audit retained. Implemented originalstack traversal with undiscovered support, exact removal,neighbor scan,visitedlist andoriginalconnected predicate. Source disconnectedreading remainslen(atoms). Proved exact discovery/scan measure preservation andstrictdecrease afterpop; no arbitraryfuel ornewscientificcondition.
+3. Initial dependentrewrite in measure proof failed; replaced with explicitcongruence. Lean generated recursion-equation proofs importedQuot.sound,thoughfunctiondefinitions didnot. Prepared explicitWellFounded.fix version separately while originalnativejob remainedlive. SourceStep equation neededstate destructuring before dependentrewrite. Added availabilityiff andremoved-permutation sourcecorrespondence. Corrected redundantgeneralization andnestedinductionname collision; replaced Nat.beq_refl'spropext dependency with directNat.rec. Final19connectivity declarations haveemptyaxioms; no unfinishedproofs retained.
+4. Prepared all1099simplecarbongraphs throughfivevertices plus12sourcefieldvariants;1111exactfullsortedvectors. Preserved runningrunner compilation whilechecking correctedproofcopy. Finalizer waited fororiginaljob andcheckedits fulloutputs; retainedoldsourceandoutput,installed auditedexplicitfix,builtcorrectedmoduleandlinkedwithunchangedrunnerC/existingobjects,thenreranfinalsourceboundexecutable. All1111originalvectors match.
+5. Original256candidate programme andmanifest compare exactly. Original independentvalidator accepts nativeoutput andrejects omittedcandidate,extrasurvivor,failedcontrol. Native012custodyprogramme/registration and12downstreamfields match original; fullentrypointTargetVaultexception preserved. Fresh142declarationaudit matches currentsourcehashes andhasemptyaxiomdependencies.
+6. RegisteredCOMP012 immediately1388→1389complete,1392pending,0in_progress. Updatedimports/audit,correspondence,explicitcounts,mathematicalpaperandtimeline. Preparedfrozencheckpoint forGitHub. Goalremainstoward1500reviewpackage;no goalcontrols orZenodopublication.
+""")
+mods=list(json.load(open(w/'property2072_full_audit_report.json'))['source_sha256'])
+paths=mods+['PropertyProgram2072.lean','PropertyEntryProgram2072.lean','PropertyAnalysisProgram2072.lean','PropertyCustodyProgram2072.lean','SFT.lean','Audit.lean','reference/CORRESPONDENCE.json','COVERAGE.json','README.md','docs/assets/sft-banner.svg','TIMELINE.txt','ZENODO_PAPER_DRAFT.txt','CONTINUATION_STATE.json','verification/TURN2072_SYMBOLIC_PROPERTY_COMPLETION.json']+[str(p.relative_to(r))for p in e.iterdir()if p.is_file()]
+frozen=Path('/Volumes/One Touch/SFT native runtime/checkpoint2072_files');manifest=[]
+for rel in dict.fromkeys(paths):
+ b=(r/rel).read_bytes();p=frozen/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b);manifest.append(dict(path=rel,file=str(p),bytes=len(b),sha=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()))
+(w/'checkpoint2072_manifest.json').write_text(json.dumps(manifest,indent=2));print('Frozen',len(manifest),'paths',sum(x['bytes']for x in manifest),'bytes')

@@ -18945,3 +18945,17 @@ import SFT.Chemistry.DatabaseProvenanceAnalysis
 import SFT.Chemistry.DatabaseProvenanceExperiment
 
 import SFT.Chemistry.DatabaseProvenanceValidation
+
+import SFT.Chemistry.SymbolicPropertyCounts
+
+import SFT.Chemistry.SymbolicPropertyConnectivity
+
+import SFT.Chemistry.SymbolicPropertyGrammar
+
+import SFT.Chemistry.SymbolicPropertyEvidence
+
+import SFT.Chemistry.SymbolicPropertyAnalysis
+
+import SFT.Chemistry.SymbolicPropertyExperiment
+
+import SFT.Chemistry.SymbolicPropertyValidation

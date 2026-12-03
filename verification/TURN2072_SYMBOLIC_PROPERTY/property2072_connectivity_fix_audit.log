@@ -1,0 +1,89 @@
+work/SymbolicPropertyConnectivity2072_fix_audit.lean:14:14: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Iff.intro` has 2 explicit field, but only 1 was provided
+work/SymbolicPropertyConnectivity2072_fix_audit.lean:14:27: error: Missing eliminator: An eliminator must be provided when multiple induction targets are specified and no default eliminator has been registered
+
+Hint: Write `using <eliminator-name>` to specify an eliminator, or register a default eliminator with the attribute `[cases_eliminator]`
+work/SymbolicPropertyConnectivity2072_fix_audit.lean:26:38: error: Tactic `rfl` failed: The left-hand side
+  key == key
+is not definitionally equal to the right-hand side
+  true
+
+key : Nat
+rest : List Nat
+ih : takePosition key rest = none ↔ ¬key ∈ rest
+test : (key == key) = false
+⊢ (key == key) = true
+work/SymbolicPropertyConnectivity2072_fix_audit.lean:37:3: error: unsolved goals
+case cons.false.mpr
+key a : Nat
+rest : List Nat
+ih : takePosition key rest = none ↔ ¬key ∈ rest
+test : (key == a) = false
+different : key ≠ a
+absent : ¬key ∈ a :: rest
+tailAbsent : ¬key ∈ rest
+⊢ (if false = true then some ⟨rest, ⋯⟩
+    else
+      match none with
+      | none => none
+      | some tail => some ⟨a :: tail.val, ⋯⟩) =
+    none
+work/SymbolicPropertyConnectivity2072_fix_audit.lean:73:0: warning: Definition `SFT.Chemistry.SymbolicPropertyConnectivity.walkOrder` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+work/SymbolicPropertyConnectivity2072_fix_audit.lean:92:41: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    (match queue : _a with
+      | [] => s.visited
+      | held :: rest => (fun next x => walk graph next) (advance graph held rest s) ⋯) =
+      walk graph (advance graph held rest s)
+Error: Application type mismatch: The argument
+  queue
+has type
+  _a = held :: rest
+but is expected to have type
+  s.frontier = held :: rest
+in the application
+  advanceSmaller graph held rest s queue
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+graph : Graph
+s : State
+held : Nat
+rest : List Nat
+queue : s.frontier = held :: rest
+⊢ (match queue : s.frontier with
+    | [] => s.visited
+    | held :: rest => (fun next x => walk graph next) (advance graph held rest s) ⋯) =
+    walk graph (advance graph held rest s)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    advanceSmaller graph held rest s queue
+  has type
+    size (advance graph held rest s) < size s
+  but is expected to have type
+    WellFoundedRelation.rel (advance graph held rest s) s
+  in the application
+    (fun next x => walk graph next) (advance graph held rest s) ⋯
+'SFT.Chemistry.SymbolicPropertyConnectivity.takePosition' does not depend on any axioms
+'SFT.Chemistry.SymbolicPropertyConnectivity.unavailableIff' depends on axioms: [sorryAx]
+'SFT.Chemistry.SymbolicPropertyConnectivity.size' does not depend on any axioms
+'SFT.Chemistry.SymbolicPropertyConnectivity.discover' does not depend on any axioms
+'SFT.Chemistry.SymbolicPropertyConnectivity.discoverySize' does not depend on any axioms
+'SFT.Chemistry.SymbolicPropertyConnectivity.scan' does not depend on any axioms
+'SFT.Chemistry.SymbolicPropertyConnectivity.scanSize' does not depend on any axioms
+'SFT.Chemistry.SymbolicPropertyConnectivity.advance' does not depend on any axioms
+'SFT.Chemistry.SymbolicPropertyConnectivity.advanceSmaller' does not depend on any axioms
+'SFT.Chemistry.SymbolicPropertyConnectivity.walkOrder' does not depend on any axioms
+'SFT.Chemistry.SymbolicPropertyConnectivity.walkBody' does not depend on any axioms
+'SFT.Chemistry.SymbolicPropertyConnectivity.walk' does not depend on any axioms
+'SFT.Chemistry.SymbolicPropertyConnectivity.walkEquation' does not depend on any axioms
+'SFT.Chemistry.SymbolicPropertyConnectivity.initial' does not depend on any axioms
+'SFT.Chemistry.SymbolicPropertyConnectivity.connected' does not depend on any axioms
+'SFT.Chemistry.SymbolicPropertyConnectivity.symbolicPropertyVector' does not depend on any axioms
+'SFT.Chemistry.SymbolicPropertyConnectivity.terminalVisited' does not depend on any axioms
+'SFT.Chemistry.SymbolicPropertyConnectivity.sourceStep' depends on axioms: [sorryAx]
+{"resource_receipt": "work/lean_resource_52365.json", "exit": 1, "peak_rss_mib": 3.77, "resource_stop": null}

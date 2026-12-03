@@ -19287,3 +19287,11 @@ import SFT.Physics.PentaBetaEntryGrammar
 import SFT.Physics.PentaBetaEntryControls
 
 import SFT.Physics.PentaBetaEntryEvidence
+
+import SFT.Physics.HeptaBetaEntryWitnesses
+
+import SFT.Physics.HeptaBetaEntryGrammar
+
+import SFT.Physics.HeptaBetaEntryControls
+
+import SFT.Physics.HeptaBetaEntryEvidence

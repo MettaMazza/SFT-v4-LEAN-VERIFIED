@@ -18653,3 +18653,17 @@ import SFT.Chemistry.NMRRelaxationExchangeAnalysis
 import SFT.Chemistry.NMRRelaxationExchangeExperiment
 
 import SFT.Chemistry.NMRRelaxationExchangeValidation
+
+import SFT.Chemistry.RamanTransitionIntensity
+
+import SFT.Chemistry.RamanTransitionIntensityGrammar
+
+import SFT.Chemistry.RamanTransitionIntensityEvidence
+
+import SFT.Chemistry.PhotoluminescenceSource
+
+import SFT.Chemistry.RamanTransitionIntensityAnalysis
+
+import SFT.Chemistry.RamanTransitionIntensityExperiment
+
+import SFT.Chemistry.RamanTransitionIntensityValidation

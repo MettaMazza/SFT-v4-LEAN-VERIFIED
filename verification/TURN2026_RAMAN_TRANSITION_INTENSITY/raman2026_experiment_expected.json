@@ -1,0 +1,148 @@
+{
+  "program": {
+    "instructions": [
+      {
+        "arguments": [
+          "registered-premise"
+        ],
+        "destination": "premise",
+        "opcode": "input"
+      },
+      {
+        "arguments": [
+          "chemical-observation",
+          "complete-raman-transition-intensity-vector"
+        ],
+        "destination": "prediction",
+        "opcode": "label"
+      },
+      {
+        "arguments": [
+          "premise",
+          "prediction"
+        ],
+        "destination": "bound-result",
+        "opcode": "pair"
+      },
+      {
+        "arguments": [
+          "prediction"
+        ],
+        "destination": "",
+        "opcode": "emit"
+      }
+    ],
+    "program_id": "SFT-EXP-CHEM-RAMAN-TRANSITION-INTENSITY-009-prediction",
+    "schema": "sft-v3-fold-program/1"
+  },
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-CHEM-RAMAN-TRANSITION-INTENSITY-009",
+    "comparison_implementation_inaccessible_to_prediction_execution": true,
+    "development_observation_disclosed": true,
+    "experiment_id": "SFT-EXP-CHEM-RAMAN-TRANSITION-INTENSITY-009",
+    "external_target_api_absent_from_candidate_generator_and_eliminator": true,
+    "falsification_condition": "The claim halts if its survivor is nonunique; any registered value, line, coefficient, curve, condition, unit, uncertainty, adverse, absent, unavailable, unresolved or source surface is omitted; the separate reconstruction disagrees; or an external result selects the native law. Eight dimensions exhaust carrier, states, polarizability, position, intensity, condition, custody and extension.",
+    "frozen_relation": "held-molecular-carrier__held-initial-and-final-state__held-polarizability-state-transformation__held-side-positive-exact-shift-or-EmptyOne__exact-positive-event-ratio-or-EmptyOne__held-excitation-condition-and-unit__complete-line-intensity-uncertainty-custody__successor-retains-and-appends-complete-lines",
+    "not_claimed_as_unknown-target_forward_prediction": true,
+    "observation_may_have_informed_question_and_candidate_relation": true,
+    "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "chemical-observation",
+            "complete-raman-transition-intensity-vector"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-CHEM-RAMAN-TRANSITION-INTENSITY-009-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "provenance": "observational_derivation",
+    "sealed_consequence_label": "complete-raman-transition-intensity-vector",
+    "target_content_inaccessible_to_prediction_execution": true,
+    "target_references": [
+      [
+        "SFT-CHEM-ANAL-009-IDENTITY",
+        "NIST-RAMAN-RELATIVE-INTENSITY-STANDARDS",
+        "identity",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-009-EXCITATION-CONDITION",
+        "NIST-SRM-2241-RAMAN-785-NM",
+        "excitation condition",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-009-COMPLETE-SHIFT-SUPPORT",
+        "NIST-SRM-2242A-RAMAN-532-NM",
+        "complete shift support",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-009-COMPLETE-INTENSITY-VECTOR",
+        "NIST-RAMAN-RELATIVE-INTENSITY-STANDARDS",
+        "complete intensity vector",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-009-COEFFICIENT-RECONSTRUCTION",
+        "NIST-SRM-2241-RAMAN-785-NM",
+        "coefficient reconstruction",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-009-UNCERTAINTY-BOUND",
+        "NIST-SRM-2242A-RAMAN-532-NM",
+        "uncertainty bound",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-009-STATUS-ADVERSE-ABSENT",
+        "NIST-RAMAN-RELATIVE-INTENSITY-STANDARDS",
+        "status adverse absent",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-009-COMPLETE-SOURCE",
+        "ANAL-009-011-COMPLETE-SOURCE-INVENTORY",
+        "complete source",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ]
+    ]
+  }
+}

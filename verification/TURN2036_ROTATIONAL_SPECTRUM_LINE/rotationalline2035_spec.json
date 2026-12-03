@@ -1,0 +1,249 @@
+{
+  "claim_id": "SFT-CHEM-ROTATIONAL-SPECTRUM-LINE-015",
+  "title": "Fold rotational spectrum line law",
+  "statement": "Held geometry, axis, isotopologue and rotational-state pairs force a complete exact frequency/intensity/error line vector.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-CHEM-ANALYTICAL-COMPLETE-RECORD-001",
+    "SFT-CHEM-SPEC-ROT-VIB-001",
+    "SFT-CHEM-ROTATIONAL-CONSTANT-010",
+    "SFT-PHYS-MOLECULAR-SPECTROSCOPY-TERMINAL-005"
+  ],
+  "generation_rule": "Generate the literal product of the eight frozen ANAL-015 custody decisions.",
+  "grammar_boundary": "Eight binary dimensions exhaust the registered ANAL-015 carrier, relation, exact-support, condition, custody and extension forms; 2^8 = 256 generated candidates.",
+  "dimensions": [
+    {
+      "key": "carrier",
+      "choices": [
+        {
+          "name": "detached-microwave-line",
+          "admitted": false,
+          "reason": "A line does not identify its molecule."
+        },
+        {
+          "name": "held-molecule-geometry-isotopologue",
+          "admitted": true,
+          "reason": "Molecule, geometry and isotopologue remain."
+        }
+      ]
+    },
+    {
+      "key": "states",
+      "choices": [
+        {
+          "name": "line-without-rotational-states",
+          "admitted": false,
+          "reason": "A line alone loses quantum-state endpoints."
+        },
+        {
+          "name": "held-initial-final-rotational-states",
+          "admitted": true,
+          "reason": "Both rotational states remain."
+        }
+      ]
+    },
+    {
+      "key": "axis",
+      "choices": [
+        {
+          "name": "axis-free-rotational-number",
+          "admitted": false,
+          "reason": "Geometry-dependent rotation needs a held axis."
+        },
+        {
+          "name": "held-molecular-axis-and-symmetry",
+          "admitted": true,
+          "reason": "Axis and symmetry remain."
+        }
+      ]
+    },
+    {
+      "key": "coordinate",
+      "choices": [
+        {
+          "name": "floating-frequency",
+          "admitted": false,
+          "reason": "A float is not native exact support."
+        },
+        {
+          "name": "exact-positive-frequency-or-EmptyOne",
+          "admitted": true,
+          "reason": "Frequency is exact or absent."
+        }
+      ]
+    },
+    {
+      "key": "response",
+      "choices": [
+        {
+          "name": "arbitrary-line-strength",
+          "admitted": false,
+          "reason": "An arbitrary strength loses event support."
+        },
+        {
+          "name": "exact-positive-line-response-or-EmptyOne",
+          "admitted": true,
+          "reason": "Response is exact or absent."
+        }
+      ]
+    },
+    {
+      "key": "condition",
+      "choices": [
+        {
+          "name": "unconditioned-catalog-line",
+          "admitted": false,
+          "reason": "Temperature and state-energy boundary matter."
+        },
+        {
+          "name": "held-energy-temperature-unit-condition",
+          "admitted": true,
+          "reason": "All conditions remain."
+        }
+      ]
+    },
+    {
+      "key": "custody",
+      "choices": [
+        {
+          "name": "selected-detected-lines",
+          "admitted": false,
+          "reason": "Selection erases errors and predicted/unresolved rows."
+        },
+        {
+          "name": "complete-frequency-error-intensity-state-custody",
+          "admitted": true,
+          "reason": "Every catalog row remains."
+        }
+      ]
+    },
+    {
+      "key": "extension",
+      "choices": [
+        {
+          "name": "refitted-catalog-extension",
+          "admitted": false,
+          "reason": "Refitting can change earlier lines."
+        },
+        {
+          "name": "successor-appends-without-changing-prior-lines",
+          "admitted": true,
+          "reason": "Extension is append-only."
+        }
+      ]
+    }
+  ],
+  "exact_result": "held-molecule-geometry-isotopologue__held-initial-final-rotational-states__held-molecular-axis-and-symmetry__exact-positive-frequency-or-EmptyOne__exact-positive-line-response-or-EmptyOne__held-energy-temperature-unit-condition__complete-frequency-error-intensity-state-custody__successor-appends-without-changing-prior-lines",
+  "induction_base": "One complete held ANAL-015 record supplies the first lawful exact support or structural EmptyOne case.",
+  "induction_step": "Every successor appends a complete held record without changing any earlier carrier, condition, comparison, adverse result or uncertainty custody.",
+  "exclusions": [
+    "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no external value equation model fit sign zero outcome prominent row or favorable subset selects the survivor",
+    "all favorable adverse absent unavailable unresolved predicted fitted uncertain superseded and transport rows remain"
+  ],
+  "operational_witnesses": [
+    [
+      "carrier",
+      "Molecule, geometry and isotopologue remain.",
+      true
+    ],
+    [
+      "states",
+      "Both rotational states remain.",
+      true
+    ],
+    [
+      "axis",
+      "Axis and symmetry remain.",
+      true
+    ],
+    [
+      "coordinate",
+      "Frequency is exact or absent.",
+      true
+    ],
+    [
+      "response",
+      "Response is exact or absent.",
+      true
+    ],
+    [
+      "condition",
+      "All conditions remain.",
+      true
+    ],
+    [
+      "custody",
+      "Every catalog row remains.",
+      true
+    ],
+    [
+      "extension",
+      "Extension is append-only.",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-ROTATIONAL-SPECTRUM-LINE-015",
+  "expected_observation_label": "complete-anal-015-postseal-source-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-ANAL-015-IDENTITY-GEOMETRY-ISOTOPOLOGUE",
+      "source_id": "NASA-JPL-MOLECULAR-SPECTROSCOPY-CATALOG",
+      "source_locator": "sft chem anal 015 identity geometry isotopologue",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-015-ROTATIONAL-STATES",
+      "source_id": "NASA-JPL-CO-ROTATIONAL-LINE-CATALOG-028001",
+      "source_locator": "sft chem anal 015 rotational states",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-015-COMPLETE-FREQUENCY-VECTOR",
+      "source_id": "NASA-JPL-MOLECULAR-SPECTROSCOPY-CATALOG",
+      "source_locator": "sft chem anal 015 complete frequency vector",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-015-COMPLETE-INTENSITY-VECTOR",
+      "source_id": "NASA-JPL-CO-ROTATIONAL-LINE-CATALOG-028001",
+      "source_locator": "sft chem anal 015 complete intensity vector",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-015-ERROR-ENERGY-STATE-ASSIGNMENT",
+      "source_id": "NASA-JPL-MOLECULAR-SPECTROSCOPY-CATALOG",
+      "source_locator": "sft chem anal 015 error energy state assignment",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-015-CATALOG-CONDITION",
+      "source_id": "NASA-JPL-CO-ROTATIONAL-LINE-CATALOG-028001",
+      "source_locator": "sft chem anal 015 catalog condition",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-015-STATUS-ADVERSE-ABSENT",
+      "source_id": "NASA-JPL-MOLECULAR-SPECTROSCOPY-CATALOG",
+      "source_locator": "sft chem anal 015 status adverse absent",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-015-COMPLETE-SOURCE",
+      "source_id": "NASA-JPL-CO-ROTATIONAL-LINE-CATALOG-028001",
+      "source_locator": "sft chem anal 015 complete source",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+  "falsification_condition": "ANAL-015 halts if its survivor is nonunique; any registered source, target, value, line, page, condition, unit, uncertainty, favorable, adverse, absent, unavailable, unresolved, fitted, superseded or transport row is omitted; the implementation-distinct reconstruction disagrees; any dependency is missing; or external evidence selects the native law."
+}

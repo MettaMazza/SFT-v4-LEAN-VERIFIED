@@ -1,0 +1,24 @@
+import SFT.Chemistry.RotationalSpectrumLineEvidence
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.witnessPassed
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.witnesses
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.claimId
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.dependencies
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.candidateRecord
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.completenessRecord
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.registrationData
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.registration
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.censusData
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.census
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.decisionData
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.decideCandidate
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.closureValue
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.exclusions
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.closureData
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.closure
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.control
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.runControls
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.decisionSurvival
+#print axioms SFT.Chemistry.RotationalSpectrumLineEvidence.originalEightWitnesses

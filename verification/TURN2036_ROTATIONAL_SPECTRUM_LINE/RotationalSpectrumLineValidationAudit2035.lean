@@ -1,0 +1,9 @@
+import SFT.Chemistry.RotationalSpectrumLineValidation
+#print axioms SFT.Chemistry.RotationalSpectrumLineValidation.inputValues
+#print axioms SFT.Chemistry.RotationalSpectrumLineValidation.sealPrediction
+#print axioms SFT.Chemistry.RotationalSpectrumLineValidation.certificate
+#print axioms SFT.Chemistry.RotationalSpectrumLineValidation.isolation
+#print axioms SFT.Chemistry.RotationalSpectrumLineValidation.custodyCertificate
+#print axioms SFT.Chemistry.RotationalSpectrumLineValidation.predictionLabel
+#print axioms SFT.Chemistry.RotationalSpectrumLineValidation.validateResolved
+#print axioms SFT.Chemistry.RotationalSpectrumLineValidation.validate

@@ -1,0 +1,9 @@
+import SFT.Chemistry.RotationalSpectrumLineAnalysis
+#print axioms SFT.Chemistry.RotationalSpectrumLineAnalysis.claimId
+#print axioms SFT.Chemistry.RotationalSpectrumLineAnalysis.targetIds
+#print axioms SFT.Chemistry.RotationalSpectrumLineAnalysis.padded
+#print axioms SFT.Chemistry.RotationalSpectrumLineAnalysis.slice
+#print axioms SFT.Chemistry.RotationalSpectrumLineAnalysis.retainedTags
+#print axioms SFT.Chemistry.RotationalSpectrumLineAnalysis.independentSurface
+#print axioms SFT.Chemistry.RotationalSpectrumLineAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.RotationalSpectrumLineAnalysis.exactAnalysis

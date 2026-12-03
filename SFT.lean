@@ -18713,3 +18713,13 @@ import SFT.Chemistry.UVVisibleLineIntensityAnalysis
 import SFT.Chemistry.UVVisibleLineIntensityExperiment
 
 import SFT.Chemistry.UVVisibleLineIntensityValidation
+
+import SFT.Chemistry.RotationalSpectrumLineGrammar
+
+import SFT.Chemistry.RotationalSpectrumLineEvidence
+
+import SFT.Chemistry.RotationalSpectrumLineAnalysis
+
+import SFT.Chemistry.RotationalSpectrumLineExperiment
+
+import SFT.Chemistry.RotationalSpectrumLineValidation

@@ -1,0 +1,16 @@
+import SFT.Chemistry.RotationalSpectrumLineExperiment
+#print axioms SFT.Chemistry.RotationalSpectrumLineExperiment.claimId
+#print axioms SFT.Chemistry.RotationalSpectrumLineExperiment.experimentId
+#print axioms SFT.Chemistry.RotationalSpectrumLineExperiment.expectedLabel
+#print axioms SFT.Chemistry.RotationalSpectrumLineExperiment.falsification
+#print axioms SFT.Chemistry.RotationalSpectrumLineExperiment.sourceIds
+#print axioms SFT.Chemistry.RotationalSpectrumLineExperiment.targetIds
+#print axioms SFT.Chemistry.RotationalSpectrumLineExperiment.snapshotHashes
+#print axioms SFT.Chemistry.RotationalSpectrumLineExperiment.predictionDocument
+#print axioms SFT.Chemistry.RotationalSpectrumLineExperiment.registration
+#print axioms SFT.Chemistry.RotationalSpectrumLineExperiment.programFields
+#print axioms SFT.Chemistry.RotationalSpectrumLineExperiment.labelValue
+#print axioms SFT.Chemistry.RotationalSpectrumLineExperiment.envelope
+#print axioms SFT.Chemistry.RotationalSpectrumLineExperiment.dimensions
+#print axioms SFT.Chemistry.RotationalSpectrumLineExperiment.distinct
+#print axioms SFT.Chemistry.RotationalSpectrumLineExperiment.validateSpec

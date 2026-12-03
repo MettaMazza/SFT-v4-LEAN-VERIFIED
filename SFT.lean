@@ -18629,3 +18629,15 @@ import SFT.Chemistry.NMRChemicalShiftAnalysis
 import SFT.Chemistry.NMRChemicalShiftExperiment
 
 import SFT.Chemistry.NMRChemicalShiftValidation
+
+import SFT.Chemistry.NMRSpinCoupling
+
+import SFT.Chemistry.NMRSpinCouplingGrammar
+
+import SFT.Chemistry.NMRSpinCouplingEvidence
+
+import SFT.Chemistry.NMRSpinCouplingAnalysis
+
+import SFT.Chemistry.NMRSpinCouplingExperiment
+
+import SFT.Chemistry.NMRSpinCouplingValidation

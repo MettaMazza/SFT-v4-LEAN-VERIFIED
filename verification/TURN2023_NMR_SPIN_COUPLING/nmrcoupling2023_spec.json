@@ -1,0 +1,249 @@
+{
+  "claim_id": "SFT-CHEM-NMR-SPIN-COUPLING-007",
+  "title": "Fold NMR scalar spin-coupling relation",
+  "statement": "Two held nucleus sites, their counted path and held spin orientation force an exact positive coupling magnitude or structural absence with complete custody.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-PHYS-QUANTUM-SPIN-001",
+    "SFT-CHEM-ELECTRON-COUNT-SPIN-002",
+    "SFT-CHEM-ANALYTICAL-COMPLETE-RECORD-001",
+    "SFT-CHEM-NMR-CHEMICAL-SHIFT-006"
+  ],
+  "generation_rule": "Generate the literal product of eight registered NMR-custody decisions.",
+  "grammar_boundary": "Eight dimensions exhaust pair, spin relation, counted path, condition, exact magnitude, symmetry, custody and extension.",
+  "dimensions": [
+    {
+      "key": "pair",
+      "choices": [
+        {
+          "name": "single-peak-coupling-label",
+          "admitted": false,
+          "reason": "Coupling is a relation between two retained sites."
+        },
+        {
+          "name": "held-two-nucleus-site-pair",
+          "admitted": true,
+          "reason": "Both nucleus-site identities remain."
+        }
+      ]
+    },
+    {
+      "key": "spin",
+      "choices": [
+        {
+          "name": "unsigned-magnitude-only",
+          "admitted": false,
+          "reason": "Magnitude alone loses the held spin hand."
+        },
+        {
+          "name": "held-preserving-alternating-or-unresolved-spin-relation",
+          "admitted": true,
+          "reason": "The spin relation remains a label rather than a signed proof value."
+        }
+      ]
+    },
+    {
+      "key": "path",
+      "choices": [
+        {
+          "name": "coupling-without-bonding-path",
+          "admitted": false,
+          "reason": "A detached value cannot establish molecular connectivity."
+        },
+        {
+          "name": "positive-counted-bonding-path",
+          "admitted": true,
+          "reason": "The declared bonding path remains held."
+        }
+      ]
+    },
+    {
+      "key": "environment",
+      "choices": [
+        {
+          "name": "unconditioned-universal-coupling",
+          "admitted": false,
+          "reason": "The reported value is condition-bound."
+        },
+        {
+          "name": "held-molecule-and-condition",
+          "admitted": true,
+          "reason": "Molecular carrier and measurement condition remain."
+        }
+      ]
+    },
+    {
+      "key": "magnitude",
+      "choices": [
+        {
+          "name": "floating-or-fitted-coupling",
+          "admitted": false,
+          "reason": "A float or fitted equation cannot force the relation."
+        },
+        {
+          "name": "exact-positive-magnitude-or-EmptyOne",
+          "admitted": true,
+          "reason": "Measured magnitude is exact positive support or unresolved absence."
+        }
+      ]
+    },
+    {
+      "key": "symmetry",
+      "choices": [
+        {
+          "name": "ordered-pair-changes-value",
+          "admitted": false,
+          "reason": "Relabelling the pair cannot alter a scalar coupling."
+        },
+        {
+          "name": "site-swap-invariant-pair-relation",
+          "admitted": true,
+          "reason": "Pair exchange preserves magnitude and path."
+        }
+      ]
+    },
+    {
+      "key": "custody",
+      "choices": [
+        {
+          "name": "selected-couplings-only",
+          "admitted": false,
+          "reason": "Selection hides limits and adverse rows."
+        },
+        {
+          "name": "complete-value-error-bound-and-absence-custody",
+          "admitted": true,
+          "reason": "Every value, error, bound, absent and unresolved row remains."
+        }
+      ]
+    },
+    {
+      "key": "extension",
+      "choices": [
+        {
+          "name": "refitted-added-couplings",
+          "admitted": false,
+          "reason": "Refitting can change earlier records."
+        },
+        {
+          "name": "successor-retains-and-appends-complete-pairs",
+          "admitted": true,
+          "reason": "New pairs append without altering prior relations."
+        }
+      ]
+    }
+  ],
+  "exact_result": "held-two-nucleus-site-pair__held-preserving-alternating-or-unresolved-spin-relation__positive-counted-bonding-path__held-molecule-and-condition__exact-positive-magnitude-or-EmptyOne__site-swap-invariant-pair-relation__complete-value-error-bound-and-absence-custody__successor-retains-and-appends-complete-pairs",
+  "induction_base": "One held nucleus-site pair and path supplies the first coupling relation.",
+  "induction_step": "Every successor appends one complete pair without altering prior relations.",
+  "exclusions": [
+    "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no external value reference equation conventional model threshold or selected successful row chooses the survivor",
+    "all measured adverse absent unavailable unresolved error ambiguity bound condition unit and historical inscriptions remain"
+  ],
+  "operational_witnesses": [
+    [
+      "pair",
+      "Two distinct site pairs retained.",
+      true
+    ],
+    [
+      "spin",
+      "Spin hands retained.",
+      true
+    ],
+    [
+      "path",
+      "Positive paths retained.",
+      true
+    ],
+    [
+      "environment",
+      "Molecule and condition retained.",
+      true
+    ],
+    [
+      "magnitude",
+      "Resolved and absent magnitudes distinct.",
+      true
+    ],
+    [
+      "symmetry",
+      "Site swap preserves scalar relation.",
+      true
+    ],
+    [
+      "custody",
+      "Error and unresolved rows retained.",
+      true
+    ],
+    [
+      "extension",
+      "Complete successor appends a pair.",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-NMR-SPIN-COUPLING-007",
+  "expected_observation_label": "complete-nmr-spin-coupling-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-ANAL-007-IDENTITY",
+      "source_id": "IUPAC-NMR-NOMENCLATURE-2001",
+      "source_locator": "identity",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-007-SPIN-PAIR",
+      "source_id": "BMRB-ENTRY-16582-SCALAR-COUPLINGS",
+      "source_locator": "spin pair",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-007-BOND-PATH",
+      "source_id": "IUPAC-NMR-NOMENCLATURE-2001",
+      "source_locator": "bond path",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-007-COMPLETE-COUPLING-VECTOR",
+      "source_id": "BMRB-ENTRY-16582-SCALAR-COUPLINGS",
+      "source_locator": "complete coupling vector",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-007-VALUE-ERROR-RANGE",
+      "source_id": "IUPAC-NMR-NOMENCLATURE-2001",
+      "source_locator": "value error range",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-007-CONDITION",
+      "source_id": "BMRB-ENTRY-16582-SCALAR-COUPLINGS",
+      "source_locator": "condition",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-007-STATUS-ADVERSE-ABSENT",
+      "source_id": "IUPAC-NMR-NOMENCLATURE-2001",
+      "source_locator": "status adverse absent",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-007-COMPLETE-SOURCE",
+      "source_id": "ANAL-006-008-NMR-SOURCE-INVENTORY",
+      "source_locator": "complete source",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+  "falsification_condition": "The claim halts if its survivor is nonunique; any registered NMR value, site, reference, condition, unit, uncertainty, ambiguity, absent field, adverse orientation, page or source byte is omitted; the independent reconstruction disagrees; or any external result selects the law. Eight dimensions exhaust pair, spin relation, counted path, condition, exact magnitude, symmetry, custody and extension."
+}

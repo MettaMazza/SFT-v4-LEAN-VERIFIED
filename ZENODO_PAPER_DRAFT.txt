@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,364 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,365 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,364 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,365 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -60666,6 +60666,24 @@ Let P(r)={s_1,s_2} denote the unordered site pair. The swapped record σ(r) exch
 
 For R=[r_1,...,r_k], complete_coupling_vector requires k>0 and position(r_i)=i. Every key (P(r_i),bonding_path(r_i),spin_relation(r_i)) must be distinct, and all rows must share the same (molecular carrier,condition). Consequently exchanging the order of the sites does not create a distinct pair, whereas the original path and spin-relation fields remain part of its duplicate key. A successful operation returns the entire unchanged list R.
 
-The original witness retains pair {a,b}, path2, preserving-hand, magnitude7/2 and uncertainty1/10, followed by pair {b,c}, path3, unresolved-hand and structural absence for magnitude and uncertainty. Its successor appends {a,c}, path4, alternating-hand, magnitude1/2 and absent uncertainty at position3; the original two rows remain unchanged. All eight original witnesses are established by the native theorem. Eight core declarations have empty axiom dependencies and all440complete-record/source-swap comparisons pass. This core result precedes full coupling entry registration; the completed census count remains1,364.
+The original witness retains pair {a,b}, path2, preserving-hand, magnitude7/2 and uncertainty1/10, followed by pair {b,c}, path3, unresolved-hand and structural absence for magnitude and uncertainty. Its successor appends {a,c}, path4, alternating-hand, magnitude1/2 and absent uncertainty at position3; the original two rows remain unchanged. All eight original witnesses are established by the native theorem. Eight core declarations have empty axiom dependencies and all440complete-record/source-swap comparisons pass. The complete coupling entry, including its original grammar and validator, is verified below.
 
 Original source: sft/chemistry/nmr_spin_coupling_law_v1.py at76f1b34e9e9682989adcbb088797b4ae4ce4fcf1 (NMRScalarCouplingRecord,unordered_site_pair,complete_coupling_vector,site_swap_preserves_coupling,OPERATIONAL_WITNESSES). Native source: SFT/Chemistry/NMRSpinCoupling.lean. Evidence: verification/TURN2022_NMR_COUPLING_CORE. Timeline: TURN2022.
+
+NMR spin-coupling grammar, complete measured vector and validation
+
+The eight coupling decisions retain the pair, spin relation, bonding path, environment, magnitude, site-exchange symmetry, full custody and successor extension. Their original two-choice product has 2^8 = 256 candidates. Acceptance is the conjunction of the eight original axis decisions. The one preserving choice on each axis determines one surviving product; every different product has at least one rejected coordinate. All candidate records and elimination decisions are retained.
+
+The external coupling vector contains 643 records in ten lists. Its held-side counts satisfy 395+248=643: 395 alternating-hand and 248 preserving-hand. A retained pair is distinct when Atom_ID_1 differs from Atom_ID_2 or Comp_index_ID_1 differs from Comp_index_ID_2. Both tests use the original site inscriptions. Ten distinct coupling codes each begin with '2j' after the original casefold operation; no code or row is selected out.
+
+The complete saveframe distribution is 2JCaN_: 70, 2JHNCa: 70, 2JCOHN: 70, 2JCOCa: 70, 2JHaCO: 70, 2JHaCb: 59, 2JCbCO: 51, 2JN_Ha: 64, 2JN_Cb: 49, and 2JN_CO: 70. Its sum is 70+70+70+70+70+59+51+64+49+70=643. Reconstructing this entire counter establishes the retained list distribution, together with the separate 643-row length check.
+
+The external value range is min(v_i)=-9.55 Hz and max(v_i)=4.80 Hz. Exact decimal comparison retains each sign as an external inscription; native magnitudes remain positive fractions with held orientations. The range test is equivalent to -9.55≤v_i≤4.80 for every row, with at least one row at each endpoint. For a negative comparison, -p/q≤-r/s is checked as rq≤ps with q,s positive. This preserves exact ordering without floating arithmetic.
+
+All 643 value-error inscriptions are retained: the number of absent error fields is 0, while both lower-bound and upper-bound fields are absent on 643 rows. The source summary retains the reported error 0.50 Hz on all 643 rows. The six condition records remain complete; the solvent set is exactly {'90% H2O/10% D2O','95% H2O/5% D2O'}, and the spectrometer-frequency set is exactly {500,600,950} MHz. All 643 detail fields are absent, as originally recorded. The source's full-value/error/bound/absence/pair/condition and signed-inscription custody flags remain required.
+
+The shared NMR reconstruction retains all 1,633 family rows, not only the 643 coupling rows. It is reused unchanged with all 26 authority identities, ten captured sources, 24 PDF pages, five HTML documents and complete raw-vector and exact-inscription comparisons. The coupling-specific analysis returns the original fourteen fields. Its prediction uses the original four instructions and sixteen-field registration, and its validator retains all eight targets, omission rejection and the original twelve-field, four-message result and custody hashes.
+
+Original source: sft/chemistry/nmr_family_batch_v1.py (COUPLING_SPEC) and sft/chemistry/nmr_family_validation_v1.py (common source prefix, the COUPLING_SPEC exact_analysis branch, and _Validator.validate), at 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1. Native sources: SFT/Chemistry/NMRSpinCouplingGrammar.lean, NMRSpinCouplingEvidence.lean, NMRSpinCouplingAnalysis.lean, NMRSpinCouplingExperiment.lean, NMRSpinCouplingValidation.lean, and the reused NMRSourceLoops.lean, NMRExactTranslations.lean, NMRSourceSurface.lean, NMRChemicalShiftAnalysis.sourcePrefix. Chronological steps: TURN2022 and TURN2023. Completion evidence: verification/TURN2023_NMR_SPIN_COUPLING_COMPLETION.json.
+
+Coupling verification is complete: 118 new declarations and 31 reused shared declarations have empty axiom dependencies. The 440 core comparisons, all 256 candidate records, original and three adverse independent cases, complete fourteen-field analysis, four-instruction/sixteen-field registration and twelve-field/four-message empirical result match pinned V3.

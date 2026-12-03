@@ -1,0 +1,148 @@
+{
+  "program": {
+    "instructions": [
+      {
+        "arguments": [
+          "registered-premise"
+        ],
+        "destination": "premise",
+        "opcode": "input"
+      },
+      {
+        "arguments": [
+          "chemical-observation",
+          "complete-nmr-spin-coupling-vector"
+        ],
+        "destination": "prediction",
+        "opcode": "label"
+      },
+      {
+        "arguments": [
+          "premise",
+          "prediction"
+        ],
+        "destination": "bound-result",
+        "opcode": "pair"
+      },
+      {
+        "arguments": [
+          "prediction"
+        ],
+        "destination": "",
+        "opcode": "emit"
+      }
+    ],
+    "program_id": "SFT-EXP-CHEM-NMR-SPIN-COUPLING-007-prediction",
+    "schema": "sft-v3-fold-program/1"
+  },
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-CHEM-NMR-SPIN-COUPLING-007",
+    "comparison_implementation_inaccessible_to_prediction_execution": true,
+    "development_observation_disclosed": true,
+    "experiment_id": "SFT-EXP-CHEM-NMR-SPIN-COUPLING-007",
+    "external_target_api_absent_from_candidate_generator_and_eliminator": true,
+    "falsification_condition": "The claim halts if its survivor is nonunique; any registered NMR value, site, reference, condition, unit, uncertainty, ambiguity, absent field, adverse orientation, page or source byte is omitted; the independent reconstruction disagrees; or any external result selects the law. Eight dimensions exhaust pair, spin relation, counted path, condition, exact magnitude, symmetry, custody and extension.",
+    "frozen_relation": "held-two-nucleus-site-pair__held-preserving-alternating-or-unresolved-spin-relation__positive-counted-bonding-path__held-molecule-and-condition__exact-positive-magnitude-or-EmptyOne__site-swap-invariant-pair-relation__complete-value-error-bound-and-absence-custody__successor-retains-and-appends-complete-pairs",
+    "not_claimed_as_unknown-target_forward_prediction": true,
+    "observation_may_have_informed_question_and_candidate_relation": true,
+    "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "chemical-observation",
+            "complete-nmr-spin-coupling-vector"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-CHEM-NMR-SPIN-COUPLING-007-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "provenance": "observational_derivation",
+    "sealed_consequence_label": "complete-nmr-spin-coupling-vector",
+    "target_content_inaccessible_to_prediction_execution": true,
+    "target_references": [
+      [
+        "SFT-CHEM-ANAL-007-IDENTITY",
+        "IUPAC-NMR-NOMENCLATURE-2001",
+        "identity",
+        "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+        "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+      ],
+      [
+        "SFT-CHEM-ANAL-007-SPIN-PAIR",
+        "BMRB-ENTRY-16582-SCALAR-COUPLINGS",
+        "spin pair",
+        "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+        "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+      ],
+      [
+        "SFT-CHEM-ANAL-007-BOND-PATH",
+        "IUPAC-NMR-NOMENCLATURE-2001",
+        "bond path",
+        "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+        "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+      ],
+      [
+        "SFT-CHEM-ANAL-007-COMPLETE-COUPLING-VECTOR",
+        "BMRB-ENTRY-16582-SCALAR-COUPLINGS",
+        "complete coupling vector",
+        "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+        "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+      ],
+      [
+        "SFT-CHEM-ANAL-007-VALUE-ERROR-RANGE",
+        "IUPAC-NMR-NOMENCLATURE-2001",
+        "value error range",
+        "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+        "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+      ],
+      [
+        "SFT-CHEM-ANAL-007-CONDITION",
+        "BMRB-ENTRY-16582-SCALAR-COUPLINGS",
+        "condition",
+        "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+        "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+      ],
+      [
+        "SFT-CHEM-ANAL-007-STATUS-ADVERSE-ABSENT",
+        "IUPAC-NMR-NOMENCLATURE-2001",
+        "status adverse absent",
+        "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+        "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+      ],
+      [
+        "SFT-CHEM-ANAL-007-COMPLETE-SOURCE",
+        "ANAL-006-008-NMR-SOURCE-INVENTORY",
+        "complete source",
+        "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+        "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+      ]
+    ]
+  }
+}

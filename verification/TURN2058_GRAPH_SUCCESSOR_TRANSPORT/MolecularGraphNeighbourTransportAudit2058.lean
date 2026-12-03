@@ -1,0 +1,26 @@
+import SFT.Chemistry.MolecularGraphNeighbourTransport
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.endpointRow
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.sourceBondRow
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.endpointRowSymmetric
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.sourceBondRowUnordered
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.renameNeighbour
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.endpointRowRenaming
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.sourceBondRowRenaming
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.sourceBondRowsRenaming
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.neighbourSortPermutation
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.neighboursRenaming
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.colourNeighbour
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.colouredNeighboursRenaming
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.sourceSignature
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.signaturesAreSourceMap
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.sourceSignatureRenaming
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.signaturesRenaming
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.successorRankAtRenaming
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.positionsIndex
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.successorSourceIndex
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.successorIndexRenaming
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.initialSuccessorIndexRenaming
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.laterSuccessorIndexRenaming
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.samePartitionRenaming
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.initialStableRenaming
+#print axioms SFT.Chemistry.MolecularGraphNeighbourTransport.stableRenaming

@@ -61289,3 +61289,39 @@ Equality of O(L) and O(L′) proves r_L(s)=r_L′(s) for every signature s. Thus
 These results apply to the actual initial and successor signature comparisons and actual rankSignatures implementation, retaining the complete label, bond-order, orientation and colour distinctions.
 
 Original source: pinned sft/chemistry/computational_chemistry_laws_v1.py, _refined_cells. Native operations: SFT/Chemistry/MolecularGraphRefinement.lean. Proofs: SFT/Chemistry/MolecularGraphRefinementOrder.lean, especially sortedRowsPermutation, distinctRowsPermutation, orderedDistinctPermutation, sourceRankPermutation and rankedSignaturesPermutation. All19exported declarations in this module have empty transitive Lean axiom dependencies. Evidence: verification/TURN2057_GRAPH_REFINEMENT_RANKS. Chronological implementation and checks: TIMELINE.txt TURN2057.
+
+From primitive molecular bonds to refinement successor correspondence
+
+For a bond with endpoints a,b, order q and orientation o, the source neighbour extraction at position p is
+
+E(a,b,q,o;p) = (b,q,o) if a=p; (a,q,o) if a≠p and b=p; absent otherwise.
+
+Exchanging a and b leaves E unchanged. If both endpoint tests hold, a=b=p and the returned row is identical; otherwise exactly the corresponding endpoint branch is selected. Thus the source's preliminary endpoint sorting does not change the extraction. For an injective carrier renaming ρ,
+
+E(ρa,ρb,q,o;ρp)=map((u,q,o)↦(ρu,q,o), E(a,b,q,o;p)).
+
+The proof uses injectivity only to preserve endpoint equality tests. Induction over the actual bond list lifts this equation through the original filterMap. The original neighbour insertion sort preserves all occurrences, giving
+
+N_{ρG}(ρp) ∼ map((u,q,o)↦(ρu,q,o),N_G(p)).
+
+Order and orientation remain the original bond fields. Assume the corresponding colour assignment satisfies c′(ρu)=c(u), and complete atom labels correspond at renamed positions. Mapping each neighbour to (q,o,c(u)) then produces permuted identical row lists. Applying the proven invariance of the actual signature sort yields
+
+σ_{ρG,c′}(ρp)=σ_{G,c}(p).
+
+The carrier-domain permutation consequently permutes the complete signature list without changing any signature's exact rank. Writing r for the source sorted-distinct-signature rank assignment gives
+
+r_{Σ′}(σ_{ρG,c′}(ρp))=r_Σ(σ_{G,c}(p)).
+
+This equation is connected to actual stored successor lists. The original domain is [1,…,n], so atIndex(domain,i)=i+1 for i<n. Mapping signatures and then their ranks preserves that index. If ρ(i+1)=j+1, with i and j in their respective original carrier supports, then
+
+atIndex(successor(ρG,c′),j)=atIndex(successor(G,c),i).
+
+For the initial step, c is the complete atom-label assignment, so its correspondence follows directly from the preserved labels. The later step uses the actual prior colour list lookup, including the original default. These are proved equations of initialSuccessor and successor, not a replacement iteration.
+
+The original stopping test compares the two equivalence relations over every pair of carrier positions:
+
+P(L,R;D)=∧_{a∈D} ∧_{b∈D} [L(a,b)=R(a,b)].
+
+A permutation of D does not change either finite conjunction. Under L′(ρa,ρb)=L(a,b) and R′(ρa,ρb)=R(a,b), therefore P(L′,R′;ρD)=P(L,R;D). Instantiation with original label equality and successor rank equality proves initialStable correspondence; instantiation with previous and successor colour equality proves stable correspondence. The stopping condition remains equality of same-colour membership relations.
+
+Original source: pinned sft/chemistry/computational_chemistry_laws_v1.py, MolecularGraph.neighbours and _refined_cells. Native operations: SFT/Chemistry/MolecularGraphCarrier.lean and MolecularGraphRefinement.lean. Derivations: SFT/Chemistry/MolecularGraphNeighbourTransport.lean, including sourceBondRowRenaming, neighboursRenaming, sourceSignatureRenaming, initialSuccessorIndexRenaming, laterSuccessorIndexRenaming, initialStableRenaming and stableRenaming. All25exported declarations have empty transitive Lean axiom dependencies. Evidence: verification/TURN2058_GRAPH_SUCCESSOR_TRANSPORT. Chronological source connection: TIMELINE.txt TURN2058.

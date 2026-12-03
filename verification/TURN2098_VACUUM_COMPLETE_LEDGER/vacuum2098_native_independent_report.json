@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "validator_sha256": "bd83c026575e0e6388b12a48098cbbf93251c1e4be9d665be4219f0f33766d2c",
+  "cases": [
+    {
+      "case": "original",
+      "exit_code": 0,
+      "result": {
+        "certificate": {
+          "candidate_count": 256,
+          "candidate_order_reconstructed": true,
+          "decision_vector_reconstructed": true,
+          "dependency_packages_present": true,
+          "exact_family_check": true,
+          "unique_survivor_count": 1
+        },
+        "passed": true,
+        "recomputed_from_declared_inputs": true,
+        "validated_seal_hash": "native-vacuum2098"
+      }
+    },
+    {
+      "case": "omitted_candidate",
+      "exit_code": 1,
+      "result": {
+        "certificate": {
+          "candidate_count": 255,
+          "candidate_order_reconstructed": false,
+          "decision_vector_reconstructed": true,
+          "dependency_packages_present": true,
+          "exact_family_check": true,
+          "unique_survivor_count": 1
+        },
+        "passed": false,
+        "recomputed_from_declared_inputs": true,
+        "validated_seal_hash": "native-vacuum2098"
+      }
+    },
+    {
+      "case": "additional_survivor",
+      "exit_code": 1,
+      "result": {
+        "certificate": {
+          "candidate_count": 256,
+          "candidate_order_reconstructed": true,
+          "decision_vector_reconstructed": false,
+          "dependency_packages_present": true,
+          "exact_family_check": true,
+          "unique_survivor_count": 1
+        },
+        "passed": false,
+        "recomputed_from_declared_inputs": true,
+        "validated_seal_hash": "native-vacuum2098"
+      }
+    },
+    {
+      "case": "failed_control",
+      "exit_code": 1,
+      "result": {
+        "certificate": {
+          "candidate_count": 256,
+          "candidate_order_reconstructed": true,
+          "decision_vector_reconstructed": true,
+          "dependency_packages_present": true,
+          "exact_family_check": true,
+          "unique_survivor_count": 1
+        },
+        "passed": false,
+        "recomputed_from_declared_inputs": true,
+        "validated_seal_hash": "native-vacuum2098"
+      }
+    }
+  ]
+}

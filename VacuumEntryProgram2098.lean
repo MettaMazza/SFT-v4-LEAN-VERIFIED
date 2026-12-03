@@ -1,0 +1,21 @@
+import SFT.Physics.VacuumCompleteLedgerEntryEvidence
+open SFT.Host.Canonical SFT.Physics
+
+def main (args : List String) : IO Unit := do
+  let sourceHash := args.headD ""
+  if sourceHash.isEmpty then throw (IO.userError "Pass the pinned source manifest hash")
+  let mut decisions : List SFT.Engine.CandidateDecision := []
+  for c in VacuumCompleteLedgerEntryGrammar.candidates do
+    match VacuumCompleteLedgerEntryEvidence.decideCandidate (VacuumCompleteLedgerEntryEvidence.generatedCandidateData c) with
+    | .ok decision => decisions := decisions ++ [decision]
+    | .error e => throw (IO.userError e)
+  let unknown := match VacuumCompleteLedgerEntryEvidence.decideCandidate ⟨"unregistered","ignored","ignored"⟩ with
+    | .error e => e
+    | .ok _ => "incorrectly accepted"
+  IO.println (render (.object [
+    ("registration",VacuumCompleteLedgerEntryEvidence.registration sourceHash),
+    ("census",VacuumCompleteLedgerEntryEvidence.census),
+    ("decisions",.array (decisions.map SFT.Engine.decisionValue)),
+    ("closure",VacuumCompleteLedgerEntryEvidence.closure decisions),
+    ("controls",VacuumCompleteLedgerEntryControls.runControls sourceHash),
+    ("unknown_id",.text unknown)]))

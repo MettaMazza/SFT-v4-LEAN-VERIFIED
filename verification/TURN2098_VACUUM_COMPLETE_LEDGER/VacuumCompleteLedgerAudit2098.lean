@@ -1,0 +1,19 @@
+import SFT.Physics.VacuumCompleteLedger
+#print axioms SFT.Physics.VacuumCompleteLedger.fractionEqual
+#print axioms SFT.Physics.VacuumCompleteLedger.informationRecord
+#print axioms SFT.Physics.VacuumCompleteLedger.assemble
+#print axioms SFT.Physics.VacuumCompleteLedger.completeDriveResponseLedger
+#print axioms SFT.Physics.VacuumCompleteLedger.fractionEqualSelf
+#print axioms SFT.Physics.VacuumCompleteLedger.equalityFromCross
+#print axioms SFT.Physics.VacuumCompleteLedger.restoredCross
+#print axioms SFT.Physics.VacuumCompleteLedger.restoredEquality
+#print axioms SFT.Physics.VacuumCompleteLedger.sourceChange
+#print axioms SFT.Physics.VacuumCompleteLedger.admittedSourceChange
+#print axioms SFT.Physics.VacuumCompleteLedger.assembledCycleClosed
+#print axioms SFT.Physics.VacuumCompleteLedger.everyLawfulCycleClosed
+#print axioms SFT.Physics.VacuumCompleteLedger.completeInformation
+#print axioms SFT.Physics.VacuumCompleteLedger.appendCycle
+#print axioms SFT.Physics.VacuumCompleteLedger.retainsEarlierHistory
+#print axioms SFT.Physics.VacuumCompleteLedger.originalClosed
+#print axioms SFT.Physics.VacuumCompleteLedger.originalInformation
+#print axioms SFT.Physics.VacuumCompleteLedger.originalTransfers

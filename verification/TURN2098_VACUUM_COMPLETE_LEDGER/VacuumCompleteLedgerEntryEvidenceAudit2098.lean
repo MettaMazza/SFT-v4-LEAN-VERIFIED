@@ -1,0 +1,18 @@
+import SFT.Physics.VacuumCompleteLedgerEntryEvidence
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryEvidence.candidateRecord
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryEvidence.completenessRecord
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryEvidence.registrationData
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryEvidence.registration
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryEvidence.generatedCandidateData
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryEvidence.censusData
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryEvidence.census
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryEvidence.decisionData
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryEvidence.decision
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryEvidence.decideCandidate
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryEvidence.closureData
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryEvidence.closure
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryEvidence.lookupDependsOnlyOnIdentifier

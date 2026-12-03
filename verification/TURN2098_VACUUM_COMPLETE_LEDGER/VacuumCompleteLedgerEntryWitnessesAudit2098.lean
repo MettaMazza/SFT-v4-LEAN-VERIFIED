@@ -1,0 +1,10 @@
+import SFT.Physics.VacuumCompleteLedgerEntryWitnesses
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryWitnesses.originalLedger
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryWitnesses.closedCheck
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryWitnesses.recordsCheck
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryWitnesses.transfersCheck
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryWitnesses.witnesses
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryWitnesses.closedPassed
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryWitnesses.recordsPassed
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryWitnesses.transfersPassed
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryWitnesses.allWitnessesPass

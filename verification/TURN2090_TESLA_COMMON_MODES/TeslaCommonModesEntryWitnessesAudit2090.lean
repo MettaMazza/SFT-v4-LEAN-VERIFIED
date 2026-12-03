@@ -1,0 +1,9 @@
+import SFT.Physics.TeslaCommonModesEntryWitnesses
+#print axioms SFT.Physics.TeslaCommonModesEntryWitnesses.orientationCheck
+#print axioms SFT.Physics.TeslaCommonModesEntryWitnesses.commonWordCheck
+#print axioms SFT.Physics.TeslaCommonModesEntryWitnesses.successorCheck
+#print axioms SFT.Physics.TeslaCommonModesEntryWitnesses.witnesses
+#print axioms SFT.Physics.TeslaCommonModesEntryWitnesses.orientationPassed
+#print axioms SFT.Physics.TeslaCommonModesEntryWitnesses.commonWordPassed
+#print axioms SFT.Physics.TeslaCommonModesEntryWitnesses.successorPassed
+#print axioms SFT.Physics.TeslaCommonModesEntryWitnesses.allWitnessesPass

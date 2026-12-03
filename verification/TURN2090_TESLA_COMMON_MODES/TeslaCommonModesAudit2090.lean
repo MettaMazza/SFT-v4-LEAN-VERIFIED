@@ -1,0 +1,20 @@
+import SFT.Physics.TeslaCommonModes
+#print axioms SFT.Physics.TeslaCommonModes.orientationInventory
+#print axioms SFT.Physics.TeslaCommonModes.label
+#print axioms SFT.Physics.TeslaCommonModes.word
+#print axioms SFT.Physics.TeslaCommonModes.commonRecurrenceWord
+#print axioms SFT.Physics.TeslaCommonModes.heldWord
+#print axioms SFT.Physics.TeslaCommonModes.inventoryThree
+#print axioms SFT.Physics.TeslaCommonModes.invalidBoolean
+#print axioms SFT.Physics.TeslaCommonModes.forcedInventory
+#print axioms SFT.Physics.TeslaCommonModes.censusCorrespondence
+#print axioms SFT.Physics.TeslaCommonModes.acceptedWord
+#print axioms SFT.Physics.TeslaCommonModes.successorWord
+#print axioms SFT.Physics.TeslaCommonModes.wordLength
+#print axioms SFT.Physics.TeslaCommonModes.takeAppendOwn
+#print axioms SFT.Physics.TeslaCommonModes.retainedPrefix
+#print axioms SFT.Physics.TeslaCommonModes.orientationRetained
+#print axioms SFT.Physics.TeslaCommonModes.commonWord
+#print axioms SFT.Physics.TeslaCommonModes.heldPrefix
+#print axioms SFT.Physics.TeslaCommonModes.originalNine
+#print axioms SFT.Physics.TeslaCommonModes.originalSuccessor

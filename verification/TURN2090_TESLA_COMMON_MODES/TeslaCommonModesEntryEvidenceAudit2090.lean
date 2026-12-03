@@ -1,0 +1,18 @@
+import SFT.Physics.TeslaCommonModesEntryEvidence
+#print axioms SFT.Physics.TeslaCommonModesEntryEvidence.candidateRecord
+#print axioms SFT.Physics.TeslaCommonModesEntryEvidence.completenessRecord
+#print axioms SFT.Physics.TeslaCommonModesEntryEvidence.registrationData
+#print axioms SFT.Physics.TeslaCommonModesEntryEvidence.registration
+#print axioms SFT.Physics.TeslaCommonModesEntryEvidence.generatedCandidateData
+#print axioms SFT.Physics.TeslaCommonModesEntryEvidence.censusData
+#print axioms SFT.Physics.TeslaCommonModesEntryEvidence.census
+#print axioms SFT.Physics.TeslaCommonModesEntryEvidence.decisionData
+#print axioms SFT.Physics.TeslaCommonModesEntryEvidence.decision
+#print axioms SFT.Physics.TeslaCommonModesEntryEvidence.decideCandidate
+#print axioms SFT.Physics.TeslaCommonModesEntryEvidence.closureData
+#print axioms SFT.Physics.TeslaCommonModesEntryEvidence.closure
+#print axioms SFT.Physics.TeslaCommonModesEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Physics.TeslaCommonModesEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Physics.TeslaCommonModesEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Physics.TeslaCommonModesEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Physics.TeslaCommonModesEntryEvidence.lookupDependsOnlyOnIdentifier

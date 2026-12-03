@@ -19165,3 +19165,13 @@ import SFT.Physics.TeslaOddQuarterEntryGrammar
 import SFT.Physics.TeslaOddQuarterEntryControls
 
 import SFT.Physics.TeslaOddQuarterEntryEvidence
+
+import SFT.Physics.TeslaCommonModes
+
+import SFT.Physics.TeslaCommonModesEntryWitnesses
+
+import SFT.Physics.TeslaCommonModesEntryGrammar
+
+import SFT.Physics.TeslaCommonModesEntryControls
+
+import SFT.Physics.TeslaCommonModesEntryEvidence

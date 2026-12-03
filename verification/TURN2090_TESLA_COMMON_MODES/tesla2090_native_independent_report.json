@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "validator_sha256": "0779fe1f2a8ded5937743b4cc84606cbffbab0a91bc8e278251c1c2e8fb7e88a",
+  "cases": [
+    {
+      "case": "original",
+      "exit_code": 0,
+      "result": {
+        "certificate": {
+          "candidate_count": 256,
+          "dependency_packages_present": true,
+          "exact_family_check": true,
+          "unique_survivor_count": 1
+        },
+        "passed": true,
+        "recomputed_from_declared_inputs": true,
+        "validated_seal_hash": "native-tesla2090"
+      }
+    },
+    {
+      "case": "omitted_candidate",
+      "exit_code": 1,
+      "result": {
+        "certificate": {
+          "candidate_count": 255,
+          "dependency_packages_present": true,
+          "exact_family_check": true,
+          "unique_survivor_count": 1
+        },
+        "passed": false,
+        "recomputed_from_declared_inputs": true,
+        "validated_seal_hash": "native-tesla2090"
+      }
+    },
+    {
+      "case": "additional_survivor",
+      "exit_code": 1,
+      "result": {
+        "certificate": {
+          "candidate_count": 256,
+          "dependency_packages_present": true,
+          "exact_family_check": true,
+          "unique_survivor_count": 2
+        },
+        "passed": false,
+        "recomputed_from_declared_inputs": true,
+        "validated_seal_hash": "native-tesla2090"
+      }
+    },
+    {
+      "case": "failed_control",
+      "exit_code": 1,
+      "result": {
+        "certificate": {
+          "candidate_count": 256,
+          "dependency_packages_present": true,
+          "exact_family_check": true,
+          "unique_survivor_count": 1
+        },
+        "passed": false,
+        "recomputed_from_declared_inputs": true,
+        "validated_seal_hash": "native-tesla2090"
+      }
+    }
+  ]
+}

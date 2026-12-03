@@ -61179,3 +61179,26 @@ The shared prefix retains 44 authorities and 218 artifacts spanning 22,221,914 b
 The four-instruction prediction and sixteen-field registration preserve sealing and release order. The twelve-field empirical result/four messages retain source identity, package audit, protected-tree isolation and receipt hashes. Full comparisons cover all 256 candidates, ten summary fields, eight targets/omission, and all prediction/registration/empirical fields. All 156 audited declarations have empty axiom dependencies: 119 entry declarations and 37 reused declarations.
 
 Original source at commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1: sft/chemistry/analytical_terminal_laws_v1.py (LAW_ROWS 022 and the explicit six-component budget witness), analytical_terminal_batch_v1.py,analytical_terminal_validation_v1.py (022 branch and exact_analysis); claims/SFT-CHEM-ANALYTICAL-PERFORMANCE-BUDGET-022/execution.py,certificate.json,independent_validator.py. Native verification: SFT/Chemistry/AnalyticalPerformanceBudgetGrammar.lean,AnalyticalPerformanceBudgetEvidence.lean,AnalyticalPerformanceBudgetAnalysis.lean,AnalyticalPerformanceBudgetExperiment.lean,AnalyticalPerformanceBudgetValidation.lean, with reused ExactOperations normalization and XrayDiffractionAnalysis/JSON operations. Timeline: TURN2047–2048. Complete source/evidence mapping: verification/TURN2048_ANALYTICAL_PERFORMANCE_BUDGET_COMPLETION.json and associated directory.
+
+Canonical molecular graph encoding: refinement and source reconstruction
+
+For a held molecular graph G, let L(v) be the complete original atom label and let (o,e,w) record the order, orientation and adjacent position of each bond at v. Initially c₀(v)=L(v). The source refinement constructs
+
+sₜ₊₁(v)=(L(v), sort{(o,e,cₜ(w)) : (o,e,w)∈N_G(v)}),
+cₜ₊₁(v)=1+index(sₜ₊₁(v), sort(distinct{sₜ₊₁(u):u∈V(G)})).
+
+Two colour maps are compared through their induced equivalence classes, rather than their numerical rank names. The stopping condition is
+
+∀u,v, [cₜ(u)=cₜ(v)] ↔ [cₜ₊₁(u)=cₜ₊₁(v)].
+
+On the stopping iteration the returned partition is formed from cₜ₊₁, exactly as in the original assignment before break. The Lean step semantics preserves this assignment. If a finite execution returns partition P after n steps, its proved persistence law gives run(n+k)=finished(P) for every k. Its canonical-code binding returns the existing exact enumeration on P.
+
+For ordered cells P=(C₁,…,Cₘ), the source first computes N(P)=∏ᵢ|Cᵢ|!. If N(P) exceeds the declared enumeration resource limit, it returns the original resource-exhaustion outcome. Otherwise the admissible orders are the complete product ∏ᵢSym(Cᵢ). For each order π, the atom word retains L(π(j)), and the sorted bond word retains the relabelled endpoint pair, bond order and held orientation. The canonical result is the least complete pair of words over this product. The executable refinement uses the original unbounded stopping loop; finite observation lengths used for kernel-visible trace statements are not added scientific parameters or source acceptance limits. Executable comparisons cover 162 original cases, including multiround refinements and resource rejections. These comparisons and the trace laws are recorded separately; no universal termination theorem is inferred from a finite test suite.
+
+The independent COMP001 reconstruction reads all 12 registered PubChem JSON/SDF pairs. Write aᵢ and bᵢ for the signed integers in columns0:3 and3:6 of the fourth SDF line, and Aᵢ and Bᵢ for the JSON atom and bond identifier arrays. The source condition is
+
+I=(number_of_pairs=12) ∧ ∧ᵢ[(aᵢ=|Aᵢ|) ∧ (bᵢ=|Bᵢ|)].
+
+The original source determines record order lexically by filename. All pairs are retained, including failed comparisons. A failure sets the final registered target false; acceptance additionally requires the original ordered eight-target list and every Boolean result. The native comparison reconstructs the original eight summary fields and eight target outcomes from the complete released records, and rejects removal of a target, removal of a record, and altered SDF counts. Hash execution uses SHA256Streaming.digest with a proved equality to the original digest for every byte array.
+
+Original pinned V3 source: sft/chemistry/computational_chemistry_laws_v1.py (_refined_cells, _permutation_count, canonical_graph_code, graph_isomorphic and LAW_ROWS 001); computational_chemistry_validation_v1.py (_pubchem_records, _independent_surface 001, exact_analysis); computational_chemistry_batch_v1.py (001 specification and source identities). Native files: SFT/Chemistry/MolecularGraphCarrier.lean, MolecularGraphEnumeration.lean, MolecularGraphRefinement.lean, MolecularGraphCanonical.lean, MolecularGraphRuntime.lean and MolecularGraphAnalysis.lean. Proof and comparison evidence: verification/TURN2053_GRAPH_COMPOSITION; chronological implementation/check references: TIMELINE.txt TURN2051–2053. The added canonical trace, analysis and executable modules respectively audit 12, 18 and 4 declarations with empty axiom dependencies.

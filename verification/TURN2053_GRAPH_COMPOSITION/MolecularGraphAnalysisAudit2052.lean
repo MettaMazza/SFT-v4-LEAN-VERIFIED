@@ -1,0 +1,19 @@
+import SFT.Chemistry.MolecularGraphAnalysis
+#print axioms SFT.Chemistry.MolecularGraphAnalysis.authorities
+#print axioms SFT.Chemistry.MolecularGraphAnalysis.artifacts
+#print axioms SFT.Chemistry.MolecularGraphAnalysis.claimId
+#print axioms SFT.Chemistry.MolecularGraphAnalysis.targetIds
+#print axioms SFT.Chemistry.MolecularGraphAnalysis.sourceHash
+#print axioms SFT.Chemistry.MolecularGraphAnalysis.sourceHashPreservesOriginal
+#print axioms SFT.Chemistry.MolecularGraphAnalysis.sourcePrefix
+#print axioms SFT.Chemistry.MolecularGraphAnalysis.recordPath
+#print axioms SFT.Chemistry.MolecularGraphAnalysis.insertRecord
+#print axioms SFT.Chemistry.MolecularGraphAnalysis.sortedRecords
+#print axioms SFT.Chemistry.MolecularGraphAnalysis.integerField
+#print axioms SFT.Chemistry.MolecularGraphAnalysis.textAt
+#print axioms SFT.Chemistry.MolecularGraphAnalysis.sdfNameChars
+#print axioms SFT.Chemistry.MolecularGraphAnalysis.sdfName
+#print axioms SFT.Chemistry.MolecularGraphAnalysis.countEquals
+#print axioms SFT.Chemistry.MolecularGraphAnalysis.independentSurface
+#print axioms SFT.Chemistry.MolecularGraphAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.MolecularGraphAnalysis.exactAnalysis

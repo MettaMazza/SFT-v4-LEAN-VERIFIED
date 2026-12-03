@@ -1,0 +1,13 @@
+import SFT.Chemistry.MolecularGraphCanonical
+#print axioms SFT.Chemistry.MolecularGraphCanonical.step
+#print axioms SFT.Chemistry.MolecularGraphCanonical.runSteps
+#print axioms SFT.Chemistry.MolecularGraphCanonical.defaultEnumerationLimit
+#print axioms SFT.Chemistry.MolecularGraphCanonical.canonicalGraphCodeAt
+#print axioms SFT.Chemistry.MolecularGraphCanonical.graphIsomorphicAt
+#print axioms SFT.Chemistry.MolecularGraphCanonical.finishedStep
+#print axioms SFT.Chemistry.MolecularGraphCanonical.finishedRun
+#print axioms SFT.Chemistry.MolecularGraphCanonical.runAppend
+#print axioms SFT.Chemistry.MolecularGraphCanonical.returnedPartitionPersists
+#print axioms SFT.Chemistry.MolecularGraphCanonical.returnedCodeUsesOriginalEnumeration
+#print axioms SFT.Chemistry.MolecularGraphCanonical.initialStopRetainsSuccessor
+#print axioms SFT.Chemistry.MolecularGraphCanonical.laterStopRetainsSuccessor

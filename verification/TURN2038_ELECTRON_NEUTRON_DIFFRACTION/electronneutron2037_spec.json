@@ -1,0 +1,249 @@
+{
+  "claim_id": "SFT-CHEM-ELECTRON-NEUTRON-DIFFRACTION-017",
+  "title": "Fold electron/neutron diffraction correspondence law",
+  "statement": "Held probe identity and one held chemical structure force separately retained electron and neutron diffraction correspondences without probe conflation.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-CHEM-ANALYTICAL-COMPLETE-RECORD-001",
+    "SFT-PHYS-MATTER-SCATTERING-001",
+    "SFT-MAT-CRYST-RECIPROCAL-001",
+    "SFT-CHEM-XRAY-DIFFRACTION-STRUCTURE-016"
+  ],
+  "generation_rule": "Generate the literal product of the eight frozen ANAL-017 custody decisions.",
+  "grammar_boundary": "Eight binary dimensions exhaust the registered ANAL-017 carrier, relation, exact-support, condition, custody and extension forms; 2^8 = 256 generated candidates.",
+  "dimensions": [
+    {
+      "key": "carrier",
+      "choices": [
+        {
+          "name": "diffraction-without-material",
+          "admitted": false,
+          "reason": "A pattern alone loses material identity."
+        },
+        {
+          "name": "held-material-phase-and-composition",
+          "admitted": true,
+          "reason": "Material identity remains."
+        }
+      ]
+    },
+    {
+      "key": "probe",
+      "choices": [
+        {
+          "name": "probe-agnostic-pattern",
+          "admitted": false,
+          "reason": "Electron and neutron interactions cannot be conflated."
+        },
+        {
+          "name": "held-electron-or-neutron-probe",
+          "admitted": true,
+          "reason": "Probe identity remains."
+        }
+      ]
+    },
+    {
+      "key": "handoff",
+      "choices": [
+        {
+          "name": "chemistry-invents-probe-law",
+          "admitted": false,
+          "reason": "Probe scattering belongs to Physics."
+        },
+        {
+          "name": "explicit-physics-scattering-handoff",
+          "admitted": true,
+          "reason": "Physics dependency remains."
+        }
+      ]
+    },
+    {
+      "key": "support",
+      "choices": [
+        {
+          "name": "peaks-without-reciprocal-state",
+          "admitted": false,
+          "reason": "Peaks alone lose structural support."
+        },
+        {
+          "name": "held-reciprocal-and-site-support",
+          "admitted": true,
+          "reason": "Reciprocal and site support remain."
+        }
+      ]
+    },
+    {
+      "key": "coordinate",
+      "choices": [
+        {
+          "name": "floating-diffraction-coordinate",
+          "admitted": false,
+          "reason": "A float is not native exact support."
+        },
+        {
+          "name": "exact-positive-diffraction-coordinate-or-EmptyOne",
+          "admitted": true,
+          "reason": "Coordinate is exact or absent."
+        }
+      ]
+    },
+    {
+      "key": "correspondence",
+      "choices": [
+        {
+          "name": "same-response-for-both-probes",
+          "admitted": false,
+          "reason": "Different probes retain different response relations."
+        },
+        {
+          "name": "probe-specific-structure-response-correspondence",
+          "admitted": true,
+          "reason": "Probe-specific correspondence remains."
+        }
+      ]
+    },
+    {
+      "key": "custody",
+      "choices": [
+        {
+          "name": "selected-agreeing-reflections",
+          "admitted": false,
+          "reason": "Agreement selection erases adverse rows."
+        },
+        {
+          "name": "complete-probe-reflection-error-custody",
+          "admitted": true,
+          "reason": "Every row remains."
+        }
+      ]
+    },
+    {
+      "key": "extension",
+      "choices": [
+        {
+          "name": "refitted-mixed-probe-pattern",
+          "admitted": false,
+          "reason": "Refitting can change prior evidence."
+        },
+        {
+          "name": "successor-appends-probe-records-without-conflation",
+          "admitted": true,
+          "reason": "Probe records append separately."
+        }
+      ]
+    }
+  ],
+  "exact_result": "held-material-phase-and-composition__held-electron-or-neutron-probe__explicit-physics-scattering-handoff__held-reciprocal-and-site-support__exact-positive-diffraction-coordinate-or-EmptyOne__probe-specific-structure-response-correspondence__complete-probe-reflection-error-custody__successor-appends-probe-records-without-conflation",
+  "induction_base": "One complete held ANAL-017 record supplies the first lawful exact support or structural EmptyOne case.",
+  "induction_step": "Every successor appends a complete held record without changing any earlier carrier, condition, comparison, adverse result or uncertainty custody.",
+  "exclusions": [
+    "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no external value equation model fit sign zero outcome prominent row or favorable subset selects the survivor",
+    "all favorable adverse absent unavailable unresolved predicted fitted uncertain superseded and transport rows remain"
+  ],
+  "operational_witnesses": [
+    [
+      "carrier",
+      "Material identity remains.",
+      true
+    ],
+    [
+      "probe",
+      "Probe identity remains.",
+      true
+    ],
+    [
+      "handoff",
+      "Physics dependency remains.",
+      true
+    ],
+    [
+      "support",
+      "Reciprocal and site support remain.",
+      true
+    ],
+    [
+      "coordinate",
+      "Coordinate is exact or absent.",
+      true
+    ],
+    [
+      "correspondence",
+      "Probe-specific correspondence remains.",
+      true
+    ],
+    [
+      "custody",
+      "Every row remains.",
+      true
+    ],
+    [
+      "extension",
+      "Probe records append separately.",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-ELECTRON-NEUTRON-DIFFRACTION-017",
+  "expected_observation_label": "complete-anal-017-postseal-source-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-ANAL-017-MATERIAL-PROBE-IDENTITY",
+      "source_id": "NIST-ELECTRON-DIFFRACTION-DATABASE-REPORT",
+      "source_locator": "sft chem anal 017 material probe identity",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-017-PHYSICS-SCATTERING-HANDOFF",
+      "source_id": "NIST-NEUTRON-SCATTERING-LENGTHS",
+      "source_locator": "sft chem anal 017 physics scattering handoff",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-017-COMPLETE-ELECTRON-VECTOR",
+      "source_id": "NIST-SRM-676A-DIFFRACTION-STANDARD",
+      "source_locator": "sft chem anal 017 complete electron vector",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-017-COMPLETE-NEUTRON-VECTOR",
+      "source_id": "NIST-ELECTRON-DIFFRACTION-DATABASE-REPORT",
+      "source_locator": "sft chem anal 017 complete neutron vector",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-017-PROBE-SPECIFIC-CORRESPONDENCE",
+      "source_id": "NIST-NEUTRON-SCATTERING-LENGTHS",
+      "source_locator": "sft chem anal 017 probe specific correspondence",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-017-UNCERTAINTY-CONDITION",
+      "source_id": "NIST-SRM-676A-DIFFRACTION-STANDARD",
+      "source_locator": "sft chem anal 017 uncertainty condition",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-017-STATUS-ADVERSE-ABSENT",
+      "source_id": "NIST-ELECTRON-DIFFRACTION-DATABASE-REPORT",
+      "source_locator": "sft chem anal 017 status adverse absent",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-017-COMPLETE-SOURCE",
+      "source_id": "NIST-NEUTRON-SCATTERING-LENGTHS",
+      "source_locator": "sft chem anal 017 complete source",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+  "falsification_condition": "ANAL-017 halts if its survivor is nonunique; any registered source, target, value, line, page, condition, unit, uncertainty, favorable, adverse, absent, unavailable, unresolved, fitted, superseded or transport row is omitted; the implementation-distinct reconstruction disagrees; any dependency is missing; or external evidence selects the native law."
+}

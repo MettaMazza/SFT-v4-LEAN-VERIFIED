@@ -1,0 +1,16 @@
+import SFT.Chemistry.ElectronNeutronDiffractionExperiment
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionExperiment.claimId
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionExperiment.experimentId
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionExperiment.expectedLabel
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionExperiment.falsification
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionExperiment.sourceIds
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionExperiment.targetIds
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionExperiment.snapshotHashes
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionExperiment.predictionDocument
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionExperiment.registration
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionExperiment.programFields
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionExperiment.labelValue
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionExperiment.envelope
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionExperiment.dimensions
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionExperiment.distinct
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionExperiment.validateSpec

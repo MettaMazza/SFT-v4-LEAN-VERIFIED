@@ -1,0 +1,10 @@
+from pathlib import Path
+w=Path('work')
+s=(w/'register_rotationalline2036.py').read_text().replace('RotationalSpectrumLine','ElectronNeutronDiffraction').replace('rotationalline2035','electronneutron2037').replace('rotationalline2036','electronneutron2038').replace('TURN2036','TURN2038').replace('ROTATIONAL_SPECTRUM_LINE','ELECTRON_NEUTRON_DIFFRACTION').replace('SFT-CHEM-ROTATIONAL-SPECTRUM-LINE-015','SFT-CHEM-ELECTRON-NEUTRON-DIFFRACTION-017').replace('== 1371','== 1372').replace("==10","==9").replace("[015]","[017]").replace('instantiated at015','instantiated at017')
+s=s.replace("assert json.loads((w/'electronneutron2038_analysis_report.json').read_text())['rotational_records']==91","assert json.loads((w/'electronneutron2038_analysis_report.json').read_text())['html_nodes']==3476")
+a=s.index("scopes['NMRSourceLoops']");b=s.index('oldNames=',a);s=s[:a]+s[b:]
+s=s.replace('Original91-row rotational catalogue,80-character padding,exactfixed-width fields,normalizedtag/signed-tag sets,eighttargets,exactfailure/omission andten summaryfields.','Original full HTML tag/parent tree and nearest-table row ownership, two PDF page-count checks, eight targets, exact failure/omission and ten summary fields.')
+s=s.replace('Reuse Unicode digit/upper rules, universal newline normalization and original NPOINTS/type/end/data guards; no mass-specific surface used.','Retained imported family analysis dependency; no mass-specific independent surface used.')
+s=s.replace('440core / 91rotationalrows / 218artifacts / nine-field analysis','440 core cases / 3476 HTML tags / 5 tables / 385 direct rows / 6 and 7 PDF pages / 218 artifacts / ten-field analysis').replace('Verified nine source hashes (six new entry modules, three reused modules)','Verified nine source hashes (five new entry modules, four reused modules)')
+s=s.replace("'electronneutron2037_program_output.json']","'electronneutron2037_program_output.json','electronneutron2037_source_views_report.json']")
+(w/'register_electronneutron2038.py').write_text(s)

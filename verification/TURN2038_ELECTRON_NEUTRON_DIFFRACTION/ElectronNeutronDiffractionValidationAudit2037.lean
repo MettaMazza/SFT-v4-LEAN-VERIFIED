@@ -1,0 +1,9 @@
+import SFT.Chemistry.ElectronNeutronDiffractionValidation
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionValidation.inputValues
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionValidation.sealPrediction
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionValidation.certificate
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionValidation.isolation
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionValidation.custodyCertificate
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionValidation.predictionLabel
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionValidation.validateResolved
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionValidation.validate

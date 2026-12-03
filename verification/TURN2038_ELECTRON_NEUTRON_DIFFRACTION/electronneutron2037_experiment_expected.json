@@ -1,0 +1,148 @@
+{
+  "program": {
+    "instructions": [
+      {
+        "arguments": [
+          "registered-premise"
+        ],
+        "destination": "premise",
+        "opcode": "input"
+      },
+      {
+        "arguments": [
+          "chemical-observation",
+          "complete-anal-017-postseal-source-vector"
+        ],
+        "destination": "prediction",
+        "opcode": "label"
+      },
+      {
+        "arguments": [
+          "premise",
+          "prediction"
+        ],
+        "destination": "bound-result",
+        "opcode": "pair"
+      },
+      {
+        "arguments": [
+          "prediction"
+        ],
+        "destination": "",
+        "opcode": "emit"
+      }
+    ],
+    "program_id": "SFT-EXP-CHEM-ELECTRON-NEUTRON-DIFFRACTION-017-prediction",
+    "schema": "sft-v3-fold-program/1"
+  },
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-CHEM-ELECTRON-NEUTRON-DIFFRACTION-017",
+    "comparison_implementation_inaccessible_to_prediction_execution": true,
+    "development_observation_disclosed": true,
+    "experiment_id": "SFT-EXP-CHEM-ELECTRON-NEUTRON-DIFFRACTION-017",
+    "external_target_api_absent_from_candidate_generator_and_eliminator": true,
+    "falsification_condition": "ANAL-017 halts if its survivor is nonunique; any registered source, target, value, line, page, condition, unit, uncertainty, favorable, adverse, absent, unavailable, unresolved, fitted, superseded or transport row is omitted; the implementation-distinct reconstruction disagrees; any dependency is missing; or external evidence selects the native law.",
+    "frozen_relation": "held-material-phase-and-composition__held-electron-or-neutron-probe__explicit-physics-scattering-handoff__held-reciprocal-and-site-support__exact-positive-diffraction-coordinate-or-EmptyOne__probe-specific-structure-response-correspondence__complete-probe-reflection-error-custody__successor-appends-probe-records-without-conflation",
+    "not_claimed_as_unknown-target_forward_prediction": true,
+    "observation_may_have_informed_question_and_candidate_relation": true,
+    "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "chemical-observation",
+            "complete-anal-017-postseal-source-vector"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-CHEM-ELECTRON-NEUTRON-DIFFRACTION-017-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "provenance": "observational_derivation",
+    "sealed_consequence_label": "complete-anal-017-postseal-source-vector",
+    "target_content_inaccessible_to_prediction_execution": true,
+    "target_references": [
+      [
+        "SFT-CHEM-ANAL-017-MATERIAL-PROBE-IDENTITY",
+        "NIST-ELECTRON-DIFFRACTION-DATABASE-REPORT",
+        "sft chem anal 017 material probe identity",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-017-PHYSICS-SCATTERING-HANDOFF",
+        "NIST-NEUTRON-SCATTERING-LENGTHS",
+        "sft chem anal 017 physics scattering handoff",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-017-COMPLETE-ELECTRON-VECTOR",
+        "NIST-SRM-676A-DIFFRACTION-STANDARD",
+        "sft chem anal 017 complete electron vector",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-017-COMPLETE-NEUTRON-VECTOR",
+        "NIST-ELECTRON-DIFFRACTION-DATABASE-REPORT",
+        "sft chem anal 017 complete neutron vector",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-017-PROBE-SPECIFIC-CORRESPONDENCE",
+        "NIST-NEUTRON-SCATTERING-LENGTHS",
+        "sft chem anal 017 probe specific correspondence",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-017-UNCERTAINTY-CONDITION",
+        "NIST-SRM-676A-DIFFRACTION-STANDARD",
+        "sft chem anal 017 uncertainty condition",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-017-STATUS-ADVERSE-ABSENT",
+        "NIST-ELECTRON-DIFFRACTION-DATABASE-REPORT",
+        "sft chem anal 017 status adverse absent",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-017-COMPLETE-SOURCE",
+        "NIST-NEUTRON-SCATTERING-LENGTHS",
+        "sft chem anal 017 complete source",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ]
+    ]
+  }
+}

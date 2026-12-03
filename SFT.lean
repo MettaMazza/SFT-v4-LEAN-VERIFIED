@@ -18723,3 +18723,13 @@ import SFT.Chemistry.RotationalSpectrumLineAnalysis
 import SFT.Chemistry.RotationalSpectrumLineExperiment
 
 import SFT.Chemistry.RotationalSpectrumLineValidation
+
+import SFT.Chemistry.ElectronNeutronDiffractionGrammar
+
+import SFT.Chemistry.ElectronNeutronDiffractionEvidence
+
+import SFT.Chemistry.ElectronNeutronDiffractionAnalysis
+
+import SFT.Chemistry.ElectronNeutronDiffractionExperiment
+
+import SFT.Chemistry.ElectronNeutronDiffractionValidation

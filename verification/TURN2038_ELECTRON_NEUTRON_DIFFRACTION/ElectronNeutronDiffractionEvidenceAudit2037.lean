@@ -1,0 +1,24 @@
+import SFT.Chemistry.ElectronNeutronDiffractionEvidence
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.witnessPassed
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.witnesses
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.claimId
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.dependencies
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.candidateRecord
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.completenessRecord
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.registrationData
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.registration
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.censusData
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.census
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.decisionData
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.decideCandidate
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.closureValue
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.exclusions
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.closureData
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.closure
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.control
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.runControls
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.decisionSurvival
+#print axioms SFT.Chemistry.ElectronNeutronDiffractionEvidence.originalEightWitnesses

@@ -1,0 +1,18 @@
+import SFT.Physics.TeslaResonantTransferEntryEvidence
+#print axioms SFT.Physics.TeslaResonantTransferEntryEvidence.candidateRecord
+#print axioms SFT.Physics.TeslaResonantTransferEntryEvidence.completenessRecord
+#print axioms SFT.Physics.TeslaResonantTransferEntryEvidence.registrationData
+#print axioms SFT.Physics.TeslaResonantTransferEntryEvidence.registration
+#print axioms SFT.Physics.TeslaResonantTransferEntryEvidence.generatedCandidateData
+#print axioms SFT.Physics.TeslaResonantTransferEntryEvidence.censusData
+#print axioms SFT.Physics.TeslaResonantTransferEntryEvidence.census
+#print axioms SFT.Physics.TeslaResonantTransferEntryEvidence.decisionData
+#print axioms SFT.Physics.TeslaResonantTransferEntryEvidence.decision
+#print axioms SFT.Physics.TeslaResonantTransferEntryEvidence.decideCandidate
+#print axioms SFT.Physics.TeslaResonantTransferEntryEvidence.closureData
+#print axioms SFT.Physics.TeslaResonantTransferEntryEvidence.closure
+#print axioms SFT.Physics.TeslaResonantTransferEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Physics.TeslaResonantTransferEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Physics.TeslaResonantTransferEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Physics.TeslaResonantTransferEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Physics.TeslaResonantTransferEntryEvidence.lookupDependsOnlyOnIdentifier

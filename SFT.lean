@@ -19175,3 +19175,13 @@ import SFT.Physics.TeslaCommonModesEntryGrammar
 import SFT.Physics.TeslaCommonModesEntryControls
 
 import SFT.Physics.TeslaCommonModesEntryEvidence
+
+import SFT.Physics.TeslaResonantTransfer
+
+import SFT.Physics.TeslaResonantTransferEntryWitnesses
+
+import SFT.Physics.TeslaResonantTransferEntryGrammar
+
+import SFT.Physics.TeslaResonantTransferEntryControls
+
+import SFT.Physics.TeslaResonantTransferEntryEvidence

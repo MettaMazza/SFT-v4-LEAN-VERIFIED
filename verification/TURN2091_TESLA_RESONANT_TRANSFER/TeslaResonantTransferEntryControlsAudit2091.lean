@@ -1,0 +1,15 @@
+import SFT.Physics.TeslaResonantTransferEntryControls
+#print axioms SFT.Physics.TeslaResonantTransferEntryControls.exclusions
+#print axioms SFT.Physics.TeslaResonantTransferEntryControls.closureValue
+#print axioms SFT.Physics.TeslaResonantTransferEntryControls.falseCandidate
+#print axioms SFT.Physics.TeslaResonantTransferEntryControls.survivorIds
+#print axioms SFT.Physics.TeslaResonantTransferEntryControls.record
+#print axioms SFT.Physics.TeslaResonantTransferEntryControls.falsePremise
+#print axioms SFT.Physics.TeslaResonantTransferEntryControls.tamperedSource
+#print axioms SFT.Physics.TeslaResonantTransferEntryControls.tamperedArtifact
+#print axioms SFT.Physics.TeslaResonantTransferEntryControls.boundary
+#print axioms SFT.Physics.TeslaResonantTransferEntryControls.falsePremisePassed
+#print axioms SFT.Physics.TeslaResonantTransferEntryControls.boundaryPassed
+#print axioms SFT.Physics.TeslaResonantTransferEntryControls.controlRecords
+#print axioms SFT.Physics.TeslaResonantTransferEntryControls.resultData
+#print axioms SFT.Physics.TeslaResonantTransferEntryControls.runControls

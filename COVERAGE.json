@@ -122998,7 +122998,16 @@
         "audit": "verification/TURN2088_TESLA_BOUNDED_CAVITY/tesla2088_full_audit_report.json",
         "empty_axiom_declarations": 117,
         "entry_complete": true,
-        "original_independent_validation_passed": true
+        "original_independent_validation_passed": true,
+        "final_execution_binding": {
+          "claim_id": "SFT-PHYS-TESLA-BOUNDED-CAVITY-078",
+          "turn": 2088,
+          "execution_file": "claims/SFT-PHYS-TESLA-BOUNDED-CAVITY-078/execution_v2.py",
+          "manifest_hash": "sha256:c4a088faa9008e93789374b362bb984dcc961cbf08f2b10adf2c5bf6335830f4",
+          "status": "PASS",
+          "original_native_modules_reused": true,
+          "evidence": "verification/TURN2091_TESLA_FINAL_EXECUTIONS/tesla2091_predecessor_final_bindings.json"
+        }
       }
     },
     {
@@ -123066,7 +123075,16 @@
         "audit": "verification/TURN2089_TESLA_ODD_QUARTER/tesla2089_full_audit_report.json",
         "empty_axiom_declarations": 118,
         "entry_complete": true,
-        "original_independent_validation_passed": true
+        "original_independent_validation_passed": true,
+        "final_execution_binding": {
+          "claim_id": "SFT-PHYS-TESLA-ODD-QUARTER-WAVE-079",
+          "turn": 2089,
+          "execution_file": "claims/SFT-PHYS-TESLA-ODD-QUARTER-WAVE-079/execution_v2.py",
+          "manifest_hash": "sha256:7b46f7adc3ce1bde616212a65ad974e39e3fb664a20a677b61e2b1a0327e4742",
+          "status": "PASS",
+          "original_native_modules_reused": true,
+          "evidence": "verification/TURN2091_TESLA_FINAL_EXECUTIONS/tesla2091_predecessor_final_bindings.json"
+        }
       }
     },
     {
@@ -123136,7 +123154,16 @@
         "audit": "verification/TURN2090_TESLA_COMMON_MODES/tesla2090_full_audit_report.json",
         "empty_axiom_declarations": 117,
         "entry_complete": true,
-        "original_independent_validation_passed": true
+        "original_independent_validation_passed": true,
+        "final_execution_binding": {
+          "claim_id": "SFT-PHYS-TESLA-LONGITUDINAL-TRANSVERSE-080",
+          "turn": 2090,
+          "execution_file": "claims/SFT-PHYS-TESLA-LONGITUDINAL-TRANSVERSE-080/execution_v2.py",
+          "manifest_hash": "sha256:deb47244f752db79b13e3509aa2e7cb99a057e9395eb8e97217233f093df21ba",
+          "status": "PASS",
+          "original_native_modules_reused": true,
+          "evidence": "verification/TURN2091_TESLA_FINAL_EXECUTIONS/tesla2091_predecessor_final_bindings.json"
+        }
       }
     },
     {
@@ -123149,9 +123176,15 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-PHYS-TESLA-RESONANT-TRANSFER-081-33dbb3b402878cfd.json",
       "statement": "A phase-matched drive on a finite connected resonant path reaches every path cell and transfers support while retaining cavity, delivered and loss carriers in one exact conserved ledger.",
       "title": "Exact resonant connected-path transfer and complete energy ledger",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Physics/TeslaResonantTransfer.lean",
+        "SFT/Physics/TeslaResonantTransferEntryWitnesses.lean",
+        "SFT/Physics/TeslaResonantTransferEntryGrammar.lean",
+        "SFT/Physics/TeslaResonantTransferEntryControls.lean",
+        "SFT/Physics/TeslaResonantTransferEntryEvidence.lean"
+      ],
+      "artifact_runtime_parity": "PASS669 exact operation outputs; complete256native programme and alloriginal hashes; originalgeneratedindependentvalidator andthreeadverses;15pinnedmanifestartifacts.",
       "registration_sha256": "8c8f309a18e540b10e774e5a932d8c9636a52daf3dbaa9d519bc071a5a15cea9",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -123191,6 +123224,16 @@
         "statement": "For every positive finite connected resonant path, phase-matched driving reaches every cell within the path count and may deliver positive support to a held receiver. At every act, exact input equals the complete positive cavity-retained, delivered and loss carriers. The law forces transfer possibility and accounting, not a universal apparatus efficiency or an Earth-specific delivered power.",
         "status": "independently_replicated",
         "title": "Exact resonant connected-path transfer and complete energy ledger"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2091_TESLA_RESONANT_TRANSFER_COMPLETION.json",
+      "source_translation": "Complete source-bound Tesla081formal translation;126 own audited empty-axiom declarations; existing path enumeration, resonance and exact positive-sum proofs reused.",
+      "verified_scope": "Exact positive fraction guards including nonfraction/zero/counter rejection; all five ledger fields with positive cavity, delivered and loss retained. Exact normalized two-stage sum, input reconstruction and positivity. Complete connected positive path enumeration, cardinality, no duplicates and successor retention. Existing phase-matched common return and transfer extension proofs reused. Original three witnesses, complete 256 native StructuralPhysicsProgram outputs and hashes, final execution_v3 source specification and original dedicated independent validator with three adverse cases. All 15 source/dependency artifacts pinned unchanged.",
+      "component_verification": {
+        "audit": "verification/TURN2091_TESLA_RESONANT_TRANSFER/tesla2091_full_audit_report.json",
+        "empty_axiom_declarations": 126,
+        "entry_complete": true,
+        "original_independent_validation_passed": true
       }
     },
     {
@@ -207611,13 +207654,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-03T18:57:33.181397+00:00",
+  "updated_at": "2026-12-03T19:07:05.047809+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1374,
-    "fully_reconstructed_claims": 1407,
-    "axiom_free_exported_results": 79616,
-    "axiom_free_audited_definitions_and_theorems": 192212
+    "pending": 1373,
+    "fully_reconstructed_claims": 1408,
+    "axiom_free_exported_results": 79685,
+    "axiom_free_audited_definitions_and_theorems": 192338
   }
 }

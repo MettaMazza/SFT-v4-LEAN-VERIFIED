@@ -1,0 +1,9 @@
+import SFT.Physics.TeslaResonantTransferEntryWitnesses
+#print axioms SFT.Physics.TeslaResonantTransferEntryWitnesses.reachCheck
+#print axioms SFT.Physics.TeslaResonantTransferEntryWitnesses.ledgerACheck
+#print axioms SFT.Physics.TeslaResonantTransferEntryWitnesses.ledgerBCheck
+#print axioms SFT.Physics.TeslaResonantTransferEntryWitnesses.witnesses
+#print axioms SFT.Physics.TeslaResonantTransferEntryWitnesses.reachPassed
+#print axioms SFT.Physics.TeslaResonantTransferEntryWitnesses.ledgerAPassed
+#print axioms SFT.Physics.TeslaResonantTransferEntryWitnesses.ledgerBPassed
+#print axioms SFT.Physics.TeslaResonantTransferEntryWitnesses.allWitnessesPass

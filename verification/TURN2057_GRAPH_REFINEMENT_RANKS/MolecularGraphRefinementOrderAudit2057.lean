@@ -1,0 +1,20 @@
+import SFT.Chemistry.MolecularGraphRefinementOrder
+#print axioms SFT.Chemistry.MolecularGraphRefinementOrder.stringFirst
+#print axioms SFT.Chemistry.MolecularGraphRefinementOrder.neighbourhoodOrder
+#print axioms SFT.Chemistry.MolecularGraphRefinementOrder.rowsAgreement
+#print axioms SFT.Chemistry.MolecularGraphRefinementOrder.rowsOrder
+#print axioms SFT.Chemistry.MolecularGraphRefinementOrder.signatureOrder
+#print axioms SFT.Chemistry.MolecularGraphRefinementOrder.initialSignatureOrder
+#print axioms SFT.Chemistry.MolecularGraphRefinementOrder.successorSignatureOrder
+#print axioms SFT.Chemistry.MolecularGraphRefinementOrder.insertionsCommute
+#print axioms SFT.Chemistry.MolecularGraphRefinementOrder.sortedRowsPermutation
+#print axioms SFT.Chemistry.MolecularGraphRefinementOrder.anyPermutation
+#print axioms SFT.Chemistry.MolecularGraphRefinementOrder.distinctRowsPermutation
+#print axioms SFT.Chemistry.MolecularGraphRefinementOrder.orderedDistinctPermutation
+#print axioms SFT.Chemistry.MolecularGraphRefinementOrder.sourceRank
+#print axioms SFT.Chemistry.MolecularGraphRefinementOrder.sourceRankPermutation
+#print axioms SFT.Chemistry.MolecularGraphRefinementOrder.rankSignaturesIsSourceMap
+#print axioms SFT.Chemistry.MolecularGraphRefinementOrder.rankSignaturesPermutation
+#print axioms SFT.Chemistry.MolecularGraphRefinementOrder.rankedSignaturesPermutation
+#print axioms SFT.Chemistry.MolecularGraphRefinementOrder.initialRanksPermutation
+#print axioms SFT.Chemistry.MolecularGraphRefinementOrder.successorRanksPermutation

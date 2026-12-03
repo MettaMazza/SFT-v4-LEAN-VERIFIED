@@ -61261,3 +61261,31 @@ enumerateCode(ρG,map(map(ρ),C),L)=enumerateCode(G,C,L).
 The same equality holds when the transformed cells are presented in any per-cell permutation of map(map(ρ),C), by the proved minimum-order independence. These renaming theorems express correspondence through primitive atom and bond fields and explicit cell occurrence relations; they do not assume equality of the canonical outputs as a premise. The original enumeration limit L is preserved.
 
 Original source: pinned sft/chemistry/computational_chemistry_laws_v1.py (_refined_cells, _permutation_count, canonical_graph_code and the position permutation in classical_quantum_correspondence). Native proof files: SFT/Chemistry/MolecularGraphExhaustion.lean, MolecularGraphWordOrder.lean, MolecularGraphMinimum.lean and MolecularGraphRelabelling.lean; original operations remain in MolecularGraphEnumeration.lean and MolecularGraphCarrier.lean. All 64 exported declarations in these four proof modules have empty transitive Lean axiom dependencies. Evidence: verification/TURN2056_GRAPH_WORD_INVARIANCE. Chronological source correspondence: TIMELINE.txt TURN2056.
+
+Refinement signature order and exact positive-rank assignment
+
+The original molecular refinement assigns each position v the signature
+
+σ_c(v)=(label(v), sort[(order(v,u), orientation(v,u), c(u)):u adjacent to v]).
+
+The first iteration uses the complete atom-label word as c(u); subsequent iterations use the assigned natural-number rank. Comparison first uses the atom-label word, then the lexicographic neighbour rows. Each neighbour row compares bond order, orientation and colour in that order. The Lean proof establishes reflexivity, totality, transitivity and antisymmetry of these actual comparisons for both iterations.
+
+Let I(x,L) denote the original insertRow operation and S(L) its recursive sortedRows operation. A case analysis on the comparisons with the first list element, using transitivity and antisymmetry, proves
+
+I(a,I(b,L))=I(b,I(a,L)).
+
+Induction over adjacent swaps therefore gives L∼L′ ⇒ S(L)=S(L′). The source duplicate-removal operation D drops its head when an equal signature occurs later; otherwise it retains that head. Equality is tested by both comparison directions. Antisymmetry identifies this test with signature equality. Its tail-existence predicate is invariant under list permutation, and the same adjacent-swap induction gives D(L)∼D(L′). Hence the original ordered unique signature list satisfies
+
+O(L)=S(D(L)),    L∼L′ ⇒ O(L)=O(L′).
+
+The original positive rank is the first matching zip-index plus one, with its original zero default retained:
+
+r_L(s)=getD₀(map(i↦i+1, findFirst[(s=O(L)_i)] )).
+
+Equality of O(L) and O(L′) proves r_L(s)=r_L′(s) for every signature s. Thus input presentation does not merely preserve the multiset of ranks: each signature retains its own exact rank. In particular,
+
+[(s,r_L(s)):s∈L] ∼ [(s,r_L′(s)):s∈L′].
+
+These results apply to the actual initial and successor signature comparisons and actual rankSignatures implementation, retaining the complete label, bond-order, orientation and colour distinctions.
+
+Original source: pinned sft/chemistry/computational_chemistry_laws_v1.py, _refined_cells. Native operations: SFT/Chemistry/MolecularGraphRefinement.lean. Proofs: SFT/Chemistry/MolecularGraphRefinementOrder.lean, especially sortedRowsPermutation, distinctRowsPermutation, orderedDistinctPermutation, sourceRankPermutation and rankedSignaturesPermutation. All19exported declarations in this module have empty transitive Lean axiom dependencies. Evidence: verification/TURN2057_GRAPH_REFINEMENT_RANKS. Chronological implementation and checks: TIMELINE.txt TURN2057.

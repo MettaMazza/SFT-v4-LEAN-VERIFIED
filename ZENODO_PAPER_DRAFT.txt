@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,381 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,382 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,381 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,382 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -61489,3 +61489,43 @@ The complete native witness lists agree with the pinned original operation in 2,
 Chemical Substructure Relation is complete. The cumulative count is 1,381 of 2,781 source entries. All 136 own audited declarations have empty transitive Lean axiom dependencies; the existing molecular carrier and exact order proofs are reused.
 
 Original source: commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/computational_chemistry_laws_v1.py:159–181 (subgraph_embeddings), LAW_ROWS003; computational_chemistry_batch_v1.py:SPECS_BY_NUMBER003; computational_chemistry_validation_v1.py:_independent_surface003, exact_analysis and ComputationalChemistryValidator.validate. Native implementation and proofs: SFT/Chemistry/ChemicalSubstructure.lean, ChemicalSubstructureExhaustion.lean (imageProductExact is in ChemicalSubstructure; completeEmbeddingCensus, candidateRetainsCompleteAtomLabel, distinctImagesInjective and everyQueryBondPreserved are in ChemicalSubstructureExhaustion), ChemicalSubstructureGrammar.lean, ChemicalSubstructureEvidence.lean, ChemicalSubstructureAnalysis.lean, ChemicalSubstructureExperiment.lean and ChemicalSubstructureValidation.lean. Evidence: verification/TURN2064_CHEMICAL_SUBSTRUCTURE_COMPLETION.json and verification/TURN2064_CHEMICAL_SUBSTRUCTURE. Chronology: TIMELINE.txt TURN2064.
+
+Constitutional-isomer enumeration: exact finite census and canonical classes
+
+For the original held elemental support E=(e₁,…,e_n), the positive positions are I={1,…,n}. The source constructs every unordered endpoint pair in its original combination order,
+
+A=[(i,j):1≤i<j≤n],   m=|A|,
+
+then visits precisely the nonzero masks k satisfying 1≤k<2^m. The proved maskCensusExact equivalence establishes both membership directions for this actual range. For edge index i beginning at zero, the selected-edge condition is the exact binary digit
+
+b_i(k)=⌊k/2^i⌋ mod 2,
+S_k=[A_i:b_i(k)=1].
+
+The source retains only |S_k|=n−1. For every position v it computes d_k(v), the number of selected edges incident to v, and requires
+
+d_k(v)≤V(e_v).
+
+The complete original table is V(H)=1,V(B)=3,V(C)=4,V(N)=3,V(O)=2,V(F)=1,V(P)=5,V(S)=6,V(Cl)=1,V(Br)=1,V(I)=1; the original lookup default for another held element is 4. These values are the source's existing constructor constraints. The native translation preserves the table and its fallback exactly.
+
+After those guards, original ExactAtom,ExactBond and MolecularGraph construction retains the held element labels and constructs single bonds with unresolved orientation. Connectivity uses the original visited set and last-in-first-out boundary: begin with visited={1}, boundary=[1]; pop the final boundary position; visit its sorted neighbours; append each newly visited neighbour to both records. When the boundary is empty, return whether |visited|=n. The native state transition and its repeated execution preserve this operation. The executable follows the original loop without a newly imposed step cutoff.
+
+For every successfully constructed connected graph G_k, compute its original canonical graph code K(G_k). The dictionary operation retains the first representative for each key:
+
+U_{next}=U                  if K(G_k)∈keys(U),
+U_{next}=U∪{K(G_k)↦G_k}     otherwise.
+
+Finally return U's representative graphs in ascending canonical-key order. The established complete-code comparison order supplies the exact comparison used by this construction. The native proofs establish
+
+keys(collect(M,U))=keys(U)∪{K(G_k):k∈M and the original candidate/code operations return G_k,K(G_k)}.
+
+This is a two-way correspondence for the actual collection loop. The row-origin theorem shows that each newly retained representative is an actual generated graph. Sorting preserves exactly those representative rows. Consequently every graph returned by a successfully completed census comes from a positive mask below 2^m and satisfies the original candidate construction. Conversely, each generated canonical class has a representative in the returned list. Candidate-guard soundness and completeness explicitly retain |S_k|=n−1,valence admission,successful graph construction and connectivity. No first-hit search replaces the mask census, and no external database identity selects a representative.
+
+Canonical-code evaluation retains the original 1,000,000-permutation resource budget and propagates its original exhaustion error. The class-correspondence statements therefore refer to the source operation returning its census successfully, preserving this explicit source boundary.
+
+The initial control flow is also preserved: empty elemental support raises the original error. With one held position, there are no endpoint pairs and no nonzero masks, so this source operation returns an empty census. The native implementation reproduces that behavior exactly.
+
+All 351 source-constructor comparisons match the native representative graphs, complete atom/bond fields and output order. They cover all C/N/O/F supports through four atoms, selected five-atom supports and the original empty/invalid/Unicode/default-element behavior. All 75simple-graph connectivity cases through four vertices match both the native loop and observed kernel-visible execution traces. COMP004's 256-candidate programme, decisions,closure,controls and registration agree with the original. The source-specific empirical component retains 100 formula IDs and 3 linked records, checks the leading IDs 3776,1031,10903 and the three C3H8O formula readings, and reproduces all 8 summary fields and 8 registered targets. Its original TargetVault constructor exception is preserved; 12 downstream component fields match separately without claiming successful full empirical entrypoint replay.
+
+Constitutional Isomer Enumeration is complete. The cumulative count is 1,382 of 2,781 source entries. All 155 own audited declarations have empty transitive Lean axiom dependencies. The completed molecular-carrier,canonical-code and order proofs are reused.
+
+Original source: commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/computational_chemistry_laws_v1.py:VALENCE_LIMITS, enumerate_constitutional_graphs, MolecularGraph.connected and LAW_ROWS004; computational_chemistry_batch_v1.py:SPECS_BY_NUMBER004; computational_chemistry_validation_v1.py:_props,_independent_surface004,exact_analysis and ComputationalChemistryValidator.validate. Native implementation/proofs: SFT/Chemistry/ConstitutionalIsomer.lean, ConstitutionalIsomerCensus.lean (maskCensusExact,candidateGuardSound,candidateGuardComplete), ConstitutionalIsomerCollection.lean (collectedKeysExact,collectedRowOrigin,sortedRepresentativeExact,everyReturnedGraphGenerated,everyGeneratedClassReturned), ConstitutionalIsomerGrammar.lean, ConstitutionalIsomerEvidence.lean, ConstitutionalIsomerAnalysis.lean, ConstitutionalIsomerExperiment.lean and ConstitutionalIsomerValidation.lean. Evidence: verification/TURN2065_CONSTITUTIONAL_ISOMER_COMPLETION.json and verification/TURN2065_CONSTITUTIONAL_ISOMER. Chronology: TIMELINE.txt TURN2065.

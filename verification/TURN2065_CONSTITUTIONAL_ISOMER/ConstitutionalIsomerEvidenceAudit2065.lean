@@ -1,0 +1,22 @@
+import SFT.Chemistry.ConstitutionalIsomerEvidence
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.witnesses
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.claimId
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.dependencies
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.candidateRecord
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.completenessRecord
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.registrationData
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.registration
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.censusData
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.census
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.decisionData
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.decideCandidate
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.closureValue
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.exclusions
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.closureData
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.closure
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.control
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.runControls
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.ConstitutionalIsomerEvidence.decisionSurvival

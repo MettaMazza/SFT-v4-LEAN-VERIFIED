@@ -1,0 +1,10 @@
+import SFT.Chemistry.ConstitutionalIsomerAnalysis
+#print axioms SFT.Chemistry.ConstitutionalIsomerAnalysis.claimId
+#print axioms SFT.Chemistry.ConstitutionalIsomerAnalysis.targetIds
+#print axioms SFT.Chemistry.ConstitutionalIsomerAnalysis.identifiersPath
+#print axioms SFT.Chemistry.ConstitutionalIsomerAnalysis.getDefault
+#print axioms SFT.Chemistry.ConstitutionalIsomerAnalysis.molecularFormula
+#print axioms SFT.Chemistry.ConstitutionalIsomerAnalysis.linkedPath
+#print axioms SFT.Chemistry.ConstitutionalIsomerAnalysis.independentSurface
+#print axioms SFT.Chemistry.ConstitutionalIsomerAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.ConstitutionalIsomerAnalysis.exactAnalysis

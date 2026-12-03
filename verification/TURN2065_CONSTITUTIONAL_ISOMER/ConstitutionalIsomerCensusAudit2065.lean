@@ -1,0 +1,4 @@
+import SFT.Chemistry.ConstitutionalIsomerCensus
+#print axioms SFT.Chemistry.ConstitutionalIsomerCensus.maskCensusExact
+#print axioms SFT.Chemistry.ConstitutionalIsomerCensus.candidateGuardSound
+#print axioms SFT.Chemistry.ConstitutionalIsomerCensus.candidateGuardComplete

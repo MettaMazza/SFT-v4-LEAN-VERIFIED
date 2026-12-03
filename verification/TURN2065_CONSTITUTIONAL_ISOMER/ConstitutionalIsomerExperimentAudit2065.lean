@@ -1,0 +1,16 @@
+import SFT.Chemistry.ConstitutionalIsomerExperiment
+#print axioms SFT.Chemistry.ConstitutionalIsomerExperiment.claimId
+#print axioms SFT.Chemistry.ConstitutionalIsomerExperiment.experimentId
+#print axioms SFT.Chemistry.ConstitutionalIsomerExperiment.expectedLabel
+#print axioms SFT.Chemistry.ConstitutionalIsomerExperiment.falsification
+#print axioms SFT.Chemistry.ConstitutionalIsomerExperiment.sourceIds
+#print axioms SFT.Chemistry.ConstitutionalIsomerExperiment.targetIds
+#print axioms SFT.Chemistry.ConstitutionalIsomerExperiment.snapshotHashes
+#print axioms SFT.Chemistry.ConstitutionalIsomerExperiment.predictionDocument
+#print axioms SFT.Chemistry.ConstitutionalIsomerExperiment.registration
+#print axioms SFT.Chemistry.ConstitutionalIsomerExperiment.programFields
+#print axioms SFT.Chemistry.ConstitutionalIsomerExperiment.labelValue
+#print axioms SFT.Chemistry.ConstitutionalIsomerExperiment.envelope
+#print axioms SFT.Chemistry.ConstitutionalIsomerExperiment.dimensions
+#print axioms SFT.Chemistry.ConstitutionalIsomerExperiment.distinct
+#print axioms SFT.Chemistry.ConstitutionalIsomerExperiment.validateSpec

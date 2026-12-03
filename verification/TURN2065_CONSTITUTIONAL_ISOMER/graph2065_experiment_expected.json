@@ -1,0 +1,148 @@
+{
+  "program": {
+    "instructions": [
+      {
+        "arguments": [
+          "registered-premise"
+        ],
+        "destination": "premise",
+        "opcode": "input"
+      },
+      {
+        "arguments": [
+          "chemical-observation",
+          "complete-comp-004-postseal-source-vector"
+        ],
+        "destination": "prediction",
+        "opcode": "label"
+      },
+      {
+        "arguments": [
+          "premise",
+          "prediction"
+        ],
+        "destination": "bound-result",
+        "opcode": "pair"
+      },
+      {
+        "arguments": [
+          "prediction"
+        ],
+        "destination": "",
+        "opcode": "emit"
+      }
+    ],
+    "program_id": "SFT-EXP-CHEM-CONSTITUTIONAL-ISOMER-ENUMERATION-004-prediction",
+    "schema": "sft-v3-fold-program/1"
+  },
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-CHEM-CONSTITUTIONAL-ISOMER-ENUMERATION-004",
+    "comparison_implementation_inaccessible_to_prediction_execution": true,
+    "development_observation_disclosed": true,
+    "experiment_id": "SFT-EXP-CHEM-CONSTITUTIONAL-ISOMER-ENUMERATION-004",
+    "external_target_api_absent_from_candidate_generator_and_eliminator": true,
+    "falsification_condition": "COMP-004 halts if its survivor is nonunique; a registered target, source route, graph, atom, bond, orientation, mapping, reaction row, provenance record, database conflict, adverse result or resource halt is omitted; the implementation-distinct reconstruction disagrees; a dependency is absent; or external data selects the native law.",
+    "frozen_relation": "held-element-multiplicity-support__complete-generated-incidence-support__one-connected-molecular-carrier__admitted-element-capacity-bound__canonical-graph-equivalence-quotient__complete-bounded-candidate-census__every-member-and-rejection-witness__new-support-appends-new-census",
+    "not_claimed_as_unknown-target_forward_prediction": true,
+    "observation_may_have_informed_question_and_candidate_relation": true,
+    "observation_registry_path": "experiments/external_sources/chemistry/snapshots/comp-001-014-whole-subfield-v1/complete-postseal-analysis-v1.json",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "chemical-observation",
+            "complete-comp-004-postseal-source-vector"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-CHEM-CONSTITUTIONAL-ISOMER-ENUMERATION-004-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "provenance": "observational_derivation",
+    "sealed_consequence_label": "complete-comp-004-postseal-source-vector",
+    "target_content_inaccessible_to_prediction_execution": true,
+    "target_references": [
+      [
+        "SFT-CHEM-COMP-004-ELEMENT-SUPPORT",
+        "PUBCHEM-PUG-REST-AUTHORITY",
+        "sft chem comp 004 element support",
+        "experiments/external_sources/chemistry/snapshots/comp-001-014-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:2345e47957e56c5fd682fbc56adc0a3bcb99aa7d6a75226e6c1661acfd17a461"
+      ],
+      [
+        "SFT-CHEM-COMP-004-CONNECTED-GRAPHS",
+        "PUBCHEM-C3H8O-FORMULA-CENSUS",
+        "sft chem comp 004 connected graphs",
+        "experiments/external_sources/chemistry/snapshots/comp-001-014-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:2345e47957e56c5fd682fbc56adc0a3bcb99aa7d6a75226e6c1661acfd17a461"
+      ],
+      [
+        "SFT-CHEM-COMP-004-VALENCE-BOUND",
+        "PUBCHEM-ASPIRIN-CONFORMERS",
+        "sft chem comp 004 valence bound",
+        "experiments/external_sources/chemistry/snapshots/comp-001-014-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:2345e47957e56c5fd682fbc56adc0a3bcb99aa7d6a75226e6c1661acfd17a461"
+      ],
+      [
+        "SFT-CHEM-COMP-004-CANONICAL-QUOTIENT",
+        "PUBCHEM-ASPIRIN-SUBSTRUCTURE",
+        "sft chem comp 004 canonical quotient",
+        "experiments/external_sources/chemistry/snapshots/comp-001-014-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:2345e47957e56c5fd682fbc56adc0a3bcb99aa7d6a75226e6c1661acfd17a461"
+      ],
+      [
+        "SFT-CHEM-COMP-004-C3H8O-CENSUS",
+        "PUBCHEM-ASPIRIN-SIMILARITY",
+        "sft chem comp 004 c3h8o census",
+        "experiments/external_sources/chemistry/snapshots/comp-001-014-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:2345e47957e56c5fd682fbc56adc0a3bcb99aa7d6a75226e6c1661acfd17a461"
+      ],
+      [
+        "SFT-CHEM-COMP-004-MEMBER-CERTIFICATES",
+        "CHEBI-REST-AUTHORITY",
+        "sft chem comp 004 member certificates",
+        "experiments/external_sources/chemistry/snapshots/comp-001-014-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:2345e47957e56c5fd682fbc56adc0a3bcb99aa7d6a75226e6c1661acfd17a461"
+      ],
+      [
+        "SFT-CHEM-COMP-004-REJECTED-FORMS",
+        "RHEA-IMMUTABLE-REACTION-SMILES",
+        "sft chem comp 004 rejected forms",
+        "experiments/external_sources/chemistry/snapshots/comp-001-014-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:2345e47957e56c5fd682fbc56adc0a3bcb99aa7d6a75226e6c1661acfd17a461"
+      ],
+      [
+        "SFT-CHEM-COMP-004-FORMULA-COMPARISON",
+        "USPTO-IMMUTABLE-REACTION-SURFACE",
+        "sft chem comp 004 formula comparison",
+        "experiments/external_sources/chemistry/snapshots/comp-001-014-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:2345e47957e56c5fd682fbc56adc0a3bcb99aa7d6a75226e6c1661acfd17a461"
+      ]
+    ]
+  }
+}

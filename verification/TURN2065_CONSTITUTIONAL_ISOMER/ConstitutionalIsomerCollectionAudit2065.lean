@@ -1,0 +1,10 @@
+import SFT.Chemistry.ConstitutionalIsomerCollection
+#print axioms SFT.Chemistry.ConstitutionalIsomerCollection.KeyPresent
+#print axioms SFT.Chemistry.ConstitutionalIsomerCollection.retainedKeyExact
+#print axioms SFT.Chemistry.ConstitutionalIsomerCollection.GeneratedKey
+#print axioms SFT.Chemistry.ConstitutionalIsomerCollection.collectedKeysExact
+#print axioms SFT.Chemistry.ConstitutionalIsomerCollection.retainedRowOrigin
+#print axioms SFT.Chemistry.ConstitutionalIsomerCollection.collectedRowOrigin
+#print axioms SFT.Chemistry.ConstitutionalIsomerCollection.sortedRepresentativeExact
+#print axioms SFT.Chemistry.ConstitutionalIsomerCollection.everyReturnedGraphGenerated
+#print axioms SFT.Chemistry.ConstitutionalIsomerCollection.everyGeneratedClassReturned

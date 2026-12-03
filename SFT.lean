@@ -18849,3 +18849,19 @@ import SFT.Chemistry.ChemicalSubstructureAnalysis
 import SFT.Chemistry.ChemicalSubstructureExperiment
 
 import SFT.Chemistry.ChemicalSubstructureValidation
+
+import SFT.Chemistry.ConstitutionalIsomer
+
+import SFT.Chemistry.ConstitutionalIsomerCensus
+
+import SFT.Chemistry.ConstitutionalIsomerCollection
+
+import SFT.Chemistry.ConstitutionalIsomerGrammar
+
+import SFT.Chemistry.ConstitutionalIsomerEvidence
+
+import SFT.Chemistry.ConstitutionalIsomerAnalysis
+
+import SFT.Chemistry.ConstitutionalIsomerExperiment
+
+import SFT.Chemistry.ConstitutionalIsomerValidation

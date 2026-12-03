@@ -1,0 +1,4 @@
+import SFT.Physics.TeslaFamilyObservationValidation
+#print axioms SFT.Physics.TeslaFamilyObservationValidation.merge
+#print axioms SFT.Physics.TeslaFamilyObservationValidation.validate
+#print axioms SFT.Physics.TeslaFamilyObservationValidation.failedSourcePreventsMeasurement

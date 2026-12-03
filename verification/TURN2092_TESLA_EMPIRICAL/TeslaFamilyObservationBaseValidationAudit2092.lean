@@ -1,0 +1,11 @@
+import SFT.Physics.TeslaFamilyObservationBaseValidation
+#print axioms SFT.Physics.TeslaFamilyObservationBaseValidation.inputValues
+#print axioms SFT.Physics.TeslaFamilyObservationBaseValidation.sealPrediction
+#print axioms SFT.Physics.TeslaFamilyObservationBaseValidation.programFields
+#print axioms SFT.Physics.TeslaFamilyObservationBaseValidation.observation
+#print axioms SFT.Physics.TeslaFamilyObservationBaseValidation.certificate
+#print axioms SFT.Physics.TeslaFamilyObservationBaseValidation.isolation
+#print axioms SFT.Physics.TeslaFamilyObservationBaseValidation.custodyCertificate
+#print axioms SFT.Physics.TeslaFamilyObservationBaseValidation.receipt
+#print axioms SFT.Physics.TeslaFamilyObservationBaseValidation.validate
+#print axioms SFT.Physics.TeslaFamilyObservationBaseValidation.resealRejected

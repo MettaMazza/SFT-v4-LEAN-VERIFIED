@@ -1,0 +1,22 @@
+import SFT.Physics.TeslaFamilyObservationEvidence
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.witnesses
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.claimId
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.dependencies
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.candidateRecord
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.completenessRecord
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.registrationData
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.registration
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.generatedCandidateData
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.censusData
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.census
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.decisionData
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.decideCandidate
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.closureValue
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.exclusions
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.closureData
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.closure
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.control
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.runControls
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.registrationNoAxioms
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.registrationNoFreeParameters
+#print axioms SFT.Physics.TeslaFamilyObservationEvidence.decisionSurvival

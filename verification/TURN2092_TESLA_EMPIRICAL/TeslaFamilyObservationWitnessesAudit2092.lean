@@ -1,0 +1,11 @@
+import SFT.Physics.TeslaFamilyObservationWitnesses
+#print axioms SFT.Physics.TeslaFamilyObservationWitnesses.boundedCheck
+#print axioms SFT.Physics.TeslaFamilyObservationWitnesses.oddCheck
+#print axioms SFT.Physics.TeslaFamilyObservationWitnesses.orientationCheck
+#print axioms SFT.Physics.TeslaFamilyObservationWitnesses.ledgerCheck
+#print axioms SFT.Physics.TeslaFamilyObservationWitnesses.witnesses
+#print axioms SFT.Physics.TeslaFamilyObservationWitnesses.boundedPassed
+#print axioms SFT.Physics.TeslaFamilyObservationWitnesses.oddPassed
+#print axioms SFT.Physics.TeslaFamilyObservationWitnesses.orientationPassed
+#print axioms SFT.Physics.TeslaFamilyObservationWitnesses.ledgerPassed
+#print axioms SFT.Physics.TeslaFamilyObservationWitnesses.allWitnessesPass

@@ -1,0 +1,21 @@
+import SFT.Physics.TeslaFamilyObservationDirect
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.sourceLower
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.pdfText
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.htmlText
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.sourcePath
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.sourceHash
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.preregistrationPath
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.preregistrationHash
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.sourceFiles
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.verifySources
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.classes
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.classesEqual
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.hasAll
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.checks
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.certificate
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.directSourceCertificate
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.completeSourceCount
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.originalClassesAccepted
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.missingClassRejected
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.emptyEvidenceRejected
+#print axioms SFT.Physics.TeslaFamilyObservationDirect.sourceFailureRetained

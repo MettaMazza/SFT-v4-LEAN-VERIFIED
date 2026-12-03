@@ -18575,3 +18575,15 @@ import SFT.Chemistry.OverpotentialPolarizationAnalysis
 import SFT.Chemistry.OverpotentialPolarizationExperiment
 
 import SFT.Chemistry.OverpotentialPolarizationValidation
+
+import SFT.Chemistry.DoubleLayerOrganization
+
+import SFT.Chemistry.DoubleLayerOrganizationGrammar
+
+import SFT.Chemistry.DoubleLayerOrganizationEvidence
+
+import SFT.Chemistry.DoubleLayerOrganizationAnalysis
+
+import SFT.Chemistry.DoubleLayerOrganizationExperiment
+
+import SFT.Chemistry.DoubleLayerOrganizationValidation

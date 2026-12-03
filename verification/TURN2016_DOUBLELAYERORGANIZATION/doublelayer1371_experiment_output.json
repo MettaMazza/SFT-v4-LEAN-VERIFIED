@@ -1,0 +1,148 @@
+{
+  "program": {
+    "instructions": [
+      {
+        "arguments": [
+          "registered-premise"
+        ],
+        "destination": "premise",
+        "opcode": "input"
+      },
+      {
+        "arguments": [
+          "chemical-observation",
+          "complete-double-layer-interfacial-charge-vector"
+        ],
+        "destination": "prediction",
+        "opcode": "label"
+      },
+      {
+        "arguments": [
+          "premise",
+          "prediction"
+        ],
+        "destination": "bound-result",
+        "opcode": "pair"
+      },
+      {
+        "arguments": [
+          "prediction"
+        ],
+        "destination": "",
+        "opcode": "emit"
+      }
+    ],
+    "program_id": "SFT-EXP-CHEM-DOUBLE-LAYER-INTERFACIAL-CHARGE-011-prediction",
+    "schema": "sft-v3-fold-program/1"
+  },
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-CHEM-DOUBLE-LAYER-INTERFACIAL-CHARGE-011",
+    "comparison_implementation_inaccessible_to_prediction_execution": true,
+    "development_observation_disclosed": true,
+    "experiment_id": "SFT-EXP-CHEM-DOUBLE-LAYER-INTERFACIAL-CHARGE-011",
+    "external_target_api_absent_from_candidate_generator_and_eliminator": true,
+    "falsification_condition": "The claim halts if the survivor is nonunique; any interface, composition, layer, carrier, potential, surface response, model provenance, limit or source page is omitted; or an external value selects the law.",
+    "frozen_relation": "one-held-electrode-electrolyte-interface__complete-finite-ordered-interface-layers__held-species-resolved-charge-carriers__held-opposed-interface-sides__exact-positive-interface-potential-separation__exact-carrier-per-potential-ratio__structural-EmptyOne-interface-coincidence__complete-interface-potential-capacitance-vector",
+    "not_claimed_as_unknown-target_forward_prediction": true,
+    "observation_may_have_informed_question_and_candidate_relation": true,
+    "observation_registry_path": "experiments/external_sources/chemistry/snapshots/echem-009-012-polarization-v1/complete-postseal-analysis-v1.json",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "chemical-observation",
+            "complete-double-layer-interfacial-charge-vector"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-CHEM-DOUBLE-LAYER-INTERFACIAL-CHARGE-011-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "provenance": "observational_derivation",
+    "sealed_consequence_label": "complete-double-layer-interfacial-charge-vector",
+    "target_content_inaccessible_to_prediction_execution": true,
+    "target_references": [
+      [
+        "SFT-CHEM-ECHEM-011-INTERFACE",
+        "NIST-GRAPHENE-DOUBLE-LAYER-2020",
+        "interface",
+        "experiments/external_sources/chemistry/snapshots/echem-009-012-polarization-v1/complete-postseal-analysis-v1.json",
+        "sha256:9ef756e0ad20505cd5af19f924480b3b39d03826c4737f2850890416fbffdf4c"
+      ],
+      [
+        "SFT-CHEM-ECHEM-011-COMPOSITIONS",
+        "NIST-GRAPHENE-DOUBLE-LAYER-2020",
+        "compositions",
+        "experiments/external_sources/chemistry/snapshots/echem-009-012-polarization-v1/complete-postseal-analysis-v1.json",
+        "sha256:9ef756e0ad20505cd5af19f924480b3b39d03826c4737f2850890416fbffdf4c"
+      ],
+      [
+        "SFT-CHEM-ECHEM-011-SPATIAL-SUPPORT",
+        "NIST-GRAPHENE-DOUBLE-LAYER-2020",
+        "spatial support",
+        "experiments/external_sources/chemistry/snapshots/echem-009-012-polarization-v1/complete-postseal-analysis-v1.json",
+        "sha256:9ef756e0ad20505cd5af19f924480b3b39d03826c4737f2850890416fbffdf4c"
+      ],
+      [
+        "SFT-CHEM-ECHEM-011-APPLIED-POTENTIAL",
+        "NIST-GRAPHENE-DOUBLE-LAYER-2020",
+        "applied potential",
+        "experiments/external_sources/chemistry/snapshots/echem-009-012-polarization-v1/complete-postseal-analysis-v1.json",
+        "sha256:9ef756e0ad20505cd5af19f924480b3b39d03826c4737f2850890416fbffdf4c"
+      ],
+      [
+        "SFT-CHEM-ECHEM-011-SURFACE-POTENTIAL",
+        "NIST-GRAPHENE-DOUBLE-LAYER-2020",
+        "surface potential",
+        "experiments/external_sources/chemistry/snapshots/echem-009-012-polarization-v1/complete-postseal-analysis-v1.json",
+        "sha256:9ef756e0ad20505cd5af19f924480b3b39d03826c4737f2850890416fbffdf4c"
+      ],
+      [
+        "SFT-CHEM-ECHEM-011-POTENTIAL-DROP",
+        "NIST-GRAPHENE-DOUBLE-LAYER-2020",
+        "potential drop",
+        "experiments/external_sources/chemistry/snapshots/echem-009-012-polarization-v1/complete-postseal-analysis-v1.json",
+        "sha256:9ef756e0ad20505cd5af19f924480b3b39d03826c4737f2850890416fbffdf4c"
+      ],
+      [
+        "SFT-CHEM-ECHEM-011-MODEL-PROVENANCE",
+        "NIST-GRAPHENE-DOUBLE-LAYER-2020",
+        "model provenance",
+        "experiments/external_sources/chemistry/snapshots/echem-009-012-polarization-v1/complete-postseal-analysis-v1.json",
+        "sha256:9ef756e0ad20505cd5af19f924480b3b39d03826c4737f2850890416fbffdf4c"
+      ],
+      [
+        "SFT-CHEM-ECHEM-011-COMPLETE-SOURCE",
+        "ECHEM-011-SOURCE-INVENTORY",
+        "complete source",
+        "experiments/external_sources/chemistry/snapshots/echem-009-012-polarization-v1/complete-postseal-analysis-v1.json",
+        "sha256:9ef756e0ad20505cd5af19f924480b3b39d03826c4737f2850890416fbffdf4c"
+      ]
+    ]
+  }
+}

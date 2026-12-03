@@ -1,0 +1,119 @@
+private theorem mapCompose (f : α → β) (g : β → γ) (xs : List α) :
+ (xs.map f).map g=xs.map (fun x=>g (f x)) := by
+ induction xs with
+ | nil=>rfl
+ | cons x xs ih=>exact congrArg (List.cons (g (f x))) ih
+private theorem mapAppend (f : α → β) (xs ys : List α) :
+ (xs++ys).map f=xs.map f++ys.map f := by
+ induction xs with
+ | nil=>rfl
+ | cons x xs ih=>exact congrArg (List.cons (f x)) ih
+private theorem mapFlat (f : α → List β) (g : β → γ) (xs : List α) :
+ (xs.flatMap f).map g=xs.flatMap (fun x=>(f x).map g) := by
+ induction xs with
+ | nil=>rfl
+ | cons x xs ih=>
+  change ((f x)++xs.flatMap f).map g=(f x).map g++xs.flatMap (fun x=>(f x).map g)
+  rw [mapAppend,ih]
+private theorem flatMapMapped (f : α → β) (g : β → List γ) (xs : List α) :
+ (xs.map f).flatMap g=xs.flatMap (fun x=>g (f x)) := by
+ induction xs with
+ | nil=>rfl
+ | cons x xs ih=>exact congrArg (List.append (g (f x))) ih
+private theorem mappedEqual (f g : α → β) (xs : List α) (same : ∀ x,f x=g x) : xs.map f=xs.map g := by
+ induction xs with
+ | nil=>rfl
+ | cons x xs ih=>rw [List.map_cons,List.map_cons,same x,ih]
+private theorem flatMappedEqual (f g : α → List β) (xs : List α) (same : ∀ x,f x=g x) : xs.flatMap f=xs.flatMap g := by
+ induction xs with
+ | nil=>rfl
+ | cons x xs ih=>change f x++xs.flatMap f=g x++xs.flatMap g; rw [same x,ih]
+
+theorem selectionsRenaming (rename : Nat → Nat) (items : List Nat) :
+ selections (items.map rename)=(selections items).map (fun pair=>(rename pair.1,pair.2.map rename)) := by
+ induction items with
+ | nil=>rfl
+ | cons x xs ih=>
+  change (rename x,xs.map rename)::(selections (xs.map rename)).map (fun p=>(p.1,rename x::p.2)) =
+   (rename x,xs.map rename)::((selections xs).map (fun p=>(p.1,x::p.2))).map (fun p=>(rename p.1,p.2.map rename))
+  rw [ih,mapCompose,mapCompose]
+
+theorem permutationDepthRenaming (rename : Nat → Nat) (n : Nat) (items : List Nat) :
+ permutationsAt n (items.map rename)=(permutationsAt n items).map (List.map rename) := by
+ induction n generalizing items with
+ | zero=>rfl
+ | succ n ih=>
+  rw [permutationsAt,permutationsAt,selectionsRenaming,flatMapMapped,mapFlat]
+  apply flatMappedEqual
+  intro pair
+  rw [ih,mapCompose,mapCompose]
+  rfl
+
+theorem permutationCensusRenaming (rename : Nat → Nat) (items : List Nat) :
+ permutations (items.map rename)=(permutations items).map (List.map rename) := by
+ unfold permutations
+ rw [SFT.Foundation.CommonRefinement.mapLength]
+ exact permutationDepthRenaming rename items.length items
+
+theorem cellProductRenaming (rename : Nat → Nat) (cells : List (List Nat)) :
+ cellOrders (cells.map (List.map rename))=(cellOrders cells).map (List.map rename) := by
+ induction cells with
+ | nil=>rfl
+ | cons cell cells ih=>
+  change ((permutations (cell.map rename)).flatMap fun order=>
+    (cellOrders (cells.map (List.map rename))).map (fun suffix=>order++suffix)) =
+   ((permutations cell).flatMap fun order=>(cellOrders cells).map (fun suffix=>order++suffix)).map (List.map rename)
+  rw [permutationCensusRenaming,flatMapMapped,mapFlat]
+  apply flatMappedEqual
+  intro order
+  rw [ih,mapCompose,mapCompose]
+  apply mappedEqual
+  intro suffix
+  exact (mapAppend rename order suffix).symm
+
+theorem candidateListsRenaming (graph transformed : Graph) (rename : Nat → Nat)
+ (injective : ∀ a b,rename a=rename b → a=b) (cells : List (List Nat))
+ (atomsHeld : ∀ old, ((atIndex transformed.atoms (rename old-1)).map atomLabel).getD [] =
+   ((atIndex graph.atoms (old-1)).map atomLabel).getD [])
+ (bondsHeld : BondsRenamed rename graph.bonds transformed.bonds) :
+ candidates transformed (cells.map (List.map rename))=candidates graph cells := by
+ unfold candidates
+ rw [cellProductRenaming,mapCompose]
+ exact mappedEqual _ _ _ (fun order=>exactWordRenaming graph transformed rename injective order atomsHeld bondsHeld)
+
+theorem permutationCountRenaming (rename : Nat → Nat) (cells : List (List Nat)) :
+ permutationCount (cells.map (List.map rename))=permutationCount cells := by
+ have counts : ∀ initial,
+  (cells.map (List.map rename)).foldl (fun n cell=>n*factorial cell.length) initial =
+  cells.foldl (fun n cell=>n*factorial cell.length) initial := by
+  intro initial
+  induction cells generalizing initial with
+  | nil=>rfl
+  | cons cell cells ih=>
+   change (cells.map (List.map rename)).foldl (fun n cell=>n*factorial cell.length)
+    (initial*factorial (cell.map rename).length) =
+    cells.foldl (fun n cell=>n*factorial cell.length) (initial*factorial cell.length)
+   rw [SFT.Foundation.CommonRefinement.mapLength]
+   exact ih _
+ exact counts 1
+
+theorem exactEnumerationRenaming (graph transformed : Graph) (rename : Nat → Nat)
+ (injective : ∀ a b,rename a=rename b → a=b) (cells : List (List Nat))
+ (limit : SFT.Physics.CapabilityValues.PositiveCount)
+ (atomsHeld : ∀ old, ((atIndex transformed.atoms (rename old-1)).map atomLabel).getD [] =
+   ((atIndex graph.atoms (old-1)).map atomLabel).getD [])
+ (bondsHeld : BondsRenamed rename graph.bonds transformed.bonds) :
+ enumerateCode transformed (cells.map (List.map rename)) limit=enumerateCode graph cells limit := by
+ unfold enumerateCode
+ rw [permutationCountRenaming,candidateListsRenaming graph transformed rename injective cells atomsHeld bondsHeld]
+
+theorem refinedCellEnumerationRenaming (graph transformed : Graph) (rename : Nat → Nat)
+ (injective : ∀ a b,rename a=rename b → a=b) (cells transformedCells : List (List Nat))
+ (limit : SFT.Physics.CapabilityValues.PositiveCount)
+ (atomsHeld : ∀ old, ((atIndex transformed.atoms (rename old-1)).map atomLabel).getD [] =
+   ((atIndex graph.atoms (old-1)).map atomLabel).getD [])
+ (bondsHeld : BondsRenamed rename graph.bonds transformed.bonds)
+ (cellsHeld : MolecularGraphExhaustion.PermutedCells (cells.map (List.map rename)) transformedCells) :
+ enumerateCode transformed transformedCells limit=enumerateCode graph cells limit :=
+ (MolecularGraphMinimum.originalEnumerationInputOrderIndependent transformed _ _ limit cellsHeld).symm.trans
+  (exactEnumerationRenaming graph transformed rename injective cells limit atomsHeld bondsHeld)

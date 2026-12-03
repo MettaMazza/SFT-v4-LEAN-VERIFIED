@@ -1,0 +1,13 @@
+import SFT.Chemistry.MolecularGraphExhaustion
+#print axioms SFT.Chemistry.MolecularGraphExhaustion.selectionForMember
+#print axioms SFT.Chemistry.MolecularGraphExhaustion.everyPermutation
+#print axioms SFT.Chemistry.MolecularGraphExhaustion.completeOriginalPermutationCensus
+#print axioms SFT.Chemistry.MolecularGraphExhaustion.completeCellProduct
+#print axioms SFT.Chemistry.MolecularGraphExhaustion.selectionRetainsExactly
+#print axioms SFT.Chemistry.MolecularGraphExhaustion.enumerationRetainsExactly
+#print axioms SFT.Chemistry.MolecularGraphExhaustion.originalPermutationCensusExact
+#print axioms SFT.Chemistry.MolecularGraphExhaustion.cellInputOrderIndependent
+#print axioms SFT.Chemistry.MolecularGraphExhaustion.generatedCellProductExact
+#print axioms SFT.Chemistry.MolecularGraphExhaustion.cellProductInputOrderIndependent
+#print axioms SFT.Chemistry.MolecularGraphExhaustion.candidateWordSetInputOrderIndependent
+#print axioms SFT.Chemistry.MolecularGraphExhaustion.permutationCountInputOrderIndependent

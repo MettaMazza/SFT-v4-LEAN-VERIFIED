@@ -1,0 +1,124 @@
+private theorem orderViaEquality (left right : α → α → Bool)
+ (same : ∀ a b,left a b=right a b) (laws : OrderFacts right) : OrderFacts left := by
+ constructor
+ · intro a; exact (same a a).trans (laws.reflexive a)
+ · intro a b; cases laws.total a b with
+   | inl h=>exact Or.inl ((same a b).trans h)
+   | inr h=>exact Or.inr ((same b a).trans h)
+ · intro a b c h j
+   exact (same a c).trans (laws.transitive a b c ((same a b).symm.trans h) ((same b c).symm.trans j))
+ · intro a b h j
+   exact laws.antisymmetric a b ((same a b).symm.trans h) ((same b a).symm.trans j)
+theorem stringListOrder : OrderFacts stringListLE :=
+ orderViaEquality _ _ stringListAgreement (listOrder Text.le stringOrder)
+theorem atomWordAgreement (xs ys : List (List String)) : atomWordLE xs ys=lex stringListLE xs ys := by
+ induction xs generalizing ys with
+ | nil=>rfl
+ | cons x xs ih=>cases ys with
+   | nil=>rfl
+   | cons y ys=>
+    rw [atomWordLE,lex]
+    split
+    · exact ih ys
+    · rfl
+theorem atomWordOrder : OrderFacts atomWordLE :=
+ orderViaEquality _ _ atomWordAgreement (listOrder stringListLE stringListOrder)
+
+def pairLex (first : α → α → Bool) (second : β → β → Bool) (a b : α × β) : Bool :=
+ if first a.1 b.1 && first b.1 a.1 then second a.2 b.2 else first a.1 b.1
+private theorem pairTruth (first : α → α → Bool) (second : β → β → Bool) (a b : α × β) :
+ pairLex first second a b=true ↔ first a.1 b.1=true ∧ (first b.1 a.1=true → second a.2 b.2=true) := by
+ cases h : first a.1 b.1 <;> cases j : first b.1 a.1
+ · rw [pairLex,h,j]; constructor
+   · intro f; cases f
+   · intro f; cases f.1
+ · rw [pairLex,h,j]; constructor
+   · intro f; cases f
+   · intro f; cases f.1
+ · rw [pairLex,h,j]; constructor
+   · intro _; exact ⟨rfl,fun f=>Bool.noConfusion f⟩
+   · intro _; rfl
+ · rw [pairLex,h,j]; constructor
+   · intro f; exact ⟨rfl,fun _=>f⟩
+   · intro f; exact f.2 rfl
+theorem pairOrder (first : α → α → Bool) (second : β → β → Bool)
+ (aLaw : OrderFacts first) (bLaw : OrderFacts second) : OrderFacts (pairLex first second) := by
+ constructor
+ · intro a; exact (pairTruth first second a a).mpr ⟨aLaw.reflexive _,fun _=>bLaw.reflexive _⟩
+ · intro a b
+   cases h : first a.1 b.1 with
+   | false=>
+    have reverse : first b.1 a.1=true := by
+     cases aLaw.total a.1 b.1 with
+     | inl f=>rw [h] at f; cases f
+     | inr t=>exact t
+    exact Or.inr ((pairTruth first second b a).mpr ⟨reverse,fun f=>by rw [h] at f; cases f⟩)
+   | true=>cases j : first b.1 a.1 with
+     | false=>exact Or.inl ((pairTruth first second a b).mpr ⟨h,fun f=>by rw [j] at f; cases f⟩)
+     | true=>cases bLaw.total a.2 b.2 with
+       | inl t=>exact Or.inl ((pairTruth first second a b).mpr ⟨h,fun _=>t⟩)
+       | inr t=>exact Or.inr ((pairTruth first second b a).mpr ⟨j,fun _=>t⟩)
+ · intro a b c h j
+   have ab := (pairTruth first second a b).mp h
+   have bc := (pairTruth first second b c).mp j
+   refine (pairTruth first second a c).mpr ⟨aLaw.transitive _ _ _ ab.1 bc.1,?_⟩
+   intro ca
+   exact bLaw.transitive _ _ _ (ab.2 (aLaw.transitive _ _ _ bc.1 ca))
+    (bc.2 (aLaw.transitive _ _ _ ca ab.1))
+ · intro a b h j
+   have ab := (pairTruth first second a b).mp h
+   have ba := (pairTruth first second b a).mp j
+   have head := aLaw.antisymmetric _ _ ab.1 ba.1
+   have tail := bLaw.antisymmetric _ _ (ab.2 ba.1) (ba.2 ab.1)
+   cases a; cases b; cases head; cases tail; rfl
+
+def natFirst (rest : α → α → Bool) (a b : Nat × α) : Bool :=
+ if a.1==b.1 then rest a.2 b.2 else natLE a.1 b.1
+theorem natFirstAgreement (rest : α → α → Bool) (a b : Nat × α) :
+ natFirst rest a b=pairLex natLE rest a b := by
+ cases same : (a.1==b.1) with
+ | true=>
+  have eqHead := Nat.eq_of_beq_eq_true same
+  unfold natFirst pairLex
+  rw [same,eqHead,natOrder.reflexive]
+ | false=>
+  have notBoth : (natLE a.1 b.1 && natLE b.1 a.1)=false := by
+   cases h : natLE a.1 b.1 <;> cases j : natLE b.1 a.1
+   · rfl
+   · rfl
+   · rfl
+   · have eqHead := natOrder.antisymmetric _ _ h j
+     rw [eqHead] at same
+     change Nat.beq b.1 b.1=false at same
+     rw [natEqualRefl] at same
+     cases same
+  rw [natFirst,same,pairLex,notBoth]
+  rfl
+theorem natFirstOrder (rest : α → α → Bool) (laws : OrderFacts rest) : OrderFacts (natFirst rest) :=
+ orderViaEquality _ _ (natFirstAgreement rest) (pairOrder natLE rest natOrder laws)
+theorem bondRowOrder : OrderFacts bondRowLE := by
+ change OrderFacts (natFirst (natFirst (natFirst Text.le)))
+ exact natFirstOrder _ (natFirstOrder _ (natFirstOrder _ stringOrder))
+theorem bondWordAgreement (xs ys : List BondWordRow) : bondWordLE xs ys=lex bondRowLE xs ys := by
+ induction xs generalizing ys with
+ | nil=>rfl
+ | cons x xs ih=>cases ys with
+   | nil=>rfl
+   | cons y ys=>
+    rw [bondWordLE,lex]
+    split
+    · exact ih ys
+    · rfl
+theorem bondWordOrder : OrderFacts bondWordLE :=
+ orderViaEquality _ _ bondWordAgreement (listOrder bondRowLE bondRowOrder)
+theorem codeOrder : OrderFacts codeLE := by
+ have laws := pairOrder atomWordLE bondWordLE atomWordOrder bondWordOrder
+ constructor
+ · intro a; exact laws.reflexive (a.atomWord,a.bondWord)
+ · intro a b; exact laws.total (a.atomWord,a.bondWord) (b.atomWord,b.bondWord)
+ · intro a b c h j; exact laws.transitive (a.atomWord,a.bondWord) (b.atomWord,b.bondWord) (c.atomWord,c.bondWord) h j
+ · intro a b h j
+   have same := laws.antisymmetric (a.atomWord,a.bondWord) (b.atomWord,b.bondWord) h j
+   have atoms := congrArg Prod.fst same
+   have bonds := congrArg Prod.snd same
+   cases a; cases b; cases atoms; cases bonds; rfl

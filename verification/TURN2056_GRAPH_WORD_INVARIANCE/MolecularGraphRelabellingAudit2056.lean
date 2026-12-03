@@ -1,0 +1,16 @@
+import SFT.Chemistry.MolecularGraphRelabelling
+#print axioms SFT.Chemistry.MolecularGraphRelabelling.indexedSearchRenaming
+#print axioms SFT.Chemistry.MolecularGraphRelabelling.newPositionRenaming
+#print axioms SFT.Chemistry.MolecularGraphRelabelling.wordBond
+#print axioms SFT.Chemistry.MolecularGraphRelabelling.bondWordRenaming
+#print axioms SFT.Chemistry.MolecularGraphRelabelling.bondListRenaming
+#print axioms SFT.Chemistry.MolecularGraphRelabelling.atomWordRenaming
+#print axioms SFT.Chemistry.MolecularGraphRelabelling.exactWordRenaming
+#print axioms SFT.Chemistry.MolecularGraphRelabelling.selectionsRenaming
+#print axioms SFT.Chemistry.MolecularGraphRelabelling.permutationDepthRenaming
+#print axioms SFT.Chemistry.MolecularGraphRelabelling.permutationCensusRenaming
+#print axioms SFT.Chemistry.MolecularGraphRelabelling.cellProductRenaming
+#print axioms SFT.Chemistry.MolecularGraphRelabelling.candidateListsRenaming
+#print axioms SFT.Chemistry.MolecularGraphRelabelling.permutationCountRenaming
+#print axioms SFT.Chemistry.MolecularGraphRelabelling.exactEnumerationRenaming
+#print axioms SFT.Chemistry.MolecularGraphRelabelling.refinedCellEnumerationRenaming

@@ -104,4 +104,114 @@ theorem completeCellProduct (cells orders : List (List Nat))
   exact SFT.Foundation.CommonRefinement.memFlatMap _ _ order _
    (completeOriginalPermutationCensus cell order h)
    (mappedMember (fun suffix => order++suffix) ih)
+theorem selectionRetainsExactly (items : List Nat) (pair : Nat × List Nat)
+ (selected : pair ∈ selections items) : List.Perm items (pair.1::pair.2) := by
+ induction items generalizing pair with
+ | nil=>cases selected
+ | cons x xs ih=>
+  cases selected with
+  | head=>exact List.Perm.refl _
+  | tail _ h=>
+   obtain ⟨origin,present,equality⟩ := SFT.Foundation.Count.TraceDerivation.memMapPreimage _ _ _ h
+   cases equality
+   exact (List.Perm.cons x (ih origin present)).trans (List.Perm.swap origin.1 x origin.2)
+
+theorem enumerationRetainsExactly (n : Nat) (items order : List Nat)
+ (size : items.length=n) (generated : order ∈ permutationsAt n items) : List.Perm order items := by
+ induction n generalizing items order with
+ | zero=>
+  cases items with
+  | nil=>cases generated with
+    | head=>exact .nil
+    | tail _ h=>cases h
+  | cons x xs=>cases size
+ | succ n ih=>
+  obtain ⟨pair,selected,mapped⟩ := SFT.Foundation.CommonRefinement.memFlatMapOrigin _ _ _ generated
+  obtain ⟨suffix,present,equality⟩ := SFT.Foundation.Count.TraceDerivation.memMapPreimage _ _ _ mapped
+  cases equality
+  have original := selectionRetainsExactly items pair selected
+  have lengths := permLength original
+  have residualSize : pair.2.length=n := Nat.succ.inj (lengths.symm.trans size)
+  exact (List.Perm.cons pair.1 (ih pair.2 suffix residualSize present)).trans original.symm
+
+theorem originalPermutationCensusExact (items order : List Nat) :
+ order ∈ permutations items ↔ List.Perm order items :=
+ ⟨fun h=>enumerationRetainsExactly items.length items order rfl h,
+  fun h=>completeOriginalPermutationCensus items order h⟩
+
+theorem cellInputOrderIndependent (left right order : List Nat)
+ (sameOccurrences : List.Perm left right) :
+ order ∈ permutations left ↔ order ∈ permutations right :=
+ ⟨fun h=>completeOriginalPermutationCensus right order
+   ((originalPermutationCensusExact left order).mp h |>.trans sameOccurrences),
+  fun h=>completeOriginalPermutationCensus left order
+   ((originalPermutationCensusExact right order).mp h |>.trans sameOccurrences.symm)⟩
+theorem generatedCellProductExact (cells : List (List Nat)) (order : List Nat) :
+ order ∈ cellOrders cells ↔ ∃ parts, PermutedCells cells parts ∧ parts.flatten=order := by
+ constructor
+ · intro generated
+   induction cells generalizing order with
+   | nil=>cases generated with
+     | head=>exact ⟨[],.nil,rfl⟩
+     | tail _ h=>cases h
+   | cons cell cells ih=>
+    obtain ⟨first,selected,mapped⟩ := SFT.Foundation.CommonRefinement.memFlatMapOrigin _ _ _ generated
+    obtain ⟨suffix,present,equality⟩ := SFT.Foundation.Count.TraceDerivation.memMapPreimage _ _ _ mapped
+    obtain ⟨parts,retained,flat⟩ := ih suffix present
+    refine ⟨first::parts,.cons ((originalPermutationCensusExact cell first).mp selected) retained,?_⟩
+    change first++parts.flatten=order
+    rw [flat]
+    exact equality
+ · intro ⟨parts,retained,equality⟩
+   cases equality
+   exact completeCellProduct cells parts retained
+
+theorem cellProductInputOrderIndependent (left right : List (List Nat)) (order : List Nat)
+ (sameCells : PermutedCells left right) :
+ order ∈ cellOrders left ↔ order ∈ cellOrders right := by
+ induction sameCells generalizing order with
+ | nil=>exact Iff.rfl
+ | @cons cell other cells others same tail ih=>
+  constructor
+  · intro generated
+    obtain ⟨first,selected,mapped⟩ := SFT.Foundation.CommonRefinement.memFlatMapOrigin _ _ _ generated
+    obtain ⟨suffix,present,equality⟩ := SFT.Foundation.Count.TraceDerivation.memMapPreimage _ _ _ mapped
+    cases equality
+    exact SFT.Foundation.CommonRefinement.memFlatMap _ _ first _
+     ((cellInputOrderIndependent cell other first same.symm).mp selected)
+     (mappedMember (fun rest=>first++rest) ((ih suffix).mp present))
+  · intro generated
+    obtain ⟨first,selected,mapped⟩ := SFT.Foundation.CommonRefinement.memFlatMapOrigin _ _ _ generated
+    obtain ⟨suffix,present,equality⟩ := SFT.Foundation.Count.TraceDerivation.memMapPreimage _ _ _ mapped
+    cases equality
+    exact SFT.Foundation.CommonRefinement.memFlatMap _ _ first _
+     ((cellInputOrderIndependent cell other first same.symm).mpr selected)
+     (mappedMember (fun rest=>first++rest) ((ih suffix).mpr present))
+
+theorem candidateWordSetInputOrderIndependent (graph : MolecularGraphCarrier.Graph)
+ (left right : List (List Nat)) (code : Code) (sameCells : PermutedCells left right) :
+ code ∈ candidates graph left ↔ code ∈ candidates graph right := by
+ constructor
+ · intro generated
+   obtain ⟨order,present,equality⟩ := SFT.Foundation.Count.TraceDerivation.memMapPreimage _ _ _ generated
+   cases equality
+   exact mappedMember (wordForOrder graph) ((cellProductInputOrderIndependent left right order sameCells).mp present)
+ · intro generated
+   obtain ⟨order,present,equality⟩ := SFT.Foundation.Count.TraceDerivation.memMapPreimage _ _ _ generated
+   cases equality
+   exact mappedMember (wordForOrder graph) ((cellProductInputOrderIndependent left right order sameCells).mpr present)
+theorem permutationCountInputOrderIndependent (left right : List (List Nat))
+ (sameCells : PermutedCells left right) : permutationCount left=permutationCount right := by
+ have counts : ∀ initial,
+   left.foldl (fun n cell=>n*factorial cell.length) initial =
+   right.foldl (fun n cell=>n*factorial cell.length) initial := by
+  intro initial
+  induction sameCells generalizing initial with
+  | nil=>rfl
+  | @cons cell other cells others same tail ih=>
+   change cells.foldl (fun n cell=>n*factorial cell.length) (initial*factorial cell.length) =
+    others.foldl (fun n cell=>n*factorial cell.length) (initial*factorial other.length)
+   rw [permLength same]
+   exact ih _
+ exact counts 1
 end SFT.Chemistry.MolecularGraphExhaustion

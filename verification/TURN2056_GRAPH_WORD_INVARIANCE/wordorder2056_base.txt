@@ -1,0 +1,139 @@
+private theorem truthExt (a b : Bool) (forward : a=true → b=true) (reverse : b=true → a=true) : a=b := by
+ cases a <;> cases b
+ · rfl
+ · have h := reverse rfl; cases h
+ · have h := forward rfl; cases h
+ · rfl
+private theorem bothTrue (a b : Bool) (h : a && b=true) : a=true ∧ b=true := by
+ cases a <;> cases b <;> cases h
+ exact ⟨rfl,rfl⟩
+def natLE (a b : Nat) : Bool := decide (a≤b)
+theorem natOrder : OrderFacts natLE := by
+ constructor
+ · intro a; exact decide_eq_true (Nat.le_refl a)
+ · intro a b
+   cases Nat.le_total a b with
+   | inl h=>exact Or.inl (decide_eq_true h)
+   | inr h=>exact Or.inr (decide_eq_true h)
+ · intro a b c h j
+   exact decide_eq_true (Nat.le_trans (of_decide_eq_true h) (of_decide_eq_true j))
+ · intro a b h j
+   exact Nat.le_antisymm (of_decide_eq_true h) (of_decide_eq_true j)
+def byteLE (a b : UInt8) : Bool := natLE a.toNat b.toNat
+theorem byteOrder : OrderFacts byteLE :=
+ ⟨fun a=>natOrder.reflexive a.toNat,fun a b=>natOrder.total a.toNat b.toNat,
+  fun a b c=>natOrder.transitive a.toNat b.toNat c.toNat,
+  fun a b h j=>UInt8.toNat_inj.mp (natOrder.antisymmetric a.toNat b.toNat h j)⟩
+
+theorem byteLexAgreement (xs ys : List UInt8) : Text.lexLE xs ys=lex byteLE xs ys := by
+ induction xs generalizing ys with
+ | nil=>rfl
+ | cons a as ih=>cases ys with
+   | nil=>rfl
+   | cons b bs=>
+    cases equal : (a.toNat == b.toNat) with
+    | true=>
+     have same := UInt8.toNat_inj.mp (Nat.eq_of_beq_eq_true equal)
+     cases same
+     rw [Text.lexLE,equal,lex,byteOrder.reflexive]
+     exact ih bs
+    | false=>
+     have different : a.toNat ≠ b.toNat := by
+      intro same; rw [same,Nat.beq_refl] at equal; cases equal
+     have split : byteLE a b && byteLE b a=false := by
+      cases h : byteLE a b <;> cases j : byteLE b a
+      · rfl
+      · rfl
+      · rfl
+      · exact False.elim (different (natOrder.antisymmetric _ _ h j))
+     rw [Text.lexLE,equal,lex,split]
+     apply truthExt
+     · intro lt; exact decide_eq_true (Nat.le_of_lt (of_decide_eq_true lt))
+     · intro le; exact decide_eq_true (Nat.lt_of_le_of_ne (of_decide_eq_true le) different)
+
+private theorem stringBytesInjective (a b : String)
+ (same : a.toUTF8.data.toList=b.toUTF8.data.toList) : a=b := by
+ cases a with
+ | ofByteArray a validA=>cases b with
+   | ofByteArray b validB=>cases a with
+     | mk a=>cases b with
+       | mk b=>cases a with
+         | mk a=>cases b with
+           | mk b=>cases same; rfl
+
+theorem stringOrder : OrderFacts Text.le := by
+ constructor
+ · intro a; exact (byteLexAgreement _ _).trans ((listOrder byteLE byteOrder).reflexive _)
+ · intro a b
+   cases (listOrder byteLE byteOrder).total a.toUTF8.data.toList b.toUTF8.data.toList with
+   | inl h=>exact Or.inl ((byteLexAgreement _ _).trans h)
+   | inr h=>exact Or.inr ((byteLexAgreement _ _).trans h)
+ · intro a b c h j
+   exact (byteLexAgreement _ _).trans ((listOrder byteLE byteOrder).transitive _ _ _
+    ((byteLexAgreement _ _).symm.trans h) ((byteLexAgreement _ _).symm.trans j))
+ · intro a b h j
+   exact stringBytesInjective a b ((listOrder byteLE byteOrder).antisymmetric _ _
+    ((byteLexAgreement _ _).symm.trans h) ((byteLexAgreement _ _).symm.trans j))
+
+private theorem natListsEqual (xs ys : List Nat) (same : (xs==ys)=true) : xs=ys := by
+ induction xs generalizing ys with
+ | nil=>cases ys with
+   | nil=>rfl
+   | cons y ys=>cases same
+ | cons x xs ih=>cases ys with
+   | nil=>cases same
+   | cons y ys=>
+    change ((x==y) && (xs==ys))=true at same
+    have both := bothTrue _ _ same
+    have head := Nat.eq_of_beq_eq_true both.1
+    cases head
+    exact congrArg (List.cons x) (ih ys both.2)
+private theorem natListsReflexive (xs : List Nat) : (xs==xs)=true := by
+ induction xs with
+ | nil=>rfl
+ | cons x xs ih=>
+  change ((x==x) && (xs==xs))=true
+  rw [Nat.beq_refl,ih]
+  rfl
+private theorem mappedByteInjective (xs ys : List UInt8)
+ (same : xs.map UInt8.toNat=ys.map UInt8.toNat) : xs=ys := by
+ induction xs generalizing ys with
+ | nil=>cases ys with
+   | nil=>rfl
+   | cons y ys=>cases same
+ | cons x xs ih=>cases ys with
+   | nil=>cases same
+   | cons y ys=>
+    have head := congrArg List.head? same
+    have tail := congrArg List.tail same
+    have eqNat : x.toNat=y.toNat := Option.some.inj head
+    have sameHead := UInt8.toNat_inj.mp eqNat
+    cases sameHead
+    exact congrArg (List.cons x) (ih ys tail)
+theorem textEqualSound (a b : String) (same : Text.equal a b=true) : a=b :=
+ stringBytesInjective a b (mappedByteInjective _ _ (natListsEqual _ _ same))
+theorem textEqualReflexive (a : String) : Text.equal a a=true := natListsReflexive _
+
+theorem stringListAgreement (xs ys : List String) : stringListLE xs ys=lex Text.le xs ys := by
+ induction xs generalizing ys with
+ | nil=>rfl
+ | cons a as ih=>cases ys with
+   | nil=>rfl
+   | cons b bs=>cases equal : Text.equal a b with
+     | true=>
+      have same := textEqualSound a b equal
+      cases same
+      rw [stringListLE,equal,lex,stringOrder.reflexive]
+      exact ih bs
+     | false=>
+      have split : Text.le a b && Text.le b a=false := by
+       cases h : Text.le a b <;> cases j : Text.le b a
+       · rfl
+       · rfl
+       · rfl
+       · have same := stringOrder.antisymmetric a b h j
+         cases same
+         rw [textEqualReflexive] at equal
+         cases equal
+      rw [stringListLE,equal,lex,split]
+      rfl

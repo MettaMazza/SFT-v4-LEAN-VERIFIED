@@ -1,0 +1,10 @@
+import SFT.Chemistry.MolecularGraphMinimum
+#print axioms SFT.Chemistry.MolecularGraphMinimum.choose
+#print axioms SFT.Chemistry.MolecularGraphMinimum.chosenBelowLeft
+#print axioms SFT.Chemistry.MolecularGraphMinimum.chosenBelowRight
+#print axioms SFT.Chemistry.MolecularGraphMinimum.minimumFoldMember
+#print axioms SFT.Chemistry.MolecularGraphMinimum.minimumFoldBounds
+#print axioms SFT.Chemistry.MolecularGraphMinimum.leastIsGeneratedMinimum
+#print axioms SFT.Chemistry.MolecularGraphMinimum.leastIndependentOfCandidateOrder
+#print axioms SFT.Chemistry.MolecularGraphMinimum.leastWordInputOrderIndependent
+#print axioms SFT.Chemistry.MolecularGraphMinimum.originalEnumerationInputOrderIndependent

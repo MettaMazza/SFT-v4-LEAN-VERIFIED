@@ -18973,3 +18973,17 @@ import SFT.Chemistry.PredictionApplicabilityAnalysis
 import SFT.Chemistry.PredictionApplicabilityExperiment
 
 import SFT.Chemistry.PredictionApplicabilityValidation
+
+import SFT.Chemistry.ChemicalAlgorithmCorrespondence
+
+import SFT.Chemistry.ChemicalAlgorithmPermutation
+
+import SFT.Chemistry.ChemicalAlgorithmCorrespondenceGrammar
+
+import SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence
+
+import SFT.Chemistry.ChemicalAlgorithmCorrespondenceAnalysis
+
+import SFT.Chemistry.ChemicalAlgorithmCorrespondenceExperiment
+
+import SFT.Chemistry.ChemicalAlgorithmCorrespondenceValidation

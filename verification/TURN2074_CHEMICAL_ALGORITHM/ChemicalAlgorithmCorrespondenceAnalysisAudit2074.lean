@@ -1,0 +1,6 @@
+import SFT.Chemistry.ChemicalAlgorithmCorrespondenceAnalysis
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceAnalysis.claimId
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceAnalysis.targetIds
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceAnalysis.independentSurface
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceAnalysis.exactAnalysis

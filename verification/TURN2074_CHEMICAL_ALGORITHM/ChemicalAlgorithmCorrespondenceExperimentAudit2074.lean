@@ -1,0 +1,16 @@
+import SFT.Chemistry.ChemicalAlgorithmCorrespondenceExperiment
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceExperiment.claimId
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceExperiment.experimentId
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceExperiment.expectedLabel
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceExperiment.falsification
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceExperiment.sourceIds
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceExperiment.targetIds
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceExperiment.snapshotHashes
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceExperiment.predictionDocument
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceExperiment.registration
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceExperiment.programFields
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceExperiment.labelValue
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceExperiment.envelope
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceExperiment.dimensions
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceExperiment.distinct
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceExperiment.validateSpec

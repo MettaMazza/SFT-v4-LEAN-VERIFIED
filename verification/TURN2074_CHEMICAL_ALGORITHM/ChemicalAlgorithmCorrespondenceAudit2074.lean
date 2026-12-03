@@ -1,0 +1,11 @@
+import SFT.Chemistry.ChemicalAlgorithmCorrespondence
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondence.naturalListEqual
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondence.permutationAdmitted
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondence.atomAt
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondence.inversePosition
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondence.transformed
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondence.pairedCanonical
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondence.classicalQuantumCorrespondence
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondence.incompletePermutationRejected
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondence.pairedCanonicalExact
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondence.correspondenceExact

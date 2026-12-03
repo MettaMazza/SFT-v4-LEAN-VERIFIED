@@ -1,0 +1,22 @@
+import SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.witnesses
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.claimId
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.dependencies
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.candidateRecord
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.completenessRecord
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.registrationData
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.registration
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.censusData
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.census
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.decisionData
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.decideCandidate
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.closureValue
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.exclusions
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.closureData
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.closure
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.control
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.runControls
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.ChemicalAlgorithmCorrespondenceEvidence.decisionSurvival

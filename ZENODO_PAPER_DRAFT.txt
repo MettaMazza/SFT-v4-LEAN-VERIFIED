@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,390 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,391 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,390 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,391 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -61903,3 +61903,65 @@ The native implementation reconstructs these values from the original records an
 Prediction Uncertainty and Applicability is complete. The cumulative translation is 1,390 of 2,781 source entries. All 128 own audited declarations have empty transitive Lean axiom dependencies.
 
 Original source: commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/computational_chemistry_laws_v1.py:applicability_boundary and LAW_ROWS013; computational_chemistry_batch_v1.py:SPECS_BY_NUMBER013; computational_chemistry_validation_v1.py:_independent_surface013,exact_analysis,ComputationalChemistryValidator.validate. Lean: SFT/Chemistry/PredictionApplicability.lean (containsExact,uniqueExact,differenceExact,insertPermutation,sortedPermutation,missingExact,applicabilityBoundary), PredictionApplicabilitySets.lean (uniqueHasNoDuplicates,differenceContainsNoDuplicates,completeSupportIff,acceptedWhenComplete), PredictionApplicabilityGrammar.lean, PredictionApplicabilityEvidence.lean, PredictionApplicabilityAnalysis.lean, PredictionApplicabilityExperiment.lean and PredictionApplicabilityValidation.lean. Evidence: verification/TURN2073_PREDICTION_APPLICABILITY_COMPLETION.json and verification/TURN2073_PREDICTION_APPLICABILITY. Chronology: TIMELINE.txt TURN2073.
+
+Classical and quantum chemical algorithm correspondence
+
+The original operation takes a held molecular graph G with n atoms and a sequence p of positive positions. Its admission condition is exactly
+
+sort(p)=[1,2,…,n].
+
+The native list-equality proofs establish that the executable equality test is true precisely when these two lists are equal. Thus the guard retains the original complete one-based permutation domain. An incomplete, repeated, shortened or extended permutation returns the original error, "reversible chemical permutation is incomplete".
+
+For an admitted permutation p=(p₁,…,pₙ), the source constructs the inverse position map
+
+ι(pⱼ)=j,  1≤j≤n.
+
+The transformed atom sequence is
+
+A′ⱼ=A_(pⱼ).
+
+Every bond is transported by the same position map. For a source bond b=(ℓ,r,o,f), with positive order o and retained orientation f,
+
+b′=(ι(ℓ),ι(r),o,f).
+
+Both order and orientation are retained exactly. The original bond and molecular-graph constructors check the resulting held carrier. Atom labels retain their element, isotope, charge-hand, charge-magnitude and orientation distinctions. No alternative mode-specific molecular carrier is introduced.
+
+Let Can(G′) be the existing complete canonical graph operation. It refines the held atom cells, enumerates every unresolved cell permutation, builds the complete atom and bond words and selects the least exact word. The already verified candidate-count, input-order and relabelling theorems are reused. The source's declared enumeration limit and exhaustion outcome remain unchanged.
+
+The two source calls are
+
+classical=Can(G′),
+reversible_branch=Can(G′).
+
+The native paired-output theorem proves that every successful returned pair has equal components. The full correspondence theorem propagates the original transformation and canonical-operation errors and establishes
+
+classical_quantum_correspondence(G,p)=Ok(c,q) ⇒ c=q.
+
+The scientific dependency also supplies the operational correspondence, inverse execution and complete observation records. For an admitted molecular process with finite bijective transition rows T=[(sᵢ,tᵢ)], the classical trace records each input, held chemical law and result. Its projection is
+
+π_classical(T)=[(sᵢ,tᵢ)].
+
+The reversible gate uses singleton words,
+
+([sᵢ],[tᵢ]),
+
+whose exact decoding is
+
+decode(gateRows(T))=T.
+
+The existing completeDecodedCorrespondence theorem identifies the classical projection and decoded reversible rows. The constructedExecution theorem goes further: every process accepted by the original molecular-process constructor has a successful reversible execution E satisfying
+
+E.decodedRows=T,
+E.inverseRestores=true,
+|E.records|=|T|,
+∀ record∈E.records, |record|=|T|.
+
+These results follow from the generated admitted initial state and gate, the forward/inverse round trip, singleton branch preservation and existence of the complete generated measurements. They are the existing V3-derived operational proofs, retained alongside the present exact graph-permutation operation. Current source hashes for all four retained correspondence modules match their completed source-bound receipt.
+
+Native verification compares 1,961 complete source results: all permutations of the held graph collection through four vertices, additional exact atom/bond-field variants, and incomplete, repeated, shortened or extended permutations. Every successful comparison checks both complete canonical words and all fields of the transformed graph. Every rejected case checks the original error. These comparisons use the actual operations on runtime input data; stored expected outputs do not supply the native result.
+
+The original eight binary grammar axes retain all 256 alternatives and the exact decisions, controls and closure. The independent source comparison reuses the original twelve captured JSON/SDF pairs, requiring equality of their reconstructed atom and bond counts. All eight analysis fields and eight registered target rows match the source; omitted targets, absent records, changed SDF counts and an empty record collection are rejected. The independent candidate validator accepts the native output and rejects an omitted candidate, an extra survivor and a failed control. All twelve downstream custody fields match separately, with the original TargetVault constructor exception preserved as the original full-entrypoint outcome.
+
+Classical/Quantum Algorithm Correspondence is complete. The cumulative translation is 1,391 of 2,781 source entries. All 123 own audited declarations have empty transitive Lean axiom dependencies; existing canonical and operational-correspondence proofs are reused.
+
+Original source: commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/computational_chemistry_laws_v1.py:classical_quantum_correspondence,canonical_graph_code and LAW_ROWS014; computational_chemistry_batch_v1.py:SPECS_BY_NUMBER014; computational_chemistry_validation_v1.py:_independent_surface014,exact_analysis,ComputationalChemistryValidator.validate. Operational dependency: classical_quantum_correspondence_law_v1.py. Lean: SFT/Chemistry/ChemicalAlgorithmCorrespondence.lean (permutationAdmitted,transformed,pairedCanonicalExact,correspondenceExact), ChemicalAlgorithmPermutation.lean (naturalListEqualSound,naturalListEqualReflexive,permutationGuardExact), ChemicalAlgorithmCorrespondenceGrammar.lean, ChemicalAlgorithmCorrespondenceEvidence.lean, ChemicalAlgorithmCorrespondenceAnalysis.lean, ChemicalAlgorithmCorrespondenceExperiment.lean and ChemicalAlgorithmCorrespondenceValidation.lean. Reused proofs: MolecularGraphRelabelling.lean (exactEnumerationRenaming,refinedCellEnumerationRenaming), MolecularCorrespondence.lean (completeDecodedCorrespondence), MolecularCorrespondenceDerivation.lean (constructedRoundTrip,generatedMeasurementsExist,constructedExecution). Evidence: verification/TURN2074_CHEMICAL_ALGORITHM_COMPLETION.json, verification/TURN2074_CHEMICAL_ALGORITHM and verification/TURN1308_CORRESPONDENCE_COMPLETION.json. Chronology: TIMELINE.txt TURN2074.

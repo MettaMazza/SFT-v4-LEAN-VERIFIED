@@ -1,0 +1,148 @@
+{
+  "program": {
+    "instructions": [
+      {
+        "arguments": [
+          "registered-premise"
+        ],
+        "destination": "premise",
+        "opcode": "input"
+      },
+      {
+        "arguments": [
+          "chemical-observation",
+          "complete-anal-019-postseal-source-vector"
+        ],
+        "destination": "prediction",
+        "opcode": "label"
+      },
+      {
+        "arguments": [
+          "premise",
+          "prediction"
+        ],
+        "destination": "bound-result",
+        "opcode": "pair"
+      },
+      {
+        "arguments": [
+          "prediction"
+        ],
+        "destination": "",
+        "opcode": "emit"
+      }
+    ],
+    "program_id": "SFT-EXP-CHEM-ELECTROPHORETIC-MOBILITY-SEPARATION-019-prediction",
+    "schema": "sft-v3-fold-program/1"
+  },
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-CHEM-ELECTROPHORETIC-MOBILITY-SEPARATION-019",
+    "comparison_implementation_inaccessible_to_prediction_execution": true,
+    "development_observation_disclosed": true,
+    "experiment_id": "SFT-EXP-CHEM-ELECTROPHORETIC-MOBILITY-SEPARATION-019",
+    "external_target_api_absent_from_candidate_generator_and_eliminator": true,
+    "falsification_condition": "ANAL-019 halts if its survivor is nonunique; any registered source, target, value, line, page, condition, unit, uncertainty, favorable, adverse, absent, unavailable, unresolved, fitted, superseded or transport row is omitted; the implementation-distinct reconstruction disagrees; any dependency is missing; or external evidence selects the native law.",
+    "frozen_relation": "held-species-and-particle-identity__held-charge-motion-side__held-medium-pH-temperature-condition__held-field-direction-and-resource__exact-positive-mobility-magnitude-or-EmptyOne__exact-trajectory-and-pairwise-separation__complete-mobility-error-absence-custody__successor-retains-and-appends-species",
+    "not_claimed_as_unknown-target_forward_prediction": true,
+    "observation_may_have_informed_question_and_candidate_relation": true,
+    "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "chemical-observation",
+            "complete-anal-019-postseal-source-vector"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-CHEM-ELECTROPHORETIC-MOBILITY-SEPARATION-019-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "provenance": "observational_derivation",
+    "sealed_consequence_label": "complete-anal-019-postseal-source-vector",
+    "target_content_inaccessible_to_prediction_execution": true,
+    "target_references": [
+      [
+        "SFT-CHEM-ANAL-019-SPECIES-CHARGE-IDENTITY",
+        "NIST-SRM-1980-ELECTROPHORETIC-MOBILITY",
+        "sft chem anal 019 species charge identity",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-019-MEDIUM-FIELD-CONDITION",
+        "NIST-SP260-209-ZETA-MOBILITY",
+        "sft chem anal 019 medium field condition",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-019-COMPLETE-MOBILITY-VECTOR",
+        "NIST-SRM-1980-ELECTROPHORETIC-MOBILITY",
+        "sft chem anal 019 complete mobility vector",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-019-TRAJECTORY-SEPARATION",
+        "NIST-SP260-209-ZETA-MOBILITY",
+        "sft chem anal 019 trajectory separation",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-019-ORIENTATION-MAGNITUDE-TRANSLATION",
+        "NIST-SRM-1980-ELECTROPHORETIC-MOBILITY",
+        "sft chem anal 019 orientation magnitude translation",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-019-UNCERTAINTY-CONDITION",
+        "NIST-SP260-209-ZETA-MOBILITY",
+        "sft chem anal 019 uncertainty condition",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-019-STATUS-ADVERSE-ABSENT",
+        "NIST-SRM-1980-ELECTROPHORETIC-MOBILITY",
+        "sft chem anal 019 status adverse absent",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-019-COMPLETE-SOURCE",
+        "NIST-SP260-209-ZETA-MOBILITY",
+        "sft chem anal 019 complete source",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ]
+    ]
+  }
+}

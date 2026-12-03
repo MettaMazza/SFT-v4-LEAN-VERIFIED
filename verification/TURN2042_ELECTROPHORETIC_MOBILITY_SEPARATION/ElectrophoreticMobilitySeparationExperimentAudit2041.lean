@@ -1,0 +1,16 @@
+import SFT.Chemistry.ElectrophoreticMobilitySeparationExperiment
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationExperiment.claimId
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationExperiment.experimentId
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationExperiment.expectedLabel
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationExperiment.falsification
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationExperiment.sourceIds
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationExperiment.targetIds
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationExperiment.snapshotHashes
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationExperiment.predictionDocument
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationExperiment.registration
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationExperiment.programFields
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationExperiment.labelValue
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationExperiment.envelope
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationExperiment.dimensions
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationExperiment.distinct
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationExperiment.validateSpec

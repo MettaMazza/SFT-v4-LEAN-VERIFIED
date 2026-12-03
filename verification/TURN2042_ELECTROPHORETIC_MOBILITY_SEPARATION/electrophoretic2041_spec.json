@@ -1,0 +1,248 @@
+{
+  "claim_id": "SFT-CHEM-ELECTROPHORETIC-MOBILITY-SEPARATION-019",
+  "title": "Fold electrophoretic mobility and separation law",
+  "statement": "Held species, charge orientation and medium force exact positive mobility magnitude, trajectory and separation custody.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-CHEM-ANALYTICAL-COMPLETE-RECORD-001",
+    "SFT-CHEM-IONIC-MOBILITY-TRANSFERENCE-008",
+    "SFT-CHEM-ANALYTICAL-SELECTIVITY-INTERFERENCE-005"
+  ],
+  "generation_rule": "Generate the literal product of the eight frozen ANAL-019 custody decisions.",
+  "grammar_boundary": "Eight binary dimensions exhaust the registered ANAL-019 carrier, relation, exact-support, condition, custody and extension forms; 2^8 = 256 generated candidates.",
+  "dimensions": [
+    {
+      "key": "species",
+      "choices": [
+        {
+          "name": "mobility-without-species",
+          "admitted": false,
+          "reason": "A mobility value loses species identity."
+        },
+        {
+          "name": "held-species-and-particle-identity",
+          "admitted": true,
+          "reason": "Species identity remains."
+        }
+      ]
+    },
+    {
+      "key": "charge",
+      "choices": [
+        {
+          "name": "signed-negative-mobility",
+          "admitted": false,
+          "reason": "A signed number conflates orientation and magnitude."
+        },
+        {
+          "name": "held-charge-motion-side",
+          "admitted": true,
+          "reason": "Orientation is held separately."
+        }
+      ]
+    },
+    {
+      "key": "medium",
+      "choices": [
+        {
+          "name": "medium-free-mobility",
+          "admitted": false,
+          "reason": "Medium and pH affect motion."
+        },
+        {
+          "name": "held-medium-pH-temperature-condition",
+          "admitted": true,
+          "reason": "Complete medium conditions remain."
+        }
+      ]
+    },
+    {
+      "key": "field",
+      "choices": [
+        {
+          "name": "unrecorded-field",
+          "admitted": false,
+          "reason": "Motion needs a retained applied-field boundary."
+        },
+        {
+          "name": "held-field-direction-and-resource",
+          "admitted": true,
+          "reason": "Field direction/resource remain."
+        }
+      ]
+    },
+    {
+      "key": "mobility",
+      "choices": [
+        {
+          "name": "floating-mobility",
+          "admitted": false,
+          "reason": "A float is not native exact support."
+        },
+        {
+          "name": "exact-positive-mobility-magnitude-or-EmptyOne",
+          "admitted": true,
+          "reason": "Magnitude is exact or absent."
+        }
+      ]
+    },
+    {
+      "key": "separation",
+      "choices": [
+        {
+          "name": "named-separated-or-not",
+          "admitted": false,
+          "reason": "A category loses trajectories and distances."
+        },
+        {
+          "name": "exact-trajectory-and-pairwise-separation",
+          "admitted": true,
+          "reason": "Trajectory/separation remain exact."
+        }
+      ]
+    },
+    {
+      "key": "custody",
+      "choices": [
+        {
+          "name": "selected-mobile-fraction",
+          "admitted": false,
+          "reason": "Selection erases immobile and adverse rows."
+        },
+        {
+          "name": "complete-mobility-error-absence-custody",
+          "admitted": true,
+          "reason": "Every status remains."
+        }
+      ]
+    },
+    {
+      "key": "extension",
+      "choices": [
+        {
+          "name": "refitted-added-species",
+          "admitted": false,
+          "reason": "Refitting changes earlier mobilities."
+        },
+        {
+          "name": "successor-retains-and-appends-species",
+          "admitted": true,
+          "reason": "Extension preserves prior species."
+        }
+      ]
+    }
+  ],
+  "exact_result": "held-species-and-particle-identity__held-charge-motion-side__held-medium-pH-temperature-condition__held-field-direction-and-resource__exact-positive-mobility-magnitude-or-EmptyOne__exact-trajectory-and-pairwise-separation__complete-mobility-error-absence-custody__successor-retains-and-appends-species",
+  "induction_base": "One complete held ANAL-019 record supplies the first lawful exact support or structural EmptyOne case.",
+  "induction_step": "Every successor appends a complete held record without changing any earlier carrier, condition, comparison, adverse result or uncertainty custody.",
+  "exclusions": [
+    "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no external value equation model fit sign zero outcome prominent row or favorable subset selects the survivor",
+    "all favorable adverse absent unavailable unresolved predicted fitted uncertain superseded and transport rows remain"
+  ],
+  "operational_witnesses": [
+    [
+      "species",
+      "Species identity remains.",
+      true
+    ],
+    [
+      "charge",
+      "Orientation is held separately.",
+      true
+    ],
+    [
+      "medium",
+      "Complete medium conditions remain.",
+      true
+    ],
+    [
+      "field",
+      "Field direction/resource remain.",
+      true
+    ],
+    [
+      "mobility",
+      "Magnitude is exact or absent.",
+      true
+    ],
+    [
+      "separation",
+      "Trajectory/separation remain exact.",
+      true
+    ],
+    [
+      "custody",
+      "Every status remains.",
+      true
+    ],
+    [
+      "extension",
+      "Extension preserves prior species.",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-ELECTROPHORETIC-MOBILITY-SEPARATION-019",
+  "expected_observation_label": "complete-anal-019-postseal-source-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-ANAL-019-SPECIES-CHARGE-IDENTITY",
+      "source_id": "NIST-SRM-1980-ELECTROPHORETIC-MOBILITY",
+      "source_locator": "sft chem anal 019 species charge identity",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-019-MEDIUM-FIELD-CONDITION",
+      "source_id": "NIST-SP260-209-ZETA-MOBILITY",
+      "source_locator": "sft chem anal 019 medium field condition",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-019-COMPLETE-MOBILITY-VECTOR",
+      "source_id": "NIST-SRM-1980-ELECTROPHORETIC-MOBILITY",
+      "source_locator": "sft chem anal 019 complete mobility vector",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-019-TRAJECTORY-SEPARATION",
+      "source_id": "NIST-SP260-209-ZETA-MOBILITY",
+      "source_locator": "sft chem anal 019 trajectory separation",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-019-ORIENTATION-MAGNITUDE-TRANSLATION",
+      "source_id": "NIST-SRM-1980-ELECTROPHORETIC-MOBILITY",
+      "source_locator": "sft chem anal 019 orientation magnitude translation",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-019-UNCERTAINTY-CONDITION",
+      "source_id": "NIST-SP260-209-ZETA-MOBILITY",
+      "source_locator": "sft chem anal 019 uncertainty condition",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-019-STATUS-ADVERSE-ABSENT",
+      "source_id": "NIST-SRM-1980-ELECTROPHORETIC-MOBILITY",
+      "source_locator": "sft chem anal 019 status adverse absent",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-019-COMPLETE-SOURCE",
+      "source_id": "NIST-SP260-209-ZETA-MOBILITY",
+      "source_locator": "sft chem anal 019 complete source",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+  "falsification_condition": "ANAL-019 halts if its survivor is nonunique; any registered source, target, value, line, page, condition, unit, uncertainty, favorable, adverse, absent, unavailable, unresolved, fitted, superseded or transport row is omitted; the implementation-distinct reconstruction disagrees; any dependency is missing; or external evidence selects the native law."
+}

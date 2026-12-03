@@ -18743,3 +18743,13 @@ import SFT.Chemistry.ChromatographicRetentionResolutionAnalysis
 import SFT.Chemistry.ChromatographicRetentionResolutionExperiment
 
 import SFT.Chemistry.ChromatographicRetentionResolutionValidation
+
+import SFT.Chemistry.ElectrophoreticMobilitySeparationGrammar
+
+import SFT.Chemistry.ElectrophoreticMobilitySeparationEvidence
+
+import SFT.Chemistry.ElectrophoreticMobilitySeparationAnalysis
+
+import SFT.Chemistry.ElectrophoreticMobilitySeparationExperiment
+
+import SFT.Chemistry.ElectrophoreticMobilitySeparationValidation

@@ -1,0 +1,6 @@
+import SFT.Chemistry.ElectrophoreticMobilitySeparationAnalysis
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationAnalysis.claimId
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationAnalysis.targetIds
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationAnalysis.independentSurface
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.ElectrophoreticMobilitySeparationAnalysis.exactAnalysis

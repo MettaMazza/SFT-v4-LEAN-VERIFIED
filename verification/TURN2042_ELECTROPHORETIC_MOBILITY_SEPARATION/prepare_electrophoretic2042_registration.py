@@ -1,0 +1,5 @@
+from pathlib import Path
+w=Path('work')
+s=(w/'register_electronneutron2038.py').read_text().replace('ElectronNeutronDiffraction','ElectrophoreticMobilitySeparation').replace('electronneutron2037','electrophoretic2041').replace('electronneutron2038','electrophoretic2042').replace('TURN2038','TURN2042').replace('ELECTRON_NEUTRON_DIFFRACTION','ELECTROPHORETIC_MOBILITY_SEPARATION').replace('SFT-CHEM-ELECTRON-NEUTRON-DIFFRACTION-017','SFT-CHEM-ELECTROPHORETIC-MOBILITY-SEPARATION-019').replace('== 1372','== 1374').replace('[017]','[019]').replace('instantiated at017','instantiated at019').replace("['html_nodes']==3476","['pdf_pages']==67")
+s=s.replace('Original full HTML tag/parent tree and nearest-table row ownership, two PDF page-count checks, eight targets, exact failure/omission and ten summary fields.','Original two complete PDF page projections, exact sum67 check, eight targets, exact failure/omission and nine summary fields.')
+s=s.replace('3476 HTML tags / 5 tables / 385 direct rows / 6 and 7 PDF pages','two PDF projections with 4 and 63 pages').replace('ten-field analysis','nine-field analysis');(w/'register_electrophoretic2042.py').write_text(s)

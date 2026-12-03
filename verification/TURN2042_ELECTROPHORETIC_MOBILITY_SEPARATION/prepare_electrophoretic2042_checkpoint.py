@@ -1,0 +1,15 @@
+from pathlib import Path
+w=Path('work')
+s=(w/'finish_electronneutron2038_checkpoint.py').read_text().replace('ElectronNeutronDiffraction','ElectrophoreticMobilitySeparation').replace('electronneutron2037','electrophoretic2041').replace('electronneutron2038','electrophoretic2042').replace('Program2037','Program2041').replace('Program2038','Program2042').replace('TURN2038','TURN2042').replace('ELECTRON_NEUTRON_DIFFRACTION','ELECTROPHORETIC_MOBILITY_SEPARATION').replace('checkpoint2038','checkpoint2042').replace("'2037'","'2041'").replace('==1373','==1375')
+a=s.index("with(r/'TIMELINE.txt')");b=s.index('mods=',a)
+s=s[:a]+'''with(r/'TIMELINE.txt').open('a')as f:f.write(f"""
+TURN2041–2042 — {now} — Electrophoretic Mobility/Separation complete at1375
+1. Followed recorded019cursor after018registration; read actual pinned statement, dependencies, eight axes, targets and original independent branch. Staged original claim execution/certificate/validator. Reused completed exact coordinate/vector functions; key019witnesses remain source-derived. Preserved all running jobs and existing audited work.
+2. Implemented exact independent operation using existing pdfPages: each named source must resolve uniquely, then sum both complete page-list lengths and compare with67. Original page projections contain4and63pages. No additional separate page-count criterion introduced. Bound source bytes and full page projections by SHA256.
+3. Compiled five entry modules with simultaneousolean/C generation; Grammar59,Evidence23,Analysis5,Experiment15,Validation8 emptyaxiom declarations. Reused44audited definitions/theorems; full audit154declarations with unchanged source hashes. Complete original programme and empirical validator passed with protected tree unchanged.
+4. Fresh native programme matched all256alternatives,registration,decisions,closure andcontrols; original independent validator plus three adverse cases passed. Fresh resolved comparison matched all9analysisfields,8targets/omission,4instructions/16registrationfields,12empiricalfields/4messages. Shared prefix reused only after actual prior native output, currentcode and267sharedsource bytes matched. No duplicate full-prefix replay.
+5. Registered immediately at1375 and updated counts/README/banner/correspondence. Added cumulative mathematical exposition of exact cross-product/gcd relations, vector/witness identities, eight grammar axes, page-list sum67, target conjunction and original source/custody boundary, with original/native/timeline links. Frozen review checkpoint for GitHub.
+6. Preserved supplementaryinfrarednative2224/comparison2209/controller2731, and bounded resources. Prior018publiccheckpoint verified before this publication. Inactive frozen-file relocation recovered storage with full SHA256verification and originalpathsymlinks; no activebuild/sessionrecords changed. Continue recorded next dependency toward1500reviewpackage; no goalstatuscontrol changes or Zenodo publication.
+""")
+'''+s[b:]
+(w/'finish_electrophoretic2042_checkpoint.py').write_text(s)

@@ -60438,3 +60438,26 @@ Lean correspondence: SFT/Chemistry/Pericyclic.lean; PericyclicWitnesses.lean; Pe
 Chronological execution references: TIMELINE.txt TURN1940 (native transform and witnesses), TURN1941 (grammar and source binding), TURN1942 (complete native analysis), TURN1943 (full empirical validation), TURN1944 (source-bound audit assembly and manuscript exposition). Supporting evidence is retained in verification/TURN1940_PERICYCLIC_CORE, TURN1941_PERICYCLIC_SOURCE, TURN1941_PERICYCLIC_GRAMMAR, TURN1942_PERICYCLIC_ANALYSIS and TURN1943_PERICYCLIC_VALIDATION.
 
 Registered complete at 1,346 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN1945_PERICYCLIC_COMPLETION.json; chronology TURN1945.
+
+Radical-network initiation, propagation and termination
+
+A retained radical network has state S=(i,A,B,U,C), where i identifies the state, A is the ordered complete atom carrier, B is the ordered bond tuple, U holds active radical supports and their owners, and C holds closed radical pairs. Structural absence of U or C is EmptyOne; an empty tuple is rejected. Each radical support occurs exactly once across U and C. Write R(S) for the set of these support identities. Atom membership, endpoint membership and support uniqueness are checked before a state is admitted.
+
+For initiation S0→S1, the exact carrier requirements are
+A0=A1, B0=B1, R(S0)=R(S1).
+The source has U0=EmptyOne and C0={(r1,r2,{a,b})}; the terminal has C1=EmptyOne and two active rows. Their support-to-owner dictionary has key set {r1,r2} and owner set {a,b}. Thus opening changes the representation of the retained pair into two retained active sites without creating either support.
+
+For a propagation step S→T, A(S)=A(T) and R(S)=R(T); both closed-pair components are EmptyOne and both active components are present. Let uS,uT be the support-to-owner maps and bS,bT the held-bond-support-to-bond maps. Their domains agree. The changed sets are
+ΔU={r∈dom(uS):uS(r)≠uT(r)}, |ΔU|=1,
+ΔB={h∈dom(bS):bS(h)≠bT(h)}, |ΔB|=1.
+For their unique changed support r and bond layer h, put a=uS(r), a′=uT(r), e=endpoints(bS(h)), e′=endpoints(bT(h)). The original local rule is
+ a′∈e, a∈e′, |e∩e′|=1.
+Consequently one retained active support changes owner while one retained monomer layer changes incidence. Dictionary construction preserves the original last-value behavior for a repeated key; ordered carrier and bond comparisons remain distinct from endpoint and radical-support set comparisons.
+
+Termination again requires A(S)=A(T), B(S)=B(T) and R(S)=R(T). Two active rows close into one pair whose support set equals the active-map domain and whose endpoint set equals its owner set. The terminal active component is EmptyOne.
+
+The finite network is (I,P1,…,Pn,T), n>0. Its assembly checks every adjacent equality terminal(Qj)=source(Qj+1), the initiation/propagation/termination kind labels, and Rretained(Qj)=Rretained(I) for every step. The stored positive propagation count is exactly n. No measured chain length is used to select a step.
+
+The source example begins with owners (i,j). Its first propagation relocates layer m from {m1,m2} to {i,m1} and the first active owner from i to m2. The second relocates layer n from {n1,n2} to {m2,n1} and that owner from m2 to n2. The final pair closes at {n2,j}. Hence n=2 and both support identities survive the entire chain. The Lean theorem originalTenWitnessesPass verifies all ten original operational witnesses, including rejection of omitted propagation and reversed noncontiguous propagation. Its Lean axiom dependency set is empty, as are those of the four native transition and network operations.
+
+Source correspondence: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/radical_reaction_network_law_v1.py, RadicalNetworkState, RadicalStep, forced_initiation, forced_propagation, forced_termination, forced_radical_network, _example and _witnesses. Lean: SFT/Chemistry/RadicalNetwork.lean. Verification: verification/TURN2003_RADICAL_TRANSITIONS. Chronological record: TIMELINE.txt, TURN2003. This subsection records the verified native transition construction and original example; the entry’s complete empirical binding is recorded separately on completion.

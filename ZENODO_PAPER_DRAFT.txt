@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,403 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,404 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,403 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,404 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -62393,3 +62393,28 @@ Lean verification: SFT/Chemistry/PolymerDegradation.lean and corresponding Gramm
 Chronological implementation and verification: TIMELINE.txt, TURN2086. Completion evidence: verification/TURN2086_POLYMER_DEGRADATION_COMPLETION.json.
 
 Verification: 119 declarations across six modules have empty axiom dependencies. All 1,443 exact operation cases, complete 256-candidate programme and original controls, own analysis and full original validator agree with V3. The original independent validator accepts the native output and rejects all three adverse variants.
+
+Polymer Chemistry-to-Materials handoff (POLY013)
+
+V3's handoff takes the retained chemical record C and bulk-property record M as finite tuples of opaque entries. The chemical record supplies the molecular architecture and state; the Materials record supplies the separately owned sample and bulk-property information. The handoff operation applies the original paired-record guard:
+
+  H(C,M) = error("polymer handoff requires complete paired records")
+           when C=[] or M=[],
+  H(C,M) = (HeldLabel("polymer-handoff","complete-paired-records"),
+            "chemistry","materials") otherwise.
+
+The resulting acceptance statement is exact for every retained record content:
+
+  H(C,M)=accepted_result  if and only if  C≠[] and M≠[].
+
+The Lean translation proves rejection for each missing side, acceptance for every pair of nonempty records, and necessity of both records for an accepted result. Record contents remain opaque to this operation, exactly as in the original implementation. Its output preserves Chemistry as the molecular-record owner and Materials as the bulk-property owner in that order.
+
+The original independent witness uses C=(architecture,phase) and M=(strength,strain). Both have two retained entries. Their source witness pairs the two input records with the ordered owners (chemistry,materials), and the native handoff returns the original held label and those same owners.
+
+The complete eight-axis grammar preserves both records, source-bound pairing, unique ownership, Chemistry-to-Materials direction, separate lawful extension for new evidence, mandatory rejection of a missing side and the full ownership/dependency trace. All 256 alternatives, original controls and closure decisions remain present. The empirical binding retains the four paired handoff rows, with crosslinked-PEGDMA first and PLA-32-reference last. Its ownership summary assigns molecular_architecture to chemistry and bulk_property to materials; all eight entry targets remain included.
+
+Original source: pinned commit76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/polymer_chemistry_laws_v1.py:chemistry_materials_handoff and LAW_ROWS013; polymer_chemistry_batch_v1.py:SPEC_BY_NUMBER013; polymer_chemistry_validation_v1.py:_family_measurement_check013, exact_analysis and PolymerChemistryValidator; claims/SFT-CHEM-POLYMER-MATERIALS-HANDOFF-013/independent_validator.py.
+Lean verification: SFT/Chemistry/PolymerMaterialsHandoff.lean and the corresponding Grammar, Evidence, Analysis, Experiment and Validation modules; held label construction reuses SFT/Physics/CapabilityValues.lean.
+Chronological implementation and verification: TIMELINE.txt, TURN2087. Completion evidence: verification/TURN2087_POLYMER_MATERIALS_HANDOFF_COMPLETION.json.
+
+Verification: 118 declarations across six modules have empty axiom dependencies. All 1,936 original paired-record cases, the complete 256-candidate programme and controls, own analysis and full original validator agree with V3. The original independent validator accepts native output and rejects all three adverse variants.

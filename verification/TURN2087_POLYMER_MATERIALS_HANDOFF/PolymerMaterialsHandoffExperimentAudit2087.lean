@@ -1,0 +1,16 @@
+import SFT.Chemistry.PolymerMaterialsHandoffExperiment
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffExperiment.claimId
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffExperiment.experimentId
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffExperiment.expectedLabel
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffExperiment.falsification
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffExperiment.sourceIds
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffExperiment.targetIds
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffExperiment.snapshotHashes
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffExperiment.predictionDocument
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffExperiment.registration
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffExperiment.programFields
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffExperiment.labelValue
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffExperiment.envelope
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffExperiment.dimensions
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffExperiment.distinct
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffExperiment.validateSpec

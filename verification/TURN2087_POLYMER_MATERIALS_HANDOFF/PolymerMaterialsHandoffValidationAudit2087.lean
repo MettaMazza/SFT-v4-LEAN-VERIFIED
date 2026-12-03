@@ -1,0 +1,9 @@
+import SFT.Chemistry.PolymerMaterialsHandoffValidation
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffValidation.inputValues
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffValidation.sealPrediction
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffValidation.certificate
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffValidation.isolation
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffValidation.custodyCertificate
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffValidation.predictionLabel
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffValidation.validateResolved
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffValidation.validate

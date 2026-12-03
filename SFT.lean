@@ -19133,3 +19133,15 @@ import SFT.Chemistry.PolymerDegradationAnalysis
 import SFT.Chemistry.PolymerDegradationExperiment
 
 import SFT.Chemistry.PolymerDegradationValidation
+
+import SFT.Chemistry.PolymerMaterialsHandoff
+
+import SFT.Chemistry.PolymerMaterialsHandoffGrammar
+
+import SFT.Chemistry.PolymerMaterialsHandoffEvidence
+
+import SFT.Chemistry.PolymerMaterialsHandoffAnalysis
+
+import SFT.Chemistry.PolymerMaterialsHandoffExperiment
+
+import SFT.Chemistry.PolymerMaterialsHandoffValidation

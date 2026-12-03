@@ -1,0 +1,148 @@
+{
+  "program": {
+    "instructions": [
+      {
+        "arguments": [
+          "registered-premise"
+        ],
+        "destination": "premise",
+        "opcode": "input"
+      },
+      {
+        "arguments": [
+          "chemical-observation",
+          "complete-poly-013-postseal-source-vector"
+        ],
+        "destination": "prediction",
+        "opcode": "label"
+      },
+      {
+        "arguments": [
+          "premise",
+          "prediction"
+        ],
+        "destination": "bound-result",
+        "opcode": "pair"
+      },
+      {
+        "arguments": [
+          "prediction"
+        ],
+        "destination": "",
+        "opcode": "emit"
+      }
+    ],
+    "program_id": "SFT-EXP-CHEM-POLY-013-prediction",
+    "schema": "sft-v3-fold-program/1"
+  },
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-CHEM-POLYMER-MATERIALS-HANDOFF-013",
+    "comparison_implementation_inaccessible_to_prediction_execution": true,
+    "development_observation_disclosed": true,
+    "experiment_id": "SFT-EXP-CHEM-POLY-013",
+    "external_target_api_absent_from_candidate_generator_and_eliminator": true,
+    "falsification_condition": "POLY-013 halts if its survivor is nonunique; a registered target, source byte, measured value, unit, uncertainty, adverse, absent, unavailable, inconsistent or unresolved row is omitted; a source outcome selects the native law; or the reconstruction retry is erased.",
+    "frozen_relation": "complete-chemistry-architecture-and-state-record__complete-material-sample-and-property-record__one-exact-source-bound-paired-record__one-owner-per-law-and-result__chemistry-carrier-precedes-material-response__new-evidence-opens-separate-lawful-extension__missing-side-mandatory-halt__both-records-owners-dependencies-and-boundary-trace",
+    "not_claimed_as_unknown-target_forward_prediction": true,
+    "observation_may_have_informed_question_and_candidate_relation": true,
+    "observation_registry_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "chemical-observation",
+            "complete-poly-013-postseal-source-vector"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-CHEM-POLY-013-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "provenance": "observational_derivation",
+    "sealed_consequence_label": "complete-poly-013-postseal-source-vector",
+    "target_content_inaccessible_to_prediction_execution": true,
+    "target_references": [
+      [
+        "SFT-CHEM-POLY-013-CHEMISTRY-RECORD",
+        "NIST-CROSSLINKED-PHOTOPOLYMER-CONVERSION",
+        "record",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-013-MATERIALS-RECORD",
+        "NIST-POLYMER-PROCESSING-METROLOGY",
+        "record",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-013-EXACT-PAIRING",
+        "NIST-CROSSLINKED-PHOTOPOLYMER-CONVERSION",
+        "pairing",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-013-CHEMISTRY-OWNER",
+        "NIST-POLYMER-PROCESSING-METROLOGY",
+        "owner",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-013-MATERIALS-OWNER",
+        "NIST-CROSSLINKED-PHOTOPOLYMER-CONVERSION",
+        "owner",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-013-DIRECTIONAL-HANDOFF",
+        "NIST-POLYMER-PROCESSING-METROLOGY",
+        "handoff",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-013-UNPAIRED-HALT",
+        "NIST-CROSSLINKED-PHOTOPOLYMER-CONVERSION",
+        "halt",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-013-EXTENSION-BOUNDARY",
+        "NIST-POLYMER-PROCESSING-METROLOGY",
+        "boundary",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ]
+    ]
+  }
+}

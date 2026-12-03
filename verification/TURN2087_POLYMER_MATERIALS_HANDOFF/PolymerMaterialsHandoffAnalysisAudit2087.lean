@@ -1,0 +1,7 @@
+import SFT.Chemistry.PolymerMaterialsHandoffAnalysis
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffAnalysis.claimId
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffAnalysis.targetIds
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffAnalysis.sourcePrefix
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffAnalysis.familyMeasurement
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffAnalysis.exactAnalysis

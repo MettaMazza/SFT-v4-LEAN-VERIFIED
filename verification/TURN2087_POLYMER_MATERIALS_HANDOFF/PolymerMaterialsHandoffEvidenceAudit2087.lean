@@ -1,0 +1,22 @@
+import SFT.Chemistry.PolymerMaterialsHandoffEvidence
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.witnesses
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.claimId
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.dependencies
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.candidateRecord
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.completenessRecord
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.registrationData
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.registration
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.censusData
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.census
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.decisionData
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.decideCandidate
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.closureValue
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.exclusions
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.closureData
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.closure
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.control
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.runControls
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.PolymerMaterialsHandoffEvidence.decisionSurvival

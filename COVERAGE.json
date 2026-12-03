@@ -122022,9 +122022,17 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-CHEM-CHAIN-GROWTH-POLYMERIZATION-NETWORK-005-b480d01f119976be.json",
       "statement": "A chain-growth polymerization is the complete finite transition network in which initiation creates a held active chain end, propagation appends one retained monomer, transfer moves the active end, and termination closes it without losing carrier custody.",
       "title": "Fold chain-growth polymerization-network law",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Chemistry/PolymerGrowthNetwork.lean",
+        "SFT/Chemistry/PolymerGrowthPaths.lean",
+        "SFT/Chemistry/PolymerGrowthNetworkGrammar.lean",
+        "SFT/Chemistry/PolymerGrowthNetworkEvidence.lean",
+        "SFT/Chemistry/PolymerGrowthNetworkAnalysis.lean",
+        "SFT/Chemistry/PolymerGrowthNetworkExperiment.lean",
+        "SFT/Chemistry/PolymerGrowthNetworkValidation.lean"
+      ],
+      "artifact_runtime_parity": "PASS 4706 exact operation outputs; complete256programme; original independent validator and3adverses; original21artifact surface,8targets,omission rejection and full validator output.",
       "registration_sha256": "84ae1113414fb365285a790c516b6b2f5ae94a911f9bee72244c45f8d437b489",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -122072,6 +122080,16 @@
         "statement": "A chain-growth polymerization is the complete finite transition network in which initiation creates a held active chain end, propagation appends one retained monomer, transfer moves the active end, and termination closes it without losing carrier custody.",
         "status": "empirically_tested",
         "title": "Fold chain-growth polymerization-network law"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2079_CHAIN_GROWTH_NETWORK_COMPLETION.json",
+      "source_translation": "Complete source-bound POLY005 translation;132 own audited empty-axiom declarations; existing finite-chain and graph derivations reused.",
+      "verified_scope": "Exact V3 transition/network guards and retained carrier fields; well-founded enumeration of all simple transition routes with duplicate traces preserved, route soundness/completeness and sorting permutation; complete256grammar and controls; own00520PAMSrows and two source-anchor checks; full original capability-closed validator. Shared unchanged sourcePrefix reused from actual native verification.",
+      "component_verification": {
+        "audit": "verification/TURN2079_CHAIN_GROWTH_NETWORK/polymer2079_full_audit_report.json",
+        "empty_axiom_declarations": 132,
+        "entry_complete": true,
+        "original_full_empirical_replay_passed": true
       }
     },
     {
@@ -207409,13 +207427,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-03T15:46:40.853119+00:00",
+  "updated_at": "2026-12-03T16:22:00.990795+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1386,
-    "fully_reconstructed_claims": 1395,
-    "axiom_free_exported_results": 78968,
-    "axiom_free_audited_definitions_and_theorems": 190735
+    "pending": 1385,
+    "fully_reconstructed_claims": 1396,
+    "axiom_free_exported_results": 79023,
+    "axiom_free_audited_definitions_and_theorems": 190867
   }
 }

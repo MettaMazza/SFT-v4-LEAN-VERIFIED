@@ -1,0 +1,16 @@
+import SFT.Chemistry.PolymerGrowthNetworkExperiment
+#print axioms SFT.Chemistry.PolymerGrowthNetworkExperiment.claimId
+#print axioms SFT.Chemistry.PolymerGrowthNetworkExperiment.experimentId
+#print axioms SFT.Chemistry.PolymerGrowthNetworkExperiment.expectedLabel
+#print axioms SFT.Chemistry.PolymerGrowthNetworkExperiment.falsification
+#print axioms SFT.Chemistry.PolymerGrowthNetworkExperiment.sourceIds
+#print axioms SFT.Chemistry.PolymerGrowthNetworkExperiment.targetIds
+#print axioms SFT.Chemistry.PolymerGrowthNetworkExperiment.snapshotHashes
+#print axioms SFT.Chemistry.PolymerGrowthNetworkExperiment.predictionDocument
+#print axioms SFT.Chemistry.PolymerGrowthNetworkExperiment.registration
+#print axioms SFT.Chemistry.PolymerGrowthNetworkExperiment.programFields
+#print axioms SFT.Chemistry.PolymerGrowthNetworkExperiment.labelValue
+#print axioms SFT.Chemistry.PolymerGrowthNetworkExperiment.envelope
+#print axioms SFT.Chemistry.PolymerGrowthNetworkExperiment.dimensions
+#print axioms SFT.Chemistry.PolymerGrowthNetworkExperiment.distinct
+#print axioms SFT.Chemistry.PolymerGrowthNetworkExperiment.validateSpec

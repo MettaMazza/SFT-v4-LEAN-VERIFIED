@@ -1,0 +1,253 @@
+{
+  "claim_id": "SFT-CHEM-CHAIN-GROWTH-POLYMERIZATION-NETWORK-005",
+  "title": "Fold chain-growth polymerization-network law",
+  "statement": "A chain-growth polymerization is the complete finite transition network in which initiation creates a held active chain end, propagation appends one retained monomer, transfer moves the active end, and termination closes it without losing carrier custody.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-MATH-GRAPH-NETWORK-001",
+    "SFT-CHEM-MOL-MOLECULE-001",
+    "SFT-CHEM-BOND-CHEMICAL-BOND-001",
+    "SFT-CHEM-POLYMER-CHAIN-001",
+    "SFT-CHEM-POLYMER-DISTRIBUTION-001",
+    "SFT-CHEM-NET-REACTION-001",
+    "SFT-CHEM-REACTION-GRAPH-GENERATION-007",
+    "SFT-CHEM-SEQUENTIAL-MECHANISM-COMPOSITION-007"
+  ],
+  "generation_rule": "Generate the literal product of the eight frozen POLY-005 decisions.",
+  "grammar_boundary": "The eight POLY-005 dimensions exhaust the registered carrier, operation, boundary and certificate distinctions.",
+  "dimensions": [
+    {
+      "key": "states",
+      "choices": [
+        {
+          "name": "conversion-scalar-only",
+          "admitted": false,
+          "reason": "conversion-scalar-only closes a distinction required by states."
+        },
+        {
+          "name": "complete-held-chain-and-active-end-states",
+          "admitted": true,
+          "reason": "complete-held-chain-and-active-end-states retains the complete states distinction."
+        }
+      ]
+    },
+    {
+      "key": "initiation",
+      "choices": [
+        {
+          "name": "implicit-chain-start",
+          "admitted": false,
+          "reason": "implicit-chain-start closes a distinction required by initiation."
+        },
+        {
+          "name": "explicit-active-end-creation-transition",
+          "admitted": true,
+          "reason": "explicit-active-end-creation-transition retains the complete initiation distinction."
+        }
+      ]
+    },
+    {
+      "key": "propagation",
+      "choices": [
+        {
+          "name": "continuous-growth-rate",
+          "admitted": false,
+          "reason": "continuous-growth-rate closes a distinction required by propagation."
+        },
+        {
+          "name": "one-monomer-append-transition",
+          "admitted": true,
+          "reason": "one-monomer-append-transition retains the complete propagation distinction."
+        }
+      ]
+    },
+    {
+      "key": "transfer",
+      "choices": [
+        {
+          "name": "transfer-path-erased",
+          "admitted": false,
+          "reason": "transfer-path-erased closes a distinction required by transfer."
+        },
+        {
+          "name": "active-end-transfer-transition-retained",
+          "admitted": true,
+          "reason": "active-end-transfer-transition-retained retains the complete transfer distinction."
+        }
+      ]
+    },
+    {
+      "key": "termination",
+      "choices": [
+        {
+          "name": "silent-process-stop",
+          "admitted": false,
+          "reason": "silent-process-stop closes a distinction required by termination."
+        },
+        {
+          "name": "explicit-terminal-chain-transition",
+          "admitted": true,
+          "reason": "explicit-terminal-chain-transition retains the complete termination distinction."
+        }
+      ]
+    },
+    {
+      "key": "paths",
+      "choices": [
+        {
+          "name": "major-path-only",
+          "admitted": false,
+          "reason": "major-path-only closes a distinction required by paths."
+        },
+        {
+          "name": "all-simple-registered-network-paths",
+          "admitted": true,
+          "reason": "all-simple-registered-network-paths retains the complete paths distinction."
+        }
+      ]
+    },
+    {
+      "key": "custody",
+      "choices": [
+        {
+          "name": "unbalanced-monomer-loss",
+          "admitted": false,
+          "reason": "unbalanced-monomer-loss closes a distinction required by custody."
+        },
+        {
+          "name": "complete-carrier-and-active-end-custody",
+          "admitted": true,
+          "reason": "complete-carrier-and-active-end-custody retains the complete custody distinction."
+        }
+      ]
+    },
+    {
+      "key": "certificate",
+      "choices": [
+        {
+          "name": "conversion-only-output",
+          "admitted": false,
+          "reason": "conversion-only-output closes a distinction required by certificate."
+        },
+        {
+          "name": "states-transitions-paths-resources-and-terminal-trace",
+          "admitted": true,
+          "reason": "states-transitions-paths-resources-and-terminal-trace retains the complete certificate distinction."
+        }
+      ]
+    }
+  ],
+  "exact_result": "complete-held-chain-and-active-end-states__explicit-active-end-creation-transition__one-monomer-append-transition__active-end-transfer-transition-retained__explicit-terminal-chain-transition__all-simple-registered-network-paths__complete-carrier-and-active-end-custody__states-transitions-paths-resources-and-terminal-trace",
+  "induction_base": "One complete finite POLY-005 carrier supplies the first registered witness.",
+  "induction_step": "Every successor retains all earlier carriers, distinctions, paths, resources and ownership boundaries before appending one lawful transition.",
+  "exclusions": [
+    "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no measured polymer value equation distribution trend or favorable row selects the survivor",
+    "no first extraction failure source defect adverse row or unresolved record retires an obligation"
+  ],
+  "operational_witnesses": [
+    [
+      "states",
+      "complete-held-chain-and-active-end-states",
+      true
+    ],
+    [
+      "initiation",
+      "explicit-active-end-creation-transition",
+      true
+    ],
+    [
+      "propagation",
+      "one-monomer-append-transition",
+      true
+    ],
+    [
+      "transfer",
+      "active-end-transfer-transition-retained",
+      true
+    ],
+    [
+      "termination",
+      "explicit-terminal-chain-transition",
+      true
+    ],
+    [
+      "paths",
+      "all-simple-registered-network-paths",
+      true
+    ],
+    [
+      "custody",
+      "complete-carrier-and-active-end-custody",
+      true
+    ],
+    [
+      "certificate",
+      "states-transitions-paths-resources-and-terminal-trace",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-POLY-005",
+  "expected_observation_label": "complete-poly-005-postseal-source-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-POLY-005-INITIATION",
+      "source_id": "NIST-STOCHASTIC-PHOTOPOLYMER-NETWORK-GROWTH",
+      "source_locator": "initiation",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-005-PROPAGATION",
+      "source_id": "NIST-MONODISPERSE-PAMS-KINETIC-NETWORK",
+      "source_locator": "propagation",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-005-TRANSFER",
+      "source_id": "NIST-STOCHASTIC-PHOTOPOLYMER-NETWORK-GROWTH",
+      "source_locator": "transfer",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-005-TERMINATION",
+      "source_id": "NIST-MONODISPERSE-PAMS-KINETIC-NETWORK",
+      "source_locator": "termination",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-005-CONVERSION-TIME",
+      "source_id": "NIST-STOCHASTIC-PHOTOPOLYMER-NETWORK-GROWTH",
+      "source_locator": "time",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-005-CHAIN-DISTRIBUTION",
+      "source_id": "NIST-MONODISPERSE-PAMS-KINETIC-NETWORK",
+      "source_locator": "distribution",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-005-ALL-NETWORK-PATHS",
+      "source_id": "NIST-STOCHASTIC-PHOTOPOLYMER-NETWORK-GROWTH",
+      "source_locator": "paths",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-005-ADVERSE-INCOMPLETE-NETWORK",
+      "source_id": "NIST-MONODISPERSE-PAMS-KINETIC-NETWORK",
+      "source_locator": "network",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+  "falsification_condition": "POLY-005 halts if its survivor is nonunique; a registered target, source byte, measured value, unit, uncertainty, adverse, absent, unavailable, inconsistent or unresolved row is omitted; a source outcome selects the native law; or the reconstruction retry is erased."
+}

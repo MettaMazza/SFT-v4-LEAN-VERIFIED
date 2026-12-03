@@ -1,0 +1,148 @@
+{
+  "program": {
+    "instructions": [
+      {
+        "arguments": [
+          "registered-premise"
+        ],
+        "destination": "premise",
+        "opcode": "input"
+      },
+      {
+        "arguments": [
+          "chemical-observation",
+          "complete-poly-005-postseal-source-vector"
+        ],
+        "destination": "prediction",
+        "opcode": "label"
+      },
+      {
+        "arguments": [
+          "premise",
+          "prediction"
+        ],
+        "destination": "bound-result",
+        "opcode": "pair"
+      },
+      {
+        "arguments": [
+          "prediction"
+        ],
+        "destination": "",
+        "opcode": "emit"
+      }
+    ],
+    "program_id": "SFT-EXP-CHEM-POLY-005-prediction",
+    "schema": "sft-v3-fold-program/1"
+  },
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-CHEM-CHAIN-GROWTH-POLYMERIZATION-NETWORK-005",
+    "comparison_implementation_inaccessible_to_prediction_execution": true,
+    "development_observation_disclosed": true,
+    "experiment_id": "SFT-EXP-CHEM-POLY-005",
+    "external_target_api_absent_from_candidate_generator_and_eliminator": true,
+    "falsification_condition": "POLY-005 halts if its survivor is nonunique; a registered target, source byte, measured value, unit, uncertainty, adverse, absent, unavailable, inconsistent or unresolved row is omitted; a source outcome selects the native law; or the reconstruction retry is erased.",
+    "frozen_relation": "complete-held-chain-and-active-end-states__explicit-active-end-creation-transition__one-monomer-append-transition__active-end-transfer-transition-retained__explicit-terminal-chain-transition__all-simple-registered-network-paths__complete-carrier-and-active-end-custody__states-transitions-paths-resources-and-terminal-trace",
+    "not_claimed_as_unknown-target_forward_prediction": true,
+    "observation_may_have_informed_question_and_candidate_relation": true,
+    "observation_registry_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "chemical-observation",
+            "complete-poly-005-postseal-source-vector"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-CHEM-POLY-005-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "provenance": "observational_derivation",
+    "sealed_consequence_label": "complete-poly-005-postseal-source-vector",
+    "target_content_inaccessible_to_prediction_execution": true,
+    "target_references": [
+      [
+        "SFT-CHEM-POLY-005-INITIATION",
+        "NIST-STOCHASTIC-PHOTOPOLYMER-NETWORK-GROWTH",
+        "initiation",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-005-PROPAGATION",
+        "NIST-MONODISPERSE-PAMS-KINETIC-NETWORK",
+        "propagation",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-005-TRANSFER",
+        "NIST-STOCHASTIC-PHOTOPOLYMER-NETWORK-GROWTH",
+        "transfer",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-005-TERMINATION",
+        "NIST-MONODISPERSE-PAMS-KINETIC-NETWORK",
+        "termination",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-005-CONVERSION-TIME",
+        "NIST-STOCHASTIC-PHOTOPOLYMER-NETWORK-GROWTH",
+        "time",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-005-CHAIN-DISTRIBUTION",
+        "NIST-MONODISPERSE-PAMS-KINETIC-NETWORK",
+        "distribution",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-005-ALL-NETWORK-PATHS",
+        "NIST-STOCHASTIC-PHOTOPOLYMER-NETWORK-GROWTH",
+        "paths",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ],
+      [
+        "SFT-CHEM-POLY-005-ADVERSE-INCOMPLETE-NETWORK",
+        "NIST-MONODISPERSE-PAMS-KINETIC-NETWORK",
+        "network",
+        "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+        "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+      ]
+    ]
+  }
+}

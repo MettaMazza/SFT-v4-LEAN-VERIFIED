@@ -19035,3 +19035,17 @@ import SFT.Chemistry.PolymerDispersityAnalysis
 import SFT.Chemistry.PolymerDispersityExperiment
 
 import SFT.Chemistry.PolymerDispersityValidation
+
+import SFT.Chemistry.PolymerGrowthNetwork
+
+import SFT.Chemistry.PolymerGrowthPaths
+
+import SFT.Chemistry.PolymerGrowthNetworkGrammar
+
+import SFT.Chemistry.PolymerGrowthNetworkEvidence
+
+import SFT.Chemistry.PolymerGrowthNetworkAnalysis
+
+import SFT.Chemistry.PolymerGrowthNetworkExperiment
+
+import SFT.Chemistry.PolymerGrowthNetworkValidation

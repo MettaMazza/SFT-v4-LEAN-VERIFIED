@@ -1,0 +1,7 @@
+import SFT.Chemistry.PolymerGrowthNetworkAnalysis
+#print axioms SFT.Chemistry.PolymerGrowthNetworkAnalysis.claimId
+#print axioms SFT.Chemistry.PolymerGrowthNetworkAnalysis.targetIds
+#print axioms SFT.Chemistry.PolymerGrowthNetworkAnalysis.sourcePrefix
+#print axioms SFT.Chemistry.PolymerGrowthNetworkAnalysis.familyMeasurement
+#print axioms SFT.Chemistry.PolymerGrowthNetworkAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.PolymerGrowthNetworkAnalysis.exactAnalysis

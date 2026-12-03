@@ -1,0 +1,22 @@
+import SFT.Chemistry.PolymerGrowthNetworkEvidence
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.witnesses
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.claimId
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.dependencies
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.candidateRecord
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.completenessRecord
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.registrationData
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.registration
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.censusData
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.census
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.decisionData
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.decideCandidate
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.closureValue
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.exclusions
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.closureData
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.closure
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.control
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.runControls
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.PolymerGrowthNetworkEvidence.decisionSurvival

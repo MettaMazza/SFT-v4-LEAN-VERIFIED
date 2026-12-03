@@ -1,0 +1,251 @@
+{
+  "claim_id": "SFT-CHEM-STEP-GROWTH-POLYMERIZATION-NETWORK-006",
+  "title": "Fold step-growth polymerization-network law",
+  "statement": "In a finite step-growth population every admitted intermolecular bond merges exactly two connected components into one; the retained molecule count and complete reactive-group transition network are therefore forced at every step.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-MATH-GRAPH-NETWORK-001",
+    "SFT-CHEM-MOL-MOLECULE-001",
+    "SFT-CHEM-BOND-CHEMICAL-BOND-001",
+    "SFT-CHEM-POLYMER-CHAIN-001",
+    "SFT-CHEM-POLYMER-DISTRIBUTION-001",
+    "SFT-CHEM-CHAIN-GROWTH-POLYMERIZATION-NETWORK-005"
+  ],
+  "generation_rule": "Generate the literal product of the eight frozen POLY-006 decisions.",
+  "grammar_boundary": "The eight POLY-006 dimensions exhaust the registered carrier, operation, boundary and certificate distinctions.",
+  "dimensions": [
+    {
+      "key": "population",
+      "choices": [
+        {
+          "name": "mean-chain-only",
+          "admitted": false,
+          "reason": "mean-chain-only closes a distinction required by population."
+        },
+        {
+          "name": "complete-molecule-and-reactive-group-population",
+          "admitted": true,
+          "reason": "complete-molecule-and-reactive-group-population retains the complete population distinction."
+        }
+      ]
+    },
+    {
+      "key": "reaction",
+      "choices": [
+        {
+          "name": "conversion-without-bond",
+          "admitted": false,
+          "reason": "conversion-without-bond closes a distinction required by reaction."
+        },
+        {
+          "name": "one-explicit-intermolecular-bond-transition",
+          "admitted": true,
+          "reason": "one-explicit-intermolecular-bond-transition retains the complete reaction distinction."
+        }
+      ]
+    },
+    {
+      "key": "components",
+      "choices": [
+        {
+          "name": "component-count-untracked",
+          "admitted": false,
+          "reason": "component-count-untracked closes a distinction required by components."
+        },
+        {
+          "name": "each-bond-merges-two-components",
+          "admitted": true,
+          "reason": "each-bond-merges-two-components retains the complete components distinction."
+        }
+      ]
+    },
+    {
+      "key": "groups",
+      "choices": [
+        {
+          "name": "reactive-groups-erased",
+          "admitted": false,
+          "reason": "reactive-groups-erased closes a distinction required by groups."
+        },
+        {
+          "name": "every-reactive-group-identity-retained",
+          "admitted": true,
+          "reason": "every-reactive-group-identity-retained retains the complete groups distinction."
+        }
+      ]
+    },
+    {
+      "key": "products",
+      "choices": [
+        {
+          "name": "selected-chain-products",
+          "admitted": false,
+          "reason": "selected-chain-products closes a distinction required by products."
+        },
+        {
+          "name": "all-connected-component-products",
+          "admitted": true,
+          "reason": "all-connected-component-products retains the complete products distinction."
+        }
+      ]
+    },
+    {
+      "key": "cycles",
+      "choices": [
+        {
+          "name": "cycle-bond-counts-as-merge",
+          "admitted": false,
+          "reason": "cycle-bond-counts-as-merge closes a distinction required by cycles."
+        },
+        {
+          "name": "cycle-and-intermolecular-bonds-distinguished",
+          "admitted": true,
+          "reason": "cycle-and-intermolecular-bonds-distinguished retains the complete cycles distinction."
+        }
+      ]
+    },
+    {
+      "key": "arithmetic",
+      "choices": [
+        {
+          "name": "imported-conversion-equation",
+          "admitted": false,
+          "reason": "imported-conversion-equation closes a distinction required by arithmetic."
+        },
+        {
+          "name": "exact-initial-minus-merge-count",
+          "admitted": true,
+          "reason": "exact-initial-minus-merge-count retains the complete arithmetic distinction."
+        }
+      ]
+    },
+    {
+      "key": "certificate",
+      "choices": [
+        {
+          "name": "degree-only-output",
+          "admitted": false,
+          "reason": "degree-only-output closes a distinction required by certificate."
+        },
+        {
+          "name": "groups-bonds-components-products-and-boundary-trace",
+          "admitted": true,
+          "reason": "groups-bonds-components-products-and-boundary-trace retains the complete certificate distinction."
+        }
+      ]
+    }
+  ],
+  "exact_result": "complete-molecule-and-reactive-group-population__one-explicit-intermolecular-bond-transition__each-bond-merges-two-components__every-reactive-group-identity-retained__all-connected-component-products__cycle-and-intermolecular-bonds-distinguished__exact-initial-minus-merge-count__groups-bonds-components-products-and-boundary-trace",
+  "induction_base": "One complete finite POLY-006 carrier supplies the first registered witness.",
+  "induction_step": "Every successor retains all earlier carriers, distinctions, paths, resources and ownership boundaries before appending one lawful transition.",
+  "exclusions": [
+    "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no measured polymer value equation distribution trend or favorable row selects the survivor",
+    "no first extraction failure source defect adverse row or unresolved record retires an obligation"
+  ],
+  "operational_witnesses": [
+    [
+      "population",
+      "complete-molecule-and-reactive-group-population",
+      true
+    ],
+    [
+      "reaction",
+      "one-explicit-intermolecular-bond-transition",
+      true
+    ],
+    [
+      "components",
+      "each-bond-merges-two-components",
+      true
+    ],
+    [
+      "groups",
+      "every-reactive-group-identity-retained",
+      true
+    ],
+    [
+      "products",
+      "all-connected-component-products",
+      true
+    ],
+    [
+      "cycles",
+      "cycle-and-intermolecular-bonds-distinguished",
+      true
+    ],
+    [
+      "arithmetic",
+      "exact-initial-minus-merge-count",
+      true
+    ],
+    [
+      "certificate",
+      "groups-bonds-components-products-and-boundary-trace",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-POLY-006",
+  "expected_observation_label": "complete-poly-006-postseal-source-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-POLY-006-REACTIVE-GROUPS",
+      "source_id": "NIST-STOCHASTIC-PHOTOPOLYMER-NETWORK-GROWTH",
+      "source_locator": "groups",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-006-INTERMOLECULAR-BONDS",
+      "source_id": "NIST-CROSSLINKED-PHOTOPOLYMER-CONVERSION",
+      "source_locator": "bonds",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-006-COMPONENT-MERGES",
+      "source_id": "NIST-STOCHASTIC-PHOTOPOLYMER-NETWORK-GROWTH",
+      "source_locator": "merges",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-006-CHAIN-COUNT",
+      "source_id": "NIST-CROSSLINKED-PHOTOPOLYMER-CONVERSION",
+      "source_locator": "count",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-006-CONVERSION",
+      "source_id": "NIST-STOCHASTIC-PHOTOPOLYMER-NETWORK-GROWTH",
+      "source_locator": "conversion",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-006-DISTRIBUTION",
+      "source_id": "NIST-CROSSLINKED-PHOTOPOLYMER-CONVERSION",
+      "source_locator": "distribution",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-006-CYCLE-DISTINCTION",
+      "source_id": "NIST-STOCHASTIC-PHOTOPOLYMER-NETWORK-GROWTH",
+      "source_locator": "distinction",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-006-ADVERSE-UNBALANCED-GROUPS",
+      "source_id": "NIST-CROSSLINKED-PHOTOPOLYMER-CONVERSION",
+      "source_locator": "groups",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+  "falsification_condition": "POLY-006 halts if its survivor is nonunique; a registered target, source byte, measured value, unit, uncertainty, adverse, absent, unavailable, inconsistent or unresolved row is omitted; a source outcome selects the native law; or the reconstruction retry is erased."
+}

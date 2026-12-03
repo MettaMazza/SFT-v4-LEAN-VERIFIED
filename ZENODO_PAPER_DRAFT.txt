@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,396 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,397 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,396 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,397 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -62185,3 +62185,27 @@ The empirical binding retains all 20 PAMS conversion/distribution rows and both 
 Original pinned V3 source: sft/chemistry/polymer_chemistry_laws_v1.py, PolymerTransition, PolymerNetwork.paths, operation_support and LAW_ROWS005; sft/chemistry/polymer_chemistry_batch_v1.py, SPEC_BY_NUMBER005; sft/chemistry/polymer_chemistry_validation_v1.py, _family_measurement_check005; claims/SFT-CHEM-CHAIN-GROWTH-POLYMERIZATION-NETWORK-005/independent_validator.py. Lean verification: SFT/Chemistry/PolymerGrowthNetwork.lean; PolymerGrowthPaths.lean; PolymerGrowthNetworkGrammar.lean; PolymerGrowthNetworkEvidence.lean; PolymerGrowthNetworkAnalysis.lean; PolymerGrowthNetworkExperiment.lean; PolymerGrowthNetworkValidation.lean. Chronological implementation and checks: TIMELINE.txt, TURN2079.
 
 Verification: 132 declarations across the seven entry modules have empty Lean axiom dependencies. All 4,706 exact transition/network/path comparisons, the complete 256-candidate programme, the original independent validator with three adverse variants, the entry-specific analysis and full original validator result match V3. The unchanged complete source prefix is reused from its hash-bound native verification.
+
+Step-growth polymerization — exact component account
+
+V3 retains the complete initial molecule population and counts admitted intermolecular bonds separately from bonds within an existing component. Let N>0 be the initial component count and B the number of intermolecular merges. EmptyOne denotes absence of a bond and contributes no merge. Each intermolecular bond joins two previously separate components, replacing those two by their union; hence one such transition decreases the component count by one. The count after B admitted merges is therefore
+\[
+C_B=N-B,\qquad C_B+B=N,\qquad 0\le B<N.
+\]
+The strict guard B<N is the original positive-support condition. When B reaches or exceeds N, the operation rejects the construction with V3's original exhaustion error. No additional admissibility condition is imposed. For an admitted successor with B+1<N,
+\[
+C_{B+1}+1=(N-(B+1))+1=N-B=C_B.
+\]
+Together with C_0=N, this derives the retained count at every step. Internal cycle-closing bonds are not counted as component merges: the original input denotes intermolecular bonds, and the distinct cycle boundary remains in the native grammar. Reactive-group identities, products and the complete transition network are retained through the preceding chain-growth representation rather than replaced by a scalar conversion fit.
+
+The original witness starts from five molecules and admits three intermolecular bonds. It gives
+\[
+N=5,\quad B=3,\quad C_B=2,\quad C_B+B=2+3=5,
+\]
+with six reactive groups corresponding to two participating groups per bond, 6=2·3. Four intermolecular merges leave one component, 5−4=1. The eight original grammar axes retain population, reaction, components, groups, products, cycles, arithmetic and certificate. Their full binary product contains 256 candidates, with the original decisions, survivor and controls unchanged.
+
+The empirical correspondence uses the four original paired chemistry/materials handoff rows and both source-anchor checks for POLY006. Those recorded inputs test the declared correspondence without supplying an adjustable coefficient to N−B. The original summary states the component-merge relation explicitly, and all eight ordered target identities and the original validator are retained.
+
+Original pinned V3 source: sft/chemistry/polymer_chemistry_laws_v1.py, step_growth_chain_count and LAW_ROWS006; sft/chemistry/polymer_chemistry_batch_v1.py, SPEC_BY_NUMBER006; sft/chemistry/polymer_chemistry_validation_v1.py, _family_measurement_check006; claims/SFT-CHEM-STEP-GROWTH-POLYMERIZATION-NETWORK-006/independent_validator.py. Lean verification: SFT/Chemistry/PolymerStepGrowth.lean and its Grammar, Evidence, Analysis, Experiment and Validation modules; retained network representation and route proofs in PolymerGrowthNetwork.lean and PolymerGrowthPaths.lean; exact subtraction proofs reused from SFT/Foundation/ExactCast.lean and FractionReduction.lean. Chronological actions: TIMELINE.txt, TURN2080.
+
+Verification: 117 declarations across the six entry modules have empty Lean axiom dependencies. All 4,547 exact initial-count/bond-count comparisons, the complete 256-candidate programme, the original independent validator with three adverse variants, the entry-specific analysis and full original validator result match V3. The unchanged complete source prefix is reused from its hash-bound native verification.

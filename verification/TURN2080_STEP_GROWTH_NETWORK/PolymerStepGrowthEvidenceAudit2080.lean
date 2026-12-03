@@ -1,0 +1,22 @@
+import SFT.Chemistry.PolymerStepGrowthEvidence
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.witnesses
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.claimId
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.dependencies
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.candidateRecord
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.completenessRecord
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.registrationData
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.registration
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.censusData
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.census
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.decisionData
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.decideCandidate
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.closureValue
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.exclusions
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.closureData
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.closure
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.control
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.runControls
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.PolymerStepGrowthEvidence.decisionSurvival

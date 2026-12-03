@@ -1,0 +1,255 @@
+import «work».PolymerStepGrowthCarrier2080
+import SFT.Foundation.CommonRefinement
+namespace SFT.Physics.PolymerStepGrowthGrammar
+open SFT.Foundation
+set_option maxRecDepth 20000
+
+inductive Population where
+  | rejected | admitted
+
+def populationName : Population → String
+  | .rejected => "mean-chain-only"
+  | .admitted => "complete-molecule-and-reactive-group-population"
+
+inductive Reaction where
+  | rejected | admitted
+
+def reactionName : Reaction → String
+  | .rejected => "conversion-without-bond"
+  | .admitted => "one-explicit-intermolecular-bond-transition"
+
+inductive Components where
+  | rejected | admitted
+
+def componentsName : Components → String
+  | .rejected => "component-count-untracked"
+  | .admitted => "each-bond-merges-two-components"
+
+inductive Groups where
+  | rejected | admitted
+
+def groupsName : Groups → String
+  | .rejected => "reactive-groups-erased"
+  | .admitted => "every-reactive-group-identity-retained"
+
+inductive Products where
+  | rejected | admitted
+
+def productsName : Products → String
+  | .rejected => "selected-chain-products"
+  | .admitted => "all-connected-component-products"
+
+inductive Cycles where
+  | rejected | admitted
+
+def cyclesName : Cycles → String
+  | .rejected => "cycle-bond-counts-as-merge"
+  | .admitted => "cycle-and-intermolecular-bonds-distinguished"
+
+inductive Arithmetic where
+  | rejected | admitted
+
+def arithmeticName : Arithmetic → String
+  | .rejected => "imported-conversion-equation"
+  | .admitted => "exact-initial-minus-merge-count"
+
+inductive Certificate where
+  | rejected | admitted
+
+def certificateName : Certificate → String
+  | .rejected => "degree-only-output"
+  | .admitted => "groups-bonds-components-products-and-boundary-trace"
+
+structure Candidate where
+  population : Population
+  reaction : Reaction
+  components : Components
+  groups : Groups
+  products : Products
+  cycles : Cycles
+  arithmetic : Arithmetic
+  certificate : Certificate
+
+def sourceFields (c : Candidate) : List String := [populationName c.population, reactionName c.reaction, componentsName c.components, groupsName c.groups, productsName c.products, cyclesName c.cycles, arithmeticName c.arithmetic, certificateName c.certificate]
+
+def candidateId (c : Candidate) : String := SFT.Host.Text.intercalate "__" (sourceFields c)
+def exactForm (c : Candidate) : String := SFT.Host.Text.intercalate "; " [SFT.Host.Text.append "population=" (populationName c.population), SFT.Host.Text.append "reaction=" (reactionName c.reaction), SFT.Host.Text.append "components=" (componentsName c.components), SFT.Host.Text.append "groups=" (groupsName c.groups), SFT.Host.Text.append "products=" (productsName c.products), SFT.Host.Text.append "cycles=" (cyclesName c.cycles), SFT.Host.Text.append "arithmetic=" (arithmeticName c.arithmetic), SFT.Host.Text.append "certificate=" (certificateName c.certificate)]
+def survivorId : String := "complete-molecule-and-reactive-group-population__one-explicit-intermolecular-bond-transition__each-bond-merges-two-components__every-reactive-group-identity-retained__all-connected-component-products__cycle-and-intermolecular-bonds-distinguished__exact-initial-minus-merge-count__groups-bonds-components-products-and-boundary-trace"
+def survives (c : Candidate) : Bool := SFT.Host.Text.equal (candidateId c) survivorId
+def criteriaDecision (c : Candidate) : Bool :=
+  SFT.Host.Text.equal (populationName c.population) "complete-molecule-and-reactive-group-population" &&
+  SFT.Host.Text.equal (reactionName c.reaction) "one-explicit-intermolecular-bond-transition" &&
+  SFT.Host.Text.equal (componentsName c.components) "each-bond-merges-two-components" &&
+  SFT.Host.Text.equal (groupsName c.groups) "every-reactive-group-identity-retained" &&
+  SFT.Host.Text.equal (productsName c.products) "all-connected-component-products" &&
+  SFT.Host.Text.equal (cyclesName c.cycles) "cycle-and-intermolecular-bonds-distinguished" &&
+  SFT.Host.Text.equal (arithmeticName c.arithmetic) "exact-initial-minus-merge-count" &&
+  SFT.Host.Text.equal (certificateName c.certificate) "groups-bonds-components-products-and-boundary-trace"
+
+def decisionReason (c : Candidate) : String :=
+  if !(SFT.Host.Text.equal (populationName c.population) "complete-molecule-and-reactive-group-population") then "mean-chain-only closes a distinction required by population." else
+  if !(SFT.Host.Text.equal (reactionName c.reaction) "one-explicit-intermolecular-bond-transition") then "conversion-without-bond closes a distinction required by reaction." else
+  if !(SFT.Host.Text.equal (componentsName c.components) "each-bond-merges-two-components") then "component-count-untracked closes a distinction required by components." else
+  if !(SFT.Host.Text.equal (groupsName c.groups) "every-reactive-group-identity-retained") then "reactive-groups-erased closes a distinction required by groups." else
+  if !(SFT.Host.Text.equal (productsName c.products) "all-connected-component-products") then "selected-chain-products closes a distinction required by products." else
+  if !(SFT.Host.Text.equal (cyclesName c.cycles) "cycle-and-intermolecular-bonds-distinguished") then "cycle-bond-counts-as-merge closes a distinction required by cycles." else
+  if !(SFT.Host.Text.equal (arithmeticName c.arithmetic) "exact-initial-minus-merge-count") then "imported-conversion-equation closes a distinction required by arithmetic." else
+  if !(SFT.Host.Text.equal (certificateName c.certificate) "groups-bonds-components-products-and-boundary-trace") then "degree-only-output closes a distinction required by certificate." else
+  "complete-molecule-and-reactive-group-population__one-explicit-intermolecular-bond-transition__each-bond-merges-two-components__every-reactive-group-identity-retained__all-connected-component-products__cycle-and-intermolecular-bonds-distinguished__exact-initial-minus-merge-count__groups-bonds-components-products-and-boundary-trace"
+
+def generationRule : String := "Generate the literal product of the eight frozen POLY-006 decisions."
+def grammarBoundary : String := "The eight POLY-006 dimensions exhaust the registered carrier, operation, boundary and certificate distinctions."
+
+def candidates : List Candidate :=
+  ([Population.rejected,Population.admitted]).flatMap fun population =>
+  ([Reaction.rejected,Reaction.admitted]).flatMap fun reaction =>
+  ([Components.rejected,Components.admitted]).flatMap fun components =>
+  ([Groups.rejected,Groups.admitted]).flatMap fun groups =>
+  ([Products.rejected,Products.admitted]).flatMap fun products =>
+  ([Cycles.rejected,Cycles.admitted]).flatMap fun cycles =>
+  ([Arithmetic.rejected,Arithmetic.admitted]).flatMap fun arithmetic =>
+  ([Certificate.rejected,Certificate.admitted]).map fun certificate =>
+  ⟨population,reaction,components,groups,products,cycles,arithmetic,certificate⟩
+
+def survivor : Candidate := ⟨.admitted,.admitted,.admitted,.admitted,.admitted,.admitted,.admitted,.admitted⟩
+
+theorem generatedCardinality : candidates.length = 256 := rfl
+
+theorem candidatesComplete (c : Candidate) : c ∈ candidates := by
+  cases c with
+  | mk population reaction components groups products cycles arithmetic certificate =>
+    have hpopulation : population ∈ [Population.rejected,Population.admitted] := by
+      cases population <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hreaction : reaction ∈ [Reaction.rejected,Reaction.admitted] := by
+      cases reaction <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hcomponents : components ∈ [Components.rejected,Components.admitted] := by
+      cases components <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hgroups : groups ∈ [Groups.rejected,Groups.admitted] := by
+      cases groups <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hproducts : products ∈ [Products.rejected,Products.admitted] := by
+      cases products <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hcycles : cycles ∈ [Cycles.rejected,Cycles.admitted] := by
+      cases cycles <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have harithmetic : arithmetic ∈ [Arithmetic.rejected,Arithmetic.admitted] := by
+      cases arithmetic <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hcertificate : certificate ∈ [Certificate.rejected,Certificate.admitted] := by
+      cases certificate <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    unfold candidates
+    apply CommonRefinement.memFlatMap _ _ population _ hpopulation
+    apply CommonRefinement.memFlatMap _ _ reaction _ hreaction
+    apply CommonRefinement.memFlatMap _ _ components _ hcomponents
+    apply CommonRefinement.memFlatMap _ _ groups _ hgroups
+    apply CommonRefinement.memFlatMap _ _ products _ hproducts
+    apply CommonRefinement.memFlatMap _ _ cycles _ hcycles
+    apply CommonRefinement.memFlatMap _ _ arithmetic _ harithmetic
+    exact Count.TraceDerivation.memMap _ extension _ hextension
+
+set_option maxHeartbeats 20000000 in
+theorem sourceDecisionMatchesCriteria (c : Candidate) : survives c = criteriaDecision c := by
+  cases c with
+  | mk population reaction components groups products cycles arithmetic certificate =>
+    cases population <;> cases reaction <;> cases components <;> cases groups <;> cases products <;> cases cycles <;> cases arithmetic <;> cases certificate
+    all_goals rfl
+
+set_option maxHeartbeats 10000000 in
+theorem uniqueCriteriaSurvivor (c : Candidate) : criteriaDecision c = true ↔ c = survivor := by
+  cases c with
+  | mk population reaction components groups products cycles arithmetic certificate =>
+    cases population <;> cases reaction <;> cases components <;> cases groups <;> cases products <;> cases cycles <;> cases arithmetic <;> cases certificate
+    all_goals constructor <;> intro h <;> first | rfl | cases h
+
+theorem uniqueSurvivor (c : Candidate) : survives c = true ↔ c = survivor := by
+  rw [sourceDecisionMatchesCriteria]
+  exact uniqueCriteriaSurvivor c
+
+theorem survivorAccepted : survives survivor = true := rfl
+
+def ExactCriteria (c : Candidate) : Prop :=
+  c.population = .admitted ∧ c.reaction = .admitted ∧ c.components = .admitted ∧ c.groups = .admitted ∧ c.products = .admitted ∧ c.cycles = .admitted ∧ c.arithmetic = .admitted ∧ c.certificate = .admitted
+
+theorem acceptanceIffExactCriteria (c : Candidate) : survives c = true ↔ ExactCriteria c := by
+  constructor
+  · intro h
+    have eq := (uniqueSurvivor c).mp h
+    cases eq
+    exact ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+  · intro h
+    cases c with
+    | mk population reaction components groups products cycles arithmetic certificate =>
+      obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7⟩ := h
+      cases h0; cases h1; cases h2; cases h3; cases h4; cases h5; cases h6; cases h7
+      rfl
+
+theorem population_rejected_rejected (c : Candidate) (h : c.population = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.population eq
+    rw [h] at field
+    cases field
+
+theorem reaction_rejected_rejected (c : Candidate) (h : c.reaction = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.reaction eq
+    rw [h] at field
+    cases field
+
+theorem components_rejected_rejected (c : Candidate) (h : c.components = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.components eq
+    rw [h] at field
+    cases field
+
+theorem groups_rejected_rejected (c : Candidate) (h : c.groups = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.groups eq
+    rw [h] at field
+    cases field
+
+theorem products_rejected_rejected (c : Candidate) (h : c.products = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.products eq
+    rw [h] at field
+    cases field
+
+theorem cycles_rejected_rejected (c : Candidate) (h : c.cycles = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.cycles eq
+    rw [h] at field
+    cases field
+
+theorem arithmetic_rejected_rejected (c : Candidate) (h : c.arithmetic = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.arithmetic eq
+    rw [h] at field
+    cases field
+
+theorem certificate_rejected_rejected (c : Candidate) (h : c.certificate = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.certificate eq
+    rw [h] at field
+    cases field
+
+end SFT.Physics.PolymerStepGrowthGrammar

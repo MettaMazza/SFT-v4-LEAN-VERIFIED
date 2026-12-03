@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,399 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,400 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,399 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,400 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -62286,3 +62286,38 @@ The eight original grammar axes preserve carrier, vertices, edges, degree, compo
 Original pinned V3 source: sft/chemistry/polymer_chemistry_laws_v1.py, PolymerGraph.__post_init__, degrees, components, architecture and LAW_ROWS008; sft/chemistry/polymer_chemistry_batch_v1.py, SPEC_BY_NUMBER008; sft/chemistry/polymer_chemistry_validation_v1.py, _family_measurement_check008; claims/SFT-CHEM-POLYMER-ARCHITECTURE-008/independent_validator.py. Lean verification: SFT/Chemistry/PolymerArchitecture.lean and its Grammar, Evidence, Analysis, Experiment and Validation modules; retained finite discovery proofs in SymbolicPropertyConnectivity.lean. Chronological actions: TIMELINE.txt, TURN2082.
 
 Verification: 140 declarations across the six entry modules have empty Lean axiom dependencies. All 1,108 exact graph/degree/component/architecture comparisons, the complete 256-candidate programme, the original independent validator with three adverse variants, the entry-specific analysis and full original validator result match V3. The unchanged complete source prefix is reused from its hash-bound native verification.
+
+Finite crosslink gelation — the retained boundary witness
+
+Let G be the admitted finite crosslink graph and C=(C₁,…,Cₘ) its complete sorted component census. Inlet L and outlet R are registered positive position supports. V3's boundary guard requires
+\[
+L\ne\varnothing,\qquad R\ne\varnothing,\qquad L\cap R=\varnothing.
+\]
+The boundary supports are subsets of the positive indices. Repeated entries denote the same position; intersection with the retained component census determines which positions participate in a boundary connection.
+
+For each retained component define the exact boundary-joining predicate
+\[
+B(C_i;L,R)\iff(C_i\cap L\ne\varnothing)\land(C_i\cap R\ne\varnothing).
+\]
+The certificate scans the complete census in its retained order. If a component satisfies B, it returns the first such component in full, together with the held label finite-boundaries-connected. Otherwise it returns finite-boundaries-not-connected and structural EmptyOne:
+\[
+k_* = \min\{i:B(C_i;L,R)\},\qquad
+\operatorname{certificate}(G,L,R)=
+\begin{cases}
+(\mathrm{connected},C_{k_*}),&\exists i\,B(C_i;L,R),\\
+(\mathrm{not\ connected},\mathrm{EmptyOne}),&\forall i\,\neg B(C_i;L,R).
+\end{cases}
+\]
+The selection proofs establish that the returned witness belongs to the complete census and intersects both boundaries. They also establish the converse failure criterion: no witness is returned exactly when every component fails B. If all components before C_k fail and C_k succeeds, selection returns C_k. Thus the witness is determined by the complete finite census, its declared order and the registered boundaries.
+
+For the original six-position graph with edges ((1,2),(2,3),(3,4),(2,5),(3,6)), the retained component is C₁=(1,2,3,4,5,6). With L={1} and R={5},
+\[
+C_1\cap L=\{1\},\qquad C_1\cap R=\{5\},
+\]
+so the exact returned witness is the full six-position component. An empty inlet is rejected by the original guard. Disconnected boundary states return EmptyOne precisely according to the all-components failure criterion.
+
+The original eight grammar axes retain network, boundaries, connectivity, enumeration, finite observation scale, registered transition, adverse states and certificate. All 256 alternatives and their original controls are preserved. The empirical binding retains all 11 thermoreversible-gel table rows, the original volume-fraction extent 0.06–0.52 and the final row's explicitly absent gel_tau cell. These recorded quantities remain comparison data; the native boundary witness is generated from G, L and R. All eight target identities and the full original validator remain bound to that source record.
+
+Original pinned V3 source: sft/chemistry/polymer_chemistry_laws_v1.py, PolymerGraph.finite_gel_certificate and LAW_ROWS009; sft/chemistry/polymer_chemistry_batch_v1.py, SPEC_BY_NUMBER009; sft/chemistry/polymer_chemistry_validation_v1.py, _family_measurement_check009; claims/SFT-CHEM-CROSSLINK-GELATION-BOUNDARY-009/independent_validator.py. Lean verification: SFT/Chemistry/PolymerGelation.lean and its Grammar, Evidence, Analysis, Experiment and Validation modules; complete graph components reused from PolymerArchitecture.lean. Chronological actions: TIMELINE.txt, TURN2083.
+
+Verification: 121 declarations across the six entry modules have empty Lean axiom dependencies. All 3,676 exact finite-boundary/certificate comparisons, the complete 256-candidate programme, the original independent validator with three adverse variants, the entry-specific analysis and full original validator result match V3. The unchanged complete source prefix is reused from its hash-bound native verification.

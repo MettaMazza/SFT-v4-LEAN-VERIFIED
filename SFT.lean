@@ -19085,3 +19085,15 @@ import SFT.Chemistry.PolymerArchitectureAnalysis
 import SFT.Chemistry.PolymerArchitectureExperiment
 
 import SFT.Chemistry.PolymerArchitectureValidation
+
+import SFT.Chemistry.PolymerGelation
+
+import SFT.Chemistry.PolymerGelationGrammar
+
+import SFT.Chemistry.PolymerGelationEvidence
+
+import SFT.Chemistry.PolymerGelationAnalysis
+
+import SFT.Chemistry.PolymerGelationExperiment
+
+import SFT.Chemistry.PolymerGelationValidation

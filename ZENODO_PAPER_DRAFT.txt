@@ -61353,3 +61353,37 @@ T(c)=[(atIndex(c,p−1),p):p∈D(c)].
 Thus D(c′)∼map(ρ,D(c)), together with c′ at ρp equal to c at p for p∈D(c), implies the indexed-table correspondence and the cell relation above. The condition is over the original positive carrier positions; no out-of-domain position is a scientific input. The exact implementation retains its existing lookup default, without using out-of-domain lookups as additional model conditions.
 
 Original source: pinned sft/chemistry/computational_chemistry_laws_v1.py, _refined_cells return expression. Native operation: SFT/Chemistry/MolecularGraphRefinement.lean, cells. Proofs: SFT/Chemistry/MolecularGraphCellTransport.lean, especially cellsAreIndexedFibres, cellOccurrenceTransport, cellsRenaming, indexedColoursFromPositions, indexedColoursTransport and cellsFromColourCorrespondence. All12exported declarations have empty transitive Lean axiom dependencies. Evidence: verification/TURN2059_GRAPH_CELL_TRANSPORT. Chronological source correspondence: TIMELINE.txt TURN2059.
+
+Finite-carrier refinement from constructor guards through the returned trace
+
+For n atoms the original carrier domain is D=[1,…,n]. Every bond endpoint is a PositiveCount, so its value is strictly positive. The accepted checkBonds operation rejects when either sorted endpoint exceeds n. If (a,b) is the sorted endpoint pair, acceptance therefore yields a≤n and b≤n; reversing the endpoint ordering preserves these two bounds. Together with positivity, both raw endpoints belong to D. Lean derives this fact from constructGraph acceptance and the original guards.
+
+Neighbour colours are read only at those held endpoints. For a carrier renaming ρ, colour correspondence c′(ρu)=c(u) is consequently needed only for u∈D. The exact endpoint extraction and signature transport yield
+
+σ_{ρG,c′}(ρp)=σ_{G,c}(p), p∈D,
+
+and the actual sorted-distinct rank assignment gives the same successor rank at ρp. To connect this equation to the stored lists, every p∈D has an index i<n with p=i+1. The source index lookup then satisfies
+
+atIndex(rankSignatures(Σ),i)=some(r_Σ(σ(p))).
+
+The corresponding image position has its own in-range index. Substituting both lookups establishes exact equality of the stored successor values. Initial colours are the complete atom labels; later colours are the prior rank list. The initial and subsequent stopping tests are invariant under the same finite-domain correspondence.
+
+The actual loop states are Initial, Refining(c), and Finished(C). A corresponding refining pair retains both original support lengths and c′(ρp)=c(p) for p∈D. A corresponding finished pair retains the proved per-cell occurrence relation C′ᵢ∼map(ρ,Cᵢ). In the initial and refining cases, the successor equations produce corresponding next colours. Equality of the original stopping tests makes both loops choose the same branch. If they stop, the returned-cell theorem supplies corresponding finished partitions; otherwise the next refining states correspond. Finished states remain finished.
+
+Writing R for this proof relation and T_G for the actual source step,
+
+R(s,s′) ⇒ R(T_G(s),T_{ρG}(s′)).
+
+Induction on the observed trace length k therefore gives
+
+R(s,s′) ⇒ R(runSteps(G,k,s),runSteps(ρG,k,s′)).
+
+Starting from Initial, if the original trace returns C at step k, the renamed trace returns a corresponding C′ at that same step. The observation count k is not an input guard or an added execution cutoff.
+
+Support is preserved separately. The indexed table contains only positions1throughn; filtering a rank fibre cannot introduce a position. Thus every p in every cell returned from a colour list of length n lies in D. The original successor retains length n in both initial and later rounds. Induction over the actual state machine yields
+
+runSteps(G,k,Initial)=Finished(C) ⇒ ∀Cᵢ∈C, ∀p∈Cᵢ, p∈D.
+
+This result binds subsequent exact-word enumeration to the original held carrier rather than out-of-domain list-adapter lookups.
+
+Original source: pinned sft/chemistry/computational_chemistry_laws_v1.py, MolecularGraph.__post_init__, MolecularGraph.neighbours and _refined_cells. Native operations: MolecularGraphCarrier.lean, MolecularGraphRefinement.lean and MolecularGraphCanonical.lean. Proofs: SFT/Chemistry/MolecularGraphFiniteRefinement.lean, especially constructorEndpointsHeld, initialSuccessorFinite, laterSuccessorFinite, stepCorrespondence, runStepsCorrespondence, returnedCellsCorrespondence and returnedCellsWithin. All32exported definitions/theorems in this module have empty transitive Lean axiom dependencies. Evidence: verification/TURN2060_GRAPH_FINITE_LOOP. Chronological source connection: TIMELINE.txt TURN2060.

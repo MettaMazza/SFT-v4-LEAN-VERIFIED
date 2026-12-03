@@ -1,0 +1,7 @@
+import SFT.Chemistry.PolymerArchitectureAnalysis
+#print axioms SFT.Chemistry.PolymerArchitectureAnalysis.claimId
+#print axioms SFT.Chemistry.PolymerArchitectureAnalysis.targetIds
+#print axioms SFT.Chemistry.PolymerArchitectureAnalysis.sourcePrefix
+#print axioms SFT.Chemistry.PolymerArchitectureAnalysis.familyMeasurement
+#print axioms SFT.Chemistry.PolymerArchitectureAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.PolymerArchitectureAnalysis.exactAnalysis

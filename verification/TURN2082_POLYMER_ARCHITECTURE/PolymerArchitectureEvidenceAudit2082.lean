@@ -1,0 +1,22 @@
+import SFT.Chemistry.PolymerArchitectureEvidence
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.witnesses
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.claimId
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.dependencies
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.candidateRecord
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.completenessRecord
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.registrationData
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.registration
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.censusData
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.census
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.decisionData
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.decideCandidate
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.closureValue
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.exclusions
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.closureData
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.closure
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.control
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.runControls
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.PolymerArchitectureEvidence.decisionSurvival

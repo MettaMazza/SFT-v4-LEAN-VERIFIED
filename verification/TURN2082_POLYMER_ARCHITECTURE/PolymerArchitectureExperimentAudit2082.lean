@@ -1,0 +1,16 @@
+import SFT.Chemistry.PolymerArchitectureExperiment
+#print axioms SFT.Chemistry.PolymerArchitectureExperiment.claimId
+#print axioms SFT.Chemistry.PolymerArchitectureExperiment.experimentId
+#print axioms SFT.Chemistry.PolymerArchitectureExperiment.expectedLabel
+#print axioms SFT.Chemistry.PolymerArchitectureExperiment.falsification
+#print axioms SFT.Chemistry.PolymerArchitectureExperiment.sourceIds
+#print axioms SFT.Chemistry.PolymerArchitectureExperiment.targetIds
+#print axioms SFT.Chemistry.PolymerArchitectureExperiment.snapshotHashes
+#print axioms SFT.Chemistry.PolymerArchitectureExperiment.predictionDocument
+#print axioms SFT.Chemistry.PolymerArchitectureExperiment.registration
+#print axioms SFT.Chemistry.PolymerArchitectureExperiment.programFields
+#print axioms SFT.Chemistry.PolymerArchitectureExperiment.labelValue
+#print axioms SFT.Chemistry.PolymerArchitectureExperiment.envelope
+#print axioms SFT.Chemistry.PolymerArchitectureExperiment.dimensions
+#print axioms SFT.Chemistry.PolymerArchitectureExperiment.distinct
+#print axioms SFT.Chemistry.PolymerArchitectureExperiment.validateSpec

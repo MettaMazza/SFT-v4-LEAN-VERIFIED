@@ -1,0 +1,9 @@
+import SFT.Chemistry.PolymerArchitectureValidation
+#print axioms SFT.Chemistry.PolymerArchitectureValidation.inputValues
+#print axioms SFT.Chemistry.PolymerArchitectureValidation.sealPrediction
+#print axioms SFT.Chemistry.PolymerArchitectureValidation.certificate
+#print axioms SFT.Chemistry.PolymerArchitectureValidation.isolation
+#print axioms SFT.Chemistry.PolymerArchitectureValidation.custodyCertificate
+#print axioms SFT.Chemistry.PolymerArchitectureValidation.predictionLabel
+#print axioms SFT.Chemistry.PolymerArchitectureValidation.validateResolved
+#print axioms SFT.Chemistry.PolymerArchitectureValidation.validate

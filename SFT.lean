@@ -19073,3 +19073,15 @@ import SFT.Chemistry.CopolymerCompositionAnalysis
 import SFT.Chemistry.CopolymerCompositionExperiment
 
 import SFT.Chemistry.CopolymerCompositionValidation
+
+import SFT.Chemistry.PolymerArchitecture
+
+import SFT.Chemistry.PolymerArchitectureGrammar
+
+import SFT.Chemistry.PolymerArchitectureEvidence
+
+import SFT.Chemistry.PolymerArchitectureAnalysis
+
+import SFT.Chemistry.PolymerArchitectureExperiment
+
+import SFT.Chemistry.PolymerArchitectureValidation

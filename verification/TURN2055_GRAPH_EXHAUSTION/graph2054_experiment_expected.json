@@ -1,0 +1,148 @@
+{
+  "program": {
+    "instructions": [
+      {
+        "arguments": [
+          "registered-premise"
+        ],
+        "destination": "premise",
+        "opcode": "input"
+      },
+      {
+        "arguments": [
+          "chemical-observation",
+          "complete-comp-001-postseal-source-vector"
+        ],
+        "destination": "prediction",
+        "opcode": "label"
+      },
+      {
+        "arguments": [
+          "premise",
+          "prediction"
+        ],
+        "destination": "bound-result",
+        "opcode": "pair"
+      },
+      {
+        "arguments": [
+          "prediction"
+        ],
+        "destination": "",
+        "opcode": "emit"
+      }
+    ],
+    "program_id": "SFT-EXP-CHEM-CANONICAL-MOLECULAR-GRAPH-ENCODING-001-prediction",
+    "schema": "sft-v3-fold-program/1"
+  },
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-CHEM-CANONICAL-MOLECULAR-GRAPH-ENCODING-001",
+    "comparison_implementation_inaccessible_to_prediction_execution": true,
+    "development_observation_disclosed": true,
+    "experiment_id": "SFT-EXP-CHEM-CANONICAL-MOLECULAR-GRAPH-ENCODING-001",
+    "external_target_api_absent_from_candidate_generator_and_eliminator": true,
+    "falsification_condition": "COMP-001 halts if its survivor is nonunique; a registered target, source route, graph, atom, bond, orientation, mapping, reaction row, provenance record, database conflict, adverse result or resource halt is omitted; the implementation-distinct reconstruction disagrees; a dependency is absent; or external data selects the native law.",
+    "frozen_relation": "held-finite-molecular-carrier__complete-held-atom-identities__complete-held-bond-identities__retained-isotope-charge-stereo-fibres__exhaustive-equivalence-class-canonical-word__exact-word-to-graph-reconstruction__held-source-and-translation-custody__append-only-new-carrier-registration",
+    "not_claimed_as_unknown-target_forward_prediction": true,
+    "observation_may_have_informed_question_and_candidate_relation": true,
+    "observation_registry_path": "experiments/external_sources/chemistry/snapshots/comp-001-014-whole-subfield-v1/complete-postseal-analysis-v1.json",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "chemical-observation",
+            "complete-comp-001-postseal-source-vector"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-CHEM-CANONICAL-MOLECULAR-GRAPH-ENCODING-001-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "provenance": "observational_derivation",
+    "sealed_consequence_label": "complete-comp-001-postseal-source-vector",
+    "target_content_inaccessible_to_prediction_execution": true,
+    "target_references": [
+      [
+        "SFT-CHEM-COMP-001-CARRIER",
+        "PUBCHEM-PUG-REST-AUTHORITY",
+        "sft chem comp 001 carrier",
+        "experiments/external_sources/chemistry/snapshots/comp-001-014-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:2345e47957e56c5fd682fbc56adc0a3bcb99aa7d6a75226e6c1661acfd17a461"
+      ],
+      [
+        "SFT-CHEM-COMP-001-ATOM-CUSTODY",
+        "PUBCHEM-C3H8O-FORMULA-CENSUS",
+        "sft chem comp 001 atom custody",
+        "experiments/external_sources/chemistry/snapshots/comp-001-014-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:2345e47957e56c5fd682fbc56adc0a3bcb99aa7d6a75226e6c1661acfd17a461"
+      ],
+      [
+        "SFT-CHEM-COMP-001-BOND-CUSTODY",
+        "PUBCHEM-ASPIRIN-CONFORMERS",
+        "sft chem comp 001 bond custody",
+        "experiments/external_sources/chemistry/snapshots/comp-001-014-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:2345e47957e56c5fd682fbc56adc0a3bcb99aa7d6a75226e6c1661acfd17a461"
+      ],
+      [
+        "SFT-CHEM-COMP-001-HELD-FIBRES",
+        "PUBCHEM-ASPIRIN-SUBSTRUCTURE",
+        "sft chem comp 001 held fibres",
+        "experiments/external_sources/chemistry/snapshots/comp-001-014-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:2345e47957e56c5fd682fbc56adc0a3bcb99aa7d6a75226e6c1661acfd17a461"
+      ],
+      [
+        "SFT-CHEM-COMP-001-ORDER-INVARIANCE",
+        "PUBCHEM-ASPIRIN-SIMILARITY",
+        "sft chem comp 001 order invariance",
+        "experiments/external_sources/chemistry/snapshots/comp-001-014-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:2345e47957e56c5fd682fbc56adc0a3bcb99aa7d6a75226e6c1661acfd17a461"
+      ],
+      [
+        "SFT-CHEM-COMP-001-DECODE-ROUNDTRIP",
+        "CHEBI-REST-AUTHORITY",
+        "sft chem comp 001 decode roundtrip",
+        "experiments/external_sources/chemistry/snapshots/comp-001-014-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:2345e47957e56c5fd682fbc56adc0a3bcb99aa7d6a75226e6c1661acfd17a461"
+      ],
+      [
+        "SFT-CHEM-COMP-001-PROVENANCE",
+        "RHEA-IMMUTABLE-REACTION-SMILES",
+        "sft chem comp 001 provenance",
+        "experiments/external_sources/chemistry/snapshots/comp-001-014-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:2345e47957e56c5fd682fbc56adc0a3bcb99aa7d6a75226e6c1661acfd17a461"
+      ],
+      [
+        "SFT-CHEM-COMP-001-TAMPER-REJECTION",
+        "USPTO-IMMUTABLE-REACTION-SURFACE",
+        "sft chem comp 001 tamper rejection",
+        "experiments/external_sources/chemistry/snapshots/comp-001-014-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:2345e47957e56c5fd682fbc56adc0a3bcb99aa7d6a75226e6c1661acfd17a461"
+      ]
+    ]
+  }
+}

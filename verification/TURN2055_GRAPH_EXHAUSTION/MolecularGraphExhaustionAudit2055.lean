@@ -1,0 +1,5 @@
+import SFT.Chemistry.MolecularGraphExhaustion
+#print axioms SFT.Chemistry.MolecularGraphExhaustion.selectionForMember
+#print axioms SFT.Chemistry.MolecularGraphExhaustion.everyPermutation
+#print axioms SFT.Chemistry.MolecularGraphExhaustion.completeOriginalPermutationCensus
+#print axioms SFT.Chemistry.MolecularGraphExhaustion.completeCellProduct

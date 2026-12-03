@@ -61202,3 +61202,26 @@ I=(number_of_pairs=12) ∧ ∧ᵢ[(aᵢ=|Aᵢ|) ∧ (bᵢ=|Bᵢ|)].
 The original source determines record order lexically by filename. All pairs are retained, including failed comparisons. A failure sets the final registered target false; acceptance additionally requires the original ordered eight-target list and every Boolean result. The native comparison reconstructs the original eight summary fields and eight target outcomes from the complete released records, and rejects removal of a target, removal of a record, and altered SDF counts. Hash execution uses SHA256Streaming.digest with a proved equality to the original digest for every byte array.
 
 Original pinned V3 source: sft/chemistry/computational_chemistry_laws_v1.py (_refined_cells, _permutation_count, canonical_graph_code, graph_isomorphic and LAW_ROWS 001); computational_chemistry_validation_v1.py (_pubchem_records, _independent_surface 001, exact_analysis); computational_chemistry_batch_v1.py (001 specification and source identities). Native files: SFT/Chemistry/MolecularGraphCarrier.lean, MolecularGraphEnumeration.lean, MolecularGraphRefinement.lean, MolecularGraphCanonical.lean, MolecularGraphRuntime.lean and MolecularGraphAnalysis.lean. Proof and comparison evidence: verification/TURN2053_GRAPH_COMPOSITION; chronological implementation/check references: TIMELINE.txt TURN2051–2053. The added canonical trace, analysis and executable modules respectively audit 12, 18 and 4 declarations with empty axiom dependencies.
+
+Canonical molecular graph enumeration: complete cell-product derivation
+
+The source enumerator first selects an occurrence a from a finite cell C and retains the residual list R. Its selection relation satisfies C∼a::R, where ∼ denotes permutation of occurrences. Induction over C establishes that every a∈C occurs in selections(C), together with its residual carrier. The recursive enumeration is
+
+P₀(C)=[[]],
+Pₙ₊₁(C)=concat_{(a,R)∈selections(C)} {a::p : p∈Pₙ(R)}.
+
+If p∼C, remove p's first occurrence a. The selection theorem supplies R with C∼a::R. Cancellation gives tail(p)∼R, so the induction hypothesis places tail(p) in P_|tail(p)|(R). The outer selection branch therefore places p in P_|p|(C). Permutations preserve length, yielding
+
+p∼C ⇒ p∈permutations(C)=P_|C|(C).
+
+For ordered refinement cells C₁,…,Cₘ, the source builds the product by prefix concatenation. If each Oᵢ∼Cᵢ, induction over the cells gives
+
+O₁++⋯++Oₘ ∈ cellOrders([C₁,…,Cₘ]).
+
+Thus the implemented census contains every per-cell permutation combination. The proofs apply to arbitrary finite lists of occurrences and arbitrary products of cells; the 162 execution comparisons are separate evidence about concrete original/native outputs. All four exported enumeration theorems, including their constructive support proofs, have empty axiom dependencies.
+
+The complete native entry programme reproduces all 256 source grammar alternatives, every elimination decision, closure, controls, registration and unknown-identifier rejection. The original independent validator accepts its output and rejects an omitted candidate, an additional survivor and a failed control. The separate full source computation verifies 59 artifacts totalling 444,644,830 bytes and the original complete result-vector identity. All 12 paired-format record comparisons, eight target outcomes and three adverse cases are retained.
+
+The original validator's positional TargetVault call raises its recorded TypeError because that constructor requires keyword arguments. This is an executable source outcome, retained independently of the mathematical results. The subsequent source custody statements have been checked separately: explicit preceding custody objects supply the isolated component harness, and all 12 result fields and five source notes match the Lean assembly. That component comparison is not reported as successful execution of the original full validator. Prediction sealing, protected-tree audit, release identity, isolation and custody certificates, and the final measurement-receipt hash retain their original definitions.
+
+Source: pinned sft/chemistry/computational_chemistry_laws_v1.py (_permutation_count, canonical_graph_code); computational_chemistry_validation_v1.py (validate); generated_law.py and generated_observational_law.py (programme/registration); sft/claim_evidence/custody.py (TargetVault). Native derivations: SFT/Chemistry/MolecularGraphExhaustion.lean, MolecularGraphEnumeration.lean, MolecularGraphExperiment.lean and MolecularGraphValidation.lean. Evidence: verification/TURN2055_GRAPH_EXHAUSTION. Chronological correspondence: TIMELINE.txt TURN2054–2055.

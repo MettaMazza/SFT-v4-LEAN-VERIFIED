@@ -18331,3 +18331,13 @@ import SFT.EngineeringTranslation.EngineeringAnomalyEvidence
 import SFT.EngineeringTranslation.EngineeringAnomalyExperiment
 
 import SFT.EngineeringTranslation.EngineeringAnomalyValidation
+
+import SFT.EngineeringTranslation.EngineeringScienceReturn
+
+import SFT.EngineeringTranslation.EngineeringScienceReturnGrammar
+
+import SFT.EngineeringTranslation.EngineeringScienceReturnEvidence
+
+import SFT.EngineeringTranslation.EngineeringScienceReturnExperiment
+
+import SFT.EngineeringTranslation.EngineeringScienceReturnValidation

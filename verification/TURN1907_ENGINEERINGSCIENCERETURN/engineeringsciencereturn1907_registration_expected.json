@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-SCIENCE-RETURN-001-E1",
+  "claim_id": "SFT-ENG-SCIENCE-RETURN-001",
+  "frozen_relation": "engineering-anomaly-owner-question-carrier__disciplinary-ownership-bounded__validated-deviation-to-categorical-handoff-relation__upstream-receipts-implementation-audit-controls-data-and-open-question-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-SCIENCE-RETURN-001.json",
+  "source_snapshot_hash": "sha256:6a9d331c9be34e504522e4901179bbc8a157fd1f59b46a9dc2b0a488de9cf376",
+  "target_ids": [
+    "sft-eng-science-return-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-science-return-001-external-engineering-record",
+      "CISA-SECURE-BY-DESIGN-001",
+      "https://www.cisa.gov/securebydesign"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-SCIENCE-RETURN-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:engineering-anomaly-owner-question-carrier__validated-deviation-to-categorical-handoff-relation__upstream-receipts-implementation-audit-controls-data-and-open-question-held__disciplinary-ownership-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:engineering-anomaly-owner-question-carrier__validated-deviation-to-categorical-handoff-relation__upstream-receipts-implementation-audit-controls-data-and-open-question-held__disciplinary-ownership-bounded",
+  "falsification_condition": "Reject if the implementation directly edits a scientific law or bypasses branch admission.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

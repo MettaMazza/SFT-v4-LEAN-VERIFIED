@@ -1,0 +1,9 @@
+import SFT.Chemistry.ReactionGraphGeneration
+#print axioms SFT.Chemistry.ReactionGraphGeneration.generatedProducts
+#print axioms SFT.Chemistry.ReactionGraphGeneration.generatedProductExact
+#print axioms SFT.Chemistry.ReactionGraphGeneration.transitionsSourceBound
+#print axioms SFT.Chemistry.ReactionGraphGeneration.generatedCarrierConservation
+#print axioms SFT.Chemistry.ReactionGraphGeneration.extensionRetainsProducts
+#print axioms SFT.Chemistry.ReactionGraphGeneration.completeBondChangeTrace
+#print axioms SFT.Chemistry.ReactionGraphGeneration.changedRowsExactly
+#print axioms SFT.Chemistry.ReactionGraphGeneration.mechanismRecordSeparate

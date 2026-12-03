@@ -1,0 +1,11 @@
+import SFT.Chemistry.ReactionGraphGenerationAnalysis
+#print axioms SFT.Chemistry.ReactionGraphGenerationAnalysis.claimId
+#print axioms SFT.Chemistry.ReactionGraphGenerationAnalysis.targetIds
+#print axioms SFT.Chemistry.ReactionGraphGenerationAnalysis.rheaPath
+#print axioms SFT.Chemistry.ReactionGraphGenerationAnalysis.usptoPath
+#print axioms SFT.Chemistry.ReactionGraphGenerationAnalysis.textAt
+#print axioms SFT.Chemistry.ReactionGraphGenerationAnalysis.physicalLines
+#print axioms SFT.Chemistry.ReactionGraphGenerationAnalysis.dictionaryRows
+#print axioms SFT.Chemistry.ReactionGraphGenerationAnalysis.independentSurface
+#print axioms SFT.Chemistry.ReactionGraphGenerationAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.ReactionGraphGenerationAnalysis.exactAnalysis

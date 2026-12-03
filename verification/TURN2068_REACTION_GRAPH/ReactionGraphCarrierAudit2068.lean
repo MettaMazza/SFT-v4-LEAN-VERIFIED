@@ -1,0 +1,23 @@
+import SFT.Chemistry.ReactionGraphCarrier
+#print axioms SFT.Chemistry.ReactionGraphCarrier.construct
+#print axioms SFT.Chemistry.ReactionGraphCarrier.addElement
+#print axioms SFT.Chemistry.ReactionGraphCarrier.inventoryCounts
+#print axioms SFT.Chemistry.ReactionGraphCarrier.insertCount
+#print axioms SFT.Chemistry.ReactionGraphCarrier.sortCounts
+#print axioms SFT.Chemistry.ReactionGraphCarrier.elementInventory
+#print axioms SFT.Chemistry.ReactionGraphCarrier.inventoryEqual
+#print axioms SFT.Chemistry.ReactionGraphCarrier.balanced
+#print axioms SFT.Chemistry.ReactionGraphCarrier.support
+#print axioms SFT.Chemistry.ReactionGraphCarrier.integerEqual
+#print axioms SFT.Chemistry.ReactionGraphCarrier.pairEqual
+#print axioms SFT.Chemistry.ReactionGraphCarrier.contained
+#print axioms SFT.Chemistry.ReactionGraphCarrier.setEqual
+#print axioms SFT.Chemistry.ReactionGraphCarrier.sourceMap
+#print axioms SFT.Chemistry.ReactionGraphCarrier.terminalMap
+#print axioms SFT.Chemistry.ReactionGraphCarrier.mappingComplete
+#print axioms SFT.Chemistry.ReactionGraphCarrier.emptyReactantsRejected
+#print axioms SFT.Chemistry.ReactionGraphCarrier.emptyProductsRejected
+#print axioms SFT.Chemistry.ReactionGraphCarrier.acceptedFields
+#print axioms SFT.Chemistry.ReactionGraphCarrier.inventoryEqualSound
+#print axioms SFT.Chemistry.ReactionGraphCarrier.inventoryEqualReflexive
+#print axioms SFT.Chemistry.ReactionGraphCarrier.balanceExact

@@ -1,0 +1,16 @@
+import SFT.Chemistry.ReactionGraphGenerationExperiment
+#print axioms SFT.Chemistry.ReactionGraphGenerationExperiment.claimId
+#print axioms SFT.Chemistry.ReactionGraphGenerationExperiment.experimentId
+#print axioms SFT.Chemistry.ReactionGraphGenerationExperiment.expectedLabel
+#print axioms SFT.Chemistry.ReactionGraphGenerationExperiment.falsification
+#print axioms SFT.Chemistry.ReactionGraphGenerationExperiment.sourceIds
+#print axioms SFT.Chemistry.ReactionGraphGenerationExperiment.targetIds
+#print axioms SFT.Chemistry.ReactionGraphGenerationExperiment.snapshotHashes
+#print axioms SFT.Chemistry.ReactionGraphGenerationExperiment.predictionDocument
+#print axioms SFT.Chemistry.ReactionGraphGenerationExperiment.registration
+#print axioms SFT.Chemistry.ReactionGraphGenerationExperiment.programFields
+#print axioms SFT.Chemistry.ReactionGraphGenerationExperiment.labelValue
+#print axioms SFT.Chemistry.ReactionGraphGenerationExperiment.envelope
+#print axioms SFT.Chemistry.ReactionGraphGenerationExperiment.dimensions
+#print axioms SFT.Chemistry.ReactionGraphGenerationExperiment.distinct
+#print axioms SFT.Chemistry.ReactionGraphGenerationExperiment.validateSpec

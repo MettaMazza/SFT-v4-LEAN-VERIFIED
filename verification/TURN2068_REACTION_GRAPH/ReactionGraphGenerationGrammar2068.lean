@@ -1,0 +1,255 @@
+import «work».ReactionGraphGenerationCarrier2068
+import SFT.Foundation.CommonRefinement
+namespace SFT.Physics.ReactionGraphGenerationGrammar
+open SFT.Foundation
+set_option maxRecDepth 20000
+
+inductive Source where
+  | rejected | admitted
+
+def sourceName : Source → String
+  | .rejected => "reaction-name-without-reactants"
+  | .admitted => "complete-held-reactant-graphs"
+
+inductive Moves where
+  | rejected | admitted
+
+def movesName : Moves → String
+  | .rejected => "imported-template-library"
+  | .admitted => "registered-identity-conserving-graph-transitions"
+
+inductive Carriers where
+  | rejected | admitted
+
+def carriersName : Carriers → String
+  | .rejected => "untracked-atom-creation-loss"
+  | .admitted => "complete-carrier-conservation"
+
+inductive Bonds where
+  | rejected | admitted
+
+def bondsName : Bonds → String
+  | .rejected => "product-only-connectivity"
+  | .admitted => "complete-bond-change-trace"
+
+inductive Generation where
+  | rejected | admitted
+
+def generationName : Generation → String
+  | .rejected => "major-product-search"
+  | .admitted => "all-reachable-product-support"
+
+inductive Identity where
+  | rejected | admitted
+
+def identityName : Identity → String
+  | .rejected => "string-product-deduplication"
+  | .admitted => "canonical-product-graph-quotient"
+
+inductive Custody where
+  | rejected | admitted
+
+def custodyName : Custody → String
+  | .rejected => "favorable-products-only"
+  | .admitted => "all-products-absence-and-rejection-custody"
+
+inductive Resource where
+  | rejected | admitted
+
+def resourceName : Resource → String
+  | .rejected => "unbounded-reaction-claim"
+  | .admitted => "declared-depth-and-transition-resource"
+
+structure Candidate where
+  source : Source
+  moves : Moves
+  carriers : Carriers
+  bonds : Bonds
+  generation : Generation
+  identity : Identity
+  custody : Custody
+  resource : Resource
+
+def sourceFields (c : Candidate) : List String := [sourceName c.source, movesName c.moves, carriersName c.carriers, bondsName c.bonds, generationName c.generation, identityName c.identity, custodyName c.custody, resourceName c.resource]
+
+def candidateId (c : Candidate) : String := SFT.Host.Text.intercalate "__" (sourceFields c)
+def exactForm (c : Candidate) : String := SFT.Host.Text.intercalate "; " [SFT.Host.Text.append "source=" (sourceName c.source), SFT.Host.Text.append "moves=" (movesName c.moves), SFT.Host.Text.append "carriers=" (carriersName c.carriers), SFT.Host.Text.append "bonds=" (bondsName c.bonds), SFT.Host.Text.append "generation=" (generationName c.generation), SFT.Host.Text.append "identity=" (identityName c.identity), SFT.Host.Text.append "custody=" (custodyName c.custody), SFT.Host.Text.append "resource=" (resourceName c.resource)]
+def survivorId : String := "complete-held-reactant-graphs__registered-identity-conserving-graph-transitions__complete-carrier-conservation__complete-bond-change-trace__all-reachable-product-support__canonical-product-graph-quotient__all-products-absence-and-rejection-custody__declared-depth-and-transition-resource"
+def survives (c : Candidate) : Bool := SFT.Host.Text.equal (candidateId c) survivorId
+def criteriaDecision (c : Candidate) : Bool :=
+  SFT.Host.Text.equal (sourceName c.source) "complete-held-reactant-graphs" &&
+  SFT.Host.Text.equal (movesName c.moves) "registered-identity-conserving-graph-transitions" &&
+  SFT.Host.Text.equal (carriersName c.carriers) "complete-carrier-conservation" &&
+  SFT.Host.Text.equal (bondsName c.bonds) "complete-bond-change-trace" &&
+  SFT.Host.Text.equal (generationName c.generation) "all-reachable-product-support" &&
+  SFT.Host.Text.equal (identityName c.identity) "canonical-product-graph-quotient" &&
+  SFT.Host.Text.equal (custodyName c.custody) "all-products-absence-and-rejection-custody" &&
+  SFT.Host.Text.equal (resourceName c.resource) "declared-depth-and-transition-resource"
+
+def decisionReason (c : Candidate) : String :=
+  if !(SFT.Host.Text.equal (sourceName c.source) "complete-held-reactant-graphs") then "reaction-name-without-reactants closes a distinction required by source." else
+  if !(SFT.Host.Text.equal (movesName c.moves) "registered-identity-conserving-graph-transitions") then "imported-template-library closes a distinction required by moves." else
+  if !(SFT.Host.Text.equal (carriersName c.carriers) "complete-carrier-conservation") then "untracked-atom-creation-loss closes a distinction required by carriers." else
+  if !(SFT.Host.Text.equal (bondsName c.bonds) "complete-bond-change-trace") then "product-only-connectivity closes a distinction required by bonds." else
+  if !(SFT.Host.Text.equal (generationName c.generation) "all-reachable-product-support") then "major-product-search closes a distinction required by generation." else
+  if !(SFT.Host.Text.equal (identityName c.identity) "canonical-product-graph-quotient") then "string-product-deduplication closes a distinction required by identity." else
+  if !(SFT.Host.Text.equal (custodyName c.custody) "all-products-absence-and-rejection-custody") then "favorable-products-only closes a distinction required by custody." else
+  if !(SFT.Host.Text.equal (resourceName c.resource) "declared-depth-and-transition-resource") then "unbounded-reaction-claim closes a distinction required by resource." else
+  "complete-held-reactant-graphs__registered-identity-conserving-graph-transitions__complete-carrier-conservation__complete-bond-change-trace__all-reachable-product-support__canonical-product-graph-quotient__all-products-absence-and-rejection-custody__declared-depth-and-transition-resource"
+
+def generationRule : String := "Generate the literal product of the eight frozen COMP-007 chemical-information custody decisions."
+def grammarBoundary : String := "Eight binary dimensions exhaust the registered COMP-007 identity, exact-support, equivalence, provenance, falsification and extension forms; 2^8 = 256 generated candidates."
+
+def candidates : List Candidate :=
+  ([Source.rejected,Source.admitted]).flatMap fun source =>
+  ([Moves.rejected,Moves.admitted]).flatMap fun moves =>
+  ([Carriers.rejected,Carriers.admitted]).flatMap fun carriers =>
+  ([Bonds.rejected,Bonds.admitted]).flatMap fun bonds =>
+  ([Generation.rejected,Generation.admitted]).flatMap fun generation =>
+  ([Identity.rejected,Identity.admitted]).flatMap fun identity =>
+  ([Custody.rejected,Custody.admitted]).flatMap fun custody =>
+  ([Resource.rejected,Resource.admitted]).map fun resource =>
+  ⟨source,moves,carriers,bonds,generation,identity,custody,resource⟩
+
+def survivor : Candidate := ⟨.admitted,.admitted,.admitted,.admitted,.admitted,.admitted,.admitted,.admitted⟩
+
+theorem generatedCardinality : candidates.length = 256 := rfl
+
+theorem candidatesComplete (c : Candidate) : c ∈ candidates := by
+  cases c with
+  | mk source moves carriers bonds generation identity custody resource =>
+    have hsource : source ∈ [Source.rejected,Source.admitted] := by
+      cases source <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hmoves : moves ∈ [Moves.rejected,Moves.admitted] := by
+      cases moves <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hcarriers : carriers ∈ [Carriers.rejected,Carriers.admitted] := by
+      cases carriers <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hbonds : bonds ∈ [Bonds.rejected,Bonds.admitted] := by
+      cases bonds <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hgeneration : generation ∈ [Generation.rejected,Generation.admitted] := by
+      cases generation <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hidentity : identity ∈ [Identity.rejected,Identity.admitted] := by
+      cases identity <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hcustody : custody ∈ [Custody.rejected,Custody.admitted] := by
+      cases custody <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    have hresource : resource ∈ [Resource.rejected,Resource.admitted] := by
+      cases resource <;> repeat first | exact List.Mem.head _ | apply List.Mem.tail
+    unfold candidates
+    apply CommonRefinement.memFlatMap _ _ source _ hsource
+    apply CommonRefinement.memFlatMap _ _ moves _ hmoves
+    apply CommonRefinement.memFlatMap _ _ carriers _ hcarriers
+    apply CommonRefinement.memFlatMap _ _ bonds _ hbonds
+    apply CommonRefinement.memFlatMap _ _ generation _ hgeneration
+    apply CommonRefinement.memFlatMap _ _ identity _ hidentity
+    apply CommonRefinement.memFlatMap _ _ custody _ hcustody
+    exact Count.TraceDerivation.memMap _ extension _ hextension
+
+set_option maxHeartbeats 20000000 in
+theorem sourceDecisionMatchesCriteria (c : Candidate) : survives c = criteriaDecision c := by
+  cases c with
+  | mk source moves carriers bonds generation identity custody resource =>
+    cases source <;> cases moves <;> cases carriers <;> cases bonds <;> cases generation <;> cases identity <;> cases custody <;> cases resource
+    all_goals rfl
+
+set_option maxHeartbeats 10000000 in
+theorem uniqueCriteriaSurvivor (c : Candidate) : criteriaDecision c = true ↔ c = survivor := by
+  cases c with
+  | mk source moves carriers bonds generation identity custody resource =>
+    cases source <;> cases moves <;> cases carriers <;> cases bonds <;> cases generation <;> cases identity <;> cases custody <;> cases resource
+    all_goals constructor <;> intro h <;> first | rfl | cases h
+
+theorem uniqueSurvivor (c : Candidate) : survives c = true ↔ c = survivor := by
+  rw [sourceDecisionMatchesCriteria]
+  exact uniqueCriteriaSurvivor c
+
+theorem survivorAccepted : survives survivor = true := rfl
+
+def ExactCriteria (c : Candidate) : Prop :=
+  c.source = .admitted ∧ c.moves = .admitted ∧ c.carriers = .admitted ∧ c.bonds = .admitted ∧ c.generation = .admitted ∧ c.identity = .admitted ∧ c.custody = .admitted ∧ c.resource = .admitted
+
+theorem acceptanceIffExactCriteria (c : Candidate) : survives c = true ↔ ExactCriteria c := by
+  constructor
+  · intro h
+    have eq := (uniqueSurvivor c).mp h
+    cases eq
+    exact ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+  · intro h
+    cases c with
+    | mk source moves carriers bonds generation identity custody resource =>
+      obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7⟩ := h
+      cases h0; cases h1; cases h2; cases h3; cases h4; cases h5; cases h6; cases h7
+      rfl
+
+theorem source_rejected_rejected (c : Candidate) (h : c.source = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.source eq
+    rw [h] at field
+    cases field
+
+theorem moves_rejected_rejected (c : Candidate) (h : c.moves = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.moves eq
+    rw [h] at field
+    cases field
+
+theorem carriers_rejected_rejected (c : Candidate) (h : c.carriers = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.carriers eq
+    rw [h] at field
+    cases field
+
+theorem bonds_rejected_rejected (c : Candidate) (h : c.bonds = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.bonds eq
+    rw [h] at field
+    cases field
+
+theorem generation_rejected_rejected (c : Candidate) (h : c.generation = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.generation eq
+    rw [h] at field
+    cases field
+
+theorem identity_rejected_rejected (c : Candidate) (h : c.identity = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.identity eq
+    rw [h] at field
+    cases field
+
+theorem custody_rejected_rejected (c : Candidate) (h : c.custody = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.custody eq
+    rw [h] at field
+    cases field
+
+theorem resource_rejected_rejected (c : Candidate) (h : c.resource = .rejected) : survives c = false := by
+  cases hs : survives c with
+  | false => rfl
+  | true =>
+    have eq := (uniqueSurvivor c).mp hs
+    have field := congrArg Candidate.resource eq
+    rw [h] at field
+    cases field
+
+end SFT.Physics.ReactionGraphGenerationGrammar

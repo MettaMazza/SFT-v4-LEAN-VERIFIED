@@ -1,0 +1,22 @@
+import SFT.Chemistry.ReactionGraphGenerationEvidence
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.witnesses
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.claimId
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.dependencies
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.candidateRecord
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.completenessRecord
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.registrationData
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.registration
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.censusData
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.census
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.decisionData
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.decideCandidate
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.closureValue
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.exclusions
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.closureData
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.closure
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.control
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.runControls
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.ReactionGraphGenerationEvidence.decisionSurvival

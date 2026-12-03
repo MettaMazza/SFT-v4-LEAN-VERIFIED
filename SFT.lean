@@ -18439,3 +18439,17 @@ import SFT.Chemistry.ProtectingGroupAnalysis
 import SFT.Chemistry.ProtectingGroupExperiment
 
 import SFT.Chemistry.ProtectingGroupValidation
+
+import SFT.Chemistry.Retrosynthesis
+
+import SFT.Chemistry.RetrosynthesisGrammar
+
+import SFT.Chemistry.RetrosynthesisEvidence
+
+import SFT.Chemistry.RetrosynthesisAnalysis
+
+import SFT.Chemistry.RetrosynthesisExperiment
+
+import SFT.Chemistry.RetrosynthesisValidation
+
+import SFT.Chemistry.RetrosynthesisResult

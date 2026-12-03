@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,349 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,350 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60564,3 +60564,40 @@ Seven authority hashes bind the source surface. The ordered five-target identity
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/protecting_group_reversible_law_v1.py (FunctionalState, ReversibleProtectionCycle, forced_cycle, _example, _witnesses and DIMENSIONS), protecting_group_reversible_batch_v1.py (authorities, target references, specification and completeness certificate), protecting_group_reversible_validation_v1.py (exact_analysis and ProtectingGroupValidator.validate), and claims/SFT-CHEM-PROTECTING-GROUP-REVERSIBLE-STATE-015/execution.py and independent_validator.py. Lean: SFT/Chemistry/ProtectingGroup.lean, ProtectingGroupGrammar.lean, ProtectingGroupEvidence.lean, ProtectingGroupExperiment.lean, ProtectingGroupAnalysis.lean and ProtectingGroupValidation.lean. Chronology: TIMELINE.txt, TURN2010. Verification evidence: verification/TURN2010_PROTECTING_COMPLETE.
 
 Registered complete at 1,349 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2010_PROTECTING_COMPLETION.json; chronology TURN2010.
+
+Exhaustive retrosynthetic decomposition and exact forward reconstruction
+
+The target is an ordered positive finite carrier C=(c_1,…,c_n), whose held occurrences belong to the synthesis-carrier-occurrence family and are distinct. A synthesis node retains that complete carrier. A terminal node has two structural EmptyOne children and exactly one carrier occurrence. A nonterminal node has two positive children L,R and must satisfy
+ carrier(L) ⧺ carrier(R) = C.
+A missing single child or a mismatching concatenation is rejected. These are the original node-construction conditions; a named route or an observed success cannot replace them.
+
+Let T(C) be the ordered sequence of generated trees. For one occurrence, T(C) contains its single terminal tree. For n>1, every positive cut is visited in increasing order:
+ T(C) = ⧺_{k=1}^{n−1} [ Node(C,L,R) : L∈T(C[:k]), R∈T(C[k:]) ].
+The left-tree loop precedes the right-tree loop, preserving the original order of the Cartesian enumeration. Both child lengths are strictly positive and strictly below n. Recursion therefore reaches one-occurrence leaves. The native implementation uses the input length n as its structural recursion bound: after d descents the carrier length is at most n−d, so this bound cannot truncate any positive recursive branch. It is not a fixed depth, a selectable scientific parameter or successful-route filtering. Every generated tree is retained, and the original duplicate check remains explicit.
+
+Forward reconstruction is defined recursively by
+ F(Leaf(C))=C,
+ F(Node(C,L,R))=F(L) ⧺ F(R).
+At a leaf the result is its one-occurrence carrier. At an internal node, applying the same statement to each child and the node's constructor equation yields
+ F(Node(C,L,R)) = carrier(L) ⧺ carrier(R) = C.
+The source's exhaustive-reconstruction operation additionally checks the complete returned sequence for nonemptiness and exact forward reconstruction of every member. The native theorem exhaustiveResultPreserved establishes that, for arbitrary input C and returned sequence U, a successful result implies that the combined empty-sequence-or-failed-reconstruction predicate is false. Its proof has no axiom dependencies.
+
+The positive leaf count follows the same recursion:
+ ℓ(Leaf)=1,       ℓ(Node(L,R))=ℓ(L)+ℓ(R).
+For an n-occurrence target the binary-tree counts obey
+ a_1=1,       a_n=∑_{k=1}^{n−1} a_k a_{n−k}.
+Thus a_2=1 and a_3=1·1+1·1=2. The original four-leaf example gives
+ a_4=1·2+1·1+2·1=5,
+and its five-leaf successor gives
+ a_5=1·5+1·2+2·1+5·1=14.
+The four-leaf census contains all three root cut points. Every tree retains its complete target, has four leaves, has strictly smaller children, reconstructs exactly and occurs only once. The wrong-inverse and empty-carrier controls reject their original cases. The original ten-witness Boolean vector, including the fourteen-tree successor, is kernel-proved in native Lean.
+
+The entry's second finite census is its eight-axis structural grammar: target, cuts, recursion, graph, forward inverse, paths, observation and extension. It enumerates all 2^8=256 alternatives and applies the original decisions and elimination reasons to every alternative. The preserving tuple retains the full target, all positive cuts, recursive One leaves, the finite unique census, exact forward inverses, all reconstruction paths, the pre-observation boundary and the successor rule.
+
+The empirical validator retains the two complete IUPAC mechanism and reaction-path records. Its seven original comparisons cover the full mechanism description; intermediates, products and transition states; alternative mechanisms; the source's disclosure of incomplete experimental data; and the three reaction-path meanings involving mechanism, potential-energy trajectory and synthetic-step sequence. Removing the final comparison is rejected. The native validator also regenerates the five four-leaf and fourteen five-leaf trees with the source's v4-i and v5-i carrier identities and verifies all nineteen reconstructions. Its six-field analysis records those results and retention of the alternatives and evidence disclosures.
+
+Seven authority hashes bind the source surface. The completeness certificate binds the claim, ordered target identities, counts 5 and 14, and the exact structural result. The custody nonce binds the experiment registration, both record hashes and those same counts. The sealed capability execution, protected-tree audit, release, seven comparisons, omission control, isolation and custody retain the original twelve-field empirical report and four measurement messages.
+
+Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
+
+Registered complete at 1,350 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.

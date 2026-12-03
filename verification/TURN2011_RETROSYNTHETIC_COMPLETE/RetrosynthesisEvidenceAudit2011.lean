@@ -1,0 +1,23 @@
+import SFT.Chemistry.RetrosynthesisEvidence
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.witnessPassed
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.witnesses
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.claimId
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.dependencies
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.candidateRecord
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.completenessRecord
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.registrationData
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.registration
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.censusData
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.census
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.decisionData
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.decideCandidate
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.closureValue
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.exclusions
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.closureData
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.closure
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.control
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.runControls
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.RetrosynthesisEvidence.decisionSurvival

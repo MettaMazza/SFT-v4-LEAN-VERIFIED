@@ -18397,3 +18397,17 @@ import SFT.Chemistry.PericyclicAnalysis
 import SFT.Chemistry.PericyclicExperiment
 
 import SFT.Chemistry.PericyclicValidation
+
+import SFT.Chemistry.RadicalNetwork
+
+import SFT.Chemistry.RadicalNetworkGrammar
+
+import SFT.Chemistry.RadicalNetworkEvidence
+
+import SFT.Chemistry.RadicalNetworkSource
+
+import SFT.Chemistry.RadicalNetworkAnalysis
+
+import SFT.Chemistry.RadicalNetworkExperiment
+
+import SFT.Chemistry.RadicalNetworkValidation

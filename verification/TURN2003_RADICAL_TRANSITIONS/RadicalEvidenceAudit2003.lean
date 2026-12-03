@@ -1,0 +1,23 @@
+import SFT.Chemistry.RadicalNetworkEvidence
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.witnessPassed
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.witnesses
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.claimId
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.dependencies
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.candidateRecord
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.completenessRecord
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.registrationData
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.registration
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.censusData
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.census
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.decisionData
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.decideCandidate
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.closureValue
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.exclusions
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.closureData
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.closure
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.control
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.runControls
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.RadicalNetworkEvidence.decisionSurvival

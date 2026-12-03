@@ -1,0 +1,249 @@
+{
+  "claim_id": "SFT-CHEM-NMR-CHEMICAL-SHIFT-006",
+  "title": "Fold NMR chemical-shift relation",
+  "statement": "Held molecular, nucleus-site, reference and condition identities force an exact held-side chemical-shift relation with complete row custody.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-PHYS-QUANTUM-SPIN-001",
+    "SFT-CHEM-MEAS-TRACEABILITY-001",
+    "SFT-CHEM-ANALYTICAL-COMPLETE-RECORD-001",
+    "SFT-CHEM-ANALYTICAL-SELECTIVITY-INTERFERENCE-005"
+  ],
+  "generation_rule": "Generate the literal product of eight registered NMR-custody decisions.",
+  "grammar_boundary": "Eight dimensions exhaust carrier, nucleus, site, reference, environment, exact relation, custody and extension.",
+  "dimensions": [
+    {
+      "key": "identity",
+      "choices": [
+        {
+          "name": "detached-shift-number",
+          "admitted": false,
+          "reason": "A scalar cannot identify a molecular observation."
+        },
+        {
+          "name": "held-molecular-carrier",
+          "admitted": true,
+          "reason": "The molecular carrier remains held."
+        }
+      ]
+    },
+    {
+      "key": "nucleus",
+      "choices": [
+        {
+          "name": "element-only-spectrum",
+          "admitted": false,
+          "reason": "Element name loses isotope and observed nucleus."
+        },
+        {
+          "name": "held-nucleus-identity",
+          "admitted": true,
+          "reason": "The observed nucleus remains explicit."
+        }
+      ]
+    },
+    {
+      "key": "site",
+      "choices": [
+        {
+          "name": "unordered-peak-list",
+          "admitted": false,
+          "reason": "An unordered list loses molecular attribution."
+        },
+        {
+          "name": "complete-nucleus-site-map",
+          "admitted": true,
+          "reason": "Every shift retains its nuclear site."
+        }
+      ]
+    },
+    {
+      "key": "reference",
+      "choices": [
+        {
+          "name": "absolute-frequency-relabeled-shift",
+          "admitted": false,
+          "reason": "A shift exists only relative to a named reference."
+        },
+        {
+          "name": "held-reference-comparison",
+          "admitted": true,
+          "reason": "Reference identity and comparison remain."
+        }
+      ]
+    },
+    {
+      "key": "environment",
+      "choices": [
+        {
+          "name": "unconditioned-universal-shift",
+          "admitted": false,
+          "reason": "Solvent and conditions can change the observation."
+        },
+        {
+          "name": "held-solvent-and-condition",
+          "admitted": true,
+          "reason": "Solvent and all reported conditions remain."
+        }
+      ]
+    },
+    {
+      "key": "relation",
+      "choices": [
+        {
+          "name": "signed-or-floating-shift-premise",
+          "admitted": false,
+          "reason": "A sign or float is not a native exact relation."
+        },
+        {
+          "name": "held-side-positive-exact-ratio-or-EmptyOne",
+          "admitted": true,
+          "reason": "Direction is held and magnitude is exact positive support or coincidence."
+        }
+      ]
+    },
+    {
+      "key": "custody",
+      "choices": [
+        {
+          "name": "selected-assigned-peaks",
+          "admitted": false,
+          "reason": "Selection hides ambiguity and adverse rows."
+        },
+        {
+          "name": "complete-shift-uncertainty-ambiguity-custody",
+          "admitted": true,
+          "reason": "Every measured, uncertain, ambiguous, absent and adverse row remains."
+        }
+      ]
+    },
+    {
+      "key": "extension",
+      "choices": [
+        {
+          "name": "renormalized-added-spectrum",
+          "admitted": false,
+          "reason": "Renormalization erases prior custody."
+        },
+        {
+          "name": "successor-retains-and-appends-complete-sites",
+          "admitted": true,
+          "reason": "A successor appends complete sites without changing prior rows."
+        }
+      ]
+    }
+  ],
+  "exact_result": "held-molecular-carrier__held-nucleus-identity__complete-nucleus-site-map__held-reference-comparison__held-solvent-and-condition__held-side-positive-exact-ratio-or-EmptyOne__complete-shift-uncertainty-ambiguity-custody__successor-retains-and-appends-complete-sites",
+  "induction_base": "One referenced nucleus-site observation supplies the first exact held-side relation.",
+  "induction_step": "Every successor appends one complete referenced site without changing prior rows.",
+  "exclusions": [
+    "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no external value reference equation conventional model threshold or selected successful row chooses the survivor",
+    "all measured adverse absent unavailable unresolved error ambiguity bound condition unit and historical inscriptions remain"
+  ],
+  "operational_witnesses": [
+    [
+      "identity",
+      "Molecular carrier retained.",
+      true
+    ],
+    [
+      "nucleus",
+      "Nucleus retained.",
+      true
+    ],
+    [
+      "site",
+      "Distinct sites retained.",
+      true
+    ],
+    [
+      "reference",
+      "Reference retained.",
+      true
+    ],
+    [
+      "environment",
+      "Solvent and condition retained.",
+      true
+    ],
+    [
+      "relation",
+      "Exact relative separation forced.",
+      true
+    ],
+    [
+      "custody",
+      "Uncertainty and coincidence remain distinct.",
+      true
+    ],
+    [
+      "extension",
+      "Complete successor appends one site.",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-NMR-CHEMICAL-SHIFT-006",
+  "expected_observation_label": "complete-nmr-chemical-shift-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-ANAL-006-IDENTITY",
+      "source_id": "IUPAC-NMR-NOMENCLATURE-2001",
+      "source_locator": "identity",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-006-REFERENCE",
+      "source_id": "BMRB-ENTRY-68-CHEMICAL-SHIFTS",
+      "source_locator": "reference",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-006-NUCLEUS-SITE",
+      "source_id": "IUPAC-NMR-NOMENCLATURE-2001",
+      "source_locator": "nucleus site",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-006-SOLVENT-CONDITION",
+      "source_id": "BMRB-ENTRY-68-CHEMICAL-SHIFTS",
+      "source_locator": "solvent condition",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-006-COMPLETE-SHIFT-VECTOR",
+      "source_id": "IUPAC-NMR-NOMENCLATURE-2001",
+      "source_locator": "complete shift vector",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-006-UNCERTAINTY-AMBIGUITY",
+      "source_id": "BMRB-ENTRY-68-CHEMICAL-SHIFTS",
+      "source_locator": "uncertainty ambiguity",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-006-STATUS-ADVERSE-ABSENT",
+      "source_id": "IUPAC-NMR-NOMENCLATURE-2001",
+      "source_locator": "status adverse absent",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-006-COMPLETE-SOURCE",
+      "source_id": "ANAL-006-008-NMR-SOURCE-INVENTORY",
+      "source_locator": "complete source",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+  "falsification_condition": "The claim halts if its survivor is nonunique; any registered NMR value, site, reference, condition, unit, uncertainty, ambiguity, absent field, adverse orientation, page or source byte is omitted; the independent reconstruction disagrees; or any external result selects the law. Eight dimensions exhaust carrier, nucleus, site, reference, environment, exact relation, custody and extension."
+}

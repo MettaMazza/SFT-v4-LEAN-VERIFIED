@@ -18611,3 +18611,21 @@ import SFT.Chemistry.ElectrochemicalStorageHandoffAnalysis
 import SFT.Chemistry.ElectrochemicalStorageHandoffExperiment
 
 import SFT.Chemistry.ElectrochemicalStorageHandoffValidation
+
+import SFT.Chemistry.NMRChemicalShift
+
+import SFT.Chemistry.NMRChemicalShiftGrammar
+
+import SFT.Chemistry.NMRChemicalShiftEvidence
+
+import SFT.Chemistry.NMRSourceLoops
+
+import SFT.Chemistry.NMRExactTranslations
+
+import SFT.Chemistry.NMRSourceSurface
+
+import SFT.Chemistry.NMRChemicalShiftAnalysis
+
+import SFT.Chemistry.NMRChemicalShiftExperiment
+
+import SFT.Chemistry.NMRChemicalShiftValidation

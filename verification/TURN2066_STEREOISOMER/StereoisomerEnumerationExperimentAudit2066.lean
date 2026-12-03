@@ -1,0 +1,16 @@
+import SFT.Chemistry.StereoisomerEnumerationExperiment
+#print axioms SFT.Chemistry.StereoisomerEnumerationExperiment.claimId
+#print axioms SFT.Chemistry.StereoisomerEnumerationExperiment.experimentId
+#print axioms SFT.Chemistry.StereoisomerEnumerationExperiment.expectedLabel
+#print axioms SFT.Chemistry.StereoisomerEnumerationExperiment.falsification
+#print axioms SFT.Chemistry.StereoisomerEnumerationExperiment.sourceIds
+#print axioms SFT.Chemistry.StereoisomerEnumerationExperiment.targetIds
+#print axioms SFT.Chemistry.StereoisomerEnumerationExperiment.snapshotHashes
+#print axioms SFT.Chemistry.StereoisomerEnumerationExperiment.predictionDocument
+#print axioms SFT.Chemistry.StereoisomerEnumerationExperiment.registration
+#print axioms SFT.Chemistry.StereoisomerEnumerationExperiment.programFields
+#print axioms SFT.Chemistry.StereoisomerEnumerationExperiment.labelValue
+#print axioms SFT.Chemistry.StereoisomerEnumerationExperiment.envelope
+#print axioms SFT.Chemistry.StereoisomerEnumerationExperiment.dimensions
+#print axioms SFT.Chemistry.StereoisomerEnumerationExperiment.distinct
+#print axioms SFT.Chemistry.StereoisomerEnumerationExperiment.validateSpec

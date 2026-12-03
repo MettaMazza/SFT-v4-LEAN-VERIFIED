@@ -18865,3 +18865,19 @@ import SFT.Chemistry.ConstitutionalIsomerAnalysis
 import SFT.Chemistry.ConstitutionalIsomerExperiment
 
 import SFT.Chemistry.ConstitutionalIsomerValidation
+
+import SFT.Chemistry.StereoisomerEnumeration
+
+import SFT.Chemistry.StereoisomerFields
+
+import SFT.Chemistry.StereoisomerCollection
+
+import SFT.Chemistry.StereoisomerEnumerationGrammar
+
+import SFT.Chemistry.StereoisomerEnumerationEvidence
+
+import SFT.Chemistry.StereoisomerEnumerationAnalysis
+
+import SFT.Chemistry.StereoisomerEnumerationExperiment
+
+import SFT.Chemistry.StereoisomerEnumerationValidation

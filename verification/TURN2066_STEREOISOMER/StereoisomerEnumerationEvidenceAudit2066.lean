@@ -1,0 +1,22 @@
+import SFT.Chemistry.StereoisomerEnumerationEvidence
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.witnesses
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.claimId
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.dependencies
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.candidateRecord
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.completenessRecord
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.registrationData
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.registration
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.censusData
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.census
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.decisionData
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.decideCandidate
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.closureValue
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.exclusions
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.closureData
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.closure
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.control
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.runControls
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.StereoisomerEnumerationEvidence.decisionSurvival

@@ -1,0 +1,8 @@
+import SFT.Chemistry.StereoisomerEnumerationAnalysis
+#print axioms SFT.Chemistry.StereoisomerEnumerationAnalysis.claimId
+#print axioms SFT.Chemistry.StereoisomerEnumerationAnalysis.targetIds
+#print axioms SFT.Chemistry.StereoisomerEnumerationAnalysis.stereoRecordPath
+#print axioms SFT.Chemistry.StereoisomerEnumerationAnalysis.smilesReading
+#print axioms SFT.Chemistry.StereoisomerEnumerationAnalysis.independentSurface
+#print axioms SFT.Chemistry.StereoisomerEnumerationAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.StereoisomerEnumerationAnalysis.exactAnalysis

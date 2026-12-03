@@ -1,0 +1,14 @@
+import SFT.Chemistry.StereoisomerEnumeration
+#print axioms SFT.Chemistry.StereoisomerEnumeration.handWords
+#print axioms SFT.Chemistry.StereoisomerEnumeration.centrePositions
+#print axioms SFT.Chemistry.StereoisomerEnumeration.supportAdmitted
+#print axioms SFT.Chemistry.StereoisomerEnumeration.assignedOrientation
+#print axioms SFT.Chemistry.StereoisomerEnumeration.stereoCandidate
+#print axioms SFT.Chemistry.StereoisomerEnumeration.collectStereo
+#print axioms SFT.Chemistry.StereoisomerEnumeration.enumerateStereoisomers
+#print axioms SFT.Chemistry.StereoisomerEnumeration.handCensusSound
+#print axioms SFT.Chemistry.StereoisomerEnumeration.handCensusComplete
+#print axioms SFT.Chemistry.StereoisomerEnumeration.handCensusExact
+#print axioms SFT.Chemistry.StereoisomerEnumeration.assignmentLength
+#print axioms SFT.Chemistry.StereoisomerEnumeration.noCentresOneAssignment
+#print axioms SFT.Chemistry.StereoisomerEnumeration.invalidSupportRejected

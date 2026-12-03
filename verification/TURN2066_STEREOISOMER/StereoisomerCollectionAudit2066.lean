@@ -1,0 +1,6 @@
+import SFT.Chemistry.StereoisomerCollection
+#print axioms SFT.Chemistry.StereoisomerCollection.GeneratedStereoKey
+#print axioms SFT.Chemistry.StereoisomerCollection.collectedStereoKeysExact
+#print axioms SFT.Chemistry.StereoisomerCollection.collectedStereoRowOrigin
+#print axioms SFT.Chemistry.StereoisomerCollection.everyReturnedStereoGenerated
+#print axioms SFT.Chemistry.StereoisomerCollection.everyGeneratedStereoClassReturned

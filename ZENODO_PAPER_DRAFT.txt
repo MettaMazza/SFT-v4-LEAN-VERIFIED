@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,382 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,383 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,382 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,383 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -61529,3 +61529,43 @@ All 351 source-constructor comparisons match the native representative graphs, c
 Constitutional Isomer Enumeration is complete. The cumulative count is 1,382 of 2,781 source entries. All 155 own audited declarations have empty transitive Lean axiom dependencies. The completed molecular-carrier,canonical-code and order proofs are reused.
 
 Original source: commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/computational_chemistry_laws_v1.py:VALENCE_LIMITS, enumerate_constitutional_graphs, MolecularGraph.connected and LAW_ROWS004; computational_chemistry_batch_v1.py:SPECS_BY_NUMBER004; computational_chemistry_validation_v1.py:_props,_independent_surface004,exact_analysis and ComputationalChemistryValidator.validate. Native implementation/proofs: SFT/Chemistry/ConstitutionalIsomer.lean, ConstitutionalIsomerCensus.lean (maskCensusExact,candidateGuardSound,candidateGuardComplete), ConstitutionalIsomerCollection.lean (collectedKeysExact,collectedRowOrigin,sortedRepresentativeExact,everyReturnedGraphGenerated,everyGeneratedClassReturned), ConstitutionalIsomerGrammar.lean, ConstitutionalIsomerEvidence.lean, ConstitutionalIsomerAnalysis.lean, ConstitutionalIsomerExperiment.lean and ConstitutionalIsomerValidation.lean. Evidence: verification/TURN2065_CONSTITUTIONAL_ISOMER_COMPLETION.json and verification/TURN2065_CONSTITUTIONAL_ISOMER. Chronology: TIMELINE.txt TURN2065.
+
+Stereoisomer enumeration: complete fibre assignments and exact graph quotient
+
+The original operation consumes the held constitutional graph G and its positive centre positions C=(c₁,…,c_k). It rejects a repeated centre or a position exceeding the atom support. It then generates the full ordered product
+
+H₀=[[]],
+H_{k+1}=map(cons(fibre-a),H_k) ++ map(cons(fibre-b),H_k).
+
+The native soundness and completeness proofs establish that a word occurs in H_k exactly when every position is assigned one of those two original fibres. The length proof gives |word|=k, and the census recurrence yields
+
+|H₀|=1,
+|H_{k+1}|=2|H_k|,
+|H_k|=2^k.
+
+This is the pre-quotient assignment count, not an unconditional claim that there are 2^k distinct stereoisomers. Exact graph identity determines which assignments share a canonical class.
+
+For a generated word h, the original assignment is zip(C,h). At atom position i, the reconstructed orientation is
+
+orientation_h(i)=h_j if i=c_j,
+orientation_h(i)=orientation_G(i) if i is not assigned.
+
+Reconstruction uses the original ExactAtom constructor. Its proof preserves the element,isotope support,charge hand and charge magnitude exactly; only the supplied orientation field changes. The original bond list is retained exactly. Thus each generated candidate G_h is built from the fixed constitutional graph with the original held fibre assignment, without a new element,bond or charge rule.
+
+Each G_h is passed to the existing canonical graph code K. The source retains the first representative for each key and returns representatives in sorted-key order. The native collection theorem establishes
+
+keys(collectStereo(H,U))=keys(U)∪{K(G_h):h∈H and the original construction/code operations return G_h,K(G_h)}.
+
+The corresponding row-origin and sorted-membership proofs give both final directions: every returned stereo graph comes from an actual generated fibre assignment, and every generated canonical class has a representative in a successfully completed result. This implements the original exact graph quotient. No separate manual symmetry exception or count-only output replaces the construction. The source's canonical enumeration budget and exhaustion error are propagated unchanged.
+
+The empty centre list is retained: H₀ contains one empty assignment, so the source reconstructs the graph with its original orientations and returns its canonical representative. Duplicate and out-of-range centre lists return the original stereocentre-support error. All 1,372 native comparisons match the pinned source's full representative atom/bond data and ordering, including empty/reversed/invalid centre lists and explicit isotope,charge,orientation and bond-label preservation cases.
+
+COMP005's original 256-candidate programme,closure,controls andregistration agree exactly with the source. Its external comparison reads the original PubChem 5288826 Absolute and Connectivity SMILES strings, counts the literal @ markers in the Absolute reading and checks
+
+Absolute≠Connectivity and count_@(Absolute)≥5.
+
+That observational comparison is retained downstream of the model's generated graph law. The native result reproduces all 7 summary fields and 8 registered targets. Omitted targets,absent records,too few markers and equal readings are rejected. The original TargetVault constructor exception is retained, while 12 downstream component fields match separately; successful full empirical entrypoint replay is not asserted.
+
+Stereoisomer Enumeration is complete. The cumulative count is 1,383 of 2,781 source entries. All 133 own audited declarations have empty transitive Lean axiom dependencies. Existing molecular-carrier,canonical-code,order and first-representative proofs are reused.
+
+Original source: commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1, sft/chemistry/computational_chemistry_laws_v1.py:enumerate_stereoisomers,ExactAtom,MolecularGraph and LAW_ROWS005; computational_chemistry_batch_v1.py:SPECS_BY_NUMBER005; computational_chemistry_validation_v1.py:_props,_independent_surface005,exact_analysis and ComputationalChemistryValidator.validate. Native implementation/proofs: SFT/Chemistry/StereoisomerEnumeration.lean (handCensusSound,handCensusComplete,handCensusExact,assignmentLength), StereoisomerFields.lean (atomReconstruction,candidateRetainsBonds,fibreWordCount), StereoisomerCollection.lean (collectedStereoKeysExact,collectedStereoRowOrigin,everyReturnedStereoGenerated,everyGeneratedStereoClassReturned), StereoisomerEnumerationGrammar.lean, StereoisomerEnumerationEvidence.lean, StereoisomerEnumerationAnalysis.lean, StereoisomerEnumerationExperiment.lean and StereoisomerEnumerationValidation.lean. Reused collection proofs: SFT/Chemistry/ConstitutionalIsomerCollection.lean. Evidence: verification/TURN2066_STEREOISOMER_COMPLETION.json and verification/TURN2066_STEREOISOMER. Chronology: TIMELINE.txt TURN2066.

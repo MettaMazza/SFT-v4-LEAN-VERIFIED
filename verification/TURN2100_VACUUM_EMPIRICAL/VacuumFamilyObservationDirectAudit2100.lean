@@ -1,0 +1,22 @@
+import SFT.Physics.VacuumFamilyObservationDirect
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.sourceLower
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.pdfText
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.htmlText
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.ocrText
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.sourcePath
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.sourceHash
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.preregistrationPath
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.preregistrationHash
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.sourceFiles
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.verifySources
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.classes
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.classesEqual
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.hasAll
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.hasValue
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.checks
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.certificate
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.directSourceCertificate
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.completeArtifactCount
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.originalClassesAccepted
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.missingClassRejected
+#print axioms SFT.Physics.VacuumFamilyObservationDirect.sourceFailureRetained

@@ -1,0 +1,22 @@
+import SFT.Physics.VacuumFamilyObservationEvidence
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.witnesses
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.claimId
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.dependencies
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.candidateRecord
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.completenessRecord
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.registrationData
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.registration
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.generatedCandidateData
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.censusData
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.census
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.decisionData
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.decideCandidate
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.closureValue
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.exclusions
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.closureData
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.closure
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.control
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.runControls
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.registrationNoAxioms
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.registrationNoFreeParameters
+#print axioms SFT.Physics.VacuumFamilyObservationEvidence.decisionSurvival

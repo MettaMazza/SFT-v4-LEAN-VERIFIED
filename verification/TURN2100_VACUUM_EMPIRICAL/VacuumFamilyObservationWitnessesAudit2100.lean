@@ -1,0 +1,11 @@
+import SFT.Physics.VacuumFamilyObservationWitnesses
+#print axioms SFT.Physics.VacuumFamilyObservationWitnesses.driveCheck
+#print axioms SFT.Physics.VacuumFamilyObservationWitnesses.covariationCheck
+#print axioms SFT.Physics.VacuumFamilyObservationWitnesses.floorCheck
+#print axioms SFT.Physics.VacuumFamilyObservationWitnesses.ledgerCheck
+#print axioms SFT.Physics.VacuumFamilyObservationWitnesses.witnesses
+#print axioms SFT.Physics.VacuumFamilyObservationWitnesses.drivePassed
+#print axioms SFT.Physics.VacuumFamilyObservationWitnesses.covariationPassed
+#print axioms SFT.Physics.VacuumFamilyObservationWitnesses.floorPassed
+#print axioms SFT.Physics.VacuumFamilyObservationWitnesses.ledgerPassed
+#print axioms SFT.Physics.VacuumFamilyObservationWitnesses.allWitnessesPass

@@ -1,0 +1,11 @@
+import SFT.Physics.VacuumFamilyObservationBaseValidation
+#print axioms SFT.Physics.VacuumFamilyObservationBaseValidation.inputValues
+#print axioms SFT.Physics.VacuumFamilyObservationBaseValidation.sealPrediction
+#print axioms SFT.Physics.VacuumFamilyObservationBaseValidation.programFields
+#print axioms SFT.Physics.VacuumFamilyObservationBaseValidation.observation
+#print axioms SFT.Physics.VacuumFamilyObservationBaseValidation.certificate
+#print axioms SFT.Physics.VacuumFamilyObservationBaseValidation.isolation
+#print axioms SFT.Physics.VacuumFamilyObservationBaseValidation.custodyCertificate
+#print axioms SFT.Physics.VacuumFamilyObservationBaseValidation.receipt
+#print axioms SFT.Physics.VacuumFamilyObservationBaseValidation.validate
+#print axioms SFT.Physics.VacuumFamilyObservationBaseValidation.resealRejected

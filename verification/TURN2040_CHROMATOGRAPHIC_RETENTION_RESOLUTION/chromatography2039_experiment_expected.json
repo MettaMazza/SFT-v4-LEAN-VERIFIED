@@ -1,0 +1,148 @@
+{
+  "program": {
+    "instructions": [
+      {
+        "arguments": [
+          "registered-premise"
+        ],
+        "destination": "premise",
+        "opcode": "input"
+      },
+      {
+        "arguments": [
+          "chemical-observation",
+          "complete-anal-018-postseal-source-vector"
+        ],
+        "destination": "prediction",
+        "opcode": "label"
+      },
+      {
+        "arguments": [
+          "premise",
+          "prediction"
+        ],
+        "destination": "bound-result",
+        "opcode": "pair"
+      },
+      {
+        "arguments": [
+          "prediction"
+        ],
+        "destination": "",
+        "opcode": "emit"
+      }
+    ],
+    "program_id": "SFT-EXP-CHEM-CHROMATOGRAPHIC-RETENTION-RESOLUTION-018-prediction",
+    "schema": "sft-v3-fold-program/1"
+  },
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-CHEM-CHROMATOGRAPHIC-RETENTION-RESOLUTION-018",
+    "comparison_implementation_inaccessible_to_prediction_execution": true,
+    "development_observation_disclosed": true,
+    "experiment_id": "SFT-EXP-CHEM-CHROMATOGRAPHIC-RETENTION-RESOLUTION-018",
+    "external_target_api_absent_from_candidate_generator_and_eliminator": true,
+    "falsification_condition": "ANAL-018 halts if its survivor is nonunique; any registered source, target, value, line, page, condition, unit, uncertainty, favorable, adverse, absent, unavailable, unresolved, fitted, superseded or transport row is omitted; the implementation-distinct reconstruction disagrees; any dependency is missing; or external evidence selects the native law.",
+    "frozen_relation": "held-analyte-and-matrix__held-mobile-and-stationary-phases__exact-positive-retention-coordinate-or-EmptyOne__complete-positive-peak-support__exact-pairwise-resolution-relation__held-temperature-flow-column-condition__complete-coelution-error-absence-custody__successor-retains-and-appends-complete-peaks",
+    "not_claimed_as_unknown-target_forward_prediction": true,
+    "observation_may_have_informed_question_and_candidate_relation": true,
+    "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "chemical-observation",
+            "complete-anal-018-postseal-source-vector"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-CHEM-CHROMATOGRAPHIC-RETENTION-RESOLUTION-018-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "provenance": "observational_derivation",
+    "sealed_consequence_label": "complete-anal-018-postseal-source-vector",
+    "target_content_inaccessible_to_prediction_execution": true,
+    "target_references": [
+      [
+        "SFT-CHEM-ANAL-018-ANALYTE-PHASE-IDENTITY",
+        "NIST-WEBBOOK-GAS-CHROMATOGRAPHY",
+        "sft chem anal 018 analyte phase identity",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-018-COMPLETE-RETENTION-VECTOR",
+        "NIST-WEBBOOK-BENZENE-MULTIMODAL",
+        "sft chem anal 018 complete retention vector",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-018-COMPLETE-PEAK-SUPPORT",
+        "NIST-WEBBOOK-CYCLOHEXANE-MULTIMODAL",
+        "sft chem anal 018 complete peak support",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-018-PAIRWISE-RESOLUTION",
+        "NIST-WEBBOOK-GAS-CHROMATOGRAPHY",
+        "sft chem anal 018 pairwise resolution",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-018-TEMPERATURE-FLOW-COLUMN-CONDITION",
+        "NIST-WEBBOOK-BENZENE-MULTIMODAL",
+        "sft chem anal 018 temperature flow column condition",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-018-REFERENCE-ERROR-CUSTODY",
+        "NIST-WEBBOOK-CYCLOHEXANE-MULTIMODAL",
+        "sft chem anal 018 reference error custody",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-018-STATUS-ADVERSE-ABSENT",
+        "NIST-WEBBOOK-GAS-CHROMATOGRAPHY",
+        "sft chem anal 018 status adverse absent",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-018-COMPLETE-SOURCE",
+        "NIST-WEBBOOK-BENZENE-MULTIMODAL",
+        "sft chem anal 018 complete source",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ]
+    ]
+  }
+}

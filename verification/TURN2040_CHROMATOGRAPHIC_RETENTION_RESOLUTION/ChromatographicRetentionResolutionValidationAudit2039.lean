@@ -1,0 +1,9 @@
+import SFT.Chemistry.ChromatographicRetentionResolutionValidation
+#print axioms SFT.Chemistry.ChromatographicRetentionResolutionValidation.inputValues
+#print axioms SFT.Chemistry.ChromatographicRetentionResolutionValidation.sealPrediction
+#print axioms SFT.Chemistry.ChromatographicRetentionResolutionValidation.certificate
+#print axioms SFT.Chemistry.ChromatographicRetentionResolutionValidation.isolation
+#print axioms SFT.Chemistry.ChromatographicRetentionResolutionValidation.custodyCertificate
+#print axioms SFT.Chemistry.ChromatographicRetentionResolutionValidation.predictionLabel
+#print axioms SFT.Chemistry.ChromatographicRetentionResolutionValidation.validateResolved
+#print axioms SFT.Chemistry.ChromatographicRetentionResolutionValidation.validate

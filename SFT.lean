@@ -18733,3 +18733,13 @@ import SFT.Chemistry.ElectronNeutronDiffractionAnalysis
 import SFT.Chemistry.ElectronNeutronDiffractionExperiment
 
 import SFT.Chemistry.ElectronNeutronDiffractionValidation
+
+import SFT.Chemistry.ChromatographicRetentionResolutionGrammar
+
+import SFT.Chemistry.ChromatographicRetentionResolutionEvidence
+
+import SFT.Chemistry.ChromatographicRetentionResolutionAnalysis
+
+import SFT.Chemistry.ChromatographicRetentionResolutionExperiment
+
+import SFT.Chemistry.ChromatographicRetentionResolutionValidation

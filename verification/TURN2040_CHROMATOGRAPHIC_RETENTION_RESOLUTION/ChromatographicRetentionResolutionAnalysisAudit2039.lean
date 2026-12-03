@@ -1,0 +1,6 @@
+import SFT.Chemistry.ChromatographicRetentionResolutionAnalysis
+#print axioms SFT.Chemistry.ChromatographicRetentionResolutionAnalysis.claimId
+#print axioms SFT.Chemistry.ChromatographicRetentionResolutionAnalysis.targetIds
+#print axioms SFT.Chemistry.ChromatographicRetentionResolutionAnalysis.independentSurface
+#print axioms SFT.Chemistry.ChromatographicRetentionResolutionAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.ChromatographicRetentionResolutionAnalysis.exactAnalysis

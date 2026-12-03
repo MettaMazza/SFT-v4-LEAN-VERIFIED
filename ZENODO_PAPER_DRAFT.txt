@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,348 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,349 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60532,3 +60532,35 @@ The completeness certificate binds the claim identity, the complete ordered targ
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/selectivity_distribution_law_v1.py (DIMENSIONS and operational witnesses), selectivity_distribution_batch_v1.py (AUTHORITIES, TARGET_REFERENCES, registered specification and COMPLETENESS_CERTIFICATE), selectivity_distribution_validation_v1.py (_reconstruct_rows, exact_analysis and SelectivityDistributionValidator.validate), and claims/SFT-CHEM-SELECTIVITY-COMPLETE-DISTRIBUTION-014/execution.py and independent_validator.py. Lean: SFT/Chemistry/SelectivityDistributionGrammar.lean, SelectivityDistributionEvidence.lean, SelectivityDistributionSource.lean, SelectivityDistributionObservation.lean, SelectivityDistributionAnalysis.lean, SelectivityDistributionExperiment.lean and SelectivityDistributionValidation.lean. Evidence: verification/TURN2009_SELECTIVITY_COMPLETE. Chronology: TIMELINE.txt, TURN2008–TURN2009.
 
 Registered complete at 1,348 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2009_SELECTIVITY_COMPLETION.json; chronology TURN2009.
+
+Reversible protection and exact functional restoration
+
+A functional state is the triple S=(C,f,p). Here C is a nonempty ordered carrier of distinct held occurrences in the protected-carrier-occurrence family, f is a held functional-state identity, and p is either a held protecting support or structural EmptyOne. The state constructor checks all three families and preserves carrier order. Distinctness and positivity are explicit requirements:
+ |C|>0,    |C|=|set(C)|.
+A name for a functional group does not replace these state identities.
+
+The protection cycle consists of source, protected, challenged and restored states,
+ S_0=(C_0,f_0,p_0), S_1=(C_1,f_1,p_1), S_2=(C_2,f_2,p_2), S_3=(C_3,f_3,p_3).
+The original forced-cycle operation applies the following checks in order:
+ p_0=p_3=EmptyOne;
+ C_0=C_1=C_2=C_3;
+ p_1 is held, and p_1=p_2;
+ f_1=f_2;
+ f_0≠f_1, and f_0=f_3.
+These conditions make the transformation temporary: the protected function differs from the source, the declared challenge preserves the protected function and its protecting support, and the restored function is exactly the source function. With equal carriers, functions and protector states, the challenged and protected triples agree component by component. The returned five-field cycle retains S_0,S_1,S_2,S_3 and the held protector p_1. No protector is represented by numerical zero.
+
+The source example uses C=(a,b,c), f_0=f_3=exposed, f_1=f_2=protected, and p_1=p_2=p. Its endpoint protectors are EmptyOne. All ten original operational witnesses are evaluated by the native construction. They check the retained carrier, functional-state family, temporary function change, retained protector, equality through the challenge, exact restored function, structural endpoint absence, rejection of a wrong restored function, rejection of an erased protector, and the source's identity-preservation comparison. The native originalTenWitnesses theorem establishes that the complete original Boolean vector is ten true values.
+
+The complete candidate grammar has the eight original binary axes carrier, target, transform, protector, challenge, restore, absence and extension. Its Cartesian census has
+ |A_1×⋯×A_8|=2^8=256
+forms. The preserving choice on each axis expresses the corresponding retained-state condition above. Applying all eight original coordinate decisions leaves the one preserving tuple; every alternative retains its original elimination reason. The specification's successor statement retains a fresh carrier occurrence throughout the same four-state cycle, without changing the function and protector comparisons.
+
+The observational component retains both complete IUPAC protection and deprotection records. It reproduces the original five checks: temporary use, transformation of a reactive group, nonreaction under declared conditions, removal of the protecting group, and the stated polymeric-resist scope of the deprotection record. If D_P and D_D are the complete definition arrays, the summary reports
+ N_records=2,       N_definitions=|D_P|+|D_D|.
+The exact-restoration result is the independently generated formal cycle above. The source's polymeric-resist wording remains attached to that observational record. The two records are not broadened into a different empirical claim.
+
+Seven authority hashes bind the source surface. The ordered five-target identity vector is checked in full; removing its final scope check triggers the original rejection. The completeness certificate hashes the claim identity, the ordered target identities and the exact structural result. Prediction execution precedes target release. The custody nonce binds the experiment-registration hash and both record hashes. The original validation retains its protected-tree audit, five target comparisons, isolation and custody certificates, four measurement messages and twelve-field empirical report.
+
+Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/protecting_group_reversible_law_v1.py (FunctionalState, ReversibleProtectionCycle, forced_cycle, _example, _witnesses and DIMENSIONS), protecting_group_reversible_batch_v1.py (authorities, target references, specification and completeness certificate), protecting_group_reversible_validation_v1.py (exact_analysis and ProtectingGroupValidator.validate), and claims/SFT-CHEM-PROTECTING-GROUP-REVERSIBLE-STATE-015/execution.py and independent_validator.py. Lean: SFT/Chemistry/ProtectingGroup.lean, ProtectingGroupGrammar.lean, ProtectingGroupEvidence.lean, ProtectingGroupExperiment.lean, ProtectingGroupAnalysis.lean and ProtectingGroupValidation.lean. Chronology: TIMELINE.txt, TURN2010. Verification evidence: verification/TURN2010_PROTECTING_COMPLETE.
+
+Registered complete at 1,349 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2010_PROTECTING_COMPLETION.json; chronology TURN2010.

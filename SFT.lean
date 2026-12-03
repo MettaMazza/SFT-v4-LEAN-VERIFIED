@@ -18427,3 +18427,15 @@ import SFT.Chemistry.SelectivityDistributionAnalysis
 import SFT.Chemistry.SelectivityDistributionExperiment
 
 import SFT.Chemistry.SelectivityDistributionValidation
+
+import SFT.Chemistry.ProtectingGroup
+
+import SFT.Chemistry.ProtectingGroupGrammar
+
+import SFT.Chemistry.ProtectingGroupEvidence
+
+import SFT.Chemistry.ProtectingGroupAnalysis
+
+import SFT.Chemistry.ProtectingGroupExperiment
+
+import SFT.Chemistry.ProtectingGroupValidation

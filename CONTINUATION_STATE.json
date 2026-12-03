@@ -55112,12 +55112,12 @@
   ],
   "next_publication_milestone": 1500,
   "publication_review_requirements": "Publication cycle clarification (user instruction, 31 October 2026): The next scientific checkpoint is exactly 500 completed V3 census entries, followed by 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 2750 and final completion at 2781. On explicit resumption, start at the earliest unfinished dependency identified from actual V3 source and current Lean implementations and proofs. Preserve existing completed work; proceed in dependency order. Before EVERY milestone pause, update and check the ENTIRE cumulative paper, with prose explanations, mathematical derivations including intermediate steps, original pinned V3 sources, actual V4 Lean verification references and corresponding timeline steps throughout. QA the whole manuscript and PDF, update contents, headline, metadata, landing description, counts, source correspondence, evidence and full release bundle including timeline, push and verify the review edition on GitHub, then pause for author review. Publish only after explicit approval of that edition, with SFT_PAPER.pdf as Zenodo default preview and public HTML verification. Publication approval alone never resumes scientific work. Edition 0.2 was approved and published under DOI 10.5281/zenodo.23846751; scientific work remains paused until explicitly resumed.",
-  "authorized_action": "1348 complete. Continue SFT-CHEM-PROTECTING-GROUP-REVERSIBLE-STATE-015 in dependency order toward1500; bounded processes; update counts,paper,timeline,push; pause at1500 for review.",
+  "authorized_action": "1349 complete. Continue SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016 in dependency order toward1500; bounded processes; update counts,paper,timeline,push; pause at1500 for review.",
   "scientific_cursor": {
-    "completed": "SFT-CHEM-SELECTIVITY-COMPLETE-DISTRIBUTION-014",
-    "next": "SFT-CHEM-PROTECTING-GROUP-REVERSIBLE-STATE-015",
+    "completed": "SFT-CHEM-PROTECTING-GROUP-REVERSIBLE-STATE-015",
+    "next": "SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016",
     "next_milestone": 1500,
-    "action": "Continue SFT-CHEM-PROTECTING-GROUP-REVERSIBLE-STATE-015 from pinned V3; SelectivityDistribution complete. Preserve all current source-bound proof and output evidence."
+    "action": "Continue SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016 from pinned V3; ProtectingGroup complete. Preserve all current source-bound proof and output evidence."
   },
   "video_verification": {
     "checkpoint": "2f3ea0306a280025b6e9577d51a84a966f37cb4c",
@@ -168894,17 +168894,107 @@
   },
   "selectivity2009_checkpoint": {
     "completed_entries": 1348,
-    "status": "verified_local_upload_in_progress",
+    "status": "PUBLIC_CHECKPOINT_VERIFIED",
     "manifest": "work/checkpoint2009_manifest.json",
     "next": "SFT-CHEM-PROTECTING-GROUP-REVERSIBLE-STATE-015",
     "live_jobs": [],
     "source_assembly_files": 17,
     "native_empirical_match": true,
-    "audited_declarations": 152
+    "audited_declarations": 152,
+    "commit": "f827fdde695523ab29f62d7ea80d43f7564be8ce",
+    "tree": "b00848a1db33b4114958bead4b98c794f855cf1f",
+    "verified_paths": 80,
+    "receipt": "work/checkpoint2009_verified.json",
+    "canonical_sync_session": 97245,
+    "canonical_sync_receipt": "work/canonical2009_checkpoint_sync.json",
+    "canonical_sync_status": "PASS",
+    "canonical_sync_session_terminal": true
   },
   "canonical2007_sync": {
     "status": "PASS",
     "receipt": "work/canonical2007_checkpoint_sync.json",
     "paths": 97
+  },
+  "protecting2010": {
+    "status": "complete",
+    "claim_id": "SFT-CHEM-PROTECTING-GROUP-REVERSIBLE-STATE-015",
+    "registered_at": "2026-12-03T02:04:30.626344+00:00",
+    "source_commit": "76f1b34e9e9682989adcbb088797b4ae4ce4fcf1",
+    "lean_source_sha256": {
+      "SFT/Chemistry/ProtectingGroup.lean": "ad003b832af0f3ed37314ccc6c370d99a66f33779a09c867bc63a2baa382ab52",
+      "SFT/Chemistry/ProtectingGroupGrammar.lean": "b6eddefab055bf9d9ebb0ab695c3348824ee6a066e246209b81e1187940900e1",
+      "SFT/Chemistry/ProtectingGroupEvidence.lean": "e004dc4f871bbb3cd1ab9c45b69cb1890872dd8ca9f16cd74101ff1b214d422e",
+      "SFT/Chemistry/ProtectingGroupAnalysis.lean": "5b87fd1b3f848d82e97f14c0acc01197e0550a2ab3c16cf5d446ae2c40cb5958",
+      "SFT/Chemistry/ProtectingGroupExperiment.lean": "fef489c2d0f36c75caa5db5432e2278ec5d746068ea554f6e1568a672c2dd1ac",
+      "SFT/Chemistry/ProtectingGroupValidation.lean": "30b8c231ce4f1260b0a24966ba7374db0a638a823364c80868894ccd80efc4e3"
+    },
+    "audited_declarations": 118,
+    "axiom_dependencies": [],
+    "kernel_witness_equality": "SFT.Chemistry.ProtectingGroup.originalTenWitnesses",
+    "source_component_correspondence": {
+      "SFT/Chemistry/ProtectingGroup.lean": {
+        "source": "sft/chemistry/protecting_group_reversible_law_v1.py",
+        "component": "Exact FunctionalState carrier/family guards, structural protector absence, ordered five forced-cycle checks, five-field reversible cycle, original example and ten kernel-proved witnesses."
+      },
+      "SFT/Chemistry/ProtectingGroupGrammar.lean": {
+        "source": "sft/chemistry/protecting_group_reversible_law_v1.py",
+        "component": "Eight original binary axes, complete256source-ordered candidates, exact elimination decisions, completeness and unique survivor."
+      },
+      "SFT/Chemistry/ProtectingGroupEvidence.lean": {
+        "source": "sft/chemistry/protecting_group_reversible_law_v1.py",
+        "component": "Original registration, computed ten witnesses, full decisions, closure, four controls and unknown-ID behavior."
+      },
+      "SFT/Chemistry/ProtectingGroupAnalysis.lean": {
+        "source": "sft/chemistry/protecting_group_reversible_validation_v1.py",
+        "component": "Seven authority hashes, two complete IUPAC records, five original ordered feature checks, complete definition count and four-field summary, original omission rejection and retained empirical scope."
+      },
+      "SFT/Chemistry/ProtectingGroupExperiment.lean": {
+        "source": "sft/chemistry/protecting_group_reversible_batch_v1.py",
+        "component": "Five original target/source references, eight dimensions, ten witnesses, exact capability prediction, envelope, registration/spec guards and completeness certificate."
+      },
+      "SFT/Chemistry/ProtectingGroupValidation.lean": {
+        "source": "sft/chemistry/protecting_group_reversible_validation_v1.py",
+        "component": "Original capability execution, protected-tree audit, prediction seal, three-field nonce, isolation/custody/release, five comparisons, omission control, four messages and full twelve-field empirical report."
+      }
+    },
+    "dependencies": {
+      "SFT-FOUNDATION-FORM-ENFORCEMENT-001": "complete",
+      "SFT-FOUNDATION-MEASURED-VALUE-BOUNDARY-001": "complete",
+      "SFT-MATH-EXACT-ARITHMETIC-001": "complete",
+      "SFT-MATH-DISCRETE-001": "complete",
+      "SFT-MATH-COMBINATORICS-001": "complete",
+      "SFT-INFO-CONSERVATION-LOSS-001": "complete",
+      "SFT-COMP-FORM-STATE-TRANSITION-001": "complete",
+      "SFT-QUANTUM-REVERSIBLE-MODEL-001": "complete",
+      "SFT-CHEM-STOICH-CONSERVATION-001": "complete",
+      "SFT-CHEM-BOND-CHEMICAL-BOND-001": "complete",
+      "SFT-CHEM-MOL-MOLECULE-001": "complete",
+      "SFT-CHEM-RXN-IDENTITY-001": "complete",
+      "SFT-CHEM-RXN-MECHANISM-001": "complete",
+      "SFT-CHEM-ORGANIC-FUNCTIONAL-GROUP-001": "complete",
+      "SFT-CHEM-ORGANIC-REACTION-FAMILY-001": "complete",
+      "SFT-CHEM-SELECTIVITY-COMPLETE-DISTRIBUTION-014": "complete"
+    },
+    "reports": {
+      "protecting2010_full_audit_report.json": "9aa6590ec3d8c1e63a710008b4a4bd41cb248bdf85461a19ce4fbe9add7d9d2e",
+      "protecting2010_program_report.json": "56c506c7dab680c529b28044bddb9ab74b6ad1d4ec04a7495e75eb62604c6af7",
+      "protecting2010_independent_report.json": "375cf95322c2b4bc4ee20b0ca6874c458351805a090705968b459ee5b2164d58",
+      "protecting2010_analysis_report.json": "d14dabe1cc1d3e160a433370fd637c54e62f50cbd165cdeb4920028291e3a3de",
+      "protecting2010_validation_report.json": "c7dbbce62f9f979934d61f8678e3826abdf18658860731b3d66e8fb714ef40eb"
+    },
+    "full_empirical_replay_passed": true,
+    "remaining": []
+  },
+  "protecting2010_checkpoint": {
+    "status": "VERIFIED_LOCAL_PUBLIC_PUSH_IN_PROGRESS",
+    "completed_entries": 1349,
+    "audited_declarations": 118,
+    "modules": 6,
+    "full_empirical_match": true,
+    "live_jobs": [],
+    "pipeline_session": 70872,
+    "pipeline_terminal": true,
+    "next": "SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016",
+    "manifest": "work/checkpoint2010_manifest.json"
   }
 }

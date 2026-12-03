@@ -1,0 +1,23 @@
+import SFT.Chemistry.ProtectingGroupEvidence
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.witnessPassed
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.witnesses
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.claimId
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.dependencies
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.candidateRecord
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.completenessRecord
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.registrationData
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.registration
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.censusData
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.census
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.decisionData
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.decideCandidate
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.closureValue
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.exclusions
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.closureData
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.closure
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.control
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.runControls
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.ProtectingGroupEvidence.decisionSurvival

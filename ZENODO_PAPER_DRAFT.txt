@@ -61325,3 +61325,31 @@ P(L,R;D)=∧_{a∈D} ∧_{b∈D} [L(a,b)=R(a,b)].
 A permutation of D does not change either finite conjunction. Under L′(ρa,ρb)=L(a,b) and R′(ρa,ρb)=R(a,b), therefore P(L′,R′;ρD)=P(L,R;D). Instantiation with original label equality and successor rank equality proves initialStable correspondence; instantiation with previous and successor colour equality proves stable correspondence. The stopping condition remains equality of same-colour membership relations.
 
 Original source: pinned sft/chemistry/computational_chemistry_laws_v1.py, MolecularGraph.neighbours and _refined_cells. Native operations: SFT/Chemistry/MolecularGraphCarrier.lean and MolecularGraphRefinement.lean. Derivations: SFT/Chemistry/MolecularGraphNeighbourTransport.lean, including sourceBondRowRenaming, neighboursRenaming, sourceSignatureRenaming, initialSuccessorIndexRenaming, laterSuccessorIndexRenaming, initialStableRenaming and stableRenaming. All25exported declarations have empty transitive Lean axiom dependencies. Evidence: verification/TURN2058_GRAPH_SUCCESSOR_TRANSPORT. Chronological source connection: TIMELINE.txt TURN2058.
+
+Returned molecular cells as exact indexed colour fibres
+
+For the source colour list c=(c₁,…,cₙ), define its original indexed table T(c)=[(c₁,1),…,(cₙ,n)]. This is exactly the source zip-index operation with index plus one. Projection on the first component recovers c. The rank-r fibre is
+
+F_r(T)=[p : (k,p)∈T and k=r],
+
+with occurrences and presentation order retained. Expanding the original cell operation gives
+
+cells(c)=[F_r(T(c)) : r∈sort(distinct(c))].
+
+This equation is proved against the actual cells implementation. Let Rρ(k,p)=(k,ρp). Filtering the renamed table preserves the tested rank and maps every returned position:
+
+F_r(map(Rρ,T))=map(ρ,F_r(T)).
+
+Filtering also preserves permutation of occurrences. Consequently, if T(c′)∼map(Rρ,T(c)), projection gives c′∼c, so the already-proved ordered-distinct operation yields the same rank list. For every corresponding rank r,
+
+F_r(T(c′))∼map(ρ,F_r(T(c))).
+
+Induction over the common rank list proves the precise per-cell occurrence relation required by the existing complete cell-product enumeration proof. The original returned cells, rather than a replacement partition operation, are used throughout.
+
+The indexed-table correspondence itself follows from the original finite carrier domain D(c)=[1,…,n]. Induction over c and the source range establishes
+
+T(c)=[(atIndex(c,p−1),p):p∈D(c)].
+
+Thus D(c′)∼map(ρ,D(c)), together with c′ at ρp equal to c at p for p∈D(c), implies the indexed-table correspondence and the cell relation above. The condition is over the original positive carrier positions; no out-of-domain position is a scientific input. The exact implementation retains its existing lookup default, without using out-of-domain lookups as additional model conditions.
+
+Original source: pinned sft/chemistry/computational_chemistry_laws_v1.py, _refined_cells return expression. Native operation: SFT/Chemistry/MolecularGraphRefinement.lean, cells. Proofs: SFT/Chemistry/MolecularGraphCellTransport.lean, especially cellsAreIndexedFibres, cellOccurrenceTransport, cellsRenaming, indexedColoursFromPositions, indexedColoursTransport and cellsFromColourCorrespondence. All12exported declarations have empty transitive Lean axiom dependencies. Evidence: verification/TURN2059_GRAPH_CELL_TRANSPORT. Chronological source correspondence: TIMELINE.txt TURN2059.

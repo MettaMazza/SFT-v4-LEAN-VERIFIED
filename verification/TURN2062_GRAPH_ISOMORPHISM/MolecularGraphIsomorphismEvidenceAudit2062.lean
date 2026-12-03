@@ -1,0 +1,22 @@
+import SFT.Chemistry.MolecularGraphIsomorphismEvidence
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.witnesses
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.claimId
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.dependencies
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.candidateRecord
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.completenessRecord
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.registrationData
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.registration
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.censusData
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.census
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.decisionData
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.decideCandidate
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.closureValue
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.exclusions
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.closureData
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.closure
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.control
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.runControls
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismEvidence.decisionSurvival

@@ -1,0 +1,12 @@
+import SFT.Chemistry.MolecularGraphIsomorphism
+#print axioms SFT.Chemistry.MolecularGraphIsomorphism.compareWords
+#print axioms SFT.Chemistry.MolecularGraphIsomorphism.comparisonReflexive
+#print axioms SFT.Chemistry.MolecularGraphIsomorphism.comparisonSound
+#print axioms SFT.Chemistry.MolecularGraphIsomorphism.comparisonComplete
+#print axioms SFT.Chemistry.MolecularGraphIsomorphism.comparisonExact
+#print axioms SFT.Chemistry.MolecularGraphIsomorphism.comparisonSymmetric
+#print axioms SFT.Chemistry.MolecularGraphIsomorphism.comparisonTransitive
+#print axioms SFT.Chemistry.MolecularGraphIsomorphism.comparisonRejectsDistinction
+#print axioms SFT.Chemistry.MolecularGraphIsomorphism.runtimeUsesExactComparison
+#print axioms SFT.Chemistry.MolecularGraphIsomorphism.successfulTraceDecision
+#print axioms SFT.Chemistry.MolecularGraphIsomorphism.successfulTraceAccepted

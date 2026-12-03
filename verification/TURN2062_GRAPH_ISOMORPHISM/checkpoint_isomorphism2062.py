@@ -1,0 +1,53 @@
+from pathlib import Path
+import json,hashlib,datetime,shutil
+w=Path('work');r=w/'turn1064_recovery';e=r/'verification/TURN2062_GRAPH_ISOMORPHISM';e.mkdir(exist_ok=True);now=datetime.datetime.now(datetime.timezone.utc).isoformat();H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+modules=['MolecularGraphIsomorphism','MolecularGraphIsomorphismGrammar','MolecularGraphIsomorphismEvidence','MolecularGraphIsomorphismAnalysis','MolecularGraphIsomorphismExperiment','MolecularGraphIsomorphismValidation'];names=[];hashes={}
+for m in modules:
+ a=json.load(open(w/f'{m}2062_audit.json'));assert a['axiom_dependencies']==[];assert H(r/a['module'])==a['sha256'];hashes[a['module']]=a['sha256'];log=(w/f'{m}2062_axioms.log').read_text()
+ for n in a['declarations']:
+  full='SFT.Chemistry.'+m+'.'+n;assert "'"+full+"' does not depend on any axioms" in log;names.append(full)
+assert len(names)==120
+report=dict(status='PASS',scope='Current COMP002components; full-entry registration remains pending',source_sha256=hashes,declarations=names,total=120,axiom_dependencies=[])
+(w/'isomorphism2062_component_audit.json').write_text(json.dumps(report,indent=2)+'\n')
+assert json.load(open(w/'isomorphism2062_program_report.json'))['status']=='PASS';assert json.load(open(w/'isomorphism2062_program_output.json'))==json.load(open(w/'isomorphism2062_original_program.json'))
+ind=json.load(open(w/'isomorphism2062_native_independent_report.json'));assert all(x['result']['passed']==(x['case']=='original')for x in ind['cases'])
+c=json.load(open(r/'COVERAGE.json'));assert c['summary']['fully_reconstructed_claims']==1379;x=next(x for x in c['claims']if x['claim_id']=='SFT-CHEM-MOLECULAR-GRAPH-ISOMORPHISM-002');assert x['lean_status']=='pending';x.update(lean_status='in_progress',lean_modules=list(hashes),component_verification=dict(audit='verification/TURN2062_GRAPH_ISOMORPHISM/isomorphism2062_component_audit.json',empty_axiom_declarations=120,entry_complete=False),artifact_runtime_parity='PASS complete native256programme against own pinned original manifest; original independentvalidator accepted and3adverses rejected. Own analysis/programme registration/validator bindings built; source-specific empirical component execution pending.')
+remaining=['Finish COMP002source-specific native analysis/registration/downstream-validator comparisons using its own target rows and the shared proven001/002independent surface. Reuse the verified common59artifact prefix; do not rerun it merely for a new claim number.','Connect original generated-bijection interpretation to the existing canonical-word/complete permutation evidence and actual graph_isomorphic operation, reusing graph001proofs; finish actual source checks and register/count immediately. No reproof of original canonical refinement or extra criteria.']
+x['remaining']=remaining;c['summary']['in_progress']=1;c['summary']['pending']=1401;c['updated_at']=now;(r/'COVERAGE.json').write_text(json.dumps(c,indent=2)+'\n')
+with(r/'TIMELINE.txt').open('a')as f:f.write(f'''
+TURN2062 — {now} — Molecular graph isomorphism source translation and native programme
+1. Classified prior turn as progress/completion: graph001registered1379and public checkpoint verified. Ran canonical current_step.py, read original graph_isomorphic and COMP002grammar/validator branch. Reused original canonical runtime/finite-word proofs; no completed entry reopened.
+2. Added actual word-comparison iff structural Code equality, reflexivity/symmetry/transitivity, rejection of a differing word, runtime operation identity and successful trace decision/acceptance equations. First build passed11declarations emptyaxioms.
+3. Generated exact COMP002eight axes/256alternatives, source registration/dependencies/witnesses and controls using retained generator against pinned SPECS_BY_NUMBER002. Grammar compiled59declarations with emptyaxioms. Evidence initially exposed stale template carrier field; changed only to original002domain axis. Experiment launched before Evidence output existed, stopped with missing import, then resumed after corrected Evidence. Subsequent Evidence21,Experiment15,Validation10declarations passed emptyaxioms. No duplicate live build or existing job stopped.
+4. Reused the actual shared001/002/012/014independent record reconstruction, source prefix and record/text types; new analysis binds own claimId,targetIds and original registered_target_checks002field. All4declarations emptyaxioms. Original target-vault exception retained in source validator; downstream assembly remains separately executable. Current sixmodules120audited declarations.
+5. Built native programme using retained hash-bound objects. A renamed shared receipt path was corrected from nonexistent isomorphism2062_custody to actual graph2054_custody; terminal attempt retained. Build completed, reused shared code, no blanket rebuild. Initial native output used prior001manifest; retained as isomorphism2062_program_prior_manifest.json. Fetched only002execution/certificate/validator from pinned commit, generated original official002manifest from existing family source, and reran the small native programme with correct52e028c0694799fe043001434095ea47b3323b0d9700883d6bd7006d65d02c17manifest. Complete registration/census/decisions/closure/controls/unknown-id equality PASS. Original independentvalidator accepts native programme and rejects omittedcandidate/addedsurvivor/failedcontrol.
+6. Updated source-entry coverage to in_progress, leaving1379complete; own empirical component comparisons and generated-bijection/canonical interpretation connection remain. No old native fullprefix, constructor or refinement replay. Updated manuscript with exact comparison derivation, own grammar and shared-validator branch correspondence; staged verified checkpoint. All current builds/executions terminal and bounded to one thread/8GiB; no goalstatuschange.
+''')
+with(r/'ZENODO_PAPER_DRAFT.txt').open('a')as f:f.write('''
+Molecular-graph isomorphism: exact canonical-word comparison
+
+V3 defines graph_isomorphic(G,H) by comparing the complete canonical words W_G and W_H. The Lean runtime implements this comparison using the already-proved lexicographic order on complete Code values:
+
+I(a,b)=(a≤_C b)∧(b≤_C a).
+
+Antisymmetry gives I(a,b)=true ⇒ a=b. Conversely, substituting a=b and using reflexivity gives I(a,b)=true. Therefore
+
+I(a,b)=true ⇔ a=b.
+
+This yields reflexivity, symmetry and transitivity of the word decision. If any retained word distinction differs, a≠b, the same equivalence forces I(a,b)=false. For successful returned traces W_G=a and W_H=b, the actual graphIsomorphicAt operation returns exactly I(a,b); acceptance is equivalent to equality of those complete canonical words. Native graphIsomorphic calls the original canonical computation for both graphs and propagates its original error outcomes.
+
+COMP002has eight original binary grammar axes: complete graph domain, complete atom bijection, all atom-state labels, all bond-order labels, all held orientation fibres, complete unresolved-cell permutation census, canonical-word/witness decision, and single-distinction adverse rejection. Their literal product contains2⁸=256alternatives. The native registration, every candidate and decision, closure, controls and unknown-ID result match the pinned002programme. Its original independent validator accepts the native result and rejects the three tested adverse programme changes.
+
+The original independent empirical surface explicitly shares the same cross-format reconstruction branch for001,002,012and014. The002analysis therefore reuses the same native record/SDF and source-prefix implementation while selecting002's own eight registered target rows. Its programme/registration and original validator-binding behavior have been translated; source-specific empirical execution is tracked separately from the completed programme comparison.
+
+Original source: pinned sft/chemistry/computational_chemistry_laws_v1.py, graph_isomorphic and LAW_ROWS002; computational_chemistry_validation_v1.py, _independent_surface and exact_analysis; computational_chemistry_batch_v1.py, SPECS_BY_NUMBER002. Native files: SFT/Chemistry/MolecularGraphIsomorphism.lean and its Grammar, Evidence, Analysis, Experiment and Validation modules. These sixmodules have120exported declarations with empty transitive Lean axiom dependencies. Evidence: verification/TURN2062_GRAPH_ISOMORPHISM. Chronological implementation and checks: TIMELINE.txt TURN2062.
+''')
+s=json.load(open(r/'CONTINUATION_STATE.json'));s['isomorphism2062']={'status':'in_progress','audit':'work/isomorphism2062_component_audit.json','declarations':120,'programme':'work/isomorphism2062_program_report.json','independent':'work/isomorphism2062_native_independent_report.json','remaining':remaining,'live_jobs':[]};s['authorized_action']='1379complete; COMP002in_progress. Six isomorphism modules120empty-axiom declarations. Exact256nativeprogramme equals own pinned original using manifest52e028c0694799fe043001434095ea47b3323b0d9700883d6bd7006d65d02c17; original independentvalidator accepts/rejects3adverses. Finish own native analysis/registration/downstream-validator comparison using shared original001/002surface and verified commonprefix; connect generated-bijection/canonical evidence reusing graph001. No old prefix/refinement replays. Builders/source/runner in work/*isomorphism2062*. No live scientific jobs. Register/count on closure then dependency order toward1500review.';s['scientific_cursor']['action']=s['authorized_action'];(r/'CONTINUATION_STATE.json').write_text(json.dumps(s,indent=2)+'\n')
+for pat in ['*isomorphism2062*.py','isomorphism2062*json','isomorphism2062*log','MolecularGraphIsomorphism*2062*']:
+ for p in w.glob(pat):
+  if p.is_file()and p.suffix in ['.py','.json','.log','.lean']and 'prior_manifest' not in p.name:shutil.copyfile(p,e/p.name)
+paths=list(hashes)+['MolecularGraphIsomorphismProgram2062.lean','COVERAGE.json','TIMELINE.txt','ZENODO_PAPER_DRAFT.txt','CONTINUATION_STATE.json']+[str(p.relative_to(r))for p in e.iterdir()if p.is_file()]
+frozen=Path('/Volumes/One Touch/SFT native runtime/checkpoint2062_files');manifest=[]
+for rel in dict.fromkeys(paths):
+ b=(r/rel).read_bytes();p=frozen/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b);manifest.append(dict(path=rel,file=str(p),bytes=len(b),sha=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()))
+(w/'checkpoint2062_manifest.json').write_text(json.dumps(manifest,indent=2));print('Frozen',len(manifest),'paths',sum(x['bytes']for x in manifest),'bytes;1379complete;120new component declarations')

@@ -1,0 +1,16 @@
+import SFT.Chemistry.MolecularGraphIsomorphismExperiment
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismExperiment.claimId
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismExperiment.experimentId
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismExperiment.expectedLabel
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismExperiment.falsification
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismExperiment.sourceIds
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismExperiment.targetIds
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismExperiment.snapshotHashes
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismExperiment.predictionDocument
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismExperiment.registration
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismExperiment.programFields
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismExperiment.labelValue
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismExperiment.envelope
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismExperiment.dimensions
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismExperiment.distinct
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismExperiment.validateSpec

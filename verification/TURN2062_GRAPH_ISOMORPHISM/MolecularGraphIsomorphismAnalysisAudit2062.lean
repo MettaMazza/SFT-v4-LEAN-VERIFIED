@@ -1,0 +1,5 @@
+import SFT.Chemistry.MolecularGraphIsomorphismAnalysis
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismAnalysis.claimId
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismAnalysis.targetIds
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismAnalysis.exactAnalysis

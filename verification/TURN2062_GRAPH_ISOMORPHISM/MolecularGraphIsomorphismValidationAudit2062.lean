@@ -1,0 +1,11 @@
+import SFT.Chemistry.MolecularGraphIsomorphismValidation
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismValidation.inputValues
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismValidation.sealPrediction
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismValidation.certificate
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismValidation.isolation
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismValidation.custodyCertificate
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismValidation.predictionLabel
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismValidation.validateResolved
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismValidation.vaultBinding
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismValidation.validate
+#print axioms SFT.Chemistry.MolecularGraphIsomorphismValidation.originalVaultBinding

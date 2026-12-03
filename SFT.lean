@@ -19277,3 +19277,13 @@ import SFT.Physics.HeptaPhenotypeEntryGrammar
 import SFT.Physics.HeptaPhenotypeEntryControls
 
 import SFT.Physics.HeptaPhenotypeEntryEvidence
+
+import SFT.Physics.NewSectorBeta
+
+import SFT.Physics.PentaBetaEntryWitnesses
+
+import SFT.Physics.PentaBetaEntryGrammar
+
+import SFT.Physics.PentaBetaEntryControls
+
+import SFT.Physics.PentaBetaEntryEvidence

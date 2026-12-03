@@ -123823,9 +123823,15 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-PHYS-PENTA-BETA-SLOPE-090-df6eeb2137767de6.json",
       "statement": "The sector-5 coupling-to-shortfall relation independently forces beta slope 4 and its own sector-specific falsifier.",
       "title": "Independent sector-5 beta-slope law",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Physics/NewSectorBeta.lean",
+        "SFT/Physics/PentaBetaEntryWitnesses.lean",
+        "SFT/Physics/PentaBetaEntryGrammar.lean",
+        "SFT/Physics/PentaBetaEntryControls.lean",
+        "SFT/Physics/PentaBetaEntryEvidence.lean"
+      ],
+      "artifact_runtime_parity": "PASS203 exact operation outputs; complete256native programme and alloriginal hashes; originalgeneratedindependentvalidator andthreeadverses;10pinnedmanifestartifacts.",
       "registration_sha256": "dbd51b0cebcf26059afe48453d643eadc31e4c1c6cba097cce7796b89724163f",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -123863,6 +123869,16 @@
         "statement": "For sector 5, the exact coupling (4)/5 divided by the exact shortfall 1/5 is the positive whole 4. Thus the sector-5 beta-slope carrier is independently 4. A measured sector-5 slope unequal to 4, after a sector-5 carrier is identified, is its distinct falsifier and does not retire the other sector's law.",
         "status": "independently_replicated",
         "title": "Independent sector-5 beta-slope law"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2104_PENTA_BETA_COMPLETION.json",
+      "source_translation": "Complete source-bound PentaBeta090formal translation;106 audited empty-axiom declarations; exact rational and unchanged sector phenotype proofs reused.",
+      "verified_scope": "Exact original sector_beta_slope calls the preserved phenotype then divides its coupling by its shortfall. Universal proof over the admitted two-sector domain yields p-1; penta4 and hepta6, reconstruction toOne, equality to existing phenotype slope field, distinctness and original guard propagation. No scale coefficient introduced. Full203current native/source outputs match; complete256programme and original independentvalidator with threeadverses PASS. Ten pinned source/dependency manifest artifacts unchanged",
+      "component_verification": {
+        "audit": "verification/TURN2104_PENTA_BETA/sector2104_full_audit_report.json",
+        "empty_axiom_declarations": 106,
+        "entry_complete": true,
+        "original_independent_validation_passed": true
       }
     },
     {
@@ -207790,13 +207806,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-03T21:15:36.214159+00:00",
+  "updated_at": "2026-12-03T21:25:31.150747+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1365,
-    "fully_reconstructed_claims": 1416,
-    "axiom_free_exported_results": 80197,
-    "axiom_free_audited_definitions_and_theorems": 193375
+    "pending": 1364,
+    "fully_reconstructed_claims": 1417,
+    "axiom_free_exported_results": 80254,
+    "axiom_free_audited_definitions_and_theorems": 193481
   }
 }

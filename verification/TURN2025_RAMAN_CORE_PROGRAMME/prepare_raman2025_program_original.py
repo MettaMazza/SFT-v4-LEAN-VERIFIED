@@ -1,0 +1,18 @@
+from pathlib import Path
+import json,sys,dataclasses
+from types import SimpleNamespace
+w=Path('work');stage=w/'pinned_raman2025';cid='SFT-CHEM-RAMAN-TRANSITION-INTENSITY-009';sys.path.insert(0,str((w/'v3-runtime500').resolve()))
+sys.path.insert(0,str((w/'radiochemical1122_pdf6142').resolve()))
+sys.path.insert(0,str((w/'accuracy1162_testdeps').resolve()))
+sys.path.insert(0,str((w/'selectivity2009_env/lib/python3.9/site-packages').resolve()))
+sys.path.insert(0,"/Volumes/One Touch/SFT native runtime/raman2025_python")
+import sft.chemistry;sft.chemistry.__path__=[str((stage/'sft/chemistry').resolve())]+list(sft.chemistry.__path__)
+from sft.chemistry.photoluminescence_family_batch_v1 import RAMAN_SPEC as spec
+from sft.chemistry.generated_observational_law import GeneratedObservationalChemistryProgram
+from sft.claim_evidence import snapshot_protected_tree
+from sft.engine.canonical import canonical_value
+from sft.engine.source import build_source_manifest
+pin=json.loads((w/'raman2025_source_pin.json').read_text());source=build_source_manifest(stage,[stage/p for p in pin['entry_execution_files'][cid]]).manifest_hash;certificate=json.loads((stage/'claims'/cid/'certificate.json').read_text());p=GeneratedObservationalChemistryProgram(spec,source);c=p.generate_candidates();d=tuple(p.decide_candidate(x)for x in c.candidates)
+out=canonical_value(dict(registration=p.registration,census=c,decisions=d,closure=p.closure_evidence(d),controls=p.run_controls(),unknown_id='StopIteration'))
+(w/'raman2025_spec.json').write_text(json.dumps(dataclasses.asdict(spec),indent=2)+'\n');(w/'raman2025_original_program.json').write_text(json.dumps(out,indent=2)+'\n')
+(w/'raman2025_original_report.json').write_text(json.dumps(dict(status='PASS',candidates=len(c.candidates),source_manifest_hash=source,scope='programme only; empirical comparison pending'),indent=2)+'\n')

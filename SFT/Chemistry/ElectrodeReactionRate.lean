@@ -31,23 +31,25 @@ def electrodeRate (row : ElectrodeEventLedger) : ElectrodeRate :=
  let (direction,net) : HeldLabel×Height := if h : f.value=r.value then
    (⟨"reaction-rate-direction","balanced",rfl,rfl⟩,Height.emptyOne)
   else if higher : r.value<f.value then
-   (⟨"reaction-rate-direction","forward",rfl,rfl⟩,Height.ratio (rawRatio (normalizePositive (f.value-r.value) t.value (SFT.Foundation.ExactCast.subtractPositive _ _ higher) t.positive)))
+   (⟨"reaction-rate-direction","forward",rfl,rfl⟩,Height.ratio ⟨⟨f.value-r.value,SFT.Foundation.ExactCast.subtractPositive _ _ higher⟩,t⟩)
   else
-   (⟨"reaction-rate-direction","reverse",rfl,rfl⟩,Height.ratio (rawRatio (normalizePositive (r.value-f.value) t.value
-    (SFT.Foundation.ExactCast.subtractPositive _ _ (Nat.lt_of_le_of_ne (Nat.le_of_not_lt higher) h)) t.positive)))
- ⟨direction,net,rawRatio (normalizePositive (f.value+r.value) t.value (Nat.add_pos_left f.positive _) t.positive),row⟩
+   (⟨"reaction-rate-direction","reverse",rfl,rfl⟩,Height.ratio ⟨⟨r.value-f.value,SFT.Foundation.ExactCast.subtractPositive _ _ (Nat.lt_of_le_of_ne (Nat.le_of_not_lt higher) h)⟩,t⟩)
+ ⟨direction,net,⟨⟨f.value+r.value,Nat.add_pos_left f.positive _⟩,t⟩,row⟩
 def exampleLedger (f r : Nat) : Except String ElectrodeEventLedger := do
  makeLedger (← heldLabel "electrode-reaction" "r") (← heldLabel "electrode-interface" "i")
   (← heldLabel "electrochemical-condition" "c") (← heldLabel "potential-orientation" "held")
   (.count (← count f)) (.count (← count r)) (.count (← count 2))
 def witnesses : Except String (List Bool) := do
+ let fractionEquals := fun (height : Height) (n d : Nat) => match height with
+  | .ratio r => r.numerator.value*d == n*r.denominator.value
+  | .emptyOne | .otherEmptyOne _ | .invalid => false
  let a := electrodeRate (← exampleLedger 5 1)
  let b := electrodeRate (← exampleLedger 1 5)
  let c := electrodeRate (← exampleLedger 3 3)
  let d := electrodeRate (← exampleLedger 6 1)
  pure [Text.equal a.direction.label "forward",Text.equal b.direction.label "reverse",
-  equalHeight a.netEventRate (.ratio ⟨⟨2,by decide⟩,⟨1,by decide⟩⟩),equalHeight c.netEventRate .emptyOne,
-  equalHeight (.ratio a.completeEventRate) (.ratio ⟨⟨3,by decide⟩,⟨1,by decide⟩⟩),Text.equal a.ledger.reaction.label "r",
-  Text.equal a.ledger.condition.label "c",equalHeight d.netEventRate (.ratio ⟨⟨5,by decide⟩,⟨2,by decide⟩⟩)]
+  fractionEquals a.netEventRate 2 1,equalHeight c.netEventRate .emptyOne,
+  fractionEquals (.ratio a.completeEventRate) 3 1,Text.equal a.ledger.reaction.label "r",
+  Text.equal a.ledger.condition.label "c",fractionEquals d.netEventRate 5 2]
 theorem originalEightWitnesses : witnesses = .ok [true,true,true,true,true,true,true,true] := rfl
 end SFT.Chemistry.ElectrodeReactionRate

@@ -118032,8 +118032,15 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-CHEM-ELECTRODE-REACTION-RATE-009-85b5ca8c3be8347f.json",
       "statement": "Electrode reaction rate is an exact positive count of forward and reverse reaction events per positive counted resource, retaining reaction, interface, condition, potential orientation and structural balance.",
       "title": "Fold electrode reaction-rate law",
-      "lean_status": "pending",
-      "lean_modules": [],
+      "lean_status": "in_progress",
+      "lean_modules": [
+        "SFT/Chemistry/ElectrodeReactionRate.lean",
+        "SFT/Chemistry/ElectrodeReactionRateAnalysis.lean",
+        "SFT/Chemistry/ElectrodeReactionRateEvidence.lean",
+        "SFT/Chemistry/ElectrodeReactionRateGrammar.lean",
+        "SFT/Chemistry/ElectrodeReactionRateExperiment.lean",
+        "SFT/Chemistry/ElectrodeReactionRateValidation.lean"
+      ],
       "artifact_runtime_parity": "pending",
       "registration_sha256": "4fb42f261be765250705dcbf2997e77cf07100d5d568e9b0766cc64a5463131d",
       "v3_registration": {
@@ -118076,7 +118083,12 @@
         "statement": "Electrode reaction rate is an exact positive count of forward and reverse reaction events per positive counted resource, retaining reaction, interface, condition, potential orientation and structural balance.",
         "status": "empirically_tested",
         "title": "Fold electrode reaction-rate law"
-      }
+      },
+      "remaining": [
+        "Build/check the existing original256candidate grammar/evidence programme and independent controls.",
+        "Complete the existing original source analysis, prediction/registration and full empirical comparison against the pinned V3 outputs; register after those pass."
+      ],
+      "native_core_evidence": "verification/TURN2011_RATE_CORE/rate1369_core_report.json"
     },
     {
       "branch": "chemistry",
@@ -206844,11 +206856,11 @@
       }
     }
   ],
-  "updated_at": "2026-12-03T02:26:39.387802+00:00",
+  "updated_at": "2026-12-03T02:38:10.815042+00:00",
   "summary": {
     "total_claims": 2781,
-    "in_progress": 1,
-    "pending": 1422,
+    "in_progress": 2,
+    "pending": 1421,
     "fully_reconstructed_claims": 1358,
     "axiom_free_exported_results": 77057,
     "axiom_free_audited_definitions_and_theorems": 185960

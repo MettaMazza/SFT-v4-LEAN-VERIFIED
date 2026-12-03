@@ -1,0 +1,249 @@
+{
+  "claim_id": "SFT-CHEM-INFRARED-LINE-INTENSITY-012",
+  "title": "Fold infrared line-position and intensity law",
+  "statement": "Held vibrational state pairs force exact positive infrared line coordinates and counted responses with complete condition, uncertainty and absent-line custody.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-CHEM-ANALYTICAL-COMPLETE-RECORD-001",
+    "SFT-CHEM-SPEC-INFRARED-001",
+    "SFT-CHEM-VIBRATIONAL-FREQUENCY-009",
+    "SFT-CHEM-RAMAN-TRANSITION-INTENSITY-009"
+  ],
+  "generation_rule": "Generate the literal product of the eight frozen ANAL-012 custody decisions.",
+  "grammar_boundary": "Eight binary dimensions exhaust the registered ANAL-012 carrier, relation, exact-support, condition, custody and extension forms; 2^8 = 256 generated candidates.",
+  "dimensions": [
+    {
+      "key": "carrier",
+      "choices": [
+        {
+          "name": "detached-ir-number",
+          "admitted": false,
+          "reason": "A number does not identify its molecule."
+        },
+        {
+          "name": "held-molecule-and-phase",
+          "admitted": true,
+          "reason": "Molecular identity and phase remain."
+        }
+      ]
+    },
+    {
+      "key": "states",
+      "choices": [
+        {
+          "name": "peak-without-vibrational-states",
+          "admitted": false,
+          "reason": "A peak alone loses both state endpoints."
+        },
+        {
+          "name": "held-initial-final-vibrational-states",
+          "admitted": true,
+          "reason": "Both vibrational states remain."
+        }
+      ]
+    },
+    {
+      "key": "coordinate",
+      "choices": [
+        {
+          "name": "signed-floating-wavenumber",
+          "admitted": false,
+          "reason": "A signed float is not a native coordinate."
+        },
+        {
+          "name": "exact-positive-line-coordinate-or-EmptyOne",
+          "admitted": true,
+          "reason": "Line position is positive exact support or absence."
+        }
+      ]
+    },
+    {
+      "key": "response",
+      "choices": [
+        {
+          "name": "arbitrary-absorbance-height",
+          "admitted": false,
+          "reason": "An arbitrary height loses counted comparison support."
+        },
+        {
+          "name": "exact-counted-transmission-response-or-EmptyOne",
+          "admitted": true,
+          "reason": "Response is an exact count ratio or absence."
+        }
+      ]
+    },
+    {
+      "key": "selection",
+      "choices": [
+        {
+          "name": "imported-ir-selection-rule",
+          "admitted": false,
+          "reason": "A named convention cannot replace the derived state distinction."
+        },
+        {
+          "name": "held-dipole-state-transformation",
+          "admitted": true,
+          "reason": "The held transformation remains."
+        }
+      ]
+    },
+    {
+      "key": "condition",
+      "choices": [
+        {
+          "name": "unconditioned-spectrum",
+          "admitted": false,
+          "reason": "Phase, temperature and instrument boundary affect observation."
+        },
+        {
+          "name": "held-complete-measurement-condition",
+          "admitted": true,
+          "reason": "Complete conditions remain."
+        }
+      ]
+    },
+    {
+      "key": "custody",
+      "choices": [
+        {
+          "name": "selected-strong-bands",
+          "admitted": false,
+          "reason": "Peak selection erases weak and adverse rows."
+        },
+        {
+          "name": "complete-line-error-bound-absence-custody",
+          "admitted": true,
+          "reason": "Every row and status remains."
+        }
+      ]
+    },
+    {
+      "key": "extension",
+      "choices": [
+        {
+          "name": "refitted-added-spectrum",
+          "admitted": false,
+          "reason": "Refitting can change prior evidence."
+        },
+        {
+          "name": "successor-appends-without-changing-prior-lines",
+          "admitted": true,
+          "reason": "Extension is append-only."
+        }
+      ]
+    }
+  ],
+  "exact_result": "held-molecule-and-phase__held-initial-final-vibrational-states__exact-positive-line-coordinate-or-EmptyOne__exact-counted-transmission-response-or-EmptyOne__held-dipole-state-transformation__held-complete-measurement-condition__complete-line-error-bound-absence-custody__successor-appends-without-changing-prior-lines",
+  "induction_base": "One complete held ANAL-012 record supplies the first lawful exact support or structural EmptyOne case.",
+  "induction_step": "Every successor appends a complete held record without changing any earlier carrier, condition, comparison, adverse result or uncertainty custody.",
+  "exclusions": [
+    "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no external value equation model fit sign zero outcome prominent row or favorable subset selects the survivor",
+    "all favorable adverse absent unavailable unresolved predicted fitted uncertain superseded and transport rows remain"
+  ],
+  "operational_witnesses": [
+    [
+      "carrier",
+      "Molecular identity and phase remain.",
+      true
+    ],
+    [
+      "states",
+      "Both vibrational states remain.",
+      true
+    ],
+    [
+      "coordinate",
+      "Line position is positive exact support or absence.",
+      true
+    ],
+    [
+      "response",
+      "Response is an exact count ratio or absence.",
+      true
+    ],
+    [
+      "selection",
+      "The held transformation remains.",
+      true
+    ],
+    [
+      "condition",
+      "Complete conditions remain.",
+      true
+    ],
+    [
+      "custody",
+      "Every row and status remains.",
+      true
+    ],
+    [
+      "extension",
+      "Extension is append-only.",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-INFRARED-LINE-INTENSITY-012",
+  "expected_observation_label": "complete-anal-012-postseal-source-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-ANAL-012-IDENTITY",
+      "source_id": "NIST-WEBBOOK-SRD69-GUIDE",
+      "source_locator": "sft chem anal 012 identity",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-012-VIBRATIONAL-STATES",
+      "source_id": "NIST-WEBBOOK-BENZENE-MULTIMODAL",
+      "source_locator": "sft chem anal 012 vibrational states",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-012-COMPLETE-LINE-COORDINATES",
+      "source_id": "NIST-WEBBOOK-ACETONE-MULTIMODAL",
+      "source_locator": "sft chem anal 012 complete line coordinates",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-012-COMPLETE-INTENSITY-VECTOR",
+      "source_id": "NIST-WEBBOOK-CYCLOHEXANE-MULTIMODAL",
+      "source_locator": "sft chem anal 012 complete intensity vector",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-012-SELECTION-CORRESPONDENCE",
+      "source_id": "NIST-WEBBOOK-SRD69-GUIDE",
+      "source_locator": "sft chem anal 012 selection correspondence",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-012-UNCERTAINTY-CONDITION",
+      "source_id": "NIST-WEBBOOK-BENZENE-MULTIMODAL",
+      "source_locator": "sft chem anal 012 uncertainty condition",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-012-STATUS-ADVERSE-ABSENT",
+      "source_id": "NIST-WEBBOOK-ACETONE-MULTIMODAL",
+      "source_locator": "sft chem anal 012 status adverse absent",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-012-COMPLETE-SOURCE",
+      "source_id": "NIST-WEBBOOK-CYCLOHEXANE-MULTIMODAL",
+      "source_locator": "sft chem anal 012 complete source",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+  "falsification_condition": "ANAL-012 halts if its survivor is nonunique; any registered source, target, value, line, page, condition, unit, uncertainty, favorable, adverse, absent, unavailable, unresolved, fitted, superseded or transport row is omitted; the implementation-distinct reconstruction disagrees; any dependency is missing; or external evidence selects the native law."
+}

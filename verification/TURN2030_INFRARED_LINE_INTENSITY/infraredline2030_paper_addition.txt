@@ -1,0 +1,52 @@
+
+Infrared line coordinates and counted response
+
+The infrared line-position and intensity entry binds held molecule and phase, initial/final vibrational states, exact line support, counted transmission response, dipole-state transformation, measurement condition, complete uncertainty/absence custody and append-only extension. Its source dependencies retain the existing infrared spectrum, vibrational-frequency and Raman-transition derivations together with form enforcement, exact arithmetic and the analytical complete record. The native translation preserves that dependency incidence and the source's complete eight-axis grammar.
+
+The shared analytical-coordinate operation has eight fields
+
+R = (c,k,x,r,y,s,h,p),
+
+where c is the analytical carrier, k the coordinate kind, x its exact support, r the response kind, y the exact response, s the held side, h the condition and p a positive position. Five label-family checks bind c,k,r,s,h to their original families. Each of x and y is either a positive exact rational or structural EmptyOne. The side belongs to the original six alternatives
+
+s ∈ {higher, lower, preserving, alternating, coincident, unresolved}.
+
+A coincident coordinate requires x = EmptyOne. The other sides retain the source's positive-or-absent guard without an additional restriction. An absent response is retained independently of the coordinate. Thus a measured missing line or response is not silently turned into a fitted zero.
+
+For positive rational source and terminal coordinates a=n/d and b=m/e, with d,e>0, the exact side relation compares the natural cross-products n e and m d. When n e = m d, it returns (coincident, EmptyOne). When n e < m d, it returns
+
+(higher, (m d − n e)/(d e)).
+
+When m d < n e, it returns
+
+(lower, (n e − m d)/(d e)).
+
+The relevant difference and product denominator are positive. Dividing both numerator and denominator by their greatest common divisor gives the reduced exact support. Nonpositive endpoints are rejected. This is the original absolute-difference operation with direction retained in a label; it is not a signed fitted quantity.
+
+For V=(R_1,...,R_k), complete_vector requires k>0, p_i=i, one carrier c_i=c_1 and one condition h_i=h_1. The identity key is exactly
+
+K_i=(coordinate_kind_i, coordinate_i, response_kind_i, side_i).
+
+For i≠j, K_i≠K_j. The response value is deliberately not an additional key coordinate: the translation retains the original definition. The operation returns the entire accepted vector unchanged, with all eight fields preserved.
+
+The original infrared witness is the family construction at key “012”. Its first row compares a=3 with b=5, so the held side is higher and x_1=2. Its exact response is y_1=2/3. The second row retains x_2=7/2, unresolved side and y_2=EmptyOne. They share carrier and condition, occupy positions 1 and 2 and have distinct coordinate/response-kind keys. The eight original witnesses retain common carrier, present first coordinate, exact first response, higher side, absent second response, common condition, both rows and equality of the complete vector on reapplication. Native evaluation binds these witnesses directly into registration and experiment validation.
+
+Each of the eight source decisions has two alternatives. Consequently the full grammar has
+
+|G|=2×2×2×2×2×2×2×2=256.
+
+Every alternative, source reason, acceptance decision, closure field and original control is retained. The exact programme output matches the original source, including its unique survivor. The original independent validator accepts the complete output and rejects the omitted-candidate, additional-survivor and failed-control tests.
+
+The empirical comparison uses the original complete analytical-family bundle. Its 44 authority identities and 218 artifact identities are checked against their captured bytes. The total artifact extent is 22,221,914 bytes. Let A be the complete source surface, M its source manifest, C the family claim records and Q the family surface checks. The comparison recomputes the source's identity as
+
+H = SHA256(canonical_JSON({source_surface:A, source_manifest:M, claims:C, checks:Q})),
+
+using sorted compact UTF-8 serialization, preserving external decimal inscriptions. H must equal the recorded complete-result-vector identity. The source-prefix implementation is reused from the existing X-ray entry because these are the same family operations and identities; no X-ray-specific comparison is imported.
+
+For infrared, the original directory pattern selects exactly 63 JCAMP-DX files. For each file, the first matching multiline NPOINTS declaration must contain a positive Unicode-decimal count. The original type check requires INFRARED in the uppercased source; the file must contain ##END= and at least one of ##XYDATA=, ##XYPOINTS= or ##PEAK TABLE=. Universal newline conversion and the original Unicode digit/case behavior are retained by the existing native JCAMP implementation. This reproduces the source's declared completeness test without substituting a different parser or counting rule.
+
+The eight registered target checks retain identity, vibrational states, complete line coordinates, complete intensity vector, selection correspondence, uncertainty/condition, adverse/absent status and complete source. If independent reconstruction fails, the final check is set false as in the original. The ordered check identifiers must equal the registered identifiers and every retained check must pass. Omitting the final target is rejected. The nine-field summary retains the 63 records, independent outcome,218 artifacts,22,221,914 bytes,173 PDF pages, seven HTML documents, complete-vector identity and both reconstruction/disclosure flags.
+
+The source's four-instruction prediction programme and sixteen-field experiment registration preserve sealed derivation input, prediction-before-target-release, target identity, package audit and custody verification. The complete empirical receipt has twelve fields and four messages, retaining favorable, adverse, absent, unavailable, unresolved, predicted, fitted, uncertain, superseded and transport records. External values and conventional models remain downstream comparison evidence under the original empirical boundary.
+
+Original sources at commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1: sft/chemistry/analytical_terminal_laws_v1.py, analytical_terminal_batch_v1.py and analytical_terminal_validation_v1.py; claims/SFT-CHEM-INFRARED-LINE-INTENSITY-012/execution.py, certificate.json and independent_validator.py. Native correspondence: SFT/Chemistry/AnalyticalTerminalCoordinate.lean; InfraredLineIntensityGrammar, Evidence, Analysis, Experiment and Validation modules; reused XrayDiffractionAnalysis, XrayDiffractionJSON and MassIsotopeFragmentAnalysis operations. Mathematical/core validation: 440 source-equivalence cases and the original native witness theorem. Chronology: TIMELINE.txt, TURN2029–2030. Completion and full-output evidence: verification/TURN2030_INFRARED_LINE_INTENSITY_COMPLETION.json and its associated evidence directory.

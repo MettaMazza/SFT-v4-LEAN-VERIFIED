@@ -1,0 +1,8 @@
+import SFT.Chemistry.AnalyticalTerminalCoordinate
+#print axioms SFT.Chemistry.AnalyticalTerminalCoordinate.makeRecord
+#print axioms SFT.Chemistry.AnalyticalTerminalCoordinate.exactSideRelation
+#print axioms SFT.Chemistry.AnalyticalTerminalCoordinate.completeVector
+#print axioms SFT.Chemistry.AnalyticalTerminalCoordinate.sameRecord
+#print axioms SFT.Chemistry.AnalyticalTerminalCoordinate.sourceRows
+#print axioms SFT.Chemistry.AnalyticalTerminalCoordinate.witnesses
+#print axioms SFT.Chemistry.AnalyticalTerminalCoordinate.infraredOriginalWitnesses

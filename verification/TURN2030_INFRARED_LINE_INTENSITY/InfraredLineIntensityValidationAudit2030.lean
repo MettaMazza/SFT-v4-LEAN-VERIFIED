@@ -1,0 +1,9 @@
+import SFT.Chemistry.InfraredLineIntensityValidation
+#print axioms SFT.Chemistry.InfraredLineIntensityValidation.inputValues
+#print axioms SFT.Chemistry.InfraredLineIntensityValidation.sealPrediction
+#print axioms SFT.Chemistry.InfraredLineIntensityValidation.certificate
+#print axioms SFT.Chemistry.InfraredLineIntensityValidation.isolation
+#print axioms SFT.Chemistry.InfraredLineIntensityValidation.custodyCertificate
+#print axioms SFT.Chemistry.InfraredLineIntensityValidation.predictionLabel
+#print axioms SFT.Chemistry.InfraredLineIntensityValidation.validateResolved
+#print axioms SFT.Chemistry.InfraredLineIntensityValidation.validate

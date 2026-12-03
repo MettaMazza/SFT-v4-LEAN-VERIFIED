@@ -18691,3 +18691,15 @@ import SFT.Chemistry.PhosphorescenceIntersystemAnalysis
 import SFT.Chemistry.PhosphorescenceIntersystemExperiment
 
 import SFT.Chemistry.PhosphorescenceIntersystemValidation
+
+import SFT.Chemistry.AnalyticalTerminalCoordinate
+
+import SFT.Chemistry.InfraredLineIntensityGrammar
+
+import SFT.Chemistry.InfraredLineIntensityEvidence
+
+import SFT.Chemistry.InfraredLineIntensityAnalysis
+
+import SFT.Chemistry.InfraredLineIntensityExperiment
+
+import SFT.Chemistry.InfraredLineIntensityValidation

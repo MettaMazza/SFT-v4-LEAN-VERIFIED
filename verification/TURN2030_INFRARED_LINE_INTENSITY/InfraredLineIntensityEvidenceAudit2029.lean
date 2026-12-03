@@ -1,0 +1,23 @@
+import SFT.Chemistry.InfraredLineIntensityEvidence
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.witnessPassed
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.witnesses
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.claimId
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.dependencies
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.candidateRecord
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.completenessRecord
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.registrationData
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.registration
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.censusData
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.census
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.decisionData
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.decideCandidate
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.closureValue
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.exclusions
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.closureData
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.closure
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.control
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.runControls
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.InfraredLineIntensityEvidence.decisionSurvival

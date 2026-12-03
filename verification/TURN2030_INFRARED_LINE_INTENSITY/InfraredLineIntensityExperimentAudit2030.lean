@@ -1,0 +1,16 @@
+import SFT.Chemistry.InfraredLineIntensityExperiment
+#print axioms SFT.Chemistry.InfraredLineIntensityExperiment.claimId
+#print axioms SFT.Chemistry.InfraredLineIntensityExperiment.experimentId
+#print axioms SFT.Chemistry.InfraredLineIntensityExperiment.expectedLabel
+#print axioms SFT.Chemistry.InfraredLineIntensityExperiment.falsification
+#print axioms SFT.Chemistry.InfraredLineIntensityExperiment.sourceIds
+#print axioms SFT.Chemistry.InfraredLineIntensityExperiment.targetIds
+#print axioms SFT.Chemistry.InfraredLineIntensityExperiment.snapshotHashes
+#print axioms SFT.Chemistry.InfraredLineIntensityExperiment.predictionDocument
+#print axioms SFT.Chemistry.InfraredLineIntensityExperiment.registration
+#print axioms SFT.Chemistry.InfraredLineIntensityExperiment.programFields
+#print axioms SFT.Chemistry.InfraredLineIntensityExperiment.labelValue
+#print axioms SFT.Chemistry.InfraredLineIntensityExperiment.envelope
+#print axioms SFT.Chemistry.InfraredLineIntensityExperiment.dimensions
+#print axioms SFT.Chemistry.InfraredLineIntensityExperiment.distinct
+#print axioms SFT.Chemistry.InfraredLineIntensityExperiment.validateSpec

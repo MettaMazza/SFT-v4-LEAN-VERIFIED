@@ -1,0 +1,7 @@
+import SFT.Chemistry.InfraredLineIntensityAnalysis
+#print axioms SFT.Chemistry.InfraredLineIntensityAnalysis.claimId
+#print axioms SFT.Chemistry.InfraredLineIntensityAnalysis.targetIds
+#print axioms SFT.Chemistry.InfraredLineIntensityAnalysis.infraredPath
+#print axioms SFT.Chemistry.InfraredLineIntensityAnalysis.independentSurface
+#print axioms SFT.Chemistry.InfraredLineIntensityAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.InfraredLineIntensityAnalysis.exactAnalysis

@@ -1,0 +1,44 @@
+def SFT.Chemistry.AnalyticalTerminalCoordinate.exactSideRelation : Rat →
+  Rat → Except String (SFT.Physics.CapabilityValues.HeldLabel × SFT.Chemistry.NMRChemicalShift.Magnitude) :=
+fun source terminal =>
+  match source.num, terminal.num with
+  | Int.ofNat n, Int.ofNat m =>
+    if n > 0 then
+      if m > 0 then
+        let d := source.den;
+        let e := terminal.den;
+        if eq : n * e = m * d then do
+          let __do_lift ← SFT.Physics.CapabilityValues.heldLabel "held-side" "coincident"
+          pure (__do_lift, SFT.Chemistry.NMRChemicalShift.Magnitude.emptyOne)
+        else
+          have positiveDenominator :=
+            SFT.Chemistry.AnalyticalTerminalCoordinate.exactSideRelation._proof_1 source terminal;
+          if higher : n * e < m * d then
+            have q :=
+              SFT.Foundation.ExactOperations.normalizePositive (m * d - n * e) (d * e)
+                (SFT.Chemistry.AnalyticalTerminalCoordinate.exactSideRelation._proof_2 source terminal n m higher)
+                positiveDenominator;
+            do
+            let __do_lift ← SFT.Physics.CapabilityValues.heldLabel "held-side" "higher"
+            pure
+                (__do_lift,
+                  SFT.Chemistry.NMRChemicalShift.Magnitude.fraction
+                    { num := Int.ofNat q.numerator, den := q.denominator, den_nz := q.denominatorNonzero,
+                      reduced := q.reduced })
+          else
+            have lower :=
+              SFT.Chemistry.AnalyticalTerminalCoordinate.exactSideRelation._proof_3 source terminal n m eq higher;
+            have q :=
+              SFT.Foundation.ExactOperations.normalizePositive (n * e - m * d) (d * e)
+                (SFT.Chemistry.AnalyticalTerminalCoordinate.exactSideRelation._proof_4 source terminal n m eq higher)
+                positiveDenominator;
+            do
+            let __do_lift ← SFT.Physics.CapabilityValues.heldLabel "held-side" "lower"
+            pure
+                (__do_lift,
+                  SFT.Chemistry.NMRChemicalShift.Magnitude.fraction
+                    { num := Int.ofNat q.numerator, den := q.denominator, den_nz := q.denominatorNonzero,
+                      reduced := q.reduced })
+      else throw "relation endpoints require exact positive support"
+    else throw "relation endpoints require exact positive support"
+  | x, x_1 => throw "relation endpoints require exact positive support"

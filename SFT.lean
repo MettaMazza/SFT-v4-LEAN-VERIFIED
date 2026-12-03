@@ -18341,3 +18341,13 @@ import SFT.EngineeringTranslation.EngineeringScienceReturnEvidence
 import SFT.EngineeringTranslation.EngineeringScienceReturnExperiment
 
 import SFT.EngineeringTranslation.EngineeringScienceReturnValidation
+
+import SFT.EngineeringTranslation.EngineeringSoftwareHandoff
+
+import SFT.EngineeringTranslation.EngineeringSoftwareHandoffGrammar
+
+import SFT.EngineeringTranslation.EngineeringSoftwareHandoffEvidence
+
+import SFT.EngineeringTranslation.EngineeringSoftwareHandoffExperiment
+
+import SFT.EngineeringTranslation.EngineeringSoftwareHandoffValidation

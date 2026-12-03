@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-SOFTWARE-HANDOFF-001-E1",
+  "claim_id": "SFT-ENG-SOFTWARE-HANDOFF-001",
+  "frozen_relation": "formal-process-implementation-platform-carrier__software-implementation-bounded__semantics-to-executable-artifact-relation__specification-source-build-platform-tests-and-resource-record-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-SOFTWARE-HANDOFF-001.json",
+  "source_snapshot_hash": "sha256:9e29b56fb06884e5b114629d7f6ae5b1d0a73db2fdb4181eef7fb4dd03b6bc2c",
+  "target_ids": [
+    "sft-eng-software-handoff-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-software-handoff-001-external-engineering-record",
+      "CISA-SECURE-BY-DESIGN-001",
+      "https://www.cisa.gov/securebydesign"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-SOFTWARE-HANDOFF-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:formal-process-implementation-platform-carrier__semantics-to-executable-artifact-relation__specification-source-build-platform-tests-and-resource-record-held__software-implementation-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:formal-process-implementation-platform-carrier__semantics-to-executable-artifact-relation__specification-source-build-platform-tests-and-resource-record-held__software-implementation-bounded",
+  "falsification_condition": "Reject if platform behavior rewrites computation law or formal correctness proves usable deployment.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

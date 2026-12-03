@@ -19395,3 +19395,13 @@ import SFT.Chemistry.SmithiumSpectroscopyEntryGrammar
 import SFT.Chemistry.SmithiumSpectroscopyEntryControls
 
 import SFT.Chemistry.SmithiumSpectroscopyEntryEvidence
+
+import SFT.Chemistry.SmithiumSeparation
+
+import SFT.Chemistry.SmithiumSeparationEntryWitnesses
+
+import SFT.Chemistry.SmithiumSeparationEntryGrammar
+
+import SFT.Chemistry.SmithiumSeparationEntryControls
+
+import SFT.Chemistry.SmithiumSeparationEntryEvidence

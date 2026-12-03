@@ -1,0 +1,9 @@
+import SFT.Chemistry.SmithiumSeparationEntryWitnesses
+#print axioms SFT.Chemistry.SmithiumSeparationEntryWitnesses.pairCountCheck
+#print axioms SFT.Chemistry.SmithiumSeparationEntryWitnesses.firstPairCheck
+#print axioms SFT.Chemistry.SmithiumSeparationEntryWitnesses.lastPairCheck
+#print axioms SFT.Chemistry.SmithiumSeparationEntryWitnesses.witnesses
+#print axioms SFT.Chemistry.SmithiumSeparationEntryWitnesses.pairCountCheckPassed
+#print axioms SFT.Chemistry.SmithiumSeparationEntryWitnesses.firstPairCheckPassed
+#print axioms SFT.Chemistry.SmithiumSeparationEntryWitnesses.lastPairCheckPassed
+#print axioms SFT.Chemistry.SmithiumSeparationEntryWitnesses.allWitnessesPass

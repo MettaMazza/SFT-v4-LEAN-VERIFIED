@@ -1,0 +1,18 @@
+import SFT.Chemistry.SmithiumSeparationEntryEvidence
+#print axioms SFT.Chemistry.SmithiumSeparationEntryEvidence.candidateRecord
+#print axioms SFT.Chemistry.SmithiumSeparationEntryEvidence.completenessRecord
+#print axioms SFT.Chemistry.SmithiumSeparationEntryEvidence.registrationData
+#print axioms SFT.Chemistry.SmithiumSeparationEntryEvidence.registration
+#print axioms SFT.Chemistry.SmithiumSeparationEntryEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.SmithiumSeparationEntryEvidence.censusData
+#print axioms SFT.Chemistry.SmithiumSeparationEntryEvidence.census
+#print axioms SFT.Chemistry.SmithiumSeparationEntryEvidence.decisionData
+#print axioms SFT.Chemistry.SmithiumSeparationEntryEvidence.decision
+#print axioms SFT.Chemistry.SmithiumSeparationEntryEvidence.decideCandidate
+#print axioms SFT.Chemistry.SmithiumSeparationEntryEvidence.closureData
+#print axioms SFT.Chemistry.SmithiumSeparationEntryEvidence.closure
+#print axioms SFT.Chemistry.SmithiumSeparationEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Chemistry.SmithiumSeparationEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Chemistry.SmithiumSeparationEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Chemistry.SmithiumSeparationEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Chemistry.SmithiumSeparationEntryEvidence.lookupDependsOnlyOnIdentifier

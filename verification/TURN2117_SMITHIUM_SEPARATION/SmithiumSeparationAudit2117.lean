@@ -1,0 +1,19 @@
+import SFT.Chemistry.SmithiumSeparation
+#print axioms SFT.Chemistry.SmithiumSeparation.oxidationStates
+#print axioms SFT.Chemistry.SmithiumSeparation.pairwise
+#print axioms SFT.Chemistry.SmithiumSeparation.separationDistinctionRecord
+#print axioms SFT.Chemistry.SmithiumSeparation.exactStates
+#print axioms SFT.Chemistry.SmithiumSeparation.predecessorStates
+#print axioms SFT.Chemistry.SmithiumSeparation.exactPairs
+#print axioms SFT.Chemistry.SmithiumSeparation.twentyOne
+#print axioms SFT.Chemistry.SmithiumSeparation.firstPair
+#print axioms SFT.Chemistry.SmithiumSeparation.lastPair
+#print axioms SFT.Chemistry.SmithiumSeparation.completePairCheck
+#print axioms SFT.Chemistry.SmithiumSeparation.allAndOnlyDistinctPairs
+#print axioms SFT.Chemistry.SmithiumSeparation.initialPair
+#print axioms SFT.Chemistry.SmithiumSeparation.successorCheck
+#print axioms SFT.Chemistry.SmithiumSeparation.everyAppendStep
+#print axioms SFT.Chemistry.SmithiumSeparation.triangularCounts
+#print axioms SFT.Chemistry.SmithiumSeparation.sumOfIncrements
+#print axioms SFT.Chemistry.SmithiumSeparation.retainedIdentity
+#print axioms SFT.Chemistry.SmithiumSeparation.unselectedEfficiency

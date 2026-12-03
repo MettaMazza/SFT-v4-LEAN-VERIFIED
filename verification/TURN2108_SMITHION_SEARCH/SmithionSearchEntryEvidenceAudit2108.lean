@@ -1,0 +1,18 @@
+import SFT.Physics.SmithionSearchEntryEvidence
+#print axioms SFT.Physics.SmithionSearchEntryEvidence.candidateRecord
+#print axioms SFT.Physics.SmithionSearchEntryEvidence.completenessRecord
+#print axioms SFT.Physics.SmithionSearchEntryEvidence.registrationData
+#print axioms SFT.Physics.SmithionSearchEntryEvidence.registration
+#print axioms SFT.Physics.SmithionSearchEntryEvidence.generatedCandidateData
+#print axioms SFT.Physics.SmithionSearchEntryEvidence.censusData
+#print axioms SFT.Physics.SmithionSearchEntryEvidence.census
+#print axioms SFT.Physics.SmithionSearchEntryEvidence.decisionData
+#print axioms SFT.Physics.SmithionSearchEntryEvidence.decision
+#print axioms SFT.Physics.SmithionSearchEntryEvidence.decideCandidate
+#print axioms SFT.Physics.SmithionSearchEntryEvidence.closureData
+#print axioms SFT.Physics.SmithionSearchEntryEvidence.closure
+#print axioms SFT.Physics.SmithionSearchEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Physics.SmithionSearchEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Physics.SmithionSearchEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Physics.SmithionSearchEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Physics.SmithionSearchEntryEvidence.lookupDependsOnlyOnIdentifier

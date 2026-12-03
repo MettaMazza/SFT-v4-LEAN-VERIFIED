@@ -1,0 +1,148 @@
+{
+  "program": {
+    "instructions": [
+      {
+        "arguments": [
+          "registered-premise"
+        ],
+        "destination": "premise",
+        "opcode": "input"
+      },
+      {
+        "arguments": [
+          "chemical-observation",
+          "complete-phosphorescence-intersystem-vector"
+        ],
+        "destination": "prediction",
+        "opcode": "label"
+      },
+      {
+        "arguments": [
+          "premise",
+          "prediction"
+        ],
+        "destination": "bound-result",
+        "opcode": "pair"
+      },
+      {
+        "arguments": [
+          "prediction"
+        ],
+        "destination": "",
+        "opcode": "emit"
+      }
+    ],
+    "program_id": "SFT-EXP-CHEM-PHOSPHORESCENCE-INTERSYSTEM-011-prediction",
+    "schema": "sft-v3-fold-program/1"
+  },
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-CHEM-PHOSPHORESCENCE-INTERSYSTEM-011",
+    "comparison_implementation_inaccessible_to_prediction_execution": true,
+    "development_observation_disclosed": true,
+    "experiment_id": "SFT-EXP-CHEM-PHOSPHORESCENCE-INTERSYSTEM-011",
+    "external_target_api_absent_from_candidate_generator_and_eliminator": true,
+    "falsification_condition": "The claim halts if its survivor is nonunique; any registered value, line, coefficient, curve, condition, unit, uncertainty, adverse, absent, unavailable, unresolved or source surface is omitted; the separate reconstruction disagrees; or an external result selects the native law. Eight dimensions exhaust carrier, spin, path, emission, yield, lifetime, custody and extension.",
+    "frozen_relation": "held-molecular-carrier__held-distinct-source-and-intersystem-spin-states__held-excitation-intersystem-final-state-path__exact-positive-emission-support-or-EmptyOne__exact-outcome-over-excitation-ratio-or-EmptyOne__exact-positive-finite-lifetime-or-EmptyOne__complete-emission-lifetime-spin-condition-custody__successor-retains-and-appends-complete-paths",
+    "not_claimed_as_unknown-target_forward_prediction": true,
+    "observation_may_have_informed_question_and_candidate_relation": true,
+    "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "chemical-observation",
+            "complete-phosphorescence-intersystem-vector"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-CHEM-PHOSPHORESCENCE-INTERSYSTEM-011-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "provenance": "observational_derivation",
+    "sealed_consequence_label": "complete-phosphorescence-intersystem-vector",
+    "target_content_inaccessible_to_prediction_execution": true,
+    "target_references": [
+      [
+        "SFT-CHEM-ANAL-011-IDENTITY-SPIN-PATH",
+        "NIST-NLM-PASH-PHOSPHORESCENCE-2018",
+        "identity spin path",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-011-INTERSYSTEM-TRANSITION",
+        "IUPAC-PHOSPHORESCENCE-LIFETIME",
+        "intersystem transition",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-011-COMPLETE-EMISSION-SUPPORT",
+        "NIST-NLM-PASH-PHOSPHORESCENCE-2018",
+        "complete emission support",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-011-COMPLETE-LIFETIME-VECTOR",
+        "IUPAC-PHOSPHORESCENCE-LIFETIME",
+        "complete lifetime vector",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-011-TEMPERATURE-SOLVENT-CONDITION",
+        "NIST-NLM-PASH-PHOSPHORESCENCE-2018",
+        "temperature solvent condition",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-011-OBSERVED-NONOBSERVED-PARTITION",
+        "IUPAC-PHOSPHORESCENCE-LIFETIME",
+        "observed nonobserved partition",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-011-STATUS-ADVERSE-ABSENT",
+        "NIST-NLM-PASH-PHOSPHORESCENCE-2018",
+        "status adverse absent",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ],
+      [
+        "SFT-CHEM-ANAL-011-COMPLETE-SOURCE",
+        "ANAL-009-011-COMPLETE-SOURCE-INVENTORY",
+        "complete source",
+        "experiments/external_sources/chemistry/snapshots/anal-009-011-photoluminescence-v1/complete-postseal-analysis-v1.json",
+        "sha256:1f6c5dc5b6ef598d38b1f3857b677e9188f3b35d36d0bb821e68b03d8c3566eb"
+      ]
+    ]
+  }
+}

@@ -18679,3 +18679,15 @@ import SFT.Chemistry.FluorescenceYieldLifetimeAnalysis
 import SFT.Chemistry.FluorescenceYieldLifetimeExperiment
 
 import SFT.Chemistry.FluorescenceYieldLifetimeValidation
+
+import SFT.Chemistry.PhosphorescenceIntersystem
+
+import SFT.Chemistry.PhosphorescenceIntersystemGrammar
+
+import SFT.Chemistry.PhosphorescenceIntersystemEvidence
+
+import SFT.Chemistry.PhosphorescenceIntersystemAnalysis
+
+import SFT.Chemistry.PhosphorescenceIntersystemExperiment
+
+import SFT.Chemistry.PhosphorescenceIntersystemValidation

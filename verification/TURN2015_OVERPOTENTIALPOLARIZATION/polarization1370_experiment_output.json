@@ -1,0 +1,148 @@
+{
+  "program": {
+    "instructions": [
+      {
+        "arguments": [
+          "registered-premise"
+        ],
+        "destination": "premise",
+        "opcode": "input"
+      },
+      {
+        "arguments": [
+          "chemical-observation",
+          "complete-overpotential-polarization-vector"
+        ],
+        "destination": "prediction",
+        "opcode": "label"
+      },
+      {
+        "arguments": [
+          "premise",
+          "prediction"
+        ],
+        "destination": "bound-result",
+        "opcode": "pair"
+      },
+      {
+        "arguments": [
+          "prediction"
+        ],
+        "destination": "",
+        "opcode": "emit"
+      }
+    ],
+    "program_id": "SFT-EXP-CHEM-OVERPOTENTIAL-POLARIZATION-010-prediction",
+    "schema": "sft-v3-fold-program/1"
+  },
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-CHEM-OVERPOTENTIAL-POLARIZATION-010",
+    "comparison_implementation_inaccessible_to_prediction_execution": true,
+    "development_observation_disclosed": true,
+    "experiment_id": "SFT-EXP-CHEM-OVERPOTENTIAL-POLARIZATION-010",
+    "external_target_api_absent_from_candidate_generator_and_eliminator": true,
+    "falsification_condition": "The claim halts if the survivor is nonunique; any equilibrium, scan direction, point, reversal, break, IR drop, uncertainty or source page is omitted; or an external curve selects the law.",
+    "frozen_relation": "one-held-equilibrium-reference__held-anodic-cathodic-equilibrium-side__exact-positive-potential-distance__held-current-direction-positive-magnitude__structural-EmptyOne-equilibrium-point__complete-ordered-finite-polarization-curve__common-electrode-reference-condition__complete-raw-potential-current-vector",
+    "not_claimed_as_unknown-target_forward_prediction": true,
+    "observation_may_have_informed_question_and_candidate_relation": true,
+    "observation_registry_path": "experiments/external_sources/chemistry/snapshots/echem-009-012-polarization-v1/complete-postseal-analysis-v1.json",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "chemical-observation",
+            "complete-overpotential-polarization-vector"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-CHEM-OVERPOTENTIAL-POLARIZATION-010-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "provenance": "observational_derivation",
+    "sealed_consequence_label": "complete-overpotential-polarization-vector",
+    "target_content_inaccessible_to_prediction_execution": true,
+    "target_references": [
+      [
+        "SFT-CHEM-ECHEM-010-EQUILIBRIUM-REFERENCE",
+        "NBS-JRES-GALVANIC-COUPLES-1950",
+        "equilibrium reference",
+        "experiments/external_sources/chemistry/snapshots/echem-009-012-polarization-v1/complete-postseal-analysis-v1.json",
+        "sha256:9ef756e0ad20505cd5af19f924480b3b39d03826c4737f2850890416fbffdf4c"
+      ],
+      [
+        "SFT-CHEM-ECHEM-010-POLARIZATION-DIRECTION",
+        "NBS-JRES-GALVANIC-COUPLES-1950",
+        "polarization direction",
+        "experiments/external_sources/chemistry/snapshots/echem-009-012-polarization-v1/complete-postseal-analysis-v1.json",
+        "sha256:9ef756e0ad20505cd5af19f924480b3b39d03826c4737f2850890416fbffdf4c"
+      ],
+      [
+        "SFT-CHEM-ECHEM-010-POTENTIAL-DISTANCE",
+        "NBS-JRES-IRON-CORROSION-1957",
+        "potential distance",
+        "experiments/external_sources/chemistry/snapshots/echem-009-012-polarization-v1/complete-postseal-analysis-v1.json",
+        "sha256:9ef756e0ad20505cd5af19f924480b3b39d03826c4737f2850890416fbffdf4c"
+      ],
+      [
+        "SFT-CHEM-ECHEM-010-CURRENT-RESPONSE",
+        "NBS-JRES-IRON-CORROSION-1957",
+        "current response",
+        "experiments/external_sources/chemistry/snapshots/echem-009-012-polarization-v1/complete-postseal-analysis-v1.json",
+        "sha256:9ef756e0ad20505cd5af19f924480b3b39d03826c4737f2850890416fbffdf4c"
+      ],
+      [
+        "SFT-CHEM-ECHEM-010-CURVE-VECTOR",
+        "NBS-JRES-IRON-CORROSION-1957",
+        "curve vector",
+        "experiments/external_sources/chemistry/snapshots/echem-009-012-polarization-v1/complete-postseal-analysis-v1.json",
+        "sha256:9ef756e0ad20505cd5af19f924480b3b39d03826c4737f2850890416fbffdf4c"
+      ],
+      [
+        "SFT-CHEM-ECHEM-010-REVERSAL-BREAKS",
+        "NBS-JRES-GALVANIC-COUPLES-1950",
+        "reversal breaks",
+        "experiments/external_sources/chemistry/snapshots/echem-009-012-polarization-v1/complete-postseal-analysis-v1.json",
+        "sha256:9ef756e0ad20505cd5af19f924480b3b39d03826c4737f2850890416fbffdf4c"
+      ],
+      [
+        "SFT-CHEM-ECHEM-010-IR-DROP-UNCERTAINTY",
+        "NBS-JRES-IRON-CORROSION-1957",
+        "ir drop uncertainty",
+        "experiments/external_sources/chemistry/snapshots/echem-009-012-polarization-v1/complete-postseal-analysis-v1.json",
+        "sha256:9ef756e0ad20505cd5af19f924480b3b39d03826c4737f2850890416fbffdf4c"
+      ],
+      [
+        "SFT-CHEM-ECHEM-010-COMPLETE-SOURCES",
+        "ECHEM-009-012-SOURCE-INVENTORY",
+        "complete sources",
+        "experiments/external_sources/chemistry/snapshots/echem-009-012-polarization-v1/complete-postseal-analysis-v1.json",
+        "sha256:9ef756e0ad20505cd5af19f924480b3b39d03826c4737f2850890416fbffdf4c"
+      ]
+    ]
+  }
+}

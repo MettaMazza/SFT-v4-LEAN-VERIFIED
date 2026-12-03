@@ -1,0 +1,16 @@
+import SFT.Chemistry.UVVisibleLineIntensityExperiment
+#print axioms SFT.Chemistry.UVVisibleLineIntensityExperiment.claimId
+#print axioms SFT.Chemistry.UVVisibleLineIntensityExperiment.experimentId
+#print axioms SFT.Chemistry.UVVisibleLineIntensityExperiment.expectedLabel
+#print axioms SFT.Chemistry.UVVisibleLineIntensityExperiment.falsification
+#print axioms SFT.Chemistry.UVVisibleLineIntensityExperiment.sourceIds
+#print axioms SFT.Chemistry.UVVisibleLineIntensityExperiment.targetIds
+#print axioms SFT.Chemistry.UVVisibleLineIntensityExperiment.snapshotHashes
+#print axioms SFT.Chemistry.UVVisibleLineIntensityExperiment.predictionDocument
+#print axioms SFT.Chemistry.UVVisibleLineIntensityExperiment.registration
+#print axioms SFT.Chemistry.UVVisibleLineIntensityExperiment.programFields
+#print axioms SFT.Chemistry.UVVisibleLineIntensityExperiment.labelValue
+#print axioms SFT.Chemistry.UVVisibleLineIntensityExperiment.envelope
+#print axioms SFT.Chemistry.UVVisibleLineIntensityExperiment.dimensions
+#print axioms SFT.Chemistry.UVVisibleLineIntensityExperiment.distinct
+#print axioms SFT.Chemistry.UVVisibleLineIntensityExperiment.validateSpec

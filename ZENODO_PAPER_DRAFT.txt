@@ -10,7 +10,7 @@ SFT community and Discord invitation: https://discord.gg/QCNkzq6kZC
 
 Author background: Maria Smith, whose work is developed through Ernos Labs, has never attended formal primary, secondary or further education. In her own account, SFT arose unintentionally from her efforts to understand mathematics; the scientific programme grew from that investigation.
 Programme status: SFT is one ongoing scientific work developed by Maria Smith. V4 is the native Lean translation of V3, with the original derivations and corresponding native proofs cited together. The V4 Lean translation is not yet complete; each edition identifies the source entries and verification evidence available for review at that stage.
-Current native verification: 1,370 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
+Current native verification: 1,371 entries complete. Latest published edition 0.6 (1,250 entries): DOI 10.5281/zenodo.24640113.
 
 Edition focus: chemistry, Earth, cosmic records and collective systems
 
@@ -60600,7 +60600,7 @@ Seven authority hashes bind the source surface. The completeness certificate bin
 
 Source: pinned V3 commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1; sft/chemistry/retrosynthetic_reconstruction_law_v1.py (SynthesisTree, generate_all_trees, exhaustive_reconstruction, _example, _witnesses and DIMENSIONS), retrosynthetic_reconstruction_batch_v1.py (authorities, target references, specification and completeness certificate), retrosynthetic_reconstruction_validation_v1.py (exact_analysis and RetrosynthesisValidator.validate), and claims/SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016/execution.py and independent_validator.py. Lean: SFT/Chemistry/Retrosynthesis.lean, RetrosynthesisResult.lean, RetrosynthesisGrammar.lean, RetrosynthesisEvidence.lean, RetrosynthesisExperiment.lean, RetrosynthesisAnalysis.lean and RetrosynthesisValidation.lean. Chronology: TIMELINE.txt, TURN2011. Evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETE.
 
-Registered complete at 1,370 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
+Registered complete at 1,371 / 2,781. All original programme, independent-validator, analysis and empirical comparisons passed. Completion evidence: verification/TURN2011_RETROSYNTHETIC_COMPLETION.json; chronology TURN2011.
 
 
 
@@ -60870,3 +60870,45 @@ The source's four-instruction prediction programme and sixteen-field experiment 
 Original sources at commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1: sft/chemistry/analytical_terminal_laws_v1.py, analytical_terminal_batch_v1.py and analytical_terminal_validation_v1.py; claims/SFT-CHEM-INFRARED-LINE-INTENSITY-012/execution.py, certificate.json and independent_validator.py. Native correspondence: SFT/Chemistry/AnalyticalTerminalCoordinate.lean; InfraredLineIntensityGrammar, Evidence, Analysis, Experiment and Validation modules; reused XrayDiffractionAnalysis, XrayDiffractionJSON and MassIsotopeFragmentAnalysis operations. Mathematical/core validation: 440 source-equivalence cases and the original native witness theorem. Chronology: TIMELINE.txt, TURN2029–2030. Completion and full-output evidence: verification/TURN2030_INFRARED_LINE_INTENSITY_COMPLETION.json and its associated evidence directory.
 
 Full infrared completion verification, reusing the identical-source native family-prefix execution and freshly executing the infrared-specific comparison, matched all nine analysis fields/eight targets, four instructions/sixteen registration fields and twelve empirical fields/four messages against the pinned source. The audit covers 154 declarations: 117 new and 37 reused, all with empty axiom dependencies. The entry is registered complete at 1,370 of 2,781.
+
+
+UV-visible absorption coordinates and complete response support
+
+The UV-visible line-position and intensity law retains the molecular and electronic carrier, initial and final electronic states, exact absorption coordinate, counted response, complete electronic-transition support, solvent/phase/temperature condition, adverse and absent observations, and extension preserving earlier bands. Its dependencies are form enforcement, exact arithmetic, the analytical complete record, the UV-visible spectrum, molecular-state transitions and fluorescence yield/lifetime. The native registration preserves these dependencies and the original statement that held electronic-state pairs force complete positive absorption coordinates and counted response support with their solvent, condition and uncertainty custody.
+
+The source uses the same eight-field analytical-coordinate operation as the preceding infrared entry. Write its record as R=(c,k,x,r,y,s,h,p): analytical carrier, coordinate kind, coordinate, response kind, response, held side, condition and positive source position. The five label families and six side alternatives are retained exactly. Both coordinate x and response y belong to the positive exact rationals or to structural EmptyOne. A coincident coordinate requires EmptyOne. These are the original admissibility guards; the translation adds neither a fitted extinction scalar nor a replacement selection threshold.
+
+For positive input coordinates a=n/d and b=m/e, the native operation compares their exact natural cross-products. The three branches are
+
+n e = m d  ⇒  (s,x)=(coincident,EmptyOne),
+n e < m d  ⇒  (s,x)=(higher,(m d−n e)/(d e)),
+m d < n e  ⇒  (s,x)=(lower,(n e−m d)/(d e)).
+
+The unequal branches have positive difference and denominator. For numerator u and denominator v, reduction uses g=gcd(u,v), returning (u/g)/(v/g). Thus the held orientation and exact magnitude reconstruct |b−a| while preserving the source's separate coincidence representation. Nonpositive endpoints are rejected.
+
+A complete nonempty vector (R_1,...,R_k) retains positions p_i=i, one carrier c_i=c_1 and one condition h_i=h_1. Its distinctness condition is
+
+(coordinate_kind_i,coordinate_i,response_kind_i,side_i)
+≠ (coordinate_kind_j,coordinate_j,response_kind_j,side_j), for i≠j.
+
+The complete accepted vector is returned unchanged. In particular, the response value is preserved but is not added to the original duplicate key. All eight record fields participate in the native equality check used by the operational witness.
+
+At source key “013”, the first witness compares 3 with 5 and therefore has higher side and exact coordinate 2; its response is 2/3. The second retains coordinate 7/2, unresolved side and absent response. The two positions, shared carrier and condition, distinct keys and complete-vector equality establish the original eight operational witnesses. The native theorem evaluates that exact source construction to eight true results. The common record and arithmetic implementation is reused without repeating its 440 completed source-comparison cases; this entry's witness and full programme are checked directly at key 013.
+
+The eight binary grammar axes are carrier, states, coordinate, response, partition, condition, custody and extension. Therefore
+
+|G|=2^8=256.
+
+All 256 alternatives retain their source forms, elimination reasons, decisions, closure and controls. The complete native output equals V3's programme output, including source hashes and registration fields. The original independent validator accepts that output and rejects omission of a candidate, an additional survivor and a failed control.
+
+The empirical branch selects the original three source files matching nist-webbook-*-multimodal-linked-1.cgi in the registered analytical-family snapshot directory. Each file must satisfy the original JCAMP check: a positive first matching NPOINTS count, UV in the uppercase text, ##END=, and at least one of ##XYDATA=, ##XYPOINTS= or ##PEAK TABLE=. The existing native Unicode-decimal, case-conversion and newline operations implement those exact guards. These are the source's registered reconstruction tests; the translation does not replace them with a different interpolation or intensity model.
+
+The source prefix is identical to the completed analytical-family verification: 44 authorities, 218 artifacts, 22,221,914 source bytes, 173 PDF pages and seven HTML documents. Its complete-vector identity is reconstructed from the source surface, manifest, claim records and family checks using sorted compact UTF-8 JSON and SHA256, preserving external decimal inscriptions. Reuse is bound to the unchanged audited native code, the actual prior native output matching V3, and 267 byte-identical shared input files. The UV-specific reconstruction and full custody comparison execute freshly.
+
+The eight targets preserve identity, electronic states, complete absorption coordinates, complete intensity vector, transition support, uncertainty and condition, adverse/absent status and complete source. Failure of independent reconstruction sets the final target false; the ordered target list must match the registration exactly and all retained results must pass. Omission of the final target is rejected. The nine-field analysis summary retains the three records, reconstruction outcome, full source extent and identity, and both reconstruction/disclosure flags.
+
+The experiment retains four prediction instructions and sixteen registration fields. Its twelve-field empirical receipt and four messages preserve sealed prediction before target release, original target identities, package audit, isolation and custody certificates. Favorable, adverse, absent, unavailable, unresolved, predicted, fitted, uncertain, superseded and transport rows remain in the source comparison. External observations remain downstream of selection of the native survivor, as specified by V3.
+
+Original sources at commit 76f1b34e9e9682989adcbb088797b4ae4ce4fcf1: sft/chemistry/analytical_terminal_laws_v1.py (LAW_ROWS 013 and shared coordinate operations), analytical_terminal_batch_v1.py and analytical_terminal_validation_v1.py (013 branch); claims/SFT-CHEM-UVVISIBLE-LINE-INTENSITY-013/execution.py, certificate.json and independent_validator.py. Native verification: SFT/Chemistry/AnalyticalTerminalCoordinate.lean; UVVisibleLineIntensityGrammar, Evidence, Analysis, Experiment and Validation modules; reused XrayDiffractionAnalysis, XrayDiffractionJSON and MassIsotopeFragmentAnalysis source operations. Chronology: TIMELINE.txt, TURN2033–2034. Source correspondence and completed verification: verification/TURN2034_UVVISIBLE_LINE_INTENSITY_COMPLETION.json and its associated evidence directory.
+
+Full UV-visible verification matched all nine analysis fields, eight targets and omission behavior, four instructions/sixteen registration fields, and twelve empirical fields/four messages. All 155 audited declarations have empty axiom dependencies: 111 new and 44 reused. The completed source-entry count is 1,371 of 2,781.

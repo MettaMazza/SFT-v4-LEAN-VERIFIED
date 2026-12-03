@@ -1,0 +1,148 @@
+{
+  "program": {
+    "instructions": [
+      {
+        "arguments": [
+          "registered-premise"
+        ],
+        "destination": "premise",
+        "opcode": "input"
+      },
+      {
+        "arguments": [
+          "chemical-observation",
+          "complete-anal-013-postseal-source-vector"
+        ],
+        "destination": "prediction",
+        "opcode": "label"
+      },
+      {
+        "arguments": [
+          "premise",
+          "prediction"
+        ],
+        "destination": "bound-result",
+        "opcode": "pair"
+      },
+      {
+        "arguments": [
+          "prediction"
+        ],
+        "destination": "",
+        "opcode": "emit"
+      }
+    ],
+    "program_id": "SFT-EXP-CHEM-UVVISIBLE-LINE-INTENSITY-013-prediction",
+    "schema": "sft-v3-fold-program/1"
+  },
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-CHEM-UVVISIBLE-LINE-INTENSITY-013",
+    "comparison_implementation_inaccessible_to_prediction_execution": true,
+    "development_observation_disclosed": true,
+    "experiment_id": "SFT-EXP-CHEM-UVVISIBLE-LINE-INTENSITY-013",
+    "external_target_api_absent_from_candidate_generator_and_eliminator": true,
+    "falsification_condition": "ANAL-013 halts if its survivor is nonunique; any registered source, target, value, line, page, condition, unit, uncertainty, favorable, adverse, absent, unavailable, unresolved, fitted, superseded or transport row is omitted; the implementation-distinct reconstruction disagrees; any dependency is missing; or external evidence selects the native law.",
+    "frozen_relation": "held-molecule-and-electronic-carrier__held-initial-final-electronic-states__exact-positive-absorption-coordinate-or-EmptyOne__exact-counted-absorption-response-or-EmptyOne__complete-electronic-transition-support__held-solvent-phase-temperature-condition__complete-band-error-bound-absence-custody__successor-retains-and-appends-complete-bands",
+    "not_claimed_as_unknown-target_forward_prediction": true,
+    "observation_may_have_informed_question_and_candidate_relation": true,
+    "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "chemical-observation",
+            "complete-anal-013-postseal-source-vector"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-CHEM-UVVISIBLE-LINE-INTENSITY-013-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "provenance": "observational_derivation",
+    "sealed_consequence_label": "complete-anal-013-postseal-source-vector",
+    "target_content_inaccessible_to_prediction_execution": true,
+    "target_references": [
+      [
+        "SFT-CHEM-ANAL-013-IDENTITY",
+        "NIST-WEBBOOK-SRD69-GUIDE",
+        "sft chem anal 013 identity",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-013-ELECTRONIC-STATES",
+        "NIST-WEBBOOK-BENZENE-MULTIMODAL",
+        "sft chem anal 013 electronic states",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-013-COMPLETE-ABSORPTION-COORDINATES",
+        "NIST-WEBBOOK-ACETONE-MULTIMODAL",
+        "sft chem anal 013 complete absorption coordinates",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-013-COMPLETE-INTENSITY-VECTOR",
+        "NIST-WEBBOOK-SRD69-GUIDE",
+        "sft chem anal 013 complete intensity vector",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-013-TRANSITION-SUPPORT",
+        "NIST-WEBBOOK-BENZENE-MULTIMODAL",
+        "sft chem anal 013 transition support",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-013-UNCERTAINTY-CONDITION",
+        "NIST-WEBBOOK-ACETONE-MULTIMODAL",
+        "sft chem anal 013 uncertainty condition",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-013-STATUS-ADVERSE-ABSENT",
+        "NIST-WEBBOOK-SRD69-GUIDE",
+        "sft chem anal 013 status adverse absent",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ],
+      [
+        "SFT-CHEM-ANAL-013-COMPLETE-SOURCE",
+        "NIST-WEBBOOK-BENZENE-MULTIMODAL",
+        "sft chem anal 013 complete source",
+        "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+        "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+      ]
+    ]
+  }
+}

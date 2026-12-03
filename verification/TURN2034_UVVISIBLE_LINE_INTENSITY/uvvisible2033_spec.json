@@ -1,0 +1,249 @@
+{
+  "claim_id": "SFT-CHEM-UVVISIBLE-LINE-INTENSITY-013",
+  "title": "Fold UV-visible line-position and intensity law",
+  "statement": "Held electronic state pairs force exact positive absorption coordinates and counted response support with complete solvent, condition and uncertainty custody.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-CHEM-ANALYTICAL-COMPLETE-RECORD-001",
+    "SFT-CHEM-SPEC-UVVIS-001",
+    "SFT-CHEM-MOLECULAR-STATE-TRANSITION-009",
+    "SFT-CHEM-FLUORESCENCE-YIELD-LIFETIME-010"
+  ],
+  "generation_rule": "Generate the literal product of the eight frozen ANAL-013 custody decisions.",
+  "grammar_boundary": "Eight binary dimensions exhaust the registered ANAL-013 carrier, relation, exact-support, condition, custody and extension forms; 2^8 = 256 generated candidates.",
+  "dimensions": [
+    {
+      "key": "carrier",
+      "choices": [
+        {
+          "name": "detached-uvvis-number",
+          "admitted": false,
+          "reason": "A number does not identify its molecule."
+        },
+        {
+          "name": "held-molecule-and-electronic-carrier",
+          "admitted": true,
+          "reason": "Molecule and electronic carrier remain."
+        }
+      ]
+    },
+    {
+      "key": "states",
+      "choices": [
+        {
+          "name": "band-without-electronic-states",
+          "admitted": false,
+          "reason": "A band alone loses its state endpoints."
+        },
+        {
+          "name": "held-initial-final-electronic-states",
+          "admitted": true,
+          "reason": "Both electronic states remain."
+        }
+      ]
+    },
+    {
+      "key": "coordinate",
+      "choices": [
+        {
+          "name": "signed-floating-wavelength",
+          "admitted": false,
+          "reason": "A signed float is not native support."
+        },
+        {
+          "name": "exact-positive-absorption-coordinate-or-EmptyOne",
+          "admitted": true,
+          "reason": "Absorption coordinate is exact or absent."
+        }
+      ]
+    },
+    {
+      "key": "response",
+      "choices": [
+        {
+          "name": "fitted-extinction-scalar",
+          "admitted": false,
+          "reason": "A fitted scalar can hide source counts."
+        },
+        {
+          "name": "exact-counted-absorption-response-or-EmptyOne",
+          "admitted": true,
+          "reason": "Response retains exact comparison support."
+        }
+      ]
+    },
+    {
+      "key": "partition",
+      "choices": [
+        {
+          "name": "bright-transition-only",
+          "admitted": false,
+          "reason": "Selecting bright transitions erases the remaining support."
+        },
+        {
+          "name": "complete-electronic-transition-support",
+          "admitted": true,
+          "reason": "All transitions remain."
+        }
+      ]
+    },
+    {
+      "key": "condition",
+      "choices": [
+        {
+          "name": "solvent-free-universal-band",
+          "admitted": false,
+          "reason": "Solvent and condition alter observation."
+        },
+        {
+          "name": "held-solvent-phase-temperature-condition",
+          "admitted": true,
+          "reason": "All conditions remain."
+        }
+      ]
+    },
+    {
+      "key": "custody",
+      "choices": [
+        {
+          "name": "selected-favorable-bands",
+          "admitted": false,
+          "reason": "Selection erases shoulders, errors and absent rows."
+        },
+        {
+          "name": "complete-band-error-bound-absence-custody",
+          "admitted": true,
+          "reason": "Every status remains."
+        }
+      ]
+    },
+    {
+      "key": "extension",
+      "choices": [
+        {
+          "name": "renormalized-added-band",
+          "admitted": false,
+          "reason": "Renormalization changes prior responses."
+        },
+        {
+          "name": "successor-retains-and-appends-complete-bands",
+          "admitted": true,
+          "reason": "Extension preserves prior bands."
+        }
+      ]
+    }
+  ],
+  "exact_result": "held-molecule-and-electronic-carrier__held-initial-final-electronic-states__exact-positive-absorption-coordinate-or-EmptyOne__exact-counted-absorption-response-or-EmptyOne__complete-electronic-transition-support__held-solvent-phase-temperature-condition__complete-band-error-bound-absence-custody__successor-retains-and-appends-complete-bands",
+  "induction_base": "One complete held ANAL-013 record supplies the first lawful exact support or structural EmptyOne case.",
+  "induction_step": "Every successor appends a complete held record without changing any earlier carrier, condition, comparison, adverse result or uncertainty custody.",
+  "exclusions": [
+    "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no external value equation model fit sign zero outcome prominent row or favorable subset selects the survivor",
+    "all favorable adverse absent unavailable unresolved predicted fitted uncertain superseded and transport rows remain"
+  ],
+  "operational_witnesses": [
+    [
+      "carrier",
+      "Molecule and electronic carrier remain.",
+      true
+    ],
+    [
+      "states",
+      "Both electronic states remain.",
+      true
+    ],
+    [
+      "coordinate",
+      "Absorption coordinate is exact or absent.",
+      true
+    ],
+    [
+      "response",
+      "Response retains exact comparison support.",
+      true
+    ],
+    [
+      "partition",
+      "All transitions remain.",
+      true
+    ],
+    [
+      "condition",
+      "All conditions remain.",
+      true
+    ],
+    [
+      "custody",
+      "Every status remains.",
+      true
+    ],
+    [
+      "extension",
+      "Extension preserves prior bands.",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-UVVISIBLE-LINE-INTENSITY-013",
+  "expected_observation_label": "complete-anal-013-postseal-source-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-ANAL-013-IDENTITY",
+      "source_id": "NIST-WEBBOOK-SRD69-GUIDE",
+      "source_locator": "sft chem anal 013 identity",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-013-ELECTRONIC-STATES",
+      "source_id": "NIST-WEBBOOK-BENZENE-MULTIMODAL",
+      "source_locator": "sft chem anal 013 electronic states",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-013-COMPLETE-ABSORPTION-COORDINATES",
+      "source_id": "NIST-WEBBOOK-ACETONE-MULTIMODAL",
+      "source_locator": "sft chem anal 013 complete absorption coordinates",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-013-COMPLETE-INTENSITY-VECTOR",
+      "source_id": "NIST-WEBBOOK-SRD69-GUIDE",
+      "source_locator": "sft chem anal 013 complete intensity vector",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-013-TRANSITION-SUPPORT",
+      "source_id": "NIST-WEBBOOK-BENZENE-MULTIMODAL",
+      "source_locator": "sft chem anal 013 transition support",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-013-UNCERTAINTY-CONDITION",
+      "source_id": "NIST-WEBBOOK-ACETONE-MULTIMODAL",
+      "source_locator": "sft chem anal 013 uncertainty condition",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-013-STATUS-ADVERSE-ABSENT",
+      "source_id": "NIST-WEBBOOK-SRD69-GUIDE",
+      "source_locator": "sft chem anal 013 status adverse absent",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-013-COMPLETE-SOURCE",
+      "source_id": "NIST-WEBBOOK-BENZENE-MULTIMODAL",
+      "source_locator": "sft chem anal 013 complete source",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+  "falsification_condition": "ANAL-013 halts if its survivor is nonunique; any registered source, target, value, line, page, condition, unit, uncertainty, favorable, adverse, absent, unavailable, unresolved, fitted, superseded or transport row is omitted; the implementation-distinct reconstruction disagrees; any dependency is missing; or external evidence selects the native law."
+}

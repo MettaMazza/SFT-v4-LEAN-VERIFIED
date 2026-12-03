@@ -18703,3 +18703,13 @@ import SFT.Chemistry.InfraredLineIntensityAnalysis
 import SFT.Chemistry.InfraredLineIntensityExperiment
 
 import SFT.Chemistry.InfraredLineIntensityValidation
+
+import SFT.Chemistry.UVVisibleLineIntensityGrammar
+
+import SFT.Chemistry.UVVisibleLineIntensityEvidence
+
+import SFT.Chemistry.UVVisibleLineIntensityAnalysis
+
+import SFT.Chemistry.UVVisibleLineIntensityExperiment
+
+import SFT.Chemistry.UVVisibleLineIntensityValidation

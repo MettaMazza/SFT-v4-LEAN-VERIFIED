@@ -1,0 +1,7 @@
+import SFT.Chemistry.UVVisibleLineIntensityAnalysis
+#print axioms SFT.Chemistry.UVVisibleLineIntensityAnalysis.claimId
+#print axioms SFT.Chemistry.UVVisibleLineIntensityAnalysis.targetIds
+#print axioms SFT.Chemistry.UVVisibleLineIntensityAnalysis.uvvisiblePath
+#print axioms SFT.Chemistry.UVVisibleLineIntensityAnalysis.independentSurface
+#print axioms SFT.Chemistry.UVVisibleLineIntensityAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.UVVisibleLineIntensityAnalysis.exactAnalysis

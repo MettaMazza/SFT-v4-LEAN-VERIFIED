@@ -1,0 +1,24 @@
+import SFT.Chemistry.UVVisibleLineIntensityEvidence
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.witnessPassed
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.witnesses
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.claimId
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.dependencies
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.candidateRecord
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.completenessRecord
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.registrationData
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.registration
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.censusData
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.census
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.decisionData
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.decideCandidate
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.closureValue
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.exclusions
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.closureData
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.closure
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.control
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.runControls
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.decisionSurvival
+#print axioms SFT.Chemistry.UVVisibleLineIntensityEvidence.originalEightWitnesses

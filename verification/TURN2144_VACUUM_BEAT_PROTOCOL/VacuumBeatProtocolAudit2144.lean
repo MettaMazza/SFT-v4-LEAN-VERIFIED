@@ -1,0 +1,23 @@
+import SFT.EngineeringTranslation.VacuumBeatProtocol
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.upstream
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.domainFields
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.controls
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.stops
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.protocol
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.record
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.third
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.sixth
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.outwardCheck
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.restorationCheck
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.stopCheck
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.sourceRecomposition
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.returnedCycle
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.outwardLedger
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.restorationLedger
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.openLedgerStop
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.requiredFieldsCount
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.controlsCount
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.stopsCount
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.upstreamCount
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.classesPreserved
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocol.noOutcomeSelection

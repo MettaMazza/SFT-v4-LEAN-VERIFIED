@@ -126792,9 +126792,16 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-ENG-VACUUM-BEAT-RESTORATION-PROTOCOL-002-b9889a36c4ed3f91.json",
       "statement": "A vacuum-beat test must distinguish the exact outward one-sixth transfer from complete returned-cycle restoration and must halt any net-gain claim whose source, pump, loss or final-state ledger remains open.",
       "title": "Vacuum-beat transfer and restoration protocol",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/EngineeringTranslation/PositiveProtocolLedger.lean",
+        "SFT/EngineeringTranslation/VacuumBeatProtocol.lean",
+        "SFT/EngineeringTranslation/VacuumBeatProtocolEntryWitnesses.lean",
+        "SFT/EngineeringTranslation/VacuumBeatProtocolEntryGrammar.lean",
+        "SFT/EngineeringTranslation/VacuumBeatProtocolEntryControls.lean",
+        "SFT/EngineeringTranslation/VacuumBeatProtocolEntryEvidence.lean"
+      ],
+      "artifact_runtime_parity": "PASS complete eight-field vacuum-beat protocol record, all256 alternatives, independent validator and3adverses;28 pinned artifacts.",
       "registration_sha256": "07fd54e091fc4116f22406eb885347d2f7e69df4a1a6ff5e41af77ce03d847b6",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -126838,6 +126845,16 @@
         "statement": "The protocol retains the half-One initial carrier, one-third residual, one-sixth outward work transfer, one-sixth restoration transfer and identical final state, with independent power ledgers and explicit no-unrecorded-gain acceptance boundary.",
         "status": "independently_replicated",
         "title": "Vacuum-beat transfer and restoration protocol"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2144_VACUUM_BEAT_PROTOCOL_COMPLETION.json",
+      "source_translation": "Complete original vacuum-beat protocol, its constructor and all original witnesses.",
+      "verified_scope": "Exact positive-Fraction ledger preserves all original type, positivity and nonempty guards and exact sum equality. Reused existing one-third plus one-sixth equals half-One and complete restoration proofs. Complete eight-field beat protocol retains18records,3upstream slots,5controls,5stops and4outcome classes. Three original witnesses,22ledger cases,256alternatives and independent validator with3adverses.",
+      "component_verification": {
+        "audit": "verification/TURN2144_VACUUM_BEAT_PROTOCOL/beatprotocol2144_full_audit_report.json",
+        "empty_axiom_declarations": 124,
+        "entry_complete": true,
+        "original_independent_validation_passed": true
       }
     },
     {
@@ -208406,13 +208423,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-04T03:25:50.175153+00:00",
+  "updated_at": "2026-12-04T03:33:00.136292+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1327,
-    "fully_reconstructed_claims": 1454,
-    "axiom_free_exported_results": 82466,
-    "axiom_free_audited_definitions_and_theorems": 197854
+    "pending": 1326,
+    "fully_reconstructed_claims": 1455,
+    "axiom_free_exported_results": 82529,
+    "axiom_free_audited_definitions_and_theorems": 197978
   }
 }

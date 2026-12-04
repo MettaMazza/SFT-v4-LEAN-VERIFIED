@@ -1,0 +1,3 @@
+import SFT.EngineeringTranslation.VacuumBeatProtocolEntryWitnesses
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocolEntryWitnesses.witnesses
+#print axioms SFT.EngineeringTranslation.VacuumBeatProtocolEntryWitnesses.allWitnessesPass

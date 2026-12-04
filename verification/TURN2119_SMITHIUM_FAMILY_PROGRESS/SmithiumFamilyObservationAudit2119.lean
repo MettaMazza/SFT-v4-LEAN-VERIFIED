@@ -1,0 +1,11 @@
+import SFT.Chemistry.SmithiumFamilyObservation
+#print axioms SFT.Chemistry.SmithiumFamilyObservation.formalFamily
+#print axioms SFT.Chemistry.SmithiumFamilyObservation.distinctFamily
+#print axioms SFT.Chemistry.SmithiumFamilyObservation.sevenSealedLaws
+#print axioms SFT.Chemistry.SmithiumFamilyObservation.allSevenDistinct
+#print axioms SFT.Chemistry.SmithiumFamilyObservation.predictionFeatures
+#print axioms SFT.Chemistry.SmithiumFamilyObservation.predictionLabel
+#print axioms SFT.Chemistry.SmithiumFamilyObservation.sixFeatures
+#print axioms SFT.Chemistry.SmithiumFamilyObservation.standingStatus
+#print axioms SFT.Chemistry.SmithiumFamilyObservation.resultClassNames
+#print axioms SFT.Chemistry.SmithiumFamilyObservation.fourHeldClasses

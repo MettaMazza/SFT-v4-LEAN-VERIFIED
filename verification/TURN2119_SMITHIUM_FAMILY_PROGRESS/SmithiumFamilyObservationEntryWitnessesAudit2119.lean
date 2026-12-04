@@ -1,0 +1,9 @@
+import SFT.Chemistry.SmithiumFamilyObservationEntryWitnesses
+#print axioms SFT.Chemistry.SmithiumFamilyObservationEntryWitnesses.familyCheck
+#print axioms SFT.Chemistry.SmithiumFamilyObservationEntryWitnesses.standingCheck
+#print axioms SFT.Chemistry.SmithiumFamilyObservationEntryWitnesses.noFabricationCheck
+#print axioms SFT.Chemistry.SmithiumFamilyObservationEntryWitnesses.witnesses
+#print axioms SFT.Chemistry.SmithiumFamilyObservationEntryWitnesses.familyCheckPassed
+#print axioms SFT.Chemistry.SmithiumFamilyObservationEntryWitnesses.standingCheckPassed
+#print axioms SFT.Chemistry.SmithiumFamilyObservationEntryWitnesses.noFabricationCheckPassed
+#print axioms SFT.Chemistry.SmithiumFamilyObservationEntryWitnesses.allWitnessesPass

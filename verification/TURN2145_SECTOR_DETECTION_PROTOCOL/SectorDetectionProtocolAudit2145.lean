@@ -1,0 +1,25 @@
+import SFT.EngineeringTranslation.SectorDetectionProtocol
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.upstream
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.domainFields
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.controls
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.stops
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.protocol
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.signature
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.signatureValue
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.signatures
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.record
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.fiveCheck
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.sevenCheck
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.blindCheck
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.pentaSignature
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.heptaSignature
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.priorPhenotype
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.fivePassed
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.sevenPassed
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.blindStopPassed
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.signatureCount
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.requiredFieldsCount
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.controlsCount
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.stopsCount
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.upstreamCount
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocol.noOutcomeSelection

@@ -1,0 +1,31 @@
+from pathlib import Path
+w=Path('work');s=(w/'register_vacuumprotocol2143.py').read_text().replace('2143','2145').replace('vacuumprotocol','sectorprotocol').replace('VacuumInertiaProtocol','SectorDetectionProtocol').replace('VACUUM_INERTIA_PROTOCOL','SECTOR_DETECTION_PROTOCOL').replace('SFT-ENG-VACUUM-INERTIA-RESPONSE-PROTOCOL-002','SFT-ENG-SECTOR-FIVE-SEVEN-DETECTION-PROTOCOL-002').replace('==30','==28').replace('source_manifest_artifacts=30','source_manifest_artifacts=28').replace(';30 pinned artifacts.',';28 pinned artifacts.')
+a='Exact vacuum/inertial-response assembly reuses the verified protocol constructor:12 common plus5 domain fields,4 upstream slots,7 controls,5 stops and all4 result classes. Original witnesses establish paired response and restoration channels,7controls and unperformed status; law selection remains false. All256 alternatives, controls, closure and independent validator with3adverses.'
+b='Exact nine-field sector detection protocol including two generated four-field signatures. For p=5,7 compute charge labels p, mediators p*p-1 and coupling (p-1)/p; prove equality to the existing full phenotype. Preserve18records,4upstream slots,6controls,5stops,4outcomes and original unperformed/non-selection boundary. Complete256alternatives and original independent validator with3adverses.'
+s=s.replace(a,b).replace('vacuum/inertial-response protocol','sector detection protocol').replace('eight-field','nine-field').replace("['SFT/EngineeringTranslation/NovelProtocolRecord.lean','SFT/Host/Text.lean']","['SFT/EngineeringTranslation/NovelProtocolRecord.lean','SFT/Physics/NewSectorPhenotype.lean','SFT/Physics/PrimeSectorLadder.lean']")
+for a,b in [('1454','1456'),('1453','1455'),('1,454','1,456'),('1,453','1,455'),('pending=1327','pending=1325'),('1,327 entries remain unfinished.','1,325 entries remain unfinished.'),('1,328 entries remain unfinished.','1,326 entries remain unfinished.')]:s=s.replace(a,b)
+(w/'register_sectorprotocol2145.py').write_text(s)
+(w/'sectorprotocol2145_paper_section.txt').write_text('''
+Sector-five/seven blind detection protocol
+
+The generated prime-sector inventory supplies the penta and hepta sectors, p=5 and p=7. Their four-field signatures follow the source formulas
+    S(p) = (sector=p, charge_labels=p, mediators=p*p-1,
+            coupling=(p-1)/p).
+Consequently,
+    S(5) = (5,5,5*5-1,(5-1)/5) = (5,5,24,4/5),
+    S(7) = (7,7,7*7-1,(7-1)/7) = (7,7,48,6/7).
+Lean computes the ordered signature table by mapping this assembly over the existing penta/hepta type and proves that each row equals the corresponding sector/colours/mediators/coupling projection of the already verified phenotype. The protocol thus preserves the existing derivation and its scientific receipt identities.
+
+The standard eight-coordinate protocol gains a ninth field, sealed_signatures=(S(5),S(7)). Its six domain fields retain the sealed signature table, blind signal region, background/systematic model, detector efficiency/resolution, outside-list falsification record and independent channel/replication. Hence the mandatory record contains12+6=18fields. Six controls retain known-sector injection, null injection, sideband, label permutation, detector-off and independent analysis. Five stops retain unblinded-before-freeze, background-not-closed, absent look-elsewhere record, failed detector calibration and discarded outside-list result.
+
+The source witnesses compare each complete signature to the stated four-field row and establish
+    unblinded-before-freeze in stop_conditions = true.
+All four result classes, unperformed status and law_selection_by_outcome=false remain unchanged. The original protocol explicitly distinguishes preregistered signatures from a subsequently observed particle. Its eight binary axes retain all256alternatives; the admitted relation is sealed-p-five-p-seven-blind-signature-protocol. Backgrounds, systematics, nulls, outside-list events and independent reconstructions remain visible throughout the blind test.
+
+Original source: sft/engineering/novel_translation_laws_v1.py (sector_protocol, SECTOR), novel_translation_execution_v1.py and claims/SFT-ENG-SECTOR-FIVE-SEVEN-DETECTION-PROTOCOL-002/execution.py at pinned V3 commit76f1b34e9e9682989adcbb088797b4ae4ce4fcf1. Lean: SFT/EngineeringTranslation/SectorDetectionProtocol.lean; SectorDetectionProtocolEntryWitnesses, Grammar, Controls and Evidence; reused NovelProtocolRecord.lean and SFT/Physics/NewSectorPhenotype.lean/PrimeSectorLadder.lean. Timeline: TURN2145.
+'''.replace('contains12+6=18fields','contains 12+6=18 fields').replace('all256alternatives','all 256 alternatives'))
+s=(w/'checkpoint_vacuumprotocol2143.py').read_text().replace('2143','2145').replace('vacuumprotocol','sectorprotocol').replace('VacuumProtocolEntry','SectorProtocolEntry').replace('VACUUM_INERTIA_PROTOCOL','SECTOR_DETECTION_PROTOCOL').replace('vacuum/inertial-response protocol','sector detection protocol').replace('eight-field','nine-field')
+a=s.index("with(r/'TIMELINE.txt')");b=s.index('\npaths=',a)
+s=s[:a]+'''with(r/'TIMELINE.txt').open('a')as f:f.write(f"\\nTURN2145 — {now} — Sector-five/seven detection protocol002,1455→1456. Continued only after registering vacuum-beat; preserved upload1203. Pinned original sector_protocol/SECTOR and its28-file execution manifest. Reused the exact protocol constructor and NewSectorPhenotype.penta/hepta, number and fraction operations. Generated both four-field signatures through p,p*p-1,(p-1)/p formulas and proved equality to existing phenotype projections, preserving prior derivation evidence. Added the ninth sealed_signatures record field, original18required fields,6controls and5stops. Original complete signature comparisons and blind-stop witness pass. Built/audited all declarations with empty axiom dependencies, compared the complete native nine-field record and all256programme alternatives to V3 and ran the original independent validator plus3adverses. Updated count immediately, paper with formulas/intermediate substitutions and source/Lean/timeline references, and froze the checkpoint. No model changes or apparatus claims. Continue the recorded next dependency toward1500.\\n")
+''' +s[b:]
+(w/'checkpoint_sectorprotocol2145.py').write_text(s)

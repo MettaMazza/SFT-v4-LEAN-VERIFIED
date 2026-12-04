@@ -1,0 +1,3 @@
+import SFT.EngineeringTranslation.SectorDetectionProtocolEntryWitnesses
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocolEntryWitnesses.witnesses
+#print axioms SFT.EngineeringTranslation.SectorDetectionProtocolEntryWitnesses.allWitnessesPass

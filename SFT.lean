@@ -19683,3 +19683,13 @@ import SFT.EngineeringTranslation.VacuumBeatProtocolEntryGrammar
 import SFT.EngineeringTranslation.VacuumBeatProtocolEntryControls
 
 import SFT.EngineeringTranslation.VacuumBeatProtocolEntryEvidence
+
+import SFT.EngineeringTranslation.SectorDetectionProtocol
+
+import SFT.EngineeringTranslation.SectorDetectionProtocolEntryWitnesses
+
+import SFT.EngineeringTranslation.SectorDetectionProtocolEntryGrammar
+
+import SFT.EngineeringTranslation.SectorDetectionProtocolEntryControls
+
+import SFT.EngineeringTranslation.SectorDetectionProtocolEntryEvidence

@@ -1,0 +1,18 @@
+import SFT.Biology.DifferentiationLossCancerEntryEvidence
+#print axioms SFT.Biology.DifferentiationLossCancerEntryEvidence.candidateRecord
+#print axioms SFT.Biology.DifferentiationLossCancerEntryEvidence.completenessRecord
+#print axioms SFT.Biology.DifferentiationLossCancerEntryEvidence.registrationData
+#print axioms SFT.Biology.DifferentiationLossCancerEntryEvidence.registration
+#print axioms SFT.Biology.DifferentiationLossCancerEntryEvidence.generatedCandidateData
+#print axioms SFT.Biology.DifferentiationLossCancerEntryEvidence.censusData
+#print axioms SFT.Biology.DifferentiationLossCancerEntryEvidence.census
+#print axioms SFT.Biology.DifferentiationLossCancerEntryEvidence.decisionData
+#print axioms SFT.Biology.DifferentiationLossCancerEntryEvidence.decision
+#print axioms SFT.Biology.DifferentiationLossCancerEntryEvidence.decideCandidate
+#print axioms SFT.Biology.DifferentiationLossCancerEntryEvidence.closureData
+#print axioms SFT.Biology.DifferentiationLossCancerEntryEvidence.closure
+#print axioms SFT.Biology.DifferentiationLossCancerEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Biology.DifferentiationLossCancerEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Biology.DifferentiationLossCancerEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Biology.DifferentiationLossCancerEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Biology.DifferentiationLossCancerEntryEvidence.lookupDependsOnlyOnIdentifier

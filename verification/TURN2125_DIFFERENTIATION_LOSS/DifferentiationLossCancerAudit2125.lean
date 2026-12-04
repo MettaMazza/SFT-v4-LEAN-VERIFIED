@@ -1,0 +1,24 @@
+import SFT.Biology.DifferentiationLossCancer
+#print axioms SFT.Biology.DifferentiationLossCancer.stateName
+#print axioms SFT.Biology.DifferentiationLossCancer.normalEdges
+#print axioms SFT.Biology.DifferentiationLossCancer.malignantEdges
+#print axioms SFT.Biology.DifferentiationLossCancer.normalStep
+#print axioms SFT.Biology.DifferentiationLossCancer.malignantStep
+#print axioms SFT.Biology.DifferentiationLossCancer.advance
+#print axioms SFT.Biology.DifferentiationLossCancer.missingDifferentiation
+#print axioms SFT.Biology.DifferentiationLossCancer.cyclePresent
+#print axioms SFT.Biology.DifferentiationLossCancer.mechanism
+#print axioms SFT.Biology.DifferentiationLossCancer.edgeValue
+#print axioms SFT.Biology.DifferentiationLossCancer.record
+#print axioms SFT.Biology.DifferentiationLossCancer.normalTerminates
+#print axioms SFT.Biology.DifferentiationLossCancer.completeNormalIncidence
+#print axioms SFT.Biology.DifferentiationLossCancer.completeMalignantIncidence
+#print axioms SFT.Biology.DifferentiationLossCancer.closedCycle
+#print axioms SFT.Biology.DifferentiationLossCancer.neverDifferentiates
+#print axioms SFT.Biology.DifferentiationLossCancer.persistentTwoCycle
+#print axioms SFT.Biology.DifferentiationLossCancer.differentiationMissing
+#print axioms SFT.Biology.DifferentiationLossCancer.allThreeNecessary
+#print axioms SFT.Biology.DifferentiationLossCancer.cyclingAloneRejected
+#print axioms SFT.Biology.DifferentiationLossCancer.missingLossRejected
+#print axioms SFT.Biology.DifferentiationLossCancer.missingEscapeRejected
+#print axioms SFT.Biology.DifferentiationLossCancer.malignantWitnessAccepted

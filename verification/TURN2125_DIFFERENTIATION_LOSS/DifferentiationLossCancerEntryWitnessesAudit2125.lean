@@ -1,0 +1,7 @@
+import SFT.Biology.DifferentiationLossCancerEntryWitnesses
+#print axioms SFT.Biology.DifferentiationLossCancerEntryWitnesses.normalCheck
+#print axioms SFT.Biology.DifferentiationLossCancerEntryWitnesses.conjunctionCheck
+#print axioms SFT.Biology.DifferentiationLossCancerEntryWitnesses.witnesses
+#print axioms SFT.Biology.DifferentiationLossCancerEntryWitnesses.normalCheckPassed
+#print axioms SFT.Biology.DifferentiationLossCancerEntryWitnesses.conjunctionCheckPassed
+#print axioms SFT.Biology.DifferentiationLossCancerEntryWitnesses.allWitnessesPass

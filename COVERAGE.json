@@ -125153,9 +125153,15 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-BIO-DIFFERENTIATION-LOSS-CANCER-002-1dd834f90e219fa7.json",
       "statement": "A cancer-state carrier requires persistent nonterminal cycling, loss of a required differentiation transition and escape from division/death/differentiation control.",
       "title": "Differentiation-loss cancer mechanism",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Biology/DifferentiationLossCancer.lean",
+        "SFT/Biology/DifferentiationLossCancerEntryWitnesses.lean",
+        "SFT/Biology/DifferentiationLossCancerEntryGrammar.lean",
+        "SFT/Biology/DifferentiationLossCancerEntryControls.lean",
+        "SFT/Biology/DifferentiationLossCancerEntryEvidence.lean"
+      ],
+      "artifact_runtime_parity": "PASS seven fields, all256 alternatives, independent validator and3adverses;10 pinned artifacts.",
       "registration_sha256": "f6656a74ede60cca407308ea7944ce19830d2706958d2cd011ec94c6240fd038",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -125194,6 +125200,16 @@
         "statement": "Within the finite lineage grammar, normal development reaches a terminal differentiated state. The cancer mechanism is uniquely the conjunction of a persistent nonterminal cycle, structural absence of a required differentiation edge and escape from the division/death/differentiation control relation. Cycling alone is explicitly rejected.",
         "status": "independently_replicated",
         "title": "Differentiation-loss cancer mechanism"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2125_DIFFERENTIATION_LOSS_COMPLETION.json",
+      "source_translation": "Complete original differentiation-loss mechanism, graph incidence, persistent cycle and three-condition necessity proofs.",
+      "verified_scope": "Exact seven-field differentiation-loss cancer record, complete normal and malignant edge incidence, terminal normal state, arbitrary-depth persistent nonterminal two-cycle and absence of differentiation edge. Exact three-condition conjunction, all eight Boolean cases, cycling-only and missing-loss/escape rejection. All256 source alternatives and full source-operation comparison; original independent validator and3adverses.",
+      "component_verification": {
+        "audit": "verification/TURN2125_DIFFERENTIATION_LOSS/cancer2125_full_audit_report.json",
+        "empty_axiom_declarations": 119,
+        "entry_complete": true,
+        "original_independent_validation_passed": true
       }
     },
     {
@@ -208097,13 +208113,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-04T00:49:04.274909+00:00",
+  "updated_at": "2026-12-04T00:59:16.885858+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1346,
-    "fully_reconstructed_claims": 1435,
-    "axiom_free_exported_results": 81361,
-    "axiom_free_audited_definitions_and_theorems": 195624
+    "pending": 1345,
+    "fully_reconstructed_claims": 1436,
+    "axiom_free_exported_results": 81422,
+    "axiom_free_audited_definitions_and_theorems": 195743
   }
 }

@@ -1,0 +1,15 @@
+import SFT.Biology.DifferentiationLossCancerEntryControls
+#print axioms SFT.Biology.DifferentiationLossCancerEntryControls.exclusions
+#print axioms SFT.Biology.DifferentiationLossCancerEntryControls.closureValue
+#print axioms SFT.Biology.DifferentiationLossCancerEntryControls.falseCandidate
+#print axioms SFT.Biology.DifferentiationLossCancerEntryControls.survivorIds
+#print axioms SFT.Biology.DifferentiationLossCancerEntryControls.record
+#print axioms SFT.Biology.DifferentiationLossCancerEntryControls.falsePremise
+#print axioms SFT.Biology.DifferentiationLossCancerEntryControls.tamperedSource
+#print axioms SFT.Biology.DifferentiationLossCancerEntryControls.tamperedArtifact
+#print axioms SFT.Biology.DifferentiationLossCancerEntryControls.boundary
+#print axioms SFT.Biology.DifferentiationLossCancerEntryControls.falsePremisePassed
+#print axioms SFT.Biology.DifferentiationLossCancerEntryControls.boundaryPassed
+#print axioms SFT.Biology.DifferentiationLossCancerEntryControls.controlRecords
+#print axioms SFT.Biology.DifferentiationLossCancerEntryControls.resultData
+#print axioms SFT.Biology.DifferentiationLossCancerEntryControls.runControls

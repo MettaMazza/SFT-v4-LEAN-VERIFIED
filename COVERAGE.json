@@ -128390,9 +128390,17 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-CHEM-VALIDATION-SPECTROSCOPY-VECTOR-005-9cc81bb257a521fb.json",
       "statement": "The complete frozen rotational, vibrational, electronic, NMR, Raman and emission spectroscopy vector retains every one of its 26 named Chemistry claim memberships, current receipts, controls, target-custody records, sources, measurements, adverse rows and explicit formal-only boundaries without aggregate scoring or omission.",
       "title": "Substantial spectroscopy validation vector",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Chemistry/SpectroscopyValidationVector.lean",
+        "SFT/Chemistry/SpectroscopyValidationVectorEntryWitnesses.lean",
+        "SFT/Chemistry/SpectroscopyValidationVectorEntryGrammar.lean",
+        "SFT/Chemistry/SpectroscopyValidationVectorEntryControls.lean",
+        "SFT/Chemistry/SpectroscopyValidationVectorEntryEvidence.lean",
+        "SFT/Chemistry/ValidationVectorV2Source.lean",
+        "SFT/Chemistry/ValidationVectorV2Experiment.lean"
+      ],
+      "artifact_runtime_parity": "PASS full original receipt and source check, all256 alternatives, independent validator and three adverses, three native empirical guards;61 pinned artifacts.",
       "registration_sha256": "e7738b0ad0da3a4e2903d787bdeb4903d8afdf4e61c58e7d5cb2ed15544613a7",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -128452,6 +128460,16 @@
         "statement": "VALID-005 uniquely requires a complete member-by-member, receipt-bound, post-seal evidence vector across all 26 registered claims, retaining actual closure scopes, all outcomes and every explicit unmeasured boundary.",
         "status": "empirically_tested",
         "title": "Substantial spectroscopy validation vector"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2166_SPECTROSCOPY_VECTOR_COMPLETION.json",
+      "source_translation": "Complete original spectroscopy validation vector and native validation operations.",
+      "verified_scope": "Original spectroscopy validation vector: all 26 named memberships and 104 member-file bindings, original vector identity and seal-before-release custody, complete original receipt, 256 candidates, controls and independent validator. Reuses completed member derivations; retains original measurements and formal-only boundaries without aggregation or omission.",
+      "component_verification": {
+        "audit": "verification/TURN2166_SPECTROSCOPY_VECTOR/spectrovector2166_full_audit_report.json",
+        "empty_axiom_declarations": 131,
+        "entry_complete": true,
+        "original_independent_validation_passed": true
       }
     },
     {
@@ -208768,13 +208786,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-04T11:40:30.003955+00:00",
+  "updated_at": "2026-12-04T11:51:17.494458+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1305,
-    "fully_reconstructed_claims": 1476,
-    "axiom_free_exported_results": 83689,
-    "axiom_free_audited_definitions_and_theorems": 200282
+    "pending": 1304,
+    "fully_reconstructed_claims": 1477,
+    "axiom_free_exported_results": 83741,
+    "axiom_free_audited_definitions_and_theorems": 200385
   }
 }

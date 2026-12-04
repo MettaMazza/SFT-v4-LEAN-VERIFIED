@@ -1,0 +1,12 @@
+import SFT.Chemistry.SpectroscopyValidationVector
+#print axioms SFT.Chemistry.SpectroscopyValidationVector.members
+#print axioms SFT.Chemistry.SpectroscopyValidationVector.registeredCount
+#print axioms SFT.Chemistry.SpectroscopyValidationVector.targetContentPresent
+#print axioms SFT.Chemistry.SpectroscopyValidationVector.countCheck
+#print axioms SFT.Chemistry.SpectroscopyValidationVector.uniqueCheck
+#print axioms SFT.Chemistry.SpectroscopyValidationVector.valueFreeCheck
+#print axioms SFT.Chemistry.SpectroscopyValidationVector.originalCountWitness
+#print axioms SFT.Chemistry.SpectroscopyValidationVector.originalUniqueWitness
+#print axioms SFT.Chemistry.SpectroscopyValidationVector.originalValueFreeWitness
+#print axioms SFT.Chemistry.SpectroscopyValidationVector.completeMembershipCount
+#print axioms SFT.Chemistry.SpectroscopyValidationVector.appendedRecordsRetainPrefix

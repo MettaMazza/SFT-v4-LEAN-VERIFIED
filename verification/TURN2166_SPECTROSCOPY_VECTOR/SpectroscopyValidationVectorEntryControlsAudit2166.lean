@@ -1,0 +1,15 @@
+import SFT.Chemistry.SpectroscopyValidationVectorEntryControls
+#print axioms SFT.Chemistry.SpectroscopyValidationVectorEntryControls.exclusions
+#print axioms SFT.Chemistry.SpectroscopyValidationVectorEntryControls.closureValue
+#print axioms SFT.Chemistry.SpectroscopyValidationVectorEntryControls.falseCandidate
+#print axioms SFT.Chemistry.SpectroscopyValidationVectorEntryControls.survivorIds
+#print axioms SFT.Chemistry.SpectroscopyValidationVectorEntryControls.record
+#print axioms SFT.Chemistry.SpectroscopyValidationVectorEntryControls.falsePremise
+#print axioms SFT.Chemistry.SpectroscopyValidationVectorEntryControls.tamperedSource
+#print axioms SFT.Chemistry.SpectroscopyValidationVectorEntryControls.tamperedArtifact
+#print axioms SFT.Chemistry.SpectroscopyValidationVectorEntryControls.boundary
+#print axioms SFT.Chemistry.SpectroscopyValidationVectorEntryControls.falsePremisePassed
+#print axioms SFT.Chemistry.SpectroscopyValidationVectorEntryControls.boundaryPassed
+#print axioms SFT.Chemistry.SpectroscopyValidationVectorEntryControls.controlRecords
+#print axioms SFT.Chemistry.SpectroscopyValidationVectorEntryControls.resultData
+#print axioms SFT.Chemistry.SpectroscopyValidationVectorEntryControls.runControls

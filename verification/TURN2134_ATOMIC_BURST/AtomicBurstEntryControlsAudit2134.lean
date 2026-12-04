@@ -1,0 +1,15 @@
+import SFT.AstronomyCosmology.AtomicBurstEntryControls
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryControls.exclusions
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryControls.closureValue
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryControls.falseCandidate
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryControls.survivorIds
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryControls.record
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryControls.falsePremise
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryControls.tamperedSource
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryControls.tamperedArtifact
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryControls.boundary
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryControls.falsePremisePassed
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryControls.boundaryPassed
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryControls.controlRecords
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryControls.resultData
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryControls.runControls

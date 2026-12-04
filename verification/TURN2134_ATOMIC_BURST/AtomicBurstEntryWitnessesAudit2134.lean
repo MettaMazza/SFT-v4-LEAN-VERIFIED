@@ -1,0 +1,7 @@
+import SFT.AstronomyCosmology.AtomicBurstEntryWitnesses
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryWitnesses.completionCheck
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryWitnesses.atomicCheck
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryWitnesses.witnesses
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryWitnesses.completionCheckPassed
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryWitnesses.atomicCheckPassed
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryWitnesses.allWitnessesPass

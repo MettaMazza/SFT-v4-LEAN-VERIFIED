@@ -1,0 +1,18 @@
+import SFT.AstronomyCosmology.AtomicBurstEntryEvidence
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryEvidence.candidateRecord
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryEvidence.completenessRecord
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryEvidence.registrationData
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryEvidence.registration
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryEvidence.generatedCandidateData
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryEvidence.censusData
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryEvidence.census
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryEvidence.decisionData
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryEvidence.decision
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryEvidence.decideCandidate
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryEvidence.closureData
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryEvidence.closure
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.AstronomyCosmology.AtomicBurstEntryEvidence.lookupDependsOnlyOnIdentifier

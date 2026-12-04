@@ -1,0 +1,3 @@
+import SFT.CrossBranchSynthesis.UnifiedConstantsAssemblyEntryWitnesses
+#print axioms SFT.CrossBranchSynthesis.UnifiedConstantsAssemblyEntryWitnesses.witnesses
+#print axioms SFT.CrossBranchSynthesis.UnifiedConstantsAssemblyEntryWitnesses.allWitnessesPass

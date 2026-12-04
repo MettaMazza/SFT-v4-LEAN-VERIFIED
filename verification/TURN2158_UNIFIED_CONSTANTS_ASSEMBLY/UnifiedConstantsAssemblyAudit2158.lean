@@ -1,0 +1,9 @@
+import SFT.CrossBranchSynthesis.UnifiedConstantsAssembly
+#print axioms SFT.CrossBranchSynthesis.UnifiedConstantsAssembly.rootCheck
+#print axioms SFT.CrossBranchSynthesis.UnifiedConstantsAssembly.traceCheck
+#print axioms SFT.CrossBranchSynthesis.UnifiedConstantsAssembly.record
+#print axioms SFT.CrossBranchSynthesis.UnifiedConstantsAssembly.originalRootWitness
+#print axioms SFT.CrossBranchSynthesis.UnifiedConstantsAssembly.originalTraceWitness
+#print axioms SFT.CrossBranchSynthesis.UnifiedConstantsAssembly.allSevenSectorsRooted
+#print axioms SFT.CrossBranchSynthesis.UnifiedConstantsAssembly.sharedCarrierIncidence
+#print axioms SFT.CrossBranchSynthesis.UnifiedConstantsAssembly.originalCompleteObjectChecks

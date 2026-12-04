@@ -19723,3 +19723,13 @@ import SFT.EngineeringTranslation.ConsciousnessPlaceboProtocolEntryGrammar
 import SFT.EngineeringTranslation.ConsciousnessPlaceboProtocolEntryControls
 
 import SFT.EngineeringTranslation.ConsciousnessPlaceboProtocolEntryEvidence
+
+import SFT.EngineeringTranslation.NoOmissionProtocolAssembly
+
+import SFT.EngineeringTranslation.NoOmissionProtocolAssemblyEntryWitnesses
+
+import SFT.EngineeringTranslation.NoOmissionProtocolAssemblyEntryGrammar
+
+import SFT.EngineeringTranslation.NoOmissionProtocolAssemblyEntryControls
+
+import SFT.EngineeringTranslation.NoOmissionProtocolAssemblyEntryEvidence

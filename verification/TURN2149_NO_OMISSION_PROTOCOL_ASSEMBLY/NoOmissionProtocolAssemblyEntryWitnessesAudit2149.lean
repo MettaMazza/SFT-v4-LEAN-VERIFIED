@@ -1,0 +1,3 @@
+import SFT.EngineeringTranslation.NoOmissionProtocolAssemblyEntryWitnesses
+#print axioms SFT.EngineeringTranslation.NoOmissionProtocolAssemblyEntryWitnesses.witnesses
+#print axioms SFT.EngineeringTranslation.NoOmissionProtocolAssemblyEntryWitnesses.allWitnessesPass

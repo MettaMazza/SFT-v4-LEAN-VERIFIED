@@ -1,0 +1,14 @@
+import SFT.CrossBranchSynthesis.CommonLockIdentity
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentity.substanceIdentityClaimed
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentity.partition
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentity.foldCheck
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentity.typesCheck
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentity.record
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentity.originalFoldWitness
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentity.originalTypesWitness
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentity.commonImages
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentity.completeCommonFibre
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentity.distinctSourceParts
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentity.exactPartition
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentity.retainedPartitionSum
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentity.noSubstanceCollapse

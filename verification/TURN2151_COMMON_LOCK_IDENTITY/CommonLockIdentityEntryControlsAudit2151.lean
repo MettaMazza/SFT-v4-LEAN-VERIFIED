@@ -1,0 +1,15 @@
+import SFT.CrossBranchSynthesis.CommonLockIdentityEntryControls
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentityEntryControls.exclusions
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentityEntryControls.closureValue
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentityEntryControls.falseCandidate
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentityEntryControls.survivorIds
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentityEntryControls.record
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentityEntryControls.falsePremise
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentityEntryControls.tamperedSource
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentityEntryControls.tamperedArtifact
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentityEntryControls.boundary
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentityEntryControls.falsePremisePassed
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentityEntryControls.boundaryPassed
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentityEntryControls.controlRecords
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentityEntryControls.resultData
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentityEntryControls.runControls

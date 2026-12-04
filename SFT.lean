@@ -19745,3 +19745,13 @@ import SFT.CrossBranchSynthesis.PrimeVacuumIdentityEntryGrammar
 import SFT.CrossBranchSynthesis.PrimeVacuumIdentityEntryControls
 
 import SFT.CrossBranchSynthesis.PrimeVacuumIdentityEntryEvidence
+
+import SFT.CrossBranchSynthesis.CommonLockIdentity
+
+import SFT.CrossBranchSynthesis.CommonLockIdentityEntryWitnesses
+
+import SFT.CrossBranchSynthesis.CommonLockIdentityEntryGrammar
+
+import SFT.CrossBranchSynthesis.CommonLockIdentityEntryControls
+
+import SFT.CrossBranchSynthesis.CommonLockIdentityEntryEvidence

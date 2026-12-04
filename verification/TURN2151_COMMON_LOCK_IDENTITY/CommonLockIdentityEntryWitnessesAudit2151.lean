@@ -1,0 +1,3 @@
+import SFT.CrossBranchSynthesis.CommonLockIdentityEntryWitnesses
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentityEntryWitnesses.witnesses
+#print axioms SFT.CrossBranchSynthesis.CommonLockIdentityEntryWitnesses.allWitnessesPass

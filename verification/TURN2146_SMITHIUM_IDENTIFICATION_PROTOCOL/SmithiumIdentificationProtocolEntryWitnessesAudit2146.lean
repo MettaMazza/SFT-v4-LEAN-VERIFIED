@@ -1,0 +1,3 @@
+import SFT.EngineeringTranslation.SmithiumIdentificationProtocolEntryWitnesses
+#print axioms SFT.EngineeringTranslation.SmithiumIdentificationProtocolEntryWitnesses.witnesses
+#print axioms SFT.EngineeringTranslation.SmithiumIdentificationProtocolEntryWitnesses.allWitnessesPass

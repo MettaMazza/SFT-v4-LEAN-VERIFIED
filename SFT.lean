@@ -19513,3 +19513,13 @@ import SFT.Medicine.PlaceboExpectationFibreEntryGrammar
 import SFT.Medicine.PlaceboExpectationFibreEntryControls
 
 import SFT.Medicine.PlaceboExpectationFibreEntryEvidence
+
+import SFT.Medicine.PlaceboAvailableState
+
+import SFT.Medicine.PlaceboAvailableStateEntryWitnesses
+
+import SFT.Medicine.PlaceboAvailableStateEntryGrammar
+
+import SFT.Medicine.PlaceboAvailableStateEntryControls
+
+import SFT.Medicine.PlaceboAvailableStateEntryEvidence

@@ -1,0 +1,7 @@
+import SFT.Medicine.PlaceboAvailableStateEntryWitnesses
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryWitnesses.preservedCheck
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryWitnesses.noCreationCheck
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryWitnesses.witnesses
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryWitnesses.preservedCheckPassed
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryWitnesses.noCreationCheckPassed
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryWitnesses.allWitnessesPass

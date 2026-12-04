@@ -125431,9 +125431,15 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-MED-PLACEBO-AVAILABLE-STATE-BOUNDARY-002-183d1cc98d5d834e.json",
       "statement": "Expectation may order reachable physiological routes but cannot add an absent state to the organismal transition graph.",
       "title": "Available-state placebo/nocebo boundary",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Medicine/PlaceboAvailableState.lean",
+        "SFT/Medicine/PlaceboAvailableStateEntryWitnesses.lean",
+        "SFT/Medicine/PlaceboAvailableStateEntryGrammar.lean",
+        "SFT/Medicine/PlaceboAvailableStateEntryControls.lean",
+        "SFT/Medicine/PlaceboAvailableStateEntryEvidence.lean"
+      ],
+      "artifact_runtime_parity": "PASS complete six-field available-state record, all256 alternatives, independent validator and3adverses;12 pinned artifacts.",
       "registration_sha256": "4c1c177282f1d8ae113f28ad70fdfa4762dbb7d66cb6da015b031c8cf72d6701",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -125473,6 +125479,16 @@
         "statement": "Placebo/nocebo orientation can bias descent toward benefit or harm only when that state and route already exist in the retained physiological graph. Reordering routes creates no node, cannot manufacture an unavailable cure and cannot produce an unbounded effect.",
         "status": "independently_replicated",
         "title": "Available-state placebo/nocebo boundary"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2129_PLACEBO_BOUNDARY_COMPLETION.json",
+      "source_translation": "Complete original available-state record and finite route-reversal containment proof.",
+      "verified_scope": "Exact three-state/two-route source record and both held expectation orders. For arbitrary finite route/state lists, reversal introduces no route and preserves every endpoint within the retained state set; original absent cure and no-state-creation flags. All six original record fields,256 alternatives, controls, closure and independent validator with3adverses.",
+      "component_verification": {
+        "audit": "verification/TURN2129_PLACEBO_BOUNDARY/placebobound2129_full_audit_report.json",
+        "empty_axiom_declarations": 113,
+        "entry_complete": true,
+        "original_independent_validation_passed": true
       }
     },
     {
@@ -208162,13 +208178,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-04T01:26:50.796023+00:00",
+  "updated_at": "2026-12-04T01:32:52.049798+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1342,
-    "fully_reconstructed_claims": 1439,
-    "axiom_free_exported_results": 81600,
-    "axiom_free_audited_definitions_and_theorems": 196105
+    "pending": 1341,
+    "fully_reconstructed_claims": 1440,
+    "axiom_free_exported_results": 81656,
+    "axiom_free_audited_definitions_and_theorems": 196218
   }
 }

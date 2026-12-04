@@ -1,0 +1,18 @@
+import SFT.Medicine.PlaceboAvailableStateEntryEvidence
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryEvidence.candidateRecord
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryEvidence.completenessRecord
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryEvidence.registrationData
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryEvidence.registration
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryEvidence.generatedCandidateData
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryEvidence.censusData
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryEvidence.census
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryEvidence.decisionData
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryEvidence.decision
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryEvidence.decideCandidate
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryEvidence.closureData
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryEvidence.closure
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Medicine.PlaceboAvailableStateEntryEvidence.lookupDependsOnlyOnIdentifier

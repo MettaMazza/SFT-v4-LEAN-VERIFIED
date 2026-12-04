@@ -1,0 +1,11 @@
+import SFT.SocialCollectiveSystems.ConsensusPolarizationLock
+#print axioms SFT.SocialCollectiveSystems.ConsensusPolarizationLock.partition
+#print axioms SFT.SocialCollectiveSystems.ConsensusPolarizationLock.labelsDistinct
+#print axioms SFT.SocialCollectiveSystems.ConsensusPolarizationLock.imageAloneIdentifiesPreimage
+#print axioms SFT.SocialCollectiveSystems.ConsensusPolarizationLock.record
+#print axioms SFT.SocialCollectiveSystems.ConsensusPolarizationLock.commonHalfImage
+#print axioms SFT.SocialCollectiveSystems.ConsensusPolarizationLock.distinctPreimages
+#print axioms SFT.SocialCollectiveSystems.ConsensusPolarizationLock.completePartition
+#print axioms SFT.SocialCollectiveSystems.ConsensusPolarizationLock.exactFibre
+#print axioms SFT.SocialCollectiveSystems.ConsensusPolarizationLock.imageCannotRecoverBoth
+#print axioms SFT.SocialCollectiveSystems.ConsensusPolarizationLock.originalFlags

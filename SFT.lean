@@ -19617,3 +19617,13 @@ import SFT.SocialCollectiveSystems.PreferentialFlowEntryGrammar
 import SFT.SocialCollectiveSystems.PreferentialFlowEntryControls
 
 import SFT.SocialCollectiveSystems.PreferentialFlowEntryEvidence
+
+import SFT.SocialCollectiveSystems.ConsensusPolarizationLock
+
+import SFT.SocialCollectiveSystems.ConsensusPolarizationLockEntryWitnesses
+
+import SFT.SocialCollectiveSystems.ConsensusPolarizationLockEntryGrammar
+
+import SFT.SocialCollectiveSystems.ConsensusPolarizationLockEntryControls
+
+import SFT.SocialCollectiveSystems.ConsensusPolarizationLockEntryEvidence

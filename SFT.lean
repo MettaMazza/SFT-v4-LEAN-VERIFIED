@@ -19415,3 +19415,19 @@ import SFT.Chemistry.SmithiumJointDetectionEntryGrammar
 import SFT.Chemistry.SmithiumJointDetectionEntryControls
 
 import SFT.Chemistry.SmithiumJointDetectionEntryEvidence
+
+import SFT.Chemistry.SmithiumFamilyObservation
+
+import SFT.Chemistry.SmithiumFamilyObservationEntryWitnesses
+
+import SFT.Chemistry.SmithiumFamilyObservationEntryGrammar
+
+import SFT.Chemistry.SmithiumFamilyObservationEntryControls
+
+import SFT.Chemistry.SmithiumFamilyObservationEntryEvidence
+
+import SFT.Chemistry.SmithiumSourceText
+
+import SFT.Chemistry.SmithiumSourceTarget
+
+import SFT.Chemistry.SmithiumFamilyValidation

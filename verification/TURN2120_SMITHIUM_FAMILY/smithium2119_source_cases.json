@@ -1,0 +1,1168 @@
+[
+  {
+    "name": "original",
+    "fixture": "synthetic guard-consistent registry, not original replay",
+    "registry": {
+      "schema": "sft-v3-smithium-source-derived-observations/1",
+      "target_id": "SMITHIUM-COMPLETE-OFFICIAL-STATUS-2026-07-28",
+      "source_id": "IUPAC-NIST-SMITHIUM-COMPLETE-RECORD-2026-07-28",
+      "support_documents": [
+        {
+          "authority": "IUPAC/IUPAP Joint Working Group",
+          "kind": "official-text-extraction",
+          "snapshot_hash": "sha256:219d6e1dc7c197e63c910a545a351f30876dda54acee125a4861bb92683c2e36",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_superheavy_discovery_2018.txt",
+          "source_url": "https://iupac.org/wp-content/uploads/2018/11/pac20180918_v20181112.pdf"
+        },
+        {
+          "authority": "IUPAC",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:352ea65b719697f0525123052b77d9b1a7f9470aca12e80aff64300ff679b65c",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_periodic_table.html",
+          "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/"
+        },
+        {
+          "authority": "NIST",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:572b39362756cd6ca7c2359632f2e9af2a8927c14bbc836c8b7c45b3b4ca6343",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/nist_atomic_spectroscopy.html",
+          "source_url": "https://www.nist.gov/pml/atomic-spectroscopy-compendium-basic-ideas-notation-data-and-formulas/atomic-spectroscopy"
+        }
+      ],
+      "ordered_feature_extractions": [
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "current-known-element-boundary-118",
+          "required_fragment": "The so far highest element, oganesson, has the atomic number Z = 118"
+        },
+        {
+          "document": "iupac_periodic_table.html",
+          "normalized_feature": "official-table-release-includes-element-118",
+          "required_fragment": "elements 113, 115, 117, and element 118"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "superheavy-production-by-heavy-ion-fusion",
+          "required_fragment": "All superheavy elements with proton number Z >= 104 were solely produced in heavy ion fusion reactions"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "identification-by-implantation-alpha-decay-or-spontaneous-fission",
+          "required_fragment": "were identified by decay chains starting with a signal from the implantation of an evaporation residue into a Si detector and subsequent signals from alpha-decays and/or SF"
+        },
+        {
+          "document": "nist_atomic_spectroscopy.html",
+          "normalized_feature": "electric-dipole-one-electron-orbital-rank-change-one",
+          "required_fragment": "One electron jumping, with Delta l = +/- 1, Delta n arbitrary"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "smithium-126-remains-standing-unobserved-beyond-current-boundary",
+          "required_fragment": "All 118 elements from Z = 1, hydrogen, to Z = 118, oganesson, are known"
+        }
+      ],
+      "preserved_result_classes": {
+        "absent": [
+          "No recognized element 126 occurs within the source-dated known boundary ending at 118."
+        ],
+        "adverse": [],
+        "favorable_correspondence": [
+          "The official production record corresponds to the sealed heavy-ion entrance grammar.",
+          "The official identification record corresponds to the sealed decay and joint-record classes.",
+          "The NIST E1 rule corresponds to the sealed g-to-f and g-to-h orbital classes."
+        ],
+        "unresolved": [
+          "No Smithium production route, cross-section, lifetime, branching ratio, line energy, wavelength or chemical separation result is measured in the registered record."
+        ]
+      }
+    },
+    "expected": {
+      "status": "ok",
+      "value": [
+        "current-known-element-boundary-118__official-table-release-includes-element-118__superheavy-production-by-heavy-ion-fusion__identification-by-implantation-alpha-decay-or-spontaneous-fission__electric-dipole-one-electron-orbital-rank-change-one__smithium-126-remains-standing-unobserved-beyond-current-boundary",
+        "sha256:0d7e71ce18305167d069a06357b5500db826ca181d48d01f5d04232aac1f7649",
+        [
+          {
+            "path": "evidence/external/chemistry/smithium_2026-07-28/iupac_superheavy_discovery_2018.txt",
+            "hash": "sha256:219d6e1dc7c197e63c910a545a351f30876dda54acee125a4861bb92683c2e36"
+          },
+          {
+            "path": "evidence/external/chemistry/smithium_2026-07-28/iupac_periodic_table.html",
+            "hash": "sha256:352ea65b719697f0525123052b77d9b1a7f9470aca12e80aff64300ff679b65c"
+          },
+          {
+            "path": "evidence/external/chemistry/smithium_2026-07-28/nist_atomic_spectroscopy.html",
+            "hash": "sha256:572b39362756cd6ca7c2359632f2e9af2a8927c14bbc836c8b7c45b3b4ca6343"
+          }
+        ],
+        {
+          "absent": [
+            "No recognized element 126 occurs within the source-dated known boundary ending at 118."
+          ],
+          "adverse": [],
+          "favorable_correspondence": [
+            "The official production record corresponds to the sealed heavy-ion entrance grammar.",
+            "The official identification record corresponds to the sealed decay and joint-record classes.",
+            "The NIST E1 rule corresponds to the sealed g-to-f and g-to-h orbital classes."
+          ],
+          "unresolved": [
+            "No Smithium production route, cross-section, lifetime, branching ratio, line energy, wavelength or chemical separation result is measured in the registered record."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "schema",
+    "fixture": "synthetic guard-consistent registry, not original replay",
+    "registry": {
+      "schema": "changed",
+      "target_id": "SMITHIUM-COMPLETE-OFFICIAL-STATUS-2026-07-28",
+      "source_id": "IUPAC-NIST-SMITHIUM-COMPLETE-RECORD-2026-07-28",
+      "support_documents": [
+        {
+          "authority": "IUPAC/IUPAP Joint Working Group",
+          "kind": "official-text-extraction",
+          "snapshot_hash": "sha256:219d6e1dc7c197e63c910a545a351f30876dda54acee125a4861bb92683c2e36",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_superheavy_discovery_2018.txt",
+          "source_url": "https://iupac.org/wp-content/uploads/2018/11/pac20180918_v20181112.pdf"
+        },
+        {
+          "authority": "IUPAC",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:352ea65b719697f0525123052b77d9b1a7f9470aca12e80aff64300ff679b65c",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_periodic_table.html",
+          "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/"
+        },
+        {
+          "authority": "NIST",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:572b39362756cd6ca7c2359632f2e9af2a8927c14bbc836c8b7c45b3b4ca6343",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/nist_atomic_spectroscopy.html",
+          "source_url": "https://www.nist.gov/pml/atomic-spectroscopy-compendium-basic-ideas-notation-data-and-formulas/atomic-spectroscopy"
+        }
+      ],
+      "ordered_feature_extractions": [
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "current-known-element-boundary-118",
+          "required_fragment": "The so far highest element, oganesson, has the atomic number Z = 118"
+        },
+        {
+          "document": "iupac_periodic_table.html",
+          "normalized_feature": "official-table-release-includes-element-118",
+          "required_fragment": "elements 113, 115, 117, and element 118"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "superheavy-production-by-heavy-ion-fusion",
+          "required_fragment": "All superheavy elements with proton number Z >= 104 were solely produced in heavy ion fusion reactions"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "identification-by-implantation-alpha-decay-or-spontaneous-fission",
+          "required_fragment": "were identified by decay chains starting with a signal from the implantation of an evaporation residue into a Si detector and subsequent signals from alpha-decays and/or SF"
+        },
+        {
+          "document": "nist_atomic_spectroscopy.html",
+          "normalized_feature": "electric-dipole-one-electron-orbital-rank-change-one",
+          "required_fragment": "One electron jumping, with Delta l = +/- 1, Delta n arbitrary"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "smithium-126-remains-standing-unobserved-beyond-current-boundary",
+          "required_fragment": "All 118 elements from Z = 1, hydrogen, to Z = 118, oganesson, are known"
+        }
+      ],
+      "preserved_result_classes": {
+        "absent": [
+          "No recognized element 126 occurs within the source-dated known boundary ending at 118."
+        ],
+        "adverse": [],
+        "favorable_correspondence": [
+          "The official production record corresponds to the sealed heavy-ion entrance grammar.",
+          "The official identification record corresponds to the sealed decay and joint-record classes.",
+          "The NIST E1 rule corresponds to the sealed g-to-f and g-to-h orbital classes."
+        ],
+        "unresolved": [
+          "No Smithium production route, cross-section, lifetime, branching ratio, line energy, wavelength or chemical separation result is measured in the registered record."
+        ]
+      }
+    },
+    "expected": {
+      "status": "error",
+      "exception": "ValueError",
+      "message": "Smithium observation registry schema differs"
+    }
+  },
+  {
+    "name": "target",
+    "fixture": "synthetic guard-consistent registry, not original replay",
+    "registry": {
+      "schema": "sft-v3-smithium-source-derived-observations/1",
+      "target_id": "changed",
+      "source_id": "IUPAC-NIST-SMITHIUM-COMPLETE-RECORD-2026-07-28",
+      "support_documents": [
+        {
+          "authority": "IUPAC/IUPAP Joint Working Group",
+          "kind": "official-text-extraction",
+          "snapshot_hash": "sha256:219d6e1dc7c197e63c910a545a351f30876dda54acee125a4861bb92683c2e36",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_superheavy_discovery_2018.txt",
+          "source_url": "https://iupac.org/wp-content/uploads/2018/11/pac20180918_v20181112.pdf"
+        },
+        {
+          "authority": "IUPAC",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:352ea65b719697f0525123052b77d9b1a7f9470aca12e80aff64300ff679b65c",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_periodic_table.html",
+          "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/"
+        },
+        {
+          "authority": "NIST",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:572b39362756cd6ca7c2359632f2e9af2a8927c14bbc836c8b7c45b3b4ca6343",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/nist_atomic_spectroscopy.html",
+          "source_url": "https://www.nist.gov/pml/atomic-spectroscopy-compendium-basic-ideas-notation-data-and-formulas/atomic-spectroscopy"
+        }
+      ],
+      "ordered_feature_extractions": [
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "current-known-element-boundary-118",
+          "required_fragment": "The so far highest element, oganesson, has the atomic number Z = 118"
+        },
+        {
+          "document": "iupac_periodic_table.html",
+          "normalized_feature": "official-table-release-includes-element-118",
+          "required_fragment": "elements 113, 115, 117, and element 118"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "superheavy-production-by-heavy-ion-fusion",
+          "required_fragment": "All superheavy elements with proton number Z >= 104 were solely produced in heavy ion fusion reactions"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "identification-by-implantation-alpha-decay-or-spontaneous-fission",
+          "required_fragment": "were identified by decay chains starting with a signal from the implantation of an evaporation residue into a Si detector and subsequent signals from alpha-decays and/or SF"
+        },
+        {
+          "document": "nist_atomic_spectroscopy.html",
+          "normalized_feature": "electric-dipole-one-electron-orbital-rank-change-one",
+          "required_fragment": "One electron jumping, with Delta l = +/- 1, Delta n arbitrary"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "smithium-126-remains-standing-unobserved-beyond-current-boundary",
+          "required_fragment": "All 118 elements from Z = 1, hydrogen, to Z = 118, oganesson, are known"
+        }
+      ],
+      "preserved_result_classes": {
+        "absent": [
+          "No recognized element 126 occurs within the source-dated known boundary ending at 118."
+        ],
+        "adverse": [],
+        "favorable_correspondence": [
+          "The official production record corresponds to the sealed heavy-ion entrance grammar.",
+          "The official identification record corresponds to the sealed decay and joint-record classes.",
+          "The NIST E1 rule corresponds to the sealed g-to-f and g-to-h orbital classes."
+        ],
+        "unresolved": [
+          "No Smithium production route, cross-section, lifetime, branching ratio, line energy, wavelength or chemical separation result is measured in the registered record."
+        ]
+      }
+    },
+    "expected": {
+      "status": "error",
+      "exception": "ValueError",
+      "message": "Smithium target identity differs"
+    }
+  },
+  {
+    "name": "document_count",
+    "fixture": "synthetic guard-consistent registry, not original replay",
+    "registry": {
+      "schema": "sft-v3-smithium-source-derived-observations/1",
+      "target_id": "SMITHIUM-COMPLETE-OFFICIAL-STATUS-2026-07-28",
+      "source_id": "IUPAC-NIST-SMITHIUM-COMPLETE-RECORD-2026-07-28",
+      "support_documents": [
+        {
+          "authority": "IUPAC/IUPAP Joint Working Group",
+          "kind": "official-text-extraction",
+          "snapshot_hash": "sha256:219d6e1dc7c197e63c910a545a351f30876dda54acee125a4861bb92683c2e36",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_superheavy_discovery_2018.txt",
+          "source_url": "https://iupac.org/wp-content/uploads/2018/11/pac20180918_v20181112.pdf"
+        },
+        {
+          "authority": "IUPAC",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:352ea65b719697f0525123052b77d9b1a7f9470aca12e80aff64300ff679b65c",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_periodic_table.html",
+          "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/"
+        }
+      ],
+      "ordered_feature_extractions": [
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "current-known-element-boundary-118",
+          "required_fragment": "The so far highest element, oganesson, has the atomic number Z = 118"
+        },
+        {
+          "document": "iupac_periodic_table.html",
+          "normalized_feature": "official-table-release-includes-element-118",
+          "required_fragment": "elements 113, 115, 117, and element 118"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "superheavy-production-by-heavy-ion-fusion",
+          "required_fragment": "All superheavy elements with proton number Z >= 104 were solely produced in heavy ion fusion reactions"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "identification-by-implantation-alpha-decay-or-spontaneous-fission",
+          "required_fragment": "were identified by decay chains starting with a signal from the implantation of an evaporation residue into a Si detector and subsequent signals from alpha-decays and/or SF"
+        },
+        {
+          "document": "nist_atomic_spectroscopy.html",
+          "normalized_feature": "electric-dipole-one-electron-orbital-rank-change-one",
+          "required_fragment": "One electron jumping, with Delta l = +/- 1, Delta n arbitrary"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "smithium-126-remains-standing-unobserved-beyond-current-boundary",
+          "required_fragment": "All 118 elements from Z = 1, hydrogen, to Z = 118, oganesson, are known"
+        }
+      ],
+      "preserved_result_classes": {
+        "absent": [
+          "No recognized element 126 occurs within the source-dated known boundary ending at 118."
+        ],
+        "adverse": [],
+        "favorable_correspondence": [
+          "The official production record corresponds to the sealed heavy-ion entrance grammar.",
+          "The official identification record corresponds to the sealed decay and joint-record classes.",
+          "The NIST E1 rule corresponds to the sealed g-to-f and g-to-h orbital classes."
+        ],
+        "unresolved": [
+          "No Smithium production route, cross-section, lifetime, branching ratio, line energy, wavelength or chemical separation result is measured in the registered record."
+        ]
+      }
+    },
+    "expected": {
+      "status": "error",
+      "exception": "ValueError",
+      "message": "Smithium source family is incomplete"
+    }
+  },
+  {
+    "name": "document_type",
+    "fixture": "synthetic guard-consistent registry, not original replay",
+    "registry": {
+      "schema": "sft-v3-smithium-source-derived-observations/1",
+      "target_id": "SMITHIUM-COMPLETE-OFFICIAL-STATUS-2026-07-28",
+      "source_id": "IUPAC-NIST-SMITHIUM-COMPLETE-RECORD-2026-07-28",
+      "support_documents": [
+        "changed",
+        {
+          "authority": "IUPAC",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:352ea65b719697f0525123052b77d9b1a7f9470aca12e80aff64300ff679b65c",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_periodic_table.html",
+          "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/"
+        },
+        {
+          "authority": "NIST",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:572b39362756cd6ca7c2359632f2e9af2a8927c14bbc836c8b7c45b3b4ca6343",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/nist_atomic_spectroscopy.html",
+          "source_url": "https://www.nist.gov/pml/atomic-spectroscopy-compendium-basic-ideas-notation-data-and-formulas/atomic-spectroscopy"
+        }
+      ],
+      "ordered_feature_extractions": [
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "current-known-element-boundary-118",
+          "required_fragment": "The so far highest element, oganesson, has the atomic number Z = 118"
+        },
+        {
+          "document": "iupac_periodic_table.html",
+          "normalized_feature": "official-table-release-includes-element-118",
+          "required_fragment": "elements 113, 115, 117, and element 118"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "superheavy-production-by-heavy-ion-fusion",
+          "required_fragment": "All superheavy elements with proton number Z >= 104 were solely produced in heavy ion fusion reactions"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "identification-by-implantation-alpha-decay-or-spontaneous-fission",
+          "required_fragment": "were identified by decay chains starting with a signal from the implantation of an evaporation residue into a Si detector and subsequent signals from alpha-decays and/or SF"
+        },
+        {
+          "document": "nist_atomic_spectroscopy.html",
+          "normalized_feature": "electric-dipole-one-electron-orbital-rank-change-one",
+          "required_fragment": "One electron jumping, with Delta l = +/- 1, Delta n arbitrary"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "smithium-126-remains-standing-unobserved-beyond-current-boundary",
+          "required_fragment": "All 118 elements from Z = 1, hydrogen, to Z = 118, oganesson, are known"
+        }
+      ],
+      "preserved_result_classes": {
+        "absent": [
+          "No recognized element 126 occurs within the source-dated known boundary ending at 118."
+        ],
+        "adverse": [],
+        "favorable_correspondence": [
+          "The official production record corresponds to the sealed heavy-ion entrance grammar.",
+          "The official identification record corresponds to the sealed decay and joint-record classes.",
+          "The NIST E1 rule corresponds to the sealed g-to-f and g-to-h orbital classes."
+        ],
+        "unresolved": [
+          "No Smithium production route, cross-section, lifetime, branching ratio, line energy, wavelength or chemical separation result is measured in the registered record."
+        ]
+      }
+    },
+    "expected": {
+      "status": "error",
+      "exception": "ValueError",
+      "message": "Smithium source document row is invalid"
+    }
+  },
+  {
+    "name": "source_hash",
+    "fixture": "synthetic guard-consistent registry, not original replay",
+    "registry": {
+      "schema": "sft-v3-smithium-source-derived-observations/1",
+      "target_id": "SMITHIUM-COMPLETE-OFFICIAL-STATUS-2026-07-28",
+      "source_id": "IUPAC-NIST-SMITHIUM-COMPLETE-RECORD-2026-07-28",
+      "support_documents": [
+        {
+          "authority": "IUPAC/IUPAP Joint Working Group",
+          "kind": "official-text-extraction",
+          "snapshot_hash": "changed",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_superheavy_discovery_2018.txt",
+          "source_url": "https://iupac.org/wp-content/uploads/2018/11/pac20180918_v20181112.pdf"
+        },
+        {
+          "authority": "IUPAC",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:352ea65b719697f0525123052b77d9b1a7f9470aca12e80aff64300ff679b65c",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_periodic_table.html",
+          "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/"
+        },
+        {
+          "authority": "NIST",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:572b39362756cd6ca7c2359632f2e9af2a8927c14bbc836c8b7c45b3b4ca6343",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/nist_atomic_spectroscopy.html",
+          "source_url": "https://www.nist.gov/pml/atomic-spectroscopy-compendium-basic-ideas-notation-data-and-formulas/atomic-spectroscopy"
+        }
+      ],
+      "ordered_feature_extractions": [
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "current-known-element-boundary-118",
+          "required_fragment": "The so far highest element, oganesson, has the atomic number Z = 118"
+        },
+        {
+          "document": "iupac_periodic_table.html",
+          "normalized_feature": "official-table-release-includes-element-118",
+          "required_fragment": "elements 113, 115, 117, and element 118"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "superheavy-production-by-heavy-ion-fusion",
+          "required_fragment": "All superheavy elements with proton number Z >= 104 were solely produced in heavy ion fusion reactions"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "identification-by-implantation-alpha-decay-or-spontaneous-fission",
+          "required_fragment": "were identified by decay chains starting with a signal from the implantation of an evaporation residue into a Si detector and subsequent signals from alpha-decays and/or SF"
+        },
+        {
+          "document": "nist_atomic_spectroscopy.html",
+          "normalized_feature": "electric-dipole-one-electron-orbital-rank-change-one",
+          "required_fragment": "One electron jumping, with Delta l = +/- 1, Delta n arbitrary"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "smithium-126-remains-standing-unobserved-beyond-current-boundary",
+          "required_fragment": "All 118 elements from Z = 1, hydrogen, to Z = 118, oganesson, are known"
+        }
+      ],
+      "preserved_result_classes": {
+        "absent": [
+          "No recognized element 126 occurs within the source-dated known boundary ending at 118."
+        ],
+        "adverse": [],
+        "favorable_correspondence": [
+          "The official production record corresponds to the sealed heavy-ion entrance grammar.",
+          "The official identification record corresponds to the sealed decay and joint-record classes.",
+          "The NIST E1 rule corresponds to the sealed g-to-f and g-to-h orbital classes."
+        ],
+        "unresolved": [
+          "No Smithium production route, cross-section, lifetime, branching ratio, line energy, wavelength or chemical separation result is measured in the registered record."
+        ]
+      }
+    },
+    "expected": {
+      "status": "error",
+      "exception": "ValueError",
+      "message": "Smithium official source bytes differ from registration"
+    }
+  },
+  {
+    "name": "feature_count",
+    "fixture": "synthetic guard-consistent registry, not original replay",
+    "registry": {
+      "schema": "sft-v3-smithium-source-derived-observations/1",
+      "target_id": "SMITHIUM-COMPLETE-OFFICIAL-STATUS-2026-07-28",
+      "source_id": "IUPAC-NIST-SMITHIUM-COMPLETE-RECORD-2026-07-28",
+      "support_documents": [
+        {
+          "authority": "IUPAC/IUPAP Joint Working Group",
+          "kind": "official-text-extraction",
+          "snapshot_hash": "sha256:219d6e1dc7c197e63c910a545a351f30876dda54acee125a4861bb92683c2e36",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_superheavy_discovery_2018.txt",
+          "source_url": "https://iupac.org/wp-content/uploads/2018/11/pac20180918_v20181112.pdf"
+        },
+        {
+          "authority": "IUPAC",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:352ea65b719697f0525123052b77d9b1a7f9470aca12e80aff64300ff679b65c",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_periodic_table.html",
+          "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/"
+        },
+        {
+          "authority": "NIST",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:572b39362756cd6ca7c2359632f2e9af2a8927c14bbc836c8b7c45b3b4ca6343",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/nist_atomic_spectroscopy.html",
+          "source_url": "https://www.nist.gov/pml/atomic-spectroscopy-compendium-basic-ideas-notation-data-and-formulas/atomic-spectroscopy"
+        }
+      ],
+      "ordered_feature_extractions": [
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "current-known-element-boundary-118",
+          "required_fragment": "The so far highest element, oganesson, has the atomic number Z = 118"
+        },
+        {
+          "document": "iupac_periodic_table.html",
+          "normalized_feature": "official-table-release-includes-element-118",
+          "required_fragment": "elements 113, 115, 117, and element 118"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "superheavy-production-by-heavy-ion-fusion",
+          "required_fragment": "All superheavy elements with proton number Z >= 104 were solely produced in heavy ion fusion reactions"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "identification-by-implantation-alpha-decay-or-spontaneous-fission",
+          "required_fragment": "were identified by decay chains starting with a signal from the implantation of an evaporation residue into a Si detector and subsequent signals from alpha-decays and/or SF"
+        },
+        {
+          "document": "nist_atomic_spectroscopy.html",
+          "normalized_feature": "electric-dipole-one-electron-orbital-rank-change-one",
+          "required_fragment": "One electron jumping, with Delta l = +/- 1, Delta n arbitrary"
+        }
+      ],
+      "preserved_result_classes": {
+        "absent": [
+          "No recognized element 126 occurs within the source-dated known boundary ending at 118."
+        ],
+        "adverse": [],
+        "favorable_correspondence": [
+          "The official production record corresponds to the sealed heavy-ion entrance grammar.",
+          "The official identification record corresponds to the sealed decay and joint-record classes.",
+          "The NIST E1 rule corresponds to the sealed g-to-f and g-to-h orbital classes."
+        ],
+        "unresolved": [
+          "No Smithium production route, cross-section, lifetime, branching ratio, line energy, wavelength or chemical separation result is measured in the registered record."
+        ]
+      }
+    },
+    "expected": {
+      "status": "error",
+      "exception": "ValueError",
+      "message": "Smithium feature extraction is incomplete"
+    }
+  },
+  {
+    "name": "feature_keys",
+    "fixture": "synthetic guard-consistent registry, not original replay",
+    "registry": {
+      "schema": "sft-v3-smithium-source-derived-observations/1",
+      "target_id": "SMITHIUM-COMPLETE-OFFICIAL-STATUS-2026-07-28",
+      "source_id": "IUPAC-NIST-SMITHIUM-COMPLETE-RECORD-2026-07-28",
+      "support_documents": [
+        {
+          "authority": "IUPAC/IUPAP Joint Working Group",
+          "kind": "official-text-extraction",
+          "snapshot_hash": "sha256:219d6e1dc7c197e63c910a545a351f30876dda54acee125a4861bb92683c2e36",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_superheavy_discovery_2018.txt",
+          "source_url": "https://iupac.org/wp-content/uploads/2018/11/pac20180918_v20181112.pdf"
+        },
+        {
+          "authority": "IUPAC",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:352ea65b719697f0525123052b77d9b1a7f9470aca12e80aff64300ff679b65c",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_periodic_table.html",
+          "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/"
+        },
+        {
+          "authority": "NIST",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:572b39362756cd6ca7c2359632f2e9af2a8927c14bbc836c8b7c45b3b4ca6343",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/nist_atomic_spectroscopy.html",
+          "source_url": "https://www.nist.gov/pml/atomic-spectroscopy-compendium-basic-ideas-notation-data-and-formulas/atomic-spectroscopy"
+        }
+      ],
+      "ordered_feature_extractions": [
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "current-known-element-boundary-118",
+          "required_fragment": "The so far highest element, oganesson, has the atomic number Z = 118",
+          "extra": "changed"
+        },
+        {
+          "document": "iupac_periodic_table.html",
+          "normalized_feature": "official-table-release-includes-element-118",
+          "required_fragment": "elements 113, 115, 117, and element 118"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "superheavy-production-by-heavy-ion-fusion",
+          "required_fragment": "All superheavy elements with proton number Z >= 104 were solely produced in heavy ion fusion reactions"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "identification-by-implantation-alpha-decay-or-spontaneous-fission",
+          "required_fragment": "were identified by decay chains starting with a signal from the implantation of an evaporation residue into a Si detector and subsequent signals from alpha-decays and/or SF"
+        },
+        {
+          "document": "nist_atomic_spectroscopy.html",
+          "normalized_feature": "electric-dipole-one-electron-orbital-rank-change-one",
+          "required_fragment": "One electron jumping, with Delta l = +/- 1, Delta n arbitrary"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "smithium-126-remains-standing-unobserved-beyond-current-boundary",
+          "required_fragment": "All 118 elements from Z = 1, hydrogen, to Z = 118, oganesson, are known"
+        }
+      ],
+      "preserved_result_classes": {
+        "absent": [
+          "No recognized element 126 occurs within the source-dated known boundary ending at 118."
+        ],
+        "adverse": [],
+        "favorable_correspondence": [
+          "The official production record corresponds to the sealed heavy-ion entrance grammar.",
+          "The official identification record corresponds to the sealed decay and joint-record classes.",
+          "The NIST E1 rule corresponds to the sealed g-to-f and g-to-h orbital classes."
+        ],
+        "unresolved": [
+          "No Smithium production route, cross-section, lifetime, branching ratio, line energy, wavelength or chemical separation result is measured in the registered record."
+        ]
+      }
+    },
+    "expected": {
+      "status": "error",
+      "exception": "ValueError",
+      "message": "Smithium feature row is invalid"
+    }
+  },
+  {
+    "name": "unknown_document",
+    "fixture": "synthetic guard-consistent registry, not original replay",
+    "registry": {
+      "schema": "sft-v3-smithium-source-derived-observations/1",
+      "target_id": "SMITHIUM-COMPLETE-OFFICIAL-STATUS-2026-07-28",
+      "source_id": "IUPAC-NIST-SMITHIUM-COMPLETE-RECORD-2026-07-28",
+      "support_documents": [
+        {
+          "authority": "IUPAC/IUPAP Joint Working Group",
+          "kind": "official-text-extraction",
+          "snapshot_hash": "sha256:219d6e1dc7c197e63c910a545a351f30876dda54acee125a4861bb92683c2e36",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_superheavy_discovery_2018.txt",
+          "source_url": "https://iupac.org/wp-content/uploads/2018/11/pac20180918_v20181112.pdf"
+        },
+        {
+          "authority": "IUPAC",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:352ea65b719697f0525123052b77d9b1a7f9470aca12e80aff64300ff679b65c",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_periodic_table.html",
+          "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/"
+        },
+        {
+          "authority": "NIST",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:572b39362756cd6ca7c2359632f2e9af2a8927c14bbc836c8b7c45b3b4ca6343",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/nist_atomic_spectroscopy.html",
+          "source_url": "https://www.nist.gov/pml/atomic-spectroscopy-compendium-basic-ideas-notation-data-and-formulas/atomic-spectroscopy"
+        }
+      ],
+      "ordered_feature_extractions": [
+        {
+          "document": "changed",
+          "normalized_feature": "current-known-element-boundary-118",
+          "required_fragment": "The so far highest element, oganesson, has the atomic number Z = 118"
+        },
+        {
+          "document": "iupac_periodic_table.html",
+          "normalized_feature": "official-table-release-includes-element-118",
+          "required_fragment": "elements 113, 115, 117, and element 118"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "superheavy-production-by-heavy-ion-fusion",
+          "required_fragment": "All superheavy elements with proton number Z >= 104 were solely produced in heavy ion fusion reactions"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "identification-by-implantation-alpha-decay-or-spontaneous-fission",
+          "required_fragment": "were identified by decay chains starting with a signal from the implantation of an evaporation residue into a Si detector and subsequent signals from alpha-decays and/or SF"
+        },
+        {
+          "document": "nist_atomic_spectroscopy.html",
+          "normalized_feature": "electric-dipole-one-electron-orbital-rank-change-one",
+          "required_fragment": "One electron jumping, with Delta l = +/- 1, Delta n arbitrary"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "smithium-126-remains-standing-unobserved-beyond-current-boundary",
+          "required_fragment": "All 118 elements from Z = 1, hydrogen, to Z = 118, oganesson, are known"
+        }
+      ],
+      "preserved_result_classes": {
+        "absent": [
+          "No recognized element 126 occurs within the source-dated known boundary ending at 118."
+        ],
+        "adverse": [],
+        "favorable_correspondence": [
+          "The official production record corresponds to the sealed heavy-ion entrance grammar.",
+          "The official identification record corresponds to the sealed decay and joint-record classes.",
+          "The NIST E1 rule corresponds to the sealed g-to-f and g-to-h orbital classes."
+        ],
+        "unresolved": [
+          "No Smithium production route, cross-section, lifetime, branching ratio, line energy, wavelength or chemical separation result is measured in the registered record."
+        ]
+      }
+    },
+    "expected": {
+      "status": "error",
+      "exception": "ValueError",
+      "message": "Smithium feature names an unregistered source"
+    }
+  },
+  {
+    "name": "fragment",
+    "fixture": "synthetic guard-consistent registry, not original replay",
+    "registry": {
+      "schema": "sft-v3-smithium-source-derived-observations/1",
+      "target_id": "SMITHIUM-COMPLETE-OFFICIAL-STATUS-2026-07-28",
+      "source_id": "IUPAC-NIST-SMITHIUM-COMPLETE-RECORD-2026-07-28",
+      "support_documents": [
+        {
+          "authority": "IUPAC/IUPAP Joint Working Group",
+          "kind": "official-text-extraction",
+          "snapshot_hash": "sha256:219d6e1dc7c197e63c910a545a351f30876dda54acee125a4861bb92683c2e36",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_superheavy_discovery_2018.txt",
+          "source_url": "https://iupac.org/wp-content/uploads/2018/11/pac20180918_v20181112.pdf"
+        },
+        {
+          "authority": "IUPAC",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:352ea65b719697f0525123052b77d9b1a7f9470aca12e80aff64300ff679b65c",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_periodic_table.html",
+          "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/"
+        },
+        {
+          "authority": "NIST",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:572b39362756cd6ca7c2359632f2e9af2a8927c14bbc836c8b7c45b3b4ca6343",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/nist_atomic_spectroscopy.html",
+          "source_url": "https://www.nist.gov/pml/atomic-spectroscopy-compendium-basic-ideas-notation-data-and-formulas/atomic-spectroscopy"
+        }
+      ],
+      "ordered_feature_extractions": [
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "current-known-element-boundary-118",
+          "required_fragment": "This exact fragment is deliberately absent 2119."
+        },
+        {
+          "document": "iupac_periodic_table.html",
+          "normalized_feature": "official-table-release-includes-element-118",
+          "required_fragment": "elements 113, 115, 117, and element 118"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "superheavy-production-by-heavy-ion-fusion",
+          "required_fragment": "All superheavy elements with proton number Z >= 104 were solely produced in heavy ion fusion reactions"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "identification-by-implantation-alpha-decay-or-spontaneous-fission",
+          "required_fragment": "were identified by decay chains starting with a signal from the implantation of an evaporation residue into a Si detector and subsequent signals from alpha-decays and/or SF"
+        },
+        {
+          "document": "nist_atomic_spectroscopy.html",
+          "normalized_feature": "electric-dipole-one-electron-orbital-rank-change-one",
+          "required_fragment": "One electron jumping, with Delta l = +/- 1, Delta n arbitrary"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "smithium-126-remains-standing-unobserved-beyond-current-boundary",
+          "required_fragment": "All 118 elements from Z = 1, hydrogen, to Z = 118, oganesson, are known"
+        }
+      ],
+      "preserved_result_classes": {
+        "absent": [
+          "No recognized element 126 occurs within the source-dated known boundary ending at 118."
+        ],
+        "adverse": [],
+        "favorable_correspondence": [
+          "The official production record corresponds to the sealed heavy-ion entrance grammar.",
+          "The official identification record corresponds to the sealed decay and joint-record classes.",
+          "The NIST E1 rule corresponds to the sealed g-to-f and g-to-h orbital classes."
+        ],
+        "unresolved": [
+          "No Smithium production route, cross-section, lifetime, branching ratio, line energy, wavelength or chemical separation result is measured in the registered record."
+        ]
+      }
+    },
+    "expected": {
+      "status": "error",
+      "exception": "ValueError",
+      "message": "Smithium source does not reproduce registered fragment: iupac_superheavy_discovery_2018.txt"
+    }
+  },
+  {
+    "name": "status_keys",
+    "fixture": "synthetic guard-consistent registry, not original replay",
+    "registry": {
+      "schema": "sft-v3-smithium-source-derived-observations/1",
+      "target_id": "SMITHIUM-COMPLETE-OFFICIAL-STATUS-2026-07-28",
+      "source_id": "IUPAC-NIST-SMITHIUM-COMPLETE-RECORD-2026-07-28",
+      "support_documents": [
+        {
+          "authority": "IUPAC/IUPAP Joint Working Group",
+          "kind": "official-text-extraction",
+          "snapshot_hash": "sha256:219d6e1dc7c197e63c910a545a351f30876dda54acee125a4861bb92683c2e36",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_superheavy_discovery_2018.txt",
+          "source_url": "https://iupac.org/wp-content/uploads/2018/11/pac20180918_v20181112.pdf"
+        },
+        {
+          "authority": "IUPAC",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:352ea65b719697f0525123052b77d9b1a7f9470aca12e80aff64300ff679b65c",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_periodic_table.html",
+          "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/"
+        },
+        {
+          "authority": "NIST",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:572b39362756cd6ca7c2359632f2e9af2a8927c14bbc836c8b7c45b3b4ca6343",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/nist_atomic_spectroscopy.html",
+          "source_url": "https://www.nist.gov/pml/atomic-spectroscopy-compendium-basic-ideas-notation-data-and-formulas/atomic-spectroscopy"
+        }
+      ],
+      "ordered_feature_extractions": [
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "current-known-element-boundary-118",
+          "required_fragment": "The so far highest element, oganesson, has the atomic number Z = 118"
+        },
+        {
+          "document": "iupac_periodic_table.html",
+          "normalized_feature": "official-table-release-includes-element-118",
+          "required_fragment": "elements 113, 115, 117, and element 118"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "superheavy-production-by-heavy-ion-fusion",
+          "required_fragment": "All superheavy elements with proton number Z >= 104 were solely produced in heavy ion fusion reactions"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "identification-by-implantation-alpha-decay-or-spontaneous-fission",
+          "required_fragment": "were identified by decay chains starting with a signal from the implantation of an evaporation residue into a Si detector and subsequent signals from alpha-decays and/or SF"
+        },
+        {
+          "document": "nist_atomic_spectroscopy.html",
+          "normalized_feature": "electric-dipole-one-electron-orbital-rank-change-one",
+          "required_fragment": "One electron jumping, with Delta l = +/- 1, Delta n arbitrary"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "smithium-126-remains-standing-unobserved-beyond-current-boundary",
+          "required_fragment": "All 118 elements from Z = 1, hydrogen, to Z = 118, oganesson, are known"
+        }
+      ],
+      "preserved_result_classes": {
+        "absent": [
+          "No recognized element 126 occurs within the source-dated known boundary ending at 118."
+        ],
+        "favorable_correspondence": [
+          "The official production record corresponds to the sealed heavy-ion entrance grammar.",
+          "The official identification record corresponds to the sealed decay and joint-record classes.",
+          "The NIST E1 rule corresponds to the sealed g-to-f and g-to-h orbital classes."
+        ],
+        "unresolved": [
+          "No Smithium production route, cross-section, lifetime, branching ratio, line energy, wavelength or chemical separation result is measured in the registered record."
+        ]
+      }
+    },
+    "expected": {
+      "status": "error",
+      "exception": "ValueError",
+      "message": "Smithium result-class ledger is incomplete"
+    }
+  },
+  {
+    "name": "status_absent",
+    "fixture": "synthetic guard-consistent registry, not original replay",
+    "registry": {
+      "schema": "sft-v3-smithium-source-derived-observations/1",
+      "target_id": "SMITHIUM-COMPLETE-OFFICIAL-STATUS-2026-07-28",
+      "source_id": "IUPAC-NIST-SMITHIUM-COMPLETE-RECORD-2026-07-28",
+      "support_documents": [
+        {
+          "authority": "IUPAC/IUPAP Joint Working Group",
+          "kind": "official-text-extraction",
+          "snapshot_hash": "sha256:219d6e1dc7c197e63c910a545a351f30876dda54acee125a4861bb92683c2e36",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_superheavy_discovery_2018.txt",
+          "source_url": "https://iupac.org/wp-content/uploads/2018/11/pac20180918_v20181112.pdf"
+        },
+        {
+          "authority": "IUPAC",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:352ea65b719697f0525123052b77d9b1a7f9470aca12e80aff64300ff679b65c",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_periodic_table.html",
+          "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/"
+        },
+        {
+          "authority": "NIST",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:572b39362756cd6ca7c2359632f2e9af2a8927c14bbc836c8b7c45b3b4ca6343",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/nist_atomic_spectroscopy.html",
+          "source_url": "https://www.nist.gov/pml/atomic-spectroscopy-compendium-basic-ideas-notation-data-and-formulas/atomic-spectroscopy"
+        }
+      ],
+      "ordered_feature_extractions": [
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "current-known-element-boundary-118",
+          "required_fragment": "The so far highest element, oganesson, has the atomic number Z = 118"
+        },
+        {
+          "document": "iupac_periodic_table.html",
+          "normalized_feature": "official-table-release-includes-element-118",
+          "required_fragment": "elements 113, 115, 117, and element 118"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "superheavy-production-by-heavy-ion-fusion",
+          "required_fragment": "All superheavy elements with proton number Z >= 104 were solely produced in heavy ion fusion reactions"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "identification-by-implantation-alpha-decay-or-spontaneous-fission",
+          "required_fragment": "were identified by decay chains starting with a signal from the implantation of an evaporation residue into a Si detector and subsequent signals from alpha-decays and/or SF"
+        },
+        {
+          "document": "nist_atomic_spectroscopy.html",
+          "normalized_feature": "electric-dipole-one-electron-orbital-rank-change-one",
+          "required_fragment": "One electron jumping, with Delta l = +/- 1, Delta n arbitrary"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "smithium-126-remains-standing-unobserved-beyond-current-boundary",
+          "required_fragment": "All 118 elements from Z = 1, hydrogen, to Z = 118, oganesson, are known"
+        }
+      ],
+      "preserved_result_classes": {
+        "absent": [],
+        "adverse": [],
+        "favorable_correspondence": [
+          "The official production record corresponds to the sealed heavy-ion entrance grammar.",
+          "The official identification record corresponds to the sealed decay and joint-record classes.",
+          "The NIST E1 rule corresponds to the sealed g-to-f and g-to-h orbital classes."
+        ],
+        "unresolved": [
+          "No Smithium production route, cross-section, lifetime, branching ratio, line energy, wavelength or chemical separation result is measured in the registered record."
+        ]
+      }
+    },
+    "expected": {
+      "status": "error",
+      "exception": "ValueError",
+      "message": "Smithium favorable, absent and unresolved records must all be retained"
+    }
+  },
+  {
+    "name": "status_favorable",
+    "fixture": "synthetic guard-consistent registry, not original replay",
+    "registry": {
+      "schema": "sft-v3-smithium-source-derived-observations/1",
+      "target_id": "SMITHIUM-COMPLETE-OFFICIAL-STATUS-2026-07-28",
+      "source_id": "IUPAC-NIST-SMITHIUM-COMPLETE-RECORD-2026-07-28",
+      "support_documents": [
+        {
+          "authority": "IUPAC/IUPAP Joint Working Group",
+          "kind": "official-text-extraction",
+          "snapshot_hash": "sha256:219d6e1dc7c197e63c910a545a351f30876dda54acee125a4861bb92683c2e36",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_superheavy_discovery_2018.txt",
+          "source_url": "https://iupac.org/wp-content/uploads/2018/11/pac20180918_v20181112.pdf"
+        },
+        {
+          "authority": "IUPAC",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:352ea65b719697f0525123052b77d9b1a7f9470aca12e80aff64300ff679b65c",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_periodic_table.html",
+          "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/"
+        },
+        {
+          "authority": "NIST",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:572b39362756cd6ca7c2359632f2e9af2a8927c14bbc836c8b7c45b3b4ca6343",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/nist_atomic_spectroscopy.html",
+          "source_url": "https://www.nist.gov/pml/atomic-spectroscopy-compendium-basic-ideas-notation-data-and-formulas/atomic-spectroscopy"
+        }
+      ],
+      "ordered_feature_extractions": [
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "current-known-element-boundary-118",
+          "required_fragment": "The so far highest element, oganesson, has the atomic number Z = 118"
+        },
+        {
+          "document": "iupac_periodic_table.html",
+          "normalized_feature": "official-table-release-includes-element-118",
+          "required_fragment": "elements 113, 115, 117, and element 118"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "superheavy-production-by-heavy-ion-fusion",
+          "required_fragment": "All superheavy elements with proton number Z >= 104 were solely produced in heavy ion fusion reactions"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "identification-by-implantation-alpha-decay-or-spontaneous-fission",
+          "required_fragment": "were identified by decay chains starting with a signal from the implantation of an evaporation residue into a Si detector and subsequent signals from alpha-decays and/or SF"
+        },
+        {
+          "document": "nist_atomic_spectroscopy.html",
+          "normalized_feature": "electric-dipole-one-electron-orbital-rank-change-one",
+          "required_fragment": "One electron jumping, with Delta l = +/- 1, Delta n arbitrary"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "smithium-126-remains-standing-unobserved-beyond-current-boundary",
+          "required_fragment": "All 118 elements from Z = 1, hydrogen, to Z = 118, oganesson, are known"
+        }
+      ],
+      "preserved_result_classes": {
+        "absent": [
+          "No recognized element 126 occurs within the source-dated known boundary ending at 118."
+        ],
+        "adverse": [],
+        "favorable_correspondence": [],
+        "unresolved": [
+          "No Smithium production route, cross-section, lifetime, branching ratio, line energy, wavelength or chemical separation result is measured in the registered record."
+        ]
+      }
+    },
+    "expected": {
+      "status": "error",
+      "exception": "ValueError",
+      "message": "Smithium favorable, absent and unresolved records must all be retained"
+    }
+  },
+  {
+    "name": "status_unresolved",
+    "fixture": "synthetic guard-consistent registry, not original replay",
+    "registry": {
+      "schema": "sft-v3-smithium-source-derived-observations/1",
+      "target_id": "SMITHIUM-COMPLETE-OFFICIAL-STATUS-2026-07-28",
+      "source_id": "IUPAC-NIST-SMITHIUM-COMPLETE-RECORD-2026-07-28",
+      "support_documents": [
+        {
+          "authority": "IUPAC/IUPAP Joint Working Group",
+          "kind": "official-text-extraction",
+          "snapshot_hash": "sha256:219d6e1dc7c197e63c910a545a351f30876dda54acee125a4861bb92683c2e36",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_superheavy_discovery_2018.txt",
+          "source_url": "https://iupac.org/wp-content/uploads/2018/11/pac20180918_v20181112.pdf"
+        },
+        {
+          "authority": "IUPAC",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:352ea65b719697f0525123052b77d9b1a7f9470aca12e80aff64300ff679b65c",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/iupac_periodic_table.html",
+          "source_url": "https://iupac.org/what-we-do/periodic-table-of-elements/"
+        },
+        {
+          "authority": "NIST",
+          "kind": "official-html",
+          "snapshot_hash": "sha256:572b39362756cd6ca7c2359632f2e9af2a8927c14bbc836c8b7c45b3b4ca6343",
+          "snapshot_path": "evidence/external/chemistry/smithium_2026-07-28/nist_atomic_spectroscopy.html",
+          "source_url": "https://www.nist.gov/pml/atomic-spectroscopy-compendium-basic-ideas-notation-data-and-formulas/atomic-spectroscopy"
+        }
+      ],
+      "ordered_feature_extractions": [
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "current-known-element-boundary-118",
+          "required_fragment": "The so far highest element, oganesson, has the atomic number Z = 118"
+        },
+        {
+          "document": "iupac_periodic_table.html",
+          "normalized_feature": "official-table-release-includes-element-118",
+          "required_fragment": "elements 113, 115, 117, and element 118"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "superheavy-production-by-heavy-ion-fusion",
+          "required_fragment": "All superheavy elements with proton number Z >= 104 were solely produced in heavy ion fusion reactions"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "identification-by-implantation-alpha-decay-or-spontaneous-fission",
+          "required_fragment": "were identified by decay chains starting with a signal from the implantation of an evaporation residue into a Si detector and subsequent signals from alpha-decays and/or SF"
+        },
+        {
+          "document": "nist_atomic_spectroscopy.html",
+          "normalized_feature": "electric-dipole-one-electron-orbital-rank-change-one",
+          "required_fragment": "One electron jumping, with Delta l = +/- 1, Delta n arbitrary"
+        },
+        {
+          "document": "iupac_superheavy_discovery_2018.txt",
+          "normalized_feature": "smithium-126-remains-standing-unobserved-beyond-current-boundary",
+          "required_fragment": "All 118 elements from Z = 1, hydrogen, to Z = 118, oganesson, are known"
+        }
+      ],
+      "preserved_result_classes": {
+        "absent": [
+          "No recognized element 126 occurs within the source-dated known boundary ending at 118."
+        ],
+        "adverse": [],
+        "favorable_correspondence": [
+          "The official production record corresponds to the sealed heavy-ion entrance grammar.",
+          "The official identification record corresponds to the sealed decay and joint-record classes.",
+          "The NIST E1 rule corresponds to the sealed g-to-f and g-to-h orbital classes."
+        ],
+        "unresolved": []
+      }
+    },
+    "expected": {
+      "status": "error",
+      "exception": "ValueError",
+      "message": "Smithium favorable, absent and unresolved records must all be retained"
+    }
+  }
+]

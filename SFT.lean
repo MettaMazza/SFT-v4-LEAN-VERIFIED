@@ -19949,3 +19949,13 @@ import SFT.Chemistry.PolymerValidationVectorEntryGrammar
 import SFT.Chemistry.PolymerValidationVectorEntryControls
 
 import SFT.Chemistry.PolymerValidationVectorEntryEvidence
+
+import SFT.Chemistry.CrossSourceReproducibilityValidationVector
+
+import SFT.Chemistry.CrossSourceReproducibilityValidationVectorEntryWitnesses
+
+import SFT.Chemistry.CrossSourceReproducibilityValidationVectorEntryGrammar
+
+import SFT.Chemistry.CrossSourceReproducibilityValidationVectorEntryControls
+
+import SFT.Chemistry.CrossSourceReproducibilityValidationVectorEntryEvidence

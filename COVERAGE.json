@@ -128850,9 +128850,17 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-CHEM-VALIDATION-CROSS-SOURCE-REPRODUCIBILITY-VECTOR-010-043d3795d9b72573.json",
       "statement": "The complete frozen independently sourced and cross-source chemical correspondence vector retains every one of its 129 named Chemistry claim memberships, current receipts, controls, target-custody records, sources, measurements, adverse rows and explicit formal-only boundaries without aggregate scoring or omission.",
       "title": "Cross-source Chemistry reproducibility vector",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Chemistry/CrossSourceReproducibilityValidationVector.lean",
+        "SFT/Chemistry/CrossSourceReproducibilityValidationVectorEntryWitnesses.lean",
+        "SFT/Chemistry/CrossSourceReproducibilityValidationVectorEntryGrammar.lean",
+        "SFT/Chemistry/CrossSourceReproducibilityValidationVectorEntryControls.lean",
+        "SFT/Chemistry/CrossSourceReproducibilityValidationVectorEntryEvidence.lean",
+        "SFT/Chemistry/ValidationVectorV2Source.lean",
+        "SFT/Chemistry/ValidationVectorV2Experiment.lean"
+      ],
+      "artifact_runtime_parity": "PASS full original receipt and source check, all256 alternatives, independent validator and three adverses, three native empirical guards;267 pinned artifacts.",
       "registration_sha256": "9325c7f92c1a7a7bf7a3cfade4bb05aa0a15088a1909a50cff1c4043caf09c8d",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -129015,6 +129023,16 @@
         "statement": "VALID-010 uniquely requires a complete member-by-member, receipt-bound, post-seal evidence vector across all 129 registered claims, retaining actual closure scopes, all outcomes and every explicit unmeasured boundary.",
         "status": "empirically_tested",
         "title": "Cross-source Chemistry reproducibility vector"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2171_CROSS_SOURCE_REPRODUCIBILITY_VECTOR_COMPLETION.json",
+      "source_translation": "Complete original cross-source reproducibility validation vector and native validation operations.",
+      "verified_scope": "Original cross-source reproducibility validation vector: all 129 named memberships and 516 member-file bindings, original vector identity and seal-before-release custody, complete original receipt, 256 candidates, controls and independent validator. Reuses completed member derivations; retains original measurements and formal-only boundaries without aggregation or omission.",
+      "component_verification": {
+        "audit": "verification/TURN2171_CROSS_SOURCE_REPRODUCIBILITY_VECTOR/crosssourcevector2171_full_audit_report.json",
+        "empty_axiom_declarations": 131,
+        "entry_complete": true,
+        "original_independent_validation_passed": true
       }
     },
     {
@@ -208858,13 +208876,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-04T16:18:54.448534+00:00",
+  "updated_at": "2026-12-04T16:30:15.149756+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1300,
-    "fully_reconstructed_claims": 1481,
-    "axiom_free_exported_results": 83949,
-    "axiom_free_audited_definitions_and_theorems": 200797
+    "pending": 1299,
+    "fully_reconstructed_claims": 1482,
+    "axiom_free_exported_results": 84001,
+    "axiom_free_audited_definitions_and_theorems": 200900
   }
 }

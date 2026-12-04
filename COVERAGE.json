@@ -128769,9 +128769,17 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-CHEM-VALIDATION-POLYMER-VECTOR-009-03f3a14da345577d.json",
       "statement": "The complete frozen polymer size, network, sequence, architecture, phase and degradation vector retains every one of its 15 named Chemistry claim memberships, current receipts, controls, target-custody records, sources, measurements, adverse rows and explicit formal-only boundaries without aggregate scoring or omission.",
       "title": "Substantial polymer validation vector",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Chemistry/PolymerValidationVector.lean",
+        "SFT/Chemistry/PolymerValidationVectorEntryWitnesses.lean",
+        "SFT/Chemistry/PolymerValidationVectorEntryGrammar.lean",
+        "SFT/Chemistry/PolymerValidationVectorEntryControls.lean",
+        "SFT/Chemistry/PolymerValidationVectorEntryEvidence.lean",
+        "SFT/Chemistry/ValidationVectorV2Source.lean",
+        "SFT/Chemistry/ValidationVectorV2Experiment.lean"
+      ],
+      "artifact_runtime_parity": "PASS full original receipt and source check, all256 alternatives, independent validator and three adverses, three native empirical guards;39 pinned artifacts.",
       "registration_sha256": "21f59f29f8ff9e27863e4a278fb41f1ea103843952eaf6d0026bfde024089f0d",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -128820,6 +128828,16 @@
         "statement": "VALID-009 uniquely requires a complete member-by-member, receipt-bound, post-seal evidence vector across all 15 registered claims, retaining actual closure scopes, all outcomes and every explicit unmeasured boundary.",
         "status": "empirically_tested",
         "title": "Substantial polymer validation vector"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2170_POLYMER_VECTOR_COMPLETION.json",
+      "source_translation": "Complete original polymer validation vector and native validation operations.",
+      "verified_scope": "Original polymer validation vector: all 15 named memberships and 60 member-file bindings, original vector identity and seal-before-release custody, complete original receipt, 256 candidates, controls and independent validator. Reuses completed member derivations; retains original measurements and formal-only boundaries without aggregation or omission.",
+      "component_verification": {
+        "audit": "verification/TURN2170_POLYMER_VECTOR/polymervector2170_full_audit_report.json",
+        "empty_axiom_declarations": 131,
+        "entry_complete": true,
+        "original_independent_validation_passed": true
       }
     },
     {
@@ -208840,13 +208858,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-04T16:12:51.905365+00:00",
+  "updated_at": "2026-12-04T16:18:54.448534+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1301,
-    "fully_reconstructed_claims": 1480,
-    "axiom_free_exported_results": 83897,
-    "axiom_free_audited_definitions_and_theorems": 200694
+    "pending": 1300,
+    "fully_reconstructed_claims": 1481,
+    "axiom_free_exported_results": 83949,
+    "axiom_free_audited_definitions_and_theorems": 200797
   }
 }

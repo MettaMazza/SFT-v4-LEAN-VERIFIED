@@ -1,0 +1,12 @@
+import SFT.Chemistry.PolymerValidationVector
+#print axioms SFT.Chemistry.PolymerValidationVector.members
+#print axioms SFT.Chemistry.PolymerValidationVector.registeredCount
+#print axioms SFT.Chemistry.PolymerValidationVector.targetContentPresent
+#print axioms SFT.Chemistry.PolymerValidationVector.countCheck
+#print axioms SFT.Chemistry.PolymerValidationVector.uniqueCheck
+#print axioms SFT.Chemistry.PolymerValidationVector.valueFreeCheck
+#print axioms SFT.Chemistry.PolymerValidationVector.originalCountWitness
+#print axioms SFT.Chemistry.PolymerValidationVector.originalUniqueWitness
+#print axioms SFT.Chemistry.PolymerValidationVector.originalValueFreeWitness
+#print axioms SFT.Chemistry.PolymerValidationVector.completeMembershipCount
+#print axioms SFT.Chemistry.PolymerValidationVector.appendedRecordsRetainPrefix

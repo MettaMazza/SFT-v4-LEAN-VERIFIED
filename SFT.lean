@@ -19939,3 +19939,13 @@ import SFT.Chemistry.OrganicReactionValidationVectorEntryGrammar
 import SFT.Chemistry.OrganicReactionValidationVectorEntryControls
 
 import SFT.Chemistry.OrganicReactionValidationVectorEntryEvidence
+
+import SFT.Chemistry.PolymerValidationVector
+
+import SFT.Chemistry.PolymerValidationVectorEntryWitnesses
+
+import SFT.Chemistry.PolymerValidationVectorEntryGrammar
+
+import SFT.Chemistry.PolymerValidationVectorEntryControls
+
+import SFT.Chemistry.PolymerValidationVectorEntryEvidence

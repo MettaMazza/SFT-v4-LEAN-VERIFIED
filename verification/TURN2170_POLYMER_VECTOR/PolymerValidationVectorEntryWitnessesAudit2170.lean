@@ -1,0 +1,3 @@
+import SFT.Chemistry.PolymerValidationVectorEntryWitnesses
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryWitnesses.witnesses
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryWitnesses.allWitnessesPass

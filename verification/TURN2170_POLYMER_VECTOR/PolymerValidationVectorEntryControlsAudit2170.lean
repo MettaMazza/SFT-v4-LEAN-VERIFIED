@@ -1,0 +1,15 @@
+import SFT.Chemistry.PolymerValidationVectorEntryControls
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryControls.exclusions
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryControls.closureValue
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryControls.falseCandidate
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryControls.survivorIds
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryControls.record
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryControls.falsePremise
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryControls.tamperedSource
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryControls.tamperedArtifact
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryControls.boundary
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryControls.falsePremisePassed
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryControls.boundaryPassed
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryControls.controlRecords
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryControls.resultData
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryControls.runControls

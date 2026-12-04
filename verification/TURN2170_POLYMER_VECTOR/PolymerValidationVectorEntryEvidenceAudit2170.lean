@@ -1,0 +1,18 @@
+import SFT.Chemistry.PolymerValidationVectorEntryEvidence
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryEvidence.candidateRecord
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryEvidence.completenessRecord
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryEvidence.registrationData
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryEvidence.registration
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryEvidence.censusData
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryEvidence.census
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryEvidence.decisionData
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryEvidence.decision
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryEvidence.decideCandidate
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryEvidence.closureData
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryEvidence.closure
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Chemistry.PolymerValidationVectorEntryEvidence.lookupDependsOnlyOnIdentifier

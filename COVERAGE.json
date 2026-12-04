@@ -128140,9 +128140,17 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-CHEM-VALIDATION-THERMOCHEMICAL-VECTOR-002-1b3d75c0246ea717.json",
       "statement": "The complete frozen thermochemical state, energy, enthalpy and heat/work vector retains every one of its 13 named Chemistry claim memberships, current receipts, controls, target-custody records, sources, measurements, adverse rows and explicit formal-only boundaries without aggregate scoring or omission.",
       "title": "Substantial thermochemical validation vector",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Chemistry/ThermochemicalValidationVector.lean",
+        "SFT/Chemistry/ThermochemicalValidationVectorEntryWitnesses.lean",
+        "SFT/Chemistry/ThermochemicalValidationVectorEntryGrammar.lean",
+        "SFT/Chemistry/ThermochemicalValidationVectorEntryControls.lean",
+        "SFT/Chemistry/ThermochemicalValidationVectorEntryEvidence.lean",
+        "SFT/Chemistry/ValidationVectorV2Source.lean",
+        "SFT/Chemistry/ValidationVectorV2Experiment.lean"
+      ],
+      "artifact_runtime_parity": "PASS full original receipt and source check, all256 alternatives, independent validator and three adverses, three native empirical guards;35 pinned artifacts.",
       "registration_sha256": "af1838fddf59bf7f38c1b077676c5c1a21bee6fc99e5770c1f10c69e93aa0acd",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -128189,6 +128197,16 @@
         "statement": "VALID-002 uniquely requires a complete member-by-member, receipt-bound, post-seal evidence vector across all 13 registered claims, retaining actual closure scopes, all outcomes and every explicit unmeasured boundary.",
         "status": "empirically_tested",
         "title": "Substantial thermochemical validation vector"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2163_THERMOCHEMICAL_VECTOR_COMPLETION.json",
+      "source_translation": "Complete original thermochemical validation vector and native validation operations.",
+      "verified_scope": "Original thermochemical validation vector: all 13 named memberships and 52 member-file bindings, original vector identity and seal-before-release custody, complete original receipt, 256 candidates, controls and independent validator. Reuses completed member derivations; retains original measurements and formal-only boundaries without aggregation or omission.",
+      "component_verification": {
+        "audit": "verification/TURN2163_THERMOCHEMICAL_VECTOR/thermovector2163_full_audit_report.json",
+        "empty_axiom_declarations": 131,
+        "entry_complete": true,
+        "original_independent_validation_passed": true
       }
     },
     {
@@ -208714,13 +208732,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-04T10:57:12.727785+00:00",
+  "updated_at": "2026-12-04T11:07:33.661706+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1308,
-    "fully_reconstructed_claims": 1473,
-    "axiom_free_exported_results": 83533,
-    "axiom_free_audited_definitions_and_theorems": 199973
+    "pending": 1307,
+    "fully_reconstructed_claims": 1474,
+    "axiom_free_exported_results": 83585,
+    "axiom_free_audited_definitions_and_theorems": 200076
   }
 }

@@ -1,0 +1,3 @@
+import SFT.Chemistry.ThermochemicalValidationVectorEntryWitnesses
+#print axioms SFT.Chemistry.ThermochemicalValidationVectorEntryWitnesses.witnesses
+#print axioms SFT.Chemistry.ThermochemicalValidationVectorEntryWitnesses.allWitnessesPass

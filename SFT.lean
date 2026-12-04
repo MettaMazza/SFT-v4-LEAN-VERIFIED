@@ -19869,3 +19869,13 @@ import SFT.Chemistry.MolecularGeometryValidationVectorEntryEvidence
 import SFT.Chemistry.ValidationVectorV2Source
 
 import SFT.Chemistry.ValidationVectorV2Experiment
+
+import SFT.Chemistry.ThermochemicalValidationVector
+
+import SFT.Chemistry.ThermochemicalValidationVectorEntryWitnesses
+
+import SFT.Chemistry.ThermochemicalValidationVectorEntryGrammar
+
+import SFT.Chemistry.ThermochemicalValidationVectorEntryControls
+
+import SFT.Chemistry.ThermochemicalValidationVectorEntryEvidence

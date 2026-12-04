@@ -1,0 +1,12 @@
+import SFT.Chemistry.ThermochemicalValidationVector
+#print axioms SFT.Chemistry.ThermochemicalValidationVector.members
+#print axioms SFT.Chemistry.ThermochemicalValidationVector.registeredCount
+#print axioms SFT.Chemistry.ThermochemicalValidationVector.targetContentPresent
+#print axioms SFT.Chemistry.ThermochemicalValidationVector.countCheck
+#print axioms SFT.Chemistry.ThermochemicalValidationVector.uniqueCheck
+#print axioms SFT.Chemistry.ThermochemicalValidationVector.valueFreeCheck
+#print axioms SFT.Chemistry.ThermochemicalValidationVector.originalCountWitness
+#print axioms SFT.Chemistry.ThermochemicalValidationVector.originalUniqueWitness
+#print axioms SFT.Chemistry.ThermochemicalValidationVector.originalValueFreeWitness
+#print axioms SFT.Chemistry.ThermochemicalValidationVector.completeMembershipCount
+#print axioms SFT.Chemistry.ThermochemicalValidationVector.appendedRecordsRetainPrefix

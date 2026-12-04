@@ -1,0 +1,15 @@
+import SFT.AstronomyCosmology.PriorReturnFamilyEntryControls
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryControls.exclusions
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryControls.closureValue
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryControls.falseCandidate
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryControls.survivorIds
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryControls.record
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryControls.falsePremise
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryControls.tamperedSource
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryControls.tamperedArtifact
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryControls.boundary
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryControls.falsePremisePassed
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryControls.boundaryPassed
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryControls.controlRecords
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryControls.resultData
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryControls.runControls

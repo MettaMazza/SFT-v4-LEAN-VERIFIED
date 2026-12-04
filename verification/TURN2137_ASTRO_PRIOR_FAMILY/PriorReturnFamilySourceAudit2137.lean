@@ -1,0 +1,12 @@
+import SFT.AstronomyCosmology.PriorReturnFamilySource
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilySource.observationPath
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilySource.expectedLabel
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilySource.requirements
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilySource.resultClasses
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilySource.words
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilySource.sourceTarget
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilySource.resultValue
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilySource.eightRequiredGroups
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilySource.fiveResultClasses
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilySource.emptyAbstract
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilySource.orderedAbstract

@@ -1,0 +1,7 @@
+import SFT.AstronomyCosmology.PriorReturnFamilyEntryWitnesses
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryWitnesses.familyCheck
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryWitnesses.protectedCheck
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryWitnesses.witnesses
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryWitnesses.familyCheckPassed
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryWitnesses.protectedCheckPassed
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyEntryWitnesses.allWitnessesPass

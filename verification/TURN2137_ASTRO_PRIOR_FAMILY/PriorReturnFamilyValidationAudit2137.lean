@@ -1,0 +1,22 @@
+import SFT.AstronomyCosmology.PriorReturnFamilyValidation
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.experimentId
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.targetId
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.predictionLabel
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.registration
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.programDocument
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.registrationHash
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.labelValue
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.programFields
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.envelope
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.inputValues
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.sealPrediction
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.observation
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.certificate
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.isolation
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.custodyCertificate
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.receipt
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.falsification
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.validateResolved
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.validate
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.resealRejected
+#print axioms SFT.AstronomyCosmology.PriorReturnFamilyValidation.receiptRetainsAllStatuses

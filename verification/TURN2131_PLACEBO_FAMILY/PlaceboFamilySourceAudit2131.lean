@@ -1,0 +1,20 @@
+import SFT.Medicine.PlaceboFamilySource
+#print axioms SFT.Medicine.PlaceboFamilySource.observationPaths
+#print axioms SFT.Medicine.PlaceboFamilySource.expectedLabel
+#print axioms SFT.Medicine.PlaceboFamilySource.requirements
+#print axioms SFT.Medicine.PlaceboFamilySource.resultClasses
+#print axioms SFT.Medicine.PlaceboFamilySource.requiredField
+#print axioms SFT.Medicine.PlaceboFamilySource.asString
+#print axioms SFT.Medicine.PlaceboFamilySource.asRows
+#print axioms SFT.Medicine.PlaceboFamilySource.readJson
+#print axioms SFT.Medicine.PlaceboFamilySource.isFalse
+#print axioms SFT.Medicine.PlaceboFamilySource.normalize
+#print axioms SFT.Medicine.PlaceboFamilySource.collectDocuments
+#print axioms SFT.Medicine.PlaceboFamilySource.sourceTarget
+#print axioms SFT.Medicine.PlaceboFamilySource.resultValue
+#print axioms SFT.Medicine.PlaceboFamilySource.threeRegistries
+#print axioms SFT.Medicine.PlaceboFamilySource.sixRequiredGroups
+#print axioms SFT.Medicine.PlaceboFamilySource.numericZeroNotFalse
+#print axioms SFT.Medicine.PlaceboFamilySource.explicitFalseAccepted
+#print axioms SFT.Medicine.PlaceboFamilySource.missingContentFlagRejected
+#print axioms SFT.Medicine.PlaceboFamilySource.fourResultClasses

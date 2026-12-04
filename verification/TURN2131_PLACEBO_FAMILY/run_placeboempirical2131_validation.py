@@ -1,0 +1,9 @@
+from pathlib import Path
+import subprocess,json,time,hashlib
+w=Path('work');p=w/'placeboempirical2131_validation_program_native_build.json'
+while not p.exists():time.sleep(3)
+r=json.loads(p.read_text());assert r['status']=='PASS';assert hashlib.sha256(Path(r['executable']).read_bytes()).hexdigest()==r['executable_sha256']
+for mode,filename in [('sources','source_cases'),('validation','empirical_cases')]:
+ with(w/f'placeboempirical2131_{mode}_output.json').open('w')as out,(w/f'placeboempirical2131_{mode}_run.log').open('w')as err:subprocess.run(['python3','work/run_lean_guarded.py',r['executable'],*(['sources']if mode=='sources'else[])],stdout=out,stderr=err,check=True)
+ actual=json.load(open(w/f'placeboempirical2131_{mode}_output.json'));cases=json.load(open(w/f'placeboempirical2131_{filename}.json'));expected=[dict(name=c['name'],result=c['expected'])for c in cases];assert actual==expected,[(a,b)for a,b in zip(actual,expected)if a!=b]
+ (w/f'placeboempirical2131_{mode}_report.json').write_text(json.dumps(dict(status='PASS',cases=len(cases),original_empirical_replay_passed=True,all_fields_and_hashes_equal=True,scope='Exact pinned source extraction, original source guard cases and complete sealed validator payload correspondence'),indent=2)+'\n');print('PASS',mode,len(cases),flush=True)

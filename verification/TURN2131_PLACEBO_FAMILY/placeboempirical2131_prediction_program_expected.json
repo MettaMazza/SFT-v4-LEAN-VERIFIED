@@ -1,0 +1,36 @@
+{
+  "schema": "sft-v3-fold-program/1",
+  "program_id": "SFT-EXP-MED-VALIDATION-PLACEBO-NOCEBO-COMPLETE-FAMILY-002-prediction",
+  "instructions": [
+    {
+      "opcode": "input",
+      "destination": "premise",
+      "arguments": [
+        "registered-premise"
+      ]
+    },
+    {
+      "opcode": "label",
+      "destination": "prediction",
+      "arguments": [
+        "medical-observation",
+        "objective-placebo-physiology-observed__objective-nocebo-physiology-observed__effects-context-bounded-not-universal__report-and-objective-outcome-distinct__favorable-null-unresolved-and-nonpurpose-rows-retained"
+      ]
+    },
+    {
+      "opcode": "pair",
+      "destination": "bound",
+      "arguments": [
+        "premise",
+        "prediction"
+      ]
+    },
+    {
+      "opcode": "emit",
+      "destination": "",
+      "arguments": [
+        "prediction"
+      ]
+    }
+  ]
+}

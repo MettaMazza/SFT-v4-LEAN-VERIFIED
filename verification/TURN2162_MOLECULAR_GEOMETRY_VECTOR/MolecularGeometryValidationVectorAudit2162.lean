@@ -1,0 +1,12 @@
+import SFT.Chemistry.MolecularGeometryValidationVector
+#print axioms SFT.Chemistry.MolecularGeometryValidationVector.members
+#print axioms SFT.Chemistry.MolecularGeometryValidationVector.registeredCount
+#print axioms SFT.Chemistry.MolecularGeometryValidationVector.targetContentPresent
+#print axioms SFT.Chemistry.MolecularGeometryValidationVector.countCheck
+#print axioms SFT.Chemistry.MolecularGeometryValidationVector.uniqueCheck
+#print axioms SFT.Chemistry.MolecularGeometryValidationVector.valueFreeCheck
+#print axioms SFT.Chemistry.MolecularGeometryValidationVector.originalCountWitness
+#print axioms SFT.Chemistry.MolecularGeometryValidationVector.originalUniqueWitness
+#print axioms SFT.Chemistry.MolecularGeometryValidationVector.originalValueFreeWitness
+#print axioms SFT.Chemistry.MolecularGeometryValidationVector.completeMembershipCount
+#print axioms SFT.Chemistry.MolecularGeometryValidationVector.appendedRecordsRetainPrefix

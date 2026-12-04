@@ -19855,3 +19855,17 @@ import SFT.CrossBranchSynthesis.RootTracedTerminalAssemblyEntryGrammar
 import SFT.CrossBranchSynthesis.RootTracedTerminalAssemblyEntryControls
 
 import SFT.CrossBranchSynthesis.RootTracedTerminalAssemblyEntryEvidence
+
+import SFT.Chemistry.MolecularGeometryValidationVector
+
+import SFT.Chemistry.MolecularGeometryValidationVectorEntryWitnesses
+
+import SFT.Chemistry.MolecularGeometryValidationVectorEntryGrammar
+
+import SFT.Chemistry.MolecularGeometryValidationVectorEntryControls
+
+import SFT.Chemistry.MolecularGeometryValidationVectorEntryEvidence
+
+import SFT.Chemistry.ValidationVectorV2Source
+
+import SFT.Chemistry.ValidationVectorV2Experiment

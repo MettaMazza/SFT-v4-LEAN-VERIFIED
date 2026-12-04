@@ -1,0 +1,3 @@
+import SFT.Chemistry.MolecularGeometryValidationVectorEntryWitnesses
+#print axioms SFT.Chemistry.MolecularGeometryValidationVectorEntryWitnesses.witnesses
+#print axioms SFT.Chemistry.MolecularGeometryValidationVectorEntryWitnesses.allWitnessesPass

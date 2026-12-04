@@ -128061,9 +128061,17 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-CHEM-VALIDATION-MOLECULAR-GEOMETRY-VECTOR-001-3fe068e957806530.json",
       "statement": "The complete frozen molecular geometry, incidence, structure and diffraction vector retains every one of its 14 named Chemistry claim memberships, current receipts, controls, target-custody records, sources, measurements, adverse rows and explicit formal-only boundaries without aggregate scoring or omission.",
       "title": "Substantial molecular geometry validation vector",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Chemistry/MolecularGeometryValidationVector.lean",
+        "SFT/Chemistry/MolecularGeometryValidationVectorEntryWitnesses.lean",
+        "SFT/Chemistry/MolecularGeometryValidationVectorEntryGrammar.lean",
+        "SFT/Chemistry/MolecularGeometryValidationVectorEntryControls.lean",
+        "SFT/Chemistry/MolecularGeometryValidationVectorEntryEvidence.lean",
+        "SFT/Chemistry/ValidationVectorV2Source.lean",
+        "SFT/Chemistry/ValidationVectorV2Experiment.lean"
+      ],
+      "artifact_runtime_parity": "PASS full original receipt and source check, all256 alternatives, independent validator and three adverses, three native empirical guards;35 pinned artifacts.",
       "registration_sha256": "bbd31955b69e9068dfa66a870a5a1dbaaf3ee63a819c6d0492ec042c808331b0",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -128110,6 +128118,16 @@
         "statement": "VALID-001 uniquely requires a complete member-by-member, receipt-bound, post-seal evidence vector across all 14 registered claims, retaining actual closure scopes, all outcomes and every explicit unmeasured boundary.",
         "status": "empirically_tested",
         "title": "Substantial molecular geometry validation vector"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2162_MOLECULAR_GEOMETRY_VECTOR_COMPLETION.json",
+      "source_translation": "Complete original molecular geometry validation vector and native validation operations.",
+      "verified_scope": "Original molecular geometry validation vector: all 14 named memberships and 56 member-file bindings, original vector identity and seal-before-release custody, complete original receipt, 256 candidates, controls and independent validator. Reuses completed member derivations; retains original measurements and formal-only boundaries without aggregation or omission.",
+      "component_verification": {
+        "audit": "verification/TURN2162_MOLECULAR_GEOMETRY_VECTOR/geometryvector2162_full_audit_report.json",
+        "empty_axiom_declarations": 131,
+        "entry_complete": true,
+        "original_independent_validation_passed": true
       }
     },
     {
@@ -208696,13 +208714,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-04T10:21:34.651526+00:00",
+  "updated_at": "2026-12-04T10:57:12.727785+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1309,
-    "fully_reconstructed_claims": 1472,
-    "axiom_free_exported_results": 83481,
-    "axiom_free_audited_definitions_and_theorems": 199842
+    "pending": 1308,
+    "fully_reconstructed_claims": 1473,
+    "axiom_free_exported_results": 83533,
+    "axiom_free_audited_definitions_and_theorems": 199973
   }
 }

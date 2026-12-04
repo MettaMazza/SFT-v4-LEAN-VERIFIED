@@ -1,0 +1,7 @@
+import SFT.Medicine.PlaceboExpectationFibreEntryWitnesses
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryWitnesses.imagesCheck
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryWitnesses.wholeCheck
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryWitnesses.witnesses
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryWitnesses.imagesCheckPassed
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryWitnesses.wholeCheckPassed
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryWitnesses.allWitnessesPass

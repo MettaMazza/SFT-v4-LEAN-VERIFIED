@@ -1,0 +1,18 @@
+import SFT.Medicine.PlaceboExpectationFibreEntryEvidence
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryEvidence.candidateRecord
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryEvidence.completenessRecord
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryEvidence.registrationData
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryEvidence.registration
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryEvidence.generatedCandidateData
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryEvidence.censusData
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryEvidence.census
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryEvidence.decisionData
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryEvidence.decision
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryEvidence.decideCandidate
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryEvidence.closureData
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryEvidence.closure
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryEvidence.lookupDependsOnlyOnIdentifier

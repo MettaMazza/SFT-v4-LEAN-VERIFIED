@@ -19503,3 +19503,13 @@ import SFT.Biology.PriorMechanismFamilyEntryGrammar
 import SFT.Biology.PriorMechanismFamilyEntryControls
 
 import SFT.Biology.PriorMechanismFamilyEntryEvidence
+
+import SFT.Medicine.PlaceboExpectationFibre
+
+import SFT.Medicine.PlaceboExpectationFibreEntryWitnesses
+
+import SFT.Medicine.PlaceboExpectationFibreEntryGrammar
+
+import SFT.Medicine.PlaceboExpectationFibreEntryControls
+
+import SFT.Medicine.PlaceboExpectationFibreEntryEvidence

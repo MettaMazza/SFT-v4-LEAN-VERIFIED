@@ -1,0 +1,15 @@
+import SFT.Medicine.PlaceboExpectationFibreEntryControls
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryControls.exclusions
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryControls.closureValue
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryControls.falseCandidate
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryControls.survivorIds
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryControls.record
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryControls.falsePremise
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryControls.tamperedSource
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryControls.tamperedArtifact
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryControls.boundary
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryControls.falsePremisePassed
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryControls.boundaryPassed
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryControls.controlRecords
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryControls.resultData
+#print axioms SFT.Medicine.PlaceboExpectationFibreEntryControls.runControls

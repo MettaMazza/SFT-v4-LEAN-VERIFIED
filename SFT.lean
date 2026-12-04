@@ -19733,3 +19733,15 @@ import SFT.EngineeringTranslation.NoOmissionProtocolAssemblyEntryGrammar
 import SFT.EngineeringTranslation.NoOmissionProtocolAssemblyEntryControls
 
 import SFT.EngineeringTranslation.NoOmissionProtocolAssemblyEntryEvidence
+
+import SFT.CrossBranchSynthesis.PriorInput
+
+import SFT.CrossBranchSynthesis.PrimeVacuumIdentity
+
+import SFT.CrossBranchSynthesis.PrimeVacuumIdentityEntryWitnesses
+
+import SFT.CrossBranchSynthesis.PrimeVacuumIdentityEntryGrammar
+
+import SFT.CrossBranchSynthesis.PrimeVacuumIdentityEntryControls
+
+import SFT.CrossBranchSynthesis.PrimeVacuumIdentityEntryEvidence

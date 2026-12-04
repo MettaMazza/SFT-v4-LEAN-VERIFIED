@@ -1,0 +1,25 @@
+import SFT.CrossBranchSynthesis.PrimeVacuumIdentity
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.orderGuardError
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.orderExhaustedError
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.vacuumExhaustedError
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.multiplicativeOrderTwo
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.vacuumReplay
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.unit
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.vacuumPeriodNat
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.vacuumFoldPeriod
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.denominators
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.primeVacuumRows
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.rowsCheck
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.originalRowsAgree
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.originalRows
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.booleanOrderRejected
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.negativeOrderRejected
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.negativeVacuumRejected
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.zeroVacuumRejected
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.booleanVacuumOne
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.sourceOrderCompletes
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.sourceVacuumReplayCompletes
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.sourceVacuumCompletes
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.originalExecutablePeriodIdentity
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.everyReducedCarrier
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentity.record

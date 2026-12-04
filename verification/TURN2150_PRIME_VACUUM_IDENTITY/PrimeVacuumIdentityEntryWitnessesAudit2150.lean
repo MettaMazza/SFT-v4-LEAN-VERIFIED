@@ -1,0 +1,3 @@
+import SFT.CrossBranchSynthesis.PrimeVacuumIdentityEntryWitnesses
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentityEntryWitnesses.witnesses
+#print axioms SFT.CrossBranchSynthesis.PrimeVacuumIdentityEntryWitnesses.allWitnessesPass

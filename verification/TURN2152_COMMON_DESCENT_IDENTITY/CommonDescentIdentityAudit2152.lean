@@ -1,0 +1,16 @@
+import SFT.CrossBranchSynthesis.CommonDescentIdentity
+#print axioms SFT.CrossBranchSynthesis.CommonDescentIdentity.trace
+#print axioms SFT.CrossBranchSynthesis.CommonDescentIdentity.strictlyDescending
+#print axioms SFT.CrossBranchSynthesis.CommonDescentIdentity.terminal
+#print axioms SFT.CrossBranchSynthesis.CommonDescentIdentity.domainDynamicsIdentical
+#print axioms SFT.CrossBranchSynthesis.CommonDescentIdentity.orderCheck
+#print axioms SFT.CrossBranchSynthesis.CommonDescentIdentity.typesCheck
+#print axioms SFT.CrossBranchSynthesis.CommonDescentIdentity.record
+#print axioms SFT.CrossBranchSynthesis.CommonDescentIdentity.originalOrderWitness
+#print axioms SFT.CrossBranchSynthesis.CommonDescentIdentity.originalTypesWitness
+#print axioms SFT.CrossBranchSynthesis.CommonDescentIdentity.originalSteps
+#print axioms SFT.CrossBranchSynthesis.CommonDescentIdentity.exactTerminal
+#print axioms SFT.CrossBranchSynthesis.CommonDescentIdentity.allVisitedRanks
+#print axioms SFT.CrossBranchSynthesis.CommonDescentIdentity.retainedProteinRelation
+#print axioms SFT.CrossBranchSynthesis.CommonDescentIdentity.retainedFixationRelation
+#print axioms SFT.CrossBranchSynthesis.CommonDescentIdentity.retainedOptimizationClass

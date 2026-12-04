@@ -1,0 +1,3 @@
+import SFT.CrossBranchSynthesis.CommonDescentIdentityEntryWitnesses
+#print axioms SFT.CrossBranchSynthesis.CommonDescentIdentityEntryWitnesses.witnesses
+#print axioms SFT.CrossBranchSynthesis.CommonDescentIdentityEntryWitnesses.allWitnessesPass

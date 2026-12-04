@@ -1,0 +1,7 @@
+import SFT.Biology.PriorMechanismFamilyEntryWitnesses
+#print axioms SFT.Biology.PriorMechanismFamilyEntryWitnesses.familyCheck
+#print axioms SFT.Biology.PriorMechanismFamilyEntryWitnesses.sourceBoundaryCheck
+#print axioms SFT.Biology.PriorMechanismFamilyEntryWitnesses.witnesses
+#print axioms SFT.Biology.PriorMechanismFamilyEntryWitnesses.familyCheckPassed
+#print axioms SFT.Biology.PriorMechanismFamilyEntryWitnesses.sourceBoundaryCheckPassed
+#print axioms SFT.Biology.PriorMechanismFamilyEntryWitnesses.allWitnessesPass

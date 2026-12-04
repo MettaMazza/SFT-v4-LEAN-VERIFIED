@@ -19491,3 +19491,15 @@ import SFT.Biology.BoundedEcosystemOrbitEntryGrammar
 import SFT.Biology.BoundedEcosystemOrbitEntryControls
 
 import SFT.Biology.BoundedEcosystemOrbitEntryEvidence
+
+import SFT.Biology.PriorMechanismFamily
+
+import SFT.Biology.PriorMechanismFamilyValidation
+
+import SFT.Biology.PriorMechanismFamilyEntryWitnesses
+
+import SFT.Biology.PriorMechanismFamilyEntryGrammar
+
+import SFT.Biology.PriorMechanismFamilyEntryControls
+
+import SFT.Biology.PriorMechanismFamilyEntryEvidence

@@ -1,0 +1,18 @@
+import SFT.Biology.PriorMechanismFamilyEntryEvidence
+#print axioms SFT.Biology.PriorMechanismFamilyEntryEvidence.candidateRecord
+#print axioms SFT.Biology.PriorMechanismFamilyEntryEvidence.completenessRecord
+#print axioms SFT.Biology.PriorMechanismFamilyEntryEvidence.registrationData
+#print axioms SFT.Biology.PriorMechanismFamilyEntryEvidence.registration
+#print axioms SFT.Biology.PriorMechanismFamilyEntryEvidence.generatedCandidateData
+#print axioms SFT.Biology.PriorMechanismFamilyEntryEvidence.censusData
+#print axioms SFT.Biology.PriorMechanismFamilyEntryEvidence.census
+#print axioms SFT.Biology.PriorMechanismFamilyEntryEvidence.decisionData
+#print axioms SFT.Biology.PriorMechanismFamilyEntryEvidence.decision
+#print axioms SFT.Biology.PriorMechanismFamilyEntryEvidence.decideCandidate
+#print axioms SFT.Biology.PriorMechanismFamilyEntryEvidence.closureData
+#print axioms SFT.Biology.PriorMechanismFamilyEntryEvidence.closure
+#print axioms SFT.Biology.PriorMechanismFamilyEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Biology.PriorMechanismFamilyEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Biology.PriorMechanismFamilyEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Biology.PriorMechanismFamilyEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Biology.PriorMechanismFamilyEntryEvidence.lookupDependsOnlyOnIdentifier

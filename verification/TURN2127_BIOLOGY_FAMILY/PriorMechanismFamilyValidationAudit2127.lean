@@ -1,0 +1,23 @@
+import SFT.Biology.PriorMechanismFamilyValidation
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.experimentId
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.targetId
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.predictionLabel
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.registration
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.programDocument
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.registrationHash
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.labelValue
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.programFields
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.envelope
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.inputValues
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.sealPrediction
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.observation
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.certificate
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.isolation
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.custodyCertificate
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.resultClasses
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.receipt
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.falsification
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.validateResolved
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.validate
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.resealRejected
+#print axioms SFT.Biology.PriorMechanismFamilyValidation.receiptRetainsAllStatuses

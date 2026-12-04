@@ -1,0 +1,15 @@
+import SFT.Biology.PriorMechanismFamilyEntryControls
+#print axioms SFT.Biology.PriorMechanismFamilyEntryControls.exclusions
+#print axioms SFT.Biology.PriorMechanismFamilyEntryControls.closureValue
+#print axioms SFT.Biology.PriorMechanismFamilyEntryControls.falseCandidate
+#print axioms SFT.Biology.PriorMechanismFamilyEntryControls.survivorIds
+#print axioms SFT.Biology.PriorMechanismFamilyEntryControls.record
+#print axioms SFT.Biology.PriorMechanismFamilyEntryControls.falsePremise
+#print axioms SFT.Biology.PriorMechanismFamilyEntryControls.tamperedSource
+#print axioms SFT.Biology.PriorMechanismFamilyEntryControls.tamperedArtifact
+#print axioms SFT.Biology.PriorMechanismFamilyEntryControls.boundary
+#print axioms SFT.Biology.PriorMechanismFamilyEntryControls.falsePremisePassed
+#print axioms SFT.Biology.PriorMechanismFamilyEntryControls.boundaryPassed
+#print axioms SFT.Biology.PriorMechanismFamilyEntryControls.controlRecords
+#print axioms SFT.Biology.PriorMechanismFamilyEntryControls.resultData
+#print axioms SFT.Biology.PriorMechanismFamilyEntryControls.runControls

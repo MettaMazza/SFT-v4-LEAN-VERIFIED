@@ -10,3 +10,5 @@ for kind in ['Controls','Evidence']:
 s=(w/'factor_conjugated1078_grammar.py').read_text().replace('ConjugatedSupport','SmithiumFamilyObservationEntry').replace("['carrier','connectivity','fibres','alternation','coverage','propagation','observation','extension']","['coordinate','conservation','relation','enumeration','measurement','record','absence','extension']");exec(s,{})
 s=(w/'build_smithium2119.py').read_text().replace("['SmithiumFamilyObservation']","['SmithiumFamilyObservationEntryWitnesses','SmithiumFamilyObservationEntryGrammar','SmithiumFamilyObservationEntryControls','SmithiumFamilyObservationEntryEvidence']");(w/'build_smithium2119_entry.py').write_text(s)
 print('Prepared exact synthesis source grammar, witness operations and programme')
+
+p=r/'SFT/Chemistry/SmithiumFamilyObservationEntryEvidence.lean';p.write_text(p.read_text().replace('evidenceMode := .formal','evidenceMode := .empirical').replace('provenance := [.forwardForcing]','provenance := [.observationalDerivation]'))

@@ -20,12 +20,12 @@ def registrationData (sourceHash : String) : SFT.Engine.ClaimRegistration where
   title := "Complete post-seal Smithium external-status record"
   branch := "chemistry"
   statement := "The seven sealed Smithium consequence laws are compared after sealing with official IUPAC production, identification and current-boundary records and the NIST E1 selection-rule record."
-  evidenceMode := .formal
+  evidenceMode := .empirical
   rootTheorems := [SFT.Engine.rootTheoremId]
   dependencies := ["SFT-CHEM-SMITHIUM-JOINT-DETECTION-001", "SFT-FOUNDATION-MEASURED-VALUE-BOUNDARY-001", "SFT-PHYS-MEAS-TARGET-CUSTODY-001", "SFT-PHYS-MEAS-UNCERTAINTY-001"]
   axioms := []
   freeParameters := []
-  provenance := [.forwardForcing]
+  provenance := [.observationalDerivation]
   sourceHash := sourceHash
 
 def registration (sourceHash : String) : Value := SFT.Engine.registrationValue (registrationData sourceHash)

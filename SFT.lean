@@ -19713,3 +19713,13 @@ import SFT.EngineeringTranslation.CompleteProtocolFamilyEntryGrammar
 import SFT.EngineeringTranslation.CompleteProtocolFamilyEntryControls
 
 import SFT.EngineeringTranslation.CompleteProtocolFamilyEntryEvidence
+
+import SFT.EngineeringTranslation.ConsciousnessPlaceboProtocol
+
+import SFT.EngineeringTranslation.ConsciousnessPlaceboProtocolEntryWitnesses
+
+import SFT.EngineeringTranslation.ConsciousnessPlaceboProtocolEntryGrammar
+
+import SFT.EngineeringTranslation.ConsciousnessPlaceboProtocolEntryControls
+
+import SFT.EngineeringTranslation.ConsciousnessPlaceboProtocolEntryEvidence

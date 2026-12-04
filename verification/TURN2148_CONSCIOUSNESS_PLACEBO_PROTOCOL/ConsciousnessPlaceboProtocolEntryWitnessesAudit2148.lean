@@ -1,0 +1,3 @@
+import SFT.EngineeringTranslation.ConsciousnessPlaceboProtocolEntryWitnesses
+#print axioms SFT.EngineeringTranslation.ConsciousnessPlaceboProtocolEntryWitnesses.witnesses
+#print axioms SFT.EngineeringTranslation.ConsciousnessPlaceboProtocolEntryWitnesses.allWitnessesPass

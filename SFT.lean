@@ -19785,3 +19785,13 @@ import SFT.CrossBranchSynthesis.SecondHarmonicIdentityEntryGrammar
 import SFT.CrossBranchSynthesis.SecondHarmonicIdentityEntryControls
 
 import SFT.CrossBranchSynthesis.SecondHarmonicIdentityEntryEvidence
+
+import SFT.CrossBranchSynthesis.VacuumDivisorPrediction
+
+import SFT.CrossBranchSynthesis.VacuumDivisorPredictionEntryWitnesses
+
+import SFT.CrossBranchSynthesis.VacuumDivisorPredictionEntryGrammar
+
+import SFT.CrossBranchSynthesis.VacuumDivisorPredictionEntryControls
+
+import SFT.CrossBranchSynthesis.VacuumDivisorPredictionEntryEvidence

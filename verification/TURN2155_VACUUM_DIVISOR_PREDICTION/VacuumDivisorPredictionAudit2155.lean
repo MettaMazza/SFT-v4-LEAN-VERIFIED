@@ -1,0 +1,12 @@
+import SFT.CrossBranchSynthesis.VacuumDivisorPrediction
+#print axioms SFT.CrossBranchSynthesis.VacuumDivisorPrediction.rows
+#print axioms SFT.CrossBranchSynthesis.VacuumDivisorPrediction.divisorsCheck
+#print axioms SFT.CrossBranchSynthesis.VacuumDivisorPrediction.identityResults
+#print axioms SFT.CrossBranchSynthesis.VacuumDivisorPrediction.identityCheck
+#print axioms SFT.CrossBranchSynthesis.VacuumDivisorPrediction.rowValue
+#print axioms SFT.CrossBranchSynthesis.VacuumDivisorPrediction.record
+#print axioms SFT.CrossBranchSynthesis.VacuumDivisorPrediction.originalDivisorsWitness
+#print axioms SFT.CrossBranchSynthesis.VacuumDivisorPrediction.originalIdentityWitness
+#print axioms SFT.CrossBranchSynthesis.VacuumDivisorPrediction.originalRows
+#print axioms SFT.CrossBranchSynthesis.VacuumDivisorPrediction.originalPrimeVacuumDivisor
+#print axioms SFT.CrossBranchSynthesis.VacuumDivisorPrediction.completePrimeTiling

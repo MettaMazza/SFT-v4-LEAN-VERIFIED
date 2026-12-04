@@ -1,0 +1,3 @@
+import SFT.CrossBranchSynthesis.VacuumDivisorPredictionEntryWitnesses
+#print axioms SFT.CrossBranchSynthesis.VacuumDivisorPredictionEntryWitnesses.witnesses
+#print axioms SFT.CrossBranchSynthesis.VacuumDivisorPredictionEntryWitnesses.allWitnessesPass

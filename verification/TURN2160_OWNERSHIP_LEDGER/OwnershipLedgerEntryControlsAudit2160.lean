@@ -1,0 +1,15 @@
+import SFT.CrossBranchSynthesis.OwnershipLedgerEntryControls
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedgerEntryControls.exclusions
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedgerEntryControls.closureValue
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedgerEntryControls.falseCandidate
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedgerEntryControls.survivorIds
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedgerEntryControls.record
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedgerEntryControls.falsePremise
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedgerEntryControls.tamperedSource
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedgerEntryControls.tamperedArtifact
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedgerEntryControls.boundary
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedgerEntryControls.falsePremisePassed
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedgerEntryControls.boundaryPassed
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedgerEntryControls.controlRecords
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedgerEntryControls.resultData
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedgerEntryControls.runControls

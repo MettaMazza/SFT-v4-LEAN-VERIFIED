@@ -1,0 +1,3 @@
+import SFT.CrossBranchSynthesis.OwnershipLedgerEntryWitnesses
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedgerEntryWitnesses.witnesses
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedgerEntryWitnesses.allWitnessesPass

@@ -127910,9 +127910,15 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-SYNTH-ONE-OWNER-NO-OMISSION-LEDGER-001-869786a12a6829f2.json",
       "statement": "Every pre-Synthesis V3 claim has exactly one categorical branch owner and current receipt-bound certificate, while the thirteen prerequisite V1/V2 return subcategories and their atomic ownership inputs remain hash-bound and complete.",
       "title": "One-owner V1/V2/V3 no-omission ledger",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/CrossBranchSynthesis/OwnershipLedger.lean",
+        "SFT/CrossBranchSynthesis/OwnershipLedgerEntryWitnesses.lean",
+        "SFT/CrossBranchSynthesis/OwnershipLedgerEntryGrammar.lean",
+        "SFT/CrossBranchSynthesis/OwnershipLedgerEntryControls.lean",
+        "SFT/CrossBranchSynthesis/OwnershipLedgerEntryEvidence.lean"
+      ],
+      "artifact_runtime_parity": "PASS complete original six-field ownership ledger, all256 alternatives, independent validator and3adverses;33 pinned artifacts.",
       "registration_sha256": "214b680c3337d626adf7c60d089507b039daa24b642972bfd50d3c841cee3e39",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -127959,6 +127965,16 @@
         "statement": "Exactly 1460 pre-Synthesis V3 claims are assigned once across 16 registered branch identifiers; all trace to the root. Thirteen prerequisite return subcategories are complete, and every available V1/V2 atomic ownership input remains hash-bound. This is dated completeness, not permanent closure.",
         "status": "independently_replicated",
         "title": "One-owner V1/V2/V3 no-omission ledger"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2160_OWNERSHIP_LEDGER_COMPLETION.json",
+      "source_translation": "Complete original ownership/no-omission ledger and all original witnesses.",
+      "verified_scope": "Original six-field ownership ledger projected from freshly identity-checked frozen input; all16branch counts and six source coordinates are preserved, with exact1460sum and distinct labels. All three original owner/prerequisite/root witnesses, fourteen dependencies,256 candidates, controls, closure and independent validator plus three adverses are retained.",
+      "component_verification": {
+        "audit": "verification/TURN2160_OWNERSHIP_LEDGER/ownership2160_full_audit_report.json",
+        "empty_axiom_declarations": 112,
+        "entry_complete": true,
+        "original_independent_validation_passed": true
       }
     },
     {
@@ -208664,13 +208680,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-04T10:02:38.021610+00:00",
+  "updated_at": "2026-12-04T10:08:58.997015+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1311,
-    "fully_reconstructed_claims": 1470,
-    "axiom_free_exported_results": 83370,
-    "axiom_free_audited_definitions_and_theorems": 199622
+    "pending": 1310,
+    "fully_reconstructed_claims": 1471,
+    "axiom_free_exported_results": 83426,
+    "axiom_free_audited_definitions_and_theorems": 199734
   }
 }

@@ -1,0 +1,21 @@
+import SFT.CrossBranchSynthesis.OwnershipLedger
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.ledger
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.arrayLength
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.fromPrior
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.branches
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.admitted
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.value
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.record
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.branchTotal
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.ownerCheck
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.returnsCheck
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.rootCheck
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.originalOwnerWitness
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.originalReturnsWitness
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.originalRootWitness
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.completeBranchSum
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.branchLabelsDistinct
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.branchCount
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.ownershipInputCount
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.prerequisiteCount
+#print axioms SFT.CrossBranchSynthesis.OwnershipLedger.allSourceFieldsPreserved

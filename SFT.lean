@@ -19585,3 +19585,13 @@ import SFT.AstronomyCosmology.PlanetaryBinaryLadderEntryGrammar
 import SFT.AstronomyCosmology.PlanetaryBinaryLadderEntryControls
 
 import SFT.AstronomyCosmology.PlanetaryBinaryLadderEntryEvidence
+
+import SFT.AstronomyCosmology.LithiumDepletion
+
+import SFT.AstronomyCosmology.LithiumDepletionEntryWitnesses
+
+import SFT.AstronomyCosmology.LithiumDepletionEntryGrammar
+
+import SFT.AstronomyCosmology.LithiumDepletionEntryControls
+
+import SFT.AstronomyCosmology.LithiumDepletionEntryEvidence

@@ -1,0 +1,15 @@
+import SFT.AstronomyCosmology.LithiumDepletionEntryControls
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryControls.exclusions
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryControls.closureValue
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryControls.falseCandidate
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryControls.survivorIds
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryControls.record
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryControls.falsePremise
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryControls.tamperedSource
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryControls.tamperedArtifact
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryControls.boundary
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryControls.falsePremisePassed
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryControls.boundaryPassed
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryControls.controlRecords
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryControls.resultData
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryControls.runControls

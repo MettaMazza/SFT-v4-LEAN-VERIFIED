@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "validator_sha256": "d1478904ef6a75c4043fd35708c7c29a9f4e45e724b9308e8685ed889099a669",
+  "cases": [
+    {
+      "case": "original",
+      "exit_code": 0,
+      "result": {
+        "passed": true,
+        "validated_seal_hash": "native-lithium2136",
+        "recomputed_from_declared_inputs": true,
+        "certificate": {
+          "candidate_count": 256,
+          "unique_survivor_count": 1,
+          "dependency_packages_present": true,
+          "exact_mechanism_check": true
+        }
+      }
+    },
+    {
+      "case": "omitted_candidate",
+      "exit_code": 1,
+      "result": {
+        "passed": false,
+        "validated_seal_hash": "native-lithium2136",
+        "recomputed_from_declared_inputs": true,
+        "certificate": {
+          "candidate_count": 255,
+          "unique_survivor_count": 1,
+          "dependency_packages_present": true,
+          "exact_mechanism_check": true
+        }
+      }
+    },
+    {
+      "case": "additional_survivor",
+      "exit_code": 1,
+      "result": {
+        "passed": false,
+        "validated_seal_hash": "native-lithium2136",
+        "recomputed_from_declared_inputs": true,
+        "certificate": {
+          "candidate_count": 256,
+          "unique_survivor_count": 1,
+          "dependency_packages_present": true,
+          "exact_mechanism_check": true
+        }
+      }
+    },
+    {
+      "case": "failed_control",
+      "exit_code": 1,
+      "result": {
+        "passed": false,
+        "validated_seal_hash": "native-lithium2136",
+        "recomputed_from_declared_inputs": true,
+        "certificate": {
+          "candidate_count": 256,
+          "unique_survivor_count": 1,
+          "dependency_packages_present": true,
+          "exact_mechanism_check": true
+        }
+      }
+    }
+  ]
+}

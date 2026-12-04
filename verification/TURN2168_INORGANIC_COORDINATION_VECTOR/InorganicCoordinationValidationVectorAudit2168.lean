@@ -1,0 +1,12 @@
+import SFT.Chemistry.InorganicCoordinationValidationVector
+#print axioms SFT.Chemistry.InorganicCoordinationValidationVector.members
+#print axioms SFT.Chemistry.InorganicCoordinationValidationVector.registeredCount
+#print axioms SFT.Chemistry.InorganicCoordinationValidationVector.targetContentPresent
+#print axioms SFT.Chemistry.InorganicCoordinationValidationVector.countCheck
+#print axioms SFT.Chemistry.InorganicCoordinationValidationVector.uniqueCheck
+#print axioms SFT.Chemistry.InorganicCoordinationValidationVector.valueFreeCheck
+#print axioms SFT.Chemistry.InorganicCoordinationValidationVector.originalCountWitness
+#print axioms SFT.Chemistry.InorganicCoordinationValidationVector.originalUniqueWitness
+#print axioms SFT.Chemistry.InorganicCoordinationValidationVector.originalValueFreeWitness
+#print axioms SFT.Chemistry.InorganicCoordinationValidationVector.completeMembershipCount
+#print axioms SFT.Chemistry.InorganicCoordinationValidationVector.appendedRecordsRetainPrefix

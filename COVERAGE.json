@@ -126024,9 +126024,15 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-ASTRO-SOLAR-RADIO-UNIT-RELEASE-002-edf91022ff2d28e6.json",
       "statement": "Every binary increase in release size has the exact inverse binary frequency share, so size times frequency completes One at every generated depth.",
       "title": "Solar/radio unit magnitude-frequency release",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/AstronomyCosmology/SolarRadioUnitRelease.lean",
+        "SFT/AstronomyCosmology/SolarRadioUnitReleaseEntryWitnesses.lean",
+        "SFT/AstronomyCosmology/SolarRadioUnitReleaseEntryGrammar.lean",
+        "SFT/AstronomyCosmology/SolarRadioUnitReleaseEntryControls.lean",
+        "SFT/AstronomyCosmology/SolarRadioUnitReleaseEntryEvidence.lean"
+      ],
+      "artifact_runtime_parity": "PASS complete three-field release record across10sourcecases, all256 alternatives, independent validator and3adverses;12 pinned artifacts.",
       "registration_sha256": "5460638c6bce4dc70c8bb325065315dd0184fb42ba9a11fb6f62344c179e057f",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -126067,6 +126073,16 @@
         "statement": "At every positive generated binary depth k, size ratio 2^k and frequency share 1/2^k multiply to One. The exact magnitude-frequency exponent is One; external solar and radio catalogs test its domain and departures.",
         "status": "independently_replicated",
         "title": "Solar/radio unit magnitude-frequency release"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2133_UNIT_RELEASE_COMPLETION.json",
+      "source_translation": "Complete original solar/radio release operation and all-depth unit-product/count proofs.",
+      "verified_scope": "Exact positive binary size2^k and inverse-frequency share1/2^k, normalized product One at every depth, binary successor, complete generated-row count and all-depth product-check proof. Original default10, exponentOne and nonpositive guard; all three record fields across10 source cases,256 alternatives, controls, closure and independent validator with3adverses.",
+      "component_verification": {
+        "audit": "verification/TURN2133_UNIT_RELEASE/unitrelease2133_full_audit_report.json",
+        "empty_axiom_declarations": 117,
+        "entry_complete": true,
+        "original_independent_validation_passed": true
       }
     },
     {
@@ -208227,13 +208243,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-04T02:01:06.441108+00:00",
+  "updated_at": "2026-12-04T02:11:12.702361+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1338,
-    "fully_reconstructed_claims": 1443,
-    "axiom_free_exported_results": 81830,
-    "axiom_free_audited_definitions_and_theorems": 196580
+    "pending": 1337,
+    "fully_reconstructed_claims": 1444,
+    "axiom_free_exported_results": 81889,
+    "axiom_free_audited_definitions_and_theorems": 196697
   }
 }

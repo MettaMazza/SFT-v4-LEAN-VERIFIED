@@ -1,0 +1,7 @@
+import SFT.AstronomyCosmology.SolarRadioUnitReleaseEntryWitnesses
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitReleaseEntryWitnesses.tenCheck
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitReleaseEntryWitnesses.unitCheck
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitReleaseEntryWitnesses.witnesses
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitReleaseEntryWitnesses.tenCheckPassed
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitReleaseEntryWitnesses.unitCheckPassed
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitReleaseEntryWitnesses.allWitnessesPass

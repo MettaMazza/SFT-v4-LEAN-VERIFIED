@@ -1,0 +1,22 @@
+import SFT.EngineeringTranslation.CompleteProtocolFamily
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.records
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.protocolCount
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.protocols
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.distinctProtocols
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.allCommonFields
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.allResultClasses
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.allUnperformed
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.allForbidOutcomeSelection
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.record
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.countCheck
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.commonCheck
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.outcomesCheck
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.boundaryCheck
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.exactFamilyCount
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.exactDistinctCount
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.originalCountWitness
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.everyCommonFieldRetained
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.everyOutcomeClassRetained
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.everyStatusUnperformed
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.noOutcomeSelectsLaw
+#print axioms SFT.EngineeringTranslation.CompleteProtocolFamily.originalBoundaryWitness

@@ -19703,3 +19703,13 @@ import SFT.EngineeringTranslation.SmithiumIdentificationProtocolEntryGrammar
 import SFT.EngineeringTranslation.SmithiumIdentificationProtocolEntryControls
 
 import SFT.EngineeringTranslation.SmithiumIdentificationProtocolEntryEvidence
+
+import SFT.EngineeringTranslation.CompleteProtocolFamily
+
+import SFT.EngineeringTranslation.CompleteProtocolFamilyEntryWitnesses
+
+import SFT.EngineeringTranslation.CompleteProtocolFamilyEntryGrammar
+
+import SFT.EngineeringTranslation.CompleteProtocolFamilyEntryControls
+
+import SFT.EngineeringTranslation.CompleteProtocolFamilyEntryEvidence

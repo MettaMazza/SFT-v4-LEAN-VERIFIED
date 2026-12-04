@@ -1,0 +1,19 @@
+import SFT.SocialCollectiveSystems.DissipativeCycle
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycle.partition
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycle.balance
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycle.states
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycle.reachesOne
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycle.partValue
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycle.fractionValue
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycle.record
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycle.alternatingImages
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycle.completePartition
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycle.balanceHalf
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycle.exactPeriodTwo
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycle.leastPositivePeriod
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycle.orbitClosed
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycle.neitherOne
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycle.neitherBalance
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycle.neverOne
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycle.neverBalance
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycle.originalMembership

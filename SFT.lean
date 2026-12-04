@@ -19627,3 +19627,13 @@ import SFT.SocialCollectiveSystems.ConsensusPolarizationLockEntryGrammar
 import SFT.SocialCollectiveSystems.ConsensusPolarizationLockEntryControls
 
 import SFT.SocialCollectiveSystems.ConsensusPolarizationLockEntryEvidence
+
+import SFT.SocialCollectiveSystems.DissipativeCycle
+
+import SFT.SocialCollectiveSystems.DissipativeCycleEntryWitnesses
+
+import SFT.SocialCollectiveSystems.DissipativeCycleEntryGrammar
+
+import SFT.SocialCollectiveSystems.DissipativeCycleEntryControls
+
+import SFT.SocialCollectiveSystems.DissipativeCycleEntryEvidence

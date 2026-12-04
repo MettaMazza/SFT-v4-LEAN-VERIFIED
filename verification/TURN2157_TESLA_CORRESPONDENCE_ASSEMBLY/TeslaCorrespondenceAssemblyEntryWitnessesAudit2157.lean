@@ -1,0 +1,3 @@
+import SFT.CrossBranchSynthesis.TeslaCorrespondenceAssemblyEntryWitnesses
+#print axioms SFT.CrossBranchSynthesis.TeslaCorrespondenceAssemblyEntryWitnesses.witnesses
+#print axioms SFT.CrossBranchSynthesis.TeslaCorrespondenceAssemblyEntryWitnesses.allWitnessesPass

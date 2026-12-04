@@ -19805,3 +19805,13 @@ import SFT.CrossBranchSynthesis.PositiveObservableBoundaryEntryGrammar
 import SFT.CrossBranchSynthesis.PositiveObservableBoundaryEntryControls
 
 import SFT.CrossBranchSynthesis.PositiveObservableBoundaryEntryEvidence
+
+import SFT.CrossBranchSynthesis.TeslaCorrespondenceAssembly
+
+import SFT.CrossBranchSynthesis.TeslaCorrespondenceAssemblyEntryWitnesses
+
+import SFT.CrossBranchSynthesis.TeslaCorrespondenceAssemblyEntryGrammar
+
+import SFT.CrossBranchSynthesis.TeslaCorrespondenceAssemblyEntryControls
+
+import SFT.CrossBranchSynthesis.TeslaCorrespondenceAssemblyEntryEvidence

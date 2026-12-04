@@ -1,0 +1,11 @@
+import SFT.SocialCollectiveSystems.ExactSocialFamilySource
+#print axioms SFT.SocialCollectiveSystems.ExactSocialFamilySource.observationPath
+#print axioms SFT.SocialCollectiveSystems.ExactSocialFamilySource.expectedLabel
+#print axioms SFT.SocialCollectiveSystems.ExactSocialFamilySource.requirements
+#print axioms SFT.SocialCollectiveSystems.ExactSocialFamilySource.resultClasses
+#print axioms SFT.SocialCollectiveSystems.ExactSocialFamilySource.sourceTarget
+#print axioms SFT.SocialCollectiveSystems.ExactSocialFamilySource.resultValue
+#print axioms SFT.SocialCollectiveSystems.ExactSocialFamilySource.sevenRequiredGroups
+#print axioms SFT.SocialCollectiveSystems.ExactSocialFamilySource.fiveResultClasses
+#print axioms SFT.SocialCollectiveSystems.ExactSocialFamilySource.emptyAbstract
+#print axioms SFT.SocialCollectiveSystems.ExactSocialFamilySource.orderedAbstract

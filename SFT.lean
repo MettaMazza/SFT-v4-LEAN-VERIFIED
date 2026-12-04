@@ -19637,3 +19637,15 @@ import SFT.SocialCollectiveSystems.DissipativeCycleEntryGrammar
 import SFT.SocialCollectiveSystems.DissipativeCycleEntryControls
 
 import SFT.SocialCollectiveSystems.DissipativeCycleEntryEvidence
+
+import SFT.SocialCollectiveSystems.ExactSocialFamilySource
+
+import SFT.SocialCollectiveSystems.ExactSocialFamilyValidation
+
+import SFT.SocialCollectiveSystems.ExactSocialFamilyEntryWitnesses
+
+import SFT.SocialCollectiveSystems.ExactSocialFamilyEntryGrammar
+
+import SFT.SocialCollectiveSystems.ExactSocialFamilyEntryControls
+
+import SFT.SocialCollectiveSystems.ExactSocialFamilyEntryEvidence

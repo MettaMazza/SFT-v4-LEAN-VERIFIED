@@ -1,0 +1,5 @@
+import SFT.SocialCollectiveSystems.ExactSocialFamilyEntryWitnesses
+#print axioms SFT.SocialCollectiveSystems.ExactSocialFamilyEntryWitnesses.familyCheck
+#print axioms SFT.SocialCollectiveSystems.ExactSocialFamilyEntryWitnesses.witnesses
+#print axioms SFT.SocialCollectiveSystems.ExactSocialFamilyEntryWitnesses.familyCheckPassed
+#print axioms SFT.SocialCollectiveSystems.ExactSocialFamilyEntryWitnesses.allWitnessesPass

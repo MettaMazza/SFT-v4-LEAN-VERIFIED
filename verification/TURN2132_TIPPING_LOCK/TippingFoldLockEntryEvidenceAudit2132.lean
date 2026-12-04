@@ -1,0 +1,18 @@
+import SFT.EarthEnvironment.TippingFoldLockEntryEvidence
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryEvidence.candidateRecord
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryEvidence.completenessRecord
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryEvidence.registrationData
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryEvidence.registration
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryEvidence.generatedCandidateData
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryEvidence.censusData
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryEvidence.census
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryEvidence.decisionData
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryEvidence.decision
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryEvidence.decideCandidate
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryEvidence.closureData
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryEvidence.closure
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryEvidence.lookupDependsOnlyOnIdentifier

@@ -1,0 +1,7 @@
+import SFT.EarthEnvironment.TippingFoldLockEntryWitnesses
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryWitnesses.imagesCheck
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryWitnesses.wholeCheck
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryWitnesses.witnesses
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryWitnesses.imagesCheckPassed
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryWitnesses.wholeCheckPassed
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryWitnesses.allWitnessesPass

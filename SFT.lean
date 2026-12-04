@@ -19545,3 +19545,13 @@ import SFT.Medicine.PlaceboFamilyEntryGrammar
 import SFT.Medicine.PlaceboFamilyEntryControls
 
 import SFT.Medicine.PlaceboFamilyEntryEvidence
+
+import SFT.EarthEnvironment.TippingFoldLock
+
+import SFT.EarthEnvironment.TippingFoldLockEntryWitnesses
+
+import SFT.EarthEnvironment.TippingFoldLockEntryGrammar
+
+import SFT.EarthEnvironment.TippingFoldLockEntryControls
+
+import SFT.EarthEnvironment.TippingFoldLockEntryEvidence

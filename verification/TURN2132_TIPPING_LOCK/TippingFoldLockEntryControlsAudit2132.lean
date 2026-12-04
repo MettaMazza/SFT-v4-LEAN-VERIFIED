@@ -1,0 +1,15 @@
+import SFT.EarthEnvironment.TippingFoldLockEntryControls
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryControls.exclusions
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryControls.closureValue
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryControls.falseCandidate
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryControls.survivorIds
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryControls.record
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryControls.falsePremise
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryControls.tamperedSource
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryControls.tamperedArtifact
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryControls.boundary
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryControls.falsePremisePassed
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryControls.boundaryPassed
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryControls.controlRecords
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryControls.resultData
+#print axioms SFT.EarthEnvironment.TippingFoldLockEntryControls.runControls

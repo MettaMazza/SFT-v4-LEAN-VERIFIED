@@ -127841,9 +127841,15 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-SYNTH-PREDICTION-FALSIFICATION-LEDGER-001-e20dad87a471121f.json",
       "statement": "Every frozen claim retains its sealed formal result and adverse controls; explicitly registered predictions remain immutable before outcomes, and every available empirical execution remains source-custodied without rewriting the prediction.",
       "title": "Complete premeasurement prediction and falsification ledger",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/CrossBranchSynthesis/PredictionFalsificationLedger.lean",
+        "SFT/CrossBranchSynthesis/PredictionFalsificationLedgerEntryWitnesses.lean",
+        "SFT/CrossBranchSynthesis/PredictionFalsificationLedgerEntryGrammar.lean",
+        "SFT/CrossBranchSynthesis/PredictionFalsificationLedgerEntryControls.lean",
+        "SFT/CrossBranchSynthesis/PredictionFalsificationLedgerEntryEvidence.lean"
+      ],
+      "artifact_runtime_parity": "PASS complete original five-field prediction ledger, all256 alternatives, independent validator and3adverses;17 pinned artifacts.",
       "registration_sha256": "8c0e1432ce9d2089f363b7d8d89de82694c5a27f2644def41181e995064fe616",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -127882,6 +127888,16 @@
         "statement": "The frozen ledger contains 1460 claims, 39 explicitly prediction-labelled claims and 1099 claims with empirical-validation records. Every claim has passing adverse controls; outcomes cannot rewrite sealed statements.",
         "status": "independently_replicated",
         "title": "Complete premeasurement prediction and falsification ledger"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2159_PREDICTION_FALSIFICATION_LEDGER_COMPLETION.json",
+      "source_translation": "Complete original prediction/falsification ledger and all original witnesses.",
+      "verified_scope": "Original five-field prediction ledger projected from freshly identity-checked frozen input; all source coordinates are preserved and outcome rewrite is false for the entire original operation. All three original count/control/direction witnesses, six dependencies,256 candidates, controls, closure and independent validator plus three adverses are retained.",
+      "component_verification": {
+        "audit": "verification/TURN2159_PREDICTION_FALSIFICATION_LEDGER/predictionledger2159_full_audit_report.json",
+        "empty_axiom_declarations": 111,
+        "entry_complete": true,
+        "original_independent_validation_passed": true
       }
     },
     {
@@ -208648,13 +208664,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-04T09:56:20.158398+00:00",
+  "updated_at": "2026-12-04T10:02:38.021610+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1312,
-    "fully_reconstructed_claims": 1469,
-    "axiom_free_exported_results": 83313,
-    "axiom_free_audited_definitions_and_theorems": 199511
+    "pending": 1311,
+    "fully_reconstructed_claims": 1470,
+    "axiom_free_exported_results": 83370,
+    "axiom_free_audited_definitions_and_theorems": 199622
   }
 }

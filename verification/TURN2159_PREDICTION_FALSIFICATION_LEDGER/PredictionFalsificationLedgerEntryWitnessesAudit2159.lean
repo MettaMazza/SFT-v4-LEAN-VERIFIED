@@ -1,0 +1,3 @@
+import SFT.CrossBranchSynthesis.PredictionFalsificationLedgerEntryWitnesses
+#print axioms SFT.CrossBranchSynthesis.PredictionFalsificationLedgerEntryWitnesses.witnesses
+#print axioms SFT.CrossBranchSynthesis.PredictionFalsificationLedgerEntryWitnesses.allWitnessesPass

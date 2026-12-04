@@ -19765,3 +19765,13 @@ import SFT.CrossBranchSynthesis.CommonDescentIdentityEntryGrammar
 import SFT.CrossBranchSynthesis.CommonDescentIdentityEntryControls
 
 import SFT.CrossBranchSynthesis.CommonDescentIdentityEntryEvidence
+
+import SFT.CrossBranchSynthesis.WaveModeIdentity
+
+import SFT.CrossBranchSynthesis.WaveModeIdentityEntryWitnesses
+
+import SFT.CrossBranchSynthesis.WaveModeIdentityEntryGrammar
+
+import SFT.CrossBranchSynthesis.WaveModeIdentityEntryControls
+
+import SFT.CrossBranchSynthesis.WaveModeIdentityEntryEvidence

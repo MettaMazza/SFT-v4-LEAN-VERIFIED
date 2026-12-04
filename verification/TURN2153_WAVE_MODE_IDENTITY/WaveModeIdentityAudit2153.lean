@@ -1,0 +1,17 @@
+import SFT.CrossBranchSynthesis.WaveModeIdentity
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentity.sourceReturnRecurrence
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentity.longitudinalRoles
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentity.transverseRoles
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentity.completeSpatialRoles
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentity.modeSubstancesIdentical
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentity.countCheck
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentity.typesCheck
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentity.record
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentity.originalCountWitness
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentity.originalTypesWitness
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentity.originalExhaustion
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentity.forcedRoleInventory
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentity.forcedTransverseRank
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentity.completeHeldBoundary
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentity.sharedRecurrence
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentity.orientationRetained

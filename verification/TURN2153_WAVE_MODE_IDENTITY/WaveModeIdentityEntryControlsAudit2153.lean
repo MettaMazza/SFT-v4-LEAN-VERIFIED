@@ -1,0 +1,15 @@
+import SFT.CrossBranchSynthesis.WaveModeIdentityEntryControls
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentityEntryControls.exclusions
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentityEntryControls.closureValue
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentityEntryControls.falseCandidate
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentityEntryControls.survivorIds
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentityEntryControls.record
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentityEntryControls.falsePremise
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentityEntryControls.tamperedSource
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentityEntryControls.tamperedArtifact
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentityEntryControls.boundary
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentityEntryControls.falsePremisePassed
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentityEntryControls.boundaryPassed
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentityEntryControls.controlRecords
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentityEntryControls.resultData
+#print axioms SFT.CrossBranchSynthesis.WaveModeIdentityEntryControls.runControls

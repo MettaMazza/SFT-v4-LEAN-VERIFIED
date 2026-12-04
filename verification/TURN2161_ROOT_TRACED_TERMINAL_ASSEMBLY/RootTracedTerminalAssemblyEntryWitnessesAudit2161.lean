@@ -1,0 +1,3 @@
+import SFT.CrossBranchSynthesis.RootTracedTerminalAssemblyEntryWitnesses
+#print axioms SFT.CrossBranchSynthesis.RootTracedTerminalAssemblyEntryWitnesses.witnesses
+#print axioms SFT.CrossBranchSynthesis.RootTracedTerminalAssemblyEntryWitnesses.allWitnessesPass

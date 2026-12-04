@@ -1,0 +1,17 @@
+import SFT.CrossBranchSynthesis.RootTracedTerminalAssembly
+#print axioms SFT.CrossBranchSynthesis.RootTracedTerminalAssembly.graphRecord
+#print axioms SFT.CrossBranchSynthesis.RootTracedTerminalAssembly.fromPrior
+#print axioms SFT.CrossBranchSynthesis.RootTracedTerminalAssembly.admitted
+#print axioms SFT.CrossBranchSynthesis.RootTracedTerminalAssembly.graphValue
+#print axioms SFT.CrossBranchSynthesis.RootTracedTerminalAssembly.inputCheck
+#print axioms SFT.CrossBranchSynthesis.RootTracedTerminalAssembly.graphCheck
+#print axioms SFT.CrossBranchSynthesis.RootTracedTerminalAssembly.edgesCheck
+#print axioms SFT.CrossBranchSynthesis.RootTracedTerminalAssembly.record
+#print axioms SFT.CrossBranchSynthesis.RootTracedTerminalAssembly.originalInputWitness
+#print axioms SFT.CrossBranchSynthesis.RootTracedTerminalAssembly.originalGraphWitness
+#print axioms SFT.CrossBranchSynthesis.RootTracedTerminalAssembly.originalEdgesWitness
+#print axioms SFT.CrossBranchSynthesis.RootTracedTerminalAssembly.originalRootRetained
+#print axioms SFT.CrossBranchSynthesis.RootTracedTerminalAssembly.noTraceFailure
+#print axioms SFT.CrossBranchSynthesis.RootTracedTerminalAssembly.completeEdgeCount
+#print axioms SFT.CrossBranchSynthesis.RootTracedTerminalAssembly.frozenNodeCount
+#print axioms SFT.CrossBranchSynthesis.RootTracedTerminalAssembly.allSourceFieldsPreserved

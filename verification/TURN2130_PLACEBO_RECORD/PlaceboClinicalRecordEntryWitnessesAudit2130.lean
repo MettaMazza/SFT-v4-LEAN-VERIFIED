@@ -1,0 +1,9 @@
+import SFT.Medicine.PlaceboClinicalRecordEntryWitnesses
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryWitnesses.eightCheck
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryWitnesses.pairsCheck
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryWitnesses.objectiveCheck
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryWitnesses.witnesses
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryWitnesses.eightCheckPassed
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryWitnesses.pairsCheckPassed
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryWitnesses.objectiveCheckPassed
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryWitnesses.allWitnessesPass

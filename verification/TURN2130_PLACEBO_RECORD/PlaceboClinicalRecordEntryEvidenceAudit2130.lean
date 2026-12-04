@@ -1,0 +1,18 @@
+import SFT.Medicine.PlaceboClinicalRecordEntryEvidence
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryEvidence.candidateRecord
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryEvidence.completenessRecord
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryEvidence.registrationData
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryEvidence.registration
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryEvidence.generatedCandidateData
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryEvidence.censusData
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryEvidence.census
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryEvidence.decisionData
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryEvidence.decision
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryEvidence.decideCandidate
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryEvidence.closureData
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryEvidence.closure
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryEvidence.lookupDependsOnlyOnIdentifier

@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "validator_sha256": "0bb43a81469241a58dca4e489f9090dcb5e5e4798893d2555713805929c8bcd6",
+  "cases": [
+    {
+      "case": "original",
+      "exit_code": 0,
+      "result": {
+        "certificate": {
+          "candidate_count": 256,
+          "candidate_order_reconstructed": true,
+          "decision_vector_reconstructed": true,
+          "dependency_packages_present": true,
+          "exact_mechanism_check": true,
+          "unique_survivor_count": 1
+        },
+        "passed": true,
+        "recomputed_from_declared_inputs": true,
+        "validated_seal_hash": "native-placeborecord2130"
+      }
+    },
+    {
+      "case": "omitted_candidate",
+      "exit_code": 1,
+      "result": {
+        "certificate": {
+          "candidate_count": 255,
+          "candidate_order_reconstructed": false,
+          "decision_vector_reconstructed": true,
+          "dependency_packages_present": true,
+          "exact_mechanism_check": true,
+          "unique_survivor_count": 1
+        },
+        "passed": false,
+        "recomputed_from_declared_inputs": true,
+        "validated_seal_hash": "native-placeborecord2130"
+      }
+    },
+    {
+      "case": "additional_survivor",
+      "exit_code": 1,
+      "result": {
+        "certificate": {
+          "candidate_count": 256,
+          "candidate_order_reconstructed": true,
+          "decision_vector_reconstructed": false,
+          "dependency_packages_present": true,
+          "exact_mechanism_check": true,
+          "unique_survivor_count": 1
+        },
+        "passed": false,
+        "recomputed_from_declared_inputs": true,
+        "validated_seal_hash": "native-placeborecord2130"
+      }
+    },
+    {
+      "case": "failed_control",
+      "exit_code": 1,
+      "result": {
+        "certificate": {
+          "candidate_count": 256,
+          "candidate_order_reconstructed": true,
+          "decision_vector_reconstructed": true,
+          "dependency_packages_present": true,
+          "exact_mechanism_check": true,
+          "unique_survivor_count": 1
+        },
+        "passed": false,
+        "recomputed_from_declared_inputs": true,
+        "validated_seal_hash": "native-placeborecord2130"
+      }
+    }
+  ]
+}

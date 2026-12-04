@@ -19523,3 +19523,13 @@ import SFT.Medicine.PlaceboAvailableStateEntryGrammar
 import SFT.Medicine.PlaceboAvailableStateEntryControls
 
 import SFT.Medicine.PlaceboAvailableStateEntryEvidence
+
+import SFT.Medicine.PlaceboClinicalRecord
+
+import SFT.Medicine.PlaceboClinicalRecordEntryWitnesses
+
+import SFT.Medicine.PlaceboClinicalRecordEntryGrammar
+
+import SFT.Medicine.PlaceboClinicalRecordEntryControls
+
+import SFT.Medicine.PlaceboClinicalRecordEntryEvidence

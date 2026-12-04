@@ -125501,9 +125501,15 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-MED-PLACEBO-OBJECTIVE-REPORT-SEPARATION-002-b80dc8fea8258a86.json",
       "statement": "A placebo/nocebo physiological claim requires a comparator-bound objective measurement while report, expectation and every clinical control remain distinct.",
       "title": "Objective physiology and report separation",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Medicine/PlaceboClinicalRecord.lean",
+        "SFT/Medicine/PlaceboClinicalRecordEntryWitnesses.lean",
+        "SFT/Medicine/PlaceboClinicalRecordEntryGrammar.lean",
+        "SFT/Medicine/PlaceboClinicalRecordEntryControls.lean",
+        "SFT/Medicine/PlaceboClinicalRecordEntryEvidence.lean"
+      ],
+      "artifact_runtime_parity": "PASS complete five-field clinical record with8 distinct fields and28 pairs, all256 alternatives, independent validator and3adverses;12 pinned artifacts.",
       "registration_sha256": "6b5176b11ee0c2c370b57764a3ef5f922263b5f582f594eb0d66021b495b9a20",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -125543,6 +125549,16 @@
         "statement": "The complete record has eight distinct fields and 28 pairwise distinctions. Patient report alone never establishes objective physiology. Objective biomarker, comparator, expectation, allocation/blinding, intervention, adverse/absence rows and bounded follow-up are mandatory retained records.",
         "status": "independently_replicated",
         "title": "Objective physiology and report separation"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2130_PLACEBO_RECORD_COMPLETION.json",
+      "source_translation": "Complete original clinical record and all28 pairwise distinctions.",
+      "verified_scope": "Exact eight-field clinical tuple, complete ordered28-pair enumeration and pairwise label distinction, objective biomarker/comparator requirement and separate report/outcome flags. All five original top-level record fields,256 alternatives, controls, closure and independent validator with3adverses.",
+      "component_verification": {
+        "audit": "verification/TURN2130_PLACEBO_RECORD/placeborecord2130_full_audit_report.json",
+        "empty_axiom_declarations": 114,
+        "entry_complete": true,
+        "original_independent_validation_passed": true
       }
     },
     {
@@ -208178,13 +208194,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-04T01:32:52.049798+00:00",
+  "updated_at": "2026-12-04T01:38:27.281487+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1341,
-    "fully_reconstructed_claims": 1440,
-    "axiom_free_exported_results": 81656,
-    "axiom_free_audited_definitions_and_theorems": 196218
+    "pending": 1340,
+    "fully_reconstructed_claims": 1441,
+    "axiom_free_exported_results": 81714,
+    "axiom_free_audited_definitions_and_theorems": 196332
   }
 }

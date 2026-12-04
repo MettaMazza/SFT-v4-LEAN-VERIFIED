@@ -1,0 +1,15 @@
+import SFT.Medicine.PlaceboClinicalRecordEntryControls
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryControls.exclusions
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryControls.closureValue
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryControls.falseCandidate
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryControls.survivorIds
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryControls.record
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryControls.falsePremise
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryControls.tamperedSource
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryControls.tamperedArtifact
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryControls.boundary
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryControls.falsePremisePassed
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryControls.boundaryPassed
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryControls.controlRecords
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryControls.resultData
+#print axioms SFT.Medicine.PlaceboClinicalRecordEntryControls.runControls

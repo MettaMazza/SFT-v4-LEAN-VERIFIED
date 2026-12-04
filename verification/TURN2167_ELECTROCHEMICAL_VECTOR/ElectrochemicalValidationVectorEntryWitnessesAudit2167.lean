@@ -1,0 +1,3 @@
+import SFT.Chemistry.ElectrochemicalValidationVectorEntryWitnesses
+#print axioms SFT.Chemistry.ElectrochemicalValidationVectorEntryWitnesses.witnesses
+#print axioms SFT.Chemistry.ElectrochemicalValidationVectorEntryWitnesses.allWitnessesPass

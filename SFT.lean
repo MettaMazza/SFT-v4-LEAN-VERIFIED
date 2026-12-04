@@ -19909,3 +19909,13 @@ import SFT.Chemistry.SpectroscopyValidationVectorEntryGrammar
 import SFT.Chemistry.SpectroscopyValidationVectorEntryControls
 
 import SFT.Chemistry.SpectroscopyValidationVectorEntryEvidence
+
+import SFT.Chemistry.ElectrochemicalValidationVector
+
+import SFT.Chemistry.ElectrochemicalValidationVectorEntryWitnesses
+
+import SFT.Chemistry.ElectrochemicalValidationVectorEntryGrammar
+
+import SFT.Chemistry.ElectrochemicalValidationVectorEntryControls
+
+import SFT.Chemistry.ElectrochemicalValidationVectorEntryEvidence

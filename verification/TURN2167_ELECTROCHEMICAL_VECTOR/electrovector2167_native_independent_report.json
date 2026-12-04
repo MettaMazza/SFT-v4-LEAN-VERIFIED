@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "validator_sha256": "d51f8fbc878c68fa36b938d22a99ecf6be8f10ed00277b654f13d2b4acddf248",
+  "cases": [
+    {
+      "case": "original",
+      "exit_code": 0,
+      "result": {
+        "passed": true,
+        "validated_seal_hash": "native-electrovector2167",
+        "recomputed_from_declared_inputs": true,
+        "certificate": {
+          "candidate_count": 256,
+          "unique_survivor_count": 1,
+          "complete_member_count": 17,
+          "complete_vector_reconstruction": true
+        }
+      }
+    },
+    {
+      "case": "omitted_candidate",
+      "exit_code": 1,
+      "result": {
+        "passed": false,
+        "validated_seal_hash": "native-electrovector2167",
+        "recomputed_from_declared_inputs": true,
+        "certificate": {
+          "candidate_count": 255,
+          "unique_survivor_count": 1,
+          "complete_member_count": 17,
+          "complete_vector_reconstruction": true
+        }
+      }
+    },
+    {
+      "case": "additional_survivor",
+      "exit_code": 1,
+      "result": {
+        "passed": false,
+        "validated_seal_hash": "native-electrovector2167",
+        "recomputed_from_declared_inputs": true,
+        "certificate": {
+          "candidate_count": 256,
+          "unique_survivor_count": 1,
+          "complete_member_count": 17,
+          "complete_vector_reconstruction": true
+        }
+      }
+    },
+    {
+      "case": "failed_control",
+      "exit_code": 1,
+      "result": {
+        "passed": false,
+        "validated_seal_hash": "native-electrovector2167",
+        "recomputed_from_declared_inputs": true,
+        "certificate": {
+          "candidate_count": 256,
+          "unique_survivor_count": 1,
+          "complete_member_count": 17,
+          "complete_vector_reconstruction": true
+        }
+      }
+    }
+  ]
+}

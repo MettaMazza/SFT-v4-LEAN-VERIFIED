@@ -1,0 +1,23 @@
+import SFT.SocialCollectiveSystems.PreferentialFlow
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.capacity
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.capacityAtLeastTwo
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.retainedPositive
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.routed
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.retained
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.routedReduced
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.retainedReduced
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.routedCounts
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.retainedCounts
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.completeOne
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.capacityDoubles
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.strictRetained
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.conservationCheck
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.orderCheck
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.conservationPassed
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.orderPassed
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.fractionValue
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.rowValue
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.record
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.everyConservationCheck
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.everyOrderCheck
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlow.originalSevenRows

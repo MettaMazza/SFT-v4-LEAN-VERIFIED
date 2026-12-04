@@ -19607,3 +19607,13 @@ import SFT.AstronomyCosmology.PriorReturnFamilyEntryGrammar
 import SFT.AstronomyCosmology.PriorReturnFamilyEntryControls
 
 import SFT.AstronomyCosmology.PriorReturnFamilyEntryEvidence
+
+import SFT.SocialCollectiveSystems.PreferentialFlow
+
+import SFT.SocialCollectiveSystems.PreferentialFlowEntryWitnesses
+
+import SFT.SocialCollectiveSystems.PreferentialFlowEntryGrammar
+
+import SFT.SocialCollectiveSystems.PreferentialFlowEntryControls
+
+import SFT.SocialCollectiveSystems.PreferentialFlowEntryEvidence

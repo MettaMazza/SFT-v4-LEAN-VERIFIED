@@ -1,0 +1,7 @@
+import SFT.SocialCollectiveSystems.PreferentialFlowEntryWitnesses
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlowEntryWitnesses.conservationCheck
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlowEntryWitnesses.orderCheck
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlowEntryWitnesses.witnesses
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlowEntryWitnesses.conservationCheckPassed
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlowEntryWitnesses.orderCheckPassed
+#print axioms SFT.SocialCollectiveSystems.PreferentialFlowEntryWitnesses.allWitnessesPass

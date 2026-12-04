@@ -126380,9 +126380,15 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-SOCIAL-PREFERENTIAL-FLOW-INEQUALITY-002-04a60e9ee095d1a9.json",
       "statement": "Repeated preferential routing generates complementary exact shares while conserving One.",
       "title": "Exact preferential-flow inequality",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/SocialCollectiveSystems/PreferentialFlow.lean",
+        "SFT/SocialCollectiveSystems/PreferentialFlowEntryWitnesses.lean",
+        "SFT/SocialCollectiveSystems/PreferentialFlowEntryGrammar.lean",
+        "SFT/SocialCollectiveSystems/PreferentialFlowEntryControls.lean",
+        "SFT/SocialCollectiveSystems/PreferentialFlowEntryEvidence.lean"
+      ],
+      "artifact_runtime_parity": "PASS complete three-field preferential-flow record across10sourcecases, all256 alternatives, independent validator and3adverses;10 pinned artifacts.",
       "registration_sha256": "1a241ef28b24009d21545307ca96e263ff563756242718f6c61ef56387c66aa0",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -126417,6 +126423,16 @@
         "statement": "At depth n the shares are 1/2^n and One minus 1/2^n. They complete One at every step and the retained majority rises strictly across every positive finite successor.",
         "status": "independently_replicated",
         "title": "Exact preferential-flow inequality"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2138_PREFERENTIAL_FLOW_COMPLETION.json",
+      "source_translation": "Complete original preferential-flow operation and all-depth conservation/strict-rise proofs.",
+      "verified_scope": "Exact dyadic routed share1/2^n and retained complement(2^n-1)/2^n, reduced-count and conservation proofs, strict retained-share increase at every positive successor and all-row Boolean proofs. Original default7 and empty negative/zero depth rows; all three output fields across10 source cases,256 alternatives, controls, closure and independent validator with3adverses.",
+      "component_verification": {
+        "audit": "verification/TURN2138_PREFERENTIAL_FLOW/flow2138_full_audit_report.json",
+        "empty_axiom_declarations": 118,
+        "entry_complete": true,
+        "original_independent_validation_passed": true
       }
     },
     {
@@ -208308,13 +208324,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-04T02:39:48.650571+00:00",
+  "updated_at": "2026-12-04T02:48:23.998597+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1333,
-    "fully_reconstructed_claims": 1448,
-    "axiom_free_exported_results": 82112,
-    "axiom_free_audited_definitions_and_theorems": 197156
+    "pending": 1332,
+    "fully_reconstructed_claims": 1449,
+    "axiom_free_exported_results": 82175,
+    "axiom_free_audited_definitions_and_theorems": 197274
   }
 }

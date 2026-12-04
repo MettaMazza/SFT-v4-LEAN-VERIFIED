@@ -19959,3 +19959,13 @@ import SFT.Chemistry.CrossSourceReproducibilityValidationVectorEntryGrammar
 import SFT.Chemistry.CrossSourceReproducibilityValidationVectorEntryControls
 
 import SFT.Chemistry.CrossSourceReproducibilityValidationVectorEntryEvidence
+
+import SFT.Chemistry.AdverseOutOfBoundValidationVector
+
+import SFT.Chemistry.AdverseOutOfBoundValidationVectorEntryWitnesses
+
+import SFT.Chemistry.AdverseOutOfBoundValidationVectorEntryGrammar
+
+import SFT.Chemistry.AdverseOutOfBoundValidationVectorEntryControls
+
+import SFT.Chemistry.AdverseOutOfBoundValidationVectorEntryEvidence

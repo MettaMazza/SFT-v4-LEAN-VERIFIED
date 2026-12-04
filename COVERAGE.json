@@ -129045,9 +129045,17 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-CHEM-VALIDATION-ADVERSE-OUT-OF-BOUND-VECTOR-011-68919fc8d349fd2c.json",
       "statement": "The complete frozen adverse, absent, unavailable, unresolved, tampered and scope-boundary evidence vector retains every one of its 263 named Chemistry claim memberships, current receipts, controls, target-custody records, sources, measurements, adverse rows and explicit formal-only boundaries without aggregate scoring or omission.",
       "title": "Complete adverse and out-of-bound Chemistry vector",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Chemistry/AdverseOutOfBoundValidationVector.lean",
+        "SFT/Chemistry/AdverseOutOfBoundValidationVectorEntryWitnesses.lean",
+        "SFT/Chemistry/AdverseOutOfBoundValidationVectorEntryGrammar.lean",
+        "SFT/Chemistry/AdverseOutOfBoundValidationVectorEntryControls.lean",
+        "SFT/Chemistry/AdverseOutOfBoundValidationVectorEntryEvidence.lean",
+        "SFT/Chemistry/ValidationVectorV2Source.lean",
+        "SFT/Chemistry/ValidationVectorV2Experiment.lean"
+      ],
+      "artifact_runtime_parity": "PASS full original receipt and source check, all256 alternatives, independent validator and three adverses, three native empirical guards;535 pinned artifacts.",
       "registration_sha256": "f7ea1d3d01248352392c0c701084150f21c5b599ea58c04150c37b61cbc28b02",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -129344,6 +129352,16 @@
         "statement": "VALID-011 uniquely requires a complete member-by-member, receipt-bound, post-seal evidence vector across all 263 registered claims, retaining actual closure scopes, all outcomes and every explicit unmeasured boundary.",
         "status": "empirically_tested",
         "title": "Complete adverse and out-of-bound Chemistry vector"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2172_ADVERSE_OUT_OF_BOUND_VECTOR_COMPLETION.json",
+      "source_translation": "Complete original adverse and out-of-bound validation vector and native validation operations.",
+      "verified_scope": "Original adverse and out-of-bound validation vector: all 263 named memberships and 1052 member-file bindings, original vector identity and seal-before-release custody, complete original receipt, 256 candidates, controls and independent validator. Reuses completed member derivations; retains original measurements and formal-only boundaries without aggregation or omission.",
+      "component_verification": {
+        "audit": "verification/TURN2172_ADVERSE_OUT_OF_BOUND_VECTOR/adversevector2172_full_audit_report.json",
+        "empty_axiom_declarations": 131,
+        "entry_complete": true,
+        "original_independent_validation_passed": true
       }
     },
     {
@@ -208876,13 +208894,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-04T16:30:15.149756+00:00",
+  "updated_at": "2026-12-04T16:42:59.833266+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1299,
-    "fully_reconstructed_claims": 1482,
-    "axiom_free_exported_results": 84001,
-    "axiom_free_audited_definitions_and_theorems": 200900
+    "pending": 1298,
+    "fully_reconstructed_claims": 1483,
+    "axiom_free_exported_results": 84053,
+    "axiom_free_audited_definitions_and_theorems": 201003
   }
 }

@@ -1,0 +1,15 @@
+import SFT.Biology.HomochiralAmplificationEntryControls
+#print axioms SFT.Biology.HomochiralAmplificationEntryControls.exclusions
+#print axioms SFT.Biology.HomochiralAmplificationEntryControls.closureValue
+#print axioms SFT.Biology.HomochiralAmplificationEntryControls.falseCandidate
+#print axioms SFT.Biology.HomochiralAmplificationEntryControls.survivorIds
+#print axioms SFT.Biology.HomochiralAmplificationEntryControls.record
+#print axioms SFT.Biology.HomochiralAmplificationEntryControls.falsePremise
+#print axioms SFT.Biology.HomochiralAmplificationEntryControls.tamperedSource
+#print axioms SFT.Biology.HomochiralAmplificationEntryControls.tamperedArtifact
+#print axioms SFT.Biology.HomochiralAmplificationEntryControls.boundary
+#print axioms SFT.Biology.HomochiralAmplificationEntryControls.falsePremisePassed
+#print axioms SFT.Biology.HomochiralAmplificationEntryControls.boundaryPassed
+#print axioms SFT.Biology.HomochiralAmplificationEntryControls.controlRecords
+#print axioms SFT.Biology.HomochiralAmplificationEntryControls.resultData
+#print axioms SFT.Biology.HomochiralAmplificationEntryControls.runControls

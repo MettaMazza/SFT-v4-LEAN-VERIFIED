@@ -1,0 +1,7 @@
+import SFT.Biology.HomochiralAmplificationEntryWitnesses
+#print axioms SFT.Biology.HomochiralAmplificationEntryWitnesses.firstCheck
+#print axioms SFT.Biology.HomochiralAmplificationEntryWitnesses.monotoneCheck
+#print axioms SFT.Biology.HomochiralAmplificationEntryWitnesses.witnesses
+#print axioms SFT.Biology.HomochiralAmplificationEntryWitnesses.firstCheckPassed
+#print axioms SFT.Biology.HomochiralAmplificationEntryWitnesses.monotoneCheckPassed
+#print axioms SFT.Biology.HomochiralAmplificationEntryWitnesses.allWitnessesPass

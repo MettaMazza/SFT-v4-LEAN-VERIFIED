@@ -19441,3 +19441,13 @@ import SFT.Biology.AutocatalyticIgnitionEntryGrammar
 import SFT.Biology.AutocatalyticIgnitionEntryControls
 
 import SFT.Biology.AutocatalyticIgnitionEntryEvidence
+
+import SFT.Biology.HomochiralAmplification
+
+import SFT.Biology.HomochiralAmplificationEntryWitnesses
+
+import SFT.Biology.HomochiralAmplificationEntryGrammar
+
+import SFT.Biology.HomochiralAmplificationEntryControls
+
+import SFT.Biology.HomochiralAmplificationEntryEvidence

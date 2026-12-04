@@ -1,0 +1,18 @@
+import SFT.Biology.HomochiralAmplificationEntryEvidence
+#print axioms SFT.Biology.HomochiralAmplificationEntryEvidence.candidateRecord
+#print axioms SFT.Biology.HomochiralAmplificationEntryEvidence.completenessRecord
+#print axioms SFT.Biology.HomochiralAmplificationEntryEvidence.registrationData
+#print axioms SFT.Biology.HomochiralAmplificationEntryEvidence.registration
+#print axioms SFT.Biology.HomochiralAmplificationEntryEvidence.generatedCandidateData
+#print axioms SFT.Biology.HomochiralAmplificationEntryEvidence.censusData
+#print axioms SFT.Biology.HomochiralAmplificationEntryEvidence.census
+#print axioms SFT.Biology.HomochiralAmplificationEntryEvidence.decisionData
+#print axioms SFT.Biology.HomochiralAmplificationEntryEvidence.decision
+#print axioms SFT.Biology.HomochiralAmplificationEntryEvidence.decideCandidate
+#print axioms SFT.Biology.HomochiralAmplificationEntryEvidence.closureData
+#print axioms SFT.Biology.HomochiralAmplificationEntryEvidence.closure
+#print axioms SFT.Biology.HomochiralAmplificationEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Biology.HomochiralAmplificationEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Biology.HomochiralAmplificationEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Biology.HomochiralAmplificationEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Biology.HomochiralAmplificationEntryEvidence.lookupDependsOnlyOnIdentifier

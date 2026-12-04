@@ -19775,3 +19775,13 @@ import SFT.CrossBranchSynthesis.WaveModeIdentityEntryGrammar
 import SFT.CrossBranchSynthesis.WaveModeIdentityEntryControls
 
 import SFT.CrossBranchSynthesis.WaveModeIdentityEntryEvidence
+
+import SFT.CrossBranchSynthesis.SecondHarmonicIdentity
+
+import SFT.CrossBranchSynthesis.SecondHarmonicIdentityEntryWitnesses
+
+import SFT.CrossBranchSynthesis.SecondHarmonicIdentityEntryGrammar
+
+import SFT.CrossBranchSynthesis.SecondHarmonicIdentityEntryControls
+
+import SFT.CrossBranchSynthesis.SecondHarmonicIdentityEntryEvidence

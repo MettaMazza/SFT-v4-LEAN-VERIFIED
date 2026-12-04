@@ -1,0 +1,16 @@
+import SFT.CrossBranchSynthesis.SecondHarmonicIdentity
+#print axioms SFT.CrossBranchSynthesis.SecondHarmonicIdentity.parts
+#print axioms SFT.CrossBranchSynthesis.SecondHarmonicIdentity.rows
+#print axioms SFT.CrossBranchSynthesis.SecondHarmonicIdentity.doublingCheck
+#print axioms SFT.CrossBranchSynthesis.SecondHarmonicIdentity.operationCount
+#print axioms SFT.CrossBranchSynthesis.SecondHarmonicIdentity.countCheck
+#print axioms SFT.CrossBranchSynthesis.SecondHarmonicIdentity.positiveValue
+#print axioms SFT.CrossBranchSynthesis.SecondHarmonicIdentity.record
+#print axioms SFT.CrossBranchSynthesis.SecondHarmonicIdentity.originalDoublingWitness
+#print axioms SFT.CrossBranchSynthesis.SecondHarmonicIdentity.originalCountWitness
+#print axioms SFT.CrossBranchSynthesis.SecondHarmonicIdentity.allOriginalRows
+#print axioms SFT.CrossBranchSynthesis.SecondHarmonicIdentity.exactCopyCount
+#print axioms SFT.CrossBranchSynthesis.SecondHarmonicIdentity.exactBeforeOrAtCompletion
+#print axioms SFT.CrossBranchSynthesis.SecondHarmonicIdentity.sourceSumEqualsFold
+#print axioms SFT.CrossBranchSynthesis.SecondHarmonicIdentity.completedHalf
+#print axioms SFT.CrossBranchSynthesis.SecondHarmonicIdentity.fullDoubleAndCast

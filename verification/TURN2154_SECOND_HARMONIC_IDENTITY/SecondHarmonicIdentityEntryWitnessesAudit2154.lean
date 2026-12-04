@@ -1,0 +1,3 @@
+import SFT.CrossBranchSynthesis.SecondHarmonicIdentityEntryWitnesses
+#print axioms SFT.CrossBranchSynthesis.SecondHarmonicIdentityEntryWitnesses.witnesses
+#print axioms SFT.CrossBranchSynthesis.SecondHarmonicIdentityEntryWitnesses.allWitnessesPass

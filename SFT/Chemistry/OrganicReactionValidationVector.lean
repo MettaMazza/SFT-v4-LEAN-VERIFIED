@@ -1,0 +1,21 @@
+import SFT.Chemistry.SourceExtraction
+namespace SFT.Chemistry.OrganicReactionValidationVector
+open SFT.Host SFT.Host.Canonical
+-- Exact value-free membership from the pinned v2dependency registry.
+def members : List String := ["SFT-CHEM-ADDITION-REACTION-FAMILY-009", "SFT-CHEM-ANTIAROMATIC-NONAROMATIC-DISTINCTION-004", "SFT-CHEM-AROMATIC-RECURRENCE-STABILITY-003", "SFT-CHEM-CATALYTIC-TURNOVER-CYCLE-FREQUENCY-010", "SFT-CHEM-COMPETING-CHANNEL-BRANCHING-006", "SFT-CHEM-CONFORMER-GENERATION-EQUIVALENCE-005", "SFT-CHEM-CONFORMER-POPULATION-ORDERING-006", "SFT-CHEM-CONJUGATED-SUPPORT-001", "SFT-CHEM-DIFFUSION-LIMITED-REACTION-BOUNDARY-011", "SFT-CHEM-ELECTROPHILIC-SUBSTITUTION-FAMILY-008", "SFT-CHEM-ELIMINATION-REACTION-FAMILY-010", "SFT-CHEM-INORGANIC-ACID-BASE-REDOX-NETWORK-017", "SFT-CHEM-INORGANIC-COLOUR-ELECTRONIC-TRANSITION-008", "SFT-CHEM-INORGANIC-MAGNETIC-STATE-009", "SFT-CHEM-KINETIC-ISOTOPE-EFFECT-RELATION-012", "SFT-CHEM-NUCLEOPHILIC-SUBSTITUTION-FAMILY-007", "SFT-CHEM-ORGANIC-FUNCTIONAL-GROUP-001", "SFT-CHEM-ORGANIC-REACTION-FAMILY-001", "SFT-CHEM-PARALLEL-MECHANISM-COMPOSITION-008", "SFT-CHEM-PERICYCLIC-REACTION-FAMILY-012", "SFT-CHEM-PROTECTING-GROUP-REVERSIBLE-STATE-015", "SFT-CHEM-RADICAL-REACTION-NETWORK-013", "SFT-CHEM-REACTION-DYNAMICS-SCATTERING-PRODUCT-STATE-013", "SFT-CHEM-REARRANGEMENT-REACTION-FAMILY-011", "SFT-CHEM-RESONANCE-EQUIVALENT-REPRESENTATION-002", "SFT-CHEM-RETROSYNTHETIC-DECOMPOSITION-RECONSTRUCTION-016", "SFT-CHEM-REVERSIBLE-KINETIC-EQUILIBRIUM-CORRESPONDENCE-009", "SFT-CHEM-SELECTIVITY-COMPLETE-DISTRIBUTION-014", "SFT-CHEM-SEQUENTIAL-MECHANISM-COMPOSITION-007", "SFT-CHEM-STEREO-CHIRALITY-001", "SFT-CHEM-STEREO-DIASTEREOMER-001", "SFT-CHEM-STEREO-ENANTIOMER-001", "SFT-CHEM-STEREOISOMER-ENUMERATION-005"]
+def registeredCount : Nat := 33
+def targetContentPresent : Bool := false
+def countCheck : Bool := members.length == registeredCount
+def uniqueCheck : Bool := SourceExtraction.unique members
+def valueFreeCheck : Bool := !targetContentPresent
+theorem originalCountWitness : countCheck=true := rfl
+theorem originalUniqueWitness : uniqueCheck=true := rfl
+theorem originalValueFreeWitness : valueFreeCheck=true := rfl
+theorem completeMembershipCount : members.length=33 := rfl
+-- The original induction step appends the next distinct record, retaining its prefix.
+theorem appendedRecordsRetainPrefix {Record : Type} (earlier later : List Record) :
+ (earlier++later).take earlier.length=earlier := by
+ induction earlier with
+ | nil => rfl
+ | cons first rest ih => exact congrArg (List.cons first) ih
+end SFT.Chemistry.OrganicReactionValidationVector

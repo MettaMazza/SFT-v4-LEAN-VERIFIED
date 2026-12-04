@@ -19929,3 +19929,13 @@ import SFT.Chemistry.InorganicCoordinationValidationVectorEntryGrammar
 import SFT.Chemistry.InorganicCoordinationValidationVectorEntryControls
 
 import SFT.Chemistry.InorganicCoordinationValidationVectorEntryEvidence
+
+import SFT.Chemistry.OrganicReactionValidationVector
+
+import SFT.Chemistry.OrganicReactionValidationVectorEntryWitnesses
+
+import SFT.Chemistry.OrganicReactionValidationVectorEntryGrammar
+
+import SFT.Chemistry.OrganicReactionValidationVectorEntryControls
+
+import SFT.Chemistry.OrganicReactionValidationVectorEntryEvidence

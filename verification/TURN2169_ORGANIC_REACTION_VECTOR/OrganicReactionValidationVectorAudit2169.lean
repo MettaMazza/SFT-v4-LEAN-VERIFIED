@@ -1,0 +1,12 @@
+import SFT.Chemistry.OrganicReactionValidationVector
+#print axioms SFT.Chemistry.OrganicReactionValidationVector.members
+#print axioms SFT.Chemistry.OrganicReactionValidationVector.registeredCount
+#print axioms SFT.Chemistry.OrganicReactionValidationVector.targetContentPresent
+#print axioms SFT.Chemistry.OrganicReactionValidationVector.countCheck
+#print axioms SFT.Chemistry.OrganicReactionValidationVector.uniqueCheck
+#print axioms SFT.Chemistry.OrganicReactionValidationVector.valueFreeCheck
+#print axioms SFT.Chemistry.OrganicReactionValidationVector.originalCountWitness
+#print axioms SFT.Chemistry.OrganicReactionValidationVector.originalUniqueWitness
+#print axioms SFT.Chemistry.OrganicReactionValidationVector.originalValueFreeWitness
+#print axioms SFT.Chemistry.OrganicReactionValidationVector.completeMembershipCount
+#print axioms SFT.Chemistry.OrganicReactionValidationVector.appendedRecordsRetainPrefix

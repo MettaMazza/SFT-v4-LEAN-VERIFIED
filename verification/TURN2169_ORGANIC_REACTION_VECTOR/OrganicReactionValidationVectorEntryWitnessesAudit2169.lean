@@ -1,0 +1,3 @@
+import SFT.Chemistry.OrganicReactionValidationVectorEntryWitnesses
+#print axioms SFT.Chemistry.OrganicReactionValidationVectorEntryWitnesses.witnesses
+#print axioms SFT.Chemistry.OrganicReactionValidationVectorEntryWitnesses.allWitnessesPass

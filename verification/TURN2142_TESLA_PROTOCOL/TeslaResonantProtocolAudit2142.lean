@@ -1,0 +1,19 @@
+import SFT.EngineeringTranslation.TeslaResonantProtocol
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocol.upstream
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocol.domainFields
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocol.controls
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocol.stops
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocol.protocol
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocol.record
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocol.fieldsCheck
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocol.controlsCheck
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocol.statusCheck
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocol.requiredFieldsCount
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocol.requiredFieldsDistinct
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocol.controlsCount
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocol.stopsCount
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocol.upstreamCount
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocol.classesPreserved
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocol.outcomeUnperformed
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocol.noOutcomeSelection
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocol.originalControls

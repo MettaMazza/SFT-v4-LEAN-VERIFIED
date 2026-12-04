@@ -19649,3 +19649,15 @@ import SFT.SocialCollectiveSystems.ExactSocialFamilyEntryGrammar
 import SFT.SocialCollectiveSystems.ExactSocialFamilyEntryControls
 
 import SFT.SocialCollectiveSystems.ExactSocialFamilyEntryEvidence
+
+import SFT.EngineeringTranslation.NovelProtocolRecord
+
+import SFT.EngineeringTranslation.TeslaResonantProtocol
+
+import SFT.EngineeringTranslation.TeslaResonantProtocolEntryWitnesses
+
+import SFT.EngineeringTranslation.TeslaResonantProtocolEntryGrammar
+
+import SFT.EngineeringTranslation.TeslaResonantProtocolEntryControls
+
+import SFT.EngineeringTranslation.TeslaResonantProtocolEntryEvidence

@@ -1,0 +1,3 @@
+import SFT.EngineeringTranslation.TeslaResonantProtocolEntryWitnesses
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocolEntryWitnesses.witnesses
+#print axioms SFT.EngineeringTranslation.TeslaResonantProtocolEntryWitnesses.allWitnessesPass

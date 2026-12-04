@@ -19661,3 +19661,13 @@ import SFT.EngineeringTranslation.TeslaResonantProtocolEntryGrammar
 import SFT.EngineeringTranslation.TeslaResonantProtocolEntryControls
 
 import SFT.EngineeringTranslation.TeslaResonantProtocolEntryEvidence
+
+import SFT.EngineeringTranslation.VacuumInertiaProtocol
+
+import SFT.EngineeringTranslation.VacuumInertiaProtocolEntryWitnesses
+
+import SFT.EngineeringTranslation.VacuumInertiaProtocolEntryGrammar
+
+import SFT.EngineeringTranslation.VacuumInertiaProtocolEntryControls
+
+import SFT.EngineeringTranslation.VacuumInertiaProtocolEntryEvidence

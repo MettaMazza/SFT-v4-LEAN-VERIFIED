@@ -1,0 +1,19 @@
+import SFT.EngineeringTranslation.VacuumInertiaProtocol
+#print axioms SFT.EngineeringTranslation.VacuumInertiaProtocol.upstream
+#print axioms SFT.EngineeringTranslation.VacuumInertiaProtocol.domainFields
+#print axioms SFT.EngineeringTranslation.VacuumInertiaProtocol.controls
+#print axioms SFT.EngineeringTranslation.VacuumInertiaProtocol.stops
+#print axioms SFT.EngineeringTranslation.VacuumInertiaProtocol.protocol
+#print axioms SFT.EngineeringTranslation.VacuumInertiaProtocol.record
+#print axioms SFT.EngineeringTranslation.VacuumInertiaProtocol.fieldsCheck
+#print axioms SFT.EngineeringTranslation.VacuumInertiaProtocol.controlsCheck
+#print axioms SFT.EngineeringTranslation.VacuumInertiaProtocol.statusCheck
+#print axioms SFT.EngineeringTranslation.VacuumInertiaProtocol.requiredFieldsCount
+#print axioms SFT.EngineeringTranslation.VacuumInertiaProtocol.pairedChannelsPreserved
+#print axioms SFT.EngineeringTranslation.VacuumInertiaProtocol.controlsCount
+#print axioms SFT.EngineeringTranslation.VacuumInertiaProtocol.stopsCount
+#print axioms SFT.EngineeringTranslation.VacuumInertiaProtocol.upstreamCount
+#print axioms SFT.EngineeringTranslation.VacuumInertiaProtocol.classesPreserved
+#print axioms SFT.EngineeringTranslation.VacuumInertiaProtocol.outcomeUnperformed
+#print axioms SFT.EngineeringTranslation.VacuumInertiaProtocol.noOutcomeSelection
+#print axioms SFT.EngineeringTranslation.VacuumInertiaProtocol.originalControls

@@ -1,0 +1,12 @@
+import SFT.Chemistry.KineticValidationVector
+#print axioms SFT.Chemistry.KineticValidationVector.members
+#print axioms SFT.Chemistry.KineticValidationVector.registeredCount
+#print axioms SFT.Chemistry.KineticValidationVector.targetContentPresent
+#print axioms SFT.Chemistry.KineticValidationVector.countCheck
+#print axioms SFT.Chemistry.KineticValidationVector.uniqueCheck
+#print axioms SFT.Chemistry.KineticValidationVector.valueFreeCheck
+#print axioms SFT.Chemistry.KineticValidationVector.originalCountWitness
+#print axioms SFT.Chemistry.KineticValidationVector.originalUniqueWitness
+#print axioms SFT.Chemistry.KineticValidationVector.originalValueFreeWitness
+#print axioms SFT.Chemistry.KineticValidationVector.completeMembershipCount
+#print axioms SFT.Chemistry.KineticValidationVector.appendedRecordsRetainPrefix

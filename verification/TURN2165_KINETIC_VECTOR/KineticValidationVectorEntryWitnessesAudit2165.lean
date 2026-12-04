@@ -1,0 +1,3 @@
+import SFT.Chemistry.KineticValidationVectorEntryWitnesses
+#print axioms SFT.Chemistry.KineticValidationVectorEntryWitnesses.witnesses
+#print axioms SFT.Chemistry.KineticValidationVectorEntryWitnesses.allWitnessesPass

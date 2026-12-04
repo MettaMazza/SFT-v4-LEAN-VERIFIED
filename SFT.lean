@@ -19889,3 +19889,13 @@ import SFT.Chemistry.EquilibriumValidationVectorEntryGrammar
 import SFT.Chemistry.EquilibriumValidationVectorEntryControls
 
 import SFT.Chemistry.EquilibriumValidationVectorEntryEvidence
+
+import SFT.Chemistry.KineticValidationVector
+
+import SFT.Chemistry.KineticValidationVectorEntryWitnesses
+
+import SFT.Chemistry.KineticValidationVectorEntryGrammar
+
+import SFT.Chemistry.KineticValidationVectorEntryControls
+
+import SFT.Chemistry.KineticValidationVectorEntryEvidence

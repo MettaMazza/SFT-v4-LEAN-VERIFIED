@@ -1,0 +1,15 @@
+import SFT.Chemistry.KineticValidationVectorEntryControls
+#print axioms SFT.Chemistry.KineticValidationVectorEntryControls.exclusions
+#print axioms SFT.Chemistry.KineticValidationVectorEntryControls.closureValue
+#print axioms SFT.Chemistry.KineticValidationVectorEntryControls.falseCandidate
+#print axioms SFT.Chemistry.KineticValidationVectorEntryControls.survivorIds
+#print axioms SFT.Chemistry.KineticValidationVectorEntryControls.record
+#print axioms SFT.Chemistry.KineticValidationVectorEntryControls.falsePremise
+#print axioms SFT.Chemistry.KineticValidationVectorEntryControls.tamperedSource
+#print axioms SFT.Chemistry.KineticValidationVectorEntryControls.tamperedArtifact
+#print axioms SFT.Chemistry.KineticValidationVectorEntryControls.boundary
+#print axioms SFT.Chemistry.KineticValidationVectorEntryControls.falsePremisePassed
+#print axioms SFT.Chemistry.KineticValidationVectorEntryControls.boundaryPassed
+#print axioms SFT.Chemistry.KineticValidationVectorEntryControls.controlRecords
+#print axioms SFT.Chemistry.KineticValidationVectorEntryControls.resultData
+#print axioms SFT.Chemistry.KineticValidationVectorEntryControls.runControls

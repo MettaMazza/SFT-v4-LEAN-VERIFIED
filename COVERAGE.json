@@ -128303,9 +128303,17 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-CHEM-VALIDATION-KINETIC-VECTOR-004-662842be7a53f0a9.json",
       "statement": "The complete frozen rate, mechanism, intermediate and catalytic dynamics vector retains every one of its 21 named Chemistry claim memberships, current receipts, controls, target-custody records, sources, measurements, adverse rows and explicit formal-only boundaries without aggregate scoring or omission.",
       "title": "Substantial kinetic validation vector",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Chemistry/KineticValidationVector.lean",
+        "SFT/Chemistry/KineticValidationVectorEntryWitnesses.lean",
+        "SFT/Chemistry/KineticValidationVectorEntryGrammar.lean",
+        "SFT/Chemistry/KineticValidationVectorEntryControls.lean",
+        "SFT/Chemistry/KineticValidationVectorEntryEvidence.lean",
+        "SFT/Chemistry/ValidationVectorV2Source.lean",
+        "SFT/Chemistry/ValidationVectorV2Experiment.lean"
+      ],
+      "artifact_runtime_parity": "PASS full original receipt and source check, all256 alternatives, independent validator and three adverses, three native empirical guards;51 pinned artifacts.",
       "registration_sha256": "df783ceff687c97b582d3562a8471314786ff5984b52774cf14562be4c981631",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -128360,6 +128368,16 @@
         "statement": "VALID-004 uniquely requires a complete member-by-member, receipt-bound, post-seal evidence vector across all 21 registered claims, retaining actual closure scopes, all outcomes and every explicit unmeasured boundary.",
         "status": "empirically_tested",
         "title": "Substantial kinetic validation vector"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2165_KINETIC_VECTOR_COMPLETION.json",
+      "source_translation": "Complete original kinetic validation vector and native validation operations.",
+      "verified_scope": "Original kinetic validation vector: all 21 named memberships and 84 member-file bindings, original vector identity and seal-before-release custody, complete original receipt, 256 candidates, controls and independent validator. Reuses completed member derivations; retains original measurements and formal-only boundaries without aggregation or omission.",
+      "component_verification": {
+        "audit": "verification/TURN2165_KINETIC_VECTOR/kineticvector2165_full_audit_report.json",
+        "empty_axiom_declarations": 131,
+        "entry_complete": true,
+        "original_independent_validation_passed": true
       }
     },
     {
@@ -208750,13 +208768,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-04T11:16:08.995562+00:00",
+  "updated_at": "2026-12-04T11:40:30.003955+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1306,
-    "fully_reconstructed_claims": 1475,
-    "axiom_free_exported_results": 83637,
-    "axiom_free_audited_definitions_and_theorems": 200179
+    "pending": 1305,
+    "fully_reconstructed_claims": 1476,
+    "axiom_free_exported_results": 83689,
+    "axiom_free_audited_definitions_and_theorems": 200282
   }
 }

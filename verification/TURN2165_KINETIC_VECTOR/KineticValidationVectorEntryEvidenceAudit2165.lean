@@ -1,0 +1,18 @@
+import SFT.Chemistry.KineticValidationVectorEntryEvidence
+#print axioms SFT.Chemistry.KineticValidationVectorEntryEvidence.candidateRecord
+#print axioms SFT.Chemistry.KineticValidationVectorEntryEvidence.completenessRecord
+#print axioms SFT.Chemistry.KineticValidationVectorEntryEvidence.registrationData
+#print axioms SFT.Chemistry.KineticValidationVectorEntryEvidence.registration
+#print axioms SFT.Chemistry.KineticValidationVectorEntryEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.KineticValidationVectorEntryEvidence.censusData
+#print axioms SFT.Chemistry.KineticValidationVectorEntryEvidence.census
+#print axioms SFT.Chemistry.KineticValidationVectorEntryEvidence.decisionData
+#print axioms SFT.Chemistry.KineticValidationVectorEntryEvidence.decision
+#print axioms SFT.Chemistry.KineticValidationVectorEntryEvidence.decideCandidate
+#print axioms SFT.Chemistry.KineticValidationVectorEntryEvidence.closureData
+#print axioms SFT.Chemistry.KineticValidationVectorEntryEvidence.closure
+#print axioms SFT.Chemistry.KineticValidationVectorEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Chemistry.KineticValidationVectorEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Chemistry.KineticValidationVectorEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Chemistry.KineticValidationVectorEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Chemistry.KineticValidationVectorEntryEvidence.lookupDependsOnlyOnIdentifier

@@ -1,0 +1,18 @@
+import SFT.Biology.SomaticGermlineOrbitEntryEvidence
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryEvidence.candidateRecord
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryEvidence.completenessRecord
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryEvidence.registrationData
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryEvidence.registration
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryEvidence.generatedCandidateData
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryEvidence.censusData
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryEvidence.census
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryEvidence.decisionData
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryEvidence.decision
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryEvidence.decideCandidate
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryEvidence.closureData
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryEvidence.closure
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryEvidence.lookupDependsOnlyOnIdentifier

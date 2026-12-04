@@ -1,0 +1,15 @@
+import SFT.Biology.SomaticGermlineOrbitEntryControls
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryControls.exclusions
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryControls.closureValue
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryControls.falseCandidate
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryControls.survivorIds
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryControls.record
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryControls.falsePremise
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryControls.tamperedSource
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryControls.tamperedArtifact
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryControls.boundary
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryControls.falsePremisePassed
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryControls.boundaryPassed
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryControls.controlRecords
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryControls.resultData
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryControls.runControls

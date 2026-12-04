@@ -1,0 +1,7 @@
+import SFT.Biology.SomaticGermlineOrbitEntryWitnesses
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryWitnesses.threeStepCheck
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryWitnesses.recurrenceCheck
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryWitnesses.witnesses
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryWitnesses.threeStepCheckPassed
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryWitnesses.recurrenceCheckPassed
+#print axioms SFT.Biology.SomaticGermlineOrbitEntryWitnesses.allWitnessesPass

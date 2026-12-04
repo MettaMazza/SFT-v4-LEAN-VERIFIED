@@ -1,0 +1,3 @@
+import SFT.Chemistry.EquilibriumValidationVectorEntryWitnesses
+#print axioms SFT.Chemistry.EquilibriumValidationVectorEntryWitnesses.witnesses
+#print axioms SFT.Chemistry.EquilibriumValidationVectorEntryWitnesses.allWitnessesPass

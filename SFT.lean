@@ -19879,3 +19879,13 @@ import SFT.Chemistry.ThermochemicalValidationVectorEntryGrammar
 import SFT.Chemistry.ThermochemicalValidationVectorEntryControls
 
 import SFT.Chemistry.ThermochemicalValidationVectorEntryEvidence
+
+import SFT.Chemistry.EquilibriumValidationVector
+
+import SFT.Chemistry.EquilibriumValidationVectorEntryWitnesses
+
+import SFT.Chemistry.EquilibriumValidationVectorEntryGrammar
+
+import SFT.Chemistry.EquilibriumValidationVectorEntryControls
+
+import SFT.Chemistry.EquilibriumValidationVectorEntryEvidence

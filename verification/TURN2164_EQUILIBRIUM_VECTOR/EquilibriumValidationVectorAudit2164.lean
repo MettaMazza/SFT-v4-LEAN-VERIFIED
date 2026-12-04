@@ -1,0 +1,12 @@
+import SFT.Chemistry.EquilibriumValidationVector
+#print axioms SFT.Chemistry.EquilibriumValidationVector.members
+#print axioms SFT.Chemistry.EquilibriumValidationVector.registeredCount
+#print axioms SFT.Chemistry.EquilibriumValidationVector.targetContentPresent
+#print axioms SFT.Chemistry.EquilibriumValidationVector.countCheck
+#print axioms SFT.Chemistry.EquilibriumValidationVector.uniqueCheck
+#print axioms SFT.Chemistry.EquilibriumValidationVector.valueFreeCheck
+#print axioms SFT.Chemistry.EquilibriumValidationVector.originalCountWitness
+#print axioms SFT.Chemistry.EquilibriumValidationVector.originalUniqueWitness
+#print axioms SFT.Chemistry.EquilibriumValidationVector.originalValueFreeWitness
+#print axioms SFT.Chemistry.EquilibriumValidationVector.completeMembershipCount
+#print axioms SFT.Chemistry.EquilibriumValidationVector.appendedRecordsRetainPrefix

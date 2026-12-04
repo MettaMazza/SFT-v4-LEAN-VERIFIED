@@ -1,0 +1,3 @@
+import SFT.CrossBranchSynthesis.PositiveObservableBoundaryEntryWitnesses
+#print axioms SFT.CrossBranchSynthesis.PositiveObservableBoundaryEntryWitnesses.witnesses
+#print axioms SFT.CrossBranchSynthesis.PositiveObservableBoundaryEntryWitnesses.allWitnessesPass

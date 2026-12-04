@@ -1,0 +1,7 @@
+import SFT.AstronomyCosmology.PlanetaryBinaryLadderEntryWitnesses
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadderEntryWitnesses.ratiosCheck
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadderEntryWitnesses.terminalCheck
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadderEntryWitnesses.witnesses
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadderEntryWitnesses.ratiosCheckPassed
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadderEntryWitnesses.terminalCheckPassed
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadderEntryWitnesses.allWitnessesPass

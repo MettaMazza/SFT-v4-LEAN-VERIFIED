@@ -1,0 +1,18 @@
+import SFT.AstronomyCosmology.PlanetaryBinaryLadder
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadder.start
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadder.valueAt
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadder.values
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadder.ratioAt
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadder.ratios
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadder.terminal
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadder.fractionValue
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadder.ratioCheck
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadder.record
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadder.completeEightValues
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadder.completeSevenRatios
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadder.allRatiosTwo
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadder.terminalOne
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadder.terminalIsLast
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadder.exactLadder
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadder.ratiosFromValues
+#print axioms SFT.AstronomyCosmology.PlanetaryBinaryLadder.startIsFirst

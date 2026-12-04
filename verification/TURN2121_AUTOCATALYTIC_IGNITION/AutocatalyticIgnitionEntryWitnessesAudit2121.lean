@@ -1,0 +1,7 @@
+import SFT.Biology.AutocatalyticIgnitionEntryWitnesses
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryWitnesses.fiveRoleCheck
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryWitnesses.belowCheck
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryWitnesses.witnesses
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryWitnesses.fiveRoleCheckPassed
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryWitnesses.belowCheckPassed
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryWitnesses.allWitnessesPass

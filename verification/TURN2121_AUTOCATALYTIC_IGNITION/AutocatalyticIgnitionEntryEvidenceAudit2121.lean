@@ -1,0 +1,18 @@
+import SFT.Biology.AutocatalyticIgnitionEntryEvidence
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryEvidence.candidateRecord
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryEvidence.completenessRecord
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryEvidence.registrationData
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryEvidence.registration
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryEvidence.generatedCandidateData
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryEvidence.censusData
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryEvidence.census
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryEvidence.decisionData
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryEvidence.decision
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryEvidence.decideCandidate
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryEvidence.closureData
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryEvidence.closure
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryEvidence.lookupDependsOnlyOnIdentifier

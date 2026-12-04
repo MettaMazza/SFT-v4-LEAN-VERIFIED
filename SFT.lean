@@ -19431,3 +19431,13 @@ import SFT.Chemistry.SmithiumSourceText
 import SFT.Chemistry.SmithiumSourceTarget
 
 import SFT.Chemistry.SmithiumFamilyValidation
+
+import SFT.Biology.AutocatalyticIgnition
+
+import SFT.Biology.AutocatalyticIgnitionEntryWitnesses
+
+import SFT.Biology.AutocatalyticIgnitionEntryGrammar
+
+import SFT.Biology.AutocatalyticIgnitionEntryControls
+
+import SFT.Biology.AutocatalyticIgnitionEntryEvidence

@@ -1,0 +1,15 @@
+import SFT.Biology.AutocatalyticIgnitionEntryControls
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryControls.exclusions
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryControls.closureValue
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryControls.falseCandidate
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryControls.survivorIds
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryControls.record
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryControls.falsePremise
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryControls.tamperedSource
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryControls.tamperedArtifact
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryControls.boundary
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryControls.falsePremisePassed
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryControls.boundaryPassed
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryControls.controlRecords
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryControls.resultData
+#print axioms SFT.Biology.AutocatalyticIgnitionEntryControls.runControls

@@ -1,0 +1,15 @@
+import SFT.Biology.NeuralHalfOneThresholdEntryControls
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryControls.exclusions
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryControls.closureValue
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryControls.falseCandidate
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryControls.survivorIds
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryControls.record
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryControls.falsePremise
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryControls.tamperedSource
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryControls.tamperedArtifact
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryControls.boundary
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryControls.falsePremisePassed
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryControls.boundaryPassed
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryControls.controlRecords
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryControls.resultData
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryControls.runControls

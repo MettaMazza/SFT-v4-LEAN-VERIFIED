@@ -1,0 +1,18 @@
+import SFT.Biology.NeuralHalfOneThresholdEntryEvidence
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryEvidence.candidateRecord
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryEvidence.completenessRecord
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryEvidence.registrationData
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryEvidence.registration
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryEvidence.generatedCandidateData
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryEvidence.censusData
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryEvidence.census
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryEvidence.decisionData
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryEvidence.decision
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryEvidence.decideCandidate
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryEvidence.closureData
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryEvidence.closure
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryEvidence.lookupDependsOnlyOnIdentifier

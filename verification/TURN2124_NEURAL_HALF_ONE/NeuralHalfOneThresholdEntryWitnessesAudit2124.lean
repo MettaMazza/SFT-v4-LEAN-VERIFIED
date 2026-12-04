@@ -1,0 +1,7 @@
+import SFT.Biology.NeuralHalfOneThresholdEntryWitnesses
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryWitnesses.thresholdCheck
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryWitnesses.subthresholdCheck
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryWitnesses.witnesses
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryWitnesses.thresholdCheckPassed
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryWitnesses.subthresholdCheckPassed
+#print axioms SFT.Biology.NeuralHalfOneThresholdEntryWitnesses.allWitnessesPass

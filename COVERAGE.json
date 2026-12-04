@@ -125222,9 +125222,15 @@
       "receipt_path": "receipts/engine/model_admitted/SFT-BIO-BOUNDED-ORBIT-ECOSYSTEM-002-bf616e9c330e60b7.json",
       "statement": "The complete 3/5 Fold carrier has an exact bounded period-four orbit with every state retained.",
       "title": "Exact bounded-orbit ecosystem stability",
-      "lean_status": "pending",
-      "lean_modules": [],
-      "artifact_runtime_parity": "pending",
+      "lean_status": "complete",
+      "lean_modules": [
+        "SFT/Biology/BoundedEcosystemOrbit.lean",
+        "SFT/Biology/BoundedEcosystemOrbitEntryWitnesses.lean",
+        "SFT/Biology/BoundedEcosystemOrbitEntryGrammar.lean",
+        "SFT/Biology/BoundedEcosystemOrbitEntryControls.lean",
+        "SFT/Biology/BoundedEcosystemOrbitEntryEvidence.lean"
+      ],
+      "artifact_runtime_parity": "PASS complete five-part original orbit, all256 alternatives, independent validator and3adverses;10 pinned artifacts.",
       "registration_sha256": "497ef75191d22f43052919233c1d306e470376438704613f050c7a573aeccec1",
       "v3_registration": {
         "$schema": "../../governance/claim.schema.json",
@@ -125263,6 +125269,16 @@
         "statement": "The exact orbit is 3/5 -> 1/5 -> 2/5 -> 4/5 -> 3/5. Its four distinct states are positive parts of One and the return is exact. This closes stability for the declared bounded carrier only; it does not assign period four to every empirical ecosystem.",
         "status": "independently_replicated",
         "title": "Exact bounded-orbit ecosystem stability"
+      },
+      "remaining": [],
+      "completion_evidence": "verification/TURN2126_BOUNDED_ECOSYSTEM_COMPLETION.json",
+      "source_translation": "Complete original bounded ecosystem orbit and exact first-return, minimal period and all-depth bounded periodicity proofs.",
+      "verified_scope": "Exact ecosystem carrier3/5 and complete native first-return trace1/5,2/5,4/5,3/5; all four Fold step equations, no earlier return at1/2/3, minimal period4, periodicity and positive-through-One bound at every finite depth. Complete original orbit operation, all256 source alternatives, independent validator and3adverses; original empirical/perturbation boundary retained.",
+      "component_verification": {
+        "audit": "verification/TURN2126_BOUNDED_ECOSYSTEM/ecosystem2126_full_audit_report.json",
+        "empty_axiom_declarations": 119,
+        "entry_complete": true,
+        "original_independent_validation_passed": true
       }
     },
     {
@@ -208113,13 +208129,13 @@
       }
     }
   ],
-  "updated_at": "2026-12-04T00:59:16.885858+00:00",
+  "updated_at": "2026-12-04T01:05:26.288348+00:00",
   "summary": {
     "total_claims": 2781,
     "in_progress": 0,
-    "pending": 1345,
-    "fully_reconstructed_claims": 1436,
-    "axiom_free_exported_results": 81422,
-    "axiom_free_audited_definitions_and_theorems": 195743
+    "pending": 1344,
+    "fully_reconstructed_claims": 1437,
+    "axiom_free_exported_results": 81486,
+    "axiom_free_audited_definitions_and_theorems": 195862
   }
 }

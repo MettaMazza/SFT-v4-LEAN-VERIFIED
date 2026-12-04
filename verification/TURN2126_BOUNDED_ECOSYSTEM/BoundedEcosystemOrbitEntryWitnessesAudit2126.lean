@@ -1,0 +1,7 @@
+import SFT.Biology.BoundedEcosystemOrbitEntryWitnesses
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryWitnesses.orbitCheck
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryWitnesses.boundedCheck
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryWitnesses.witnesses
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryWitnesses.orbitCheckPassed
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryWitnesses.boundedCheckPassed
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryWitnesses.allWitnessesPass

@@ -1,0 +1,18 @@
+import SFT.Biology.BoundedEcosystemOrbitEntryEvidence
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryEvidence.candidateRecord
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryEvidence.completenessRecord
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryEvidence.registrationData
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryEvidence.registration
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryEvidence.generatedCandidateData
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryEvidence.censusData
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryEvidence.census
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryEvidence.decisionData
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryEvidence.decision
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryEvidence.decideCandidate
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryEvidence.closureData
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryEvidence.closure
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryEvidence.nativeDecisionPreservesSurvival
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryEvidence.nativeDecisionPreservesReason
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryEvidence.registrationHasNoAxioms
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryEvidence.registrationHasNoFreeParameters
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryEvidence.lookupDependsOnlyOnIdentifier

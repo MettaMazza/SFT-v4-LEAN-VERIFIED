@@ -1,0 +1,24 @@
+import SFT.Biology.BoundedEcosystemOrbit
+#print axioms SFT.Biology.BoundedEcosystemOrbit.initial
+#print axioms SFT.Biology.BoundedEcosystemOrbit.first
+#print axioms SFT.Biology.BoundedEcosystemOrbit.second
+#print axioms SFT.Biology.BoundedEcosystemOrbit.third
+#print axioms SFT.Biology.BoundedEcosystemOrbit.returnTrace
+#print axioms SFT.Biology.BoundedEcosystemOrbit.completeOrbit
+#print axioms SFT.Biology.BoundedEcosystemOrbit.value
+#print axioms SFT.Biology.BoundedEcosystemOrbit.iterate
+#print axioms SFT.Biology.BoundedEcosystemOrbit.stepInitial
+#print axioms SFT.Biology.BoundedEcosystemOrbit.stepFirst
+#print axioms SFT.Biology.BoundedEcosystemOrbit.stepSecond
+#print axioms SFT.Biology.BoundedEcosystemOrbit.stepThird
+#print axioms SFT.Biology.BoundedEcosystemOrbit.nativeFirstReturn
+#print axioms SFT.Biology.BoundedEcosystemOrbit.completeNativeOrbit
+#print axioms SFT.Biology.BoundedEcosystemOrbit.firstReturnDerivation
+#print axioms SFT.Biology.BoundedEcosystemOrbit.fourStepReturn
+#print axioms SFT.Biology.BoundedEcosystemOrbit.periodicEveryDepth
+#print axioms SFT.Biology.BoundedEcosystemOrbit.positiveBoundedEveryDepth
+#print axioms SFT.Biology.BoundedEcosystemOrbit.fourDistinctRanks
+#print axioms SFT.Biology.BoundedEcosystemOrbit.noReturnAtOne
+#print axioms SFT.Biology.BoundedEcosystemOrbit.noReturnAtTwo
+#print axioms SFT.Biology.BoundedEcosystemOrbit.noReturnAtThree
+#print axioms SFT.Biology.BoundedEcosystemOrbit.completeTraceLength

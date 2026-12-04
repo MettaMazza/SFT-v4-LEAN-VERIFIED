@@ -1,0 +1,15 @@
+import SFT.Biology.BoundedEcosystemOrbitEntryControls
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryControls.exclusions
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryControls.closureValue
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryControls.falseCandidate
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryControls.survivorIds
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryControls.record
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryControls.falsePremise
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryControls.tamperedSource
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryControls.tamperedArtifact
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryControls.boundary
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryControls.falsePremisePassed
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryControls.boundaryPassed
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryControls.controlRecords
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryControls.resultData
+#print axioms SFT.Biology.BoundedEcosystemOrbitEntryControls.runControls

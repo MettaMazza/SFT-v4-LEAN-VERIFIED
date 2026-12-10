@@ -1,0 +1,35 @@
+The complete exact squared intervals are
+\[
+ S_1=[6006715009/10^{10},6013847401/10^{10}],
+\quad S_2=[2712609/1562500,10870209/6250000],
+\]
+\[
+ S_3=[284495689/10^8,285914281/10^8],
+\quad S_4=[3806401/10^6,3932289/10^6],
+\quad S_5=[210681/40000,223729/40000].
+\]
+Each successive difference is propagated outward as D_i=[S_(i+1),low−S_i,high, S_(i+1),high−S_i,low], retaining positivity and endpoint ordering. The four exact GeV² step intervals are
+\[
+ D_1=[11346850199/10^{10},11385619391/10^{10}],
+\]
+\[
+ D_2=[22114469/20000000,22461461/20000000],
+\]
+\[
+ D_3=[94725819/10^8,108733211/10^8],\qquad
+ D_4=[83421/62500,223353/125000].
+\]
+The original intersection test is max_i D_i,low ≤ min_i D_i,high. Here the greatest lower endpoint is 83421/62500=1.334736, whereas the least upper endpoint is 108733211/10^8=1.08733211. The common intersection is empty. Entry 005 requires this adverse spacing result to be retained for classification. The first three mass intervals already exclude every equally spaced squared-mass line. Twice the smallest allowed second value exceeds the largest possible sum of the first and third by 116119699/10000000000 GeV². This argument uses neither of the last two states. V3 therefore retains strict mass ordering and the multiplet correspondences while rejecting literal exact equal squared-mass spacing for this complete measured vector. This is the source's explicit empirical result, not a change to the exact fixed-carrier affine theorem. No fitted correction, residual, tension or selected trajectory subset is introduced.
+
+HadronReggeMeasurement translates every original operation: trajectory assembly and spin guard, exact mass intervals, squared intervals, successive differences, max/min intersection test, complete measurement-analysis object and final classification. The output retains each state's name, spin, parity, mass kind, full intervals and table status, together with the four step intervals and both no-fit/no-residual flags. All twelve original custody conditions and the authoritative aggregate record identity are preserved. Blind empirical validation precedes classification and retains the original passed guard.
+
+State | m | σ | Γ | u | Γ_min | E_− | E_+ | Q(J)
+rho(770)-neutral | 775.26 | 0.23 | 147.4 | 0.8 | 733/5 | 70219/100 | 84833/100 | 3/5
+a2(1320) | 1318.2 | 0.6 | 107 | 5 | 102 | 6339/5 | 6843/5 | 9/5
+rho3(1690) | 1688.8 | 2.1 | 161 | 10 | 151 | 8077/5 | 8811/5 | 3
+a4(1970) | 1967 | 16 | 324 | 18 | 306 | 1830 | 2104 | 21/5
+rho5(2350) | 2330 | 35 | 400 | 100 | 300 | 2215 | 2445 | 27/5
+
+All listed energies and widths are in MeV; Q is read in GeV² in this comparison. Squaring the displayed rational endpoints after dividing by 1000 gives the complete retained interval for each row; every corresponding Q lies within it. The original upper width uncertainties are also retained in the source record: 0.8, 5, 10, 15 and 100. The source intersection uses the lower uncertainties exactly as shown. The a4 listing retains its mass-average scale factor 2.1. The rho5 listing remains explicitly “OMITTED FROM SUMMARY TABLE” with its single ALDE 95 record; it is nevertheless included in the complete five-row calculation. Aligning the earlier ground index with J−1, the anchored line 0.59+1.10(J−1) also lies in all five support windows. These windows alone cannot distinguish the two laws. In the narrower mass-centre intervals the earlier line hits only a4 and the later line hits only rho5, the single listing measurement. HistoricalPhysics.sharedSupport checks both lines against the wider windows. Every rational weighted average of the two lines with nonnegative weights summing to one stays inside those windows by convexity. The new HistoricalReggeWindows proof source awaits Lean verification. Both records disclose prior knowledge of the development targets.
+
+The returned analysis has eight fields: the complete row vector and seven predicates for complete rows, natural parity, exact carrier vector, all supports, retained rho5 status, no fitted slope/intercept/residual, and no uncertainty widening. Each row retains nine fields: state, spin, parity, exact carrier, minimum width, both support intervals, inclusion result and listing status. The first adverse control changes the a2 mass from 1318.2 to 1000 MeV and writes the unchanged width of 107 MeV. Only the a2 carrier leaves the support. The second removes rho5 and fails the original spin-order guard. The source catches any ValueError here. The Lean branch accepts the specific spin-order error produced by this removal. The earlier listing check requires exact status text. The successor checks the omission phrase within a longer status. Its source record separately retains the single-measurement qualification. Complete native equalities establish the original analysis and both controls. Fifty-five support operation comparisons and thirty-five complete analysis output/error comparisons preserve the original accepted values, guards, arithmetic and returned fields.

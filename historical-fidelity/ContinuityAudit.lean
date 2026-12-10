@@ -1,0 +1,9 @@
+import SFT.Consciousness.HistoricalContinuity
+#print axioms SFT.Consciousness.HistoricalContinuity.persists
+#print axioms SFT.Consciousness.HistoricalContinuity.afterHost
+#print axioms SFT.Consciousness.HistoricalContinuity.representative
+#print axioms SFT.Consciousness.HistoricalContinuity.finiteCrossHostTest
+#print axioms SFT.Consciousness.HistoricalContinuity.reincarnationExample
+#print axioms SFT.Consciousness.HistoricalContinuity.sameOddCoreInsufficient
+#print axioms SFT.Consciousness.HistoricalContinuity.indestructibility
+#print axioms SFT.Consciousness.HistoricalContinuity.orbitDoesNotSupplyLineage

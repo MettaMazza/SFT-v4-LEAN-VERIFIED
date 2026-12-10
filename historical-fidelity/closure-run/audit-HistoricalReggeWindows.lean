@@ -1,0 +1,9 @@
+import SFT.Physics.HistoricalReggeWindows
+
+#print axioms HistoricalReggeWindows.bothLines
+#print axioms HistoricalReggeWindows.centreGap
+#print axioms HistoricalReggeWindows.centresExcludeEqualSteps
+#print axioms HistoricalReggeWindows.differentCentreHits
+#print axioms HistoricalReggeWindows.everyRationalBlend
+#print axioms HistoricalReggeWindows.sameFivePredictions
+#print axioms HistoricalReggeWindows.weightedWindow

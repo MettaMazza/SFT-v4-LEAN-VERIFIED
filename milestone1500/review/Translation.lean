@@ -1,0 +1,16 @@
+import SFT.Chemistry.OwnershipMaterialsHandoffExecution
+import SFT.Chemistry.OwnershipBiologyHandoffExecution
+import SFT.Chemistry.OwnershipMedicineHandoffExecution
+import SFT.Chemistry.OwnershipEarthHandoffExecution
+import SFT.Chemistry.OwnershipAstronomyHandoffExecution
+import SFT.Chemistry.OwnershipCompleteGraphHandoffExecution
+import SFT.Materials.CrysDiffractionAmplitudeExecution
+import SFT.Materials.CrysStructureFactorExecution
+import SFT.Materials.CrysTextureOrientationExecution
+import SFT.Materials.CrysShortRangeDiffuseExecution
+import SFT.Materials.CrysStackingFaultDiffractionExecution
+import SFT.Materials.CrysTwinDomainExecution
+import SFT.Materials.CrysModulatedIncommensurateExecution
+import SFT.Chemistry.HandoffGraph
+import SFT.Materials.CrystallographyDerivations
+import SFT.Translation1500Sources

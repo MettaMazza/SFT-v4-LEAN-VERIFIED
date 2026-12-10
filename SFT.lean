@@ -19969,3 +19969,26 @@ import SFT.Chemistry.AdverseOutOfBoundValidationVectorEntryGrammar
 import SFT.Chemistry.AdverseOutOfBoundValidationVectorEntryControls
 
 import SFT.Chemistry.AdverseOutOfBoundValidationVectorEntryEvidence
+
+import SFT.Historical
+import SFT.Physics.VacuumRecurrenceWorkEntryEvidence
+import SFT.Physics.VacuumRecurrenceBoundaryEntryEvidence
+import SFT.EngineeringTranslation.VacuumRecurrenceProtocolEntryEvidence
+import SFT.EngineeringTranslation.VacuumRecurrenceProtocol
+import SFT.Consciousness.HistoricalContinuity
+import SFT.Physics.RestoredComparisons
+import SFT.Historical.PhysicsReturn
+import SFT.Historical.LoopBound
+import SFT.Historical.RecurrenceRecords
+import SFT.Physics.HistoricalScale
+import SFT.Physics.HistoricalIntervals
+import SFT.Historical.MemoryRegister
+import SFT.Historical.RotationReturn
+import SFT.Historical.TemporalAccess
+import SFT.Physics.HistoricalCKMChecks
+
+import SFT.Chemistry.EmpiricalGrandLockValidationVector
+import SFT.Chemistry.EmpiricalGrandLockValidationVectorEntryWitnesses
+import SFT.Chemistry.EmpiricalGrandLockValidationVectorEntryGrammar
+import SFT.Chemistry.EmpiricalGrandLockValidationVectorEntryControls
+import SFT.Chemistry.EmpiricalGrandLockValidationVectorEntryEvidence

@@ -1,0 +1,29 @@
+import SFT.Historical.MemoryRegister
+
+#print axioms HistoricalMemory.allEight
+#print axioms HistoricalMemory.backwardForward
+#print axioms HistoricalMemory.bothDirections
+#print axioms HistoricalMemory.cancelRuns
+#print axioms HistoricalMemory.coordinate
+#print axioms HistoricalMemory.denominatorOne
+#print axioms HistoricalMemory.everyRecordedBit
+#print axioms HistoricalMemory.forwardBackward
+#print axioms HistoricalMemory.midpoint
+#print axioms HistoricalMemory.midpointRequired
+#print axioms HistoricalMemory.nonDyadicAgreement
+#print axioms HistoricalMemory.onlyMidpointChanges
+#print axioms HistoricalMemory.originalBuffers
+#print axioms HistoricalMemory.originalCollision
+#print axioms HistoricalMemory.originalQuery
+#print axioms HistoricalMemory.originalStep
+#print axioms HistoricalMemory.originalStepExactly
+#print axioms HistoricalMemory.packedFormula
+#print axioms HistoricalMemory.popPush
+#print axioms HistoricalMemory.pushPop
+#print axioms HistoricalMemory.quarterBoundary
+#print axioms HistoricalMemory.runAdd
+#print axioms HistoricalMemory.runFirst
+#print axioms HistoricalMemory.sameAwayFromMidpoint
+#print axioms HistoricalMemory.sameRegister
+#print axioms HistoricalMemory.sourceDomain
+#print axioms HistoricalMemory.strictQuery

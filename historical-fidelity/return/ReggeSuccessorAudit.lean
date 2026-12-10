@@ -1,0 +1,134 @@
+import SFT.Physics.ReggeMeasuredSupport
+import SFT.Physics.ReggeMeasuredRecords
+import SFT.Physics.ReggeMeasuredMeasurement
+import SFT.Physics.ReggeMeasuredWitnesses
+import SFT.Physics.ReggeMeasuredGrammar
+import SFT.Physics.ReggeMeasuredEvidence
+import SFT.Physics.ReggeMeasuredExperiment
+import SFT.Physics.ReggeMeasuredValidation
+import SFT.Physics.ReggeMeasuredAnalysis
+import SFT.Physics.ReggeMeasuredAnalysisProofs
+import SFT.Physics.ReggeMeasuredInputProofs
+
+#print axioms SFT.Physics.ReggeMeasuredSupport.Support
+#print axioms SFT.Physics.ReggeMeasuredSupport.mostRestrictiveResonanceSupport
+#print axioms SFT.Physics.ReggeMeasuredRecords.sourcePath
+#print axioms SFT.Physics.ReggeMeasuredRecords.sourceHashes
+#print axioms SFT.Physics.ReggeMeasuredRecords.sourceIds
+#print axioms SFT.Physics.ReggeMeasuredRecords.requiredTrue
+#print axioms SFT.Physics.ReggeMeasuredRecords.expectedKeys
+#print axioms SFT.Physics.ReggeMeasuredRecords.authoritativeRecord
+#print axioms SFT.Physics.ReggeMeasuredMeasurement.decode
+#print axioms SFT.Physics.ReggeMeasuredMeasurement.exactReggeAnalysis
+#print axioms SFT.Physics.ReggeMeasuredWitnesses.Witness
+#print axioms SFT.Physics.ReggeMeasuredWitnesses.formalLaw
+#print axioms SFT.Physics.ReggeMeasuredWitnesses.allPositive
+#print axioms SFT.Physics.ReggeMeasuredWitnesses.witnesses
+#print axioms SFT.Physics.ReggeMeasuredWitnesses.formalLawPassed
+#print axioms SFT.Physics.ReggeMeasuredWitnesses.allPositivePassed
+#print axioms SFT.Physics.ReggeMeasuredWitnesses.allWitnessesPass
+#print axioms SFT.Physics.ReggeMeasuredGrammar.carrierName
+#print axioms SFT.Physics.ReggeMeasuredGrammar.relationName
+#print axioms SFT.Physics.ReggeMeasuredGrammar.provenanceName
+#print axioms SFT.Physics.ReggeMeasuredGrammar.predictionName
+#print axioms SFT.Physics.ReggeMeasuredGrammar.recordName
+#print axioms SFT.Physics.ReggeMeasuredGrammar.rowsName
+#print axioms SFT.Physics.ReggeMeasuredGrammar.generalityName
+#print axioms SFT.Physics.ReggeMeasuredGrammar.extensionName
+#print axioms SFT.Physics.ReggeMeasuredGrammar.Candidate
+#print axioms SFT.Physics.ReggeMeasuredGrammar.sourceFields
+#print axioms SFT.Physics.ReggeMeasuredGrammar.candidateId
+#print axioms SFT.Physics.ReggeMeasuredGrammar.exactForm
+#print axioms SFT.Physics.ReggeMeasuredGrammar.survivorId
+#print axioms SFT.Physics.ReggeMeasuredGrammar.survives
+#print axioms SFT.Physics.ReggeMeasuredGrammar.criteriaDecision
+#print axioms SFT.Physics.ReggeMeasuredGrammar.decisionReason
+#print axioms SFT.Physics.ReggeMeasuredGrammar.generationRule
+#print axioms SFT.Physics.ReggeMeasuredGrammar.grammarBoundary
+#print axioms SFT.Physics.ReggeMeasuredGrammar.candidates
+#print axioms SFT.Physics.ReggeMeasuredGrammar.survivor
+#print axioms SFT.Physics.ReggeMeasuredGrammar.generatedCardinality
+#print axioms SFT.Physics.ReggeMeasuredGrammar.candidatesComplete
+#print axioms SFT.Physics.ReggeMeasuredGrammar.sourceDecisionMatchesCriteria
+#print axioms SFT.Physics.ReggeMeasuredGrammar.uniqueCriteriaSurvivor
+#print axioms SFT.Physics.ReggeMeasuredGrammar.uniqueSurvivor
+#print axioms SFT.Physics.ReggeMeasuredGrammar.survivorAccepted
+#print axioms SFT.Physics.ReggeMeasuredGrammar.ExactCriteria
+#print axioms SFT.Physics.ReggeMeasuredGrammar.acceptanceIffExactCriteria
+#print axioms SFT.Physics.ReggeMeasuredGrammar.carrier_rejected_rejected
+#print axioms SFT.Physics.ReggeMeasuredGrammar.relation_rejected_rejected
+#print axioms SFT.Physics.ReggeMeasuredGrammar.provenance_rejected_rejected
+#print axioms SFT.Physics.ReggeMeasuredGrammar.prediction_rejected_rejected
+#print axioms SFT.Physics.ReggeMeasuredGrammar.record_rejected_rejected
+#print axioms SFT.Physics.ReggeMeasuredGrammar.rows_rejected_rejected
+#print axioms SFT.Physics.ReggeMeasuredGrammar.generality_rejected_rejected
+#print axioms SFT.Physics.ReggeMeasuredGrammar.extension_rejected_rejected
+#print axioms SFT.Physics.ReggeMeasuredEvidence.witnesses
+#print axioms SFT.Physics.ReggeMeasuredEvidence.claimId
+#print axioms SFT.Physics.ReggeMeasuredEvidence.dependencies
+#print axioms SFT.Physics.ReggeMeasuredEvidence.candidateRecord
+#print axioms SFT.Physics.ReggeMeasuredEvidence.completenessRecord
+#print axioms SFT.Physics.ReggeMeasuredEvidence.registrationData
+#print axioms SFT.Physics.ReggeMeasuredEvidence.registration
+#print axioms SFT.Physics.ReggeMeasuredEvidence.generatedCandidateData
+#print axioms SFT.Physics.ReggeMeasuredEvidence.censusData
+#print axioms SFT.Physics.ReggeMeasuredEvidence.census
+#print axioms SFT.Physics.ReggeMeasuredEvidence.decisionData
+#print axioms SFT.Physics.ReggeMeasuredEvidence.decideCandidate
+#print axioms SFT.Physics.ReggeMeasuredEvidence.closureValue
+#print axioms SFT.Physics.ReggeMeasuredEvidence.exclusions
+#print axioms SFT.Physics.ReggeMeasuredEvidence.closureData
+#print axioms SFT.Physics.ReggeMeasuredEvidence.closure
+#print axioms SFT.Physics.ReggeMeasuredEvidence.control
+#print axioms SFT.Physics.ReggeMeasuredEvidence.runControls
+#print axioms SFT.Physics.ReggeMeasuredEvidence.registrationNoAxioms
+#print axioms SFT.Physics.ReggeMeasuredEvidence.registrationNoFreeParameters
+#print axioms SFT.Physics.ReggeMeasuredEvidence.decisionSurvival
+#print axioms SFT.Physics.ReggeMeasuredExperiment.labelValue
+#print axioms SFT.Physics.ReggeMeasuredExperiment.nonblank
+#print axioms SFT.Physics.ReggeMeasuredExperiment.claimId
+#print axioms SFT.Physics.ReggeMeasuredExperiment.experimentId
+#print axioms SFT.Physics.ReggeMeasuredExperiment.expectedLabel
+#print axioms SFT.Physics.ReggeMeasuredExperiment.frozenRelation
+#print axioms SFT.Physics.ReggeMeasuredExperiment.sourcePath
+#print axioms SFT.Physics.ReggeMeasuredExperiment.snapshotHash
+#print axioms SFT.Physics.ReggeMeasuredExperiment.falsification
+#print axioms SFT.Physics.ReggeMeasuredExperiment.program
+#print axioms SFT.Physics.ReggeMeasuredExperiment.programValue
+#print axioms SFT.Physics.ReggeMeasuredExperiment.programDocument
+#print axioms SFT.Physics.ReggeMeasuredExperiment.targetRows
+#print axioms SFT.Physics.ReggeMeasuredExperiment.registration
+#print axioms SFT.Physics.ReggeMeasuredExperiment.registrationHash
+#print axioms SFT.Physics.ReggeMeasuredExperiment.targetIds
+#print axioms SFT.Physics.ReggeMeasuredExperiment.envelope
+#print axioms SFT.Physics.ReggeMeasuredExperiment.targets
+#print axioms SFT.Physics.ReggeMeasuredExperiment.completeTargetCount
+#print axioms SFT.Physics.ReggeMeasuredExperiment.originalVaultTarget
+#print axioms SFT.Physics.ReggeMeasuredValidation.claimId
+#print axioms SFT.Physics.ReggeMeasuredValidation.sealPrediction
+#print axioms SFT.Physics.ReggeMeasuredValidation.certificate
+#print axioms SFT.Physics.ReggeMeasuredValidation.isolation
+#print axioms SFT.Physics.ReggeMeasuredValidation.custodyCertificate
+#print axioms SFT.Physics.ReggeMeasuredValidation.labelMatches
+#print axioms SFT.Physics.ReggeMeasuredValidation.replaceField
+#print axioms SFT.Physics.ReggeMeasuredValidation.tamperedResonance
+#print axioms SFT.Physics.ReggeMeasuredValidation.missingResonance
+#print axioms SFT.Physics.ReggeMeasuredValidation.Validation
+#print axioms SFT.Physics.ReggeMeasuredValidation.validate
+#print axioms SFT.Physics.ReggeMeasuredAnalysis.Row
+#print axioms SFT.Physics.ReggeMeasuredAnalysis.Target
+#print axioms SFT.Physics.ReggeMeasuredAnalysis.exactAnalysis
+#print axioms SFT.Physics.ReggeMeasuredAnalysisProofs.originalTarget
+#print axioms SFT.Physics.ReggeMeasuredAnalysisProofs.originalComplete
+#print axioms SFT.Physics.ReggeMeasuredAnalysisProofs.displacedTarget
+#print axioms SFT.Physics.ReggeMeasuredAnalysisProofs.displacedComplete
+#print axioms SFT.Physics.ReggeMeasuredAnalysisProofs.missingTarget
+#print axioms SFT.Physics.ReggeMeasuredAnalysisProofs.missingComplete
+#print axioms SFT.Physics.ReggeMeasuredInputProofs.originalTarget
+#print axioms SFT.Physics.ReggeMeasuredInputProofs.originalExpected
+#print axioms SFT.Physics.ReggeMeasuredInputProofs.displacedExpected
+#print axioms SFT.Physics.ReggeMeasuredInputProofs.displacedAnalysis
+#print axioms SFT.Physics.ReggeMeasuredInputProofs.missingAnalysis
+#print axioms SFT.Physics.ReggeMeasuredInputProofs.originalCompleteAnalysis
+#print axioms SFT.Physics.ReggeMeasuredInputProofs.displacedCompleteAnalysis
+#print axioms SFT.Physics.ReggeMeasuredInputProofs.missingCompleteAnalysis

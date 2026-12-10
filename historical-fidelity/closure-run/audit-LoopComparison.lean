@@ -1,0 +1,10 @@
+import SFT.Historical.LoopComparison
+
+#print axioms HistoricalLoopComparison.dyadicBelowOne
+#print axioms HistoricalLoopComparison.dyadicLedger
+#print axioms HistoricalLoopComparison.exceedsAnyFixedBudget
+#print axioms HistoricalLoopComparison.finiteBudget
+#print axioms HistoricalLoopComparison.registeredSeparation
+#print axioms HistoricalLoopComparison.separated
+#print axioms HistoricalLoopComparison.squaresAtLeastOne
+#print axioms HistoricalLoopComparison.unitSum

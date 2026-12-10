@@ -1,0 +1,3 @@
+import SFT.Chemistry.EmpiricalGrandLockValidationVectorEntryWitnesses
+#print axioms SFT.Chemistry.EmpiricalGrandLockValidationVectorEntryWitnesses.witnesses
+#print axioms SFT.Chemistry.EmpiricalGrandLockValidationVectorEntryWitnesses.allWitnessesPass

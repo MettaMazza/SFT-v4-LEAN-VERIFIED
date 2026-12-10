@@ -1,0 +1,3389 @@
+{
+  "commit": "76f1b34e9e9682989adcbb088797b4ae4ce4fcf1",
+  "selection_counts": {
+    "selected": 14,
+    "without_mismatch": 8,
+    "without_tension": 11,
+    "without_both": 4
+  },
+  "modules": 58,
+  "distinct_saved_names": 777,
+  "required_fields": 57,
+  "cases": [
+    {
+      "id": "SFT-PHYS-VALIDATION-ELECTROWEAK-MEASURED-VALUE-053",
+      "name": "Electroweak",
+      "source": "sft/physics/electroweak_measured_value_successor_validation_v1.py",
+      "lean": "ElectroweakMeasuredValidation",
+      "receipt": "TURN_1056_ELECTROWEAK_MEASURED_053_COMPLETION.json",
+      "log": "TURN_1056_electroweak1056_full_audit.log",
+      "audit": "ElectroweakSuccessorAudit.lean",
+      "saved_names": 120,
+      "saved_cases": {
+        "original": true,
+        "omitted_candidate": false,
+        "additional_survivor": false,
+        "failed_control": false
+      },
+      "conditions": [
+        {
+          "key": "forced_sine_inside_direct_interval",
+          "line": 72,
+          "expression": "direct[0] <= sine <= direct[1]"
+        },
+        {
+          "key": "forced_cosine_inside_compatible_WZ_interval",
+          "line": 73,
+          "expression": "compatible_wz[0] <= cosine <= compatible_wz[1]"
+        },
+        {
+          "key": "exact_partition",
+          "line": 74,
+          "expression": "sine + cosine == Fraction(1, 1)"
+        },
+        {
+          "key": "incompatible_input_disclosure_retained",
+          "line": 75,
+          "expression": "target['all_input_aggregate_contains_source_identified_incompatible_CDF_2022_input'] is True"
+        },
+        {
+          "key": "poor_consistency_disclosure_retained",
+          "line": 76,
+          "expression": "target['source_reports_including_CDF_2022_produces_very_poor_consistency'] is True"
+        },
+        {
+          "key": "inconsistent_aggregate_not_used_as_target",
+          "line": 77,
+          "expression": "target['all_input_aggregate_is_not_used_as_a_physical_target'] is True"
+        },
+        {
+          "key": "all_source_rows_retained",
+          "line": 78,
+          "expression": "target['all_source_rows_retained_unchanged'] is True"
+        }
+      ],
+      "returned_separately": [
+        "all_input_WZ_squared_method_record",
+        "compatible_WZ_squared_interval",
+        "direct_on_shell_interval"
+      ],
+      "source_decision": "all((row[2] for row in SPEC.operational_witnesses)) and empirical and tampered_direct_rejected and tampered_w_rejected",
+      "lean_decision": "formal && empirical && directRejected && wRejected"
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-COMMON-SCALE-MEASURED-VALUE-054",
+      "name": "Common",
+      "source": "sft/physics/common_scale_measured_value_successor_validation_v1.py",
+      "lean": "CommonMeasuredValidation",
+      "receipt": "TURN_1057_COMMON_MEASURED_054_COMPLETION.json",
+      "log": "TURN_1057_commonmeasured1057_full_audit.log",
+      "audit": "CommonSuccessorAudit.lean",
+      "saved_names": 125,
+      "saved_cases": {
+        "original": true,
+        "omitted_candidate": false,
+        "additional_survivor": false,
+        "failed_control": false
+      },
+      "conditions": [
+        {
+          "key": "terminal_inside_on_shell_interval",
+          "line": 65,
+          "expression": "schemes['on-shell'][0] <= terminal <= schemes['on-shell'][1]"
+        },
+        {
+          "key": "support_eight_inside_APV_interval",
+          "line": 66,
+          "expression": "low['Cesium-atomic-parity-violation'][0] <= support_eight <= low['Cesium-atomic-parity-violation'][1]"
+        },
+        {
+          "key": "E158_interval_above_MS_Z",
+          "line": 67,
+          "expression": "low['SLAC-E158'][0] > ms_z[1]"
+        },
+        {
+          "key": "APV_interval_above_MS_Z",
+          "line": 68,
+          "expression": "low['Cesium-atomic-parity-violation'][0] > ms_z[1]"
+        },
+        {
+          "key": "eDIS_interval_overlaps_MS_Z",
+          "line": 69,
+          "expression": "not (low['Jefferson-Lab-Hall-A-eDIS'][1] < ms_z[0] or low['Jefferson-Lab-Hall-A-eDIS'][0] > ms_z[1])"
+        },
+        {
+          "key": "complete_scheme_rows",
+          "line": 70,
+          "expression": "len(schemes) == 4"
+        },
+        {
+          "key": "complete_low_transfer_rows",
+          "line": 71,
+          "expression": "len(low) == 4"
+        },
+        {
+          "key": "complete_displayed_classes",
+          "line": 72,
+          "expression": "len(target['displayed_measurement_classes']) == 8"
+        },
+        {
+          "key": "threshold_boundary_retained",
+          "line": 73,
+          "expression": "target['below_W_effective_theory_and_beta_sign_change_retained'] is True and target['threshold_matching_discontinuities_retained'] is True"
+        },
+        {
+          "key": "strong_EM_receipt_retained",
+          "line": 74,
+          "expression": "target['complete_strong_and_electromagnetic_vector_receipt_retained'] is True"
+        },
+        {
+          "key": "NuTeV_extraction_retained",
+          "line": 75,
+          "expression": "target['NuTeV_extraction_retained_unchanged'] is True"
+        },
+        {
+          "key": "NuTeV_not_rewarded_as_mismatch",
+          "line": 76,
+          "expression": "target['NuTeV_extraction_is_not_a_required_mismatch_or_SFT_result'] is True"
+        },
+        {
+          "key": "all_source_rows_retained",
+          "line": 77,
+          "expression": "target['all_source_rows_retained_unchanged'] is True"
+        }
+      ],
+      "returned_separately": [
+        "low_transfer_intervals",
+        "scheme_intervals"
+      ],
+      "source_decision": "all((row[2] for row in SPEC.operational_witnesses)) and empirical and tampered_terminal_rejected and tampered_apv_rejected",
+      "lean_decision": "formal && empirical && terminalRejected && apvRejected"
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-COSMIC-TRANSPORT-MEASURED-VALUE-055",
+      "name": "Cosmic",
+      "source": "sft/physics/cosmic_transport_measured_value_successor_validation_v1.py",
+      "lean": "CosmicMeasuredValidation",
+      "receipt": "TURN_1057_COSMIC_MEASURED_055_COMPLETION.json",
+      "log": "TURN_1057_cosmicmeasured1057_full_audit.log",
+      "audit": "CosmicSuccessorAudit.lean",
+      "saved_names": 153,
+      "saved_cases": {
+        "original": true,
+        "omitted_candidate": false,
+        "additional_survivor": false,
+        "failed_control": false
+      },
+      "conditions": [
+        {
+          "key": "chronometer_unit_residual_passed",
+          "line": 148,
+          "expression": "residual['unit_mean_squared_residual_passed']"
+        },
+        {
+          "key": "all_chronometer_rows_contributed_once",
+          "line": 149,
+          "expression": "residual['all_rows_contributed_once']"
+        },
+        {
+          "key": "rational_root_enclosures_exact",
+          "line": 150,
+          "expression": "residual['root_enclosures_exact']"
+        },
+        {
+          "key": "equality_inside_Planck_ratio",
+          "line": 151,
+          "expression": "ratio[0] <= matter_vacuum_equality_cube() <= ratio[1]"
+        },
+        {
+          "key": "onset_inside_twice_Planck_ratio",
+          "line": 152,
+          "expression": "2 * ratio[0] <= acceleration_onset_cube() <= 2 * ratio[1]"
+        },
+        {
+          "key": "acceleration_inside_Haridasu_interval",
+          "line": 153,
+          "expression": "q_interval[0] <= present_acceleration_magnitude() <= q_interval[1]"
+        },
+        {
+          "key": "onset_inside_Haridasu_transition_interval",
+          "line": 154,
+          "expression": "transition_cube[0] <= acceleration_onset_cube() <= transition_cube[1]"
+        },
+        {
+          "key": "tension_One_inside_static_state_interval",
+          "line": 155,
+          "expression": "state_interval[0] <= 1 <= state_interval[1]"
+        },
+        {
+          "key": "alternate_reconstruction_retained",
+          "line": 156,
+          "expression": "alternate['source_id'] == 'GOMEZ-VALENT-2019-ACCELERATION'"
+        },
+        {
+          "key": "DESI_model_comparison_retained",
+          "line": 157,
+          "expression": "desi['source_id'] == 'DESI-DR2-2025-COSMOLOGY' and 'w0-wa' in desi['statement']"
+        },
+        {
+          "key": "complete_original_rows_retained",
+          "line": 158,
+          "expression": "record['registered_target_source']['complete_original_rows_retained'] is True"
+        }
+      ],
+      "returned_separately": [
+        "Haridasu_q_interval",
+        "Haridasu_transition_cube_interval",
+        "planck_ratio_interval",
+        "residual_certificate",
+        "static_state_magnitude_interval"
+      ],
+      "source_decision": "all((row[2] for row in SPEC.operational_witnesses)) and empirical and tampered_H_rejected and tampered_transition_rejected",
+      "lean_decision": "formal && empirical && hRejected && transitionRejected"
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-CRITICALITY-MEASURED-VALUE-056",
+      "name": "Critical",
+      "source": "sft/physics/criticality_measured_value_successor_validation_v1.py",
+      "lean": "CriticalMeasuredValidation",
+      "receipt": "TURN_1058_CRITICAL_MEASURED_056_COMPLETION.json",
+      "log": "TURN_1058_criticalmeasured1058_full_audit.log",
+      "audit": "CriticalSuccessorAudit.lean",
+      "saved_names": 131,
+      "saved_cases": {
+        "original": true,
+        "omitted_candidate": false,
+        "additional_survivor": false,
+        "failed_control": false
+      },
+      "conditions": [
+        {
+          "key": "all_five_material_keys_complete",
+          "line": 85,
+          "expression": "tuple((row['sample'] for row in material_rows)) == tuple(class_key['sample_ids']) and len(structural_true) == 5"
+        },
+        {
+          "key": "complete_manganite_residual_below_One",
+          "line": 86,
+          "expression": "complete_mean < 1"
+        },
+        {
+          "key": "complete_residual_exact_value",
+          "line": 87,
+          "expression": "complete_mean == Fraction(5286961, 10584000)"
+        },
+        {
+          "key": "La02_retained_without_mismatch_reward",
+          "line": 88,
+          "expression": "any((row['sample'] == 'La02' for row in material_rows)) and record['methodological_boundary']['La02_individual_displacements_are_retained_but_not_rewarded_as_a_result'] is True"
+        },
+        {
+          "key": "erbium_vector_passed",
+          "line": 89,
+          "expression": "erbium['beta'][0] <= Fraction(1, 2) <= erbium['beta'][1] and erbium['gamma'][0] <= 1 <= erbium['gamma'][1] and (erbium['nu'][0] <= Fraction(1, 2) <= erbium['nu'][1])"
+        },
+        {
+          "key": "turbulence_structure_passed",
+          "line": 90,
+          "expression": "turbulence[0] <= Fraction(2, 3) <= turbulence[1]"
+        },
+        {
+          "key": "both_spectrum_routes_passed",
+          "line": 91,
+          "expression": "measured['spectrum_five_thirds_compensation_used'] is True and measured['spectrum_fourier_plateau_observed'] is True and (measured['spectrum_hilbert_plateau_observed'] is True)"
+        },
+        {
+          "key": "limitations_retained",
+          "line": 92,
+          "expression": "measured['turbulence_finite_reynolds_limit_retained'] is True and measured['spectrum_structure_function_range_limitation_retained'] is True and (measured['normalized_half_one_threshold_not_universal_lab_temperature'] is True)"
+        },
+        {
+          "key": "all_source_rows_retained",
+          "line": 93,
+          "expression": "record['registered_target_source']['all_original_rows_retained'] is True and measured['all_manganite_rows_retained'] is True and (measured['all_registered_rows_retained'] is True)"
+        }
+      ],
+      "returned_separately": [
+        "complete_fifteen_value_mean_squared_residual",
+        "erbium_intervals",
+        "material_rows",
+        "turbulence_interval"
+      ],
+      "source_decision": "all((row[2] for row in SPEC.operational_witnesses)) and empirical and tampered_vector_rejected and tampered_key_rejected",
+      "lean_decision": "formal && empirical && vectorRejected && keyRejected"
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-THERMAL-HISTORY-MEASURED-VALUE-058",
+      "name": "Thermal",
+      "source": "sft/physics/thermal_history_measured_value_successor_validation_v1.py",
+      "lean": "ThermalMeasuredValidation",
+      "receipt": "TURN_1059_THERMAL_MEASURED_058_COMPLETION.json",
+      "log": "TURN_1059_thermalmeasured1059_full_audit.log",
+      "audit": "ThermalSuccessorAudit.lean",
+      "saved_names": 126,
+      "saved_cases": {
+        "original": true,
+        "omitted_candidate": false,
+        "additional_survivor": false,
+        "failed_control": false
+      },
+      "conditions": [
+        {
+          "key": "temperature_exponent_One_passed",
+          "line": 70,
+          "expression": "temperature[0] <= 1 <= temperature[1]"
+        },
+        {
+          "key": "physical_helium_59_over_240_passed",
+          "line": 71,
+          "expression": "helium[0] <= physical_helium <= helium[1]"
+        },
+        {
+          "key": "analytic_and_physical_helium_separately_typed",
+          "line": 72,
+          "expression": "record['methodological_boundary']['analytic_quarter_and_physical_59_over_240_are_separately_typed'] is True"
+        },
+        {
+          "key": "deuterium_positive_minor_channel",
+          "line": 73,
+          "expression": "deuterium[0] > 0 and deuterium[1] / 100000 < helium[0]"
+        },
+        {
+          "key": "freezeout_sequence_retained",
+          "line": 74,
+          "expression": "measured['pdg_freezeout_neutron_proton_label'] == 'approximately 1/6' and measured['pdg_capture_entry_neutron_proton_label'] == 'approximately 1/7'"
+        },
+        {
+          "key": "finite_recombination_record_retained",
+          "line": 75,
+          "expression": "Fraction(measured['planck_recombination_redshift_central']) > Fraction(measured['planck_recombination_redshift_standard_uncertainty']) > 0"
+        },
+        {
+          "key": "complete_peak_census_retained",
+          "line": 76,
+          "expression": "measured['planck_detected_peak_count'] == 18 and len(peak_positions) == len(peak_position_uncertainties) == len(peak_amplitudes) == len(peak_amplitude_uncertainties) == 7"
+        },
+        {
+          "key": "all_peak_rows_positive",
+          "line": 77,
+          "expression": "all((value > 0 for values in (peak_positions, peak_position_uncertainties, peak_amplitudes, peak_amplitude_uncertainties) for value in values))"
+        },
+        {
+          "key": "projection_boundary_retained_without_mismatch_reward",
+          "line": 78,
+          "expression": "record['methodological_boundary']['angular_projection_rows_are_method_records_not_exact_internal_mode_values'] is True and record['methodological_boundary']['noninteger_angular_positions_are_not_rewarded_as_a_result'] is True"
+        },
+        {
+          "key": "all_source_rows_retained",
+          "line": 79,
+          "expression": "record['registered_target_source']['all_original_rows_retained'] is True and measured['all_registered_rows_retained'] is True"
+        }
+      ],
+      "returned_separately": [
+        "deuterium_scaled_interval",
+        "physical_helium_exact",
+        "physical_helium_interval",
+        "temperature_exponent_interval"
+      ],
+      "source_decision": "all((row[2] for row in SPEC.operational_witnesses)) and empirical and tampered_helium_rejected and tampered_peaks_rejected",
+      "lean_decision": "formal && empirical && heliumRejected && peaksRejected"
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-HADRON-REGGE-MEASURED-VALUE-060",
+      "name": "Regge",
+      "source": "sft/physics/hadron_regge_measured_value_successor_validation_v1.py",
+      "lean": "ReggeMeasuredValidation",
+      "receipt": "TURN_1059_REGGE_MEASURED_060_COMPLETION.json",
+      "log": "TURN_1059_reggemeasured1059_full_audit.log",
+      "audit": "ReggeSuccessorAudit.lean",
+      "saved_names": 122,
+      "saved_cases": {
+        "original": true,
+        "omitted_candidate": false,
+        "additional_survivor": false,
+        "failed_control": false
+      },
+      "conditions": [
+        {
+          "key": "complete_five_rows",
+          "line": 97,
+          "expression": "len(rows) == 5"
+        },
+        {
+          "key": "natural_parity_vector",
+          "line": 98,
+          "expression": "tuple((row['JPC'] for row in rows)) == expected_jpc"
+        },
+        {
+          "key": "exact_carrier_vector",
+          "line": 99,
+          "expression": "carriers == (Fraction(3, 5), Fraction(9, 5), Fraction(3), Fraction(21, 5), Fraction(27, 5))"
+        },
+        {
+          "key": "all_five_inside_measured_support",
+          "line": 100,
+          "expression": "all(passes)"
+        },
+        {
+          "key": "rho5_omission_retained",
+          "line": 101,
+          "expression": "'OMITTED FROM SUMMARY TABLE' in rows[-1]['table_status']"
+        },
+        {
+          "key": "no_fit_declared",
+          "line": 102,
+          "expression": "target['custody']['no_slope_intercept_or_residual_fit'] is True"
+        },
+        {
+          "key": "no_widening_declared",
+          "line": 103,
+          "expression": "target['custody']['no_uncertainty_or_width_widening'] is True"
+        }
+      ],
+      "returned_separately": [
+        "row_results"
+      ],
+      "source_decision": "all((row[2] for row in SPEC.operational_witnesses)) and empirical and tampered_rejected and missing_rejected",
+      "lean_decision": "formal && empirical && tamperedRejected && missingRejected"
+    }
+  ],
+  "screen": [
+    {
+      "id": "SFT-PHYS-ATOMIC-CELL-ORBIT-CAPACITY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-ATOMIC-CORRECTION-HIERARCHY-004",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-ATOMIC-CUBIC-SUPPORT-004",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-ATOMIC-EXISTENCE-BOUNDARY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-ATOMIC-FIELD-SPLITTING-TERMINAL-005",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-ATOMIC-FINE-STRUCTURE-TERMINAL-005",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-ATOMIC-HYDROGEN-RYDBERG-TERMINAL-005",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-ATOMIC-HYDROGEN-SPECTRUM-004",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-ATOMIC-HYPERFINE-TERMINAL-005",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-ATOMIC-LAMB-SHIFT-TERMINAL-005",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-ATOMIC-SHELL-PERIODICITY-TERMINAL-005",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-ATOMIC-TRANSITION-RATE-TERMINAL-005",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-ATOMIC-TRANSITION-SELECTION-004",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-BARYOGENESIS-DEPENDENCY-TERMINAL-021",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-COLLECTIVE-RADIATION-RESPONSE-TERMINAL-041",
+      "selected": true,
+      "matches": [
+        {
+          "field": "registered_statement",
+          "start": 810,
+          "end": 817,
+          "term": "tension",
+          "context": "and Debye-length-squared=epsilon T/(nq^2). Magnetic tension over inertia forces Alfvén-speed-squared=B^2/(mu rh"
+        }
+      ],
+      "without_mismatch": true,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-COMPACT-HORIZON-THERMODYNAMICS-TERMINAL-071",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-COMPOSITE-CONFINING-SECTOR-TERMINAL-031",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-CONDENSED-BAND-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-CONDENSED-LATTICE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-CONDENSED-PHASE-ORDER-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-CONDENSED-SUPERCONDUCTIVITY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-CONDENSED-TOPOLOGICAL-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-CONSTANT-CHARGED-LEPTON-CUBIC-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-CONSTANT-CHARGED-LEPTON-TERMINAL-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-CONSTANT-INVERSE-FINE-STRUCTURE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-CONTINUUM-COARSE-GRAIN-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-COSMO-BACKGROUND-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-COSMO-BRANCH-BOUNDARY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-COSMO-COMPLETE-BUDGET-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-COSMO-COMPONENT-TRANSPORT-TERMINAL-032",
+      "selected": true,
+      "matches": [
+        {
+          "field": "registered_statement",
+          "start": 493,
+          "end": 500,
+          "term": "tension",
+          "context": "oday's accelerating separation has magnitude 17/32. Tension and acceleration are typed orientations, never nega"
+        },
+        {
+          "field": "exact_result",
+          "start": 358,
+          "end": 365,
+          "term": "tension",
+          "context": "itude is 17/32. The static-vacuum correspondence is tension of One magnitude. All quantities are exact positive"
+        }
+      ],
+      "without_mismatch": true,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-COSMO-DARK-BARYON-FRACTION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-COSMO-DISTANCE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-COSMO-EXPANSION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-COSMO-HUBBLE-CALIBRATION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-COSMO-LENSING-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-COSMO-REDSHIFT-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-COSMO-SPATIAL-FLATNESS-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-COSMO-STRUCTURE-GROWTH-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-COUPLED-ENSEMBLE-SYNCHRONIZATION-TERMINAL-007",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-COUPLED-MAP-CRITICALITY-TERMINAL-008",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-COUPLING-ACCUMULATED-SEPARATION-TERMINAL-015",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-COUPLING-RUNNING-CONVERGENCE-TERMINAL-006",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-CRITICALITY-UNIVERSALITY-TURBULENCE-TERMINAL-047",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-DARK-SMITHION-LFV-TERMINAL-061",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-DECAY-WIDTH-BRANCHING-LIFETIME-TERMINAL-006",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-DYNAMICS-FREE-PHASE-DISPERSION-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-DYNAMICS-POTENTIAL-EVOLUTION-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-DYNAMICS-STATIONARY-SPECTRUM-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-DYNAMICS-SYMMETRY-ACTION-TERMINAL-016",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-ELECTRON-DIRAC-G-FACTOR-002",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-ELECTROWEAK-FOLD-MIXING-002",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-ELECTROWEAK-TERMINAL-ON-SHELL-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-ELECTROWEAK-WZ-RATIO-002",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-ACTION-REACTION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-CONSERVED-SOURCE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-COULOMB-GAUSS-CLOSURE-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-ELECTRIC-DISTINCTION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-ELECTRIC-POTENTIAL-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-ELECTROMAGNETIC-COMPOSITION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-FINITE-LOOP-CLOSURE-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-GAUGE-EQUIVALENCE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-GEOMETRIC-DILUTION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-GRAVITATIONAL-INTERACTION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-INDUCTION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-INTERACTION-CLASSES-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-INVERSE-SQUARE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-LOCALITY-CAUSALITY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-LORENTZ-TRANSFER-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-MAGNETIC-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-MAGNETIC-RELATIVITY-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-MAXWELL-PLANAR-CLOSURE-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-MAXWELL-THREE-SPACE-CLOSURE-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-RADIATION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FIELD-SOURCE-RESPONSE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FINITE-QUANTUM-GRAVITY-TERMINAL-023",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FLUID-CONSERVATION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FLUID-DENSITY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FLUID-INVISCID-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FLUID-PRESSURE-STRESS-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FLUID-TURBULENCE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FLUID-VISCOSITY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FOLD-UNIVERSE-TRANSPORT-TERMINAL-024",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FORCE-COMPLETE-SECTOR-INVENTORY-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-FORCE-PRIME-SECTOR-LADDER-002",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-GRAVITATIONAL-WAVE-CHIRP-RINGDOWN-TERMINAL-073",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-GRAVITY-CURVATURE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-GRAVITY-EQUIVALENCE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-GRAVITY-FIELD-SOURCE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-GRAVITY-GEODESIC-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-GRAVITY-GRAVITON-POLARIZATION-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-GRAVITY-HORIZON-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-GRAVITY-HORIZON-INFORMATION-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-GRAVITY-LATTICE-CURVATURE-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-GRAVITY-NONLINEAR-SELF-SOURCE-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-GRAVITY-REDSHIFT-EQUIVALENCE-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-GRAVITY-STATIC-CLOCK-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-GRAVITY-STRONG-FIELD-HORIZON-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-GRAVITY-WAVE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-GRAVITY-WAVE-QUADRUPOLE-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-GRAVITY-WEAK-FIELD-FLUX-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-HADRON-REGGE-DIMENSIONAL-TERMINAL-059",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-HADRON-REGGE-TERMINAL-005",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-HIGGS-SYMMETRY-TERMINAL-065",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-INFLATION-GROWTH-TERMINAL-039",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-INTERACTION-UNIFICATION-TERMINAL-025",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-LATTICE-OPERATOR-TERMINAL-022",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-LYAPUNOV-KS-CORRESPONDENCE-TERMINAL-008",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-BARYON-PHOTON-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-BARYON-PHOTON-TERMINAL-004",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-CKM-FIBRE-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-CKM-PHYSICAL-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-CKM-TERMINAL-004",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-COMPOSITE-HADRONS-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-CONFINEMENT-LIFT-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-CONSERVED-LABELS-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-DECAY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-FERMION-BOSON-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-GENERATION-DEPTH-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-INTER-ENTRY-COUPLING-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-MASS-ENERGY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-MASS-RATIO-FAMILY-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-MIRROR-MASS-CLOSURE-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-MIXING-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-MIXING-CORRESPONDENCE-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-PARTICLE-ANTIPARTICLE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-PARTICLE-SPECTRUM-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-PROTON-ELECTRON-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-PROTON-ELECTRON-TERMINAL-004",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-QUARK-CUBICS-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-QUARK-DRESSING-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-QUARK-INVARIANTS-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MATTER-SCATTERING-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MEAS-BOUNDARY-GROWTH-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MEAS-CALIBRATION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MEAS-CAPABILITY-PREDICTION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MEAS-DIMENSION-COMPOSITION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MEAS-DIMENSIONAL-CONSISTENCY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MEAS-HOSTILE-PACKAGE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MEAS-OBSERVATION-CARRIER-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MEAS-QUANTITY-CARRIER-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MEAS-REFERENCE-REALIZATION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MEAS-TARGET-CUSTODY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MEAS-UNCERTAINTY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MEAS-UNIT-COMPARISON-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MEAS-VALUE-RECORD-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MECH-ACCELERATION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MECH-ANGULAR-MOMENTUM-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MECH-ANGULAR-MOTION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MECH-COMPOSITE-CENTRE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MECH-CONSERVATION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MECH-CONSTRAINT-OSCILLATION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MECH-DURATION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MECH-EVENT-CHANGE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MECH-FORCE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MECH-INERTIA-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MECH-LOCATION-DISPLACEMENT-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MECH-MOMENTUM-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MECH-POWER-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MECH-SPEED-VELOCITY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MECH-WORK-ENERGY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MEDIATOR-RANGE-CHANNEL-TERMINAL-020",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MOLECULAR-SPECTROSCOPY-TERMINAL-005",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-MOLECULAR-SPECTRUM-HIERARCHY-004",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NEUTRINO-CP-PHASE-002",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NEUTRINO-MAJORANA-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NEUTRINO-PMNS-ANGLES-002",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NEUTRINO-PMNS-CP-PHYSICAL-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NEUTRINO-POSITIVE-MASS-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NEUTRINO-SPLITTING-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NEUTRINO-ZERO-NU-BETA-BETA-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NUCLEAR-BINDING-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NUCLEAR-BINDING-CURVE-TERMINAL-005",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NUCLEAR-CLOSURE-SEQUENCE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NUCLEAR-COLOUR-COUPLING-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NUCLEAR-DEUTERON-DINUCLEON-TERMINAL-006",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NUCLEAR-FISSION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NUCLEAR-FUSION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NUCLEAR-FUSION-FISSION-TERMINAL-005",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NUCLEAR-FUSION-FISSION-YIELD-THRESHOLD-006",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NUCLEAR-LEVELS-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NUCLEAR-RADIOACTIVE-DECAY-TERMINAL-005",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NUCLEAR-RADIOACTIVITY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NUCLEAR-REACTIONS-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NUCLEAR-RESIDUAL-FORCE-TERMINAL-005",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-NUCLEON-BINDING-TERMINAL-005",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-ODD-LATTICE-ALL-REGION-OCCUPANCY-TERMINAL-007",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-ORBITAL-DIMENSION-STABILITY-TERMINAL-009",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-PARKER-PROTON-ENERGY-TERMINAL-028",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-PARTICLE-MODE-GENERATION-TERMINAL-051",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-PLASMA-COLLECTIVE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-PLASMA-MHD-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-PLASMA-OSCILLATION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-POST-NEWTONIAN-FIXED-POINT-TERMINAL-009",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-PROTON-RADIUS-TERMINAL-029",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QED-ELECTRON-MAGNETIC-ANOMALY-004",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QED-LEPTON-MAGNETIC-ANOMALY-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QED-MUON-MAGNETIC-ANOMALY-004",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QED-TERMINAL-TURN-PROJECTION-004",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QUADRUPOLE-RADIATED-POWER-TERMINAL-012",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QUANTUM-BELL-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QUANTUM-CLASSICAL-LIMIT-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QUANTUM-CONTEXTUALITY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QUANTUM-DECOHERENCE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QUANTUM-DISCRETE-SPECTRA-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QUANTUM-ENTANGLEMENT-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QUANTUM-EVOLUTION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QUANTUM-EXCLUSION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QUANTUM-INCOMPATIBILITY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QUANTUM-INDISTINGUISHABILITY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QUANTUM-NO-SIGNALLING-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QUANTUM-OBSERVABLE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QUANTUM-PHYSICAL-STATE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QUANTUM-SPIN-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QUANTUM-SUPPORT-UNCERTAINTY-TERMINAL-049",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QUANTUM-TUNNELLING-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-QUANTUM-WEIGHT-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-RELATIVITY-FULL-DIRAC-SQUARE-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-RELATIVITY-TWO-HAND-DIRAC-SQUARE-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SCALE-COMMON-AXIS-TERMINAL-030",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SCALE-PROTON-PLANCK-HIERARCHY-002",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SCALE-PROTON-PLANCK-TERMINAL-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SCATTERING-PARTITION-PATH-TERMINAL-017",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SCATTERING-RUTHERFORD-COMPTON-TERMINAL-006",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SPACE-BOUNDARY-RANK-TWO-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SPACE-DIMENSION-THREE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SPACETIME-CAUSAL-ORDER-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SPACETIME-CLOCK-RATE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SPACETIME-CLOSED-TIMELIKE-ADMISSIBILITY-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SPACETIME-EVENT-RELATION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SPACETIME-EXACT-INTERVAL-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SPACETIME-INERTIAL-TRANSFORMATION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SPACETIME-INTERVAL-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SPACETIME-LENGTH-RELATION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SPACETIME-LIMIT-SPEED-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SPACETIME-VELOCITY-COMPOSITION-TERMINAL-033",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SPACETIME-WARP-ADMISSIBILITY-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SPACETIME-WORMHOLE-ADMISSIBILITY-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SPIN-STATISTICS-CONDENSATION-TERMINAL-045",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-STATIC-EXTERIOR-CLOCK-TERMINAL-011",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-STELLAR-GALACTIC-TIDAL-TERMINAL-067",
+      "selected": true,
+      "matches": [
+        {
+          "field": "registered_statement",
+          "start": 932,
+          "end": 940,
+          "term": "mismatch",
+          "context": " carrier. Finally, every finite rational spin-orbit mismatch loses one generated surplus cell per dissipative st"
+        },
+        {
+          "field": "exact_result",
+          "start": 555,
+          "end": 563,
+          "term": "mismatch",
+          "context": "four. Every finite rational isolated circular tidal mismatch exhausts to 1:1; eccentric or externally forced res"
+        }
+      ],
+      "without_mismatch": false,
+      "without_tension": true,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-STELLAR-NUCLEAR-COLLAPSE-TERMINAL-069",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-STRONG-CARRIER-MASSLESS-CONFINED-TERMINAL-013",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-STRONG-CP-BARYON-STABILITY-TERMINAL-063",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-STRONG-FIELD-NONLINEAR-FIXED-POINT-TERMINAL-014",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-STRONG-RUNNING-DIRECTION-002",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-STRUCT-GENERATOR-THREE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-SYMMETRIC-SOURCE-CONSERVATION-TERMINAL-010",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMAL-EQUILIBRIUM-RESPONSE-TERMINAL-043",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMAL-HELIUM-ISOTOPE-TERMINAL-057",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMAL-HISTORY-RECOMBINATION-TERMINAL-037",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMO-ENTROPY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMO-EQUILIBRIUM-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMO-FIRST-LAW-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMO-FLUCTUATION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMO-HEAT-WORK-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMO-IRREVERSIBILITY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMO-KINETIC-TRANSPORT-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMO-LANDAUER-DEMON-TERMINAL-018",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMO-LANDAUER-EMPIRICAL-019",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMO-MICRO-MACRO-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMO-PHASE-EQUILIBRIUM-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMO-RESPONSE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMO-SECOND-LAW-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMO-STATE-RELATION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMO-STATISTICAL-WEIGHT-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMO-TEMPERATURE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-THERMO-THIRD-LAW-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VACUUM-ASYMMETRIC-BEAT-EXTRACTION-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VACUUM-COMPLETE-CYCLE-LEDGER-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VACUUM-DENSITY-SCALE-TERMINAL-035",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VACUUM-HALF-ONE-FLOOR-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VACUUM-INERTIA-UNITY-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VACUUM-ODD-RECURRENCE-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VACUUM-POLARIZATION-RUNNING-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-ATOMIC-CUBIC-SUPPORT-004",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-ATOMIC-HYDROGEN-SPECTRUM-004",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-CHARGED-LEPTON-KOIDE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-CHARGED-LEPTON-KOIDE-002",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-CHARGED-LEPTON-TERMINAL-002",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-COLLECTIVE-RADIATION-RESPONSE-042",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-COMMON-SCALE-MEASURED-VALUE-054",
+      "selected": true,
+      "matches": [
+        {
+          "field": "exact_result",
+          "start": 202,
+          "end": 210,
+          "term": "mismatch",
+          "context": "w-transfer vector preserves the sub-W direction. No mismatch, uncertainty multiplier, fitted rung or measurement"
+        }
+      ],
+      "without_mismatch": false,
+      "without_tension": true,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-COMPACT-HORIZON-THERMODYNAMICS-072",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-COSMIC-TRANSPORT-MEASURED-VALUE-055",
+      "selected": true,
+      "matches": [
+        {
+          "field": "registered_statement",
+          "start": 321,
+          "end": 328,
+          "term": "tension",
+          "context": "ality, 22/5 onset, 17/32 acceleration magnitude and tension-One state meet like-typed external intervals. Alter"
+        },
+        {
+          "field": "registered_statement",
+          "start": 467,
+          "end": 475,
+          "term": "mismatch",
+          "context": "ecords remain unchanged but are not rewarded as SFT mismatches."
+        },
+        {
+          "field": "exact_result",
+          "start": 208,
+          "end": 215,
+          "term": "tension",
+          "context": "ction refinements). The exact 11/5, 22/5, 17/32 and tension-One values lie inside the complete registered Planc"
+        },
+        {
+          "field": "exact_result",
+          "start": 386,
+          "end": 394,
+          "term": "mismatch",
+          "context": "ed component, uncertainty rescaling, deleted row or mismatch-as-success predicate remains."
+        }
+      ],
+      "without_mismatch": true,
+      "without_tension": true,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-CRITICALITY-MEASURED-VALUE-056",
+      "selected": true,
+      "matches": [
+        {
+          "field": "exact_result",
+          "start": 377,
+          "end": 385,
+          "term": "mismatch",
+          "context": "registered falling five-thirds plateau. No material mismatch is an acceptance condition."
+        }
+      ],
+      "without_mismatch": false,
+      "without_tension": true,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-CRITICALITY-UNIVERSALITY-TURBULENCE-048",
+      "selected": true,
+      "matches": [
+        {
+          "field": "registered_statement",
+          "start": 409,
+          "end": 420,
+          "term": "unfavorable",
+          "context": "e vector, while La02 does not and is retained as an unfavorable class-membership control. An independent turbulence"
+        }
+      ],
+      "without_mismatch": true,
+      "without_tension": true,
+      "without_both": true
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-DARK-SMITHION-LFV-062",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-DYNAMICS-SPECTRA-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-ELECTROWEAK-MEASURED-VALUE-053",
+      "selected": true,
+      "matches": [
+        {
+          "field": "registered_statement",
+          "start": 485,
+          "end": 493,
+          "term": "mismatch",
+          "context": "urement-method record; it is not admitted as an SFT mismatch or as a second physical target."
+        }
+      ],
+      "without_mismatch": false,
+      "without_tension": true,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-ELECTROWEAK-TERMINAL-003",
+      "selected": true,
+      "matches": [
+        {
+          "field": "registered_statement",
+          "start": 253,
+          "end": 260,
+          "term": "tension",
+          "context": "ompatible-input evaluation. The resulting pass/pass/tension vector is retained whole."
+        },
+        {
+          "field": "exact_result",
+          "start": 126,
+          "end": 133,
+          "term": "tension",
+          "context": "mpatible-input W/Z interval while the all-input W/Z tension is retained, not silently discarded."
+        }
+      ],
+      "without_mismatch": true,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-FIELD-ELECTRIC-POTENTIAL-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-FIELD-ELECTRIC-STRENGTH-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-FINITE-LOOPS-003",
+      "selected": true,
+      "matches": [
+        {
+          "field": "registered_statement",
+          "start": 152,
+          "end": 164,
+          "term": "not directly",
+          "context": "ite observable loop receipts. These calculations do not directly measure whether the substrate is fundamentally fini"
+        }
+      ],
+      "without_mismatch": true,
+      "without_tension": true,
+      "without_both": true
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-FORCE-SECTOR-ANCHORS-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-GRAVITATIONAL-WAVE-CHIRP-RINGDOWN-074",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-GRAVITATIONAL-WAVES-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-GRAVITY-CLOCK-EQUIVALENCE-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-GRAVITY-HORIZONS-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-HADRON-REGGE-MEASURED-VALUE-060",
+      "selected": true,
+      "matches": [
+        {
+          "field": "exact_result",
+          "start": 270,
+          "end": 278,
+          "term": "mismatch",
+          "context": "pt, residual, selected row, uncertainty widening or mismatch-as-success remains."
+        }
+      ],
+      "without_mismatch": false,
+      "without_tension": true,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-HIGGS-SYMMETRY-TERMINAL-066",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-INFLATION-GROWTH-040",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-INVERSE-FINE-STRUCTURE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-INVERSE-SQUARE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-MAGNETIC-ANOMALIES-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-MAJORANA-ZERO-NU-003",
+      "selected": true,
+      "matches": [
+        {
+          "field": "exact_result",
+          "start": 21,
+          "end": 33,
+          "term": "not observed",
+          "context": "Zero-nu-beta-beta is not observed; the sealed positive effective-mass interval remain"
+        }
+      ],
+      "without_mismatch": true,
+      "without_tension": true,
+      "without_both": true
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-MECHANICS-FORCE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-MECHANICS-MOMENTUM-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-METROLOGY-MOLAR-PLANCK-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-NEUTRINO-MASS-MIXING-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-NONSTANDARD-SPACETIME-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-NUCLEAR-CLOSURES-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-OPTICAL-OPERATIONS-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-PARTICLE-MODE-GENERATION-052",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-PROTON-ELECTRON-003",
+      "selected": true,
+      "matches": [
+        {
+          "field": "registered_statement",
+          "start": 110,
+          "end": 121,
+          "term": "non-overlap",
+          "context": "with the complete CODATA value and uncertainty; the non-overlap is retained as an unfavorable result."
+        },
+        {
+          "field": "registered_statement",
+          "start": 140,
+          "end": 151,
+          "term": "unfavorable",
+          "context": " and uncertainty; the non-overlap is retained as an unfavorable result."
+        }
+      ],
+      "without_mismatch": true,
+      "without_tension": true,
+      "without_both": true
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-PROTON-PLANCK-TERMINAL-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-QUANTUM-SUPPORT-UNCERTAINTY-050",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-QUARK-CKM-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-RELATIVISTIC-FIELDS-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-SPIN-STATISTICS-CONDENSATION-046",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-STELLAR-GALACTIC-TIDAL-068",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-STELLAR-NUCLEAR-COLLAPSE-070",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-STRONG-CP-BARYON-STABILITY-064",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-THERMAL-EQUILIBRIUM-044",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-THERMAL-HISTORY-MEASURED-VALUE-058",
+      "selected": true,
+      "matches": [
+        {
+          "field": "registered_statement",
+          "start": 530,
+          "end": 538,
+          "term": "mismatch",
+          "context": "ection differences are method records, not rewarded mismatches."
+        }
+      ],
+      "without_mismatch": false,
+      "without_tension": true,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-THERMAL-HISTORY-RECOMBINATION-038",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-THERMO-MOLAR-ENERGY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-VACUUM-DENSITY-SCALE-036",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-VACUUM-EXTRACTION-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-VACUUM-FLOOR-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-VACUUM-INERTIA-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-VACUUM-POLARIZATION-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-VELOCITY-COMPOSITION-034",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-WAVE-ENERGY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-VALIDATION-WAVE-FREQUENCY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-WAVE-DIFFRACTION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-WAVE-DISPERSION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-WAVE-ENERGY-MOMENTUM-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-WAVE-EXACT-OPERATIONS-003",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-WAVE-INTERFERENCE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-WAVE-PERIOD-FREQUENCY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-WAVE-POLARIZATION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-WAVE-PROPAGATION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-WAVE-RESONANCE-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-WAVE-SPEED-LENGTH-FREQUENCY-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-WAVE-SUPERPOSITION-001",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-WEAK-PARITY-FIBRE-002",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-YANG-MILLS-SINGLET-GAP-EMPIRICAL-027",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    },
+    {
+      "id": "SFT-PHYS-YANG-MILLS-SINGLET-GAP-TERMINAL-026",
+      "selected": false,
+      "matches": [],
+      "without_mismatch": false,
+      "without_tension": false,
+      "without_both": false
+    }
+  ]
+}

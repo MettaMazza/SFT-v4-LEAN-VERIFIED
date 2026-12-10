@@ -1,0 +1,120 @@
+SFT/Physics/GrandLockCertificateAssembly.lean:26:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Except.map fieldsValue currentHeadlineVector
+in the target expression
+  (do
+      let dependency ← Except.ok dependency
+      let current ← currentHeadlineVector
+      let reconstructed ← generatorValueVector (GeneratorOperations.CountInput.integer 3)
+      let successor ← generatorValueVector (GeneratorOperations.CountInput.integer 4)
+      have changed : List String := GrandLockProbe.changedNames reconstructed successor
+      have names : List String := List.map Prod.fst reconstructed
+      have eqSet : Bool :=
+        (changed.all fun n => GrandLockDependency.member n names) &&
+          names.all fun n => GrandLockDependency.member n changed
+      pure
+          (Value.object
+            [("dependency", dependency), ("current_vector", fieldsValue current),
+              ("reconstructed_vector", fieldsValue reconstructed), ("successor_vector", fieldsValue successor),
+              ("current_cross_lock", Value.boolean (sameValue (fieldsValue current) (fieldsValue reconstructed))),
+              ("all_declared_generator_dependent_values_move", Value.boolean eqSet),
+              ("generator_independent_values_hold",
+                Value.boolean
+                  (sameValue (fieldsValue held)
+                    (fieldsValue
+                      [("binary_fibre", FieldValue.fraction LeptonIntervals.half), ("space_rank", FieldValue.count 3),
+                        ("boundary_rank", FieldValue.count 2)]))),
+              ("changed_value_count", Value.integer (Int.ofNat changed.length)),
+              ("cross_domain_identity_graph", graphValue),
+              ("cross_domain_graph_complete",
+                Value.boolean
+                  (crossDomainIdentityGraph.all fun x =>
+                    match x with
+                    | (fst, v) => !v.isEmpty)),
+              ("separate_normalized_cosmic_value_retained",
+                Value.boolean
+                  (sameValue (RunningConvergenceCertificate.rat VacuumDensity.normalizedCosmologicalConstant)
+                    (RunningConvergenceCertificate.rat
+                      (LeptonIntervals.normalize 33 16 theoremCertificate._proof_1))))])) =
+    let eqSet :=
+      (changed.all fun n => GrandLockDependency.member n names) &&
+        names.all fun n => GrandLockDependency.member n changed;
+    Except.ok
+      (Value.object
+        [("dependency", dependency), ("current_vector", current), ("reconstructed_vector", reconstructed),
+          ("successor_vector", successor), ("current_cross_lock", Value.boolean (sameValue current reconstructed)),
+          ("all_declared_generator_dependent_values_move", Value.boolean eqSet),
+          ("generator_independent_values_hold", Value.boolean true),
+          ("changed_value_count", Value.integer (Int.ofNat changed.length)),
+          ("cross_domain_identity_graph", graphValue),
+          ("cross_domain_graph_complete",
+            Value.boolean
+              (crossDomainIdentityGraph.all fun x =>
+                match x with
+                | (fst, v) => !v.isEmpty)),
+          ("separate_normalized_cosmic_value_retained",
+            Value.boolean
+              (sameValue (RunningConvergenceCertificate.rat VacuumDensity.normalizedCosmologicalConstant)
+                (RunningConvergenceCertificate.rat (LeptonIntervals.normalize 33 16 ⋯))))])
+
+record dependency current reconstructed successor : Value
+changed names : List String
+hd : GrandLockDependency.dependencyCertificate record = Except.ok dependency
+hc : Except.map fieldsValue currentHeadlineVector = Except.ok current
+hr : Except.map fieldsValue (generatorValueVector (GeneratorOperations.CountInput.integer 3)) = Except.ok reconstructed
+hs : Except.map fieldsValue (generatorValueVector (GeneratorOperations.CountInput.integer 4)) = Except.ok successor
+hp : GrandLockProbe.sourceProbe = Except.ok (changed, names)
+⊢ (do
+      let dependency ← Except.ok dependency
+      let current ← currentHeadlineVector
+      let reconstructed ← generatorValueVector (GeneratorOperations.CountInput.integer 3)
+      let successor ← generatorValueVector (GeneratorOperations.CountInput.integer 4)
+      have changed : List String := GrandLockProbe.changedNames reconstructed successor
+      have names : List String := List.map Prod.fst reconstructed
+      have eqSet : Bool :=
+        (changed.all fun n => GrandLockDependency.member n names) &&
+          names.all fun n => GrandLockDependency.member n changed
+      pure
+          (Value.object
+            [("dependency", dependency), ("current_vector", fieldsValue current),
+              ("reconstructed_vector", fieldsValue reconstructed), ("successor_vector", fieldsValue successor),
+              ("current_cross_lock", Value.boolean (sameValue (fieldsValue current) (fieldsValue reconstructed))),
+              ("all_declared_generator_dependent_values_move", Value.boolean eqSet),
+              ("generator_independent_values_hold",
+                Value.boolean
+                  (sameValue (fieldsValue held)
+                    (fieldsValue
+                      [("binary_fibre", FieldValue.fraction LeptonIntervals.half), ("space_rank", FieldValue.count 3),
+                        ("boundary_rank", FieldValue.count 2)]))),
+              ("changed_value_count", Value.integer (Int.ofNat changed.length)),
+              ("cross_domain_identity_graph", graphValue),
+              ("cross_domain_graph_complete",
+                Value.boolean
+                  (crossDomainIdentityGraph.all fun x =>
+                    match x with
+                    | (fst, v) => !v.isEmpty)),
+              ("separate_normalized_cosmic_value_retained",
+                Value.boolean
+                  (sameValue (RunningConvergenceCertificate.rat VacuumDensity.normalizedCosmologicalConstant)
+                    (RunningConvergenceCertificate.rat
+                      (LeptonIntervals.normalize 33 16 theoremCertificate._proof_1))))])) =
+    let eqSet :=
+      (changed.all fun n => GrandLockDependency.member n names) &&
+        names.all fun n => GrandLockDependency.member n changed;
+    Except.ok
+      (Value.object
+        [("dependency", dependency), ("current_vector", current), ("reconstructed_vector", reconstructed),
+          ("successor_vector", successor), ("current_cross_lock", Value.boolean (sameValue current reconstructed)),
+          ("all_declared_generator_dependent_values_move", Value.boolean eqSet),
+          ("generator_independent_values_hold", Value.boolean true),
+          ("changed_value_count", Value.integer (Int.ofNat changed.length)),
+          ("cross_domain_identity_graph", graphValue),
+          ("cross_domain_graph_complete",
+            Value.boolean
+              (crossDomainIdentityGraph.all fun x =>
+                match x with
+                | (fst, v) => !v.isEmpty)),
+          ("separate_normalized_cosmic_value_retained",
+            Value.boolean
+              (sameValue (RunningConvergenceCertificate.rat VacuumDensity.normalizedCosmologicalConstant)
+                (RunningConvergenceCertificate.rat (LeptonIntervals.normalize 33 16 ⋯))))])
+'SFT.Physics.GrandLockCertificateAssembly.assemble' depends on axioms: [sorryAx]

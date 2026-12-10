@@ -1,0 +1,23 @@
+import SFT.Historical.RotationReturn
+#print axioms HistoricalRotation.wrapped
+#print axioms HistoricalRotation.twiceRank
+#print axioms HistoricalRotation.sourceStep
+#print axioms HistoricalRotation.pathValid
+#print axioms HistoricalRotation.castEqual
+#print axioms HistoricalRotation.sumCross
+#print axioms HistoricalRotation.rotationOnGrid
+#print axioms HistoricalRotation.foldOnGrid
+#print axioms HistoricalRotation.exactGrid
+#print axioms HistoricalRotation.reduceLeft
+#print axioms HistoricalRotation.sumResidue
+#print axioms HistoricalRotation.wrapResidue
+#print axioms HistoricalRotation.doubleResidue
+#print axioms HistoricalRotation.closedForm
+#print axioms HistoricalRotation.shiftSame
+#print axioms HistoricalRotation.meeting
+#print axioms HistoricalRotation.oddMeetings
+#print axioms HistoricalRotation.rationalRanks
+#print axioms HistoricalRotation.rationalMeeting
+#print axioms HistoricalRotation.rationalOddMeetings
+#print axioms HistoricalRotation.firstReturn
+#print axioms HistoricalRotation.quarterTake

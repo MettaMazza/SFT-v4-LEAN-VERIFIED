@@ -1,0 +1,366 @@
+{
+  "commit": "76f1b34e9e9682989adcbb088797b4ae4ce4fcf1",
+  "scope": "Source translation order. Registration remains governed by COVERAGE.json. An inherited observation identifies a dependency path only. Direct equivalence requires the original statement and its operations.",
+  "entries": [
+    {
+      "position": 1488,
+      "claim": "SFT-CHEM-MATERIALS-OWNERSHIP-HANDOFF-001",
+      "dependencies": [
+        "SFT-CHEM-VALIDATION-EMPIRICAL-GRAND-LOCK-012",
+        "SFT-CHEM-POLYMER-MATERIALS-HANDOFF-013",
+        "SFT-MAT-MEAS-COMPOSITION-001",
+        "SFT-MAT-MEAS-PROPERTY-001"
+      ],
+      "module": "SFT.Chemistry.OwnershipMaterialsHandoffExecution",
+      "source": "claims/SFT-CHEM-MATERIALS-OWNERSHIP-HANDOFF-001/execution.py",
+      "certificate": "claims/SFT-CHEM-MATERIALS-OWNERSHIP-HANDOFF-001/certificate.json",
+      "validator": "generated/chemistry/hand_001_006_validator_v2.py",
+      "direct": [],
+      "inherited": {
+        "V1": 254,
+        "V2": 299
+      }
+    },
+    {
+      "position": 1489,
+      "claim": "SFT-CHEM-BIOLOGY-OWNERSHIP-HANDOFF-002",
+      "dependencies": [
+        "SFT-CHEM-VALIDATION-EMPIRICAL-GRAND-LOCK-012",
+        "SFT-CHEM-BIOMOLECULAR-BOUNDARY-001",
+        "SFT-BIO-PROTEIN-FUNCTION-001",
+        "SFT-BIO-METABOLIC-TRANSFORMATION-001",
+        "SFT-CHEM-MATERIALS-OWNERSHIP-HANDOFF-001"
+      ],
+      "module": "SFT.Chemistry.OwnershipBiologyHandoffExecution",
+      "source": "claims/SFT-CHEM-BIOLOGY-OWNERSHIP-HANDOFF-002/execution.py",
+      "certificate": "claims/SFT-CHEM-BIOLOGY-OWNERSHIP-HANDOFF-002/certificate.json",
+      "validator": "generated/chemistry/hand_001_006_validator_v2.py",
+      "direct": [],
+      "inherited": {
+        "V1": 254,
+        "V2": 299
+      }
+    },
+    {
+      "position": 1490,
+      "claim": "SFT-CHEM-MEDICINE-OWNERSHIP-HANDOFF-003",
+      "dependencies": [
+        "SFT-CHEM-VALIDATION-EMPIRICAL-GRAND-LOCK-012",
+        "SFT-CHEM-MEAS-SUBSTANCE-001",
+        "SFT-MED-INTERVENTION-001",
+        "SFT-MED-DOSE-001",
+        "SFT-MED-RESPONSE-001",
+        "SFT-CHEM-BIOLOGY-OWNERSHIP-HANDOFF-002"
+      ],
+      "module": "SFT.Chemistry.OwnershipMedicineHandoffExecution",
+      "source": "claims/SFT-CHEM-MEDICINE-OWNERSHIP-HANDOFF-003/execution.py",
+      "certificate": "claims/SFT-CHEM-MEDICINE-OWNERSHIP-HANDOFF-003/certificate.json",
+      "validator": "generated/chemistry/hand_001_006_validator_v2.py",
+      "direct": [],
+      "inherited": {
+        "V1": 254,
+        "V2": 299
+      }
+    },
+    {
+      "position": 1491,
+      "claim": "SFT-CHEM-EARTH-ENVIRONMENT-OWNERSHIP-HANDOFF-004",
+      "dependencies": [
+        "SFT-CHEM-VALIDATION-EMPIRICAL-GRAND-LOCK-012",
+        "SFT-CHEM-MEAS-SUBSTANCE-001",
+        "SFT-CHEM-RXN-IDENTITY-001",
+        "SFT-EARTH-ENVIRONMENTAL-TRANSFORMATION-001",
+        "SFT-EARTH-ENVIRONMENTAL-TRANSPORT-001",
+        "SFT-CHEM-MEDICINE-OWNERSHIP-HANDOFF-003"
+      ],
+      "module": "SFT.Chemistry.OwnershipEarthHandoffExecution",
+      "source": "claims/SFT-CHEM-EARTH-ENVIRONMENT-OWNERSHIP-HANDOFF-004/execution.py",
+      "certificate": "claims/SFT-CHEM-EARTH-ENVIRONMENT-OWNERSHIP-HANDOFF-004/certificate.json",
+      "validator": "generated/chemistry/hand_001_006_validator_v2.py",
+      "direct": [],
+      "inherited": {
+        "V1": 254,
+        "V2": 299
+      }
+    },
+    {
+      "position": 1492,
+      "claim": "SFT-CHEM-ASTRONOMY-OWNERSHIP-HANDOFF-005",
+      "dependencies": [
+        "SFT-CHEM-VALIDATION-EMPIRICAL-GRAND-LOCK-012",
+        "SFT-CHEM-SPEC-ROT-VIB-001",
+        "SFT-ASTRO-SPECTRUM-001",
+        "SFT-ASTRO-SOURCE-001",
+        "SFT-CHEM-EARTH-ENVIRONMENT-OWNERSHIP-HANDOFF-004"
+      ],
+      "module": "SFT.Chemistry.OwnershipAstronomyHandoffExecution",
+      "source": "claims/SFT-CHEM-ASTRONOMY-OWNERSHIP-HANDOFF-005/execution.py",
+      "certificate": "claims/SFT-CHEM-ASTRONOMY-OWNERSHIP-HANDOFF-005/certificate.json",
+      "validator": "generated/chemistry/hand_001_006_validator_v2.py",
+      "direct": [],
+      "inherited": {
+        "V1": 254,
+        "V2": 299
+      }
+    },
+    {
+      "position": 1493,
+      "claim": "SFT-CHEM-CROSS-BRANCH-ONE-OWNER-COMPLETENESS-006",
+      "dependencies": [
+        "SFT-CHEM-VALIDATION-EMPIRICAL-GRAND-LOCK-012",
+        "SFT-CHEM-MATERIALS-OWNERSHIP-HANDOFF-001",
+        "SFT-CHEM-BIOLOGY-OWNERSHIP-HANDOFF-002",
+        "SFT-CHEM-MEDICINE-OWNERSHIP-HANDOFF-003",
+        "SFT-CHEM-EARTH-ENVIRONMENT-OWNERSHIP-HANDOFF-004",
+        "SFT-CHEM-ASTRONOMY-OWNERSHIP-HANDOFF-005"
+      ],
+      "module": "SFT.Chemistry.OwnershipCompleteGraphHandoffExecution",
+      "source": "claims/SFT-CHEM-CROSS-BRANCH-ONE-OWNER-COMPLETENESS-006/execution.py",
+      "certificate": "claims/SFT-CHEM-CROSS-BRANCH-ONE-OWNER-COMPLETENESS-006/certificate.json",
+      "validator": "generated/chemistry/hand_001_006_validator_v2.py",
+      "direct": [],
+      "inherited": {
+        "V1": 254,
+        "V2": 299
+      }
+    },
+    {
+      "position": 1494,
+      "claim": "SFT-MAT-CRYS-DIFFRACTION-AMPLITUDE-001",
+      "dependencies": [
+        "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+        "SFT-MATH-EXACT-ARITHMETIC-001",
+        "SFT-MATH-DISCRETE-001",
+        "SFT-MATH-COMBINATORICS-001",
+        "SFT-MATH-GRAPH-NETWORK-001",
+        "SFT-MATH-ORDER-LATTICE-001",
+        "SFT-MATH-GEOMETRY-TOPOLOGY-001",
+        "SFT-MATH-LOGIC-PROOF-001",
+        "SFT-INFO-SYMBOL-DISTINCTION-001",
+        "SFT-INFO-CONSERVATION-LOSS-001",
+        "SFT-MAT-MEAS-MATERIAL-001",
+        "SFT-MAT-MEAS-SPECIMEN-001",
+        "SFT-MAT-MEAS-MICROSTRUCTURE-001",
+        "SFT-MAT-MEAS-TRACEABILITY-001",
+        "SFT-MAT-CRYST-LATTICE-001",
+        "SFT-MAT-CRYST-UNIT-CELL-001",
+        "SFT-MAT-CRYST-RECIPROCAL-001",
+        "SFT-CHEM-XRAY-DIFFRACTION-STRUCTURE-016"
+      ],
+      "module": "SFT.Materials.CrysDiffractionAmplitudeExecution",
+      "source": "claims/SFT-MAT-CRYS-DIFFRACTION-AMPLITUDE-001/execution.py",
+      "certificate": "claims/SFT-MAT-CRYS-DIFFRACTION-AMPLITUDE-001/certificate.json",
+      "validator": "generated/materials/crys_001_008_validator_v1.py",
+      "direct": [],
+      "inherited": {
+        "V1": 80,
+        "V2": 142
+      }
+    },
+    {
+      "position": 1495,
+      "claim": "SFT-MAT-CRYS-STRUCTURE-FACTOR-002",
+      "dependencies": [
+        "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+        "SFT-MATH-EXACT-ARITHMETIC-001",
+        "SFT-MATH-DISCRETE-001",
+        "SFT-MATH-COMBINATORICS-001",
+        "SFT-MATH-GRAPH-NETWORK-001",
+        "SFT-MATH-ORDER-LATTICE-001",
+        "SFT-MATH-GEOMETRY-TOPOLOGY-001",
+        "SFT-MATH-LOGIC-PROOF-001",
+        "SFT-INFO-SYMBOL-DISTINCTION-001",
+        "SFT-INFO-CONSERVATION-LOSS-001",
+        "SFT-MAT-MEAS-MATERIAL-001",
+        "SFT-MAT-MEAS-SPECIMEN-001",
+        "SFT-MAT-MEAS-MICROSTRUCTURE-001",
+        "SFT-MAT-MEAS-TRACEABILITY-001",
+        "SFT-MAT-CRYST-LATTICE-001",
+        "SFT-MAT-CRYST-UNIT-CELL-001",
+        "SFT-MAT-CRYST-RECIPROCAL-001",
+        "SFT-CHEM-XRAY-DIFFRACTION-STRUCTURE-016",
+        "SFT-MAT-CRYS-DIFFRACTION-AMPLITUDE-001"
+      ],
+      "module": "SFT.Materials.CrysStructureFactorExecution",
+      "source": "claims/SFT-MAT-CRYS-STRUCTURE-FACTOR-002/execution.py",
+      "certificate": "claims/SFT-MAT-CRYS-STRUCTURE-FACTOR-002/certificate.json",
+      "validator": "generated/materials/crys_001_008_validator_v1.py",
+      "direct": [],
+      "inherited": {
+        "V1": 80,
+        "V2": 142
+      }
+    },
+    {
+      "position": 1496,
+      "claim": "SFT-MAT-CRYS-TEXTURE-ORIENTATION-003",
+      "dependencies": [
+        "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+        "SFT-MATH-EXACT-ARITHMETIC-001",
+        "SFT-MATH-DISCRETE-001",
+        "SFT-MATH-COMBINATORICS-001",
+        "SFT-MATH-GRAPH-NETWORK-001",
+        "SFT-MATH-ORDER-LATTICE-001",
+        "SFT-MATH-GEOMETRY-TOPOLOGY-001",
+        "SFT-MATH-LOGIC-PROOF-001",
+        "SFT-INFO-SYMBOL-DISTINCTION-001",
+        "SFT-INFO-CONSERVATION-LOSS-001",
+        "SFT-MAT-MEAS-MATERIAL-001",
+        "SFT-MAT-MEAS-SPECIMEN-001",
+        "SFT-MAT-MEAS-MICROSTRUCTURE-001",
+        "SFT-MAT-MEAS-TRACEABILITY-001",
+        "SFT-MAT-CRYST-LATTICE-001",
+        "SFT-MAT-CRYST-UNIT-CELL-001",
+        "SFT-MAT-CRYST-RECIPROCAL-001",
+        "SFT-CHEM-XRAY-DIFFRACTION-STRUCTURE-016",
+        "SFT-MAT-CRYS-STRUCTURE-FACTOR-002"
+      ],
+      "module": "SFT.Materials.CrysTextureOrientationExecution",
+      "source": "claims/SFT-MAT-CRYS-TEXTURE-ORIENTATION-003/execution.py",
+      "certificate": "claims/SFT-MAT-CRYS-TEXTURE-ORIENTATION-003/certificate.json",
+      "validator": "generated/materials/crys_001_008_validator_v1.py",
+      "direct": [],
+      "inherited": {
+        "V1": 80,
+        "V2": 142
+      }
+    },
+    {
+      "position": 1497,
+      "claim": "SFT-MAT-CRYS-SHORT-RANGE-DIFFUSE-004",
+      "dependencies": [
+        "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+        "SFT-MATH-EXACT-ARITHMETIC-001",
+        "SFT-MATH-DISCRETE-001",
+        "SFT-MATH-COMBINATORICS-001",
+        "SFT-MATH-GRAPH-NETWORK-001",
+        "SFT-MATH-ORDER-LATTICE-001",
+        "SFT-MATH-GEOMETRY-TOPOLOGY-001",
+        "SFT-MATH-LOGIC-PROOF-001",
+        "SFT-INFO-SYMBOL-DISTINCTION-001",
+        "SFT-INFO-CONSERVATION-LOSS-001",
+        "SFT-MAT-MEAS-MATERIAL-001",
+        "SFT-MAT-MEAS-SPECIMEN-001",
+        "SFT-MAT-MEAS-MICROSTRUCTURE-001",
+        "SFT-MAT-MEAS-TRACEABILITY-001",
+        "SFT-MAT-CRYST-LATTICE-001",
+        "SFT-MAT-CRYST-UNIT-CELL-001",
+        "SFT-MAT-CRYST-RECIPROCAL-001",
+        "SFT-CHEM-XRAY-DIFFRACTION-STRUCTURE-016",
+        "SFT-MAT-CRYS-STRUCTURE-FACTOR-002"
+      ],
+      "module": "SFT.Materials.CrysShortRangeDiffuseExecution",
+      "source": "claims/SFT-MAT-CRYS-SHORT-RANGE-DIFFUSE-004/execution.py",
+      "certificate": "claims/SFT-MAT-CRYS-SHORT-RANGE-DIFFUSE-004/certificate.json",
+      "validator": "generated/materials/crys_001_008_validator_v1.py",
+      "direct": [],
+      "inherited": {
+        "V1": 80,
+        "V2": 142
+      }
+    },
+    {
+      "position": 1498,
+      "claim": "SFT-MAT-CRYS-STACKING-FAULT-DIFFRACTION-005",
+      "dependencies": [
+        "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+        "SFT-MATH-EXACT-ARITHMETIC-001",
+        "SFT-MATH-DISCRETE-001",
+        "SFT-MATH-COMBINATORICS-001",
+        "SFT-MATH-GRAPH-NETWORK-001",
+        "SFT-MATH-ORDER-LATTICE-001",
+        "SFT-MATH-GEOMETRY-TOPOLOGY-001",
+        "SFT-MATH-LOGIC-PROOF-001",
+        "SFT-INFO-SYMBOL-DISTINCTION-001",
+        "SFT-INFO-CONSERVATION-LOSS-001",
+        "SFT-MAT-MEAS-MATERIAL-001",
+        "SFT-MAT-MEAS-SPECIMEN-001",
+        "SFT-MAT-MEAS-MICROSTRUCTURE-001",
+        "SFT-MAT-MEAS-TRACEABILITY-001",
+        "SFT-MAT-CRYST-LATTICE-001",
+        "SFT-MAT-CRYST-UNIT-CELL-001",
+        "SFT-MAT-CRYST-RECIPROCAL-001",
+        "SFT-CHEM-XRAY-DIFFRACTION-STRUCTURE-016",
+        "SFT-MAT-CRYS-SHORT-RANGE-DIFFUSE-004"
+      ],
+      "module": "SFT.Materials.CrysStackingFaultDiffractionExecution",
+      "source": "claims/SFT-MAT-CRYS-STACKING-FAULT-DIFFRACTION-005/execution.py",
+      "certificate": "claims/SFT-MAT-CRYS-STACKING-FAULT-DIFFRACTION-005/certificate.json",
+      "validator": "generated/materials/crys_001_008_validator_v1.py",
+      "direct": [],
+      "inherited": {
+        "V1": 80,
+        "V2": 142
+      }
+    },
+    {
+      "position": 1499,
+      "claim": "SFT-MAT-CRYS-TWIN-DOMAIN-006",
+      "dependencies": [
+        "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+        "SFT-MATH-EXACT-ARITHMETIC-001",
+        "SFT-MATH-DISCRETE-001",
+        "SFT-MATH-COMBINATORICS-001",
+        "SFT-MATH-GRAPH-NETWORK-001",
+        "SFT-MATH-ORDER-LATTICE-001",
+        "SFT-MATH-GEOMETRY-TOPOLOGY-001",
+        "SFT-MATH-LOGIC-PROOF-001",
+        "SFT-INFO-SYMBOL-DISTINCTION-001",
+        "SFT-INFO-CONSERVATION-LOSS-001",
+        "SFT-MAT-MEAS-MATERIAL-001",
+        "SFT-MAT-MEAS-SPECIMEN-001",
+        "SFT-MAT-MEAS-MICROSTRUCTURE-001",
+        "SFT-MAT-MEAS-TRACEABILITY-001",
+        "SFT-MAT-CRYST-LATTICE-001",
+        "SFT-MAT-CRYST-UNIT-CELL-001",
+        "SFT-MAT-CRYST-RECIPROCAL-001",
+        "SFT-CHEM-XRAY-DIFFRACTION-STRUCTURE-016",
+        "SFT-MAT-CRYS-STACKING-FAULT-DIFFRACTION-005"
+      ],
+      "module": "SFT.Materials.CrysTwinDomainExecution",
+      "source": "claims/SFT-MAT-CRYS-TWIN-DOMAIN-006/execution.py",
+      "certificate": "claims/SFT-MAT-CRYS-TWIN-DOMAIN-006/certificate.json",
+      "validator": "generated/materials/crys_001_008_validator_v1.py",
+      "direct": [],
+      "inherited": {
+        "V1": 80,
+        "V2": 142
+      }
+    },
+    {
+      "position": 1500,
+      "claim": "SFT-MAT-CRYS-MODULATED-INCOMMENSURATE-007",
+      "dependencies": [
+        "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+        "SFT-MATH-EXACT-ARITHMETIC-001",
+        "SFT-MATH-DISCRETE-001",
+        "SFT-MATH-COMBINATORICS-001",
+        "SFT-MATH-GRAPH-NETWORK-001",
+        "SFT-MATH-ORDER-LATTICE-001",
+        "SFT-MATH-GEOMETRY-TOPOLOGY-001",
+        "SFT-MATH-LOGIC-PROOF-001",
+        "SFT-INFO-SYMBOL-DISTINCTION-001",
+        "SFT-INFO-CONSERVATION-LOSS-001",
+        "SFT-MAT-MEAS-MATERIAL-001",
+        "SFT-MAT-MEAS-SPECIMEN-001",
+        "SFT-MAT-MEAS-MICROSTRUCTURE-001",
+        "SFT-MAT-MEAS-TRACEABILITY-001",
+        "SFT-MAT-CRYST-LATTICE-001",
+        "SFT-MAT-CRYST-UNIT-CELL-001",
+        "SFT-MAT-CRYST-RECIPROCAL-001",
+        "SFT-CHEM-XRAY-DIFFRACTION-STRUCTURE-016",
+        "SFT-MAT-CRYST-QUASICRYSTAL-001",
+        "SFT-MAT-CRYS-TWIN-DOMAIN-006"
+      ],
+      "module": "SFT.Materials.CrysModulatedIncommensurateExecution",
+      "source": "claims/SFT-MAT-CRYS-MODULATED-INCOMMENSURATE-007/execution.py",
+      "certificate": "claims/SFT-MAT-CRYS-MODULATED-INCOMMENSURATE-007/certificate.json",
+      "validator": "generated/materials/crys_001_008_validator_v1.py",
+      "direct": [],
+      "inherited": {
+        "V1": 81,
+        "V2": 143
+      }
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "SFT-PHYS-VALIDATION-COLLECTIVE-RADIATION-RESPONSE-042": [
+    {
+      "name": "registered",
+      "expected": true,
+      "changes": [],
+      "field": "alfven_year_count",
+      "value": 8
+    },
+    {
+      "name": "shift both years",
+      "expected": false,
+      "changes": [
+        [
+          [
+            "registered_target",
+            "alfven_observation_year_first"
+          ],
+          2008
+        ],
+        [
+          [
+            "registered_target",
+            "alfven_observation_year_last"
+          ],
+          2015
+        ]
+      ],
+      "field": "alfven_year_count",
+      "value": 8
+    },
+    {
+      "name": "shorten span",
+      "expected": false,
+      "changes": [
+        [
+          [
+            "registered_target",
+            "alfven_observation_year_last"
+          ],
+          2013
+        ]
+      ],
+      "field": "alfven_year_count",
+      "value": 7
+    },
+    {
+      "name": "change exponent",
+      "expected": false,
+      "changes": [
+        [
+          [
+            "registered_target",
+            "blackbody_exponent"
+          ],
+          3
+        ]
+      ],
+      "field": "blackbody_exponent_matches",
+      "value": false
+    },
+    {
+      "name": "just beyond one percent",
+      "expected": false,
+      "changes": [
+        [
+          [
+            "registered_target",
+            "blackbody_historical_stefan_constant_relative_agreement_upper"
+          ],
+          "10001/1000000"
+        ]
+      ],
+      "field": "blackbody_coefficient_agreement",
+      "value": false
+    },
+    {
+      "name": "narrowing below twenty",
+      "expected": false,
+      "changes": [
+        [
+          [
+            "registered_target",
+            "laser_unmodified_linewidth_lower_hz"
+          ],
+          9999999
+        ]
+      ],
+      "field": "laser_feedback_narrows",
+      "value": false
+    },
+    {
+      "name": "one probe",
+      "expected": false,
+      "changes": [
+        [
+          [
+            "registered_target",
+            "plasma_probe_flight_count"
+          ],
+          1
+        ]
+      ],
+      "field": "plasma_direct_relation",
+      "value": false
+    },
+    {
+      "name": "missing coverage declaration",
+      "expected": false,
+      "changes": [
+        [
+          [
+            "registered_target",
+            "all_registered_rows_retained"
+          ],
+          false
+        ]
+      ],
+      "field": "all_rows_retained",
+      "value": false
+    }
+  ],
+  "SFT-PHYS-VALIDATION-STELLAR-GALACTIC-TIDAL-068": [
+    {
+      "name": "registered",
+      "expected": true,
+      "changes": [],
+      "field": "moon_one_to_one",
+      "value": true
+    },
+    {
+      "name": "convert displayed days first",
+      "expected": false,
+      "changes": [
+        [
+          [
+            "sources",
+            5,
+            "rows",
+            "lunar_synchronous_rotation",
+            "orbit_duration_hours_approximate"
+          ],
+          "3276/5"
+        ]
+      ],
+      "field": "moon_one_to_one",
+      "value": false
+    },
+    {
+      "name": "change both hour fields equally",
+      "expected": true,
+      "changes": [
+        [
+          [
+            "sources",
+            5,
+            "rows",
+            "lunar_synchronous_rotation",
+            "orbit_duration_hours_approximate"
+          ],
+          "3276/5"
+        ],
+        [
+          [
+            "sources",
+            5,
+            "rows",
+            "lunar_synchronous_rotation",
+            "rotation_duration_hours"
+          ],
+          "3276/5"
+        ]
+      ],
+      "field": "moon_one_to_one",
+      "value": true
+    },
+    {
+      "name": "change days alone",
+      "expected": true,
+      "changes": [
+        [
+          [
+            "sources",
+            5,
+            "rows",
+            "lunar_synchronous_rotation",
+            "orbit_duration_days"
+          ],
+          "28/1"
+        ]
+      ],
+      "field": "moon_one_to_one",
+      "value": true
+    },
+    {
+      "name": "change lunar rotation",
+      "expected": false,
+      "changes": [
+        [
+          [
+            "sources",
+            5,
+            "rows",
+            "lunar_synchronous_rotation",
+            "rotation_duration_hours"
+          ],
+          "654/1"
+        ]
+      ],
+      "field": "moon_one_to_one",
+      "value": false
+    },
+    {
+      "name": "change Mercury period alone",
+      "expected": true,
+      "changes": [
+        [
+          [
+            "sources",
+            6,
+            "rows",
+            "mercury_spin_orbit_resonance",
+            "sidereal_rotation_period_days"
+          ],
+          "60/1"
+        ]
+      ],
+      "field": "mercury_is_three_to_two_boundary",
+      "value": true
+    },
+    {
+      "name": "erase Mercury boundary",
+      "expected": false,
+      "changes": [
+        [
+          [
+            "sources",
+            6,
+            "rows",
+            "mercury_spin_orbit_resonance",
+            "orbital_cycles"
+          ],
+          3
+        ]
+      ],
+      "field": "mercury_is_three_to_two_boundary",
+      "value": false
+    },
+    {
+      "name": "central upper endpoint reaches four",
+      "expected": false,
+      "changes": [
+        [
+          [
+            "sources",
+            3,
+            "rows",
+            "baryonic_tully_fisher",
+            "reported_central_slope"
+          ],
+          "391/100"
+        ]
+      ],
+      "field": "btfr_central_contains_four",
+      "value": true
+    },
+    {
+      "name": "systematic upper endpoint below four",
+      "expected": false,
+      "changes": [
+        [
+          [
+            "sources",
+            3,
+            "rows",
+            "baryonic_tully_fisher",
+            "reported_systematic_slope_interval"
+          ],
+          [
+            "7/2",
+            "399/100"
+          ]
+        ]
+      ],
+      "field": "btfr_systematic_contains_four",
+      "value": false
+    },
+    {
+      "name": "drop four stellar rows",
+      "expected": false,
+      "changes": [
+        [
+          [
+            "sources",
+            1,
+            "rows",
+            "piecewise_main_sequence_mass_luminosity",
+            "complete_rows"
+          ],
+          [
+            {
+              "lower_mass_direction": "above",
+              "lower_mass_ratio": "12/5",
+              "upper_mass_ratio": "7/1",
+              "slope": "3967/1000",
+              "slope_uncertainty": "143/1000"
+            },
+            {
+              "lower_mass_direction": "above",
+              "lower_mass_ratio": "7/1",
+              "upper_mass_ratio": "31/1",
+              "slope": "573/200",
+              "slope_uncertainty": "31/200"
+            }
+          ]
+        ]
+      ],
+      "field": "all_six_stellar_rows_retained",
+      "value": false
+    }
+  ]
+}

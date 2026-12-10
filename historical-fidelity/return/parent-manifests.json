@@ -1,0 +1,636 @@
+{
+  "original_commit": "780de3a7888d69c6d1c10678a174654f3dcc0a02",
+  "readmission_tree_commit": "76f1b34e9e9682989adcbb088797b4ae4ce4fcf1",
+  "claims": {
+    "SFT-PHYS-MECH-WORK-ENERGY-001": {
+      "generations": [
+        {
+          "certificate": "claims/SFT-PHYS-MECH-WORK-ENERGY-001/certificate.json",
+          "source_manifest_hash": "sha256:f58fd1918c003907e5f787681c7d21ec3689f7784cafb6b5a53d9f93550f2345",
+          "files": [
+            {
+              "path": "claims/SFT-PHYS-MECH-WORK-ENERGY-001/execution.py",
+              "content_hash": "sha256:1554f3555f1c0225dbef1b9c47b573da903e54c519ab4a649dfdd4143fa82b7a"
+            },
+            {
+              "path": "sft/engine/custody.py",
+              "content_hash": "sha256:a99a6cae5276e3ec2bc96ce4c0186e32c0037f70485951c5a8d1358957dc4769"
+            },
+            {
+              "path": "sft/engine/empirical.py",
+              "content_hash": "sha256:0b13c3d63a074ab6c827033f7a722e1359ad7b8432ba615ecd94e461aff732f5"
+            },
+            {
+              "path": "sft/engine/fold_language.py",
+              "content_hash": "sha256:7c07d4fa0bafcb1fe09eca33a67b4554c00dd08cfb5ed23bc0d4420bd92ff7bc"
+            },
+            {
+              "path": "sft/engine/hostile.py",
+              "content_hash": "sha256:c52b7b38e89fd9a71604b0a382accec86c8d452ffdd525ee57a95e4fd2606db0"
+            },
+            {
+              "path": "sft/engine/isolation.py",
+              "content_hash": "sha256:649ab7d2a1ef13f9cfadb038c7d2fe3c4fbe4f0d247ea7862f2095351832418d"
+            },
+            {
+              "path": "sft/physics/generated_empirical_law.py",
+              "content_hash": "sha256:05e5b11772b557a10ab78ac14cd116d3f55d9b5feedc5e785cc715000c88eb1d"
+            },
+            {
+              "path": "sft/physics/mechanics_laws.py",
+              "content_hash": "sha256:d0ea12382b4a32ea8fffb9331ef30c4b988a2fe97a049584f621d3a09ae3e8fe"
+            }
+          ]
+        },
+        {
+          "certificate": "claims/SFT-PHYS-MECH-WORK-ENERGY-001/certificate.source-manifest-readmission-2026-07-27.json",
+          "source_manifest_hash": "sha256:226c08b9a51b2cfe083704696061d91b7bc3d0f609cc1e8c0de2cb097392adb9",
+          "files": [
+            {
+              "path": "claims/SFT-PHYS-MECH-WORK-ENERGY-001/execution.py",
+              "content_hash": "sha256:19ae4a71fa9756ab3d4602c38a1ab865110d23f7156134eea3160fb5fc5b381a"
+            },
+            {
+              "path": "sft/claim_evidence/custody.py",
+              "content_hash": "sha256:a99a6cae5276e3ec2bc96ce4c0186e32c0037f70485951c5a8d1358957dc4769"
+            },
+            {
+              "path": "sft/claim_evidence/fold_language.py",
+              "content_hash": "sha256:7c07d4fa0bafcb1fe09eca33a67b4554c00dd08cfb5ed23bc0d4420bd92ff7bc"
+            },
+            {
+              "path": "sft/claim_evidence/hostile.py",
+              "content_hash": "sha256:9eeebf63f0961b435449e81855a5f1f8c8f630f2bcc3987e14af958d50f71630"
+            },
+            {
+              "path": "sft/engine/empirical.py",
+              "content_hash": "sha256:0b13c3d63a074ab6c827033f7a722e1359ad7b8432ba615ecd94e461aff732f5"
+            },
+            {
+              "path": "sft/engine/isolation.py",
+              "content_hash": "sha256:649ab7d2a1ef13f9cfadb038c7d2fe3c4fbe4f0d247ea7862f2095351832418d"
+            },
+            {
+              "path": "sft/physics/generated_empirical_law.py",
+              "content_hash": "sha256:65703f059b0a6059af6f06aff9e11f1fcef19a1b10d2a8fa4b675418c8ca8071"
+            },
+            {
+              "path": "sft/physics/mechanics_laws.py",
+              "content_hash": "sha256:d0ea12382b4a32ea8fffb9331ef30c4b988a2fe97a049584f621d3a09ae3e8fe"
+            }
+          ]
+        }
+      ],
+      "source_pairs": [
+        {
+          "original": "claims/SFT-PHYS-MECH-WORK-ENERGY-001/execution.py",
+          "readmission": "claims/SFT-PHYS-MECH-WORK-ENERGY-001/execution.py",
+          "identical_bytes": false,
+          "diff": [
+            "--- claims/SFT-PHYS-MECH-WORK-ENERGY-001/execution.py",
+            "+++ claims/SFT-PHYS-MECH-WORK-ENERGY-001/execution.py",
+            "@@ -12,8 +12,8 @@",
+            "         root / \"sft/physics/generated_empirical_law.py\",",
+            "         root / 'sft/physics/mechanics_laws.py',",
+            "         root / \"claims/SFT-PHYS-MECH-WORK-ENERGY-001/execution.py\",",
+            "-        root / \"sft/engine/fold_language.py\", root / \"sft/engine/custody.py\",",
+            "-        root / \"sft/engine/hostile.py\", root / \"sft/engine/isolation.py\", root / \"sft/engine/empirical.py\",",
+            "+        root / \"sft/claim_evidence/fold_language.py\", root / \"sft/claim_evidence/custody.py\",",
+            "+        root / \"sft/claim_evidence/hostile.py\", root / \"sft/engine/isolation.py\", root / \"sft/engine/empirical.py\",",
+            "     )",
+            "     source_hash = build_source_manifest(root, source_files).manifest_hash",
+            "     validator = root / \"claims/SFT-PHYS-MECH-WORK-ENERGY-001/independent_validator.py\""
+          ]
+        },
+        {
+          "original": "sft/engine/custody.py",
+          "readmission": "sft/claim_evidence/custody.py",
+          "identical_bytes": true,
+          "diff": []
+        },
+        {
+          "original": "sft/engine/empirical.py",
+          "readmission": "sft/engine/empirical.py",
+          "identical_bytes": true,
+          "diff": []
+        },
+        {
+          "original": "sft/engine/fold_language.py",
+          "readmission": "sft/claim_evidence/fold_language.py",
+          "identical_bytes": true,
+          "diff": []
+        },
+        {
+          "original": "sft/engine/hostile.py",
+          "readmission": "sft/claim_evidence/hostile.py",
+          "identical_bytes": false,
+          "diff": [
+            "--- sft/engine/hostile.py",
+            "+++ sft/claim_evidence/hostile.py",
+            "@@ -8,7 +8,7 @@",
+            " from typing import Mapping",
+            " ",
+            " from sft.engine.canonical import sha256_identity",
+            "-from sft.engine.fold_language import FoldLanguageHalt, FoldProgram, fold_program_from_mapping",
+            "+from sft.claim_evidence.fold_language import FoldLanguageHalt, FoldProgram, fold_program_from_mapping",
+            " ",
+            " ",
+            " class HostilePackageHalt(RuntimeError):"
+          ]
+        },
+        {
+          "original": "sft/engine/isolation.py",
+          "readmission": "sft/engine/isolation.py",
+          "identical_bytes": true,
+          "diff": []
+        },
+        {
+          "original": "sft/physics/generated_empirical_law.py",
+          "readmission": "sft/physics/generated_empirical_law.py",
+          "identical_bytes": false,
+          "diff": [
+            "--- sft/physics/generated_empirical_law.py",
+            "+++ sft/physics/generated_empirical_law.py",
+            "@@ -14,29 +14,31 @@",
+            " import platform",
+            " from typing import Sequence",
+            " ",
+            "+from sft.claim_evidence import (",
+            "+    CapabilityClosedFoldInterpreter,",
+            "+    CrossPlatformCustodyExchange,",
+            "+    FoldOpcode,",
+            "+    HostilePackageAuditor,",
+            "+    TargetVault,",
+            "+    fold_program_from_mapping,",
+            "+    snapshot_protected_tree,",
+            "+    target_identity_from_release,",
+            "+)",
+            " from sft.engine import (",
+            "     Candidate,",
+            "     CandidateCensus,",
+            "     CandidateDecision,",
+            "-    CapabilityClosedFoldInterpreter,",
+            "     ClaimRegistration,",
+            "     ClosureEvidence,",
+            "     ClosureScope,",
+            "     ControlKind,",
+            "     ControlResult,",
+            "-    CrossPlatformCustodyExchange,",
+            "     EmpiricalValidation,",
+            "     EvidenceMode,",
+            "-    FoldOpcode,",
+            "-    HostilePackageAuditor,",
+            "     ProvenanceClass,",
+            "     ROOT_THEOREM,",
+            "-    TargetVault,",
+            "-    fold_program_from_mapping,",
+            "     seal_isolation_certificate,",
+            "     seal_target_custody_certificate,",
+            "-    snapshot_protected_tree,",
+            "-    target_identity_from_release,",
+            "     unsealed_isolation_certificate,",
+            "     unsealed_target_custody_certificate,",
+            " )"
+          ]
+        },
+        {
+          "original": "sft/physics/mechanics_laws.py",
+          "readmission": "sft/physics/mechanics_laws.py",
+          "identical_bytes": true,
+          "diff": []
+        }
+      ],
+      "changed_empirical_fields": [
+        "isolation_certificate.certificate_hash",
+        "isolation_certificate.input_manifest_hash",
+        "isolation_certificate.prediction_seal_hash",
+        "isolation_certificate.trace_hash",
+        "measurement_receipt_hash",
+        "target_custody_certificate.certificate_hash",
+        "target_custody_certificate.prediction_seal_hash",
+        "target_custody_certificate.target_release_manifest_hash",
+        "validated_seal_hash"
+      ]
+    },
+    "SFT-PHYS-MECH-CONSERVATION-001": {
+      "generations": [
+        {
+          "certificate": "claims/SFT-PHYS-MECH-CONSERVATION-001/certificate.json",
+          "source_manifest_hash": "sha256:27d63656f9e8b5b72f367ea2348f9d48c42ae7f133f78a3906c7c64fbbc06994",
+          "files": [
+            {
+              "path": "claims/SFT-PHYS-MECH-CONSERVATION-001/execution.py",
+              "content_hash": "sha256:b1e69954b2dd982eb6fb2c2316ced7f85409b6208cafd86064c67a639d8eeb6c"
+            },
+            {
+              "path": "sft/engine/custody.py",
+              "content_hash": "sha256:a99a6cae5276e3ec2bc96ce4c0186e32c0037f70485951c5a8d1358957dc4769"
+            },
+            {
+              "path": "sft/engine/empirical.py",
+              "content_hash": "sha256:0b13c3d63a074ab6c827033f7a722e1359ad7b8432ba615ecd94e461aff732f5"
+            },
+            {
+              "path": "sft/engine/fold_language.py",
+              "content_hash": "sha256:7c07d4fa0bafcb1fe09eca33a67b4554c00dd08cfb5ed23bc0d4420bd92ff7bc"
+            },
+            {
+              "path": "sft/engine/hostile.py",
+              "content_hash": "sha256:c52b7b38e89fd9a71604b0a382accec86c8d452ffdd525ee57a95e4fd2606db0"
+            },
+            {
+              "path": "sft/engine/isolation.py",
+              "content_hash": "sha256:649ab7d2a1ef13f9cfadb038c7d2fe3c4fbe4f0d247ea7862f2095351832418d"
+            },
+            {
+              "path": "sft/physics/generated_empirical_law.py",
+              "content_hash": "sha256:05e5b11772b557a10ab78ac14cd116d3f55d9b5feedc5e785cc715000c88eb1d"
+            },
+            {
+              "path": "sft/physics/mechanics_laws.py",
+              "content_hash": "sha256:d0ea12382b4a32ea8fffb9331ef30c4b988a2fe97a049584f621d3a09ae3e8fe"
+            }
+          ]
+        },
+        {
+          "certificate": "claims/SFT-PHYS-MECH-CONSERVATION-001/certificate.source-manifest-readmission-2026-07-27.json",
+          "source_manifest_hash": "sha256:506581c9621edf7e0ee6f3cc8e9e42de5ecc55de5519ead7c6ac5f28205402f3",
+          "files": [
+            {
+              "path": "claims/SFT-PHYS-MECH-CONSERVATION-001/execution.py",
+              "content_hash": "sha256:a82e7d1bd5bb0026221a37a0776cb92a1fc28467eb99ac06ea8f3c0e99070841"
+            },
+            {
+              "path": "sft/claim_evidence/custody.py",
+              "content_hash": "sha256:a99a6cae5276e3ec2bc96ce4c0186e32c0037f70485951c5a8d1358957dc4769"
+            },
+            {
+              "path": "sft/claim_evidence/fold_language.py",
+              "content_hash": "sha256:7c07d4fa0bafcb1fe09eca33a67b4554c00dd08cfb5ed23bc0d4420bd92ff7bc"
+            },
+            {
+              "path": "sft/claim_evidence/hostile.py",
+              "content_hash": "sha256:9eeebf63f0961b435449e81855a5f1f8c8f630f2bcc3987e14af958d50f71630"
+            },
+            {
+              "path": "sft/engine/empirical.py",
+              "content_hash": "sha256:0b13c3d63a074ab6c827033f7a722e1359ad7b8432ba615ecd94e461aff732f5"
+            },
+            {
+              "path": "sft/engine/isolation.py",
+              "content_hash": "sha256:649ab7d2a1ef13f9cfadb038c7d2fe3c4fbe4f0d247ea7862f2095351832418d"
+            },
+            {
+              "path": "sft/physics/generated_empirical_law.py",
+              "content_hash": "sha256:65703f059b0a6059af6f06aff9e11f1fcef19a1b10d2a8fa4b675418c8ca8071"
+            },
+            {
+              "path": "sft/physics/mechanics_laws.py",
+              "content_hash": "sha256:d0ea12382b4a32ea8fffb9331ef30c4b988a2fe97a049584f621d3a09ae3e8fe"
+            }
+          ]
+        }
+      ],
+      "source_pairs": [
+        {
+          "original": "claims/SFT-PHYS-MECH-CONSERVATION-001/execution.py",
+          "readmission": "claims/SFT-PHYS-MECH-CONSERVATION-001/execution.py",
+          "identical_bytes": false,
+          "diff": [
+            "--- claims/SFT-PHYS-MECH-CONSERVATION-001/execution.py",
+            "+++ claims/SFT-PHYS-MECH-CONSERVATION-001/execution.py",
+            "@@ -12,8 +12,8 @@",
+            "         root / \"sft/physics/generated_empirical_law.py\",",
+            "         root / 'sft/physics/mechanics_laws.py',",
+            "         root / \"claims/SFT-PHYS-MECH-CONSERVATION-001/execution.py\",",
+            "-        root / \"sft/engine/fold_language.py\", root / \"sft/engine/custody.py\",",
+            "-        root / \"sft/engine/hostile.py\", root / \"sft/engine/isolation.py\", root / \"sft/engine/empirical.py\",",
+            "+        root / \"sft/claim_evidence/fold_language.py\", root / \"sft/claim_evidence/custody.py\",",
+            "+        root / \"sft/claim_evidence/hostile.py\", root / \"sft/engine/isolation.py\", root / \"sft/engine/empirical.py\",",
+            "     )",
+            "     source_hash = build_source_manifest(root, source_files).manifest_hash",
+            "     validator = root / \"claims/SFT-PHYS-MECH-CONSERVATION-001/independent_validator.py\""
+          ]
+        },
+        {
+          "original": "sft/engine/custody.py",
+          "readmission": "sft/claim_evidence/custody.py",
+          "identical_bytes": true,
+          "diff": []
+        },
+        {
+          "original": "sft/engine/empirical.py",
+          "readmission": "sft/engine/empirical.py",
+          "identical_bytes": true,
+          "diff": []
+        },
+        {
+          "original": "sft/engine/fold_language.py",
+          "readmission": "sft/claim_evidence/fold_language.py",
+          "identical_bytes": true,
+          "diff": []
+        },
+        {
+          "original": "sft/engine/hostile.py",
+          "readmission": "sft/claim_evidence/hostile.py",
+          "identical_bytes": false,
+          "diff": [
+            "--- sft/engine/hostile.py",
+            "+++ sft/claim_evidence/hostile.py",
+            "@@ -8,7 +8,7 @@",
+            " from typing import Mapping",
+            " ",
+            " from sft.engine.canonical import sha256_identity",
+            "-from sft.engine.fold_language import FoldLanguageHalt, FoldProgram, fold_program_from_mapping",
+            "+from sft.claim_evidence.fold_language import FoldLanguageHalt, FoldProgram, fold_program_from_mapping",
+            " ",
+            " ",
+            " class HostilePackageHalt(RuntimeError):"
+          ]
+        },
+        {
+          "original": "sft/engine/isolation.py",
+          "readmission": "sft/engine/isolation.py",
+          "identical_bytes": true,
+          "diff": []
+        },
+        {
+          "original": "sft/physics/generated_empirical_law.py",
+          "readmission": "sft/physics/generated_empirical_law.py",
+          "identical_bytes": false,
+          "diff": [
+            "--- sft/physics/generated_empirical_law.py",
+            "+++ sft/physics/generated_empirical_law.py",
+            "@@ -14,29 +14,31 @@",
+            " import platform",
+            " from typing import Sequence",
+            " ",
+            "+from sft.claim_evidence import (",
+            "+    CapabilityClosedFoldInterpreter,",
+            "+    CrossPlatformCustodyExchange,",
+            "+    FoldOpcode,",
+            "+    HostilePackageAuditor,",
+            "+    TargetVault,",
+            "+    fold_program_from_mapping,",
+            "+    snapshot_protected_tree,",
+            "+    target_identity_from_release,",
+            "+)",
+            " from sft.engine import (",
+            "     Candidate,",
+            "     CandidateCensus,",
+            "     CandidateDecision,",
+            "-    CapabilityClosedFoldInterpreter,",
+            "     ClaimRegistration,",
+            "     ClosureEvidence,",
+            "     ClosureScope,",
+            "     ControlKind,",
+            "     ControlResult,",
+            "-    CrossPlatformCustodyExchange,",
+            "     EmpiricalValidation,",
+            "     EvidenceMode,",
+            "-    FoldOpcode,",
+            "-    HostilePackageAuditor,",
+            "     ProvenanceClass,",
+            "     ROOT_THEOREM,",
+            "-    TargetVault,",
+            "-    fold_program_from_mapping,",
+            "     seal_isolation_certificate,",
+            "     seal_target_custody_certificate,",
+            "-    snapshot_protected_tree,",
+            "-    target_identity_from_release,",
+            "     unsealed_isolation_certificate,",
+            "     unsealed_target_custody_certificate,",
+            " )"
+          ]
+        },
+        {
+          "original": "sft/physics/mechanics_laws.py",
+          "readmission": "sft/physics/mechanics_laws.py",
+          "identical_bytes": true,
+          "diff": []
+        }
+      ],
+      "changed_empirical_fields": [
+        "isolation_certificate.certificate_hash",
+        "isolation_certificate.input_manifest_hash",
+        "isolation_certificate.prediction_seal_hash",
+        "isolation_certificate.trace_hash",
+        "measurement_receipt_hash",
+        "target_custody_certificate.certificate_hash",
+        "target_custody_certificate.prediction_seal_hash",
+        "target_custody_certificate.target_release_manifest_hash",
+        "validated_seal_hash"
+      ]
+    },
+    "SFT-PHYS-THERMO-FIRST-LAW-001": {
+      "generations": [
+        {
+          "certificate": "claims/SFT-PHYS-THERMO-FIRST-LAW-001/certificate.json",
+          "source_manifest_hash": "sha256:c3e7e60ad32808dc97aaa5544458b40e50de9ca3f17275ec2f17cb2753812fd8",
+          "files": [
+            {
+              "path": "claims/SFT-PHYS-THERMO-FIRST-LAW-001/execution.py",
+              "content_hash": "sha256:a7dc0f789ebece7a6af7eb1c331386c3dacf6eaae0d16be079e9cb7a49736ce2"
+            },
+            {
+              "path": "sft/engine/custody.py",
+              "content_hash": "sha256:a99a6cae5276e3ec2bc96ce4c0186e32c0037f70485951c5a8d1358957dc4769"
+            },
+            {
+              "path": "sft/engine/empirical.py",
+              "content_hash": "sha256:0b13c3d63a074ab6c827033f7a722e1359ad7b8432ba615ecd94e461aff732f5"
+            },
+            {
+              "path": "sft/engine/fold_language.py",
+              "content_hash": "sha256:7c07d4fa0bafcb1fe09eca33a67b4554c00dd08cfb5ed23bc0d4420bd92ff7bc"
+            },
+            {
+              "path": "sft/engine/hostile.py",
+              "content_hash": "sha256:c52b7b38e89fd9a71604b0a382accec86c8d452ffdd525ee57a95e4fd2606db0"
+            },
+            {
+              "path": "sft/engine/isolation.py",
+              "content_hash": "sha256:649ab7d2a1ef13f9cfadb038c7d2fe3c4fbe4f0d247ea7862f2095351832418d"
+            },
+            {
+              "path": "sft/physics/generated_empirical_law.py",
+              "content_hash": "sha256:05e5b11772b557a10ab78ac14cd116d3f55d9b5feedc5e785cc715000c88eb1d"
+            },
+            {
+              "path": "sft/physics/thermodynamics_laws.py",
+              "content_hash": "sha256:968715bcc5891c1360799140afe872852c9c0e6ead3f13545ff0e3ea488db022"
+            }
+          ]
+        },
+        {
+          "certificate": "claims/SFT-PHYS-THERMO-FIRST-LAW-001/certificate.source-manifest-readmission-2026-07-27.json",
+          "source_manifest_hash": "sha256:efde8269cd96cdaa7f5c7f725daf78410295eb50f359220fcc512ee7b52cec4d",
+          "files": [
+            {
+              "path": "claims/SFT-PHYS-THERMO-FIRST-LAW-001/execution.py",
+              "content_hash": "sha256:913a0bf80fbf882aa7e09c5ebb1957d3846eaf64a15fe8bf6cd4237347c72301"
+            },
+            {
+              "path": "sft/claim_evidence/custody.py",
+              "content_hash": "sha256:a99a6cae5276e3ec2bc96ce4c0186e32c0037f70485951c5a8d1358957dc4769"
+            },
+            {
+              "path": "sft/claim_evidence/fold_language.py",
+              "content_hash": "sha256:7c07d4fa0bafcb1fe09eca33a67b4554c00dd08cfb5ed23bc0d4420bd92ff7bc"
+            },
+            {
+              "path": "sft/claim_evidence/hostile.py",
+              "content_hash": "sha256:9eeebf63f0961b435449e81855a5f1f8c8f630f2bcc3987e14af958d50f71630"
+            },
+            {
+              "path": "sft/engine/empirical.py",
+              "content_hash": "sha256:0b13c3d63a074ab6c827033f7a722e1359ad7b8432ba615ecd94e461aff732f5"
+            },
+            {
+              "path": "sft/engine/isolation.py",
+              "content_hash": "sha256:649ab7d2a1ef13f9cfadb038c7d2fe3c4fbe4f0d247ea7862f2095351832418d"
+            },
+            {
+              "path": "sft/physics/generated_empirical_law.py",
+              "content_hash": "sha256:65703f059b0a6059af6f06aff9e11f1fcef19a1b10d2a8fa4b675418c8ca8071"
+            },
+            {
+              "path": "sft/physics/thermodynamics_laws.py",
+              "content_hash": "sha256:968715bcc5891c1360799140afe872852c9c0e6ead3f13545ff0e3ea488db022"
+            }
+          ]
+        }
+      ],
+      "source_pairs": [
+        {
+          "original": "claims/SFT-PHYS-THERMO-FIRST-LAW-001/execution.py",
+          "readmission": "claims/SFT-PHYS-THERMO-FIRST-LAW-001/execution.py",
+          "identical_bytes": false,
+          "diff": [
+            "--- claims/SFT-PHYS-THERMO-FIRST-LAW-001/execution.py",
+            "+++ claims/SFT-PHYS-THERMO-FIRST-LAW-001/execution.py",
+            "@@ -12,8 +12,8 @@",
+            "         root / \"sft/physics/generated_empirical_law.py\",",
+            "         root / 'sft/physics/thermodynamics_laws.py',",
+            "         root / \"claims/SFT-PHYS-THERMO-FIRST-LAW-001/execution.py\",",
+            "-        root / \"sft/engine/fold_language.py\", root / \"sft/engine/custody.py\",",
+            "-        root / \"sft/engine/hostile.py\", root / \"sft/engine/isolation.py\", root / \"sft/engine/empirical.py\",",
+            "+        root / \"sft/claim_evidence/fold_language.py\", root / \"sft/claim_evidence/custody.py\",",
+            "+        root / \"sft/claim_evidence/hostile.py\", root / \"sft/engine/isolation.py\", root / \"sft/engine/empirical.py\",",
+            "     )",
+            "     source_hash = build_source_manifest(root, source_files).manifest_hash",
+            "     validator = root / \"claims/SFT-PHYS-THERMO-FIRST-LAW-001/independent_validator.py\""
+          ]
+        },
+        {
+          "original": "sft/engine/custody.py",
+          "readmission": "sft/claim_evidence/custody.py",
+          "identical_bytes": true,
+          "diff": []
+        },
+        {
+          "original": "sft/engine/empirical.py",
+          "readmission": "sft/engine/empirical.py",
+          "identical_bytes": true,
+          "diff": []
+        },
+        {
+          "original": "sft/engine/fold_language.py",
+          "readmission": "sft/claim_evidence/fold_language.py",
+          "identical_bytes": true,
+          "diff": []
+        },
+        {
+          "original": "sft/engine/hostile.py",
+          "readmission": "sft/claim_evidence/hostile.py",
+          "identical_bytes": false,
+          "diff": [
+            "--- sft/engine/hostile.py",
+            "+++ sft/claim_evidence/hostile.py",
+            "@@ -8,7 +8,7 @@",
+            " from typing import Mapping",
+            " ",
+            " from sft.engine.canonical import sha256_identity",
+            "-from sft.engine.fold_language import FoldLanguageHalt, FoldProgram, fold_program_from_mapping",
+            "+from sft.claim_evidence.fold_language import FoldLanguageHalt, FoldProgram, fold_program_from_mapping",
+            " ",
+            " ",
+            " class HostilePackageHalt(RuntimeError):"
+          ]
+        },
+        {
+          "original": "sft/engine/isolation.py",
+          "readmission": "sft/engine/isolation.py",
+          "identical_bytes": true,
+          "diff": []
+        },
+        {
+          "original": "sft/physics/generated_empirical_law.py",
+          "readmission": "sft/physics/generated_empirical_law.py",
+          "identical_bytes": false,
+          "diff": [
+            "--- sft/physics/generated_empirical_law.py",
+            "+++ sft/physics/generated_empirical_law.py",
+            "@@ -14,29 +14,31 @@",
+            " import platform",
+            " from typing import Sequence",
+            " ",
+            "+from sft.claim_evidence import (",
+            "+    CapabilityClosedFoldInterpreter,",
+            "+    CrossPlatformCustodyExchange,",
+            "+    FoldOpcode,",
+            "+    HostilePackageAuditor,",
+            "+    TargetVault,",
+            "+    fold_program_from_mapping,",
+            "+    snapshot_protected_tree,",
+            "+    target_identity_from_release,",
+            "+)",
+            " from sft.engine import (",
+            "     Candidate,",
+            "     CandidateCensus,",
+            "     CandidateDecision,",
+            "-    CapabilityClosedFoldInterpreter,",
+            "     ClaimRegistration,",
+            "     ClosureEvidence,",
+            "     ClosureScope,",
+            "     ControlKind,",
+            "     ControlResult,",
+            "-    CrossPlatformCustodyExchange,",
+            "     EmpiricalValidation,",
+            "     EvidenceMode,",
+            "-    FoldOpcode,",
+            "-    HostilePackageAuditor,",
+            "     ProvenanceClass,",
+            "     ROOT_THEOREM,",
+            "-    TargetVault,",
+            "-    fold_program_from_mapping,",
+            "     seal_isolation_certificate,",
+            "     seal_target_custody_certificate,",
+            "-    snapshot_protected_tree,",
+            "-    target_identity_from_release,",
+            "     unsealed_isolation_certificate,",
+            "     unsealed_target_custody_certificate,",
+            " )"
+          ]
+        },
+        {
+          "original": "sft/physics/thermodynamics_laws.py",
+          "readmission": "sft/physics/thermodynamics_laws.py",
+          "identical_bytes": true,
+          "diff": []
+        }
+      ],
+      "changed_empirical_fields": [
+        "isolation_certificate.certificate_hash",
+        "isolation_certificate.input_manifest_hash",
+        "isolation_certificate.prediction_seal_hash",
+        "isolation_certificate.trace_hash",
+        "measurement_receipt_hash",
+        "target_custody_certificate.certificate_hash",
+        "target_custody_certificate.prediction_seal_hash",
+        "target_custody_certificate.target_release_manifest_hash",
+        "validated_seal_hash"
+      ]
+    }
+  }
+}

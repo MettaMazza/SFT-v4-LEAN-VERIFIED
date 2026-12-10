@@ -1,6 +1,6 @@
 # SFT V4 translation review through position 1,500
 
-Start with `milestone1500/review/Manuscript.txt`. The cumulative manuscript retains its historical registration count. The appended supplement describes the thirteen translations from the first chemistry ownership handoff through modulated crystallography. `Supplement.txt` contains those sections separately.
+Read the [published manuscript](https://doi.org/10.5281/zenodo.25056363), sections 1749–1761. The canonical text is ZENODO_PAPER_DRAFT.txt. The pinned inputs are available separately in the Zenodo deposit.
 
 ## Reading the mathematics
 

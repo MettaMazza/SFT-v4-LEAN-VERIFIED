@@ -36,17 +36,13 @@ The reading guide links the published papers, worked examples and public review 
   <img alt="Full formalisation in progress" src="https://img.shields.io/badge/Full_formalisation-In_progress-b89143?style=flat-square&amp;labelColor=0b1825" />
 </p>
 
-## 1,250-entry milestone — edition 0.6
+## Edition 0.7
 
-**Chemistry, Earth, cosmic records and collective systems. Zero axioms. Zero free scientific parameters.**
+[Zenodo record](https://doi.org/10.5281/zenodo.25056363) · [Full PDF](publication/editions/0.7/SFT_PAPER.pdf) · [Contents](publication/CONTENTS.txt) · [Release index](publication/RELEASE_INDEX.json)
 
-This cumulative edition adds 250 completed V3 entries: 55 chemistry, one materials, 73 Earth/environment, 72 astronomy/cosmology and 49 social/collective systems. It retains the fine-structure derivation, Unified Constants, all 77 consciousness entries and the earlier completed sectors. Prose, intermediate mathematics, original-source references, Lean verification and chronological references accompany the results.
+Sections 1749–1761 cover chemistry ownership and crystallography. The next translation is pair-distribution reconstruction at position 1,501.
 
-**[Read the full paper](https://zenodo.org/records/24640113/files/SFT_PAPER.pdf)** · [Manuscript](ZENODO_PAPER_DRAFT.txt) · [Contents](publication/CONTENTS.txt) · [Edition guide](publication/REVIEW_GUIDE.txt) · [Release index](publication/RELEASE_INDEX.json)
-
-**Published edition 0.6: [Zenodo](https://doi.org/10.5281/zenodo.24640113).** Scientific work has resumed toward 1,500. At that milestone the full publication package will be prepared for author review; subsequent checkpoints remain every 250 entries and final completion at 2,781.
-
-Previously published: [1,000-entry edition 0.5](https://doi.org/10.5281/zenodo.24560920), with its [full PDF](https://zenodo.org/records/24560920/files/SFT_PAPER.pdf), and [750-entry edition 0.4](https://doi.org/10.5281/zenodo.24320778).
+[Previous edition 0.6](https://doi.org/10.5281/zenodo.24640113) · Previously published: [1,000-entry edition 0.5](https://doi.org/10.5281/zenodo.24560920), with its [full PDF](https://zenodo.org/records/24560920/files/SFT_PAPER.pdf), and [750-entry edition 0.4](https://doi.org/10.5281/zenodo.24320778).
 
 # One model. Every derivation. Machine-checked.
 
@@ -108,7 +104,7 @@ Entry completion means the entry’s actual pinned V3 content is formalised and 
 | **Form construction** | Exact finite productions, injective tuple encoding and acceptance of every generated form by the tuple/list/string validator | [Derivation](SFT/Foundation/FormConstruction.lean) |
 | **Source correspondence** | The retained 47,206-record checkpoint preserves source order, identifiers, exact forms, decisions and reasons; Root census, closure, decisions and all four control records match stored fields and hashes | [Correspondence map](reference/CORRESPONDENCE.json) · [Parity report](verification/TURN_279_PARITY_REPORT.json) |
 
-**Completed source entries: 1487 / 2,781.** 1,294 entries remain unfinished. The junction is complete against its original v3 derivation, with 171 audited declarations and all 256 original candidate comparisons retained. Running and staged work is tracked in [the continuation state](CONTINUATION_STATE.json). Exact source-component evidence is recorded in COVERAGE.json. Acceleration, inertia, momentum and force are complete in source dependency order. Their native derivations, full source-program comparisons and complete empirical checks are included in the registered totals.
+**Scientific registrations: 1,487 / 2,781.** The translation has 1,281 positions remaining. The junction is complete against its original v3 derivation, with 171 audited declarations and all 256 original candidate comparisons retained. Running and staged work is tracked in [the continuation state](CONTINUATION_STATE.json). Exact source-component evidence is recorded in COVERAGE.json. Acceleration, inertia, momentum and force are complete in source dependency order. Their native derivations, full source-program comparisons and complete empirical checks are included in the registered totals.
 
 [Read the current axiom audit →](verification/TURN_1064_REGISTERED_DECLARATIONS_AUDIT.log) · [Inspect complete coverage →](COVERAGE.json) · [Root evidence/hash checks →](verification/TURN_013_EVIDENCE_REPORT.json) · [All 201,247 axiom audits →](verification/TURN_1064_REGISTERED_DECLARATIONS_AUDIT.log)
 

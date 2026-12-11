@@ -1,0 +1,21 @@
+SFT.MathematicsTranslation.Arithmetic003Execution.binding : SFT.MathematicsTranslation.SourceAssembly.Binding
+SFT.MathematicsTranslation.Arithmetic003Execution.specification : SFT.MathematicsTranslation.LawSpec
+SFT.MathematicsTranslation.Arithmetic003Execution.independentObservation :
+  SFT.MathematicsTranslation.ArithmeticIndependent.witness 3 = true
+SFT.MathematicsTranslation.Arithmetic003Execution.exactObservation :
+  SFT.MathematicsTranslation.Arithmetic.Entry003.observed = true
+SFT.MathematicsTranslation.Arithmetic003Execution.joinedCheck : Bool
+SFT.MathematicsTranslation.Arithmetic003Execution.distinctNamesAndOneSurvivor :
+  SFT.MathematicsTranslation.Arithmetic003Execution.joinedCheck = true
+SFT.MathematicsTranslation.Arithmetic003Execution.declaredSize :
+  SFT.MathematicsTranslation.coordinateCount SFT.MathematicsTranslation.Arithmetic.Entry003.spec.dimensions = 256
+SFT.MathematicsTranslation.Arithmetic003Execution.generatedSize :
+  (SFT.MathematicsTranslation.product SFT.MathematicsTranslation.Arithmetic.Entry003.spec.dimensions).length = 256
+SFT.MathematicsTranslation.Arithmetic003Execution.fullDomain (cs : SFT.MathematicsTranslation.Coordinates) :
+  cs ∈ SFT.MathematicsTranslation.product SFT.MathematicsTranslation.Arithmetic.Entry003.spec.dimensions ↔
+    SFT.MathematicsTranslation.Generated SFT.MathematicsTranslation.Arithmetic.Entry003.spec.dimensions cs
+SFT.MathematicsTranslation.Arithmetic003Execution.oneAdmitted :
+  ∃ cs,
+    SFT.MathematicsTranslation.Admitted SFT.MathematicsTranslation.Arithmetic.Entry003.spec.dimensions cs ∧
+      ∀ (ys : SFT.MathematicsTranslation.Coordinates),
+        SFT.MathematicsTranslation.Admitted SFT.MathematicsTranslation.Arithmetic.Entry003.spec.dimensions ys → ys = cs

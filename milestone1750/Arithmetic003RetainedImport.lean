@@ -1,0 +1,11 @@
+import SFT.MathematicsTranslation.Arithmetic003Execution
+#check SFT.MathematicsTranslation.Arithmetic003Execution.binding
+#check SFT.MathematicsTranslation.Arithmetic003Execution.specification
+#check SFT.MathematicsTranslation.Arithmetic003Execution.independentObservation
+#check SFT.MathematicsTranslation.Arithmetic003Execution.exactObservation
+#check SFT.MathematicsTranslation.Arithmetic003Execution.joinedCheck
+#check SFT.MathematicsTranslation.Arithmetic003Execution.distinctNamesAndOneSurvivor
+#check SFT.MathematicsTranslation.Arithmetic003Execution.declaredSize
+#check SFT.MathematicsTranslation.Arithmetic003Execution.generatedSize
+#check SFT.MathematicsTranslation.Arithmetic003Execution.fullDomain
+#check SFT.MathematicsTranslation.Arithmetic003Execution.oneAdmitted

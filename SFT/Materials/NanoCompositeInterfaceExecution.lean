@@ -1,0 +1,20 @@
+import SFT.Materials.NanoCompositeInterfaceEntryEvidence
+import SFT.Materials.NanoLedgerExperiment
+import SFT.Materials.NanoIndependent
+namespace SFT.Materials.NanoCompositeInterfaceExecution
+open SFT.Host.Canonical
+def specification : NanoLedgerExperiment.Spec :=
+ let registration := NanoCompositeInterfaceEntryEvidence.registrationData ""
+ ⟨registration.claimId,"009","NANO-009 uniquely retains matrix-inclusion-interface-contact-density-ledger with complete carrier, organization, observation, proof, root provenance, successor closure and no extra rule.",registration.dependencies,
+  (["carrier", "relation", "organization", "observation", "record", "provenance", "generality", "extension"] : List String).map (fun key => (key,[false,true])),
+  NanoCompositeInterfaceEntryWitnesses.witnesses.map NanoCompositeInterfaceEntryWitnesses.Witness.passed⟩
+def empirical := NanoLedgerExperiment.validate specification
+def independent := NanoIndependent.verify specification.claimId
+def program (sourceHash : String) : Value :=
+ let ds := NanoCompositeInterfaceEntryGrammar.candidates.map NanoCompositeInterfaceEntryEvidence.decisionData
+ .object [("engine_id",.text "sft-v3-single-admission-engine/1"),
+  ("registration",NanoCompositeInterfaceEntryEvidence.registration sourceHash),("census",NanoCompositeInterfaceEntryEvidence.census),
+  ("decisions",.array (ds.map SFT.Engine.decisionValue)),
+  ("closure",NanoCompositeInterfaceEntryEvidence.closure ds),("controls",NanoCompositeInterfaceEntryControls.runControls sourceHash)]
+def derivationSeal (sourceHash : String) := SFT.Chemistry.CanonicalExecutionChunks.identity (program sourceHash)
+end SFT.Materials.NanoCompositeInterfaceExecution

@@ -1,14 +1,14 @@
-## 1,500 / 2,781 V3 positions translated into Lean
+## 2,000 / 2,781 V3 positions translated into Lean
 
-**Edition 0.7** · [Cumulative manuscript](ZENODO_PAPER_DRAFT.txt) · [Translation ledger](milestone1500/review/translation-state.json) · [Review guide](milestone1500/review/Guide.md)
+**Edition 0.9** · [Cumulative manuscript](ZENODO_PAPER_DRAFT.txt) · [Translation ledger](milestone2000/review/translation-state.json) · [Review guide](milestone2000/review/Guide.md)
 
-The scientific register contains 1,487 entries. The next thirteen translations compiled through modulated crystallography. Their existing evidence is preserved separately from registration. The historical index distinguishes inherited dependencies from direct V1 and V2 correspondence.
+The scientific register contains 1,487 entries. A further 513 translations have compiled through representation completeness. The review package links their Lean statements, receipts and source evidence. The historical index distinguishes inherited dependencies from direct V1 and V2 correspondence.
 
 [Restored V1 and V2 derivations](historical-fidelity/Restored.html) · [Lean modules](SFT/Historical.lean) · [Reproduction checks](historical-fidelity/build-restored.sh)
 
 The historical collection preserves Maria Smith’s original claims alongside the restored mathematics, programs and counterexamples. Its reading routes overlap and do not change the V3 entry count.
 
-**Application handoff:** Chess, discovery and protein translations are complete. Go preserves the validated archived V3 implementation with a [documented historical-source exception](applications/fold_go/RECREATION_STATUS.txt). Scientific translation has resumed toward the 1,500-entry review milestone.
+**Application handoff:** Chess, discovery and protein translations are complete. Go preserves the validated archived V3 implementation with a [documented historical-source exception](applications/fold_go/RECREATION_STATUS.txt). Scientific translation is paused before entry 2,001.
 
 **Author contact:** [Maria.smith.sftoe@gmail.com](mailto:Maria.smith.sftoe@gmail.com) · **Join the SFT Discord community:** [discord.gg/QCNkzq6kZC](https://discord.gg/QCNkzq6kZC)
 
@@ -18,7 +18,7 @@ The historical collection preserves Maria Smith’s original claims alongside th
 The reading guide links the published papers, worked examples and public review requests. Choose a paper’s recorded source and evidence edition when checking its results.
 
 <p align="center">
-  <img src="docs/assets/sft-banner.svg" alt="SFT - Chemistry, Earth, cosmic records and collective systems. 1,487 registered entries. The translation reaches position 1,500." width="100%" />
+  <img src="docs/assets/sft-banner.svg" alt="SFT - Chemistry, Earth, cosmic records and collective systems. 1,487 registered entries. The translation reaches position 2,000." width="100%" />
 </p>
 
 <p align="center">
@@ -36,11 +36,11 @@ The reading guide links the published papers, worked examples and public review 
   <img alt="Full formalisation in progress" src="https://img.shields.io/badge/Full_formalisation-In_progress-b89143?style=flat-square&amp;labelColor=0b1825" />
 </p>
 
-## Edition 0.7
+## Edition 0.9
 
-[Zenodo record](https://doi.org/10.5281/zenodo.25056363) · [Full PDF](publication/editions/0.7/SFT_PAPER.pdf) · [Contents](publication/CONTENTS.txt) · [Release index](publication/RELEASE_INDEX.json)
+[Zenodo record](https://doi.org/10.5281/zenodo.25108214) · [Full PDF](publication/editions/0.9/SFT_PAPER.pdf) · [Contents](publication/CONTENTS.txt) · [Release index](publication/RELEASE_INDEX.json)
 
-Sections 1749–1761 cover chemistry ownership and crystallography. The next translation is pair-distribution reconstruction at position 1,501.
+Sections 2012–2261 cover positions 1,751–2,000. The next translation is SFT-INFO-RECORD-DATA-IDENTITY-001. [Review archive](https://zenodo.org/records/25108214/files/SFT-2000-translation-review.zip) · [Corrected 1,750 edition](https://doi.org/10.5281/zenodo.25092277) · [1,500 edition](https://doi.org/10.5281/zenodo.25056363)
 
 [Previous edition 0.6](https://doi.org/10.5281/zenodo.24640113) · Previously published: [1,000-entry edition 0.5](https://doi.org/10.5281/zenodo.24560920), with its [full PDF](https://zenodo.org/records/24560920/files/SFT_PAPER.pdf), and [750-entry edition 0.4](https://doi.org/10.5281/zenodo.24320778).
 

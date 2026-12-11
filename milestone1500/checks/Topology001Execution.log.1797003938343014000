@@ -1,0 +1,23 @@
+/Volumes/One Touch/SFT v4 Full model LEAN/SFT/MathematicsTranslation/Topology001Execution.lean:16:61: error(lean.unknownIdentifier): Unknown constant `List.mergeSort_eq_mergeSortTR₂`
+/Volumes/One Touch/SFT v4 Full model LEAN/SFT/MathematicsTranslation/Topology001Execution.lean:17:2: error: Tactic `decide` failed to reduce
+  @decide
+    (((Order.subsets Topology.opens).all fun f =>
+        Topology.opens.contains (List.foldl Topology.union [] f) &&
+          Topology.opens.contains (List.foldl Topology.inter [1, 2] f)) =
+      true)
+    (instDecidableEqBool
+      ((Order.subsets Topology.opens).all fun f =>
+        Topology.opens.contains (List.foldl Topology.union [] f) &&
+          Topology.opens.contains (List.foldl Topology.inter [1, 2] f))
+      true)
+to `true` or `false`.
+
+Reduction got stuck at
+  (List.foldl Topology.union [] ((fun x => [] :: x) [])).beq []
+/Volumes/One Touch/SFT v4 Full model LEAN/SFT/MathematicsTranslation/Topology001Execution.lean:16:45: warning: This simp argument is unused:
+  Topology.union
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [observed, Topology.observation, List.mergeSort_eq_mergeSortTR₂]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

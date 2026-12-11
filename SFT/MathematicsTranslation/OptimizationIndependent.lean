@@ -1,0 +1,44 @@
+import SFT.MathematicsTranslation.OptimizationObservations
+import SFT.Chemistry.HandoffSource
+namespace SFT.MathematicsTranslation.OptimizationIndependent
+open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource Optimization
+
+def witness := Optimization.independentWitness
+
+def relations : List String := ["feasible-objective-order", "complete-finite-extrema", "complete-pareto-frontier", "exact-linear-feasible-enumeration", "complete-discrete-feasible-search", "held-distance-convex-minimum", "matching-primal-dual-certificate", "complete-path-action-minimum", "subproblem-optimum-composition", "complete-control-path-optimum", "mutual-best-response-census", "exact-decision-loss-order", "flow-schedule-conservation", "complete-worst-case-scenario-order", "exact-certified-approximation-gap", "complete-infeasible-or-successor-unbounded-certificate"]
+def axes (relation : String) : List (String × String) := [("selected-feasible-candidates","complete-generated-feasible-support"), ("imported-optimum-answer",relation), ("negative-cost-scalar","positive-cost-held-orientation"), ("sampled-search","complete-declared-candidate-census"), ("outcome-selected","root-bound-forward-forcing"), ("preopened-result","post-registry-exact-observation"), ("fixed-instance-only","finite-successor-or-explicit-boundary"), ("fit-exception-extra-rule","dated-complete-no-extra-rule")]
+def surface (relation : String) : List String × String :=
+ let ds := axes relation
+ let forms := ds.foldl (fun acc p => acc.flatMap fun xs => [xs ++ [p.1],xs ++ [p.2]]) ([[]] : List (List String))
+ (forms.map (String.intercalate "__"),String.intercalate "__" (ds.map Prod.snd))
+
+-- Python dictionary construction retains the last decision for each key.
+def put (ds : List (String × Bool)) (k : String) (b : Bool) :=
+ (k,b) :: ds.filter (fun p => p.1 != k)
+
+def reconstruct (cid : String) (sealedDoc : Value) : Except String (Value × Nat) := do
+ let some i := ((cid.splitOn "-").getLast?.getD "").toNat? | throw "invalid claim suffix"
+ let some relation := relations[if i == 0 then relations.length-1 else i-1]? | throw "relation index out of range"
+ let (ids,survivor) := surface relation
+ let received ← (← rows (← field sealedDoc "census") "candidates").mapM fun r => str r "candidate_id"
+ let mut decisions : List (String × Bool) := []
+ for r in ← rows sealedDoc "decisions" do
+  decisions := put decisions (← str r "candidate_id") (truthy (← field r "survives"))
+ let expected := ids.foldl (fun ds k => put ds k (k == survivor)) []
+ let unique := (expected.filter Prod.snd).length
+ let equal := decisions.length == expected.length && expected.all fun p => decisions.contains p
+ let cs ← rows sealedDoc "controls"
+ let mut good := true
+ for c in cs do
+  if good then good := truthy (← field c "passed")
+ let scope ← str (← field sealedDoc "closure") "scope"
+ let w := witness i
+ let passed := received == ids && received.length == received.eraseDups.length && received.length == 256 &&
+   equal && unique == 1 && cs.length == 4 && good && scope == "depth_independent" && w
+ let cert := Value.object [("candidate_count",.integer (.ofNat 256)),
+   ("unique_survivor_count",.integer (.ofNat 1)),("complete_optimization_witness",.boolean w)]
+ let result := Value.object [("passed",.boolean passed),("validated_seal_hash",← field sealedDoc "seal_hash"),
+   ("recomputed_from_declared_inputs",.boolean true),("certificate",cert)]
+ return (result,if passed then 0 else 1)
+
+end SFT.MathematicsTranslation.OptimizationIndependent

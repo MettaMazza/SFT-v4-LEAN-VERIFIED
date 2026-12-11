@@ -1,0 +1,69 @@
+import SFT.Chemistry.HandoffSource
+namespace SFT.Materials.MagscLedgerSource
+open SFT.Host SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
+
+def snapshotMatches (files : List File) (row : Value) (key : String) : Except String Bool := do
+ let path ← str row (Text.append key "_path")
+ let expected ← str row (Text.append key "_hash")
+ pure (Text.equal (fileHash (← fileBytes files path)) expected)
+
+def registryPath := "census/materials_magsc_001_012_target_registry_v1.json"
+def manifestPath := "experiments/external_sources/materials/magsc_001_012_v1/source_custody_manifest.json"
+def vectorPath := "experiments/external_sources/materials/magsc_001_012_v1/complete_evidence_vector_v1.json"
+def requireIdentity (v : Value) (key path : String) : Except String Value := do
+ unless ← bound v key do throw (Text.append path " identity changed")
+ field v key
+def loadVector (r m v : Value) (files : List File) : Except String Value := do
+ let ri ← requireIdentity r "registry_identity" registryPath
+ let mi ← requireIdentity m "manifest_identity" manifestPath
+ unless sameValue (← field r "target_content_present") (.boolean false) &&
+     (← countEq r "target_count" 12) do
+  throw "MAGSC target custody changed"
+ unless sameValue (← field m "target_registry_identity") ri do
+  throw "MAGSC target custody changed"
+ let _ ← (← rows m "documents").mapM fun doc => do
+  unless ← snapshotMatches files doc "snapshot" do throw "MAGSC source changed"
+  pure ()
+ let _ ← requireIdentity v "complete_vector_identity" vectorPath
+ unless sameValue (← field v "source_custody_manifest_identity") mi &&
+     sameValue (← field v "target_registry_identity") ri do
+  throw "MAGSC evidence custody changed"
+ let _ ← (← rows v "pdf_text_reconstructions").mapM fun doc => do
+  unless ← snapshotMatches files doc "text" do throw "MAGSC text reconstruction changed"
+  pure ()
+ pure v
+
+def sourcePaths (wrapper : String) (m v : Value) (dependencies : List String) : Except String (List String) := do
+ let fixed := ["sft/materials/magsc_001_012_laws_v1.py","sft/materials/magsc_001_012_external_v1.py",
+  "sft/materials/magsc_001_012_execution_v1.py","sft/physics/structural_constants.py",
+  registryPath,manifestPath,vectorPath,wrapper]
+ let docs ← (← rows m "documents").mapM fun x => str x "snapshot_path"
+ let texts ← (← rows v "pdf_text_reconstructions").mapM fun x => str x "text_path"
+ pure (fixed ++ docs ++ texts ++ dependencies).eraseDups
+
+def index (v : Value) : Except String (List (String × Value)) := do
+ (← rows v "claims").foldlM (fun acc row => do
+  let id ← str row "claim_id"
+  pure ((id,row)::acc.filter (fun p => p.1 != id))) []
+
+def measurement (x : Value) : Except String String := do
+ pure (Text.intercalate "" [← str x "source_id",": ",scalarText (← field x "first_registered_fragment"),"; ",scalarText (← field x "second_registered_fragment")])
+
+structure Evidence where
+ row : Value
+ comparisons : List Value
+ sources : List String
+ measurements : List String
+
+def select (cid : String) (v : Value) : Except String Evidence := do
+ let table ← index v
+ let row ← match table.find? (fun p => p.1 == cid) with
+  | none => throw "MAGSC evidence incomplete"
+  | some pair => pure pair.2
+ unless ← countEq v "claim_count" 12 do throw "MAGSC evidence incomplete"
+ unless truthy (← field row "all_comparisons_preserved") && truthy (← field row "all_registered_fragments_present") do
+  throw "MAGSC evidence incomplete"
+ let comparisons ← rows row "comparisons"
+ let ids ← comparisons.mapM (fun x => str x "source_id")
+ pure ⟨row,comparisons,ids.foldl retainSource [],← comparisons.mapM measurement⟩
+end SFT.Materials.MagscLedgerSource

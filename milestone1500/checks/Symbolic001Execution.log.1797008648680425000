@@ -1,0 +1,20 @@
+/Volumes/One Touch/SFT v4 Full model LEAN/SFT/MathematicsTranslation/Symbolic001Execution.lean:15:76: error: Tactic `decide` failed to reduce
+  @decide (SymbolicIndependent.witness 1 = true) (instDecidableEqBool (SymbolicIndependent.witness 1) true)
+to `true` or `false`.
+
+Reduction got stuck at
+  Symbolic.instBEqTerm.beq (Symbolic.normal false Symbolic.t₁) (Symbolic.normal false Symbolic.t₂)
+/Volumes/One Touch/SFT v4 Full model LEAN/SFT/MathematicsTranslation/Symbolic001Execution.lean:17:49: error: Tactic `decide` failed to reduce
+  @decide (observed = true) (instDecidableEqBool observed true)
+to `true` or `false`.
+
+Reduction got stuck at
+  Symbolic.instBEqTerm.beq (Symbolic.normal true Symbolic.t₁) (Symbolic.Term.node "add" [Symbolic.x, Symbolic.y])
+/Volumes/One Touch/SFT v4 Full model LEAN/SFT/MathematicsTranslation/Symbolic001Execution.lean:24:63: error: Tactic `decide` failed to reduce
+  @decide (joinedCheck = true) (instDecidableEqBool joinedCheck true)
+to `true` or `false`.
+
+Reduction got stuck at
+  match candidateRecords spec, survivorId spec with
+  | Except.ok rs, Except.ok id => artifactPass rs id
+  | x, x_1 => false

@@ -1,0 +1,27 @@
+/Volumes/One Touch/SFT v4 Full model LEAN/SFT/Materials/SurfWettingExecution.lean:29:83: error: Tactic `rfl` failed: The left-hand side
+  do
+    let a ← Except.ok a
+    if a ≤ 0 then
+        (fun a_1 => (3, 2, a, "water", "solid", "goniometry", MechanicalLedgerLaws.ratio 3 5, true)) <$>
+          throw "wetting record incomplete"
+      else pure (3, 2, a, "water", "solid", "goniometry", MechanicalLedgerLaws.ratio 3 5, true)
+is not definitionally equal to the right-hand side
+  Except.ok (3, 2, a, "water", "solid", "goniometry", MechanicalLedgerLaws.ratio 3 5, true)
+
+a : Rat
+ha : 0 < a
+hn : ¬a ≤ 0
+⊢ (do
+      let a ← Except.ok a
+      if a ≤ 0 then
+          (fun a_1 => (3, 2, a, "water", "solid", "goniometry", MechanicalLedgerLaws.ratio 3 5, true)) <$>
+            throw "wetting record incomplete"
+        else pure (3, 2, a, "water", "solid", "goniometry", MechanicalLedgerLaws.ratio 3 5, true)) =
+    Except.ok (3, 2, a, "water", "solid", "goniometry", MechanicalLedgerLaws.ratio 3 5, true)
+/Volumes/One Touch/SFT v4 Full model LEAN/SFT/Materials/SurfWettingExecution.lean:29:56: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [wetting, wettingWith, MechanicalLedgerLaws.pos]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

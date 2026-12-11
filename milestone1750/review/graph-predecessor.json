@@ -1,0 +1,63 @@
+{
+  "path": "experiments/external_sources/mathematics/graph_001_014_observation_vector_v1.json",
+  "hash": "sha256:412bb2f69817c3f179953594940c62dfc1138ff995aad2281d680eb72282162c",
+  "identity": "sha256:5ef0126c844eb70df244a82cd0adba590813b10da3b3c1d640f1a84bd6c58f16",
+  "current": "experiments/external_sources/mathematics/graph_001_014_observation_vector_v2.json",
+  "changes": [
+    {
+      "previous": {
+        "all_rows_preserved": true,
+        "claim_id": "SFT-MATH-GRAPH-DYNAMIC-TEMPORAL-NETWORK-014",
+        "exact_observation": {
+          "arrival_time": 3,
+          "static_but_time_forbidden_path": [
+            1,
+            3,
+            4
+          ],
+          "time_respecting_path": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "expected_label": "complete-graph-014-observation-retained",
+        "number": "014",
+        "obligation_id": "SFT-MATH-OBL-GRAPH-014",
+        "observation_name": "dynamic_temporal_network",
+        "source_ids": [
+          "SFT-V3-INDEPENDENT-EXACT-GRAPH-OBSERVER",
+          "SFT-V1-V2-MATHEMATICS-OBSERVATION-CORPUS"
+        ]
+      },
+      "current": {
+        "all_rows_preserved": true,
+        "claim_id": "SFT-MATH-GRAPH-DYNAMIC-TEMPORAL-NETWORK-014",
+        "correction_reason": "The first proposed forbidden route shared a time-three terminal edge and therefore did not distinguish static from temporal reachability; the adverse row is preserved in the predecessor vector and this independent route reverses from time three to time two.",
+        "exact_observation": {
+          "arrival_time": 3,
+          "static_but_time_forbidden_path": [
+            1,
+            4,
+            3
+          ],
+          "time_respecting_path": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "expected_label": "complete-graph-014-observation-retained",
+        "number": "014",
+        "obligation_id": "SFT-MATH-OBL-GRAPH-014",
+        "observation_name": "dynamic_temporal_network",
+        "source_ids": [
+          "SFT-V3-INDEPENDENT-EXACT-GRAPH-OBSERVER",
+          "SFT-V1-V2-MATHEMATICS-OBSERVATION-CORPUS"
+        ]
+      }
+    }
+  ]
+}

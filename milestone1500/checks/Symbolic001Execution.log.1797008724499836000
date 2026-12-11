@@ -1,0 +1,455 @@
+/Volumes/One Touch/SFT v4 Full model LEAN/SFT/MathematicsTranslation/Symbolic001Execution.lean:15:73: error: unsolved goals
+⊢ Bool.rec false
+      (Symbolic.instBEqTerm.beq
+        (match
+          match
+            Bool.rec true false
+              (Bool.rec false true
+                (Symbolic.instBEqTerm.beq (Symbolic.Term.atom "x") (Symbolic.Term.atom "EmptyOne"))) with
+          | true =>
+            Symbolic.Term.atom "x" ::
+              List.filter (fun t => !("add" == "add" && t == Symbolic.empty || "add" == "mul" && t == Symbolic.one))
+                [match
+                    match
+                      Bool.rec true false
+                        (Symbolic.instBEqTerm.beq (Symbolic.Term.atom "One") (Symbolic.Term.atom "One")) with
+                    | true =>
+                      Symbolic.Term.atom "One" ::
+                        List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "y"]
+                    | false =>
+                      List.filter
+                        (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                        [Symbolic.Term.atom "y"] with
+                  | [] =>
+                    if false = true then if ("mul" == "add") = true then Symbolic.empty else Symbolic.one
+                    else Symbolic.Term.node "mul" []
+                  | [t] => t
+                  | x =>
+                    Symbolic.Term.node "mul"
+                      (List.foldr Symbolic.insertByRepr []
+                        (List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "One", Symbolic.Term.atom "y"]))]
+          | false =>
+            List.filter (fun t => !("add" == "add" && t == Symbolic.empty || "add" == "mul" && t == Symbolic.one))
+              [match
+                  match
+                    Bool.rec true false
+                      (Symbolic.instBEqTerm.beq (Symbolic.Term.atom "One") (Symbolic.Term.atom "One")) with
+                  | true =>
+                    Symbolic.Term.atom "One" ::
+                      List.filter
+                        (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                        [Symbolic.Term.atom "y"]
+                  | false =>
+                    List.filter
+                      (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                      [Symbolic.Term.atom "y"] with
+                | [] =>
+                  if false = true then if ("mul" == "add") = true then Symbolic.empty else Symbolic.one
+                  else Symbolic.Term.node "mul" []
+                | [t] => t
+                | x =>
+                  Symbolic.Term.node "mul"
+                    (List.foldr Symbolic.insertByRepr []
+                      (List.filter
+                        (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                        [Symbolic.Term.atom "One", Symbolic.Term.atom "y"]))] with
+        | [] =>
+          if false = true then if ("add" == "add") = true then Symbolic.empty else Symbolic.one
+          else Symbolic.Term.node "add" []
+        | [t] => t
+        | x =>
+          Symbolic.Term.node "add"
+            (List.foldr Symbolic.insertByRepr []
+              (List.filter (fun t => !("add" == "add" && t == Symbolic.empty || "add" == "mul" && t == Symbolic.one))
+                [Symbolic.Term.atom "x",
+                  match
+                    match
+                      Bool.rec true false
+                        (Symbolic.instBEqTerm.beq (Symbolic.Term.atom "One") (Symbolic.Term.atom "One")) with
+                    | true =>
+                      Symbolic.Term.atom "One" ::
+                        List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "y"]
+                    | false =>
+                      List.filter
+                        (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                        [Symbolic.Term.atom "y"] with
+                  | [] =>
+                    if false = true then if ("mul" == "add") = true then Symbolic.empty else Symbolic.one
+                    else Symbolic.Term.node "mul" []
+                  | [t] => t
+                  | x =>
+                    Symbolic.Term.node "mul"
+                      (List.foldr Symbolic.insertByRepr []
+                        (List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "One", Symbolic.Term.atom "y"]))])))
+        (Symbolic.Term.node "add" [Symbolic.Term.atom "x", Symbolic.Term.atom "y"]))
+      (Symbolic.instBEqTerm.beq
+        (match
+          match
+            Bool.rec true false
+              (Bool.rec false true
+                (Symbolic.instBEqTerm.beq
+                  (match
+                    match
+                      Bool.rec true false
+                        (Symbolic.instBEqTerm.beq (Symbolic.Term.atom "y") (Symbolic.Term.atom "One")) with
+                    | true =>
+                      Symbolic.Term.atom "y" ::
+                        List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "One"]
+                    | false =>
+                      List.filter
+                        (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                        [Symbolic.Term.atom "One"] with
+                  | [] =>
+                    if false = true then if ("mul" == "add") = true then Symbolic.empty else Symbolic.one
+                    else Symbolic.Term.node "mul" []
+                  | [t] => t
+                  | x =>
+                    Symbolic.Term.node "mul"
+                      (List.foldr Symbolic.insertByRepr []
+                        (List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "y", Symbolic.Term.atom "One"])))
+                  (Symbolic.Term.atom "EmptyOne"))) with
+          | true =>
+            (match
+                match
+                  Bool.rec true false
+                    (Symbolic.instBEqTerm.beq (Symbolic.Term.atom "y") (Symbolic.Term.atom "One")) with
+                | true =>
+                  Symbolic.Term.atom "y" ::
+                    List.filter
+                      (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                      [Symbolic.Term.atom "One"]
+                | false =>
+                  List.filter (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                    [Symbolic.Term.atom "One"] with
+              | [] =>
+                if false = true then if ("mul" == "add") = true then Symbolic.empty else Symbolic.one
+                else Symbolic.Term.node "mul" []
+              | [t] => t
+              | x =>
+                Symbolic.Term.node "mul"
+                  (List.foldr Symbolic.insertByRepr []
+                    (List.filter
+                      (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                      [Symbolic.Term.atom "y", Symbolic.Term.atom "One"]))) ::
+              List.filter (fun t => !("add" == "add" && t == Symbolic.empty || "add" == "mul" && t == Symbolic.one))
+                [Symbolic.Term.atom "EmptyOne", Symbolic.Term.atom "x"]
+          | false =>
+            List.filter (fun t => !("add" == "add" && t == Symbolic.empty || "add" == "mul" && t == Symbolic.one))
+              [Symbolic.Term.atom "EmptyOne", Symbolic.Term.atom "x"] with
+        | [] =>
+          if false = true then if ("add" == "add") = true then Symbolic.empty else Symbolic.one
+          else Symbolic.Term.node "add" []
+        | [t] => t
+        | x =>
+          Symbolic.Term.node "add"
+            (List.foldr Symbolic.insertByRepr []
+              (List.filter (fun t => !("add" == "add" && t == Symbolic.empty || "add" == "mul" && t == Symbolic.one))
+                [match
+                    match
+                      Bool.rec true false
+                        (Symbolic.instBEqTerm.beq (Symbolic.Term.atom "y") (Symbolic.Term.atom "One")) with
+                    | true =>
+                      Symbolic.Term.atom "y" ::
+                        List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "One"]
+                    | false =>
+                      List.filter
+                        (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                        [Symbolic.Term.atom "One"] with
+                  | [] =>
+                    if false = true then if ("mul" == "add") = true then Symbolic.empty else Symbolic.one
+                    else Symbolic.Term.node "mul" []
+                  | [t] => t
+                  | x =>
+                    Symbolic.Term.node "mul"
+                      (List.foldr Symbolic.insertByRepr []
+                        (List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "y", Symbolic.Term.atom "One"])),
+                  Symbolic.Term.atom "EmptyOne", Symbolic.Term.atom "x"])))
+        (match
+          match
+            Bool.rec true false
+              (Bool.rec false true
+                (Symbolic.instBEqTerm.beq (Symbolic.Term.atom "x") (Symbolic.Term.atom "EmptyOne"))) with
+          | true =>
+            Symbolic.Term.atom "x" ::
+              List.filter (fun t => !("add" == "add" && t == Symbolic.empty || "add" == "mul" && t == Symbolic.one))
+                [match
+                    match
+                      Bool.rec true false
+                        (Symbolic.instBEqTerm.beq (Symbolic.Term.atom "One") (Symbolic.Term.atom "One")) with
+                    | true =>
+                      Symbolic.Term.atom "One" ::
+                        List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "y"]
+                    | false =>
+                      List.filter
+                        (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                        [Symbolic.Term.atom "y"] with
+                  | [] =>
+                    if false = true then if ("mul" == "add") = true then Symbolic.empty else Symbolic.one
+                    else Symbolic.Term.node "mul" []
+                  | [t] => t
+                  | x =>
+                    Symbolic.Term.node "mul"
+                      (List.foldr Symbolic.insertByRepr []
+                        (List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "One", Symbolic.Term.atom "y"]))]
+          | false =>
+            List.filter (fun t => !("add" == "add" && t == Symbolic.empty || "add" == "mul" && t == Symbolic.one))
+              [match
+                  match
+                    Bool.rec true false
+                      (Symbolic.instBEqTerm.beq (Symbolic.Term.atom "One") (Symbolic.Term.atom "One")) with
+                  | true =>
+                    Symbolic.Term.atom "One" ::
+                      List.filter
+                        (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                        [Symbolic.Term.atom "y"]
+                  | false =>
+                    List.filter
+                      (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                      [Symbolic.Term.atom "y"] with
+                | [] =>
+                  if false = true then if ("mul" == "add") = true then Symbolic.empty else Symbolic.one
+                  else Symbolic.Term.node "mul" []
+                | [t] => t
+                | x =>
+                  Symbolic.Term.node "mul"
+                    (List.foldr Symbolic.insertByRepr []
+                      (List.filter
+                        (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                        [Symbolic.Term.atom "One", Symbolic.Term.atom "y"]))] with
+        | [] =>
+          if false = true then if ("add" == "add") = true then Symbolic.empty else Symbolic.one
+          else Symbolic.Term.node "add" []
+        | [t] => t
+        | x =>
+          Symbolic.Term.node "add"
+            (List.foldr Symbolic.insertByRepr []
+              (List.filter (fun t => !("add" == "add" && t == Symbolic.empty || "add" == "mul" && t == Symbolic.one))
+                [Symbolic.Term.atom "x",
+                  match
+                    match
+                      Bool.rec true false
+                        (Symbolic.instBEqTerm.beq (Symbolic.Term.atom "One") (Symbolic.Term.atom "One")) with
+                    | true =>
+                      Symbolic.Term.atom "One" ::
+                        List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "y"]
+                    | false =>
+                      List.filter
+                        (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                        [Symbolic.Term.atom "y"] with
+                  | [] =>
+                    if false = true then if ("mul" == "add") = true then Symbolic.empty else Symbolic.one
+                    else Symbolic.Term.node "mul" []
+                  | [t] => t
+                  | x =>
+                    Symbolic.Term.node "mul"
+                      (List.foldr Symbolic.insertByRepr []
+                        (List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "One", Symbolic.Term.atom "y"]))])))) =
+    true
+/Volumes/One Touch/SFT v4 Full model LEAN/SFT/MathematicsTranslation/Symbolic001Execution.lean:17:46: error: unsolved goals
+⊢ Bool.rec false
+      (Symbolic.instBEqTerm.beq
+        (match
+          match
+            Bool.rec true false
+              (Bool.rec false true
+                (Symbolic.instBEqTerm.beq (Symbolic.Term.atom "x") (Symbolic.Term.atom "EmptyOne"))) with
+          | true =>
+            Symbolic.Term.atom "x" ::
+              List.filter (fun t => !("add" == "add" && t == Symbolic.empty || "add" == "mul" && t == Symbolic.one))
+                [match
+                    match
+                      Bool.rec true false
+                        (Symbolic.instBEqTerm.beq (Symbolic.Term.atom "One") (Symbolic.Term.atom "One")) with
+                    | true =>
+                      Symbolic.Term.atom "One" ::
+                        List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "y"]
+                    | false =>
+                      List.filter
+                        (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                        [Symbolic.Term.atom "y"] with
+                  | [] =>
+                    if true = true then if ("mul" == "add") = true then Symbolic.empty else Symbolic.one
+                    else Symbolic.Term.node "mul" []
+                  | [t] => t
+                  | x =>
+                    Symbolic.Term.node "mul"
+                      (List.foldr Symbolic.insertByRepr []
+                        (List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "One", Symbolic.Term.atom "y"]))]
+          | false =>
+            List.filter (fun t => !("add" == "add" && t == Symbolic.empty || "add" == "mul" && t == Symbolic.one))
+              [match
+                  match
+                    Bool.rec true false
+                      (Symbolic.instBEqTerm.beq (Symbolic.Term.atom "One") (Symbolic.Term.atom "One")) with
+                  | true =>
+                    Symbolic.Term.atom "One" ::
+                      List.filter
+                        (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                        [Symbolic.Term.atom "y"]
+                  | false =>
+                    List.filter
+                      (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                      [Symbolic.Term.atom "y"] with
+                | [] =>
+                  if true = true then if ("mul" == "add") = true then Symbolic.empty else Symbolic.one
+                  else Symbolic.Term.node "mul" []
+                | [t] => t
+                | x =>
+                  Symbolic.Term.node "mul"
+                    (List.foldr Symbolic.insertByRepr []
+                      (List.filter
+                        (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                        [Symbolic.Term.atom "One", Symbolic.Term.atom "y"]))] with
+        | [] =>
+          if true = true then if ("add" == "add") = true then Symbolic.empty else Symbolic.one
+          else Symbolic.Term.node "add" []
+        | [t] => t
+        | x =>
+          Symbolic.Term.node "add"
+            (List.foldr Symbolic.insertByRepr []
+              (List.filter (fun t => !("add" == "add" && t == Symbolic.empty || "add" == "mul" && t == Symbolic.one))
+                [Symbolic.Term.atom "x",
+                  match
+                    match
+                      Bool.rec true false
+                        (Symbolic.instBEqTerm.beq (Symbolic.Term.atom "One") (Symbolic.Term.atom "One")) with
+                    | true =>
+                      Symbolic.Term.atom "One" ::
+                        List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "y"]
+                    | false =>
+                      List.filter
+                        (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                        [Symbolic.Term.atom "y"] with
+                  | [] =>
+                    if true = true then if ("mul" == "add") = true then Symbolic.empty else Symbolic.one
+                    else Symbolic.Term.node "mul" []
+                  | [t] => t
+                  | x =>
+                    Symbolic.Term.node "mul"
+                      (List.foldr Symbolic.insertByRepr []
+                        (List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "One", Symbolic.Term.atom "y"]))])))
+        (Symbolic.Term.node "add" [Symbolic.Term.atom "x", Symbolic.Term.atom "y"]))
+      (Symbolic.instBEqTerm.beq
+        (match
+          match
+            Bool.rec true false
+              (Bool.rec false true
+                (Symbolic.instBEqTerm.beq
+                  (match
+                    match
+                      Bool.rec true false
+                        (Symbolic.instBEqTerm.beq (Symbolic.Term.atom "y") (Symbolic.Term.atom "One")) with
+                    | true =>
+                      Symbolic.Term.atom "y" ::
+                        List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "One"]
+                    | false =>
+                      List.filter
+                        (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                        [Symbolic.Term.atom "One"] with
+                  | [] =>
+                    if true = true then if ("mul" == "add") = true then Symbolic.empty else Symbolic.one
+                    else Symbolic.Term.node "mul" []
+                  | [t] => t
+                  | x =>
+                    Symbolic.Term.node "mul"
+                      (List.foldr Symbolic.insertByRepr []
+                        (List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "y", Symbolic.Term.atom "One"])))
+                  (Symbolic.Term.atom "EmptyOne"))) with
+          | true =>
+            (match
+                match
+                  Bool.rec true false
+                    (Symbolic.instBEqTerm.beq (Symbolic.Term.atom "y") (Symbolic.Term.atom "One")) with
+                | true =>
+                  Symbolic.Term.atom "y" ::
+                    List.filter
+                      (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                      [Symbolic.Term.atom "One"]
+                | false =>
+                  List.filter (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                    [Symbolic.Term.atom "One"] with
+              | [] =>
+                if true = true then if ("mul" == "add") = true then Symbolic.empty else Symbolic.one
+                else Symbolic.Term.node "mul" []
+              | [t] => t
+              | x =>
+                Symbolic.Term.node "mul"
+                  (List.foldr Symbolic.insertByRepr []
+                    (List.filter
+                      (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                      [Symbolic.Term.atom "y", Symbolic.Term.atom "One"]))) ::
+              List.filter (fun t => !("add" == "add" && t == Symbolic.empty || "add" == "mul" && t == Symbolic.one))
+                [Symbolic.Term.atom "EmptyOne", Symbolic.Term.atom "x"]
+          | false =>
+            List.filter (fun t => !("add" == "add" && t == Symbolic.empty || "add" == "mul" && t == Symbolic.one))
+              [Symbolic.Term.atom "EmptyOne", Symbolic.Term.atom "x"] with
+        | [] =>
+          if true = true then if ("add" == "add") = true then Symbolic.empty else Symbolic.one
+          else Symbolic.Term.node "add" []
+        | [t] => t
+        | x =>
+          Symbolic.Term.node "add"
+            (List.foldr Symbolic.insertByRepr []
+              (List.filter (fun t => !("add" == "add" && t == Symbolic.empty || "add" == "mul" && t == Symbolic.one))
+                [match
+                    match
+                      Bool.rec true false
+                        (Symbolic.instBEqTerm.beq (Symbolic.Term.atom "y") (Symbolic.Term.atom "One")) with
+                    | true =>
+                      Symbolic.Term.atom "y" ::
+                        List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "One"]
+                    | false =>
+                      List.filter
+                        (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                        [Symbolic.Term.atom "One"] with
+                  | [] =>
+                    if true = true then if ("mul" == "add") = true then Symbolic.empty else Symbolic.one
+                    else Symbolic.Term.node "mul" []
+                  | [t] => t
+                  | x =>
+                    Symbolic.Term.node "mul"
+                      (List.foldr Symbolic.insertByRepr []
+                        (List.filter
+                          (fun t => !("mul" == "add" && t == Symbolic.empty || "mul" == "mul" && t == Symbolic.one))
+                          [Symbolic.Term.atom "y", Symbolic.Term.atom "One"])),
+                  Symbolic.Term.atom "EmptyOne", Symbolic.Term.atom "x"])))
+        (Symbolic.Term.node "add" [Symbolic.Term.atom "x", Symbolic.Term.atom "y"])) =
+    true

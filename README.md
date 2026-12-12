@@ -1,14 +1,14 @@
-## 2,250 / 2,781 V3 positions translated into Lean
+## 2,500 / 2,781 V3 positions translated into Lean
 
-**Edition 0.10** · [Cumulative manuscript](ZENODO_PAPER_DRAFT.txt) · [Translation ledger](milestone2250/review/translation-state.json) · [Review guide](milestone2250/review/Guide.md)
+**Edition 0.11** · [Cumulative manuscript](ZENODO_PAPER_DRAFT.txt) · [Translation ledger](milestone2500/review/translation-state.json) · [Review guide](milestone2500/review/Guide.md)
 
-The scientific register contains 1,487 entries. A further 763 translations have compiled through primitive recursion and least-witness minimization. The review package links their Lean statements, receipts and source evidence. The historical index distinguishes inherited dependencies from direct V1 and V2 correspondence.
+The scientific register contains 1,487 entries. A further 1,013 translations have compiled through irreversible simulation. The review package links their Lean statements, receipts and source evidence. The historical index distinguishes inherited dependencies from direct V1 and V2 correspondence.
 
 [Restored V1 and V2 derivations](historical-fidelity/Restored.html) · [Lean modules](SFT/Historical.lean) · [Reproduction checks](historical-fidelity/build-restored.sh)
 
 The historical collection preserves Maria Smith’s original claims alongside the restored mathematics, programs and counterexamples. Its reading routes overlap and do not change the V3 entry count.
 
-**Application handoff:** Chess, discovery and protein translations are complete. Go preserves the validated archived V3 implementation with a [documented historical-source exception](applications/fold_go/RECREATION_STATUS.txt). Scientific translation is paused before entry 2,251.
+**Application handoff:** Chess, discovery and protein translations are complete. Go preserves the validated archived V3 implementation with a [documented historical-source exception](applications/fold_go/RECREATION_STATUS.txt). Scientific translation is paused before entry 2,501.
 
 **Author contact:** [Maria.smith.sftoe@gmail.com](mailto:Maria.smith.sftoe@gmail.com) · **Join the SFT Discord community:** [discord.gg/QCNkzq6kZC](https://discord.gg/QCNkzq6kZC)
 
@@ -18,7 +18,7 @@ The historical collection preserves Maria Smith’s original claims alongside th
 The reading guide links the published papers, worked examples and public review requests. Choose a paper’s recorded source and evidence edition when checking its results.
 
 <p align="center">
-  <img src="docs/assets/sft-banner.svg" alt="SFT - Chemistry, Earth, cosmic records and collective systems. 1,487 registered entries. The translation reaches position 2,250." width="100%" />
+  <img src="docs/assets/sft-banner.svg" alt="SFT - Chemistry, Earth, cosmic records and collective systems. 1,487 registered entries. The translation reaches position 2,500." width="100%" />
 </p>
 
 <p align="center">
@@ -36,11 +36,11 @@ The reading guide links the published papers, worked examples and public review 
   <img alt="Full formalisation in progress" src="https://img.shields.io/badge/Full_formalisation-In_progress-b89143?style=flat-square&amp;labelColor=0b1825" />
 </p>
 
-## Edition 0.10
+## Edition 0.11
 
-[Zenodo record](https://doi.org/10.5281/zenodo.25115111) · [Full PDF](publication/editions/0.10/SFT_PAPER.pdf) · [Contents](publication/CONTENTS.txt) · [Release index](publication/RELEASE_INDEX.json)
+[Zenodo record](https://doi.org/10.5281/zenodo.25116555) · [Full PDF](publication/editions/0.11/SFT_PAPER.pdf) · [Contents](publication/CONTENTS.txt) · [Release index](publication/RELEASE_INDEX.json)
 
-Sections 2262–2511 cover positions 2,001–2,250. The next translation is SFT-COMP-FORMX-LAMBDA-CAPTURE-NORMAL-015. [Review archive](https://zenodo.org/records/25115111/files/SFT-2250-translation-review.zip) · [2,000 edition](https://doi.org/10.5281/zenodo.25108214) · [Corrected 1,750 edition](https://doi.org/10.5281/zenodo.25092277) · [1,500 edition](https://doi.org/10.5281/zenodo.25056363)
+Sections 2512–2761 cover positions 2,251–2,500. The next translation is SFT-QUANTUM-REVX-OBSERVATION-SIMULATION-013. [Review archive](https://zenodo.org/records/25116555/files/SFT-2500-translation-review.zip) · [2,250 edition](https://doi.org/10.5281/zenodo.25115111) · [2,000 edition](https://doi.org/10.5281/zenodo.25108214) · [Corrected 1,750 edition](https://doi.org/10.5281/zenodo.25092277) · [1,500 edition](https://doi.org/10.5281/zenodo.25056363)
 
 [Previous edition 0.6](https://doi.org/10.5281/zenodo.24640113) · Previously published: [1,000-entry edition 0.5](https://doi.org/10.5281/zenodo.24560920), with its [full PDF](https://zenodo.org/records/24560920/files/SFT_PAPER.pdf), and [750-entry edition 0.4](https://doi.org/10.5281/zenodo.24320778).
 

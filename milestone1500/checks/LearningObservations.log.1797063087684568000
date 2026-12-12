@@ -1,0 +1,40 @@
+/Volumes/One Touch/SFT v4 Full model LEAN/SFT/MathematicsTranslation/LearningObservations.lean:18:15: error: Tactic `decide` failed to reduce
+  @decide
+    (plan [(2, 1, "b", ["a", "b"]), (3, 3, "c", ["a", "c"])] =
+      some (Sum.inr [(3, 3, "c", ["a", "c"]), (2, 2, "c", ["a", "b", "c"])]))
+    ((plan [(2, 1, "b", ["a", "b"]), (3, 3, "c", ["a", "c"])]).instDecidableEq
+      (some (Sum.inr [(3, 3, "c", ["a", "c"]), (2, 2, "c", ["a", "b", "c"])])))
+to `true` or `false`.
+
+Reduction got stuck at
+  match plan [(2, 1, "b", ["a", "b"]), (3, 3, "c", ["a", "c"])] with
+  | none =>
+    match some (Sum.inr [(3, 3, "c", ["a", "c"]), (2, 2, "c", ["a", "b", "c"])]) with
+    | none => isTrue ⋯
+    | some val => isFalse ⋯
+  | some a =>
+    match some (Sum.inr [(3, 3, "c", ["a", "c"]), (2, 2, "c", ["a", "b", "c"])]) with
+    | none => isFalse ⋯
+    | some b =>
+      match (fun a b => instDecidableEqSum a b) a b with
+      | { decide := true, reflects_decide := h } => isTrue ⋯
+      | { decide := false, reflects_decide := n } => isFalse ⋯
+/Volumes/One Touch/SFT v4 Full model LEAN/SFT/MathematicsTranslation/LearningObservations.lean:18:151: error: Tactic `decide` failed to reduce
+  @decide (plan [(3, 3, "c", ["a", "c"]), (2, 2, "c", ["a", "b", "c"])] = some (Sum.inl (2, ["a", "b", "c"])))
+    ((plan [(3, 3, "c", ["a", "c"]), (2, 2, "c", ["a", "b", "c"])]).instDecidableEq
+      (some (Sum.inl (2, ["a", "b", "c"]))))
+to `true` or `false`.
+
+Reduction got stuck at
+  match plan [(3, 3, "c", ["a", "c"]), (2, 2, "c", ["a", "b", "c"])] with
+  | none =>
+    match some (Sum.inl (2, ["a", "b", "c"])) with
+    | none => isTrue ⋯
+    | some val => isFalse ⋯
+  | some a =>
+    match some (Sum.inl (2, ["a", "b", "c"])) with
+    | none => isFalse ⋯
+    | some b =>
+      match (fun a b => instDecidableEqSum a b) a b with
+      | { decide := true, reflects_decide := h } => isTrue ⋯
+      | { decide := false, reflects_decide := n } => isFalse ⋯

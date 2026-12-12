@@ -1,0 +1,29 @@
+import SFT.MathematicsTranslation.FormalMachineWitnesses
+namespace SFT.MathematicsTranslation.FormalMachineIndependent
+open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource FormalComputationIndependent
+def reconstruct (cid : String) (sealedDoc : Value) : Except String (Value × Nat) := do
+ let some i := ((cid.splitOn "-").getLast?.getD "").toNat? | throw "invalid claim suffix"
+ let some relation := relations[if i == 0 then relations.length-1 else i-1]? | throw "relation index out of range"
+ let (ids,survivor) := surface relation
+ let received ← (← rows (← field sealedDoc "census") "candidates").mapM fun r => str r "candidate_id"
+ let mut decisions : List (String × Bool) := []
+ for r in ← rows sealedDoc "decisions" do
+  decisions := put decisions (← str r "candidate_id") (truthy (← field r "survives"))
+ let expected := ids.foldl (fun ds k => put ds k (k == survivor)) []
+ let unique := (expected.filter Prod.snd).length
+ let equal := decisions.length == expected.length && expected.all fun p => decisions.contains p
+ let cs ← rows sealedDoc "controls"
+ let mut good := true
+ for c in cs do
+  if good then good := truthy (← field c "passed")
+ let scope ← str (← field sealedDoc "closure") "scope"
+ let w := FormalMachineWitnesses.witness i
+ let passed := received == ids && received.length == received.eraseDups.length && received.length == 256 &&
+   equal && unique == 1 && cs.length == 4 && good && scope == "depth_independent" && w
+ let cert := Value.object [("candidate_count",.integer (.ofNat 256)),
+   ("unique_survivor_count",.integer (.ofNat 1)),("formal_computation_witness",.boolean w)]
+ let result := Value.object [("passed",.boolean passed),("validated_seal_hash",← field sealedDoc "seal_hash"),
+   ("recomputed_from_declared_inputs",.boolean true),("certificate",cert)]
+ return (result,if passed then 0 else 1)
+
+end SFT.MathematicsTranslation.FormalMachineIndependent

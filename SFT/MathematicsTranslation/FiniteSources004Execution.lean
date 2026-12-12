@@ -1,0 +1,50 @@
+import SFT.MathematicsTranslation.FiniteSources004
+import SFT.MathematicsTranslation.Binding2016
+import SFT.MathematicsTranslation.FiniteSourcesExecution
+import SFT.MathematicsTranslation.ProductLaws
+
+namespace SFT.MathematicsTranslation.FiniteSources004Execution
+open FiniteSources.Entry004
+
+def binding := binding2016
+def specification := spec
+
+set_option maxRecDepth 12000
+set_option maxHeartbeats 4000000
+
+theorem independentObservation : FiniteSourcesIndependent.witness 4 = true := by decide +kernel
+
+theorem exactObservation : observed = true := by decide +kernel
+
+def joinedCheck : Bool :=
+  match InformationKernel.candidateRecords spec, survivorId spec with
+  | .ok rs, .ok id => artifactPass rs id
+  | _, _ => false
+
+theorem distinctNamesAndOneSurvivor : joinedCheck = true := by decide +kernel
+
+theorem declaredSize : coordinateCount spec.dimensions = 256 := by decide +kernel
+
+theorem generatedSize : (product spec.dimensions).length = 256 :=
+  (product_cardinality _).trans declaredSize
+
+theorem fullDomain (cs : Coordinates) :
+    cs ∈ product spec.dimensions ↔ Generated spec.dimensions cs :=
+  product_exact _ _
+
+theorem oneAdmitted : ∃ cs, Admitted spec.dimensions cs ∧ ∀ ys, Admitted spec.dimensions ys → ys = cs := by
+  let cs : Coordinates := [("support","complete-canonical-support"), ("position","retained-position-or-node-label"), ("relation","complete-held-spatial-adjacency"), ("path","complete-transition-and-path-custody"), ("enumeration","complete-declared-source-product"), ("provenance","root-bound-forward-forcing"), ("observation","post-registry-exact-observation"), ("extension","finite-successor-or-explicit-boundary")]
+  have h : Admitted spec.dimensions cs := by
+    dsimp only [cs, spec, FiniteSources.dimensions]
+    refine Admitted.step (c := ⟨"complete-canonical-support",true,"Every generated source form occurs once."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"retained-position-or-node-label",true,"Every occurrence retains its exact position or node."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"complete-held-spatial-adjacency",true,"The relation follows from complete generated support."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"complete-transition-and-path-custody",true,"Every transition, adjacency and path alternative is retained."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"complete-declared-source-product",true,"Every declared support coordinate is generated once."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"root-bound-forward-forcing",true,"The derivation reaches the premise-free root."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"post-registry-exact-observation",true,"Observation opens only after registry freeze."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"finite-successor-or-explicit-boundary",true,"Extension and its exact boundary are registered."⟩) rfl ?_
+    exact Admitted.empty
+  exact ⟨cs,h,fun _ ht => admitted_unique ht h⟩
+
+end SFT.MathematicsTranslation.FiniteSources004Execution

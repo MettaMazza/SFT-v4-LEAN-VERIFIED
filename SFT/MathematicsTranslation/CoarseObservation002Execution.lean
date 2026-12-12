@@ -1,0 +1,50 @@
+import SFT.MathematicsTranslation.FiniteProductCensus
+import SFT.MathematicsTranslation.CoarseObservation002
+import SFT.MathematicsTranslation.Binding2134
+import SFT.MathematicsTranslation.CoarseObservationExecution
+import SFT.MathematicsTranslation.ProductLaws
+
+namespace SFT.MathematicsTranslation.CoarseObservation002Execution
+open CoarseObservation.Entry002
+
+def binding := binding2134
+def specification := spec
+
+set_option maxRecDepth 12000
+set_option maxHeartbeats 4000000
+
+theorem independentObservation : CoarseObservationIndependent.witness 2 = true := by decide +kernel
+
+theorem exactObservation : observed = true := by decide +kernel
+
+def joinedCheck : Bool :=
+  FiniteProductCensus.join (InformationKernel.candidateRecords spec) (survivorId spec)
+
+theorem distinctNamesAndOneSurvivor : joinedCheck = true :=
+  FiniteProductCensus.info spec (by first | decide +kernel | cbv) (by decide +kernel) (by decide +kernel)
+
+theorem declaredSize : coordinateCount spec.dimensions = 256 := by decide +kernel
+
+theorem generatedSize : (product spec.dimensions).length = 256 :=
+  (product_cardinality _).trans declaredSize
+
+theorem fullDomain (cs : Coordinates) :
+    cs ∈ product spec.dimensions ↔ Generated spec.dimensions cs :=
+  product_exact _ _
+
+theorem oneAdmitted : ∃ cs, Admitted spec.dimensions cs ∧ ∀ ys, Admitted spec.dimensions ys → ys = cs := by
+  let cs : Coordinates := [("source","complete-canonical-source-support"), ("map","least-sufficient-partition"), ("target","registered-observation-distinction"), ("loss","complete-closed-distinction-ledger"), ("enumeration","complete-declared-partition-product"), ("provenance","root-bound-forward-forcing"), ("observation","post-registry-exact-observation"), ("extension","finite-successor-or-explicit-boundary")]
+  have h : Admitted spec.dimensions cs := by
+    dsimp only [cs, spec, CoarseObservation.dimensions]
+    refine Admitted.step (c := ⟨"complete-canonical-source-support",true,"Every source form is retained."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"least-sufficient-partition",true,"The complete generated map supplies the law."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"registered-observation-distinction",true,"Every required distinction is frozen."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"complete-closed-distinction-ledger",true,"Every closed pair remains explicit."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"complete-declared-partition-product",true,"Every declared partition is generated once."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"root-bound-forward-forcing",true,"The derivation reaches the premise-free root."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"post-registry-exact-observation",true,"Observation opens only after registry freeze."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"finite-successor-or-explicit-boundary",true,"Extension and its limit are explicit."⟩) rfl ?_
+    exact Admitted.empty
+  exact ⟨cs,h,fun _ ht => admitted_unique ht h⟩
+
+end SFT.MathematicsTranslation.CoarseObservation002Execution

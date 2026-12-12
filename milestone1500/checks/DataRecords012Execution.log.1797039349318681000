@@ -1,0 +1,9 @@
+/Volumes/One Touch/SFT v4 Full model LEAN/SFT/MathematicsTranslation/DataRecords012Execution.lean:15:80: error: Tactic `decide` failed to reduce
+  @decide (DataRecordsIndependent.witness 12 = true) (instDecidableEqBool (DataRecordsIndependent.witness 12) true)
+to `true` or `false`.
+
+Reduction got stuck at
+  match Lean.Json.parse (Host.Canonical.render DataRecordsReconstruction.simplePackage) with
+  | Except.error a => false
+  | Except.ok j =>
+    DataRecordsReconstruction.digest DataRecordsReconstruction.simplePackage == Host.SHA256.digest j.compress.toUTF8

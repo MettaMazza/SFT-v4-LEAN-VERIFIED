@@ -1,0 +1,116 @@
+{
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-ENG-TOLERANCE-001",
+    "expected_observation_label": "engineering:target-allowed-region-measurement-carrier__measurement-to-acceptance-region-relation__nominal-bounds-unit-uncertainty-rationale-and-version-held__tolerance-purpose-bounded",
+    "experiment_id": "SFT-EXP-ENG-TOLERANCE-001-E1",
+    "falsification_condition": "Reject if tolerance is widened after measurement or used as a fitted physical constant.",
+    "frozen_relation": "target-allowed-region-measurement-carrier__tolerance-purpose-bounded__measurement-to-acceptance-region-relation__nominal-bounds-unit-uncertainty-rationale-and-version-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "physical-observation",
+            "engineering:target-allowed-region-measurement-carrier__measurement-to-acceptance-region-relation__nominal-bounds-unit-uncertainty-rationale-and-version-held__tolerance-purpose-bounded"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-ENG-TOLERANCE-001-E1-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "source_snapshot_hash": "sha256:7d533443aed714ff6d3079537d75b5173cfd1cf2902e2ab98154a73c48bfa507",
+    "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-TOLERANCE-001.json",
+    "target_ids": [
+      "sft-eng-tolerance-001-external-engineering-record"
+    ],
+    "target_inaccessible_before_seal": true,
+    "target_locators": [
+      [
+        "sft-eng-tolerance-001-external-engineering-record",
+        "NIST-TRACEABILITY-001",
+        "https://www.nist.gov/metrology/metrological-traceability"
+      ]
+    ]
+  },
+  "validation": {
+    "all_rows_preserved": true,
+    "data_source_ids": [
+      "NIST-TRACEABILITY-001"
+    ],
+    "evaluator_verified_seal": true,
+    "experiment_registration_hash": "sha256:bc2d08e1ff8ca1e17a8a8ca2f813dc432dcf9db0d85ca9635318669d59cd5c02",
+    "falsification_condition": "Reject if tolerance is widened after measurement or used as a fitted physical constant.",
+    "isolation_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "attempted_forbidden_operations": [],
+      "certificate_hash": "sha256:b39a75fab0ff64743748f974547e24c3002724a73d828f7bc7321e8d2c009697",
+      "comparison_code_present": false,
+      "comparison_implementation_identity_hash": "sha256:85a265519573910ebcba7cbce63dd74a2d463088d27e5325d4e6cf4ebc076310",
+      "completed": true,
+      "denied_capabilities": [
+        "clock",
+        "dynamic_import",
+        "environment",
+        "filesystem_read",
+        "filesystem_write",
+        "foreign_function",
+        "network",
+        "subprocess"
+      ],
+      "executor_id": "SFT-EXP-ENG-TOLERANCE-001-E1-prediction-executor",
+      "host_platform": "Darwin",
+      "input_manifest_hash": "sha256:a7c2ca572dd3456a5fd5555fb90cc878a2ef77ba2411a909e695b6273df859f5",
+      "interpreter_hash": "sha256:74c830c25a558c7ae0698b0106438efc723b4f04edd75c0be8205031503f3686",
+      "output_hash": "sha256:c4f6bbf230ef56a98b656d88d921df162a75e6ed0023dbf53fe56c59bbc11dd2",
+      "prediction_seal_hash": "sha256:f285a94d9f33858ef6a9efbd7e8f096bff21ded3e22db262d3b14c119e8e63d7",
+      "program_hash": "sha256:c199afaa57ebdc0707f80643aff7f35e6eec073e3b39edcb4726cff9abdb0887",
+      "python_implementation": "CPython",
+      "registered_target_identity_hash": "sha256:4cf024070259cff4059d98bf37fd7e88138cf0f0f749409236d2f753adc6a157",
+      "target_material_present": false,
+      "trace_hash": "sha256:8d58bc155ed46feefda25ea588dd775228a3b4185ef04e4b8e23830b78e582a6"
+    },
+    "measurement_receipt_hash": "sha256:619a532f04ba265500e1e60f35f16f368922571ea84fdcce404a14a93f873c74",
+    "measurements": [
+      "sft-eng-tolerance-001-external-engineering-record: predicted engineering:target-allowed-region-measurement-carrier__measurement-to-acceptance-region-relation__nominal-bounds-unit-uncertainty-rationale-and-version-held__tolerance-purpose-bounded; observed engineering:target-allowed-region-measurement-carrier__measurement-to-acceptance-region-relation__nominal-bounds-unit-uncertainty-rationale-and-version-held__tolerance-purpose-bounded; exact match True",
+      "deliberately tampered unfavorable control rejected"
+    ],
+    "passed": true,
+    "target_custody_certificate": {
+      "adapter_id": "sft-portable-capability-custody/1",
+      "certificate_hash": "sha256:8f2c4d94e96f9102364bfe9368f5ddc388627cc1324a8d0f5630b920e3d130d9",
+      "custodian_id": "SFT-EXP-ENG-TOLERANCE-001-E1-external-target-custodian",
+      "experiment_registration_hash": "sha256:bc2d08e1ff8ca1e17a8a8ca2f813dc432dcf9db0d85ca9635318669d59cd5c02",
+      "prediction_seal_hash": "sha256:f285a94d9f33858ef6a9efbd7e8f096bff21ded3e22db262d3b14c119e8e63d7",
+      "registered_target_identity_hash": "sha256:4cf024070259cff4059d98bf37fd7e88138cf0f0f749409236d2f753adc6a157",
+      "released_after_prediction_seal": true,
+      "target_absent_until_prediction_seal": true,
+      "target_release_manifest_hash": "sha256:3c7db9eb2a12232c98aa4291032676854100c52a79a5a5403c4120cd92469fed"
+    },
+    "target_opened_after_seal": true,
+    "validated_seal_hash": "native-engineeringtolerance1860"
+  }
+}

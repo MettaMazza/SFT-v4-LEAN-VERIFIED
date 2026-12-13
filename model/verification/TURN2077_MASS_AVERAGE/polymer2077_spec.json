@@ -1,0 +1,251 @@
+{
+  "claim_id": "SFT-CHEM-MASS-WEIGHTED-MOLECULAR-SIZE-003",
+  "title": "Fold mass-weighted molecular-size law",
+  "statement": "For a complete finite polymer population, the mass-weighted molecular size is the exact second size moment divided by the exact first size moment, with every multiplicity retained.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-MATH-GRAPH-NETWORK-001",
+    "SFT-CHEM-MOL-MOLECULE-001",
+    "SFT-CHEM-BOND-CHEMICAL-BOND-001",
+    "SFT-CHEM-POLYMER-CHAIN-001",
+    "SFT-CHEM-POLYMER-DISTRIBUTION-001",
+    "SFT-CHEM-NUMBER-AVERAGE-MOLECULAR-SIZE-002"
+  ],
+  "generation_rule": "Generate the literal product of the eight frozen POLY-003 decisions.",
+  "grammar_boundary": "The eight POLY-003 dimensions exhaust the registered carrier, operation, boundary and certificate distinctions.",
+  "dimensions": [
+    {
+      "key": "population",
+      "choices": [
+        {
+          "name": "selected-heavy-chains",
+          "admitted": false,
+          "reason": "selected-heavy-chains closes a distinction required by population."
+        },
+        {
+          "name": "complete-resolved-chain-population",
+          "admitted": true,
+          "reason": "complete-resolved-chain-population retains the complete population distinction."
+        }
+      ]
+    },
+    {
+      "key": "sizes",
+      "choices": [
+        {
+          "name": "nominal-class-labels",
+          "admitted": false,
+          "reason": "nominal-class-labels closes a distinction required by sizes."
+        },
+        {
+          "name": "exact-positive-chain-sizes",
+          "admitted": true,
+          "reason": "exact-positive-chain-sizes retains the complete sizes distinction."
+        }
+      ]
+    },
+    {
+      "key": "multiplicity",
+      "choices": [
+        {
+          "name": "frequency-erased",
+          "admitted": false,
+          "reason": "frequency-erased closes a distinction required by multiplicity."
+        },
+        {
+          "name": "positive-multiplicity-per-size",
+          "admitted": true,
+          "reason": "positive-multiplicity-per-size retains the complete multiplicity distinction."
+        }
+      ]
+    },
+    {
+      "key": "weight",
+      "choices": [
+        {
+          "name": "free-statistical-weight",
+          "admitted": false,
+          "reason": "free-statistical-weight closes a distinction required by weight."
+        },
+        {
+          "name": "one-held-mass-copy-per-carrier-mass",
+          "admitted": true,
+          "reason": "one-held-mass-copy-per-carrier-mass retains the complete weight distinction."
+        }
+      ]
+    },
+    {
+      "key": "numerator",
+      "choices": [
+        {
+          "name": "first-moment-only",
+          "admitted": false,
+          "reason": "first-moment-only closes a distinction required by numerator."
+        },
+        {
+          "name": "complete-second-size-moment",
+          "admitted": true,
+          "reason": "complete-second-size-moment retains the complete numerator distinction."
+        }
+      ]
+    },
+    {
+      "key": "denominator",
+      "choices": [
+        {
+          "name": "chain-count-denominator",
+          "admitted": false,
+          "reason": "chain-count-denominator closes a distinction required by denominator."
+        },
+        {
+          "name": "complete-first-size-moment",
+          "admitted": true,
+          "reason": "complete-first-size-moment retains the complete denominator distinction."
+        }
+      ]
+    },
+    {
+      "key": "arithmetic",
+      "choices": [
+        {
+          "name": "floating-moment-ratio",
+          "admitted": false,
+          "reason": "floating-moment-ratio closes a distinction required by arithmetic."
+        },
+        {
+          "name": "exact-positive-rational-moment-ratio",
+          "admitted": true,
+          "reason": "exact-positive-rational-moment-ratio retains the complete arithmetic distinction."
+        }
+      ]
+    },
+    {
+      "key": "certificate",
+      "choices": [
+        {
+          "name": "weighted-mean-only-output",
+          "admitted": false,
+          "reason": "weighted-mean-only-output closes a distinction required by certificate."
+        },
+        {
+          "name": "all-rows-moments-ratio-and-boundary-trace",
+          "admitted": true,
+          "reason": "all-rows-moments-ratio-and-boundary-trace retains the complete certificate distinction."
+        }
+      ]
+    }
+  ],
+  "exact_result": "complete-resolved-chain-population__exact-positive-chain-sizes__positive-multiplicity-per-size__one-held-mass-copy-per-carrier-mass__complete-second-size-moment__complete-first-size-moment__exact-positive-rational-moment-ratio__all-rows-moments-ratio-and-boundary-trace",
+  "induction_base": "One complete finite POLY-003 carrier supplies the first registered witness.",
+  "induction_step": "Every successor retains all earlier carriers, distinctions, paths, resources and ownership boundaries before appending one lawful transition.",
+  "exclusions": [
+    "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no measured polymer value equation distribution trend or favorable row selects the survivor",
+    "no first extraction failure source defect adverse row or unresolved record retires an obligation"
+  ],
+  "operational_witnesses": [
+    [
+      "population",
+      "complete-resolved-chain-population",
+      true
+    ],
+    [
+      "sizes",
+      "exact-positive-chain-sizes",
+      true
+    ],
+    [
+      "multiplicity",
+      "positive-multiplicity-per-size",
+      true
+    ],
+    [
+      "weight",
+      "one-held-mass-copy-per-carrier-mass",
+      true
+    ],
+    [
+      "numerator",
+      "complete-second-size-moment",
+      true
+    ],
+    [
+      "denominator",
+      "complete-first-size-moment",
+      true
+    ],
+    [
+      "arithmetic",
+      "exact-positive-rational-moment-ratio",
+      true
+    ],
+    [
+      "certificate",
+      "all-rows-moments-ratio-and-boundary-trace",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-POLY-003",
+  "expected_observation_label": "complete-poly-003-postseal-source-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-POLY-003-COMPLETE-POPULATION",
+      "source_id": "NIST-SRM-2888-POLYSTYRENE-CERTIFICATION",
+      "source_locator": "population",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-003-FIRST-MOMENT",
+      "source_id": "NIST-SRM-2886-POLYETHYLENE-CERTIFICATION",
+      "source_locator": "moment",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-003-SECOND-MOMENT",
+      "source_id": "NIST-SRM-2888-POLYSTYRENE-CERTIFICATION",
+      "source_locator": "moment",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-003-MASS-WEIGHTING",
+      "source_id": "NIST-SRM-2886-POLYETHYLENE-CERTIFICATION",
+      "source_locator": "weighting",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-003-MASS-AVERAGE",
+      "source_id": "NIST-SRM-2888-POLYSTYRENE-CERTIFICATION",
+      "source_locator": "average",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-003-EXACT-RATIO",
+      "source_id": "NIST-SRM-2886-POLYETHYLENE-CERTIFICATION",
+      "source_locator": "ratio",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-003-METHOD-BOUNDARY",
+      "source_id": "NIST-SRM-2888-POLYSTYRENE-CERTIFICATION",
+      "source_locator": "boundary",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    },
+    {
+      "target_id": "SFT-CHEM-POLY-003-CROSS-METHOD-RECORD",
+      "source_id": "NIST-SRM-2886-POLYETHYLENE-CERTIFICATION",
+      "source_locator": "record",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+      "snapshot_hash": "sha256:45339f7906d657fa4369e84f51c5ada77932f6b3e60c3f59857113084034c81c"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/poly-001-013-whole-subfield-v1/complete-postseal-analysis-v2.json",
+  "falsification_condition": "POLY-003 halts if its survivor is nonunique; a registered target, source byte, measured value, unit, uncertainty, adverse, absent, unavailable, inconsistent or unresolved row is omitted; a source outcome selects the native law; or the reconstruction retry is erased."
+}

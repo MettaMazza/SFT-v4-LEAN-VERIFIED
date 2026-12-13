@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-RESOURCE-001-E1",
+  "claim_id": "SFT-ENG-RESOURCE-001",
+  "frozen_relation": "system-operation-resource-carrier__resource-accounting-bounded__operation-to-consumption-relation__resource-stock-flow-units-time-loss-and-source-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-RESOURCE-001.json",
+  "source_snapshot_hash": "sha256:28cd5752086c49b30fd20a7785b0a44e274196e245a56e5ab24f5868df9654ec",
+  "target_ids": [
+    "sft-eng-resource-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-resource-001-external-engineering-record",
+      "EPA-LIFECYCLE-001",
+      "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P10071L2.TXT"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-RESOURCE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:system-operation-resource-carrier__operation-to-consumption-relation__resource-stock-flow-units-time-loss-and-source-held__resource-accounting-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:system-operation-resource-carrier__operation-to-consumption-relation__resource-stock-flow-units-time-loss-and-source-held__resource-accounting-bounded",
+  "falsification_condition": "Reject if an uncounted external supply or hidden computational service is omitted.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

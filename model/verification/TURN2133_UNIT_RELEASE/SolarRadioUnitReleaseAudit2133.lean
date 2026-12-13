@@ -1,0 +1,22 @@
+import SFT.AstronomyCosmology.SolarRadioUnitRelease
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.size
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.share
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.product
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.productCheck
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.fractionValue
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.whole
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.rowValue
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.depths
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.exponent
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.record
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.release
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.positiveSize
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.binarySuccessor
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.inverseCounts
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.unitProductAtEveryDepth
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.productCheckPassed
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.everyGeneratedProductOne
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.completeDepthCount
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.tenOriginalDepths
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.exponentOne
+#print axioms SFT.AstronomyCosmology.SolarRadioUnitRelease.nonpositiveRejected

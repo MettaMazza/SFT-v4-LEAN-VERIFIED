@@ -1,0 +1,823 @@
+{
+  "commit": "76f1b34e9e9682989adcbb088797b4ae4ce4fcf1",
+  "entries": {
+    "SFT-PHYS-VACUUM-FOLD-RECURRENCE-WORK-CYCLE-096": {
+      "manifest_files": 19,
+      "direct_dependencies": [
+        "SFT-PHYS-VACUUM-HALF-ONE-FLOOR-003",
+        "SFT-PHYS-VACUUM-ODD-RECURRENCE-003",
+        "SFT-PHYS-VACUUM-ASYMMETRIC-BEAT-EXTRACTION-003",
+        "SFT-PHYS-VACUUM-LOCAL-RESONANT-DRIVE-083",
+        "SFT-PHYS-MECH-WORK-ENERGY-001",
+        "SFT-PHYS-MECH-CONSERVATION-001",
+        "SFT-MATH-EXACT-ARITHMETIC-001"
+      ],
+      "pending_registration_dependencies": [],
+      "checked_seal": "sha256:70de426697013f36ded0c720d128f38d56a495afdfcea0beb2f9644e54fff44d"
+    },
+    "SFT-PHYS-VACUUM-RECURRENCE-CYCLE-BOUNDARY-097": {
+      "manifest_files": 19,
+      "direct_dependencies": [
+        "SFT-PHYS-VACUUM-FOLD-RECURRENCE-WORK-CYCLE-096",
+        "SFT-PHYS-VACUUM-COMPLETE-CYCLE-LEDGER-003",
+        "SFT-PHYS-VACUUM-INERTIA-COMPLETE-LEDGER-086",
+        "SFT-PHYS-THERMO-FIRST-LAW-001",
+        "SFT-PHYS-THERMO-LANDAUER-DEMON-TERMINAL-018",
+        "SFT-INFO-CONSERVATION-LOSS-001",
+        "SFT-PHYS-MECH-CONSERVATION-001"
+      ],
+      "pending_registration_dependencies": [
+        "SFT-PHYS-VACUUM-FOLD-RECURRENCE-WORK-CYCLE-096"
+      ],
+      "checked_seal": "sha256:afbf6005430a2ea3c4442e2cb84d58d902c18795ba1fdfd2850d5260991a3aa5"
+    },
+    "SFT-ENG-VACUUM-RECURRENCE-CYCLE-PROTOCOL-003": {
+      "manifest_files": 30,
+      "direct_dependencies": [
+        "SFT-ENG-VACUUM-BEAT-RESTORATION-PROTOCOL-002",
+        "SFT-ENG-REQUIREMENT-001",
+        "SFT-ENG-MEASUREMENT-001",
+        "SFT-ENG-CALIBRATION-001",
+        "SFT-ENG-ACCEPTANCE-TEST-001",
+        "SFT-ENG-SAFETY-001",
+        "SFT-ENG-TRACEABILITY-001",
+        "SFT-ENG-REPRODUCIBILITY-001",
+        "SFT-ENG-DEMONSTRATION-001",
+        "SFT-PHYS-VACUUM-FOLD-RECURRENCE-WORK-CYCLE-096",
+        "SFT-PHYS-VACUUM-RECURRENCE-CYCLE-BOUNDARY-097",
+        "SFT-PHYS-VALIDATION-VACUUM-INERTIA-DRIVE-FAMILY-087"
+      ],
+      "pending_registration_dependencies": [
+        "SFT-PHYS-VACUUM-FOLD-RECURRENCE-WORK-CYCLE-096",
+        "SFT-PHYS-VACUUM-RECURRENCE-CYCLE-BOUNDARY-097"
+      ],
+      "checked_seal": "sha256:252ebb8c027fef49ca5aae4a22ee687ed777441b11e5e33134ca2a2bd3fac494"
+    }
+  },
+  "registered_parents": {
+    "SFT-PHYS-VACUUM-HALF-ONE-FLOOR-003": {
+      "evidence": "verification/TURN_377_VACUUM_COMPLETION.json",
+      "sha256": "3e47804a2c6af389a53f8f073b4a563564149fde8e9e8584b8ea20070446fe4b",
+      "receipt": "receipts/engine/model_admitted/SFT-PHYS-VACUUM-HALF-ONE-FLOOR-003-288674203497f376.json",
+      "receipt_identity": "sha256:288674203497f376e9e6dbd0cb8aba169f1f2343b3b7717dbac789c886759548",
+      "registration_sha256": "5376a87219445aa97e1ef13feb658e25a5f4c064b4bd5c251e4c66ffca2a8e24",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-PHYS-VACUUM-HALF-ONE-FLOOR-003-288674203497f376.json",
+      "certificate_identity": "sha256:288674203497f376e9e6dbd0cb8aba169f1f2343b3b7717dbac789c886759548",
+      "omitted_certificate_fields": [],
+      "differing_fields": {},
+      "current_modules": {
+        "SFT/Physics/VacuumSpectrum.lean": "91eb6bfb3f0e7b5291e7737a9a2cbcccf2ac56633fafd4df207e759271995030",
+        "SFT/Physics/VacuumFloorGrammar.lean": "f7d20732898e0edbf823811e1b45e5594e39f1ba87315966d68ab34b29ad1003",
+        "SFT/Physics/VacuumFloorWitnesses.lean": "42d2a42e2b81d7ddbe17d398ab3187aa0fe955e1aba3c96f33709d9e3d4e1cfe",
+        "SFT/Physics/VacuumFloorControls.lean": "bcd7fc124b33f52b13897bb5607196967db3f98f48b4f74908b25b6e9f6af150",
+        "SFT/Physics/VacuumFloorEvidence.lean": "63f0f0985be6347ca5f995a688bbc16ab9e7c36db6d9e8a502c2674c61229eb6"
+      },
+      "matched_recorded_module_hashes": []
+    },
+    "SFT-PHYS-VACUUM-ODD-RECURRENCE-003": {
+      "evidence": "verification/TURN_435_VACUUM_ODD_COMPLETION.json",
+      "sha256": "36da6f05ae37c6cdb75b83d8b0f08d3062960479702aad99821cf16ead3aaa03",
+      "receipt": "receipts/engine/model_admitted/SFT-PHYS-VACUUM-ODD-RECURRENCE-003-dad4e023733464a8.json",
+      "receipt_identity": "sha256:dad4e023733464a86c1fcad9913bbe661064c10e67d270e47cc1430d3846a821",
+      "registration_sha256": "691feb02e1bba1bf31305b689989b49c76e19b7a4f46bde94cb691849d7509d7",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-PHYS-VACUUM-ODD-RECURRENCE-003-dad4e023733464a8.json",
+      "certificate_identity": "sha256:dad4e023733464a86c1fcad9913bbe661064c10e67d270e47cc1430d3846a821",
+      "omitted_certificate_fields": [],
+      "differing_fields": {},
+      "current_modules": {
+        "SFT/Physics/VacuumOddRecurrence.lean": "e6d859b1f0cf7cbff9bcb7df636f4964ecec266eb6c49caec245ed9a6562add4",
+        "SFT/Physics/VacuumOddOrbit.lean": "2cbcc160d4e584c768a2ac4fb21ae481b9c7ee71733f0e2f439f0a2cffff636f",
+        "SFT/Physics/VacuumOddTrace.lean": "8525e79e604406b2bedc9b636b2e9c10f232f325e41ec84a5c1055d7db63efec",
+        "SFT/Physics/VacuumOddLoop.lean": "fa33cffb8abb4dbf2239d046642cee73ef28fa10a3cb1eb3553656305e157124",
+        "SFT/Physics/VacuumOddGrammarBase.lean": "00af9a8819b6d45ce5d960d382ff392274e7a40dbd5639b064fb82dfd46108dc",
+        "SFT/Physics/VacuumOddCensus0.lean": "61ec726e7a199429f6d9c2921ca42b35ce5218747cd31205e46983f3e4c4d7fe",
+        "SFT/Physics/VacuumOddCensus1.lean": "7b06ab31819f6c06008288896f89752d0dea0b9267e3014557466e7ba7d7ad99",
+        "SFT/Physics/VacuumOddCensus2.lean": "cba8fa35f3b984f531d4d693bc2f3c290abc42cdafebb3b76f949be7d44bac13",
+        "SFT/Physics/VacuumOddCensus3.lean": "fe02eb69c45c311e0dfa77b1ef658804281c27da301a41aadbc1de767f6125e4",
+        "SFT/Physics/VacuumOddCensus4.lean": "0481ecb2b0656f7cabb04a80aec3c0621b67191b4d7b7edb4df47206a64038da",
+        "SFT/Physics/VacuumOddCensus5.lean": "511ce1e315f7c73d2f1fb8684326656af8855d0b26b01a23870d14f6dd7b9f24",
+        "SFT/Physics/VacuumOddCensus6.lean": "66902bb8d4506fc0f4b279ac2b6591e1e9184c51d03325fd1a7eeb041c47090c",
+        "SFT/Physics/VacuumOddCensus7.lean": "cb7831a2e5c0c533176cfd7787821187d87259468d53973acb7f446afb0bbd63",
+        "SFT/Physics/VacuumOddCensus8.lean": "162c8e60d4440c3f6ff2af71bf6f273d74b3f0402ad356efc0c1660abaca4aba",
+        "SFT/Physics/VacuumOddCensus9.lean": "09e02fb5914928e41e89f7ea4c33eab800ece37e9720a5ea975c83478a51baaa",
+        "SFT/Physics/VacuumOddCensus10.lean": "59862a45dc84ebc412735b4afa162726b937a8efc65fe7ca08cff257fbb449b2",
+        "SFT/Physics/VacuumOddCensus11.lean": "c5aec8db3ba7106721e1de5984323082bff8d446fc1103dc0396888ddaad1609",
+        "SFT/Physics/VacuumOddCensus12.lean": "b0ad9b1e7da867263e84c4f13a49485c4c27dd554e2f59429b14474bfd656259",
+        "SFT/Physics/VacuumOddCensus13.lean": "50a407e914c820cf332dbb4e329c635035676d8d838b2526b8fdc54ecb47f105",
+        "SFT/Physics/VacuumOddCensus14.lean": "dcf64b986b0c4f47914481320faf224b1c2bae23c9673a68d014b9e6418c9600",
+        "SFT/Physics/VacuumOddCensus15.lean": "9257ea04eb255faf973e1bdac39e9f37f3e43a3280a03b950c0cce07c9935474",
+        "SFT/Physics/VacuumOddGrammar.lean": "2bbe64078bd914a1e451ec8703c710e02e77d54d5b7b22b344133b4e23e2f24c",
+        "SFT/Physics/VacuumOddWitnesses.lean": "825b18893d0f5e0238febb1824139fe0cf1ab4547581e54918dba28a15455e48",
+        "SFT/Physics/VacuumOddControls.lean": "a4bc9d37128035a0ae2a0cf4b3e18057636735142a38c77815251e47f8a6c55c",
+        "SFT/Physics/VacuumOddEvidence.lean": "f79e25c19b4a730c5b874fa7c0c94a9ce09d2cbe2344bc53d86f7abc296ea24e"
+      },
+      "matched_recorded_module_hashes": []
+    },
+    "SFT-PHYS-VACUUM-ASYMMETRIC-BEAT-EXTRACTION-003": {
+      "evidence": "verification/TURN_877_VACUUM_BEAT_COMPLETION.json",
+      "sha256": "8072d0614b7e8844862cad0fb31613a2772cf35cd8197d42fa23d2924b562ed6",
+      "receipt": "receipts/engine/model_admitted/SFT-PHYS-VACUUM-ASYMMETRIC-BEAT-EXTRACTION-003-de7c651c4eccf51a.json",
+      "receipt_identity": "sha256:de7c651c4eccf51ac10efdc04853bcd36fcb3ef0dcbe3ef58bba0cf52efc0e1d",
+      "registration_sha256": "b4e79d13f16ce802c9722d01df8c21fc89240172d15f66a196cf01a48fcdc618",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-PHYS-VACUUM-ASYMMETRIC-BEAT-EXTRACTION-003-de7c651c4eccf51a.json",
+      "certificate_identity": "sha256:de7c651c4eccf51ac10efdc04853bcd36fcb3ef0dcbe3ef58bba0cf52efc0e1d",
+      "omitted_certificate_fields": [],
+      "differing_fields": {},
+      "current_modules": {
+        "SFT/Physics/VacuumBeat.lean": "b9494ebd4637c5f9aa30d66a346b70c737ad557912c32553d9f94b53d737fa1f",
+        "SFT/Physics/VacuumBeatWitnesses.lean": "302fecf1f93b8369b19bca70224c3706e8a611003df2d25d74b7f8037e0cf61e",
+        "SFT/Physics/VacuumBeatGrammar.lean": "771468a0041cf1f47c2241af43be397ba45e7b5992b2d08e5d3a446e18bcd05f",
+        "SFT/Physics/VacuumBeatControls.lean": "4440591ff8619732764167d02ae37a397be0abf6b3d64cb43ff6674f5bdaf22b",
+        "SFT/Physics/VacuumBeatEvidence.lean": "eabc67325e948bddefce48fce62ee5c4d786164153fe7c2b6e25f2b42440e86d"
+      },
+      "matched_recorded_module_hashes": [
+        "SFT/Physics/VacuumBeat.lean",
+        "SFT/Physics/VacuumBeatWitnesses.lean",
+        "SFT/Physics/VacuumBeatGrammar.lean",
+        "SFT/Physics/VacuumBeatControls.lean",
+        "SFT/Physics/VacuumBeatEvidence.lean"
+      ]
+    },
+    "SFT-PHYS-VACUUM-LOCAL-RESONANT-DRIVE-083": {
+      "evidence": "verification/TURN2094_VACUUM_LOCAL_DRIVE_COMPLETION.json",
+      "sha256": "2971e52b57ab20113b392ef6faad0fa852dbdd14a018e81d87cab1d97747c7d7",
+      "receipt": "receipts/engine/model_admitted/SFT-PHYS-VACUUM-LOCAL-RESONANT-DRIVE-083-3ffdf3606dd8f271.json",
+      "receipt_identity": "sha256:3ffdf3606dd8f27146c3e0bb203c3758e85780049e8c60e074841d567bfc1e0a",
+      "registration_sha256": "e461f4112ee68e2ba38d4bc5caeee2dae711978b0a484467bec94a2a2f88dae0",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-PHYS-VACUUM-LOCAL-RESONANT-DRIVE-083-3ffdf3606dd8f271.json",
+      "certificate_identity": "sha256:3ffdf3606dd8f27146c3e0bb203c3758e85780049e8c60e074841d567bfc1e0a",
+      "omitted_certificate_fields": [],
+      "differing_fields": {},
+      "current_modules": {
+        "SFT/Physics/VacuumLocalDrive.lean": "0be5919f33e4e99738d77f4cb692892aed68b83fd321f88263483fd6820d97b6",
+        "SFT/Physics/VacuumLocalDriveEntryWitnesses.lean": "0a568af3fe0bb60c2d5e587e387f36fbf4a84c56d5a94321e8f3e3d04132d742",
+        "SFT/Physics/VacuumLocalDriveEntryGrammar.lean": "4ca07fc6ea7083167a5e6ef3b31b0c7284da5e6520b1a3e1cd90d003e4a0ed92",
+        "SFT/Physics/VacuumLocalDriveEntryControls.lean": "a783df19c78eb08f879cc9d6a13eb6439047d95a34c5eb75f3e1a3ce39b912d3",
+        "SFT/Physics/VacuumLocalDriveEntryEvidence.lean": "790a7b3f946d60f05b8766b3a4501c35f8284c3da4d6e265d4ae04bb91428a13"
+      },
+      "matched_recorded_module_hashes": [
+        "SFT/Physics/VacuumLocalDrive.lean",
+        "SFT/Physics/VacuumLocalDriveEntryWitnesses.lean",
+        "SFT/Physics/VacuumLocalDriveEntryGrammar.lean",
+        "SFT/Physics/VacuumLocalDriveEntryControls.lean",
+        "SFT/Physics/VacuumLocalDriveEntryEvidence.lean"
+      ]
+    },
+    "SFT-PHYS-MECH-WORK-ENERGY-001": {
+      "evidence": "verification/TURN_485_WORKENERGY_COMPLETION.json",
+      "sha256": "8ff81d83361aa52bb63c38906d3f8414d3aea9e4e75a55dc25d972c7311bfcd1",
+      "receipt": "receipts/engine/model_admitted/SFT-PHYS-MECH-WORK-ENERGY-001-2907d13e9cf20829.json",
+      "receipt_identity": "sha256:2907d13e9cf208298ac2de4c0b22d6e17db2ca0df3aaf420d4dc9f27fa72d8c0",
+      "registration_sha256": "83b42cf599ee99a8d8d22c6c37280599117c300b679f2f049dc553d63e374866",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-PHYS-MECH-WORK-ENERGY-001-117d45ba1a18c82d.json",
+      "certificate_identity": "sha256:117d45ba1a18c82dabffd028c5740f7dfb29924cd0502278ee0b2ec003d681b1",
+      "omitted_certificate_fields": [],
+      "differing_fields": {
+        "derivation_seal_hash": {
+          "registry": "sha256:b0eaeccd415b5a68f5dbc883d2bc713533bab9000b71eda18545531f3952a09f",
+          "certificate_receipt": "sha256:b4f01c166a34b4becb9a3e43730b6294c1330be023d709f59669ee6a04202f0c"
+        },
+        "external_validation_hash": {
+          "registry": "sha256:d3cc7149703e4ec46ccdc45ad79f0abb8dbe617dd13652f486dcf1321b79de20",
+          "certificate_receipt": "sha256:f97e670e49ef7954cc946fa4618376c595614659235e849dfee9a75ee842ee2b"
+        },
+        "empirical_validation_hash": {
+          "registry": "sha256:4ae8e5a23fed816dd0afb51002f8bca66fbc53259e498d169fcdc2e8ef572990",
+          "certificate_receipt": "sha256:905220827ef6a08da36806667e80e88dee60a63e44e4941e99718ccbe311b012"
+        }
+      },
+      "current_modules": {
+        "SFT/Mathematics/FoldScalar.lean": "feea74e4123e206e047c67a0f78ed2936df46f0d591d594609e0ea26fb40ba18",
+        "SFT/Physics/MechanicalWorkEnergy.lean": "c2b346d9c588429e240e93eb299b9219ac6f00c53fc7cd6042db1f3c2b69e31a",
+        "SFT/Physics/WorkEnergyGrammar.lean": "32dd39fbf226bb79159eee24c7d5e7d84053bb032b35517a55f42b2684e07c9d",
+        "SFT/Physics/WorkEnergyEvidence.lean": "931f205c839563bafbf751b2e366cec5347703102ae4ac62a6a4490fb1bad217",
+        "SFT/Physics/WorkEnergyExperiment.lean": "dc2f1aad638cfa2158f3275f5e7ec13809dcaac2f78905d6f1086d991e5a58b4",
+        "SFT/Physics/WorkEnergyValidation.lean": "8aa2598f78470a5fba7ba455923a2d3a24d1517c2a6cbf8872c139d2760bf486",
+        "SFT/Physics/WorkEnergyValidationProofs.lean": "1a1fa640f747de061f64a65e103b993a37cc227ee9125d90b7b09926c11400c9"
+      },
+      "matched_recorded_module_hashes": [],
+      "saved_output_binding": {
+        "reconstructed_derivation_seal": "sha256:b4f01c166a34b4becb9a3e43730b6294c1330be023d709f59669ee6a04202f0c",
+        "derivation_matches": "certificate_receipt",
+        "readmission_certificate": "claims/SFT-PHYS-MECH-WORK-ENERGY-001/certificate.source-manifest-readmission-2026-07-27.json",
+        "original_manifest": "sha256:f58fd1918c003907e5f787681c7d21ec3689f7784cafb6b5a53d9f93550f2345",
+        "readmission_manifest": "sha256:226c08b9a51b2cfe083704696061d91b7bc3d0f609cc1e8c0de2cb097392adb9",
+        "changed_derivation_field": "registration.source_hash",
+        "reconstructed_readmission_seal": "sha256:b0eaeccd415b5a68f5dbc883d2bc713533bab9000b71eda18545531f3952a09f",
+        "identical_exact_result": true,
+        "saved_empirical_matches": "registry",
+        "empirical_hash": "sha256:4ae8e5a23fed816dd0afb51002f8bca66fbc53259e498d169fcdc2e8ef572990",
+        "certificate_empirical_commit": "780de3a7888d69c6d1c10678a174654f3dcc0a02",
+        "changed_empirical_fields": [
+          "isolation_certificate",
+          "measurement_receipt_hash",
+          "target_custody_certificate",
+          "validated_seal_hash"
+        ],
+        "identical_measurements": true,
+        "identical_pass_result": true,
+        "reconstructed_external_hashes": [
+          "sha256:f97e670e49ef7954cc946fa4618376c595614659235e849dfee9a75ee842ee2b",
+          "sha256:d3cc7149703e4ec46ccdc45ad79f0abb8dbe617dd13652f486dcf1321b79de20"
+        ],
+        "replay": {},
+        "independent_certificate_hash": "sha256:829fed84a305929b33019b69cd3a241bb984b134118246ea556eab8751ca507d",
+        "independent_test_seal_label": "native-workenergy-485",
+        "artifacts": {
+          "verification/TURN_485_workenergy_program485_output.json": "db05b571a75a85bf84e67aa8d18ae1f8d3913a0d5d50a403271c99977ef5caff",
+          "verification/TURN_485_workenergy_validation485_output.json": "730a523518b6c8e0dd0d50b4d32173803fce1ed54ec27ace5ea93bd5439fd7fa",
+          "verification/TURN_485_workenergy_independent485_report.json": "e10604b37ac52a5733096dd29661d1560df6347a00feca6f18c80fb5037793f9"
+        }
+      }
+    },
+    "SFT-PHYS-MECH-CONSERVATION-001": {
+      "evidence": "verification/TURN_486_CONSERVATION_COMPLETION.json",
+      "sha256": "66e20d616d4f665716e05114851f9d5f78ec5bb3323713394009ddcee2383d59",
+      "receipt": "receipts/engine/model_admitted/SFT-PHYS-MECH-CONSERVATION-001-7d02feaf423abbf0.json",
+      "receipt_identity": "sha256:7d02feaf423abbf05b62b69c7364f256f4a576c53437611ea6d22b3b06261b5b",
+      "registration_sha256": "a6d0608913680d61f993f2140627d1cb866daf985eb191547c6d841c627c1f87",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-PHYS-MECH-CONSERVATION-001-01d57e618335bfc6.json",
+      "certificate_identity": "sha256:01d57e618335bfc6fa3513336d0e1a30aa2fa8cf02bdd18420983b1a29a92093",
+      "omitted_certificate_fields": [],
+      "differing_fields": {
+        "derivation_seal_hash": {
+          "registry": "sha256:b2d385b51c9418b997cecfafa9ad9d4538ffe5073d7eb47321402f6fc6a88f68",
+          "certificate_receipt": "sha256:7b2d7365612ec55f3bacb18617644577330a71ee92fe7c17c3eafb14d7db3772"
+        },
+        "external_validation_hash": {
+          "registry": "sha256:e901b7810a9a7e81f3795e90ad3f886e0bf0f25780c6902d7f7fc13679a6add1",
+          "certificate_receipt": "sha256:5703c8d77b0288455bcaafc21fcb52cf0dbb70e98f8dca2497c5264b41d8dd8c"
+        },
+        "empirical_validation_hash": {
+          "registry": "sha256:06f19e46a4146f3bcf7a9278885e37fd3a1494f46e380eca23ac2cb0d2c74e82",
+          "certificate_receipt": "sha256:33093892c053c89f41bc7d34b5957be21dc7d8287e71fcd0f9129c86d21cd20d"
+        }
+      },
+      "current_modules": {
+        "SFT/Physics/MechanicalConservation.lean": "350040e1a152930c4964ced6b52870692816cbeb02cb42d4a3c21e9581d14907",
+        "SFT/Physics/ConservationGrammar.lean": "3b9959dc5960c88e2f9d14fa611b56ed3d927fc5b9b1994a2b37c9ede71ab7df",
+        "SFT/Physics/ConservationEvidence.lean": "07be3410cb8916f7331fc3eb4e80d7a085db9218a4fed51112aa0c472cc23c45",
+        "SFT/Physics/ConservationExperiment.lean": "5a2c2ec0e17df63bef159a440b34e0168f33fc3f38856f0dcb61f08bf6fb19db",
+        "SFT/Physics/ConservationValidation.lean": "af2af59da289bd235126959300be9318acdd9b583ef81b996fa85152bc723015",
+        "SFT/Physics/ConservationValidationProofs.lean": "ed92765d9c33e1dc9fc8ccfdf634622d3491be4a206a8ab6b36d886bbd385316"
+      },
+      "matched_recorded_module_hashes": [],
+      "saved_output_binding": {
+        "reconstructed_derivation_seal": "sha256:7b2d7365612ec55f3bacb18617644577330a71ee92fe7c17c3eafb14d7db3772",
+        "derivation_matches": "certificate_receipt",
+        "readmission_certificate": "claims/SFT-PHYS-MECH-CONSERVATION-001/certificate.source-manifest-readmission-2026-07-27.json",
+        "original_manifest": "sha256:27d63656f9e8b5b72f367ea2348f9d48c42ae7f133f78a3906c7c64fbbc06994",
+        "readmission_manifest": "sha256:506581c9621edf7e0ee6f3cc8e9e42de5ecc55de5519ead7c6ac5f28205402f3",
+        "changed_derivation_field": "registration.source_hash",
+        "reconstructed_readmission_seal": "sha256:b2d385b51c9418b997cecfafa9ad9d4538ffe5073d7eb47321402f6fc6a88f68",
+        "identical_exact_result": true,
+        "saved_empirical_matches": "registry",
+        "empirical_hash": "sha256:06f19e46a4146f3bcf7a9278885e37fd3a1494f46e380eca23ac2cb0d2c74e82",
+        "certificate_empirical_commit": "780de3a7888d69c6d1c10678a174654f3dcc0a02",
+        "changed_empirical_fields": [
+          "isolation_certificate",
+          "measurement_receipt_hash",
+          "target_custody_certificate",
+          "validated_seal_hash"
+        ],
+        "identical_measurements": true,
+        "identical_pass_result": true,
+        "reconstructed_external_hashes": [
+          "sha256:5703c8d77b0288455bcaafc21fcb52cf0dbb70e98f8dca2497c5264b41d8dd8c",
+          "sha256:e901b7810a9a7e81f3795e90ad3f886e0bf0f25780c6902d7f7fc13679a6add1"
+        ],
+        "replay": {},
+        "independent_certificate_hash": "sha256:b2b1a8e1de1c790784891d0fdf9fb10b142e7b8889317a4860d2d1013e0ea715",
+        "independent_test_seal_label": "native-conservation-486",
+        "artifacts": {
+          "verification/TURN_486_conservation_program486_output.json": "07c99cc1cc35f7a746eab9b1d2d3fffac1a2ce73c13ab6e1b62a2e57327cdf38",
+          "verification/TURN_486_conservation_validation486_output.json": "c5facb220698c3da8c563db28183099dbec0c782862ab15883d2be1baea3b7a2",
+          "verification/TURN_486_conservation_independent486_report.json": "7aa5c7c930bb3b1b20f35eedbad6ff0826ffea08f0257873f8ac232af7cb24a2"
+        }
+      }
+    },
+    "SFT-MATH-EXACT-ARITHMETIC-001": {
+      "evidence": "verification/TURN_118_SFT-MATH-EXACT-ARITHMETIC-001_COMPLETION.json",
+      "sha256": "afecf3436ad3152d9d1cb6343f481f2f5324464063b2885864940b02055b46da",
+      "receipt": "receipts/engine/model_admitted/SFT-MATH-EXACT-ARITHMETIC-001-28252bae62373d86.json",
+      "receipt_identity": "sha256:28252bae62373d8657967ba28f8f2d497c2cf09abbae71609cb05c4f40196418",
+      "registration_sha256": "9be2dfb4cec4c2a301246af5a76467e46d2a4c99e73c78f0beed1bf2c3b7a184",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-MATH-EXACT-ARITHMETIC-001-28252bae62373d86.json",
+      "certificate_identity": "sha256:28252bae62373d8657967ba28f8f2d497c2cf09abbae71609cb05c4f40196418",
+      "omitted_certificate_fields": [
+        "empirical_validation_hash"
+      ],
+      "differing_fields": {},
+      "current_modules": {
+        "SFT/Mathematics/ExactTraceArithmetic.lean": "87063956a56d1e43a9da339a1ea5c4bd822cde627fb2c10d2eacf9eecd350c4b",
+        "SFT/Mathematics/ExactTracePairing.lean": "3c30c61b838e0f70531be8cb5af0753c705d95920ef03a31f3e71ffc941a7901",
+        "SFT/Mathematics/ExactArithmeticGrammar.lean": "e39dd2782d907d66d02758253e7c05d5487689724ed8e4d1b1ce74cf0d90813e",
+        "SFT/Mathematics/ExactTraceDistribution.lean": "9cd3259efa445b84e9e0a22d35369c7d5cf95a31300ec5b7d378b4bab522a83d",
+        "SFT/Mathematics/ExactArithmeticWitnesses.lean": "47253d406c8de91390bd27d5e645169c96e510c1dd59661d845b2bff4e1be573",
+        "SFT/Mathematics/ExactArithmeticControls.lean": "7cd5278945c4bc1204189218af3e285fd8694628b0a5fa0a4fcabae639eb6598",
+        "SFT/Mathematics/ExactTraceRemainder.lean": "58a11a9f0035085f915619ed767042d8febe5db1d1d84950a116e281231cc633",
+        "SFT/Mathematics/ExactArithmeticEvidence.lean": "614dbab244df880ce8426d7680e49c3f6e74a18338d94f2384ff31615ea97abb"
+      },
+      "matched_recorded_module_hashes": []
+    },
+    "SFT-PHYS-VACUUM-COMPLETE-CYCLE-LEDGER-003": {
+      "evidence": "verification/TURN_878_VACUUM_CYCLE_COMPLETION.json",
+      "sha256": "7dd2e2a3c4ea6a303d57aa599cdb99a2b550b279048bc1d8bacc4d7d10f7b957",
+      "receipt": "receipts/engine/model_admitted/SFT-PHYS-VACUUM-COMPLETE-CYCLE-LEDGER-003-a0ae88fcb49661c5.json",
+      "receipt_identity": "sha256:a0ae88fcb49661c576a54741af33c09c88fb11d125f48e41edf2658b08ede835",
+      "registration_sha256": "24e16943178703d7c93f4521e0aaa4f6228b5a0e00a9d842be430b52f80ab97e",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-PHYS-VACUUM-COMPLETE-CYCLE-LEDGER-003-a0ae88fcb49661c5.json",
+      "certificate_identity": "sha256:a0ae88fcb49661c576a54741af33c09c88fb11d125f48e41edf2658b08ede835",
+      "omitted_certificate_fields": [],
+      "differing_fields": {},
+      "current_modules": {
+        "SFT/Physics/VacuumCycle.lean": "1a7e3e24cb72d0ff466b4cf90966ca2235f6e5c519e5655d3bd9a972b2dd38fd",
+        "SFT/Physics/VacuumCycleWitnesses.lean": "d53c9722882f10371607749f08cecf05b3726f99b801005e28fa13bcce5b5aff",
+        "SFT/Physics/VacuumCycleGrammar.lean": "4860ddb9281dcd889d59957456ea9d630a43130f982c307d90d8fa1020390f6a",
+        "SFT/Physics/VacuumCycleControls.lean": "31a49bbc1692c84cbfdd42dcc7bd258634840233da24d254981dfe45bd704e90",
+        "SFT/Physics/VacuumCycleEvidence.lean": "8d215ba2c7e9bd2c962ddfb01db6c18af935bc748070513629b4b270ed2ad59d"
+      },
+      "matched_recorded_module_hashes": [
+        "SFT/Physics/VacuumCycle.lean",
+        "SFT/Physics/VacuumCycleWitnesses.lean",
+        "SFT/Physics/VacuumCycleGrammar.lean",
+        "SFT/Physics/VacuumCycleControls.lean",
+        "SFT/Physics/VacuumCycleEvidence.lean"
+      ]
+    },
+    "SFT-PHYS-VACUUM-INERTIA-COMPLETE-LEDGER-086": {
+      "evidence": "verification/TURN2098_VACUUM_COMPLETE_LEDGER_COMPLETION.json",
+      "sha256": "4fc1fdd2cd737e6aac612b45415d5ace3909d580ac0ec55096e85bc48acf7b8d",
+      "receipt": "receipts/engine/model_admitted/SFT-PHYS-VACUUM-INERTIA-COMPLETE-LEDGER-086-3fc114314e206584.json",
+      "receipt_identity": "sha256:3fc114314e2065848eca08536e13323688be410b9693a064921e2c8c62cb8b57",
+      "registration_sha256": "8fbc8c1247047405217cae6fa8da8cf1315da86a83089c97c135c8d72d06ab69",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-PHYS-VACUUM-INERTIA-COMPLETE-LEDGER-086-3fc114314e206584.json",
+      "certificate_identity": "sha256:3fc114314e2065848eca08536e13323688be410b9693a064921e2c8c62cb8b57",
+      "omitted_certificate_fields": [],
+      "differing_fields": {},
+      "current_modules": {
+        "SFT/Physics/VacuumCompleteLedger.lean": "aa56e0605dc3db2582d7b058c59f007dc6e5ed6e8cda4fed29858c35785b6df9",
+        "SFT/Physics/VacuumCompleteLedgerEntryWitnesses.lean": "4944824e8810ef9052080837b4398aacd9b2922ea92d72427007733eca5a2f93",
+        "SFT/Physics/VacuumCompleteLedgerEntryGrammar.lean": "6c44ac8ed03b1595683b3e652b863468ffda0987e7dfd94e720c1726927486b4",
+        "SFT/Physics/VacuumCompleteLedgerEntryControls.lean": "cfa5cec68d20a7191ce60d0d68a4cd9673381296a856e8ef81481ec8972f51ae",
+        "SFT/Physics/VacuumCompleteLedgerEntryEvidence.lean": "bed2c05b9bd7c1663e513d8700a73e4fed681a659186549165de35f336efde4e"
+      },
+      "matched_recorded_module_hashes": [
+        "SFT/Physics/VacuumCompleteLedger.lean",
+        "SFT/Physics/VacuumCompleteLedgerEntryWitnesses.lean",
+        "SFT/Physics/VacuumCompleteLedgerEntryGrammar.lean",
+        "SFT/Physics/VacuumCompleteLedgerEntryControls.lean",
+        "SFT/Physics/VacuumCompleteLedgerEntryEvidence.lean"
+      ]
+    },
+    "SFT-PHYS-THERMO-FIRST-LAW-001": {
+      "evidence": "verification/TURN_523_FIRSTLAW_COMPLETION.json",
+      "sha256": "088f889538a1eaa234c5a9cbbe2256e1164c91891d6387ab24e2a1a8b9d2f98e",
+      "receipt": "receipts/engine/model_admitted/SFT-PHYS-THERMO-FIRST-LAW-001-7362f8e65ebb689e.json",
+      "receipt_identity": "sha256:7362f8e65ebb689e893823f347b2fdedc17fd5e01e858dff505997936acb79a8",
+      "registration_sha256": "551e006f503fa94ce17e185e516c8c2a6363a8b189ecf303e7490fadd35383cb",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-PHYS-THERMO-FIRST-LAW-001-18e493c59cbd7979.json",
+      "certificate_identity": "sha256:18e493c59cbd7979db1bcc2b33a97f582329f92707c16bc6455c2ee55ef2b13a",
+      "omitted_certificate_fields": [],
+      "differing_fields": {
+        "derivation_seal_hash": {
+          "registry": "sha256:2f6f4e1533d9acfc84c5b0f23be38d3100a0609ec8bf1a8450df35d87c51df00",
+          "certificate_receipt": "sha256:0b838b25b123c6367b0fca9efe12dd04beac2bd5294d1bd202f587d1264ca8df"
+        },
+        "external_validation_hash": {
+          "registry": "sha256:fec704a24bfe324caf04366192636b567de921e7cded02e5d30df1b7ff7efcfc",
+          "certificate_receipt": "sha256:3f63f7200bab7ab8d23baed640f89c3bdd69366cb901e77416b24c8729b7d130"
+        },
+        "empirical_validation_hash": {
+          "registry": "sha256:37ec084ec78fda59b326de8dbab75a30b02661fa21367957fe1623d4d7b8c81e",
+          "certificate_receipt": "sha256:fa52340b68dc82d2ea089378f31bc3aadad7fa494d08bb9794add9ad60c54406"
+        }
+      },
+      "current_modules": {
+        "SFT/Physics/ThermoFirstLaw.lean": "0b6c34e1735e04ef06e3c55d027e8d7330ad8d78b9e1e11d51649f5e7dba96dc",
+        "SFT/Physics/ThermoFirstLawBalance.lean": "55d5f3c6e8d5a0d63c24d2bc750b787af65e71e5e30935e320b1dfe1321dfb99",
+        "SFT/Physics/FirstLawGrammar.lean": "087b975d8b176f6ea51c35a11f218f8ae0c9da91d9c8abd0b9cc234d330f8970",
+        "SFT/Physics/FirstLawEvidence.lean": "299ecdf8af258839e5df2564a219058d1b8b2af9db13004936ee11b4afa29448",
+        "SFT/Physics/FirstLawExperiment.lean": "43cef46ca16a8cedbca1e5a3f29f7b660f55458f695de62d21a571c8ee66b432",
+        "SFT/Physics/FirstLawValidation.lean": "8e869d6c8b53150f18246fe5b16af984242b66177ed3d1f97d6b87c8e8085a87",
+        "SFT/Physics/FirstLawValidationProofs.lean": "2a1a21644a3ac299769fbb26a26d2b2f5c0e1e61fd8f6c21801f2d3245ba1f20"
+      },
+      "matched_recorded_module_hashes": [
+        "SFT/Physics/ThermoFirstLaw.lean",
+        "SFT/Physics/ThermoFirstLawBalance.lean"
+      ],
+      "saved_output_binding": {
+        "reconstructed_derivation_seal": "sha256:0b838b25b123c6367b0fca9efe12dd04beac2bd5294d1bd202f587d1264ca8df",
+        "derivation_matches": "certificate_receipt",
+        "readmission_certificate": "claims/SFT-PHYS-THERMO-FIRST-LAW-001/certificate.source-manifest-readmission-2026-07-27.json",
+        "original_manifest": "sha256:c3e7e60ad32808dc97aaa5544458b40e50de9ca3f17275ec2f17cb2753812fd8",
+        "readmission_manifest": "sha256:efde8269cd96cdaa7f5c7f725daf78410295eb50f359220fcc512ee7b52cec4d",
+        "changed_derivation_field": "registration.source_hash",
+        "reconstructed_readmission_seal": "sha256:2f6f4e1533d9acfc84c5b0f23be38d3100a0609ec8bf1a8450df35d87c51df00",
+        "identical_exact_result": true,
+        "saved_empirical_matches": "registry",
+        "empirical_hash": "sha256:37ec084ec78fda59b326de8dbab75a30b02661fa21367957fe1623d4d7b8c81e",
+        "certificate_empirical_commit": "780de3a7888d69c6d1c10678a174654f3dcc0a02",
+        "changed_empirical_fields": [
+          "isolation_certificate",
+          "measurement_receipt_hash",
+          "target_custody_certificate",
+          "validated_seal_hash"
+        ],
+        "identical_measurements": true,
+        "identical_pass_result": true,
+        "reconstructed_external_hashes": [
+          "sha256:3f63f7200bab7ab8d23baed640f89c3bdd69366cb901e77416b24c8729b7d130",
+          "sha256:fec704a24bfe324caf04366192636b567de921e7cded02e5d30df1b7ff7efcfc"
+        ],
+        "replay": {},
+        "independent_certificate_hash": "sha256:4f6cdde720d390368b38f62eaa82b47bcc556c7fa987a4fc2ede5941dff9303b",
+        "independent_test_seal_label": "native-firstlaw-523",
+        "artifacts": {
+          "verification/TURN_523_firstlaw_program523_output.json": "701ac5efbf32c81233f504e701df2c4b5d31f3e297f9fd734cc95e4a0cff97dd",
+          "verification/TURN_523_firstlaw_validation523_output.json": "7fa1061538e8e5373da6d8ad9914d2b6681b42a1bbd100ed7c3a01ae210fdb70",
+          "verification/TURN_523_firstlaw_independent523_report.json": "669b444ef01b474b8340a8f05414aae43d02167244f35aa4702098aa85e6af53"
+        }
+      }
+    },
+    "SFT-PHYS-THERMO-LANDAUER-DEMON-TERMINAL-018": {
+      "evidence": "verification/TURN_993_LANDAUER_DEMON_COMPLETION.json",
+      "sha256": "a4f802e4c1be57a07b11c45b9431cfab6d739956b646a31a8d4aee30568b4fdc",
+      "receipt": "receipts/engine/model_admitted/SFT-PHYS-THERMO-LANDAUER-DEMON-TERMINAL-018-b130990c39c87ac6.json",
+      "receipt_identity": "sha256:b130990c39c87ac65a1f5728a4c471bc05f8f5720d0413feebffb5b03760f88b",
+      "registration_sha256": "a9eb876bd92d469ed15e1f2d6b9d7dfca3f4cdd31c7600a4993b6e29b0a88051",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-PHYS-THERMO-LANDAUER-DEMON-TERMINAL-018-b130990c39c87ac6.json",
+      "certificate_identity": "sha256:b130990c39c87ac65a1f5728a4c471bc05f8f5720d0413feebffb5b03760f88b",
+      "omitted_certificate_fields": [],
+      "differing_fields": {},
+      "current_modules": {
+        "SFT/Physics/LandauerDemonLedger.lean": "8b014eab182ba76dae22ed258dd607019dfd0ccd4a4839c24d3f1634a0d562a7",
+        "SFT/Physics/LandauerDemonLedgerDerivation.lean": "f17aa85af0ce2743b1a7905bc0d2f2730d2cb74e16c03c8a9292847c6a7313d3",
+        "SFT/Physics/LandauerDemonLedgerWitnesses.lean": "d431100929c2529ddb83ce3888ab727bcfd415d188142f1116a821f2bce0dd84",
+        "SFT/Physics/LandauerDemonLedgerGrammar.lean": "08067254650aa3484ccf26f1dfd74cc8458d7f3b931a3bcc430777f2921e9609",
+        "SFT/Physics/LandauerDemonLedgerControls.lean": "9f9e5bce0a383426ac13e5e8afafb5dbc1ba86a666ecbf43fb21806d2c41fd92",
+        "SFT/Physics/LandauerDemonLedgerEvidence.lean": "df324488b9dcb870f9db1586efb12699f219687383a8311958027ad0f9de248b",
+        "SFT/Physics/LandauerDemonLedgerGrammarBase.lean": "3683fe8440004a26a953d1b340e27e232fb48ebc02abf8004b665d6b249af7c3",
+        "SFT/Physics/LandauerDemonLedgerCensus0.lean": "7225a91c66b2e0c14156fbef7c04f7aea2aae2e9d435d3a8572fef0b61ed92a5",
+        "SFT/Physics/LandauerDemonLedgerCensus1.lean": "c57cece8c864bb510bdd21b293d843ea2a5c01bd81ba99268f724d5292afe370",
+        "SFT/Physics/LandauerDemonLedgerCensus2.lean": "ac1406fb7afaf64377eb13801bb132bf0a0baf69e81c3c9bab5b51754bb2b24d",
+        "SFT/Physics/LandauerDemonLedgerCensus3.lean": "327b565a006c3cfc5fe46768d09ae77a3594d0919b35f918f6de9167151759b8",
+        "SFT/Physics/LandauerDemonLedgerCensus4.lean": "06675491637b3bd2371b057b9e484b680f6d569373ba37a17eae829c24c10740",
+        "SFT/Physics/LandauerDemonLedgerCensus5.lean": "ad55f9f3cbbf93d540ff8450f9fb57c8540274cd3ddca7784b85601d95c7d711",
+        "SFT/Physics/LandauerDemonLedgerCensus6.lean": "618013823a1c3865a45031849662384c8c95f5c0de47374f009370a1ed3cacf8",
+        "SFT/Physics/LandauerDemonLedgerCensus7.lean": "86bdd8a2a1883e6d92490a36f777b894c75dfe6ceb1658bd5b33cb38771877d5",
+        "SFT/Physics/LandauerDemonLedgerCensus8.lean": "12f222745780a8f444e6ee3b45961d73831a658c50beeb2e03262218d03e4c1e",
+        "SFT/Physics/LandauerDemonLedgerCensus9.lean": "2bee2400ac77bd7924bf62b672e20b4568395504db1c6ec4e2abc3adc97459be",
+        "SFT/Physics/LandauerDemonLedgerCensus10.lean": "bef64f0d76e139b243e74123a8f46aa00776f3bb7296ff7c140f70cc1b642b76",
+        "SFT/Physics/LandauerDemonLedgerCensus11.lean": "8f4d83427461db8c641386f4f8818b73edfab391bcd97bb9eb47c765e310c978",
+        "SFT/Physics/LandauerDemonLedgerCensus12.lean": "c79c9b8f1499d3ac1e47ae2bc6a20849c30db978daf3bd86f7be9cc194123467",
+        "SFT/Physics/LandauerDemonLedgerCensus13.lean": "96baebe1fef9c8fc2e6ecb74e756a19c5db3fbb64da4401a8acd9f66e00ac8fc",
+        "SFT/Physics/LandauerDemonLedgerCensus14.lean": "95c664a6fba49de48894d67e07b3e1fb530e4e37dea301a75d2e8a9a38a37db2",
+        "SFT/Physics/LandauerDemonLedgerCensus15.lean": "36879ea666e14dd7ceed241cdba408b9fdead3f759efd3a226d7c204d4c054c7"
+      },
+      "matched_recorded_module_hashes": [
+        "SFT/Physics/LandauerDemonLedger.lean",
+        "SFT/Physics/LandauerDemonLedgerDerivation.lean",
+        "SFT/Physics/LandauerDemonLedgerWitnesses.lean",
+        "SFT/Physics/LandauerDemonLedgerGrammar.lean",
+        "SFT/Physics/LandauerDemonLedgerControls.lean",
+        "SFT/Physics/LandauerDemonLedgerEvidence.lean",
+        "SFT/Physics/LandauerDemonLedgerGrammarBase.lean",
+        "SFT/Physics/LandauerDemonLedgerCensus0.lean",
+        "SFT/Physics/LandauerDemonLedgerCensus1.lean",
+        "SFT/Physics/LandauerDemonLedgerCensus2.lean",
+        "SFT/Physics/LandauerDemonLedgerCensus3.lean",
+        "SFT/Physics/LandauerDemonLedgerCensus4.lean",
+        "SFT/Physics/LandauerDemonLedgerCensus5.lean",
+        "SFT/Physics/LandauerDemonLedgerCensus6.lean",
+        "SFT/Physics/LandauerDemonLedgerCensus7.lean",
+        "SFT/Physics/LandauerDemonLedgerCensus8.lean",
+        "SFT/Physics/LandauerDemonLedgerCensus9.lean",
+        "SFT/Physics/LandauerDemonLedgerCensus10.lean",
+        "SFT/Physics/LandauerDemonLedgerCensus11.lean",
+        "SFT/Physics/LandauerDemonLedgerCensus12.lean",
+        "SFT/Physics/LandauerDemonLedgerCensus13.lean",
+        "SFT/Physics/LandauerDemonLedgerCensus14.lean",
+        "SFT/Physics/LandauerDemonLedgerCensus15.lean"
+      ]
+    },
+    "SFT-INFO-CONSERVATION-LOSS-001": {
+      "evidence": "verification/TURN_164_CONSERVATION_COMPLETION.json",
+      "sha256": "4a176f8c54a05a6073dc1a7c84423a78618694354f313abc2112c2bc2d329e6c",
+      "receipt": "receipts/engine/model_admitted/SFT-INFO-CONSERVATION-LOSS-001-4e2892e85c1624a2.json",
+      "receipt_identity": "sha256:4e2892e85c1624a2234163fdd51377a7086219ce0945cbf6acfcaa41664303f4",
+      "registration_sha256": "ba22d86e27a970b93d1c3a078cc519541ad2539b54b4882bf1729bb7facdc2a0",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-INFO-CONSERVATION-LOSS-001-4e2892e85c1624a2.json",
+      "certificate_identity": "sha256:4e2892e85c1624a2234163fdd51377a7086219ce0945cbf6acfcaa41664303f4",
+      "omitted_certificate_fields": [
+        "empirical_validation_hash"
+      ],
+      "differing_fields": {},
+      "current_modules": {
+        "SFT/InformationScience/ConservationLedger.lean": "d1644d7fa1a395edef56923a24736103aeecc743759e9db415996b975fa40a6e",
+        "SFT/InformationScience/ConservationComposition.lean": "7db89a1ce51f37c73840a36f4d8087f53fa7300215afb4065a2c9f44f7d5ca48",
+        "SFT/InformationScience/ConservationReverse.lean": "46b5b18783f10cc0f8257eacbfe0593e206f147a29238a36bcb5ad6d9beddcb5",
+        "SFT/InformationScience/ConservationCardinality.lean": "35b86a56016c956ea1aa5bff14f381ed4a407927eb0e686a71ecf31e6aef784b",
+        "SFT/InformationScience/ConservationExtension.lean": "af07f586eac1a84bc86da81a52637533318f2be75eee754f7f1020503859b3b0",
+        "SFT/InformationScience/ConservationWitnesses.lean": "053046278861eee808f6188d00ebd32fb9f10b558f0d50ffa61683b44b45347a",
+        "SFT/InformationScience/ConservationGrammar.lean": "e399c64b2dacef55b28dcea38303df303b645c82041b3ba59affa1472214abc6",
+        "SFT/InformationScience/ConservationControls.lean": "e74a89a7a7e70ce23774119df7f069360bbf4ba9631f97319bae6f0812265269",
+        "SFT/InformationScience/ConservationEvidence.lean": "f8d7903f3cfff7bbc3538eb4911add290934501afd882793346411277b70e489"
+      },
+      "matched_recorded_module_hashes": []
+    },
+    "SFT-ENG-VACUUM-BEAT-RESTORATION-PROTOCOL-002": {
+      "evidence": "verification/TURN2144_VACUUM_BEAT_PROTOCOL_COMPLETION.json",
+      "sha256": "a4c9d9b772041eb7b324e12fb2f0a2b3f5479375eaeccdc1a75efe016bb61033",
+      "receipt": "receipts/engine/model_admitted/SFT-ENG-VACUUM-BEAT-RESTORATION-PROTOCOL-002-b9889a36c4ed3f91.json",
+      "receipt_identity": "sha256:b9889a36c4ed3f9192d7b832dc7d831dd6d0fced428632192721d1d433223769",
+      "registration_sha256": "07fd54e091fc4116f22406eb885347d2f7e69df4a1a6ff5e41af77ce03d847b6",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-ENG-VACUUM-BEAT-RESTORATION-PROTOCOL-002-b9889a36c4ed3f91.json",
+      "certificate_identity": "sha256:b9889a36c4ed3f9192d7b832dc7d831dd6d0fced428632192721d1d433223769",
+      "omitted_certificate_fields": [
+        "external_validation_hash",
+        "empirical_validation_hash"
+      ],
+      "differing_fields": {},
+      "current_modules": {
+        "SFT/EngineeringTranslation/PositiveProtocolLedger.lean": "efc0e27820547df05901336f83a31e541eb9e061b9a2d4b93f7891682d63db04",
+        "SFT/EngineeringTranslation/VacuumBeatProtocol.lean": "32dda481a7021965792166b074b1695fb87013fbeb22e8c5058628c83d1d6a89",
+        "SFT/EngineeringTranslation/VacuumBeatProtocolEntryWitnesses.lean": "2faf0a2214d0bd997b4548038f93921319fd0198730496560f3bb842d9025300",
+        "SFT/EngineeringTranslation/VacuumBeatProtocolEntryGrammar.lean": "9dc28046e12bf94ad6eb8ac1b091fb329c28f70e4872facf6dea32f62d74cb2d",
+        "SFT/EngineeringTranslation/VacuumBeatProtocolEntryControls.lean": "d3a52468bcbdd0cbd75237a772a5516af35817cdcf8bf4a5de038d8f08cb0334",
+        "SFT/EngineeringTranslation/VacuumBeatProtocolEntryEvidence.lean": "6c72c34d14ceb7a91763b21baeaa1ca94b26b01c2b1bcb2926ccb696031e58fa"
+      },
+      "matched_recorded_module_hashes": [
+        "SFT/EngineeringTranslation/PositiveProtocolLedger.lean",
+        "SFT/EngineeringTranslation/VacuumBeatProtocol.lean",
+        "SFT/EngineeringTranslation/VacuumBeatProtocolEntryWitnesses.lean",
+        "SFT/EngineeringTranslation/VacuumBeatProtocolEntryGrammar.lean",
+        "SFT/EngineeringTranslation/VacuumBeatProtocolEntryControls.lean",
+        "SFT/EngineeringTranslation/VacuumBeatProtocolEntryEvidence.lean"
+      ]
+    },
+    "SFT-ENG-REQUIREMENT-001": {
+      "evidence": "verification/TURN1840_ENGINEERINGREQUIREMENT_COMPLETION.json",
+      "sha256": "bbce12eb23ee58902f7820ace760e55e287c3ddac487c2c6b7e4bacb6d9d9ea0",
+      "receipt": "receipts/engine/model_admitted/SFT-ENG-REQUIREMENT-001-d576e9c15d258d3c.json",
+      "receipt_identity": "sha256:d576e9c15d258d3c64253f4e8f05ed95a275c544a6db286dc23b6c3007b70316",
+      "registration_sha256": "f655f94b805175baaaaba30dca88c0f08e33592d3580c21980d7968067b0ce68",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-ENG-REQUIREMENT-001-d576e9c15d258d3c.json",
+      "certificate_identity": "sha256:d576e9c15d258d3c64253f4e8f05ed95a275c544a6db286dc23b6c3007b70316",
+      "omitted_certificate_fields": [],
+      "differing_fields": {},
+      "current_modules": {
+        "SFT/EngineeringTranslation/StructuralModel.lean": "dad946c06fc88f0c39c27e4c340d532b4c156571f3dee43324f5fd7b9dde4102",
+        "SFT/EngineeringTranslation/Source.lean": "24ae788993cab162adee3df474f56cd4578a7c7e307dee4ef52b15919683cbcb",
+        "SFT/EngineeringTranslation/EngineeringRequirement.lean": "f5c804b050250b77a45d9f34a9b20d6c970cf8a59cca2bb6b61fededc26a7502",
+        "SFT/EngineeringTranslation/EngineeringRequirementGrammar.lean": "7e83630e492dd5448fea66dbf2f9c1f001c64ec16d16470514c7c8626240e614",
+        "SFT/EngineeringTranslation/EngineeringRequirementEvidence.lean": "2776aac598ba7a97afc33260cbe68567306ce6627953fb58ead89625d260761e",
+        "SFT/EngineeringTranslation/EngineeringRequirementExperiment.lean": "ed23ac64e16586a6b7b014b58ca7843812080bcc382286f9c077bfc6af18f654",
+        "SFT/EngineeringTranslation/EngineeringRequirementValidation.lean": "ef163c0a2dcd54c4a67e916919c3f594eb85f65a93011348812fcbce70cc4118"
+      },
+      "matched_recorded_module_hashes": [
+        "SFT/EngineeringTranslation/StructuralModel.lean",
+        "SFT/EngineeringTranslation/Source.lean",
+        "SFT/EngineeringTranslation/EngineeringRequirement.lean",
+        "SFT/EngineeringTranslation/EngineeringRequirementGrammar.lean",
+        "SFT/EngineeringTranslation/EngineeringRequirementEvidence.lean",
+        "SFT/EngineeringTranslation/EngineeringRequirementExperiment.lean",
+        "SFT/EngineeringTranslation/EngineeringRequirementValidation.lean"
+      ]
+    },
+    "SFT-ENG-MEASUREMENT-001": {
+      "evidence": "verification/TURN1858_ENGINEERINGMEASUREMENT_COMPLETION.json",
+      "sha256": "2ae5f6bf3e71d9351263209c178d5d2f736fcb7f12e6bcc548da5dde00902014",
+      "receipt": "receipts/engine/model_admitted/SFT-ENG-MEASUREMENT-001-1608c95912207075.json",
+      "receipt_identity": "sha256:1608c9591220707596f110129e8e2067a7af9be542c55bc33c5c220b95208558",
+      "registration_sha256": "6a037debf3a9c7a46386eb02296d9b32eb1a5a4d756f7d43d4bc9ea29ffa8588",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-ENG-MEASUREMENT-001-1608c95912207075.json",
+      "certificate_identity": "sha256:1608c9591220707596f110129e8e2067a7af9be542c55bc33c5c220b95208558",
+      "omitted_certificate_fields": [],
+      "differing_fields": {},
+      "current_modules": {
+        "SFT/EngineeringTranslation/StructuralModel.lean": "dad946c06fc88f0c39c27e4c340d532b4c156571f3dee43324f5fd7b9dde4102",
+        "SFT/EngineeringTranslation/Source.lean": "24ae788993cab162adee3df474f56cd4578a7c7e307dee4ef52b15919683cbcb",
+        "SFT/EngineeringTranslation/EngineeringMeasurement.lean": "ebdba45fadbe4d4cea262fe82e94474407aaf7cc9222a94eef2e3bd08a7bc159",
+        "SFT/EngineeringTranslation/EngineeringMeasurementGrammar.lean": "783c91407c5474e2762cdd0744e06d56e14664f43e27372c0b07a900760790eb",
+        "SFT/EngineeringTranslation/EngineeringMeasurementEvidence.lean": "d836092a420da0adb91dc654a3b908517ce7e2e5493dd2db82f6aa153bc6f9ac",
+        "SFT/EngineeringTranslation/EngineeringMeasurementExperiment.lean": "3884c2fee995dfe2a5284ce1f73850641b862f3f591d3391566d52d48c043ab0",
+        "SFT/EngineeringTranslation/EngineeringMeasurementValidation.lean": "be300481efa430e2d223a500fb786643f1b6e79154d191a49015516be11b7bd0"
+      },
+      "matched_recorded_module_hashes": [
+        "SFT/EngineeringTranslation/StructuralModel.lean",
+        "SFT/EngineeringTranslation/Source.lean",
+        "SFT/EngineeringTranslation/EngineeringMeasurement.lean",
+        "SFT/EngineeringTranslation/EngineeringMeasurementGrammar.lean",
+        "SFT/EngineeringTranslation/EngineeringMeasurementEvidence.lean",
+        "SFT/EngineeringTranslation/EngineeringMeasurementExperiment.lean",
+        "SFT/EngineeringTranslation/EngineeringMeasurementValidation.lean"
+      ]
+    },
+    "SFT-ENG-CALIBRATION-001": {
+      "evidence": "verification/TURN1859_ENGINEERINGCALIBRATION_COMPLETION.json",
+      "sha256": "6cac144d078b4713ee115c593057dcf3b344ae490d5976bc4208adff0972ba04",
+      "receipt": "receipts/engine/model_admitted/SFT-ENG-CALIBRATION-001-deca4c00620d9e16.json",
+      "receipt_identity": "sha256:deca4c00620d9e161f9255ca3d1b0baa74856c5e48964c32b1ac6d9be5fa0b9c",
+      "registration_sha256": "a0b1ead08e15dc26f400568e7b15e16e57137dc2836b26fa194a46f33d6016e1",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-ENG-CALIBRATION-001-deca4c00620d9e16.json",
+      "certificate_identity": "sha256:deca4c00620d9e161f9255ca3d1b0baa74856c5e48964c32b1ac6d9be5fa0b9c",
+      "omitted_certificate_fields": [],
+      "differing_fields": {},
+      "current_modules": {
+        "SFT/EngineeringTranslation/StructuralModel.lean": "dad946c06fc88f0c39c27e4c340d532b4c156571f3dee43324f5fd7b9dde4102",
+        "SFT/EngineeringTranslation/Source.lean": "24ae788993cab162adee3df474f56cd4578a7c7e307dee4ef52b15919683cbcb",
+        "SFT/EngineeringTranslation/EngineeringCalibration.lean": "eda16335f335dfe861dd8b43f5944b2ab420e11dbf75343c4a6418fcd0d72ea9",
+        "SFT/EngineeringTranslation/EngineeringCalibrationGrammar.lean": "95278cc4d05abd9e05742f09aaaacc9dd0aedad92b73b1dd227c591815031bca",
+        "SFT/EngineeringTranslation/EngineeringCalibrationEvidence.lean": "4cba4a6a3027d59ab0b4809c91b3b8b53980f20bd77505ce7d1a6a899bd83070",
+        "SFT/EngineeringTranslation/EngineeringCalibrationExperiment.lean": "ef8b734608893ba97eb7c5d1672810a9ffacaf5468b2c5cc8b5c06f4506750b2",
+        "SFT/EngineeringTranslation/EngineeringCalibrationValidation.lean": "1b629bc0dbcf5a37deee67a08c12ae8fd35b601ae13552f13440b61f57b3be5b"
+      },
+      "matched_recorded_module_hashes": [
+        "SFT/EngineeringTranslation/StructuralModel.lean",
+        "SFT/EngineeringTranslation/Source.lean",
+        "SFT/EngineeringTranslation/EngineeringCalibration.lean",
+        "SFT/EngineeringTranslation/EngineeringCalibrationGrammar.lean",
+        "SFT/EngineeringTranslation/EngineeringCalibrationEvidence.lean",
+        "SFT/EngineeringTranslation/EngineeringCalibrationExperiment.lean",
+        "SFT/EngineeringTranslation/EngineeringCalibrationValidation.lean"
+      ]
+    },
+    "SFT-ENG-ACCEPTANCE-TEST-001": {
+      "evidence": "verification/TURN1862_ENGINEERINGACCEPTANCETEST_COMPLETION.json",
+      "sha256": "5c39451c94ca015ae1ab78a4417f229577b79d7a8dce9c453549bc78c86b6641",
+      "receipt": "receipts/engine/model_admitted/SFT-ENG-ACCEPTANCE-TEST-001-b12c54d4d4f0836b.json",
+      "receipt_identity": "sha256:b12c54d4d4f0836beb387a1d91fb21dec030c3d945d33f5058ea8ace80eff987",
+      "registration_sha256": "5d30f965286eb91b7cf37e9809e6ac1a841abe49b478de865a6180893ac4c743",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-ENG-ACCEPTANCE-TEST-001-b12c54d4d4f0836b.json",
+      "certificate_identity": "sha256:b12c54d4d4f0836beb387a1d91fb21dec030c3d945d33f5058ea8ace80eff987",
+      "omitted_certificate_fields": [],
+      "differing_fields": {},
+      "current_modules": {
+        "SFT/EngineeringTranslation/StructuralModel.lean": "dad946c06fc88f0c39c27e4c340d532b4c156571f3dee43324f5fd7b9dde4102",
+        "SFT/EngineeringTranslation/Source.lean": "24ae788993cab162adee3df474f56cd4578a7c7e307dee4ef52b15919683cbcb",
+        "SFT/EngineeringTranslation/EngineeringAcceptanceTest.lean": "485354da918ea1daa7384dda149f8d057950a950956e2f557a8c1076ab8d33ba",
+        "SFT/EngineeringTranslation/EngineeringAcceptanceTestGrammar.lean": "1c5ac256153fc18986b1545d6b6295ecb2b7e49a418f79391084b3acf41d365c",
+        "SFT/EngineeringTranslation/EngineeringAcceptanceTestEvidence.lean": "a90a2d96dc2c4bed393c566e59674b78d06dd31903c2720e42fe5fda596faa88",
+        "SFT/EngineeringTranslation/EngineeringAcceptanceTestExperiment.lean": "7262ad2e274a7ab5effe946508d9f7aeddc74de9048f42ff8aaef1152a59574e",
+        "SFT/EngineeringTranslation/EngineeringAcceptanceTestValidation.lean": "6d6f493a67b677b9b158f313644bf39822ee1faf111b23c28ec319f299cbd1b3"
+      },
+      "matched_recorded_module_hashes": [
+        "SFT/EngineeringTranslation/StructuralModel.lean",
+        "SFT/EngineeringTranslation/Source.lean",
+        "SFT/EngineeringTranslation/EngineeringAcceptanceTest.lean",
+        "SFT/EngineeringTranslation/EngineeringAcceptanceTestGrammar.lean",
+        "SFT/EngineeringTranslation/EngineeringAcceptanceTestEvidence.lean",
+        "SFT/EngineeringTranslation/EngineeringAcceptanceTestExperiment.lean",
+        "SFT/EngineeringTranslation/EngineeringAcceptanceTestValidation.lean"
+      ]
+    },
+    "SFT-ENG-SAFETY-001": {
+      "evidence": "verification/TURN1878_ENGINEERINGSAFETY_COMPLETION.json",
+      "sha256": "a21b9b1bec0a561410d6a949aac9d1b555fd567c6298d304b95d410a1bf55c9e",
+      "receipt": "receipts/engine/model_admitted/SFT-ENG-SAFETY-001-68e77efa7e20c352.json",
+      "receipt_identity": "sha256:68e77efa7e20c3522e74a3f7ca910bc7d0c6baeaf95b5f9f0e9a3d66f7c3fec2",
+      "registration_sha256": "2cff78bdb2ff5a26f38339c8c795308c81cd7717c75b7ee5eefc3dbdc88b54b5",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-ENG-SAFETY-001-68e77efa7e20c352.json",
+      "certificate_identity": "sha256:68e77efa7e20c3522e74a3f7ca910bc7d0c6baeaf95b5f9f0e9a3d66f7c3fec2",
+      "omitted_certificate_fields": [],
+      "differing_fields": {},
+      "current_modules": {
+        "SFT/EngineeringTranslation/StructuralModel.lean": "dad946c06fc88f0c39c27e4c340d532b4c156571f3dee43324f5fd7b9dde4102",
+        "SFT/EngineeringTranslation/Source.lean": "24ae788993cab162adee3df474f56cd4578a7c7e307dee4ef52b15919683cbcb",
+        "SFT/EngineeringTranslation/EngineeringSafety.lean": "59a3b9a7a2072269b94d3ff144880920e1871132cfea484e1c47cb12a60173cc",
+        "SFT/EngineeringTranslation/EngineeringSafetyGrammar.lean": "a71dad07b85d99ff86ce34df25a0934941373a9a18c7256fd62f70cc31aa23b8",
+        "SFT/EngineeringTranslation/EngineeringSafetyEvidence.lean": "2b56787b62e4d3b818f78271646da8f83e6fdf9245ee38405185d0b40a95ebc5",
+        "SFT/EngineeringTranslation/EngineeringSafetyExperiment.lean": "0be42a7933f65ec25da6fc710910dce723a488cdd0b13f91738c3df593fceb63",
+        "SFT/EngineeringTranslation/EngineeringSafetyValidation.lean": "fbbb0d53164f120d58e213c29618ff93e2f37fc935a18886de6b788d4d4213cf"
+      },
+      "matched_recorded_module_hashes": [
+        "SFT/EngineeringTranslation/StructuralModel.lean",
+        "SFT/EngineeringTranslation/Source.lean",
+        "SFT/EngineeringTranslation/EngineeringSafety.lean",
+        "SFT/EngineeringTranslation/EngineeringSafetyGrammar.lean",
+        "SFT/EngineeringTranslation/EngineeringSafetyEvidence.lean",
+        "SFT/EngineeringTranslation/EngineeringSafetyExperiment.lean",
+        "SFT/EngineeringTranslation/EngineeringSafetyValidation.lean"
+      ]
+    },
+    "SFT-ENG-TRACEABILITY-001": {
+      "evidence": "verification/TURN1884_ENGINEERINGTRACEABILITY_COMPLETION.json",
+      "sha256": "46084a0618d931218f160da85470304095def00614e3ac8aaf8af91852105eec",
+      "receipt": "receipts/engine/model_admitted/SFT-ENG-TRACEABILITY-001-3c212e3f3108cf81.json",
+      "receipt_identity": "sha256:3c212e3f3108cf8129b362ef95fbdd6a044c441058748f8be3d50fbee1da7d52",
+      "registration_sha256": "e37a43a94afb60efb7e5e2316e25bff8b9c162c8a41b2b82ae3b90b5a702fb71",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-ENG-TRACEABILITY-001-3c212e3f3108cf81.json",
+      "certificate_identity": "sha256:3c212e3f3108cf8129b362ef95fbdd6a044c441058748f8be3d50fbee1da7d52",
+      "omitted_certificate_fields": [],
+      "differing_fields": {},
+      "current_modules": {
+        "SFT/EngineeringTranslation/StructuralModel.lean": "dad946c06fc88f0c39c27e4c340d532b4c156571f3dee43324f5fd7b9dde4102",
+        "SFT/EngineeringTranslation/Source.lean": "24ae788993cab162adee3df474f56cd4578a7c7e307dee4ef52b15919683cbcb",
+        "SFT/EngineeringTranslation/EngineeringTraceability.lean": "01681a0b7227b86612a6bb17048d902a4c6e4a33ce2ce83dc2738c761aa4d0d4",
+        "SFT/EngineeringTranslation/EngineeringTraceabilityGrammar.lean": "e30b53da1db023841a237616232b7e8d845e199374036acca6852f7ec856551c",
+        "SFT/EngineeringTranslation/EngineeringTraceabilityEvidence.lean": "c4b23fe2255524b5f8b96bd568c33943b679fc0de97d4d0a7fab426644c0876b",
+        "SFT/EngineeringTranslation/EngineeringTraceabilityExperiment.lean": "8385129433aba3c74c04e466587db453d76306a1af47e97dfdc73e34bbeefaf1",
+        "SFT/EngineeringTranslation/EngineeringTraceabilityValidation.lean": "a8e99a59eaaf2bc639656b896aaadf255ea45a2f4c20f2812d5ac7ab608d2977"
+      },
+      "matched_recorded_module_hashes": [
+        "SFT/EngineeringTranslation/StructuralModel.lean",
+        "SFT/EngineeringTranslation/Source.lean",
+        "SFT/EngineeringTranslation/EngineeringTraceability.lean",
+        "SFT/EngineeringTranslation/EngineeringTraceabilityGrammar.lean",
+        "SFT/EngineeringTranslation/EngineeringTraceabilityEvidence.lean",
+        "SFT/EngineeringTranslation/EngineeringTraceabilityExperiment.lean",
+        "SFT/EngineeringTranslation/EngineeringTraceabilityValidation.lean"
+      ]
+    },
+    "SFT-ENG-REPRODUCIBILITY-001": {
+      "evidence": "verification/TURN1885_ENGINEERINGREPRODUCIBILITY_COMPLETION.json",
+      "sha256": "9d3ca446b7808f33131848c2b86abacfb3fa874f760f19b55ece62bbc23c7ff2",
+      "receipt": "receipts/engine/model_admitted/SFT-ENG-REPRODUCIBILITY-001-ef072bf0eab7aa89.json",
+      "receipt_identity": "sha256:ef072bf0eab7aa89aee2642c033dfc38adb51ca0ff69321dfbba4fa62dfcd276",
+      "registration_sha256": "576745ad7f66600e34cd1a63990d4bb6590d674c1e654ac33be318cce341a180",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-ENG-REPRODUCIBILITY-001-ef072bf0eab7aa89.json",
+      "certificate_identity": "sha256:ef072bf0eab7aa89aee2642c033dfc38adb51ca0ff69321dfbba4fa62dfcd276",
+      "omitted_certificate_fields": [],
+      "differing_fields": {},
+      "current_modules": {
+        "SFT/EngineeringTranslation/StructuralModel.lean": "dad946c06fc88f0c39c27e4c340d532b4c156571f3dee43324f5fd7b9dde4102",
+        "SFT/EngineeringTranslation/Source.lean": "24ae788993cab162adee3df474f56cd4578a7c7e307dee4ef52b15919683cbcb",
+        "SFT/EngineeringTranslation/EngineeringReproducibility.lean": "0e740cea9ac1f26ba2dda6b0f495a7d8466d1e65d1fcdf1c366dcdda323c64f9",
+        "SFT/EngineeringTranslation/EngineeringReproducibilityGrammar.lean": "097e28daeb04f5c5e389e959f8ad5b0b1c3aed89bbb45198337b3540b9fb72e5",
+        "SFT/EngineeringTranslation/EngineeringReproducibilityEvidence.lean": "453b07d6b46f35b4ccb8c3c8fb0603ef484acf87388f57c6fb8cbdc17e14d340",
+        "SFT/EngineeringTranslation/EngineeringReproducibilityExperiment.lean": "a9c0b460c2a65afbe3d31b71750e64422438bbe8cc3a0c52105119b86ebabad9",
+        "SFT/EngineeringTranslation/EngineeringReproducibilityValidation.lean": "733131e44e7ef1df49d4a1ffa1015b8c19252d83e4fd4b4cd1dc028cbac0e535"
+      },
+      "matched_recorded_module_hashes": [
+        "SFT/EngineeringTranslation/StructuralModel.lean",
+        "SFT/EngineeringTranslation/Source.lean",
+        "SFT/EngineeringTranslation/EngineeringReproducibility.lean",
+        "SFT/EngineeringTranslation/EngineeringReproducibilityGrammar.lean",
+        "SFT/EngineeringTranslation/EngineeringReproducibilityEvidence.lean",
+        "SFT/EngineeringTranslation/EngineeringReproducibilityExperiment.lean",
+        "SFT/EngineeringTranslation/EngineeringReproducibilityValidation.lean"
+      ]
+    },
+    "SFT-ENG-DEMONSTRATION-001": {
+      "evidence": "verification/TURN1905_ENGINEERINGDEMONSTRATION_COMPLETION.json",
+      "sha256": "ac265a9545eb275341963303db3aefbc8ac8ff1577793377a60e8a799e2a1b5d",
+      "receipt": "receipts/engine/model_admitted/SFT-ENG-DEMONSTRATION-001-dec0c9f70709d6b4.json",
+      "receipt_identity": "sha256:dec0c9f70709d6b4c1a799f9d27e8624d4a67af314594331ef174990aadb1f47",
+      "registration_sha256": "b68ea8706512192901a8511db7ed0a3ef45535e831990251d41ef7aca52a57ed",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-ENG-DEMONSTRATION-001-dec0c9f70709d6b4.json",
+      "certificate_identity": "sha256:dec0c9f70709d6b4c1a799f9d27e8624d4a67af314594331ef174990aadb1f47",
+      "omitted_certificate_fields": [],
+      "differing_fields": {},
+      "current_modules": {
+        "SFT/EngineeringTranslation/StructuralModel.lean": "dad946c06fc88f0c39c27e4c340d532b4c156571f3dee43324f5fd7b9dde4102",
+        "SFT/EngineeringTranslation/Source.lean": "24ae788993cab162adee3df474f56cd4578a7c7e307dee4ef52b15919683cbcb",
+        "SFT/EngineeringTranslation/EngineeringDemonstration.lean": "7e07b27f3380dfa908e0d019b04e156d3f47a941d471c4e84b4657b540179604",
+        "SFT/EngineeringTranslation/EngineeringDemonstrationGrammar.lean": "747ee310db2c769e1010010ef7a1e2f7c441834b3072487aa1579bce6cc3dd08",
+        "SFT/EngineeringTranslation/EngineeringDemonstrationEvidence.lean": "cc6cd61784faf1e3b9fb1279f26ce58116b03cde898b7485dcbd5167b5bcd4ae",
+        "SFT/EngineeringTranslation/EngineeringDemonstrationExperiment.lean": "b5107afec1f87249d6ed7430dc51bf8f97a7c13970aebd323c7ef36c89b9ef8e",
+        "SFT/EngineeringTranslation/EngineeringDemonstrationValidation.lean": "3e4fe2bcaa37b3b27ad6294942ed5d020022a8d8b362883e881f8bb8c4082976"
+      },
+      "matched_recorded_module_hashes": [
+        "SFT/EngineeringTranslation/StructuralModel.lean",
+        "SFT/EngineeringTranslation/Source.lean",
+        "SFT/EngineeringTranslation/EngineeringDemonstration.lean",
+        "SFT/EngineeringTranslation/EngineeringDemonstrationGrammar.lean",
+        "SFT/EngineeringTranslation/EngineeringDemonstrationEvidence.lean",
+        "SFT/EngineeringTranslation/EngineeringDemonstrationExperiment.lean",
+        "SFT/EngineeringTranslation/EngineeringDemonstrationValidation.lean"
+      ]
+    },
+    "SFT-PHYS-VALIDATION-VACUUM-INERTIA-DRIVE-FAMILY-087": {
+      "evidence": "verification/TURN2100_VACUUM_EMPIRICAL_COMPLETION.json",
+      "sha256": "7f7243fef2ed8e516486bd5c06ea22fe9810f6d958a2418f324442035c2af2ce",
+      "receipt": "receipts/engine/model_admitted/SFT-PHYS-VALIDATION-VACUUM-INERTIA-DRIVE-FAMILY-087-ae878e3fe8666a54.json",
+      "receipt_identity": "sha256:ae878e3fe8666a5471b9d19a2f67ab235b05f2187f3e9934523cc0e1661f4ca1",
+      "registration_sha256": "92b44e018a9db347db00380fff188654e843eba1b40f346c031cd6393fea3849",
+      "certificate_receipt": "receipts/engine/model_admitted/SFT-PHYS-VALIDATION-VACUUM-INERTIA-DRIVE-FAMILY-087-ae878e3fe8666a54.json",
+      "certificate_identity": "sha256:ae878e3fe8666a5471b9d19a2f67ab235b05f2187f3e9934523cc0e1661f4ca1",
+      "omitted_certificate_fields": [],
+      "differing_fields": {},
+      "current_modules": {
+        "SFT/Physics/VacuumFamilyObservationWitnesses.lean": "f01352f97717d94ca120e5188f562ca329f14eb58686db820b0a34450cbc2b7c",
+        "SFT/Physics/VacuumFamilyObservationGrammar.lean": "a185c7ea0788ed2709ec5cc82b8f4092bb1a54b23dd3f7c1cd31219f1129589e",
+        "SFT/Physics/VacuumFamilyObservationEvidence.lean": "c947b7d33dfe6826cc57dc231479f2da2b79a46f778d55f42b45c0e27bbf4b63",
+        "SFT/Physics/VacuumFamilyObservationExperiment.lean": "ff678e5d6223a66f74884bc08df23577215bbb01877082131beb57cd8c00ba8a",
+        "SFT/Physics/VacuumFamilyObservationBaseValidation.lean": "724736ceb8bd0914f35deb7b3c414309787f5f2bbadcdae1cf1601b7e4bf6277",
+        "SFT/Physics/VacuumFamilyObservationDirect.lean": "1c31e1ddadfb1b279804db598214baf70e8a242fcb1a86c7b440853d994475ba",
+        "SFT/Physics/VacuumFamilyObservationValidation.lean": "6a6c47bc93d7601a1420936650d5cdaf7dd017008ce4e56b7649562562e1b71f",
+        "SFT/Physics/VacuumFamilyObservationStreaming.lean": "5b3aa3ba2dabaf981797425243463ebfba45db698a1920c9e777b30764b76f9a"
+      },
+      "matched_recorded_module_hashes": [
+        "SFT/Physics/VacuumFamilyObservationWitnesses.lean",
+        "SFT/Physics/VacuumFamilyObservationGrammar.lean",
+        "SFT/Physics/VacuumFamilyObservationEvidence.lean",
+        "SFT/Physics/VacuumFamilyObservationExperiment.lean",
+        "SFT/Physics/VacuumFamilyObservationBaseValidation.lean",
+        "SFT/Physics/VacuumFamilyObservationDirect.lean",
+        "SFT/Physics/VacuumFamilyObservationValidation.lean",
+        "SFT/Physics/VacuumFamilyObservationStreaming.lean"
+      ]
+    }
+  }
+}

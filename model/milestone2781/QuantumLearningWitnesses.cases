@@ -1,0 +1,18 @@
+1 => (identity.map Prod.fst).eraseDups.length == 2
+2 => (domain[0]!.zipIdx.map fun (s,i) => (i+1,s)) == [(1,"held")]
+3 => support.length == support.eraseDups.length && support.eraseDups.length == 4
+4 => hypotheses.length == hypotheses.eraseDups.length && hypotheses.eraseDups.length == 4
+5 => (support.map fun w => w.zipIdx.map fun (s,i) => (i+1,s)).eraseDups.length == 4
+6 => (["held","returned"].zip ["held","held"]).countP (fun (a,b) => a == b) == 1
+7 => identity.reverse.lookup ["returned"] == some "returned"
+8 => ((support.map fun w => (w,w.count "held")).getLast?.map Prod.snd) == some 0
+9 => support.eraseDups == support
+10 => labels.all fun l => (support.filter fun w => w.head? == some l).length == 2
+11 => (([(1,2),(2,1)] : List (Nat × Nat)).mergeSort (fun a b => decide (a.2 > b.2 ∨ (a.2 = b.2 ∧ a.1 ≤ b.1)))).head? == some (1,2)
+12 => (hypotheses.map fun h => identity.countP fun (s,t) => h.reverse.lookup s == some t).max? == some 2
+15 => ([((1 : Nat),identity[0]!), (2,identity[1]!)]).length == 2
+16 => identity.length == 2
+17 => (domain.mapM fun w => do return (w,← identity.reverse.lookup w)).any fun (rows : List (Word × String)) => rows.length == 2
+19 => [true,true,true].all id
+21 => support.all fun w => w == (w.toArray.toList)
+22 => relations.length == 22

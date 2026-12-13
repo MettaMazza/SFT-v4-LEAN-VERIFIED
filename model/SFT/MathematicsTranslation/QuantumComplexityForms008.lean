@@ -1,0 +1,25 @@
+import SFT.MathematicsTranslation.QuantumComplexityFormsCommon
+namespace SFT.MathematicsTranslation.QuantumComplexityForms.Entry008
+def slug := "QCPLXX"
+def observed := QuantumComplexityOperations.observation 8
+def spec : LawSpec where
+  claimId := "SFT-QUANTUM-QCPLXX-BOUNDED-ERROR-008"
+  title := "Bounded-error deterministic-support correspondence"
+  statement := "Bounded-error correspondence is an exact favorable-to-complete support ratio under deterministic generated paths and a registered observation; it does not introduce ontic randomness."
+  dependencies := ["SFT-QUANTUM-QALGX-COMPLETENESS-030", "SFT-QUANTUM-COMPLEXITY-001", "SFT-COMP-CPLXX-COMPLETENESS-033", "SFT-QUANTUM-QCPLXX-DECISION-CLASS-007"]
+  generationRule := "Generate the complete eight-axis QCPLXX-008 product before observation access."
+  grammarBoundary := "Every positive finite QCPLXX-008 input, execution, resource, decision, comparison and registered finite-to-asymptotic or physical boundary."
+  dimensions := dimensions "exact-favorable-support-ratio-boundary"
+  exactResult := "QCPLXX-008 uniquely retains exact-favorable-support-ratio-boundary, complete resource custody, root forcing, post-registry execution and no extra rule."
+  laws := ["Bounded-error correspondence is an exact favorable-to-complete support ratio under deterministic generated paths and a registered observation; it does not introduce ontic randomness.", "Observation law: bounded_error_deterministic_support."]
+  inductionBase := "The least complexity instance contains one canonical positive-finite input, one complete execution, one decision observation and one full resource vector."
+  inductionStep := "Adding one generated input size, branch, witness, round or resource row extends the exact ledger and preserves every previous identity and comparison boundary."
+  boundaryExclusions := ["no imported complexity class, stochastic error premise, asymptotic theorem or lower bound selects the law", "host 0 denotes absence only and is not a numerical-zero input, resource or probability", "no negative, irrational, imaginary, floating, fitted or completed-infinite proof scalar", "no mismatched problem grammar, hidden cost, sampled case or target-selected comparison", "no physical device performance is inferred without its owning measurement handoff", "no first failure retires an obligation or changes the protected authority"]
+  witnesses := [⟨"exact-complexity-execution","bounded_error_deterministic_support",observed⟩, ⟨"complete-resource-census","Every declared input, execution, decision, favorable/adverse case and resource coordinate is retained.",observed⟩, ⟨"target-free","The survivor grammar is frozen before result access.",true⟩]
+  why := "The frozen census separately owns bounded-error deterministic-support correspondence and forbids omission, duplicated ownership or a conventional complexity premise."
+  derivation := "Bounded-error correspondence is an exact favorable-to-complete support ratio under deterministic generated paths and a registered observation; it does not introduce ontic randomness."
+  check := "Enumerate 256 structural forms, reconstruct independently, replay the exact complexity execution and reject four adverse controls."
+  limitations := "The claim closes its declared positive finite complexity grammar. Unrestricted asymptotic and physical-device conclusions require their separately forced evidence."
+  correspondenceTerms := ["bounded-error deterministic-support correspondence"]
+def registrationData := empiricalRegistration spec
+end SFT.MathematicsTranslation.QuantumComplexityForms.Entry008

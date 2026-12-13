@@ -1,0 +1,27 @@
+import SFT.Historical.TemporalAccess
+#print axioms HistoricalAccess.forward
+#print axioms HistoricalAccess.recurrentPreimages
+#print axioms HistoricalAccess.crossRank
+#print axioms HistoricalAccess.scaleCross
+#print axioms HistoricalAccess.differenceCross
+#print axioms HistoricalAccess.equalParts
+#print axioms HistoricalAccess.takeOnGrid
+#print axioms HistoricalAccess.closedGrid
+#print axioms HistoricalAccess.evenBarrier
+#print axioms HistoricalAccess.parity
+#print axioms HistoricalAccess.twoDivides
+#print axioms HistoricalAccess.reducedOdd
+#print axioms HistoricalAccess.scaled
+#print axioms HistoricalAccess.evenDenominator
+#print axioms HistoricalAccess.pastIffOdd
+#print axioms HistoricalAccess.subtractAvailable
+#print axioms HistoricalAccess.removalAvailable
+#print axioms HistoricalAccess.gcdAvailable
+#print axioms HistoricalAccess.descend
+#print axioms HistoricalAccess.fullGrid
+#print axioms HistoricalAccess.steeringGrid
+#print axioms HistoricalAccess.matterGrid
+#print axioms HistoricalAccess.plainFive
+#print axioms HistoricalAccess.steeringFive
+#print axioms HistoricalAccess.steeringPath
+#print axioms HistoricalAccess.steeringRational

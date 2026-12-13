@@ -1,0 +1,278 @@
+[revx]
+\sigma^{-1}(\sigma(H))=H,\quad\sigma(H)=R,\quad\sigma(R)=H.
+\operatorname{dict}(\sigma^{-1})=\operatorname{dict}(\sigma).
+(\sigma^{-1}(\sigma(w)))_{w=H,R}=(H,R).
+(\sigma\circ\sigma)(H)=H.
+ab\to ba\to ab.
+\operatorname{inverseTape}(\operatorname{step}(H,(H,R),0))=(H,(H,R),0).
+\operatorname{uncompute}(\operatorname{interpret}((\mathrm{append}\ H,\mathrm{swapLast}),\epsilon))=\epsilon.
+\operatorname{uncompute}(\operatorname{interpret}((\mathrm{append}\ H,\mathrm{append}\ R),H))=H.
+(R,H)\to(R,R)\to(R,H),\quad\operatorname{dropLast}(R,H)=(R).
+\operatorname{restore}(((0,H),(1,R)))=(H,R).
+\operatorname{restore}(((0,H),(1,R),(2,H)))=(H,R,H).
+\operatorname{filter}_{H}(H,R,H)=(H,H).
+\operatorname{filter}_{R}(H,R)=(R).
+|\operatorname{history}(\mathrm{append}\ H,\mathrm{append}\ R,\mathrm{swapLast})|=3.
+\sigma^{-1}(\sigma(H,R))=(H,R).
+C(H,H)=H,\quad C(R,H)=R.
+\operatorname{restore}((H,R,H),(1,H))=(H,H,H).
+|\mathcal R|=18,\qquad W_{18}=\bigwedge_{i=1}^{17}W_i\ \land\ (|\mathcal R|=18).
+[qstatex]
+L=(H,R),\quad |L|=2,\quad H\ne R.
+W_3=\prod_{i=1}^3 L.
+\operatorname{sort}((R,p_R),(H,p_H))=((H,p_H),(R,p_R)).
+((\mathrm{prepared},(H)),(\mathrm{phase},p_H))_{0,0}=\mathrm{prepared}.
+\{H,R\}\times\{H\}=\{HH,RH\}.
+\pi_L(J)=\pi_R(J)=(H,R),\quad J=(HH,RR).
+|\{a\mapsto J,b\mapsto J\}|=2.
+|W_4|=16.
+\operatorname{rel}(p_H,p_R)=(\mathrm{same},\mathrm{distinct}).
+\operatorname{rel}(\sigma p_H,\sigma p_R)=(\mathrm{same},\mathrm{distinct}).
+\sigma^2(p_H)=p_H.
+M((a,x,p_H),(b,x,p_R))=((x,(p_H,p_R))).
+|M((a,x,p_H),(b,x,p_H))_{0,1}|=2.
+|M_{\rm path}((a,x,p_H),(b,x,p_R))|=2.
+J\ne\pi_L J\times\pi_R J,\quad W_2=\pi_L W_2\times\pi_R W_2.
+T=\{HHH,RRR\}\ne\pi_{1}T\times\pi_{2,3}T.
+\forall k\in\{1,2\},\ T\ne \pi_{\le k}T\times\pi_{>k}T.
+((o_L,o_R),(m_L,m_R))_0=(o_L,o_R).
+\operatorname{set}(T)\ne\operatorname{set}(\pi_1T\times\pi_{2,3}T).
+\operatorname{record}(HH,RR)=((H,H,r_1),(R,R,r_2)).
+\pi_L(J)=(H,R),\quad |J|=2.
+Q((H))=\mathrm{class\text{-}held}.
+Q((H))=Q((H)).
+(\mathrm{word},\mathrm{phase})\ne(\mathrm{phase},\mathrm{word}).
+((\mathrm{retained\ question},H),\mathrm{later\ read})_{0,1}=H.
+|\{HH,RR\}|=2,\quad J\ne\pi_LJ\times\pi_RJ.
+|\{(H,r_H),(R,r_R)\}|=2.
+b_{28}=\mathrm{true},\qquad W_{28}=(|\mathcal R|=28).
+[gatex]
+\text{apply\_gate}\left(\text{apply\_gate}\left(\text{held},\,\text{SWAP}\right),\,\text{inverse\_gate}\left(\text{SWAP}\right)\right)=\text{held}
+(\text{apply\_gate}\left(\text{held},\,\text{SWAP}\right)=\text{returned}\land \text{apply\_gate}\left(\text{held},\,\text{IDENTITY}\right)=\text{held})
+(\text{controlled}\left(\text{held},\,\text{held}\right)=(\text{held},\,\text{held})\land \text{controlled}\left(\text{returned},\,\text{held}\right)=(\text{returned},\,\text{returned}))
+(\text{validate\_gate}\left(\text{CNOT\_ROWS}\right)=\text{CNOT\_ROWS}\land \text{dict}\left(\text{CNOT\_ROWS}\right)_{(\text{returned},\,\text{held})}=(\text{returned},\,\text{returned}))
+(\text{multi\_controlled}\left((\text{returned},\,\text{returned}),\,\text{held}\right)_{1}=\text{returned}\land \text{multi\_controlled}\left((\text{held},\,\text{returned}),\,\text{held}\right)_{1}=\text{held})
+\text{apply\_circuit}\left(\mathop{*}\text{apply\_circuit}\left(\text{held},\,(\text{SWAP},\,\text{IDENTITY})\right)_{:1},\,\text{inverse\_circuit}\left((\text{SWAP},\,\text{IDENTITY})\right)\right)_{0}=\text{held}
+\text{apply\_gate}\left(\text{apply\_gate}\left((\text{held},\,\text{returned}),\,\text{product\_gate}\left(\text{SWAP},\,\text{IDENTITY}\right)\right),\,\text{product\_gate}\left(\text{IDENTITY},\,\text{SWAP}\right)\right)=\text{apply\_gate}\left(\text{apply\_gate}\left((\text{held},\,\text{returned}),\,\text{product\_gate}\left(\text{IDENTITY},\,\text{SWAP}\right)\right),\,\text{product\_gate}\left(\text{SWAP},\,\text{IDENTITY}\right)\right)
+\left|((\text{swap},\,1),\,(\text{control-swap},\,1,\,2),\,(\text{observe},\,1))\right|=3
+\text{permutation\_transpositions}\left((\text{a},\,\text{b},\,\text{c}),\,(\text{c},\,\text{a},\,\text{b})\right)_{1}=(\text{c},\,\text{a},\,\text{b})
+(\text{all}\left(\left(\text{lower}\le \text{value}\le \text{upper}\right)_{(\text{lower},\,\text{value},\,\text{upper})\in ((1,\,1,\,2),\,(2,\,3,\,4))}\right)\land ((1,\,2),\,(2,\,4))_{-(1)}_{1}=4)
+((\text{wire},\,1),\,(\text{gate},\,\text{swap},\,(1,)),\,(\text{terminal},\,1))_{1}_{0}=\text{gate}
+\text{tuple}\left(\left(\text{apply\_circuit}\left(\text{label},\,(\text{SWAP},)\right)_{0}\right)_{\text{label}\in \text{LABELS}}\right)=(\text{returned},\,\text{held})
+((\text{question},\,(\text{held},),\,\text{class-held}),\,(\text{record},\,\text{class-held}))_{1}_{1}=\text{class-held}
+\text{apply\_circuit}\left(\text{apply\_circuit}\left(\text{held},\,(\text{SWAP},\,\text{SWAP},\,\text{IDENTITY})\right)_{0},\,\text{inverse\_circuit}\left((\text{SWAP},\,\text{SWAP},\,\text{IDENTITY})\right)\right)_{0}=\text{held}
+\text{tuple}\left(\left(\text{apply\_circuit}\left(\text{label},\,(\text{SWAP},\,\text{SWAP})\right)_{0}\right)_{\text{label}\in \text{LABELS}}\right)=\text{tuple}\left(\left(\text{apply\_circuit}\left(\text{label},\,(\text{IDENTITY},)\right)_{0}\right)_{\text{label}\in \text{LABELS}}\right)
+\text{apply\_gate}\left((\text{held},\,\text{returned}),\,\text{product\_gate}\left(\text{SWAP},\,\text{SWAP}\right)\right)=(\text{returned},\,\text{held})
+\text{circuit\_resources}\left((\text{SWAP},\,\text{IDENTITY},\,\text{SWAP}),\,2\right)=\{\text{size}\mapsto 3,\,\text{depth}\mapsto 3,\,\text{width}\mapsto 2,\,\text{live\_support}\mapsto 4\}
+\text{tuple}\left(\left(\text{apply\_circuit}\left(\text{label},\,(\text{SWAP},\,\text{SWAP})\right)_{0}\right)_{\text{label}\in \text{LABELS}}\right)=\text{tuple}\left(\left(\text{apply\_circuit}\left(\text{label},\,(\text{IDENTITY},)\right)_{0}\right)_{\text{label}\in \text{LABELS}}\right)
+((\text{prepare},\,\text{joint}),\,(\text{observe},\,\text{first}),\,(\text{record},\,\text{correction}),\,(\text{output},\,\text{second}))_{-(1)}_{1}=\text{second}
+\{\text{initial\_support}\mapsto \text{held},\,\text{path\_rows}\mapsto 3,\,\text{terminal\_support}\mapsto \text{returned},\,\text{physical\_gap\_measured\_here}\mapsto \text{False}\}_{\text{path\_rows}}=3
+((\text{strand-a},\,\text{strand-b}),\,(\text{crossing-record},\,\text{held}),\,(\text{terminal-word},\,\text{returned}))_{1}_{0}=\text{crossing-record}
+\text{True}
+[hand]
+\left|\{\text{quantum\_computation}\}\right|=1
+(\text{formal},\,\text{measurement})_{-(1)}=\text{measurement}
+\left|(\text{chemistry},\,\text{materials})\right|=2
+\left|(\text{software},\,\text{hardware})\right|=2
+\text{all}\left((\text{True},\,\text{True},\,\text{True})\right)
+6=6
+[qalgx]
+((\text{input},\,\text{held}),\,(\text{step},\,\text{returned}),\,(\text{output},\,\text{held}))_{-(1)}_{0}=\text{output}
+(\left|\text{ORACLE}\right|=4\land \left|\{\text{image}\mid (\text{\_source},\,\text{image})\in \text{ORACLE}\}\right|=4)
+((\text{control},\,\text{returned}),\,(\text{target},\,\text{returned}),\,(\text{phase-record},\,\text{phase-returned}))_{-(1)}_{1}=\text{phase-returned}
+\text{tuple}\left(\left(((\text{place}+{1}),\,((\text{place}\bmod {2})+{1}))\right)_{\text{place}\in \text{range}\left(4\right)}\right)=((1,\,1),\,(2,\,2),\,(3,\,1),\,(4,\,2))
+\text{period\_of}\left((\text{held},\,\text{returned},\,\text{held},\,\text{returned})\right)=2
+\text{period\_of}\left((\text{a},\,\text{b},\,\text{c},\,\text{a},\,\text{b},\,\text{c})\right)=3
+(\left|\text{set}\left((\text{held},\,\text{held})\right)\right|=1\land \left|\text{set}\left((\text{held},\,\text{returned})\right)\right|=2)
+\text{tuple}\left(\left(\begin{cases}\text{flip}\left(a\right) & b=\text{returned}\\ a & \text{otherwise}\end{cases}\right)_{(a,\,b)\in \text{zip}\left((\text{held},\,\text{returned}),\,(\text{returned},\,\text{held})\right)}\right)=(\text{returned},\,\text{returned})
+\text{exact\_divisors}\left(15\right)=(1,\,3,\,5,\,15)
+\text{search\_rows}\left((\text{a},\,\text{b},\,\text{marked},\,\text{c}),\,\text{marked}\right)_{2}=(3,\,\text{marked},\,\text{True})
+\text{sum}\left(\left(\text{label}=\text{marked}\right)_{\text{label}\in (\text{marked},\,\text{a},\,\text{marked},\,\text{b})}\right)=2
+\frac{1}{4}\le \frac{1}{3}\le \frac{1}{2}
+\text{walk}\left(\text{held},\,(\text{SWAP\_WALK},\,\text{SWAP\_WALK})\right)=(\text{held},\,\text{returned},\,\text{held})
+\text{marked}\in (\text{start},\,\text{middle},\,\text{marked})
+\text{dict}\left(((\text{source-a},\,\text{solution-a}),\,(\text{source-b},\,\text{solution-b}))\right)_{\text{source-b}}=\text{solution-b}
+\text{period\_of}\left((\text{mode-a},\,\text{mode-b},\,\text{mode-a},\,\text{mode-b})\right)=2
+((\text{generator-a},\,\text{held}),\,(\text{generator-b},\,\text{returned}))_{0}_{0}=\text{generator-a}
+\text{tuple}\left(\left(x\right)_{\text{pair}\in ((\text{a},\,\text{b}),\,(\text{b},\,\text{a})),\,x\in \text{pair}}\right)=(\text{a},\,\text{b},\,\text{b},\,\text{a})
+\text{exact\_minimum}\left(((\text{a},\,3),\,(\text{b},\,1),\,(\text{c},\,2))\right)_{0}=(\text{b},\,1)
+\{\text{generated\_controls}\mapsto 4,\,\text{fitted\_controls}\mapsto 0,\,\text{survivors}\mapsto 1\}_{\text{fitted\_controls}}=0
+((\text{initial},\,\text{a}),\,(\text{path},\,\text{b}),\,(\text{terminal},\,\text{c}))_{-(1)}=(\text{terminal},\,\text{c})
+\text{tuple}\left(\text{sorted}\left((\text{returned},\,\text{held},\,\text{held})\right)\right)=(\text{held},\,\text{held},\,\text{returned})
+\text{tuple}\left(\text{sorted}\left(((2,\,1),\,(1,\,2))\right)\right)=((1,\,2),\,(2,\,1))
+\{\text{coset-a}\mapsto (\text{a},\,\text{c}),\,\text{coset-b}\mapsto (\text{b},\,\text{d})\}_{\text{coset-a}}=(\text{a},\,\text{c})
+\text{recurrence}\left((4,\,3,\,5,\,2)\right)=(4,\,3,\,3,\,2)
+(\left|\text{tuple}\left(\text{product}\left(\text{LABELS},\,\text{repeat}=3\right)\right)\right|=8\land \left|(\text{registered-observation},)\right|=1)
+((\text{classical-pre},\,\text{canonical-input}),\,(\text{quantum-core},\,\text{trace}),\,(\text{classical-post},\,\text{decoded-output}))_{-(1)}_{0}=\text{classical-post}
+(3,\,5)<(5,\,8)
+\text{all}\left(\left(\text{lower}\le \text{exact}\le \text{upper}\right)_{(\text{lower},\,\text{exact},\,\text{upper})\in ((2,\,3,\,4),\,(4,\,4,\,6))}\right)
+\text{True}
+[qcodex]
+(\text{logical-held},\,\text{repetition\_encode}\left(\text{held},\,1\right))=(\text{logical-held},\,(\text{held},\,\text{held},\,\text{held}))
+\text{decode\_repetition}\left(\text{repetition\_encode}\left(\text{returned},\,1\right)\right)=\text{returned}
+\text{error\_masks}\left(3,\,1\right)=((),\,(1,),\,(2,),\,(3,))
+\text{syndrome}\left((\text{held},\,\text{returned},\,\text{held})\right)=(\text{distinct},\,\text{distinct})
+\left|\{\text{syndrome}\left(\text{apply\_faults}\left((\text{held},\,\text{held},\,\text{held}),\,\text{mask}\right)\right)\mid \text{mask}\in ((1,),\,(2,),\,(3,))\}\right|=3
+\text{all}\left(\left(\text{decoded}=\text{held}\right)_{(\text{\_mask},\,\text{\_word},\,\text{decoded})\in \text{exhaustive\_recovery}\left(\text{held},\,1\right)}\right)
+\text{all}\left(\left(\text{decoded}=\text{returned}\right)_{(\text{\_mask},\,\text{\_word},\,\text{decoded})\in \text{exhaustive\_recovery}\left(\text{returned},\,1\right)}\right)
+((\text{bit-fault},\,2),\,(\text{phase-fault},\,3),\,(\text{joint-record},\,(2,\,3)))_{-(1)}_{1}=(2,\,3)
+(\left|\text{exhaustive\_recovery}\left(\text{held},\,1\right)\right|=4\land \text{all}\left(\left(\text{row}_{2}=\text{held}\right)_{\text{row}\in \text{exhaustive\_recovery}\left(\text{held},\,1\right)}\right))
+(\left|\text{exhaustive\_recovery}\left(\text{held},\,2\right)\right|=16\land \text{all}\left(\left(\text{row}_{2}=\text{held}\right)_{\text{row}\in \text{exhaustive\_recovery}\left(\text{held},\,2\right)}\right))
+(\left|\text{exhaustive\_recovery}\left(\text{held},\,3\right)\right|=64\land \text{all}\left(\left(\text{row}_{2}=\text{held}\right)_{\text{row}\in \text{exhaustive\_recovery}\left(\text{held},\,3\right)}\right))
+\text{all}\left(\left((\left|\text{repetition\_encode}\left(\text{held},\,\text{order}\right)\right|=((2\cdot {\text{order}})+{1})\land \text{all}\left(\left(\text{row}_{2}=\text{held}\right)_{\text{row}\in \text{exhaustive\_recovery}\left(\text{held},\,\text{order}\right)}\right))\right)_{\text{order}\in \text{range}\left(1,\,6\right)}\right)
+\text{located\_recover}\left((\text{held},\,\text{returned},\,\text{held}),\,2,\,\text{held}\right)=(\text{held},\,\text{held},\,\text{held})
+\{\text{located\_loss\_record}\mapsto \text{True},\,\text{physical\_decay\_rate\_present}\mapsto \text{False}\}_{\text{located\_loss\_record}}
+((\text{source-phase},\,\text{phase-held}),\,(\text{fault-phase},\,\text{phase-returned}),\,(\text{record},\,\text{phase-flip}))_{-(1)}_{1}=\text{phase-flip}
+\left|\{\text{label-flip},\,\text{phase-flip},\,\text{joint-flip}\}\right|=3
+\text{syndrome}\left((\text{held},\,\text{held},\,\text{held})\right)=(\text{same},\,\text{same})
+((\text{bit-syndrome},\,(\text{same},\,\text{distinct})),\,(\text{phase-syndrome},\,(\text{distinct},\,\text{same})))_{0}_{0}=\text{bit-syndrome}
+((\text{logical},\,\text{held}),\,(\text{gauge},\,\text{returned}),\,(\text{syndrome},\,\text{same}))_{0}_{1}=\text{held}
+\left|\{(\text{a},\,\text{b}),\,(\text{b},\,\text{c}),\,(\text{c},\,\text{d})\}\right|=3
+\{\text{vertices}\mapsto 4,\,\text{edges}\mapsto 4,\,\text{faces}\mapsto 1,\,\text{physical\_threshold\_present}\mapsto \text{False}\}_{\text{faces}}=1
+(\left|\text{concatenate}\left(\text{held},\,1,\,1\right)\right|=3\land \text{all}\left(\left(\left|\text{inner}\right|=3\right)_{\text{inner}\in \text{concatenate}\left(\text{held},\,1,\,1\right)}\right))
+\text{tuple}\left(\left(\text{flip}\left(\text{decode\_repetition}\left(\text{block}\right)\right)\right)_{\text{block}\in (\text{repetition\_encode}\left(\text{held},\,1\right),\,\text{repetition\_encode}\left(\text{returned},\,1\right))}\right)=(\text{returned},\,\text{held})
+\text{decode\_repetition}\left(\text{tuple}\left(\left(\text{flip}\left(\text{label}\right)\right)_{\text{label}\in \text{repetition\_encode}\left(\text{held},\,1\right)}\right)\right)=\text{returned}
+((\text{data},\,\text{held}),\,(\text{syndrome},\,\text{same}),\,(\text{extraction-fault},\,\text{recorded}))_{-(1)}_{1}=\text{recorded}
+\text{all}\left(\left(\text{faults}\le \text{order}\right)_{(\text{faults},\,\text{order})\in ((1,\,1),\,(2,\,2),\,(3,\,3))}\right)
+\{(\text{location-1},)\mapsto \text{correctable},\,(\text{location-1},\,\text{location-2})\mapsto \text{logical-failure}\}_{(\text{location-1},\,\text{location-2})}=\text{logical-failure}
+((\text{fault-a},\,1),\,(\text{fault-b},\,3),\,(\text{joint-cause-record},\,\text{shared}))_{-(1)}_{1}=\text{shared}
+\{\text{code-support}\mapsto 2,\,\text{outside-support}\mapsto 1,\,\text{located-loss}\mapsto 1\}_{\text{outside-support}}=1
+((\text{input-resources},\,3),\,(\text{accepted},\,1),\,(\text{rejected},\,2),\,(\text{output},\,\text{verified}))_{-(1)}_{1}=\text{verified}
+\{\text{formal\_fault\_grammar\_complete}\mapsto \text{True},\,\text{physical\_threshold\_value\_present}\mapsto \text{False},\,\text{owner}\mapsto \text{physics-engineering-measurement}\}_{\text{formal\_fault\_grammar\_complete}}
+\text{True}
+[qcommx]
+\text{relation}\left(\text{IDENTITY\_CHANNEL}\right)=\text{IDENTITY\_CHANNEL}
+\text{compose}\left(\text{IDENTITY\_CHANNEL},\,\text{SWAP\_CHANNEL}\right)=\text{SWAP\_CHANNEL}
+\left|\{\text{image}\mid (\text{\_source},\,\text{image})\in \text{IDENTITY\_CHANNEL}\}\right|=2
+((\text{word},\,\text{held}),\,(\text{phase},\,\text{phase-returned}),\,(\text{record},\,\text{source-a}))_{1}_{1}=\text{phase-returned}
+(\text{marginal}\left(\text{CORRELATED},\,0\right)=\text{LABELS}\land \text{marginal}\left(\text{CORRELATED},\,1\right)=\text{LABELS})
+((\text{joint-observation},\,\text{returned}),\,(\text{classical-records},\,2),\,(\text{correction},\,\text{swap}),\,(\text{terminal},\,\text{held}))_{-(1)}_{1}=\text{held}
+\left|(\text{message-1},\,\text{message-2},\,\text{message-3},\,\text{message-4})\right|=4
+\text{set}\left(\text{marginal}\left(\text{CORRELATED},\,1\right)\right)=\text{set}\left(\text{marginal}\left(\text{tuple}\left(\text{reversed}\left(\text{CORRELATED}\right)\right),\,1\right)\right)
+\text{support\_rate}\left(4,\,2\right)=\frac{2}{1}
+\{\text{receiver\_distinctions}\mapsto 4,\,\text{environment\_distinctions}\mapsto 2\}_{\text{receiver\_distinctions}}>2
+\text{all}\left(\left(\text{after}\le \text{before}\right)_{(\text{before},\,\text{after})\in ((4,\,3),\,(3,\,2),\,(2,\,1))}\right)
+((\text{source},\,\text{held}),\,(\text{image},\,\text{returned}),\,(\text{environment-record},\,\text{flip}))_{-(1)}_{1}=\text{flip}
+((\text{a},\,\text{middle-left}),\,(\text{middle-right},\,\text{d}),\,(\text{middle-record},\,\text{held}),\,(\text{outer},\,(\text{a},\,\text{d})))_{-(1)}_{1}=(\text{a},\,\text{d})
+\left|(\text{elementary-link},\,\text{purify},\,\text{swap},\,\text{end-link})\right|=4
+(\text{set}\left((\text{a},\,\text{b},\,\text{c})\right)=\{\text{a},\,\text{b},\,\text{c}\}\land \left|((\text{a},\,\text{b}),\,(\text{b},\,\text{c}))\right|=2)
+\text{all}\left(\left(\text{left}<\text{right}\right)_{(\text{left},\,\text{right})\in ((1,\,2),\,(2,\,3))}\right)
+\text{route}\left(((\text{a},\,\text{b}),\,(\text{b},\,\text{c}),\,(\text{c},\,\text{d})),\,\text{a},\,\text{d}\right)=(\text{a},\,\text{b},\,\text{c},\,\text{d})
+((\text{prepared},\,4),\,(\text{matched-bases},\,2),\,(\text{checked},\,1),\,(\text{retained-key},\,1))_{-(1)}=(\text{retained-key},\,1)
+((\text{message},\,\text{held}),\,(\text{tag},\,\text{returned}),\,(\text{verified},\,\text{True}))_{-(1)}_{1}\mathrel{\mathrm{is}}\text{True}
+\left|\{(\text{share-a},\,\text{share-b}),\,(\text{share-a},\,\text{share-c}),\,(\text{share-b},\,\text{share-c})\}\right|=3
+\{\text{formal\_transcript\_complete}\mapsto \text{True},\,\text{physical\_loophole\_closed\_here}\mapsto \text{False}\}_{\text{formal\_transcript\_complete}}
+\left|(\text{query},\,\text{response},\,\text{measurement},\,\text{guess})\right|=4
+((\text{classical-scheme},\,\text{registered}),\,(\text{quantum-adversary},\,\text{bounded}),\,(\text{reduction},\,\text{required}))_{-(1)}_{1}=\text{required}
+\text{True}
+[qcplxx]
+\text{input\_size}\left((\text{held},\,\text{returned},\,\text{held})\right)=3
+\text{circuit\_resources}\left(((\text{g1},\,\text{g2}),\,(\text{g3},)),\,2\right)=\{\text{gate\_count}\mapsto 3,\,\text{depth}\mapsto 2,\,\text{width}\mapsto 2,\,\text{live\_support}\mapsto 4\}
+(\left|\text{SUPPORT\_2}\right|=4\land \left|\{\text{row}\mid \text{row}\in \text{SUPPORT\_2}\}\right|=4)
+\{\text{ancilla}\mapsto 2,\,\text{measurements}\mapsto 1,\,\text{records}\mapsto 3\}=\{\text{ancilla}\mapsto 2,\,\text{measurements}\mapsto 1,\,\text{records}\mapsto 3\}
+\left|(\text{query-1},\,\text{query-2},\,\text{query-3})\right|=3
+\text{sum}\left((2,\,1,\,2)\right)=5
+\text{all}\left(\left(\text{value}\in (\text{accept},\,\text{reject})\right)_{\text{value}\in (\text{accept},\,\text{reject},\,\text{accept})}\right)
+\text{support\_ratio}\left((\text{a},\,\text{b},\,\text{c},\,\text{d}),\,\{\text{a},\,\text{b},\,\text{c}\}\right)=\frac{3}{4}
+\text{support\_ratio}\left((\text{a},\,\text{b}),\,\{\text{a},\,\text{b}\}\right)=\frac{1}{1}
+\{\text{yes}\mapsto \frac{3}{4},\,\text{no}\mapsto \frac{0}{1}\}_{\text{no}}=\frac{0}{1}
+(\text{any}\left(\left(\text{label}=\text{accept}\right)_{\text{label}\in (\text{reject},\,\text{accept},\,\text{reject})}\right)\land \left|(\text{reject},\,\text{accept},\,\text{reject})\right|=3)
+\text{all}\left(\left(\text{cost}\le (\text{size}\cdot {\text{size}})\right)_{(\text{size},\,\text{cost})\in ((1,\,1),\,(2,\,4),\,(3,\,9))}\right)
+\text{dict}\left(((\text{witness-a},\,\text{reject}),\,(\text{witness-b},\,\text{accept}))\right)_{\text{witness-b}}=\text{accept}
+((\text{challenge},\,\text{held}),\,(\text{response},\,\text{returned}),\,(\text{decision},\,\text{accept}))_{-(1)}_{1}=\text{accept}
+\text{max}\left((2,\,3,\,2,\,1)\right)=3
+\{\text{work}\mapsto 6,\,\text{depth}\mapsto 2,\,\text{processors}\mapsto 3\}_{\text{work}}=6
+\text{tuple}\left(\left(\mathop{\mathrm{concat}}(\text{circuit-},\mathrm{str}(\text{size}))\right)_{\text{size}\in (1,\,2,\,3)}\right)=(\text{circuit-1},\,\text{circuit-2},\,\text{circuit-3})
+((\text{source},\,\text{map}),\,(\text{map},\,\text{target}))_{-(1)}_{1}=\text{target}
+\text{all}\left(\left(\text{lower}\le \text{observed}\right)_{(\text{lower},\,\text{observed})\in ((2,\,3),\,(3,\,4))}\right)
+\text{tuple}\left(\left((\text{degree},\,(\text{degree}+{1}))\right)_{\text{degree}\in (1,\,2,\,3)}\right)_{-(1)}=(3,\,4)
+\text{resource\_dominates}\left((3,\,4,\,2),\,(5,\,8,\,4)\right)
+(\text{resource\_dominates}\left((3,\,4,\,2),\,(5,\,8,\,4)\right)\land \neg (\text{resource\_dominates}\left((5,\,8,\,4),\,(3,\,4,\,2)\right)))
+\text{sum}\left(\left((\frac{\text{weight}}{6}\cdot {\text{cost}})\right)_{(\text{weight},\,\text{cost})\in ((1,\,2),\,(2,\,3),\,(3,\,4))}\right)=\frac{10}{3}
+\text{parameter\_slices}\left(((1,\,2),\,(1,\,3),\,(2,\,4))\right)=((1,\,(2,\,3)),\,(2,\,(4,)))
+\left|(\text{prepare},\,\text{query},\,\text{observe})\right|=3
+\text{True}
+[qlearnx]
+(\left|\text{TRAINING}\right|=2\land \left|\{\text{row}_{0}\mid \text{row}\in \text{TRAINING}\}\right|=2)
+\text{tuple}\left(\left((\text{source},\,\text{feature\_map}\left(\text{source}\right))\right)_{\text{source}\in \text{DOMAIN}}\right)_{0}_{0}=(\text{held},)
+(\left|\text{words}\left(2\right)\right|=4\land \left|\{\text{feature\_map}\left(\text{word}\right)\mid \text{word}\in \text{words}\left(2\right)\}\right|=4)
+(\left|\text{HYPOTHESES}\right|=4\land \left|\text{set}\left(\text{HYPOTHESES}\right)\right|=4)
+\left|\{\text{feature\_map}\left(\text{word}\right)\mid \text{word}\in \text{words}\left(2\right)\}\right|=\left|\text{words}\left(2\right)\right|
+\text{similarity}\left((\text{held},\,\text{returned}),\,(\text{held},\,\text{held})\right)=1
+\text{evaluate}\left(\text{IDENTITY\_HYPOTHESIS},\,(\text{returned},)\right)=\text{returned}
+\text{tuple}\left(\left((\text{word},\,\text{word}.\text{count}\left(\text{held}\right))\right)_{\text{word}\in \text{words}\left(2\right)}\right)_{-(1)}_{1}=0
+\text{tuple}\left(\text{dict}.\text{fromkeys}\left(\text{words}\left(2\right)\right)\right)=\text{words}\left(2\right)
+\text{all}\left(\left(\left|\text{group}\right|=2\right)_{(\text{\_pivot},\,\text{group})\in \text{cluster}\left(\text{words}\left(2\right)\right)}\right)
+\text{tuple}\left(\text{sorted}\left(((1,\,2),\,(2,\,1)),\,\text{key}=(\text{row}\mapsto (-(\text{row}_{1}),\,\text{row}_{0}))\right)\right)_{0}=(1,\,2)
+\text{max}\left(\left(\text{score}\right)_{(\text{\_hypothesis},\,\text{score})\in \text{IDENTITY\_SCORES}}\right)=2
+\{\text{generated\_setting\_count}\mapsto 4,\,\text{target\_fitted}\mapsto \text{False}\}_{\text{generated\_setting\_count}}=4
+\text{transition}\left((\text{held},\,\text{returned}),\,\text{flip-first}\right)=(\text{returned},\,\text{returned})
+\left|((1,\,\text{TRAINING}_{0}),\,(2,\,\text{TRAINING}_{1}))\right|=2
+(\left|\text{TRAINING}\right|=2\land \text{select\_unique}\left(\text{HYPOTHESES},\,\text{TRAINING}\right)_{0}=\text{IDENTITY\_HYPOTHESIS})
+\left|\text{tuple}\left(\left((\text{query},\,\text{evaluate}\left(\text{IDENTITY\_HYPOTHESIS},\,\text{query}\right))\right)_{\text{query}\in \text{DOMAIN}}\right)\right|=2
+\{\text{training\_rows}\mapsto 1,\,\text{held\_out\_rows}\mapsto 1,\,\text{target\_opened\_after\_selection}\mapsto \text{True}\}_{\text{target\_opened\_after\_selection}}
+\{\text{same\_task}\mapsto \text{True},\,\text{classical\_ledger}\mapsto \text{True},\,\text{quantum\_ledger}\mapsto \text{True},\,\text{physical\_speedup\_claimed}\mapsto \text{False}\}_{\text{same\_task}}
+\left|(\text{input},\,\text{feature},\,\text{hypothesis},\,\text{branch},\,\text{observation})\right|=5
+\text{all}\left(\left(\text{transition}\left(\text{state},\,\text{retain}\right)=\text{state}\right)_{\text{state}\in \text{words}\left(2\right)}\right)
+\text{True}
+[qlimitx]
+(\text{CLASSICAL}_{\text{support}}=(\text{CLASSICAL}_{\text{word}},)\land \text{CLASSICAL}_{\text{phase}}=\text{phase-held})
+(\left|\text{reversible\_table}\left(2\right)\right|=4\land \left|\{\text{image}\mid (\text{\_source},\,\text{image})\in \text{reversible\_table}\left(2\right)\}\right|=4)
+(\left|\text{words}\left(2\right)\right|=4\land \text{tuple}\left(\text{dict}.\text{fromkeys}\left(\text{words}\left(2\right)\right)\right)=\text{words}\left(2\right))
+\text{observe}\left(\{\text{support}\mapsto \text{words}\left(1\right),\,\text{phase}\mapsto \text{phase-held}\},\,(\text{held},)\right)_{\text{selected}}=(\text{held},)
+\text{dict}\left(\text{reversible\_table}\left(2\right)\right)_{\text{dict}\left(\text{reversible\_table}\left(2\right)\right)_{(\text{held},\,\text{held})}}=(\text{held},\,\text{held})
+\text{all}\left(\left(\text{rows}\le (\text{depth}\cdot {2})\right)_{(\text{depth},\,\text{rows})\in ((1,\,2),\,(2,\,4),\,(3,\,6))}\right)
+(\text{PHASE\_PAIR}_{0}_{\text{word}}=\text{PHASE\_PAIR}_{1}_{\text{word}}\land \text{PHASE\_PAIR}_{0}_{\text{phase}}\ne \text{PHASE\_PAIR}_{1}_{\text{phase}})
+(\neg (\text{factorable}\left(\text{NONFACTORABLE}\right))\land \text{factorable}\left(\text{words}\left(2\right)\right))
+(\left|\{\text{state}_{\text{phase}}\mid \text{state}\in \text{PHASE\_PAIR}\}\right|=2\land \left|\{\text{state}_{\text{word}}\mid \text{state}\in \text{PHASE\_PAIR}\}\right|=1)
+\left|\text{observe}\left(\{\text{support}\mapsto \text{words}\left(1\right),\,\text{phase}\mapsto \text{phase-held}\},\,(\text{held},)\right)_{\text{closed}}\right|=1
+(\text{self\_negating}\left(\text{halts}\right)=\text{continues}\land \text{self\_negating}\left(\text{continues}\right)=\text{halts})
+\text{self\_negating}\left(\text{self\_negating}\left(\text{halts}\right)\right)=\text{halts}
+\{\text{proof\_system\_finite}\mapsto \text{True},\,\text{self\_truth\_total}\mapsto \text{False}\}_{\text{proof\_system\_finite}}
+\{\text{finite\_transition\_process}\mapsto \text{True},\,\text{unregistered\_oracle}\mapsto \text{False}\}_{\text{finite\_transition\_process}}
+\text{all}\left(\left(\left|\text{words}\left(\text{width}\right)\right|=(2^{\text{width}})\right)_{\text{width}\in (1,\,2,\,3,\,4)}\right)
+\{\text{tested\_depths}\mapsto (1,\,2,\,3),\,\text{unrestricted\_claim}\mapsto \text{False}\}_{\text{unrestricted\_claim}}\mathrel{\mathrm{is}}\text{False}
+\{\text{formal\_resource\_separation}\mapsto \text{True},\,\text{device\_timing\_present}\mapsto \text{False}\}_{\text{formal\_resource\_separation}}
+\{\text{formal\_width\_law}\mapsto \text{2t+1},\,\text{hardware\_threshold\_present}\mapsto \text{False}\}_{\text{formal\_width\_law}}=\text{2t+1}
+\left|(\text{energy},\,\text{timing},\,\text{geometry},\,\text{control},\,\text{temperature})\right|=5
+(\text{sealed-formal-law},\,\text{physical-target-identity},\,\text{blind-measurement})_{-(1)}=\text{blind-measurement}
+\left|(\text{premise},\,\text{candidate},\,\text{control},\,\text{measurement},\,\text{adverse-row})\right|=5
+\text{True}
+[qsimx]
+\text{process\_table}\left(2,\,(1,)\right)=\text{reversible\_table}\left(2,\,1\right)
+(\left|\text{complete\_words}\left(3\right)\right|=8\land \left|\text{set}\left(\text{complete\_words}\left(3\right)\right)\right|=8)
+\text{simulate}\left((\text{held},\,\text{returned}),\,(1,\,2)\right)_{0}=(\text{returned},\,\text{held})
+\{\text{formal\_support\_complete}\mapsto \text{True},\,\text{physical\_mapping\_present}\mapsto \text{False}\}_{\text{formal\_support\_complete}}
+\text{simulate}\left((\text{held},\,\text{held}),\,(1,\,2)\right)_{0}=(\text{returned},\,\text{returned})
+\text{set}\left(\text{invert\_table}\left(\text{reversible\_table}\left(2,\,1\right)\right)\right)=\text{set}\left(\text{reversible\_table}\left(2,\,1\right)\right)
+\left|\text{simulate}\left((\text{held},\,\text{held}),\,(1,\,2,\,1)\right)_{1}\right|=3
+(\left|\text{many\_body\_support}\left(3\right)\right|=8\land \text{all}\left(\left(\left|\text{row}_{1}\right|=3\right)_{\text{row}\in \text{many\_body\_support}\left(3\right)}\right))
+(\text{exchange\_record}\left(\text{a},\,\text{b}\right)_{\text{phase\_record}}=\text{phase-returned}\land \text{exchange\_record}\left(\text{a},\,\text{a}\right)_{\text{phase\_record}}=\text{phase-held})
+\{\text{sites}\mapsto 3,\,\text{links}\mapsto 2,\,\text{physical\_spacing\_present}\mapsto \text{False}\}_{\text{links}}=2
+\text{open\_system\_step}\left(\text{held},\,\text{returned}\right)_{-(1)}=(\text{cause-record},\,\text{label-flip})
+\left|((\text{source},\,\text{held}),\,(\text{image},\,\text{returned}),\,(\text{cause},\,\text{registered}))\right|=3
+(\text{formal-process},\,\text{chemistry-target},\,\text{owning-measurement})_{-(1)}=\text{owning-measurement}
+(\text{formal-process},\,\text{materials-target},\,\text{owning-measurement})_{-(1)}=\text{owning-measurement}
+\text{verify\_execution}\left((\text{held},\,\text{returned}),\,(1,\,2),\,(\text{returned},\,\text{held})\right)_{0}
+\left|\text{interaction\_transcript}\left((\text{held},\,\text{held}),\,(1,\,2,\,1)\right)\right|=3
+\{\text{task\_commitment}\mapsto \text{True},\,\text{target\_visible\_to\_executor}\mapsto \text{False},\,\text{complete\_trace}\mapsto \text{True}\}_{\text{complete\_trace}}
+\{\text{formal\_relation\_identified}\mapsto \text{True},\,\text{physical\_device\_identity\_claimed}\mapsto \text{False}\}_{\text{formal\_relation\_identified}}
+\text{reconstruct\_support}\left(\text{tuple}\left(\left((\text{word},\,\text{word})\right)_{\text{word}\in \text{complete\_words}\left(2\right)}\right)\right)=\text{complete\_words}\left(2\right)
+(\left|\text{process\_table}\left(2,\,(1,)\right)\right|=4\land \left|\{\text{image}\mid (\text{\_source},\,\text{image})\in \text{process\_table}\left(2,\,(1,)\right)\}\right|=4)
+\left|\text{tuple}\left(\text{product}\left((1,\,2),\,\text{repeat}=3\right)\right)\right|=8
+\{\text{formal\_result\_sealed}\mapsto \text{True},\,\text{owning\_data\_selects\_law}\mapsto \text{False}\}_{\text{formal\_result\_sealed}}
+\left|(\text{registry},\,\text{source},\,\text{trace},\,\text{result},\,\text{controls},\,\text{receipt})\right|=6
+\text{True}
+[valid]
+\text{FAMILY\_COUNTS}_{0}=18
+\text{FAMILY\_COUNTS}_{1}=28
+\text{FAMILY\_COUNTS}_{2}=22
+\text{FAMILY\_COUNTS}_{3}=30
+\text{FAMILY\_COUNTS}_{4}=26
+\text{FAMILY\_COUNTS}_{5}=24
+\text{FAMILY\_COUNTS}_{6}=32
+\text{FAMILY\_COUNTS}_{7}=24
+\text{FAMILY\_COUNTS}_{8}=22
+\text{FAMILY\_COUNTS}_{9}=22
+\left|\text{FAMILY\_COUNTS}\right|=10
+(22+{\text{sum}\left(\text{FAMILY\_COUNTS}\right)})=270

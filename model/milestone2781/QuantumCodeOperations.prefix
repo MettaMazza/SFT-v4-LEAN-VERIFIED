@@ -1,0 +1,38 @@
+import SFT.MathematicsTranslation.FiniteLiteral
+namespace SFT.MathematicsTranslation.QuantumCodeOperations
+open SFT.MathematicsTranslation.FiniteLiteral
+
+def flip (s : String) := if s == "held" then "returned" else "held"
+def encode (s : String) (order : Nat) : Option (List String) :=
+ if ["held", "returned"].contains s && order > 0 then some (List.replicate (2*order+1) s) else none
+def choices {α : Type} : Nat → List α → List (List α)
+ | 0, _ => [[]]
+ | _+1, [] => []
+ | k+1, x::xs => ((choices k xs).map (x :: ·)) ++ choices (k+1) xs
+def masks (width limit : Nat) :=
+ (List.range (limit+1)).flatMap fun k => choices k ((List.range width).map (·+1))
+def faults (word : List String) (positions : List Nat) : Option (List String) :=
+ positions.foldlM (m := Option) (fun w p => do
+   if p == 0 then none else
+     let old ← w[p-1]?
+     return w.set (p-1) (flip old)) word
+def decode (w : List String) : Option String :=
+ let h := w.count "held"
+ let r := w.count "returned"
+ if h == r then none else some (if h > r then "held" else "returned")
+def recovery (s : String) (k : Nat) := do
+ let w ← encode s k
+ (masks w.length k).mapM fun m => do
+   let y ← faults w m
+   let result ← faults w m >>= decode
+   return (m,y,result)
+def syndrome (w : List String) :=
+ (w.zip w.tail).map fun (a,b) => if a == b then "same" else "distinct"
+def recovered (s : String) (k : Nat) :=
+ (recovery s k).any fun rows => rows.all fun row => row.2.2 == s
+def countRecovered (k n : Nat) :=
+ (recovery "held" k).any (fun rows => rows.length == n) && recovered "held" k
+def concatenate (s : String) (outer inner : Nat) := do
+ let w ← encode s outer
+ w.mapM fun x => encode x inner
+def observation : Nat → Bool

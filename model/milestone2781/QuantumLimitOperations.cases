@@ -1,0 +1,13 @@
+1 => classical.support == [classical.word] && classical.phase == "phase-held"
+2 => (reversible 2).any fun t => t.length == 4 && (t.map Prod.snd).eraseDups.length == 4
+3 => (words 2).any fun ws => ws.length == 4 && ws.eraseDups == ws
+4 => (words 1).any fun ws => (observe ws "phase-held" ["held"]).any fun r => r.1 == ["held"]
+5 => (reversible 2).any fun t => ((t.reverse.lookup ["held","held"]).bind (fun w => t.reverse.lookup w)) == some ["held","held"]
+6 => ([(1,2),(2,4),(3,6)] : List (Nat × Nat)).all fun (d,r) => decide (r ≤ d*2)
+7 => ((do let a ← phasePair[0]?; let b ← phasePair[1]?; return a.word == b.word && a.phase != b.phase) : Option Bool) == some true
+8 => factorable [["held","held"],["returned","returned"]] == some false && (words 2 >>= factorable) == some true
+9 => (phasePair.map State.phase).eraseDups.length == 2 && (phasePair.map State.word).eraseDups.length == 1
+10 => (words 1).any fun ws => (observe ws "phase-held" ["held"]).any fun r => r.2.2.2.length == 1
+11 => negateAnswer "halts" == "continues" && negateAnswer "continues" == "halts"
+12 => negateAnswer (negateAnswer "halts") == "halts"
+15 => [1,2,3,4].all fun w => (words w).any fun ws => ws.length == 2^w

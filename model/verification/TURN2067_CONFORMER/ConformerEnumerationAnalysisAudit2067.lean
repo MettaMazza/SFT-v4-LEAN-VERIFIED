@@ -1,0 +1,11 @@
+import SFT.Chemistry.ConformerEnumerationAnalysis
+#print axioms SFT.Chemistry.ConformerEnumerationAnalysis.claimId
+#print axioms SFT.Chemistry.ConformerEnumerationAnalysis.targetIds
+#print axioms SFT.Chemistry.ConformerEnumerationAnalysis.conformersPath
+#print axioms SFT.Chemistry.ConformerEnumerationAnalysis.aspirinPath
+#print axioms SFT.Chemistry.ConformerEnumerationAnalysis.propertyReading
+#print axioms SFT.Chemistry.ConformerEnumerationAnalysis.recordValue
+#print axioms SFT.Chemistry.ConformerEnumerationAnalysis.distinctValues
+#print axioms SFT.Chemistry.ConformerEnumerationAnalysis.independentSurface
+#print axioms SFT.Chemistry.ConformerEnumerationAnalysis.resolvedAnalysis
+#print axioms SFT.Chemistry.ConformerEnumerationAnalysis.exactAnalysis

@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-ACCEPTANCE-TEST-001-E1",
+  "claim_id": "SFT-ENG-ACCEPTANCE-TEST-001",
+  "frozen_relation": "requirement-test-result-decision-carrier__acceptance-test-bounded__registered-criterion-to-result-relation__requirement-method-threshold-uncertainty-result-and-decision-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-ACCEPTANCE-TEST-001.json",
+  "source_snapshot_hash": "sha256:a2185f89a113d68622040387aa1afb58682ee9e596da0239a6585c4ed8b34426",
+  "target_ids": [
+    "sft-eng-acceptance-test-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-acceptance-test-001-external-engineering-record",
+      "NIST-TRACEABILITY-001",
+      "https://www.nist.gov/metrology/metrological-traceability"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-ACCEPTANCE-TEST-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:requirement-test-result-decision-carrier__registered-criterion-to-result-relation__requirement-method-threshold-uncertainty-result-and-decision-held__acceptance-test-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:requirement-test-result-decision-carrier__registered-criterion-to-result-relation__requirement-method-threshold-uncertainty-result-and-decision-held__acceptance-test-bounded",
+  "falsification_condition": "Reject if target identity, threshold or scoring rule changes after the result opens.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

@@ -1,0 +1,10 @@
+import SFT.MathematicsTranslation.FiniteLiteral
+namespace SFT.MathematicsTranslation.QuantumLearningWitnesses
+open SFT.MathematicsTranslation.FiniteLiteral
+abbrev Word := List String
+def domain : List Word := [["held"],["returned"]]
+def labels := ["held","returned"]
+def support := labels.flatMap fun a => labels.map fun b => [a,b]
+def hypotheses := support.map domain.zip
+def identity : List (Word × String) := [(domain[0]!,"held"),(domain[1]!,"returned")]
+def component (relations : List String) : Nat → Bool

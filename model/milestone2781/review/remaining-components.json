@@ -1,0 +1,4238 @@
+[
+  {
+    "position": 2757,
+    "claim": "SFT-MATH-OAI26-SPHERE-PACKING-001",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2757.json",
+    "compiler_receipt_sha256": "fb15629dd8f41813ad7e9016b9e2db7502aee10d5fa4aa95d16da35f4f55cf28",
+    "source_manifest_required": "sha256:43977065de49bb2da9839de0a9a2e09b8978fc2e093f537fb319c4096cd17f72",
+    "source_manifest_matched": false,
+    "exact_result": "PROVED: The ten-field SharpFullCohnElkiesManuscriptConclusions record holds with every Real replaced by an exact-real name, every Tendsto by its modulus-and-enclosure definition, every eventually-atTop by a generated threshold plus successor proof, and every FullAdmissible/fullQuotient/fullLinearProgram object by its total generated SFT encoding; all ten fields and their original conjunction are retained.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "complete generated packing supports and admissible radial witnesses",
+        "dependency_claims": [
+          "SFT-MATH-GEOM-PACKING-COVERING-TESSELLATION-015",
+          "SFT-MATH-LIMIT-CONTINUUM-002"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "packing-support"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "exact Fourier-support sign and transform certificates",
+        "dependency_claims": [
+          "SFT-MATH-ANAL-HARMONIC-FOURIER-SUPPORT-009"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "fourier-certificate"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "nested rational moduli for roots logarithms exponentials and errors",
+        "dependency_claims": [
+          "SFT-MATH-CALC-RATIONAL-ENCLOSURE-CONVERGENCE-006"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "enclosure-moduli"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "full and radial packing programmes have identical generated quotient boundary",
+        "dependency_claims": [],
+        "premises": [
+          "packing-support",
+          "fourier-certificate"
+        ],
+        "rule": "exact_construction",
+        "step_id": "radial-reduction"
+      },
+      {
+        "check_ids": [
+          "dimension-successor"
+        ],
+        "conclusion": "nine asymptotic and error fields hold at every generated dimension",
+        "dependency_claims": [],
+        "premises": [
+          "radial-reduction",
+          "enclosure-moduli"
+        ],
+        "rule": "universal_successor",
+        "step_id": "asymptotic-fields"
+      },
+      {
+        "check_ids": [
+          "decimal-window"
+        ],
+        "conclusion": "base-two exponent lies in the exact registered decimal interval",
+        "dependency_claims": [],
+        "premises": [
+          "enclosure-moduli"
+        ],
+        "rule": "exact_arithmetic",
+        "step_id": "decimal-field"
+      },
+      {
+        "check_ids": [
+          "ten-fields"
+        ],
+        "conclusion": "REGISTERED_NATIVE_PROPOSITION",
+        "dependency_claims": [],
+        "premises": [
+          "asymptotic-fields",
+          "decimal-field"
+        ],
+        "rule": "record_assembly",
+        "step_id": "record"
+      }
+    ],
+    "checks": [
+      {
+        "actual": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "check_id": "ten-fields",
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "kind": "field_coverage"
+      },
+      {
+        "check_id": "decimal-window",
+        "kind": "rational_order",
+        "left": [
+          604400544291677695341677307053,
+          1000000000000000000000000000000
+        ],
+        "right": [
+          604400544291677695341677307054,
+          1000000000000000000000000000000
+        ]
+      },
+      {
+        "check_id": "dimension-successor",
+        "kind": "successor_trace",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-MATH-OAI26-SPHERE-PACKING-001/derivation_spec_v1.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2757-manifest-difference.json",
+    "source_manifest_observed": "sha256:3e672c4f7395d73e9dbddf8bc228570dc95805121218bed8cfc5965b36b278da"
+  },
+  {
+    "position": 2758,
+    "claim": "SFT-MATH-OAI26-BINARY-CODE-MRRW-002",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2758.json",
+    "compiler_receipt_sha256": "20c8af8d7915c171fd1419abe1303ba207ceeace3e771567651abdc773140380",
+    "source_manifest_required": "sha256:1805e3278e46a66324dc6771ddbcd4ffec171c6796d58c182e8a7fd5b7229031",
+    "source_manifest_matched": false,
+    "exact_result": "PROVED: For every admissible exact-real name d, if d is strictly positive and strictly below one-of-two, then the generated-enclosure value of Hamming binaryRate d is strictly below the generated-enclosure value of mrrwRate d, with a positive rational separation certificate.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "every generated binary code is covered by the exact packing census",
+        "dependency_claims": [
+          "SFT-MATH-COMB-CODING-PACKING-010",
+          "SFT-MATH-LIMIT-CONTINUUM-002"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "code-census"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "binary combined and MRRW rates have coherent exact enclosures",
+        "dependency_claims": [
+          "SFT-MATH-CALC-RATIONAL-ENCLOSURE-CONVERGENCE-006"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "rate-enclosures"
+      },
+      {
+        "check_ids": [
+          "length-successor"
+        ],
+        "conclusion": "binaryRate is at most the combined variational rate for arbitrary admissible distance",
+        "dependency_claims": [],
+        "premises": [
+          "code-census",
+          "rate-enclosures"
+        ],
+        "rule": "universal_successor",
+        "step_id": "projection-bound"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "combined variational rate is strictly below MRRW with positive rational separation",
+        "dependency_claims": [],
+        "premises": [
+          "rate-enclosures"
+        ],
+        "rule": "exact_construction",
+        "step_id": "strict-separation"
+      },
+      {
+        "check_ids": [
+          "strict-chain",
+          "implication"
+        ],
+        "conclusion": "REGISTERED_NATIVE_PROPOSITION",
+        "dependency_claims": [],
+        "premises": [
+          "projection-bound",
+          "strict-separation"
+        ],
+        "rule": "order_transitivity",
+        "step_id": "transitive-bound"
+      }
+    ],
+    "checks": [
+      {
+        "check_id": "strict-chain",
+        "kind": "strict_chain",
+        "values": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "check_id": "implication",
+        "kind": "implication_tautology"
+      },
+      {
+        "check_id": "length-successor",
+        "kind": "successor_trace",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-MATH-OAI26-BINARY-CODE-MRRW-002/derivation_spec_v1.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2758-manifest-difference.json",
+    "source_manifest_observed": "sha256:0a02b983eb581a7e9db4a7e38e4a8c2668e0ff3bf426c1f3786662ce2b9535ca"
+  },
+  {
+    "position": 2759,
+    "claim": "SFT-MATH-OAI26-SPHERICAL-CODE-HIERARCHY-003",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2759.json",
+    "compiler_receipt_sha256": "51b5d4e3eddf93cbf084db019fae5c3ee68cd243943fd7b7fce5352751269216",
+    "source_manifest_required": "sha256:d6365148b78e600939b006751721a45e62c5711cb3fd7b57e2497b47128d579a",
+    "source_manifest_matched": false,
+    "exact_result": "PROVED: For every admissible exact-real name s strictly between structural absence and the One, every generated level r satisfies both strict successor-level inequalities, and the source conjunction linking sphericalCodeRate, localizedHierarchyRate, localizedLevelRate one, localizedRowRate, localizedLevelRate base and classicalLocalizedRate holds with exact enclosure/separation certificates.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "complete spherical-code and packing supports are generated",
+        "dependency_claims": [
+          "SFT-MATH-COMB-CODING-PACKING-010",
+          "SFT-MATH-GEOM-PACKING-COVERING-TESSELLATION-015",
+          "SFT-MATH-CALC-RATIONAL-ENCLOSURE-CONVERGENCE-006",
+          "SFT-MATH-LIMIT-CONTINUUM-002"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "spherical-census"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "all-rank characteristic-minor roots give the fixed-level code bound",
+        "dependency_claims": [],
+        "premises": [
+          "spherical-census"
+        ],
+        "rule": "exact_construction",
+        "step_id": "minor-certificate"
+      },
+      {
+        "check_ids": [
+          "level-successor",
+          "two-level-fields"
+        ],
+        "conclusion": "both hierarchy rates strictly descend at every generated level",
+        "dependency_claims": [],
+        "premises": [
+          "minor-certificate"
+        ],
+        "rule": "universal_successor",
+        "step_id": "level-descent"
+      },
+      {
+        "check_ids": [
+          "hierarchy-chain"
+        ],
+        "conclusion": "localized hierarchy row level and classical rates obey the retained terminal chain",
+        "dependency_claims": [],
+        "premises": [
+          "minor-certificate"
+        ],
+        "rule": "order_transitivity",
+        "step_id": "terminal-chain"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "REGISTERED_NATIVE_PROPOSITION",
+        "dependency_claims": [],
+        "premises": [
+          "level-descent",
+          "terminal-chain"
+        ],
+        "rule": "record_assembly",
+        "step_id": "hierarchy-record"
+      }
+    ],
+    "checks": [
+      {
+        "check_id": "hierarchy-chain",
+        "kind": "strict_chain",
+        "values": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "actual": [
+          "global",
+          "localized"
+        ],
+        "check_id": "two-level-fields",
+        "expected": [
+          "global",
+          "localized"
+        ],
+        "kind": "field_coverage"
+      },
+      {
+        "check_id": "level-successor",
+        "kind": "successor_trace",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-MATH-OAI26-SPHERICAL-CODE-HIERARCHY-003/derivation_spec_v1.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2759-manifest-difference.json",
+    "source_manifest_observed": "sha256:f84448d43b3198f03d8199cb9dcdaf32199ee5551fbd675052fd7cdeac6bf84e"
+  },
+  {
+    "position": 2760,
+    "claim": "SFT-MATH-OAI26-NONSOFIC-GROUP-004",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2760.json",
+    "compiler_receipt_sha256": "9e1cbcc5ff2c74fa5d85ac84a03ae4101ce4f3b52deab0df5c0e8258d53d7e15",
+    "source_manifest_required": "sha256:66628026e04d8c0f4e29d3c734ef739f3b4604602f6bb29f81bf755c4552d920",
+    "source_manifest_matched": false,
+    "exact_result": "PROVED: There exists an admissible generated group description G with a total group-law certificate and a finite presentation certificate such that the exact SFT translation of SoficGroups.Sofic G is false; the negation must exhaust the complete finite-test/permutation-approximation witness grammar rather than infer from carrier rejection.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "generated words and held inverses define the nine-prefix group",
+        "dependency_claims": [
+          "SFT-MATH-ALG-GROUP-HELD-INVERSE-004",
+          "SFT-MATH-LOGIC-MODEL-INTERPRETATION-006"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "group-law"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "all finite test sets and permutation actions occur in the approximation grammar",
+        "dependency_claims": [
+          "SFT-MATH-ALG-PERMUTATION-GROUP-ACTION-005",
+          "SFT-MATH-LIMIT-CONTINUUM-002"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "permutation-tests"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the nine-prefix group has the explicit finite presentation",
+        "dependency_claims": [],
+        "premises": [
+          "group-law"
+        ],
+        "rule": "exact_construction",
+        "step_id": "finite-presentation"
+      },
+      {
+        "check_ids": [
+          "finite-tests"
+        ],
+        "conclusion": "a sofic approximation would generate an LEF model for the local prefix group",
+        "dependency_claims": [],
+        "premises": [
+          "permutation-tests"
+        ],
+        "rule": "universal_successor",
+        "step_id": "sofic-implies-lef"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the complete local multiplication table obstruction refutes every LEF candidate",
+        "dependency_claims": [],
+        "premises": [
+          "group-law",
+          "permutation-tests"
+        ],
+        "rule": "exhaustive_negation",
+        "step_id": "not-lef"
+      },
+      {
+        "check_ids": [
+          "contradiction"
+        ],
+        "conclusion": "the generated nine-prefix group is not sofic",
+        "dependency_claims": [],
+        "premises": [
+          "sofic-implies-lef",
+          "not-lef"
+        ],
+        "rule": "contradiction",
+        "step_id": "not-sofic"
+      },
+      {
+        "check_ids": [
+          "presentation-fields"
+        ],
+        "conclusion": "REGISTERED_NATIVE_PROPOSITION",
+        "dependency_claims": [],
+        "premises": [
+          "finite-presentation",
+          "not-sofic"
+        ],
+        "rule": "existential_witness",
+        "step_id": "group-witness"
+      }
+    ],
+    "checks": [
+      {
+        "actual": [
+          "generators",
+          "relators",
+          "law",
+          "finite-presentation",
+          "not-sofic"
+        ],
+        "check_id": "presentation-fields",
+        "expected": [
+          "generators",
+          "relators",
+          "law",
+          "finite-presentation",
+          "not-sofic"
+        ],
+        "kind": "field_coverage"
+      },
+      {
+        "check_id": "contradiction",
+        "kind": "contradiction_tautology"
+      },
+      {
+        "check_id": "finite-tests",
+        "kind": "successor_trace",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-MATH-OAI26-NONSOFIC-GROUP-004/derivation_spec_v1.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2760-manifest-difference.json",
+    "source_manifest_observed": "sha256:1077313d28f5f10407ac1b0770c677318094f1b2f8b8e7936d204413a766f018"
+  },
+  {
+    "position": 2761,
+    "claim": "SFT-MATH-OAI26-CONNES-RIGIDITY-005",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2761.json",
+    "compiler_receipt_sha256": "48414840d3fe7da5142abbdead79182a3d52d0af86457121873458a35d381b00",
+    "source_manifest_required": "sha256:2d89c55711b7d52991c62cf75b8e1487513e0af390d18d530fa8af369541a2d8",
+    "source_manifest_matched": false,
+    "exact_result": "PROVED: There exist a generated countable-discrete-group description Lambda and a successor generator Gamma for group descriptions satisfying every source FG, ICC, property-(T), tracial-factor-isomorphism and group-nonisomorphism conjunct, with each universal natural quantifier carried by base-and-successor certificates and every operator/factor relation carried by exact generated support.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "Lambda and the Gamma successor family have generated finite presentations",
+        "dependency_claims": [
+          "SFT-MATH-ALG-GROUP-HELD-INVERSE-004",
+          "SFT-MATH-MEAS-FINITE-SUPPORT-INTEGRATION-005"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "group-family"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the generated representation actions carry a uniform property-T gap",
+        "dependency_claims": [
+          "SFT-MATH-ALG-REPRESENTATION-ACTION-DECOMPOSITION-013",
+          "SFT-MATH-LIMIT-CONTINUUM-002"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "representation-gap"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "finite-support operator traces generate exact factor equivalences",
+        "dependency_claims": [
+          "SFT-MATH-ANAL-BOUNDED-COMPACT-OPERATOR-008"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "operator-traces"
+      },
+      {
+        "check_ids": [
+          "family-successor"
+        ],
+        "conclusion": "Lambda and every Gamma are FG ICC and property-T",
+        "dependency_claims": [],
+        "premises": [
+          "group-family",
+          "representation-gap"
+        ],
+        "rule": "universal_successor",
+        "step_id": "fg-icc-t"
+      },
+      {
+        "check_ids": [
+          "family-successor"
+        ],
+        "conclusion": "every Gamma factor is isomorphic to Lambda and hence pairwise",
+        "dependency_claims": [],
+        "premises": [
+          "operator-traces"
+        ],
+        "rule": "universal_successor",
+        "step_id": "factor-isomorphisms"
+      },
+      {
+        "check_ids": [
+          "parameter-separation"
+        ],
+        "conclusion": "distinct parameters have incompatible generated group invariants and Lambda has the excluded invariant",
+        "dependency_claims": [],
+        "premises": [
+          "group-family"
+        ],
+        "rule": "exhaustive_negation",
+        "step_id": "group-separation"
+      },
+      {
+        "check_ids": [
+          "family-fields"
+        ],
+        "conclusion": "REGISTERED_NATIVE_PROPOSITION",
+        "dependency_claims": [],
+        "premises": [
+          "fg-icc-t",
+          "factor-isomorphisms",
+          "group-separation"
+        ],
+        "rule": "existential_witness",
+        "step_id": "connes-record"
+      }
+    ],
+    "checks": [
+      {
+        "actual": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "check_id": "family-fields",
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "kind": "field_coverage"
+      },
+      {
+        "check_id": "parameter-separation",
+        "kind": "all_unique",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ]
+      },
+      {
+        "check_id": "family-successor",
+        "kind": "successor_trace",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-MATH-OAI26-CONNES-RIGIDITY-005/derivation_spec_v1.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2761-manifest-difference.json",
+    "source_manifest_observed": "sha256:09a78a85d71ae31da42f4cf0cb8300d07d0232224b3985088829460d24e51df4"
+  },
+  {
+    "position": 2762,
+    "claim": "SFT-COMP-OAI26-PERMANENT-FORMULA-001",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2762.json",
+    "compiler_receipt_sha256": "02f3c281f3a68886f5dd7cc4a9c903e12ead5df58267246984add42011955437",
+    "source_manifest_required": "sha256:dd9b155e7576336a599f6e371ec5dd434fd5e5ef75b29e4732b1e21861fc6664",
+    "source_manifest_matched": false,
+    "exact_result": "PROVED: For every generated n at least thirty-two and every admissible canonical encoding of a valid rational formula over structurally paired exact complex coordinates whose evaluation equals the encoded permanent polynomial in the encoded fraction ring, the source lower bound on variable leaves holds as an exact-real enclosure inequality.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "every admissible rational formula has a canonical syntax and exact evaluation trace",
+        "dependency_claims": [
+          "SFT-MATH-SYMB-CANONICAL-EXPRESSION-001",
+          "SFT-COMP-CPLXX-ARBITRARY-FOLD-CIRCUIT-LOWER-024"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "formula-syntax"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the permanent expression retains every permutation monomial",
+        "dependency_claims": [
+          "SFT-COMP-CPLXX-FORMULA-BRANCHING-CIRCUIT-014",
+          "SFT-MATH-CALC-RATIONAL-ENCLOSURE-CONVERGENCE-006"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "permanent-support"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "cyclic matching blocks force the fourth-power transcendence lower bound",
+        "dependency_claims": [],
+        "premises": [
+          "formula-syntax",
+          "permanent-support"
+        ],
+        "rule": "exact_construction",
+        "step_id": "matching-certificate"
+      },
+      {
+        "check_ids": [
+          "constant-conversion",
+          "thresholds"
+        ],
+        "conclusion": "the fourth-power bound converts to the 192 log-base-two variable-leaf bound",
+        "dependency_claims": [],
+        "premises": [
+          "matching-certificate"
+        ],
+        "rule": "exact_arithmetic",
+        "step_id": "resource-conversion"
+      },
+      {
+        "check_ids": [
+          "formula-fields"
+        ],
+        "conclusion": "REGISTERED_NATIVE_PROPOSITION",
+        "dependency_claims": [],
+        "premises": [
+          "formula-syntax",
+          "resource-conversion"
+        ],
+        "rule": "universal_successor",
+        "step_id": "formula-theorem"
+      }
+    ],
+    "checks": [
+      {
+        "check_id": "constant-conversion",
+        "kind": "integer_equality",
+        "left": 384,
+        "right": 384
+      },
+      {
+        "bound": 32,
+        "check_id": "thresholds",
+        "kind": "all_at_least",
+        "values": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96
+        ]
+      },
+      {
+        "actual": [
+          "valid",
+          "evaluation",
+          "variables",
+          "leaves",
+          "bound"
+        ],
+        "check_id": "formula-fields",
+        "expected": [
+          "valid",
+          "evaluation",
+          "variables",
+          "leaves",
+          "bound"
+        ],
+        "kind": "field_coverage"
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-COMP-OAI26-PERMANENT-FORMULA-001/derivation_spec_v1.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2762-manifest-difference.json",
+    "source_manifest_observed": "sha256:30e4758821e152670abd1cbd23efb8e6088fabf02fa36495b4fd84d78f716e04"
+  },
+  {
+    "position": 2763,
+    "claim": "SFT-QUANTUM-OAI26-PARALLEL-REPETITION-001",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2763.json",
+    "compiler_receipt_sha256": "a2a9d7521d49f43e56aa95e73c35adac281a68bbc361b0e17375186a5c02a864",
+    "source_manifest_required": "sha256:55124aea5e4e6c1a8910d5ffabd751ef46c81db0691d9147382e4abe9f9d8712",
+    "source_manifest_matched": false,
+    "exact_result": "PROVED: There exists one positive exact-real name c such that for every complete finite generated question/answer carrier and every admitted encoded two-player game with nonempty answer carriers and positive exact entangled-value gap, every positive generated repetition count satisfies the complete source exponential inequality under the exact strategy-value and logarithm/exponential enclosure translations.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "all finite questions answers and strategies are retained exactly",
+        "dependency_claims": [
+          "SFT-QUANTUM-ENTANGLEMENT-001",
+          "SFT-QUANTUM-QCPLXX-REDUCTION-018"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "game-support"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "parallel repetition preserves the complete work depth support and communication ledger",
+        "dependency_claims": [
+          "SFT-QUANTUM-QCPLXX-PARALLEL-016",
+          "SFT-MATH-CALC-RATIONAL-ENCLOSURE-CONVERGENCE-006"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "parallel-ledger"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "postselected repeated strategies round to one-game strategies with exact loss accounting",
+        "dependency_claims": [],
+        "premises": [
+          "game-support",
+          "parallel-ledger"
+        ],
+        "rule": "exact_construction",
+        "step_id": "rounding"
+      },
+      {
+        "check_ids": [
+          "positive-c",
+          "answer-product"
+        ],
+        "conclusion": "one positive game-independent rational enclosure c satisfies the rounding inequality",
+        "dependency_claims": [],
+        "premises": [
+          "rounding"
+        ],
+        "rule": "existential_witness",
+        "step_id": "uniform-constant"
+      },
+      {
+        "check_ids": [
+          "repetition-successor"
+        ],
+        "conclusion": "the registered exponential upper bound holds for every positive repetition count",
+        "dependency_claims": [],
+        "premises": [
+          "uniform-constant",
+          "parallel-ledger"
+        ],
+        "rule": "universal_successor",
+        "step_id": "exponential-induction"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "REGISTERED_NATIVE_PROPOSITION",
+        "dependency_claims": [],
+        "premises": [
+          "uniform-constant",
+          "exponential-induction"
+        ],
+        "rule": "record_assembly",
+        "step_id": "quantum-theorem"
+      }
+    ],
+    "checks": [
+      {
+        "check_id": "positive-c",
+        "kind": "rational_order",
+        "left": [
+          0,
+          1
+        ],
+        "right": [
+          1,
+          4096
+        ]
+      },
+      {
+        "axes": [
+          2,
+          3
+        ],
+        "check_id": "answer-product",
+        "expected": 6,
+        "kind": "finite_product_count"
+      },
+      {
+        "check_id": "repetition-successor",
+        "kind": "successor_trace",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-QUANTUM-OAI26-PARALLEL-REPETITION-001/derivation_spec_v1.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2763-manifest-difference.json",
+    "source_manifest_observed": "sha256:1433386ff46dda166d65df17e8aa1380c4d03e5da6d986f824704328ac050b70"
+  },
+  {
+    "position": 2764,
+    "claim": "SFT-COMP-OAI26-GAPCVP400-002",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2764.json",
+    "compiler_receipt_sha256": "7f51e4bf3d34e91d8e10cde3bd4a4abb55631f03911991c0865c23506d6796e0",
+    "source_manifest_required": "sha256:5f1bcf2084a4a609e44a6fa00c51cf89497704c96e3c879f078e408da712de72",
+    "source_manifest_matched": false,
+    "exact_result": "PROVED: For every admissible generated bit language carrying an exact SFT IsNP witness, there exists a total generated bit-list reduction to the exact encoded gapCVP400 promise, a polynomial-resource machine certificate, and complete per-input yes-preservation and no-preservation proofs; the four PromiseReduction fields are retained.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "integer lattice instances and squared distances have exact encodings",
+        "dependency_claims": [
+          "SFT-MATH-GEOM-DISCRETE-LATTICE-POLYTOPE-006",
+          "SFT-COMP-CPLXX-REDUCTION-COMPLETE-PROBLEM-021"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "lattice-carrier"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "NP witnesses transport through total verdict-preserving maps with explicit overhead",
+        "dependency_claims": [
+          "SFT-MATH-GEOM-EUCLIDEAN-DISTANCE-002",
+          "SFT-COMP-CPLXX-APPROXIMATION-RATIO-026"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "reduction-law"
+      },
+      {
+        "check_ids": [
+          "bit-roundtrip",
+          "factor"
+        ],
+        "conclusion": "GapCVP400 instances round-trip through the generated bit-list encoding",
+        "dependency_claims": [],
+        "premises": [
+          "lattice-carrier"
+        ],
+        "rule": "exact_construction",
+        "step_id": "binary-encoding"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the generated map preserves every YES input and every NO input",
+        "dependency_claims": [],
+        "premises": [
+          "binary-encoding",
+          "reduction-law"
+        ],
+        "rule": "exact_construction",
+        "step_id": "promise-map"
+      },
+      {
+        "check_ids": [
+          "reduction-fields"
+        ],
+        "conclusion": "REGISTERED_NATIVE_PROPOSITION",
+        "dependency_claims": [],
+        "premises": [
+          "promise-map"
+        ],
+        "rule": "universal_successor",
+        "step_id": "np-hardness"
+      }
+    ],
+    "checks": [
+      {
+        "check_id": "bit-roundtrip",
+        "kind": "bool_word_roundtrip",
+        "maximum_length": 6
+      },
+      {
+        "check_id": "factor",
+        "kind": "integer_equality",
+        "left": 400,
+        "right": 400
+      },
+      {
+        "actual": [
+          "map",
+          "polynomial_time",
+          "completeness",
+          "soundness"
+        ],
+        "check_id": "reduction-fields",
+        "expected": [
+          "map",
+          "polynomial_time",
+          "completeness",
+          "soundness"
+        ],
+        "kind": "field_coverage"
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-COMP-OAI26-GAPCVP400-002/derivation_spec_v1.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2764-manifest-difference.json",
+    "source_manifest_observed": "sha256:3a08d01367b4ed62e9f11cea8e65322af96a0605b2331b68406c9c4c3625e476"
+  },
+  {
+    "position": 2765,
+    "claim": "SFT-MATH-OAI26-EHRHART-VOLUME-006",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2765.json",
+    "compiler_receipt_sha256": "997a10a57e6eda627fc52b407307a50dd7d9dcdaae752ea9990a808d94f358f8",
+    "source_manifest_required": "sha256:b7e36f8b3acfb5bbee41df2631ca62f302617f4af38fb7457eb0f9186869afe3",
+    "source_manifest_matched": false,
+    "exact_result": "PROVED: For every positive generated dimension and every admissible exact generated encoding of a real-space set with certificates for the source convexity, compactness, nonempty interior, centered barycenter and unique interior lattice point hypotheses, the exact normalized-volume enclosure is at most (n plus One)^n divided by n factorial.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "every admissible body is generated with convex compact interior and barycenter certificates",
+        "dependency_claims": [
+          "SFT-MATH-GEOM-CONVEX-HULL-SEPARATION-005",
+          "SFT-MATH-MEAS-CONVERGENCE-FINITE-WITNESS-010"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "body-generator"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the complete interior lattice support contains only the centered point",
+        "dependency_claims": [
+          "SFT-MATH-GEOM-DISCRETE-LATTICE-POLYTOPE-006",
+          "SFT-MATH-CALC-RATIONAL-ENCLOSURE-CONVERGENCE-006"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "lattice-support"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "finite-support moment sums have an exact rational convergence modulus",
+        "dependency_claims": [
+          "SFT-MATH-MEAS-FINITE-SUPPORT-INTEGRATION-005"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "moment-convergence"
+      },
+      {
+        "check_ids": [
+          "body-fields"
+        ],
+        "conclusion": "the source hypotheses form a generated centered body",
+        "dependency_claims": [],
+        "premises": [
+          "body-generator",
+          "lattice-support"
+        ],
+        "rule": "record_assembly",
+        "step_id": "centered-body"
+      },
+      {
+        "check_ids": [
+          "factorials",
+          "dimension-successor"
+        ],
+        "conclusion": "normalized volume is bounded by the exact (n+One)^n over n-factorial enclosure",
+        "dependency_claims": [],
+        "premises": [
+          "centered-body",
+          "moment-convergence"
+        ],
+        "rule": "universal_successor",
+        "step_id": "sharp-bound"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "REGISTERED_NATIVE_PROPOSITION",
+        "dependency_claims": [],
+        "premises": [
+          "sharp-bound"
+        ],
+        "rule": "implication",
+        "step_id": "ehrhart-theorem"
+      }
+    ],
+    "checks": [
+      {
+        "check_id": "factorials",
+        "kind": "factorial_table",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "actual": [
+          "convex",
+          "compact",
+          "interior",
+          "centered",
+          "unique-lattice-point"
+        ],
+        "check_id": "body-fields",
+        "expected": [
+          "convex",
+          "compact",
+          "interior",
+          "centered",
+          "unique-lattice-point"
+        ],
+        "kind": "field_coverage"
+      },
+      {
+        "check_id": "dimension-successor",
+        "kind": "successor_trace",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-MATH-OAI26-EHRHART-VOLUME-006/derivation_spec_v1.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2765-manifest-difference.json",
+    "source_manifest_observed": "sha256:e71d9595724767f5de9b0e2146976fb533b1e4160f5ffaac2352128edca46181"
+  },
+  {
+    "position": 2766,
+    "claim": "SFT-MATH-OAI26-MULTICOLOUR-RAMSEY-007",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2766.json",
+    "compiler_receipt_sha256": "b5a66b5c9b716003e24ed7e54d4e34a1856ece04a2bb363bad2b6093cfe38c51",
+    "source_manifest_required": "sha256:bfb36680e558f673eaf6e7cbce5d5fa3ccfb36f30d753c7c896f37a072141095",
+    "source_manifest_matched": false,
+    "exact_result": "PROVED: The original two-conjunct proposition holds: every generated colour count k at least two satisfies the full explicit lower bound through exact exp/log/fractional-power enclosures, and a generated threshold/modulus plus successor proof establishes divergence of the k-th-root sequence beyond every supplied exact bound.",
+    "steps": [
+      {
+        "check_ids": [
+          "k6-colourings"
+        ],
+        "conclusion": "every declared edge colouring is generated exactly once",
+        "dependency_claims": [
+          "SFT-MATH-COMB-RAMSEY-FORCING-011",
+          "SFT-MATH-GRAPH-COLOURING-CONSTRAINT-006",
+          "SFT-MATH-LIMIT-CONTINUUM-002"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "colouring-census"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "separated palette codes retain every colour and word",
+        "dependency_claims": [
+          "SFT-MATH-COMB-CODING-PACKING-010",
+          "SFT-MATH-CALC-RATIONAL-ENCLOSURE-CONVERGENCE-006"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "palette-packing"
+      },
+      {
+        "check_ids": [
+          "constant-positive",
+          "colour-successor"
+        ],
+        "conclusion": "the explicit lower bound holds for every generated colour count at least two",
+        "dependency_claims": [],
+        "premises": [
+          "colouring-census",
+          "palette-packing"
+        ],
+        "rule": "universal_successor",
+        "step_id": "quantitative-bound"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "every supplied exact bound yields a generated threshold beyond which the Ramsey root exceeds it",
+        "dependency_claims": [],
+        "premises": [
+          "quantitative-bound"
+        ],
+        "rule": "exact_construction",
+        "step_id": "divergence-modulus"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "REGISTERED_NATIVE_PROPOSITION",
+        "dependency_claims": [],
+        "premises": [
+          "quantitative-bound",
+          "divergence-modulus"
+        ],
+        "rule": "record_assembly",
+        "step_id": "ramsey-conjunction"
+      }
+    ],
+    "checks": [
+      {
+        "check_id": "k6-colourings",
+        "kind": "ramsey_k6_two_colour"
+      },
+      {
+        "check_id": "constant-positive",
+        "kind": "rational_order",
+        "left": [
+          0,
+          1
+        ],
+        "right": [
+          1,
+          6
+        ]
+      },
+      {
+        "check_id": "colour-successor",
+        "kind": "successor_trace",
+        "values": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-MATH-OAI26-MULTICOLOUR-RAMSEY-007/derivation_spec_v1.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2766-manifest-difference.json",
+    "source_manifest_observed": "sha256:8646933a0309a18bd3f7c0bc3e04746618e0aadb490f55af106328cffb5d6ba1"
+  },
+  {
+    "position": 2767,
+    "claim": "SFT-MATH-OAI26-COMPACTNESS-008",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2767.json",
+    "compiler_receipt_sha256": "2d9acdec8f7c22dd56be390c46cc0dbe862760e1853132aad80a8a4567224258",
+    "source_manifest_required": "sha256:78513b8527a84838ef1641ffc5ed3403ea5b4c8dccbe969b4eaf90fe4bc14190",
+    "source_manifest_matched": false,
+    "exact_result": "PROVED: There exist one complete finite generated forbidden-graph family and positive exact-real names c and C satisfying every source geometry, member-lower, all-host, all-size, exponent, noncompactness and conjecture-negation conjunct; both negations require actual predicate refutations under their exact translations.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "the complete proposed forbidden family and every finite host graph are generated",
+        "dependency_claims": [
+          "SFT-MATH-COMB-EXTREMAL-SET-SYSTEM-007",
+          "SFT-MATH-GRAPH-MATCHING-COVERING-PACKING-007",
+          "SFT-MATH-GRAPH-COLOURING-CONSTRAINT-006",
+          "SFT-MATH-CALC-RATIONAL-ENCLOSURE-CONVERGENCE-006",
+          "SFT-MATH-LIMIT-CONTINUUM-002"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "family-census"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "every family member is connected bipartite and cyclic",
+        "dependency_claims": [],
+        "premises": [
+          "family-census"
+        ],
+        "rule": "exact_construction",
+        "step_id": "graph-geometry"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "one positive exact c supplies the uniform member lower bound",
+        "dependency_claims": [],
+        "premises": [
+          "family-census"
+        ],
+        "rule": "exact_construction",
+        "step_id": "uniform-lower"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "every family-free host and every size satisfy the sixteenth-power bound",
+        "dependency_claims": [],
+        "premises": [
+          "family-census"
+        ],
+        "rule": "universal_successor",
+        "step_id": "host-bound"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the compactness predicate and the complete conjecture statement are both refuted",
+        "dependency_claims": [],
+        "premises": [
+          "uniform-lower",
+          "host-bound"
+        ],
+        "rule": "exhaustive_negation",
+        "step_id": "noncompactness"
+      },
+      {
+        "check_ids": [
+          "exponent-identity",
+          "gap-positive",
+          "family-fields"
+        ],
+        "conclusion": "REGISTERED_NATIVE_PROPOSITION",
+        "dependency_claims": [],
+        "premises": [
+          "graph-geometry",
+          "uniform-lower",
+          "host-bound",
+          "noncompactness"
+        ],
+        "rule": "existential_witness",
+        "step_id": "compactness-witness"
+      }
+    ],
+    "checks": [
+      {
+        "check_id": "exponent-identity",
+        "kind": "rational_equality",
+        "left": [
+          21,
+          16
+        ],
+        "right": [
+          63,
+          48
+        ]
+      },
+      {
+        "check_id": "gap-positive",
+        "kind": "rational_order",
+        "left": [
+          0,
+          1
+        ],
+        "right": [
+          1,
+          48
+        ]
+      },
+      {
+        "actual": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "check_id": "family-fields",
+        "expected": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "kind": "field_coverage"
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-MATH-OAI26-COMPACTNESS-008/derivation_spec_v1.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2767-manifest-difference.json",
+    "source_manifest_observed": "sha256:2e01757eecd975d838e4a131c2376d37f9a191fa1892aebed8832f77044028bb"
+  },
+  {
+    "position": 2768,
+    "claim": "SFT-MATH-OAI26-TWO-DEGENERATE-009",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2768.json",
+    "compiler_receipt_sha256": "0cefa2d72b7bd973444cb1e970a61fb11b9ba7b545245560ebadb5d0d9543b76",
+    "source_manifest_required": "sha256:4b38a8ed2c937556019e5213c8ad7e7a47848a0fc68e93a3146649cb3a94ba9a",
+    "source_manifest_matched": false,
+    "exact_result": "PROVED: There exist a generated vertex count q and complete finite graph H satisfying the exact connected, bipartite, two-degenerate and every-two-colouring degree conjuncts, together with positive exact-real names c and epsilon and a generated threshold plus successor proof for the complete extremal-number lower bound.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "the generated pair graph retains every vertex and edge",
+        "dependency_claims": [
+          "SFT-MATH-COMB-EXTREMAL-SET-SYSTEM-007",
+          "SFT-MATH-GRAPH-MATCHING-COVERING-PACKING-007",
+          "SFT-MATH-LIMIT-CONTINUUM-002"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "pair-graph"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the pair graph is connected bipartite and two-degenerate",
+        "dependency_claims": [],
+        "premises": [
+          "pair-graph"
+        ],
+        "rule": "exact_construction",
+        "step_id": "structural-properties"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "every two-colouring and both sides have maximum degree greater than two",
+        "dependency_claims": [],
+        "premises": [
+          "pair-graph"
+        ],
+        "rule": "exhaustive_negation",
+        "step_id": "colour-degree"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the retained-word census supplies a positive exponent gain on a cofinal size sequence",
+        "dependency_claims": [
+          "SFT-MATH-GRAPH-COLOURING-CONSTRAINT-006",
+          "SFT-MATH-CALC-RATIONAL-ENCLOSURE-CONVERGENCE-006"
+        ],
+        "premises": [
+          "pair-graph"
+        ],
+        "rule": "dependency_composition",
+        "step_id": "extremal-subsequence"
+      },
+      {
+        "check_ids": [
+          "size-successor"
+        ],
+        "conclusion": "the doubling bracket transports the lower bound to every sufficiently large generated size",
+        "dependency_claims": [],
+        "premises": [
+          "extremal-subsequence"
+        ],
+        "rule": "universal_successor",
+        "step_id": "all-large-sizes"
+      },
+      {
+        "check_ids": [
+          "epsilon-positive",
+          "exponent-gain",
+          "graph-fields"
+        ],
+        "conclusion": "REGISTERED_NATIVE_PROPOSITION",
+        "dependency_claims": [],
+        "premises": [
+          "structural-properties",
+          "colour-degree",
+          "all-large-sizes"
+        ],
+        "rule": "existential_witness",
+        "step_id": "two-degenerate-witness"
+      }
+    ],
+    "checks": [
+      {
+        "check_id": "epsilon-positive",
+        "kind": "rational_order",
+        "left": [
+          0,
+          1
+        ],
+        "right": [
+          1,
+          96
+        ]
+      },
+      {
+        "check_id": "exponent-gain",
+        "kind": "rational_order",
+        "left": [
+          3,
+          2
+        ],
+        "right": [
+          145,
+          96
+        ]
+      },
+      {
+        "actual": [
+          "connected",
+          "bipartite",
+          "two-degenerate",
+          "colour-degree",
+          "eventual-bound"
+        ],
+        "check_id": "graph-fields",
+        "expected": [
+          "connected",
+          "bipartite",
+          "two-degenerate",
+          "colour-degree",
+          "eventual-bound"
+        ],
+        "kind": "field_coverage"
+      },
+      {
+        "check_id": "size-successor",
+        "kind": "successor_trace",
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-MATH-OAI26-TWO-DEGENERATE-009/derivation_spec_v1.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2768-manifest-difference.json",
+    "source_manifest_observed": "sha256:b0e115429a3e05d1bfd9e0e805b5713fecffe27575354dc696c936a237586acf"
+  },
+  {
+    "position": 2769,
+    "claim": "SFT-MATH-OAI26-SPHERE-PACKING-VALIDITY-001",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2769.json",
+    "compiler_receipt_sha256": "5dab175937df6c2ab97ba8caa40e7b533a47f621cc5f80ce91e9845f13b0630f",
+    "source_manifest_required": "sha256:c2cafa83ede488cafb10a435c6fd3b2f014ff465a309bea010b06d490ebaab5f",
+    "source_manifest_matched": true,
+    "exact_result": "DISPROVED: SFTValid(exact frozen artifact PackingBounds.sharpFullCohnElkiesManuscriptConclusions). SFT validity forces an empty axiom vector and admitted carriers; the exact source exposes three axioms and the theorem-specific excluded component. The assumption therefore entails a contradiction.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "SFT validity requires empty registered axioms, zero free parameters, generated-domain proof objects and a root-bound complete trace",
+        "dependency_claims": [
+          "SFT-FOUNDATION-ADMISSION-ENFORCEMENT-001",
+          "SFT-MATH-LOGIC-PROOF-001"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "admission-laws"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFT admits generated exact refinement certificates and denies completed infinity or an ungenerated continuum as proof objects.",
+        "dependency_claims": [
+          "SFT-FOUNDATION-COUNT-001",
+          "SFT-FOUNDATION-EXACT-OPERATIONS-001",
+          "SFT-MATH-LIMIT-CONTINUUM-002",
+          "SFT-MATH-ANAL-HARMONIC-FOURIER-SUPPORT-009"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "domain-laws"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the exact frozen declaration, quantifiers, axiom vector and theorem-specific source tokens are fixed",
+        "dependency_claims": [],
+        "premises": [],
+        "rule": "exact_source_extraction",
+        "step_id": "exact-artifact"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFTValid(exact frozen artifact PackingBounds.sharpFullCohnElkiesManuscriptConclusions)",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact"
+        ],
+        "rule": "validity_assumption",
+        "step_id": "assume-source-valid"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the submitted artifact has zero registered axioms and every necessary source carrier is SFT-admitted",
+        "dependency_claims": [],
+        "premises": [
+          "admission-laws",
+          "assume-source-valid"
+        ],
+        "rule": "definition_elimination",
+        "step_id": "validity-requirements"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the artifact has three registered axioms and requires completed real-valued dimension limits and completed error functions",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact",
+          "domain-laws"
+        ],
+        "rule": "exact_source_extraction",
+        "step_id": "source-failures"
+      },
+      {
+        "check_ids": [
+          "axiom-zero-nonzero-contradiction"
+        ],
+        "conclusion": "the same exact artifact has both zero registered axioms and three registered axioms",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "contradiction",
+        "step_id": "axiom-contradiction"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the same necessary source component is both SFT-admitted and excluded by the governing SFT domain law",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "carrier_conflict",
+        "step_id": "carrier-conflict"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "Not SFTValid(exact frozen artifact PackingBounds.sharpFullCohnElkiesManuscriptConclusions): assuming this artifact is an SFT-valid derivation forces the axiom vector to be empty and every necessary carrier to be SFT-admitted, while the exact frozen source exposes the nonempty vector [propext, Classical.choice, Quot.sound] and requires completed real-valued dimension limits and completed error functions.",
+        "dependency_claims": [],
+        "premises": [
+          "assume-source-valid",
+          "axiom-contradiction",
+          "carrier-conflict"
+        ],
+        "rule": "negation_introduction",
+        "step_id": "validity-negation"
+      },
+      {
+        "check_ids": [
+          "source-native-distinct",
+          "nontransfer-flags"
+        ],
+        "conclusion": "REGISTERED_SOURCE_VALIDITY_NEGATION",
+        "dependency_claims": [],
+        "premises": [
+          "validity-negation"
+        ],
+        "rule": "nontransfer",
+        "step_id": "nontransfer"
+      }
+    ],
+    "checks": [
+      {
+        "actual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "check_id": "source-axiom-vector",
+        "expected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "kind": "exact_list"
+      },
+      {
+        "check_id": "axiom-zero-nonzero-contradiction",
+        "kind": "zero_nonzero_contradiction",
+        "observed": 3,
+        "required": 0
+      },
+      {
+        "check_id": "source-token-coverage",
+        "kind": "token_coverage",
+        "observed": [
+          "SharpFullCohnElkiesManuscriptConclusions",
+          "Tendsto",
+          "Real.pi",
+          "Real.exp",
+          "atTop"
+        ],
+        "required": [
+          "SharpFullCohnElkiesManuscriptConclusions",
+          "Tendsto",
+          "Real.pi",
+          "Real.exp",
+          "atTop"
+        ]
+      },
+      {
+        "check_id": "source-native-distinct",
+        "kind": "distinct_identity",
+        "left": "sha256:c353ab9ee35ae4d58e8a66325200304d0eeef96eab9f4282d6afbf3e9c0ce70a",
+        "right": "sha256:2decaf3413770a4bd4e349037fa8d5c6364d27d1961bf5d33ad16a414bfd17c0"
+      },
+      {
+        "check_id": "nontransfer-flags",
+        "kind": "all_false",
+        "values": [
+          false,
+          false
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-MATH-OAI26-SPHERE-PACKING-VALIDITY-001/derivation_spec_v2.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2769-source.json"
+  },
+  {
+    "position": 2770,
+    "claim": "SFT-MATH-OAI26-BINARY-CODE-MRRW-VALIDITY-002",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2770.json",
+    "compiler_receipt_sha256": "43d30292a20c0af758eddb776cb4608112bd2f5c59efa63fcdc70af8d46a552b",
+    "source_manifest_required": "sha256:7e953c6221d74b2beaeb362b244030621c966bad655c9d43939eb8ee524267ad",
+    "source_manifest_matched": true,
+    "exact_result": "DISPROVED: SFTValid(exact frozen artifact MetricCodes.Johnson.binaryRate_lt_mrrw). SFT validity forces an empty axiom vector and admitted carriers; the exact source exposes three axioms and the theorem-specific excluded component. The assumption therefore entails a contradiction.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "SFT validity requires empty registered axioms, zero free parameters, generated-domain proof objects and a root-bound complete trace",
+        "dependency_claims": [
+          "SFT-FOUNDATION-ADMISSION-ENFORCEMENT-001",
+          "SFT-MATH-LOGIC-PROOF-001"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "admission-laws"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFT coding closes generated finite code censuses and exact enclosures, not a completed real limsup carrier.",
+        "dependency_claims": [
+          "SFT-MATH-COMB-CODING-PACKING-010",
+          "SFT-MATH-CALC-RATIONAL-ENCLOSURE-CONVERGENCE-006",
+          "SFT-MATH-LIMIT-CONTINUUM-002"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "domain-laws"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the exact frozen declaration, quantifiers, axiom vector and theorem-specific source tokens are fixed",
+        "dependency_claims": [],
+        "premises": [],
+        "rule": "exact_source_extraction",
+        "step_id": "exact-artifact"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFTValid(exact frozen artifact MetricCodes.Johnson.binaryRate_lt_mrrw)",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact"
+        ],
+        "rule": "validity_assumption",
+        "step_id": "assume-source-valid"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the submitted artifact has zero registered axioms and every necessary source carrier is SFT-admitted",
+        "dependency_claims": [],
+        "premises": [
+          "admission-laws",
+          "assume-source-valid"
+        ],
+        "rule": "definition_elimination",
+        "step_id": "validity-requirements"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the artifact has three registered axioms and requires completed real asymptotic rates defined through limsup, infimum, roots and logarithms",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact",
+          "domain-laws"
+        ],
+        "rule": "exact_source_extraction",
+        "step_id": "source-failures"
+      },
+      {
+        "check_ids": [
+          "axiom-zero-nonzero-contradiction"
+        ],
+        "conclusion": "the same exact artifact has both zero registered axioms and three registered axioms",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "contradiction",
+        "step_id": "axiom-contradiction"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the same necessary source component is both SFT-admitted and excluded by the governing SFT domain law",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "carrier_conflict",
+        "step_id": "carrier-conflict"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "Not SFTValid(exact frozen artifact MetricCodes.Johnson.binaryRate_lt_mrrw): assuming this artifact is an SFT-valid derivation forces the axiom vector to be empty and every necessary carrier to be SFT-admitted, while the exact frozen source exposes the nonempty vector [propext, Classical.choice, Quot.sound] and requires completed real asymptotic rates defined through limsup, infimum, roots and logarithms.",
+        "dependency_claims": [],
+        "premises": [
+          "assume-source-valid",
+          "axiom-contradiction",
+          "carrier-conflict"
+        ],
+        "rule": "negation_introduction",
+        "step_id": "validity-negation"
+      },
+      {
+        "check_ids": [
+          "source-native-distinct",
+          "nontransfer-flags"
+        ],
+        "conclusion": "REGISTERED_SOURCE_VALIDITY_NEGATION",
+        "dependency_claims": [],
+        "premises": [
+          "validity-negation"
+        ],
+        "rule": "nontransfer",
+        "step_id": "nontransfer"
+      }
+    ],
+    "checks": [
+      {
+        "actual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "check_id": "source-axiom-vector",
+        "expected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "kind": "exact_list"
+      },
+      {
+        "check_id": "axiom-zero-nonzero-contradiction",
+        "kind": "zero_nonzero_contradiction",
+        "observed": 3,
+        "required": 0
+      },
+      {
+        "check_id": "source-token-coverage",
+        "kind": "token_coverage",
+        "observed": [
+          "binaryRate_lt_mrrw",
+          "binaryRate",
+          "mrrwRate",
+          "limsup"
+        ],
+        "required": [
+          "binaryRate_lt_mrrw",
+          "binaryRate",
+          "mrrwRate",
+          "limsup"
+        ]
+      },
+      {
+        "check_id": "source-native-distinct",
+        "kind": "distinct_identity",
+        "left": "sha256:0e699f151c4e1490a6ea851dd06093da1cd2ab78d1290bed1f9c5cd420ab3b7e",
+        "right": "sha256:9978972640fa24a9542a475f9b2798312b23335611eafaabc6b52b67ca5edc6e"
+      },
+      {
+        "check_id": "nontransfer-flags",
+        "kind": "all_false",
+        "values": [
+          false,
+          false
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-MATH-OAI26-BINARY-CODE-MRRW-VALIDITY-002/derivation_spec_v2.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2770-source.json"
+  },
+  {
+    "position": 2771,
+    "claim": "SFT-MATH-OAI26-SPHERICAL-CODE-HIERARCHY-VALIDITY-003",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2771.json",
+    "compiler_receipt_sha256": "96aca42ff1c1186074d9b331e0be392a5e8940c8b5d2279c3f62afaadabcd03a",
+    "source_manifest_required": "sha256:05e687ac78452a15b20db7e846364c4b386de2dcb269870ae70ee9b315cd72a8",
+    "source_manifest_matched": true,
+    "exact_result": "DISPROVED: SFTValid(exact frozen artifact MetricCodes.Spherical.HigherHierarchy.strict_hierarchy). SFT validity forces an empty axiom vector and admitted carriers; the exact source exposes three axioms and the theorem-specific excluded component. The assumption therefore entails a contradiction.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "SFT validity requires empty registered axioms, zero free parameters, generated-domain proof objects and a root-bound complete trace",
+        "dependency_claims": [
+          "SFT-FOUNDATION-ADMISSION-ENFORCEMENT-001",
+          "SFT-MATH-LOGIC-PROOF-001"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "admission-laws"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFT retains each generated code and hierarchy stage but denies the completed ungenerated total range required by the source object.",
+        "dependency_claims": [
+          "SFT-MATH-COMB-CODING-PACKING-010",
+          "SFT-MATH-GEOM-PACKING-COVERING-TESSELLATION-015",
+          "SFT-MATH-LIMIT-CONTINUUM-002"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "domain-laws"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the exact frozen declaration, quantifiers, axiom vector and theorem-specific source tokens are fixed",
+        "dependency_claims": [],
+        "premises": [],
+        "rule": "exact_source_extraction",
+        "step_id": "exact-artifact"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFTValid(exact frozen artifact MetricCodes.Spherical.HigherHierarchy.strict_hierarchy)",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact"
+        ],
+        "rule": "validity_assumption",
+        "step_id": "assume-source-valid"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the submitted artifact has zero registered axioms and every necessary source carrier is SFT-admitted",
+        "dependency_claims": [],
+        "premises": [
+          "admission-laws",
+          "assume-source-valid"
+        ],
+        "rule": "definition_elimination",
+        "step_id": "validity-requirements"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the artifact has three registered axioms and requires an all-level hierarchy of completed real rate infima over an unbounded natural index",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact",
+          "domain-laws"
+        ],
+        "rule": "exact_source_extraction",
+        "step_id": "source-failures"
+      },
+      {
+        "check_ids": [
+          "axiom-zero-nonzero-contradiction"
+        ],
+        "conclusion": "the same exact artifact has both zero registered axioms and three registered axioms",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "contradiction",
+        "step_id": "axiom-contradiction"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the same necessary source component is both SFT-admitted and excluded by the governing SFT domain law",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "carrier_conflict",
+        "step_id": "carrier-conflict"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "Not SFTValid(exact frozen artifact MetricCodes.Spherical.HigherHierarchy.strict_hierarchy): assuming this artifact is an SFT-valid derivation forces the axiom vector to be empty and every necessary carrier to be SFT-admitted, while the exact frozen source exposes the nonempty vector [propext, Classical.choice, Quot.sound] and requires an all-level hierarchy of completed real rate infima over an unbounded natural index.",
+        "dependency_claims": [],
+        "premises": [
+          "assume-source-valid",
+          "axiom-contradiction",
+          "carrier-conflict"
+        ],
+        "rule": "negation_introduction",
+        "step_id": "validity-negation"
+      },
+      {
+        "check_ids": [
+          "source-native-distinct",
+          "nontransfer-flags"
+        ],
+        "conclusion": "REGISTERED_SOURCE_VALIDITY_NEGATION",
+        "dependency_claims": [],
+        "premises": [
+          "validity-negation"
+        ],
+        "rule": "nontransfer",
+        "step_id": "nontransfer"
+      }
+    ],
+    "checks": [
+      {
+        "actual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "check_id": "source-axiom-vector",
+        "expected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "kind": "exact_list"
+      },
+      {
+        "check_id": "axiom-zero-nonzero-contradiction",
+        "kind": "zero_nonzero_contradiction",
+        "observed": 3,
+        "required": 0
+      },
+      {
+        "check_id": "source-token-coverage",
+        "kind": "token_coverage",
+        "observed": [
+          "strict_hierarchy",
+          "levelRate",
+          "localizedLevelRate",
+          "sphericalCodeRate"
+        ],
+        "required": [
+          "strict_hierarchy",
+          "levelRate",
+          "localizedLevelRate",
+          "sphericalCodeRate"
+        ]
+      },
+      {
+        "check_id": "source-native-distinct",
+        "kind": "distinct_identity",
+        "left": "sha256:21f5c134e8d3e1433eed0ea06fe7b70cac85f887b67963efef80560382421a09",
+        "right": "sha256:a7d2aaa734763c0f1ce4fe1ebf23e726885939da92b3c7356c992f078dd6b178"
+      },
+      {
+        "check_id": "nontransfer-flags",
+        "kind": "all_false",
+        "values": [
+          false,
+          false
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-MATH-OAI26-SPHERICAL-CODE-HIERARCHY-VALIDITY-003/derivation_spec_v2.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2771-source.json"
+  },
+  {
+    "position": 2772,
+    "claim": "SFT-MATH-OAI26-NONSOFIC-GROUP-VALIDITY-004",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2772.json",
+    "compiler_receipt_sha256": "8509a74548043ffb6bf66a6dcfffcf2534e050aacb0c1b6e5283ec63b3028bca",
+    "source_manifest_required": "sha256:4b4521d0f9d512694c67a09008cc50845645d8c655e211578e9e5cb3b8b2280b",
+    "source_manifest_matched": true,
+    "exact_result": "DISPROVED: SFTValid(exact frozen artifact SoficGroups.SourceTopLevelCompressionFinal.exists_finitelyPresented_nonsofic_group). SFT validity forces an empty axiom vector and admitted carriers; the exact source exposes three axioms and the theorem-specific excluded component. The assumption therefore entails a contradiction.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "SFT validity requires empty registered axioms, zero free parameters, generated-domain proof objects and a root-bound complete trace",
+        "dependency_claims": [
+          "SFT-FOUNDATION-ADMISSION-ENFORCEMENT-001",
+          "SFT-MATH-LOGIC-PROOF-001"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "admission-laws"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "Every admitted SFT group stage is generated with a complete finite carrier; its left-regular permutation action supplies an exact sofic model, leaving no admitted nonsofic witness.",
+        "dependency_claims": [
+          "SFT-MATH-ALG-GROUP-HELD-INVERSE-004",
+          "SFT-MATH-ALG-PERMUTATION-GROUP-ACTION-005",
+          "SFT-MATH-LOGIC-MODEL-INTERPRETATION-006",
+          "SFT-MATH-LIMIT-CONTINUUM-002"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "domain-laws"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the exact frozen declaration, quantifiers, axiom vector and theorem-specific source tokens are fixed",
+        "dependency_claims": [],
+        "premises": [],
+        "rule": "exact_source_extraction",
+        "step_id": "exact-artifact"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFTValid(exact frozen artifact SoficGroups.SourceTopLevelCompressionFinal.exists_finitelyPresented_nonsofic_group)",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact"
+        ],
+        "rule": "validity_assumption",
+        "step_id": "assume-source-valid"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the submitted artifact has zero registered axioms and every necessary source carrier is SFT-admitted",
+        "dependency_claims": [],
+        "premises": [
+          "admission-laws",
+          "assume-source-valid"
+        ],
+        "rule": "definition_elimination",
+        "step_id": "validity-requirements"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the artifact has three registered axioms and requires an existential group carrier that is finitely presented and not sofic",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact",
+          "domain-laws"
+        ],
+        "rule": "exact_source_extraction",
+        "step_id": "source-failures"
+      },
+      {
+        "check_ids": [
+          "axiom-zero-nonzero-contradiction"
+        ],
+        "conclusion": "the same exact artifact has both zero registered axioms and three registered axioms",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "contradiction",
+        "step_id": "axiom-contradiction"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the same necessary source component is both SFT-admitted and excluded by the governing SFT domain law",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "carrier_conflict",
+        "step_id": "carrier-conflict"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "Not SFTValid(exact frozen artifact SoficGroups.SourceTopLevelCompressionFinal.exists_finitelyPresented_nonsofic_group): assuming this artifact is an SFT-valid derivation forces the axiom vector to be empty and every necessary carrier to be SFT-admitted, while the exact frozen source exposes the nonempty vector [propext, Classical.choice, Quot.sound] and requires an existential group carrier that is finitely presented and not sofic.",
+        "dependency_claims": [],
+        "premises": [
+          "assume-source-valid",
+          "axiom-contradiction",
+          "carrier-conflict"
+        ],
+        "rule": "negation_introduction",
+        "step_id": "validity-negation"
+      },
+      {
+        "check_ids": [
+          "source-native-distinct",
+          "nontransfer-flags"
+        ],
+        "conclusion": "REGISTERED_SOURCE_VALIDITY_NEGATION",
+        "dependency_claims": [],
+        "premises": [
+          "validity-negation"
+        ],
+        "rule": "nontransfer",
+        "step_id": "nontransfer"
+      }
+    ],
+    "checks": [
+      {
+        "actual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "check_id": "source-axiom-vector",
+        "expected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "kind": "exact_list"
+      },
+      {
+        "check_id": "axiom-zero-nonzero-contradiction",
+        "kind": "zero_nonzero_contradiction",
+        "observed": 3,
+        "required": 0
+      },
+      {
+        "check_id": "source-token-coverage",
+        "kind": "token_coverage",
+        "observed": [
+          "exists_finitelyPresented_nonsofic_group",
+          "IsFinitelyPresented",
+          "Sofic"
+        ],
+        "required": [
+          "exists_finitelyPresented_nonsofic_group",
+          "IsFinitelyPresented",
+          "Sofic"
+        ]
+      },
+      {
+        "check_id": "source-native-distinct",
+        "kind": "distinct_identity",
+        "left": "sha256:42b87c8ce2c8b3b26250cc8ab09818851b112b8cdddaa6c0e38c2eb158ffc7e2",
+        "right": "sha256:e4d2f68427d12419eb1ff2198e07a43532aac0514921ab1d8a8dac85c8197479"
+      },
+      {
+        "check_id": "nontransfer-flags",
+        "kind": "all_false",
+        "values": [
+          false,
+          false
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-MATH-OAI26-NONSOFIC-GROUP-VALIDITY-004/derivation_spec_v2.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2772-source.json"
+  },
+  {
+    "position": 2773,
+    "claim": "SFT-MATH-OAI26-CONNES-RIGIDITY-VALIDITY-005",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2773.json",
+    "compiler_receipt_sha256": "80d3590b9944ef48b1b6f9b0edd2bd72c2bf564ab88b3049cc99853f928831ff",
+    "source_manifest_required": "sha256:645f1ac03c3e82f1ee097ed5ee260a3ddc07f7c14de1c2fa55965560a5ee42d5",
+    "source_manifest_matched": true,
+    "exact_result": "DISPROVED: SFTValid(exact frozen artifact ConnesRigidity.exists_infinite_pairwise_nonisomorphic_propertyT_icc_groups_with_isomorphic_factors). SFT validity forces an empty axiom vector and admitted carriers; the exact source exposes three axioms and the theorem-specific excluded component. The assumption therefore entails a contradiction.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "SFT validity requires empty registered axioms, zero free parameters, generated-domain proof objects and a root-bound complete trace",
+        "dependency_claims": [
+          "SFT-FOUNDATION-ADMISSION-ENFORCEMENT-001",
+          "SFT-MATH-LOGIC-PROOF-001"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "admission-laws"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFT group, representation, operator and integration supports are generated finite objects; the source IsICC/infinite-family fields require the denied completed carrier.",
+        "dependency_claims": [
+          "SFT-MATH-ALG-GROUP-HELD-INVERSE-004",
+          "SFT-MATH-ALG-REPRESENTATION-ACTION-DECOMPOSITION-013",
+          "SFT-MATH-ANAL-BOUNDED-COMPACT-OPERATOR-008",
+          "SFT-MATH-MEAS-FINITE-SUPPORT-INTEGRATION-005",
+          "SFT-MATH-LIMIT-CONTINUUM-002"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "domain-laws"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the exact frozen declaration, quantifiers, axiom vector and theorem-specific source tokens are fixed",
+        "dependency_claims": [],
+        "premises": [],
+        "rule": "exact_source_extraction",
+        "step_id": "exact-artifact"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFTValid(exact frozen artifact ConnesRigidity.exists_infinite_pairwise_nonisomorphic_propertyT_icc_groups_with_isomorphic_factors)",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact"
+        ],
+        "rule": "validity_assumption",
+        "step_id": "assume-source-valid"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the submitted artifact has zero registered axioms and every necessary source carrier is SFT-admitted",
+        "dependency_claims": [],
+        "premises": [
+          "admission-laws",
+          "assume-source-valid"
+        ],
+        "rule": "definition_elimination",
+        "step_id": "validity-requirements"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the artifact has three registered axioms and requires infinite groups, an infinite indexed family, infinite conjugacy classes and completed operator factors",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact",
+          "domain-laws"
+        ],
+        "rule": "exact_source_extraction",
+        "step_id": "source-failures"
+      },
+      {
+        "check_ids": [
+          "axiom-zero-nonzero-contradiction"
+        ],
+        "conclusion": "the same exact artifact has both zero registered axioms and three registered axioms",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "contradiction",
+        "step_id": "axiom-contradiction"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the same necessary source component is both SFT-admitted and excluded by the governing SFT domain law",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "carrier_conflict",
+        "step_id": "carrier-conflict"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "Not SFTValid(exact frozen artifact ConnesRigidity.exists_infinite_pairwise_nonisomorphic_propertyT_icc_groups_with_isomorphic_factors): assuming this artifact is an SFT-valid derivation forces the axiom vector to be empty and every necessary carrier to be SFT-admitted, while the exact frozen source exposes the nonempty vector [propext, Classical.choice, Quot.sound] and requires infinite groups, an infinite indexed family, infinite conjugacy classes and completed operator factors.",
+        "dependency_claims": [],
+        "premises": [
+          "assume-source-valid",
+          "axiom-contradiction",
+          "carrier-conflict"
+        ],
+        "rule": "negation_introduction",
+        "step_id": "validity-negation"
+      },
+      {
+        "check_ids": [
+          "source-native-distinct",
+          "nontransfer-flags"
+        ],
+        "conclusion": "REGISTERED_SOURCE_VALIDITY_NEGATION",
+        "dependency_claims": [],
+        "premises": [
+          "validity-negation"
+        ],
+        "rule": "nontransfer",
+        "step_id": "nontransfer"
+      }
+    ],
+    "checks": [
+      {
+        "actual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "check_id": "source-axiom-vector",
+        "expected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "kind": "exact_list"
+      },
+      {
+        "check_id": "axiom-zero-nonzero-contradiction",
+        "kind": "zero_nonzero_contradiction",
+        "observed": 3,
+        "required": 0
+      },
+      {
+        "check_id": "source-token-coverage",
+        "kind": "token_coverage",
+        "observed": [
+          "exists_infinite_pairwise_nonisomorphic_propertyT_icc_groups_with_isomorphic_factors",
+          "IsICC",
+          "TracialGroupFactorsIsomorphic"
+        ],
+        "required": [
+          "exists_infinite_pairwise_nonisomorphic_propertyT_icc_groups_with_isomorphic_factors",
+          "IsICC",
+          "TracialGroupFactorsIsomorphic"
+        ]
+      },
+      {
+        "check_id": "source-native-distinct",
+        "kind": "distinct_identity",
+        "left": "sha256:2a9d7e3218fc81a3a32459cf4aa08d1eb6b0e3f221c5d12b99102f32549bfe2f",
+        "right": "sha256:f38f4a7e2912c82e7917c51e2151610668707c2ebc587ce70f2ae0e72708ac27"
+      },
+      {
+        "check_id": "nontransfer-flags",
+        "kind": "all_false",
+        "values": [
+          false,
+          false
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-MATH-OAI26-CONNES-RIGIDITY-VALIDITY-005/derivation_spec_v2.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2773-source.json"
+  },
+  {
+    "position": 2774,
+    "claim": "SFT-COMP-OAI26-PERMANENT-FORMULA-VALIDITY-001",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2774.json",
+    "compiler_receipt_sha256": "a7dcbd37fb086b1374b3a7f1ace96c6ff1cd9a2b470c174cf7ece5a33773be55",
+    "source_manifest_required": "sha256:56c0a09a2f2a34a923edd77382223b4a0023c823f4d7d39048e084b6493bf363",
+    "source_manifest_matched": true,
+    "exact_result": "DISPROVED: SFTValid(exact frozen artifact PermanentFormulaLowerBound.permanent_rational_formula_logarithmic_lower_bound). SFT validity forces an empty axiom vector and admitted carriers; the exact source exposes three axioms and the theorem-specific excluded component. The assumption therefore entails a contradiction.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "SFT validity requires empty registered axioms, zero free parameters, generated-domain proof objects and a root-bound complete trace",
+        "dependency_claims": [
+          "SFT-FOUNDATION-ADMISSION-ENFORCEMENT-001",
+          "SFT-MATH-LOGIC-PROOF-001"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "admission-laws"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFT exact operations and circuit lower bounds apply to admitted canonical carriers and Fold edges; the source gate basis has no total SFT transport theorem.",
+        "dependency_claims": [
+          "SFT-FOUNDATION-EXACT-OPERATIONS-001",
+          "SFT-MATH-SYMB-CANONICAL-EXPRESSION-001",
+          "SFT-COMP-CPLXX-FORMULA-BRANCHING-CIRCUIT-014",
+          "SFT-COMP-CPLXX-ARBITRARY-FOLD-CIRCUIT-LOWER-024"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "domain-laws"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the exact frozen declaration, quantifiers, axiom vector and theorem-specific source tokens are fixed",
+        "dependency_claims": [],
+        "premises": [],
+        "rule": "exact_source_extraction",
+        "step_id": "exact-artifact"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFTValid(exact frozen artifact PermanentFormulaLowerBound.permanent_rational_formula_logarithmic_lower_bound)",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact"
+        ],
+        "rule": "validity_assumption",
+        "step_id": "assume-source-valid"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the submitted artifact has zero registered axioms and every necessary source carrier is SFT-admitted",
+        "dependency_claims": [],
+        "premises": [
+          "admission-laws",
+          "assume-source-valid"
+        ],
+        "rule": "definition_elimination",
+        "step_id": "validity-requirements"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the artifact has three registered axioms and requires complex fraction-ring formulas with subtraction/division and a completed real logarithmic resource scalar",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact",
+          "domain-laws"
+        ],
+        "rule": "exact_source_extraction",
+        "step_id": "source-failures"
+      },
+      {
+        "check_ids": [
+          "axiom-zero-nonzero-contradiction"
+        ],
+        "conclusion": "the same exact artifact has both zero registered axioms and three registered axioms",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "contradiction",
+        "step_id": "axiom-contradiction"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the same necessary source component is both SFT-admitted and excluded by the governing SFT domain law",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "carrier_conflict",
+        "step_id": "carrier-conflict"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "Not SFTValid(exact frozen artifact PermanentFormulaLowerBound.permanent_rational_formula_logarithmic_lower_bound): assuming this artifact is an SFT-valid derivation forces the axiom vector to be empty and every necessary carrier to be SFT-admitted, while the exact frozen source exposes the nonempty vector [propext, Classical.choice, Quot.sound] and requires complex fraction-ring formulas with subtraction/division and a completed real logarithmic resource scalar.",
+        "dependency_claims": [],
+        "premises": [
+          "assume-source-valid",
+          "axiom-contradiction",
+          "carrier-conflict"
+        ],
+        "rule": "negation_introduction",
+        "step_id": "validity-negation"
+      },
+      {
+        "check_ids": [
+          "source-native-distinct",
+          "nontransfer-flags"
+        ],
+        "conclusion": "REGISTERED_SOURCE_VALIDITY_NEGATION",
+        "dependency_claims": [],
+        "premises": [
+          "validity-negation"
+        ],
+        "rule": "nontransfer",
+        "step_id": "nontransfer"
+      }
+    ],
+    "checks": [
+      {
+        "actual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "check_id": "source-axiom-vector",
+        "expected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "kind": "exact_list"
+      },
+      {
+        "check_id": "axiom-zero-nonzero-contradiction",
+        "kind": "zero_nonzero_contradiction",
+        "observed": 3,
+        "required": 0
+      },
+      {
+        "check_id": "source-token-coverage",
+        "kind": "token_coverage",
+        "observed": [
+          "permanent_rational_formula_logarithmic_lower_bound",
+          "RationalFormula",
+          "FractionRing",
+          "Real.logb"
+        ],
+        "required": [
+          "permanent_rational_formula_logarithmic_lower_bound",
+          "RationalFormula",
+          "FractionRing",
+          "Real.logb"
+        ]
+      },
+      {
+        "check_id": "source-native-distinct",
+        "kind": "distinct_identity",
+        "left": "sha256:504b394627a623c0efeb8c2c73e6d9fab79502c10e2b6494768c410eadb881f4",
+        "right": "sha256:61273f9aa8700e823c194f648718038e1854aa9caf29bfc886e9376781cf9396"
+      },
+      {
+        "check_id": "nontransfer-flags",
+        "kind": "all_false",
+        "values": [
+          false,
+          false
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-COMP-OAI26-PERMANENT-FORMULA-VALIDITY-001/derivation_spec_v2.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2774-source.json"
+  },
+  {
+    "position": 2775,
+    "claim": "SFT-QUANTUM-OAI26-PARALLEL-REPETITION-VALIDITY-001",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2775.json",
+    "compiler_receipt_sha256": "71efc3a96a0085672a31d3446df9124f7c7ca05df05e55120a2092b324e9d223",
+    "source_manifest_required": "sha256:67e5b1507567654cdce355d5964268203df0731a2f3eb32b987d340b92cee76f",
+    "source_manifest_matched": true,
+    "exact_result": "DISPROVED: SFTValid(exact frozen artifact QuantumParallelRepetition.distributionUniformExponential). SFT validity forces an empty axiom vector and admitted carriers; the exact source exposes three axioms and the theorem-specific excluded component. The assumption therefore entails a contradiction.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "SFT validity requires empty registered axioms, zero free parameters, generated-domain proof objects and a root-bound complete trace",
+        "dependency_claims": [
+          "SFT-FOUNDATION-ADMISSION-ENFORCEMENT-001",
+          "SFT-MATH-LOGIC-PROOF-001"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "admission-laws"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFT entanglement is generated exact nonfactorable support with no imported Hilbert-space or complex-amplitude axiom; its parallel law retains finite resource traces.",
+        "dependency_claims": [
+          "SFT-FOUNDATION-EXACT-OPERATIONS-001",
+          "SFT-QUANTUM-ENTANGLEMENT-001",
+          "SFT-QUANTUM-QCPLXX-PARALLEL-016",
+          "SFT-QUANTUM-QCPLXX-REDUCTION-018"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "domain-laws"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the exact frozen declaration, quantifiers, axiom vector and theorem-specific source tokens are fixed",
+        "dependency_claims": [],
+        "premises": [],
+        "rule": "exact_source_extraction",
+        "step_id": "exact-artifact"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFTValid(exact frozen artifact QuantumParallelRepetition.distributionUniformExponential)",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact"
+        ],
+        "rule": "validity_assumption",
+        "step_id": "assume-source-valid"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the submitted artifact has zero registered axioms and every necessary source carrier is SFT-admitted",
+        "dependency_claims": [],
+        "premises": [
+          "admission-laws",
+          "assume-source-valid"
+        ],
+        "rule": "definition_elimination",
+        "step_id": "validity-requirements"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the artifact has three registered axioms and requires real suprema over complex density-matrix and POVM strategies followed by a completed exponential bound",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact",
+          "domain-laws"
+        ],
+        "rule": "exact_source_extraction",
+        "step_id": "source-failures"
+      },
+      {
+        "check_ids": [
+          "axiom-zero-nonzero-contradiction"
+        ],
+        "conclusion": "the same exact artifact has both zero registered axioms and three registered axioms",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "contradiction",
+        "step_id": "axiom-contradiction"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the same necessary source component is both SFT-admitted and excluded by the governing SFT domain law",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "carrier_conflict",
+        "step_id": "carrier-conflict"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "Not SFTValid(exact frozen artifact QuantumParallelRepetition.distributionUniformExponential): assuming this artifact is an SFT-valid derivation forces the axiom vector to be empty and every necessary carrier to be SFT-admitted, while the exact frozen source exposes the nonempty vector [propext, Classical.choice, Quot.sound] and requires real suprema over complex density-matrix and POVM strategies followed by a completed exponential bound.",
+        "dependency_claims": [],
+        "premises": [
+          "assume-source-valid",
+          "axiom-contradiction",
+          "carrier-conflict"
+        ],
+        "rule": "negation_introduction",
+        "step_id": "validity-negation"
+      },
+      {
+        "check_ids": [
+          "source-native-distinct",
+          "nontransfer-flags"
+        ],
+        "conclusion": "REGISTERED_SOURCE_VALIDITY_NEGATION",
+        "dependency_claims": [],
+        "premises": [
+          "validity-negation"
+        ],
+        "rule": "nontransfer",
+        "step_id": "nontransfer"
+      }
+    ],
+    "checks": [
+      {
+        "actual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "check_id": "source-axiom-vector",
+        "expected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "kind": "exact_list"
+      },
+      {
+        "check_id": "axiom-zero-nonzero-contradiction",
+        "kind": "zero_nonzero_contradiction",
+        "observed": 3,
+        "required": 0
+      },
+      {
+        "check_id": "source-token-coverage",
+        "kind": "token_coverage",
+        "observed": [
+          "distributionUniformExponential",
+          "DensityMatrix",
+          "entangledValue",
+          "Real.exp"
+        ],
+        "required": [
+          "distributionUniformExponential",
+          "DensityMatrix",
+          "entangledValue",
+          "Real.exp"
+        ]
+      },
+      {
+        "check_id": "source-native-distinct",
+        "kind": "distinct_identity",
+        "left": "sha256:e1ca138a8fe3c416006507b42a87ef49dfc39ff2889a41a8bd08340bcc1c3826",
+        "right": "sha256:d55506194399004f7fea6a6f00329e0520832ac010c81a81fd4d36b6307a76f4"
+      },
+      {
+        "check_id": "nontransfer-flags",
+        "kind": "all_false",
+        "values": [
+          false,
+          false
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-QUANTUM-OAI26-PARALLEL-REPETITION-VALIDITY-001/derivation_spec_v2.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2775-source.json"
+  },
+  {
+    "position": 2776,
+    "claim": "SFT-COMP-OAI26-GAPCVP400-VALIDITY-002",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2776.json",
+    "compiler_receipt_sha256": "2e6303fe63450783dd9bb7f421915c7dffed7a09be89d665be6b7cf3b26dcb5b",
+    "source_manifest_required": "sha256:88ac1e6fa4d903c9312f3c0d9194dc19ee4f20ec746577568a29e456254798aa",
+    "source_manifest_matched": true,
+    "exact_result": "DISPROVED: SFTValid(exact frozen artifact GapCVP.Comparator.gapCVP400IsNPHard). SFT validity forces an empty axiom vector and admitted carriers; the exact source exposes three axioms and the theorem-specific excluded component. The assumption therefore entails a contradiction.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "SFT validity requires empty registered axioms, zero free parameters, generated-domain proof objects and a root-bound complete trace",
+        "dependency_claims": [
+          "SFT-FOUNDATION-ADMISSION-ENFORCEMENT-001",
+          "SFT-MATH-LOGIC-PROOF-001"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "admission-laws"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFT hardness transfer requires a registered total verdict- and resource-preserving map over the declared family; untransported conventional NP authority and completed source families are excluded.",
+        "dependency_claims": [
+          "SFT-FOUNDATION-EXACT-OPERATIONS-001",
+          "SFT-MATH-GEOM-DISCRETE-LATTICE-POLYTOPE-006",
+          "SFT-MATH-GEOM-EUCLIDEAN-DISTANCE-002",
+          "SFT-COMP-CPLXX-REDUCTION-COMPLETE-PROBLEM-021",
+          "SFT-COMP-CPLXX-APPROXIMATION-RATIO-026"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "domain-laws"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the exact frozen declaration, quantifiers, axiom vector and theorem-specific source tokens are fixed",
+        "dependency_claims": [],
+        "premises": [],
+        "rule": "exact_source_extraction",
+        "step_id": "exact-artifact"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFTValid(exact frozen artifact GapCVP.Comparator.gapCVP400IsNPHard)",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact"
+        ],
+        "rule": "validity_assumption",
+        "step_id": "assume-source-valid"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the submitted artifact has zero registered axioms and every necessary source carrier is SFT-admitted",
+        "dependency_claims": [],
+        "premises": [
+          "admission-laws",
+          "assume-source-valid"
+        ],
+        "rule": "definition_elimination",
+        "step_id": "validity-requirements"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the artifact has three registered axioms and requires the completed family of all bit languages and conventional reductions into signed integer lattices with a real gap factor",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact",
+          "domain-laws"
+        ],
+        "rule": "exact_source_extraction",
+        "step_id": "source-failures"
+      },
+      {
+        "check_ids": [
+          "axiom-zero-nonzero-contradiction"
+        ],
+        "conclusion": "the same exact artifact has both zero registered axioms and three registered axioms",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "contradiction",
+        "step_id": "axiom-contradiction"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the same necessary source component is both SFT-admitted and excluded by the governing SFT domain law",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "carrier_conflict",
+        "step_id": "carrier-conflict"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "Not SFTValid(exact frozen artifact GapCVP.Comparator.gapCVP400IsNPHard): assuming this artifact is an SFT-valid derivation forces the axiom vector to be empty and every necessary carrier to be SFT-admitted, while the exact frozen source exposes the nonempty vector [propext, Classical.choice, Quot.sound] and requires the completed family of all bit languages and conventional reductions into signed integer lattices with a real gap factor.",
+        "dependency_claims": [],
+        "premises": [
+          "assume-source-valid",
+          "axiom-contradiction",
+          "carrier-conflict"
+        ],
+        "rule": "negation_introduction",
+        "step_id": "validity-negation"
+      },
+      {
+        "check_ids": [
+          "source-native-distinct",
+          "nontransfer-flags"
+        ],
+        "conclusion": "REGISTERED_SOURCE_VALIDITY_NEGATION",
+        "dependency_claims": [],
+        "premises": [
+          "validity-negation"
+        ],
+        "rule": "nontransfer",
+        "step_id": "nontransfer"
+      }
+    ],
+    "checks": [
+      {
+        "actual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "check_id": "source-axiom-vector",
+        "expected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "kind": "exact_list"
+      },
+      {
+        "check_id": "axiom-zero-nonzero-contradiction",
+        "kind": "zero_nonzero_contradiction",
+        "observed": 3,
+        "required": 0
+      },
+      {
+        "check_id": "source-token-coverage",
+        "kind": "token_coverage",
+        "observed": [
+          "gapCVP400IsNPHard",
+          "IsNPHardPromise",
+          "PromiseReduction",
+          "gapFactor400"
+        ],
+        "required": [
+          "gapCVP400IsNPHard",
+          "IsNPHardPromise",
+          "PromiseReduction",
+          "gapFactor400"
+        ]
+      },
+      {
+        "check_id": "source-native-distinct",
+        "kind": "distinct_identity",
+        "left": "sha256:af529fb1024f621e8ce7cd1a0af768007cb4a5a3039601b730699cc192810dda",
+        "right": "sha256:4aa13c6d59f53502969fe62d158a17ebab38c05e54e3cee8938cda4969b40590"
+      },
+      {
+        "check_id": "nontransfer-flags",
+        "kind": "all_false",
+        "values": [
+          false,
+          false
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-COMP-OAI26-GAPCVP400-VALIDITY-002/derivation_spec_v2.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2776-source.json"
+  },
+  {
+    "position": 2777,
+    "claim": "SFT-MATH-OAI26-EHRHART-VOLUME-VALIDITY-006",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2777.json",
+    "compiler_receipt_sha256": "3be8f91fabbae135e273e0f5b9bfc1ed37de1ac0f445b822a162bc31fd4f44eb",
+    "source_manifest_required": "sha256:0bac418e006c3df63d93ed9419a57846dceb069f5a9b258a2e54196d37fde860",
+    "source_manifest_matched": true,
+    "exact_result": "DISPROVED: SFTValid(exact frozen artifact Ehrhart.Volume.ehrhart_volume_inequality_for_sets). SFT validity forces an empty axiom vector and admitted carriers; the exact source exposes three axioms and the theorem-specific excluded component. The assumption therefore entails a contradiction.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "SFT validity requires empty registered axioms, zero free parameters, generated-domain proof objects and a root-bound complete trace",
+        "dependency_claims": [
+          "SFT-FOUNDATION-ADMISSION-ENFORCEMENT-001",
+          "SFT-MATH-LOGIC-PROOF-001"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "admission-laws"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFT convexity, lattice geometry and integration close generated hulls and finite support; arbitrary continuum sets and continuum measure are not proof objects.",
+        "dependency_claims": [
+          "SFT-FOUNDATION-EXACT-OPERATIONS-001",
+          "SFT-MATH-GEOM-CONVEX-HULL-SEPARATION-005",
+          "SFT-MATH-GEOM-DISCRETE-LATTICE-POLYTOPE-006",
+          "SFT-MATH-MEAS-FINITE-SUPPORT-INTEGRATION-005",
+          "SFT-MATH-MEAS-CONVERGENCE-FINITE-WITNESS-010"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "domain-laws"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the exact frozen declaration, quantifiers, axiom vector and theorem-specific source tokens are fixed",
+        "dependency_claims": [],
+        "premises": [],
+        "rule": "exact_source_extraction",
+        "step_id": "exact-artifact"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFTValid(exact frozen artifact Ehrhart.Volume.ehrhart_volume_inequality_for_sets)",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact"
+        ],
+        "rule": "validity_assumption",
+        "step_id": "assume-source-valid"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the submitted artifact has zero registered axioms and every necessary source carrier is SFT-admitted",
+        "dependency_claims": [],
+        "premises": [
+          "admission-laws",
+          "assume-source-valid"
+        ],
+        "rule": "definition_elimination",
+        "step_id": "validity-requirements"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the artifact has three registered axioms and requires arbitrary subsets of a completed real space with topological interior, compactness and continuum volume",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact",
+          "domain-laws"
+        ],
+        "rule": "exact_source_extraction",
+        "step_id": "source-failures"
+      },
+      {
+        "check_ids": [
+          "axiom-zero-nonzero-contradiction"
+        ],
+        "conclusion": "the same exact artifact has both zero registered axioms and three registered axioms",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "contradiction",
+        "step_id": "axiom-contradiction"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the same necessary source component is both SFT-admitted and excluded by the governing SFT domain law",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "carrier_conflict",
+        "step_id": "carrier-conflict"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "Not SFTValid(exact frozen artifact Ehrhart.Volume.ehrhart_volume_inequality_for_sets): assuming this artifact is an SFT-valid derivation forces the axiom vector to be empty and every necessary carrier to be SFT-admitted, while the exact frozen source exposes the nonempty vector [propext, Classical.choice, Quot.sound] and requires arbitrary subsets of a completed real space with topological interior, compactness and continuum volume.",
+        "dependency_claims": [],
+        "premises": [
+          "assume-source-valid",
+          "axiom-contradiction",
+          "carrier-conflict"
+        ],
+        "rule": "negation_introduction",
+        "step_id": "validity-negation"
+      },
+      {
+        "check_ids": [
+          "source-native-distinct",
+          "nontransfer-flags"
+        ],
+        "conclusion": "REGISTERED_SOURCE_VALIDITY_NEGATION",
+        "dependency_claims": [],
+        "premises": [
+          "validity-negation"
+        ],
+        "rule": "nontransfer",
+        "step_id": "nontransfer"
+      }
+    ],
+    "checks": [
+      {
+        "actual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "check_id": "source-axiom-vector",
+        "expected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "kind": "exact_list"
+      },
+      {
+        "check_id": "axiom-zero-nonzero-contradiction",
+        "kind": "zero_nonzero_contradiction",
+        "observed": 3,
+        "required": 0
+      },
+      {
+        "check_id": "source-token-coverage",
+        "kind": "token_coverage",
+        "observed": [
+          "ehrhart_volume_inequality_for_sets",
+          "normalizedVolume",
+          "barycenter",
+          "interiorLatticePoints"
+        ],
+        "required": [
+          "ehrhart_volume_inequality_for_sets",
+          "normalizedVolume",
+          "barycenter",
+          "interiorLatticePoints"
+        ]
+      },
+      {
+        "check_id": "source-native-distinct",
+        "kind": "distinct_identity",
+        "left": "sha256:4288bd0a526e42912346ce0f4f275a2bac6c0d7b1fda31a2343bf5f0529388ea",
+        "right": "sha256:11c0c3c91aa603361eda11ed05fc033334f84a152f59b9e60e649ab152b6e13f"
+      },
+      {
+        "check_id": "nontransfer-flags",
+        "kind": "all_false",
+        "values": [
+          false,
+          false
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-MATH-OAI26-EHRHART-VOLUME-VALIDITY-006/derivation_spec_v2.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2777-source.json"
+  },
+  {
+    "position": 2778,
+    "claim": "SFT-MATH-OAI26-MULTICOLOUR-RAMSEY-VALIDITY-007",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2778.json",
+    "compiler_receipt_sha256": "7d5731a53b193fdf7a138106c25b8287821d81580810e8f49bf111b4e6100593",
+    "source_manifest_required": "sha256:b8e8ea40c38555ade3f078fdc58f39ebc28c19676d4d39d158145fcbaa53c5c7",
+    "source_manifest_matched": true,
+    "exact_result": "DISPROVED: SFTValid(exact frozen artifact ErdosProblems.MulticolourTriangleRamsey.erdos_problem_183_explicit). SFT validity forces an empty axiom vector and admitted carriers; the exact source exposes three axioms and the theorem-specific excluded component. The assumption therefore entails a contradiction.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "SFT validity requires empty registered axioms, zero free parameters, generated-domain proof objects and a root-bound complete trace",
+        "dependency_claims": [
+          "SFT-FOUNDATION-ADMISSION-ENFORCEMENT-001",
+          "SFT-MATH-LOGIC-PROOF-001"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "admission-laws"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFT Ramsey forcing closes generated finite colouring censuses and replaces limit claims by exact successor/modulus certificates; the submitted completed filter remains outside its object language.",
+        "dependency_claims": [
+          "SFT-MATH-COMB-RAMSEY-FORCING-011",
+          "SFT-MATH-COMB-CODING-PACKING-010",
+          "SFT-MATH-GRAPH-COLOURING-CONSTRAINT-006",
+          "SFT-MATH-LIMIT-CONTINUUM-002"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "domain-laws"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the exact frozen declaration, quantifiers, axiom vector and theorem-specific source tokens are fixed",
+        "dependency_claims": [],
+        "premises": [],
+        "rule": "exact_source_extraction",
+        "step_id": "exact-artifact"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFTValid(exact frozen artifact ErdosProblems.MulticolourTriangleRamsey.erdos_problem_183_explicit)",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact"
+        ],
+        "rule": "validity_assumption",
+        "step_id": "assume-source-valid"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the submitted artifact has zero registered axioms and every necessary source carrier is SFT-admitted",
+        "dependency_claims": [],
+        "premises": [
+          "admission-laws",
+          "assume-source-valid"
+        ],
+        "rule": "definition_elimination",
+        "step_id": "validity-requirements"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the artifact has three registered axioms and requires a completed Tendsto-atTop conjunct and all-colour real exp/log/fractional-power bounds",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact",
+          "domain-laws"
+        ],
+        "rule": "exact_source_extraction",
+        "step_id": "source-failures"
+      },
+      {
+        "check_ids": [
+          "axiom-zero-nonzero-contradiction"
+        ],
+        "conclusion": "the same exact artifact has both zero registered axioms and three registered axioms",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "contradiction",
+        "step_id": "axiom-contradiction"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the same necessary source component is both SFT-admitted and excluded by the governing SFT domain law",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "carrier_conflict",
+        "step_id": "carrier-conflict"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "Not SFTValid(exact frozen artifact ErdosProblems.MulticolourTriangleRamsey.erdos_problem_183_explicit): assuming this artifact is an SFT-valid derivation forces the axiom vector to be empty and every necessary carrier to be SFT-admitted, while the exact frozen source exposes the nonempty vector [propext, Classical.choice, Quot.sound] and requires a completed Tendsto-atTop conjunct and all-colour real exp/log/fractional-power bounds.",
+        "dependency_claims": [],
+        "premises": [
+          "assume-source-valid",
+          "axiom-contradiction",
+          "carrier-conflict"
+        ],
+        "rule": "negation_introduction",
+        "step_id": "validity-negation"
+      },
+      {
+        "check_ids": [
+          "source-native-distinct",
+          "nontransfer-flags"
+        ],
+        "conclusion": "REGISTERED_SOURCE_VALIDITY_NEGATION",
+        "dependency_claims": [],
+        "premises": [
+          "validity-negation"
+        ],
+        "rule": "nontransfer",
+        "step_id": "nontransfer"
+      }
+    ],
+    "checks": [
+      {
+        "actual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "check_id": "source-axiom-vector",
+        "expected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "kind": "exact_list"
+      },
+      {
+        "check_id": "axiom-zero-nonzero-contradiction",
+        "kind": "zero_nonzero_contradiction",
+        "observed": 3,
+        "required": 0
+      },
+      {
+        "check_id": "source-token-coverage",
+        "kind": "token_coverage",
+        "observed": [
+          "erdos_problem_183_explicit",
+          "triangleRamseyNumber",
+          "Real.exp",
+          "Tendsto"
+        ],
+        "required": [
+          "erdos_problem_183_explicit",
+          "triangleRamseyNumber",
+          "Real.exp",
+          "Tendsto"
+        ]
+      },
+      {
+        "check_id": "source-native-distinct",
+        "kind": "distinct_identity",
+        "left": "sha256:054002dbd4c006bd494822308daff8403f3647e62c378874e297e80fed0568ac",
+        "right": "sha256:e8aba726cc309dd6702838ff1cc0351c6a8c4f74fc54e927d199cb9c0879450b"
+      },
+      {
+        "check_id": "nontransfer-flags",
+        "kind": "all_false",
+        "values": [
+          false,
+          false
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-MATH-OAI26-MULTICOLOUR-RAMSEY-VALIDITY-007/derivation_spec_v2.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2778-source.json"
+  },
+  {
+    "position": 2779,
+    "claim": "SFT-MATH-OAI26-COMPACTNESS-VALIDITY-008",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2779.json",
+    "compiler_receipt_sha256": "0da25c02acd3a0defa4a2ff75559316341ccb209c80484fdd48f65ce74eab95a",
+    "source_manifest_required": "sha256:248654c10e017f93912209689e03e2b4b583301981c19fa9f25c3e4f256eda88",
+    "source_manifest_matched": true,
+    "exact_result": "DISPROVED: SFTValid(exact frozen artifact CompactnessConjecture.quantitativeCompactnessCounterexample). SFT validity forces an empty axiom vector and admitted carriers; the exact source exposes three axioms and the theorem-specific excluded component. The assumption therefore entails a contradiction.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "SFT validity requires empty registered axioms, zero free parameters, generated-domain proof objects and a root-bound complete trace",
+        "dependency_claims": [
+          "SFT-FOUNDATION-ADMISSION-ENFORCEMENT-001",
+          "SFT-MATH-LOGIC-PROOF-001"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "admission-laws"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFT extremal graph laws close exact finite host/family censuses; the completed eventual filter and unrestricted real exponent required by the source witness are excluded.",
+        "dependency_claims": [
+          "SFT-MATH-COMB-EXTREMAL-SET-SYSTEM-007",
+          "SFT-MATH-GRAPH-MATCHING-COVERING-PACKING-007",
+          "SFT-MATH-LIMIT-CONTINUUM-002",
+          "SFT-FOUNDATION-EXACT-OPERATIONS-001"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "domain-laws"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the exact frozen declaration, quantifiers, axiom vector and theorem-specific source tokens are fixed",
+        "dependency_claims": [],
+        "premises": [],
+        "rule": "exact_source_extraction",
+        "step_id": "exact-artifact"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFTValid(exact frozen artifact CompactnessConjecture.quantitativeCompactnessCounterexample)",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact"
+        ],
+        "rule": "validity_assumption",
+        "step_id": "assume-source-valid"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the submitted artifact has zero registered axioms and every necessary source carrier is SFT-admitted",
+        "dependency_claims": [],
+        "premises": [
+          "admission-laws",
+          "assume-source-valid"
+        ],
+        "rule": "definition_elimination",
+        "step_id": "validity-requirements"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the artifact has three registered axioms and requires eventually-atTop real lower bounds, all-size fractional powers and a completed compactness predicate",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact",
+          "domain-laws"
+        ],
+        "rule": "exact_source_extraction",
+        "step_id": "source-failures"
+      },
+      {
+        "check_ids": [
+          "axiom-zero-nonzero-contradiction"
+        ],
+        "conclusion": "the same exact artifact has both zero registered axioms and three registered axioms",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "contradiction",
+        "step_id": "axiom-contradiction"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the same necessary source component is both SFT-admitted and excluded by the governing SFT domain law",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "carrier_conflict",
+        "step_id": "carrier-conflict"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "Not SFTValid(exact frozen artifact CompactnessConjecture.quantitativeCompactnessCounterexample): assuming this artifact is an SFT-valid derivation forces the axiom vector to be empty and every necessary carrier to be SFT-admitted, while the exact frozen source exposes the nonempty vector [propext, Classical.choice, Quot.sound] and requires eventually-atTop real lower bounds, all-size fractional powers and a completed compactness predicate.",
+        "dependency_claims": [],
+        "premises": [
+          "assume-source-valid",
+          "axiom-contradiction",
+          "carrier-conflict"
+        ],
+        "rule": "negation_introduction",
+        "step_id": "validity-negation"
+      },
+      {
+        "check_ids": [
+          "source-native-distinct",
+          "nontransfer-flags"
+        ],
+        "conclusion": "REGISTERED_SOURCE_VALIDITY_NEGATION",
+        "dependency_claims": [],
+        "premises": [
+          "validity-negation"
+        ],
+        "rule": "nontransfer",
+        "step_id": "nontransfer"
+      }
+    ],
+    "checks": [
+      {
+        "actual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "check_id": "source-axiom-vector",
+        "expected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "kind": "exact_list"
+      },
+      {
+        "check_id": "axiom-zero-nonzero-contradiction",
+        "kind": "zero_nonzero_contradiction",
+        "observed": 3,
+        "required": 0
+      },
+      {
+        "check_id": "source-token-coverage",
+        "kind": "token_coverage",
+        "observed": [
+          "quantitativeCompactnessCounterexample",
+          "UniformMemberLower",
+          "IsCompactFamily",
+          "atTop"
+        ],
+        "required": [
+          "quantitativeCompactnessCounterexample",
+          "UniformMemberLower",
+          "IsCompactFamily",
+          "atTop"
+        ]
+      },
+      {
+        "check_id": "source-native-distinct",
+        "kind": "distinct_identity",
+        "left": "sha256:493dd45eca5bf57c39eb8983ba85518824a7c5ef270c99e85a7c3bb48c778f28",
+        "right": "sha256:8457196c58c9aa268b99acfd6d2c7d769a26e56165ff27d6a25cfc479a558fee"
+      },
+      {
+        "check_id": "nontransfer-flags",
+        "kind": "all_false",
+        "values": [
+          false,
+          false
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-MATH-OAI26-COMPACTNESS-VALIDITY-008/derivation_spec_v2.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2779-source.json"
+  },
+  {
+    "position": 2780,
+    "claim": "SFT-MATH-OAI26-TWO-DEGENERATE-VALIDITY-009",
+    "compiler_receipt": "milestone1500/checks/ObligationEntry2780.json",
+    "compiler_receipt_sha256": "fee3adfc8a0b550d7532cc7b9c5819204dcc8b1f9a2b58f809066d6fc3652afa",
+    "source_manifest_required": "sha256:577acb30a93ccea8d7d0bb3f66b662c316438fce439bb19ac5ce4d15995f9cad",
+    "source_manifest_matched": true,
+    "exact_result": "DISPROVED: SFTValid(exact frozen artifact TwoDegenerateGraphs.twoDegenerateExtremalCounterexample). SFT validity forces an empty axiom vector and admitted carriers; the exact source exposes three axioms and the theorem-specific excluded component. The assumption therefore entails a contradiction.",
+    "steps": [
+      {
+        "check_ids": [],
+        "conclusion": "SFT validity requires empty registered axioms, zero free parameters, generated-domain proof objects and a root-bound complete trace",
+        "dependency_claims": [
+          "SFT-FOUNDATION-ADMISSION-ENFORCEMENT-001",
+          "SFT-MATH-LOGIC-PROOF-001"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "admission-laws"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFT admits each generated finite graph and colouring census but not the source completed eventual filter or ungenerated real exponent witness.",
+        "dependency_claims": [
+          "SFT-MATH-COMB-EXTREMAL-SET-SYSTEM-007",
+          "SFT-MATH-GRAPH-COLOURING-CONSTRAINT-006",
+          "SFT-MATH-GRAPH-MATCHING-COVERING-PACKING-007",
+          "SFT-MATH-LIMIT-CONTINUUM-002",
+          "SFT-FOUNDATION-EXACT-OPERATIONS-001"
+        ],
+        "premises": [],
+        "rule": "dependency_composition",
+        "step_id": "domain-laws"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the exact frozen declaration, quantifiers, axiom vector and theorem-specific source tokens are fixed",
+        "dependency_claims": [],
+        "premises": [],
+        "rule": "exact_source_extraction",
+        "step_id": "exact-artifact"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "SFTValid(exact frozen artifact TwoDegenerateGraphs.twoDegenerateExtremalCounterexample)",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact"
+        ],
+        "rule": "validity_assumption",
+        "step_id": "assume-source-valid"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the submitted artifact has zero registered axioms and every necessary source carrier is SFT-admitted",
+        "dependency_claims": [],
+        "premises": [
+          "admission-laws",
+          "assume-source-valid"
+        ],
+        "rule": "definition_elimination",
+        "step_id": "validity-requirements"
+      },
+      {
+        "check_ids": [
+          "source-axiom-vector",
+          "source-token-coverage"
+        ],
+        "conclusion": "the artifact has three registered axioms and requires positive completed real constants and an eventually-atTop lower bound with a real fractional exponent",
+        "dependency_claims": [],
+        "premises": [
+          "exact-artifact",
+          "domain-laws"
+        ],
+        "rule": "exact_source_extraction",
+        "step_id": "source-failures"
+      },
+      {
+        "check_ids": [
+          "axiom-zero-nonzero-contradiction"
+        ],
+        "conclusion": "the same exact artifact has both zero registered axioms and three registered axioms",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "contradiction",
+        "step_id": "axiom-contradiction"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "the same necessary source component is both SFT-admitted and excluded by the governing SFT domain law",
+        "dependency_claims": [],
+        "premises": [
+          "validity-requirements",
+          "source-failures"
+        ],
+        "rule": "carrier_conflict",
+        "step_id": "carrier-conflict"
+      },
+      {
+        "check_ids": [],
+        "conclusion": "Not SFTValid(exact frozen artifact TwoDegenerateGraphs.twoDegenerateExtremalCounterexample): assuming this artifact is an SFT-valid derivation forces the axiom vector to be empty and every necessary carrier to be SFT-admitted, while the exact frozen source exposes the nonempty vector [propext, Classical.choice, Quot.sound] and requires positive completed real constants and an eventually-atTop lower bound with a real fractional exponent.",
+        "dependency_claims": [],
+        "premises": [
+          "assume-source-valid",
+          "axiom-contradiction",
+          "carrier-conflict"
+        ],
+        "rule": "negation_introduction",
+        "step_id": "validity-negation"
+      },
+      {
+        "check_ids": [
+          "source-native-distinct",
+          "nontransfer-flags"
+        ],
+        "conclusion": "REGISTERED_SOURCE_VALIDITY_NEGATION",
+        "dependency_claims": [],
+        "premises": [
+          "validity-negation"
+        ],
+        "rule": "nontransfer",
+        "step_id": "nontransfer"
+      }
+    ],
+    "checks": [
+      {
+        "actual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "check_id": "source-axiom-vector",
+        "expected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "kind": "exact_list"
+      },
+      {
+        "check_id": "axiom-zero-nonzero-contradiction",
+        "kind": "zero_nonzero_contradiction",
+        "observed": 3,
+        "required": 0
+      },
+      {
+        "check_id": "source-token-coverage",
+        "kind": "token_coverage",
+        "observed": [
+          "twoDegenerateExtremalCounterexample",
+          "IsTwoDegenerate",
+          "extremalNumber",
+          "atTop"
+        ],
+        "required": [
+          "twoDegenerateExtremalCounterexample",
+          "IsTwoDegenerate",
+          "extremalNumber",
+          "atTop"
+        ]
+      },
+      {
+        "check_id": "source-native-distinct",
+        "kind": "distinct_identity",
+        "left": "sha256:b2a6eb15be12548b5195eb3d8611453052598bbc71c2b3951224a1c550de6243",
+        "right": "sha256:3a0fa5c7d1ad4a2830bf82cdd98d3a5ac957f64858d0a6108ebc0872471c8c71"
+      },
+      {
+        "check_id": "nontransfer-flags",
+        "kind": "all_false",
+        "values": [
+          false,
+          false
+        ]
+      }
+    ],
+    "specification": "milestone1500/pinned/claims/SFT-MATH-OAI26-TWO-DEGENERATE-VALIDITY-009/derivation_spec_v2.json",
+    "scope": "Lean checks the registered dependency graph and each finite predicate on its original inputs.",
+    "source_evidence": "milestone2781/review/2780-source.json"
+  },
+  {
+    "position": 2781,
+    "claim": "SFT-FOUNDATION-ONE-PURE-CONSCIOUSNESS-002",
+    "compiler_receipt": "milestone1500/checks/OnePresentationExecution.json",
+    "compiler_receipt_sha256": "17583c2c2d48590d42df9b451371c20acd6084b5f974f299cef6bbdaad97eb53",
+    "source_manifest_required": "sha256:8b78f063ab9217ba2d7ad7c572f3571456ed79878ea6697792696ebaa2f444a7",
+    "source_manifest_matched": true,
+    "exact_result": "complete-presented-occurrence__observer-undifferentiated__observed-undifferentiated__content-undifferentiated__succession-undifferentiated__report-undifferentiated__substrate-undifferentiated",
+    "scope": "Lean proves that the 192 candidate identifiers are distinct and precisely the recorded identifier survives. The experimental target is a post-seal comparison with V2.",
+    "source_evidence": "milestone2781/review/2781-source.json"
+  }
+]

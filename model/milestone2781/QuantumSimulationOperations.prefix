@@ -1,0 +1,41 @@
+import SFT.MathematicsTranslation.FiniteLiteral
+namespace SFT.MathematicsTranslation.QuantumSimulationOperations
+open SFT.MathematicsTranslation.FiniteLiteral
+abbrev Word := List String
+def product {α : Type} (labels : List α) : Nat → List (List α)
+ | 0 => [[]]
+ | k+1 => labels.flatMap fun s => (product labels k).map (s :: ·)
+def words (width : Nat) : Option (List Word) :=
+ if width < 1 then none else some (product ["held","returned"] width)
+def flip (s : String) : Option String :=
+ if s == "held" then some "returned" else if s == "returned" then some "held" else none
+def localStep (w : Word) (p : Nat) : Option Word := do
+ if p == 0 then none else
+   let s ← w[p-1]?
+   return w.set (p-1) (← flip s)
+abbrev Trace := List (Nat × Word × Nat × Word)
+def simulate (w : Word) (schedule : List Nat) : Option (Word × Trace) :=
+ schedule.zipIdx.foldlM (fun (r : Word × Trace) (p,i) => do
+   let image ← localStep r.1 p
+   return (image,r.2++[(i+1,r.1,p,image)])) (w,[])
+def table (width : Nat) (schedule : List Nat) := do
+ let ws ← words width
+ ws.mapM fun w => do return (w,(← simulate w schedule).1)
+def reversible (width p : Nat) := do
+ let ws ← words width
+ ws.mapM fun w => do return (w,← localStep w p)
+def invert (rows : List (Word × Word)) :=
+ if (rows.map Prod.fst).eraseDups.length != rows.length || (rows.map Prod.snd).eraseDups.length != rows.length then none else some (rows.map Prod.swap)
+def manyBody (width : Nat) : Option (List (Word × List (Nat × String))) := do
+ let ws ← words width
+ return ws.map fun (w : Word) => (w,w.zipIdx.map fun (s,i) => (i+1,s))
+def exchange (a b : String) := ([(a,b),(b,a)],[a,b].mergeSort,if a != b then "phase-returned" else "phase-held")
+def openStep (s e : String) := do return (← flip s,("source-system",s),("environment",e),("cause-record","label-flip"))
+def verify (w : Word) (sched : List Nat) (claimed : Word) := do
+ let (image,trace) ← simulate w sched
+ return (image == claimed,("source",w),("schedule",sched),("trace",trace),("image",image))
+def transcript (w : Word) (schedule : List Nat) : Option (List (Nat × Nat × Word × Word)) := do
+ let (_,trace) ← simulate w schedule
+ return trace.map fun (r : Nat × Word × Nat × Word) => (r.1,r.2.2.1,r.2.1,r.2.2.2)
+def reconstruct (rows : List (Word × Word)) := (rows.map Prod.fst).eraseDups
+def observation : Nat → Bool

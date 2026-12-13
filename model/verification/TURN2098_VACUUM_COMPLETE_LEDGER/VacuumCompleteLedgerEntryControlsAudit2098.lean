@@ -1,0 +1,15 @@
+import SFT.Physics.VacuumCompleteLedgerEntryControls
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryControls.exclusions
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryControls.closureValue
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryControls.falseCandidate
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryControls.survivorIds
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryControls.record
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryControls.falsePremise
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryControls.tamperedSource
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryControls.tamperedArtifact
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryControls.boundary
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryControls.falsePremisePassed
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryControls.boundaryPassed
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryControls.controlRecords
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryControls.resultData
+#print axioms SFT.Physics.VacuumCompleteLedgerEntryControls.runControls

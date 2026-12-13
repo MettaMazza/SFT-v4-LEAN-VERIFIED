@@ -1,0 +1,7 @@
+import SFT.AstronomyCosmology.LithiumDepletionEntryWitnesses
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryWitnesses.halfCheck
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryWitnesses.restoreCheck
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryWitnesses.witnesses
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryWitnesses.halfCheckPassed
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryWitnesses.restoreCheckPassed
+#print axioms SFT.AstronomyCosmology.LithiumDepletionEntryWitnesses.allWitnessesPass

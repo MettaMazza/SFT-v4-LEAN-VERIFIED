@@ -1,0 +1,13 @@
+import SFT.Chemistry.MolecularGraphCellTransport
+#print axioms SFT.Chemistry.MolecularGraphCellTransport.indexedColours
+#print axioms SFT.Chemistry.MolecularGraphCellTransport.renameRow
+#print axioms SFT.Chemistry.MolecularGraphCellTransport.cellFor
+#print axioms SFT.Chemistry.MolecularGraphCellTransport.indexedColoursRetainValues
+#print axioms SFT.Chemistry.MolecularGraphCellTransport.coloursPermutation
+#print axioms SFT.Chemistry.MolecularGraphCellTransport.cellsAreIndexedFibres
+#print axioms SFT.Chemistry.MolecularGraphCellTransport.cellForRenaming
+#print axioms SFT.Chemistry.MolecularGraphCellTransport.cellOccurrenceTransport
+#print axioms SFT.Chemistry.MolecularGraphCellTransport.cellsRenaming
+#print axioms SFT.Chemistry.MolecularGraphCellTransport.indexedColoursFromPositions
+#print axioms SFT.Chemistry.MolecularGraphCellTransport.indexedColoursTransport
+#print axioms SFT.Chemistry.MolecularGraphCellTransport.cellsFromColourCorrespondence

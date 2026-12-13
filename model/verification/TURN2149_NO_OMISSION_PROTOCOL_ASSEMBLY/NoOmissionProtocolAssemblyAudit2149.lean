@@ -1,0 +1,13 @@
+import SFT.EngineeringTranslation.NoOmissionProtocolAssembly
+#print axioms SFT.EngineeringTranslation.NoOmissionProtocolAssembly.protocolId
+#print axioms SFT.EngineeringTranslation.NoOmissionProtocolAssembly.priorFiveCheck
+#print axioms SFT.EngineeringTranslation.NoOmissionProtocolAssembly.sixthCheck
+#print axioms SFT.EngineeringTranslation.NoOmissionProtocolAssembly.sourceCount
+#print axioms SFT.EngineeringTranslation.NoOmissionProtocolAssembly.countCheck
+#print axioms SFT.EngineeringTranslation.NoOmissionProtocolAssembly.priorFivePassed
+#print axioms SFT.EngineeringTranslation.NoOmissionProtocolAssembly.sixthPassed
+#print axioms SFT.EngineeringTranslation.NoOmissionProtocolAssembly.exactSix
+#print axioms SFT.EngineeringTranslation.NoOmissionProtocolAssembly.countPassed
+#print axioms SFT.EngineeringTranslation.NoOmissionProtocolAssembly.inheritedFiveRetained
+#print axioms SFT.EngineeringTranslation.NoOmissionProtocolAssembly.sourceCountUsesExistingFamily
+#print axioms SFT.EngineeringTranslation.NoOmissionProtocolAssembly.sixthOutcomeUnperformed

@@ -1,0 +1,14 @@
+1 => (table 2 [1]).any fun t => reversible 2 1 == some t
+2 => (words 3).any fun ws => ws.length == 8 && ws.eraseDups.length == 8
+3 => (simulate ["held","returned"] [1,2]).any fun r => r.1 == ["returned","held"]
+5 => (simulate ["held","held"] [1,2]).any fun r => r.1 == ["returned","returned"]
+6 => (reversible 2 1).any fun t => (invert t).any fun u => u.all t.contains && t.all u.contains
+7 => (simulate ["held","held"] [1,2,1]).any fun r => r.2.length == 3
+8 => (manyBody 3).any fun t => t.length == 8 && t.all (fun r => r.2.length == 3)
+9 => (exchange "a" "b").2.2 == "phase-returned" && (exchange "a" "a").2.2 == "phase-held"
+11 => (openStep "held" "returned").any fun r => r.2.2.2 == ("cause-record","label-flip")
+15 => (verify ["held","returned"] [1,2] ["returned","held"]).any Prod.fst
+16 => (transcript ["held","held"] [1,2,1]).any fun t => t.length == 3
+19 => (words 2).any fun ws => reconstruct (ws.map fun w => (w,w)) == ws
+20 => (table 2 [1]).any fun t => t.length == 4 && (t.map Prod.snd).eraseDups.length == 4
+21 => (product [1,2] 3).length == 8

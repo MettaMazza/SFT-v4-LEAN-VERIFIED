@@ -1,0 +1,11 @@
+import SFT.MathematicsTranslation.FiniteLiteral
+namespace SFT.MathematicsTranslation.QuantumLimitWitnesses
+open SFT.MathematicsTranslation.FiniteLiteral
+def labels := ["held","returned"]
+def words : Nat → List (List String)
+ | 0 => [[]]
+ | k+1 => labels.flatMap fun x => (words k).map (x :: ·)
+def support := words 2
+def flip := support.map fun w => (w,[(if w[0]! == "held" then "returned" else "held"),w[1]!])
+def correlated := [["held","held"],["returned","returned"]]
+def component (relations : List String) : Nat → Bool

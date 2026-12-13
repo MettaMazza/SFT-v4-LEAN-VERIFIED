@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-GALACTIC-STRUCTURE-001-E1",
+  "claim_id": "SFT-ASTRO-GALACTIC-STRUCTURE-001",
+  "frozen_relation": "resolved-component-network-carrier__structure-method-bounded__spatial-kinematic-component-relation__band-resolution-orientation-distance-and-errors-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-GALACTIC-STRUCTURE-001.json",
+  "source_snapshot_hash": "sha256:4d27780823d96d594ee4490efa1c428cecc36724173286a1ce8190cd6835e772",
+  "target_ids": [
+    "sft-astro-galactic-structure-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-galactic-structure-001-external-astronomy-evidence",
+      "DESI-DR1-001",
+      "https://data.desi.lbl.gov/doc/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-GALACTIC-STRUCTURE-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:resolved-component-network-carrier__spatial-kinematic-component-relation__band-resolution-orientation-distance-and-errors-held__structure-method-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:resolved-component-network-carrier__spatial-kinematic-component-relation__band-resolution-orientation-distance-and-errors-held__structure-method-bounded",
+  "falsification_condition": "Reject if projected light is treated as complete mass structure.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

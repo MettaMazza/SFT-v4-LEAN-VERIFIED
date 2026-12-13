@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-ASTRO-HANDOFF-001-E1",
+  "claim_id": "SFT-ASTRO-ASTRO-HANDOFF-001",
+  "frozen_relation": "law-instrument-earth-life-social-boundary-carrier__branch-ownership-bounded__typed-branch-handoff-relation__source-owner-dependency-evidence-and-use-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-ASTRO-HANDOFF-001.json",
+  "source_snapshot_hash": "sha256:cb17423a28f29b15725fd15da5a3409a7f95c39c9b1fd9d464d79c75c2787f23",
+  "target_ids": [
+    "sft-astro-astro-handoff-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-astro-handoff-001-external-astronomy-evidence",
+      "NASA-ADS-001",
+      "https://ui.adsabs.harvard.edu/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-ASTRO-HANDOFF-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:law-instrument-earth-life-social-boundary-carrier__typed-branch-handoff-relation__source-owner-dependency-evidence-and-use-held__branch-ownership-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:law-instrument-earth-life-social-boundary-carrier__typed-branch-handoff-relation__source-owner-dependency-evidence-and-use-held__branch-ownership-bounded",
+  "falsification_condition": "Reject if an instrument selects a law or another branch's object is silently reowned.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

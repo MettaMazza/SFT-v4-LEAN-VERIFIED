@@ -1,0 +1,11 @@
+import SFT.Chemistry.ConformerEnumerationValidation
+#print axioms SFT.Chemistry.ConformerEnumerationValidation.inputValues
+#print axioms SFT.Chemistry.ConformerEnumerationValidation.sealPrediction
+#print axioms SFT.Chemistry.ConformerEnumerationValidation.certificate
+#print axioms SFT.Chemistry.ConformerEnumerationValidation.isolation
+#print axioms SFT.Chemistry.ConformerEnumerationValidation.custodyCertificate
+#print axioms SFT.Chemistry.ConformerEnumerationValidation.predictionLabel
+#print axioms SFT.Chemistry.ConformerEnumerationValidation.validateResolved
+#print axioms SFT.Chemistry.ConformerEnumerationValidation.vaultBinding
+#print axioms SFT.Chemistry.ConformerEnumerationValidation.validate
+#print axioms SFT.Chemistry.ConformerEnumerationValidation.originalVaultBinding

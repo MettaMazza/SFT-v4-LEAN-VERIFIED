@@ -1,5 +1,0 @@
-import SFT.Chemistry.MolecularGraphIsomorphismWitness
-#print axioms SFT.Chemistry.MolecularGraphIsomorphismWitness.enumeratedWordHasOrder
-#print axioms SFT.Chemistry.MolecularGraphIsomorphismWitness.acceptedGeneratedOrders
-#print axioms SFT.Chemistry.MolecularGraphIsomorphismWitness.acceptedOrdersRetainAllWords
-#print axioms SFT.Chemistry.MolecularGraphIsomorphismWitness.returnedTraceHasOrder

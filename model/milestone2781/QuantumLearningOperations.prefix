@@ -1,0 +1,33 @@
+import SFT.MathematicsTranslation.FiniteLiteral
+namespace SFT.MathematicsTranslation.QuantumLearningOperations
+open SFT.MathematicsTranslation.FiniteLiteral
+abbrev Word := List String
+abbrev Hypothesis := List (Word × String)
+def product : Nat → List Word
+ | 0 => [[]]
+ | n+1 => ["held","returned"].flatMap fun x => (product n).map (x :: ·)
+def words (width : Nat) : Option (List Word) := if width < 1 then none else some (product width)
+def hypotheses (domain : List Word) := (product domain.length).map domain.zip
+def training : Hypothesis := [(["held"],"held"),(["returned"],"returned")]
+def evaluate (h : Hypothesis) (s : Word) := h.reverse.lookup s
+def exactScore (h examples : Hypothesis) : Option Nat := do
+ let results ← examples.mapM fun (s,t) => do return (← evaluate h s) == t
+ return results.count true
+def selectUnique (hs : List Hypothesis) (examples : Hypothesis) := do
+ let scores : List (Hypothesis × Nat) ← hs.mapM fun h => do return (h,← exactScore h examples)
+ let best ← (scores.map Prod.snd).max?
+ let [winner] := scores.filter (fun (p : Hypothesis × Nat) => p.2 == best) | none
+ return (winner.1,scores)
+def identityResult := do
+ let domain ← words 1
+ selectUnique (hypotheses domain) training
+def feature (w : Word) := w.zipIdx.map fun (s,i) => (i+1,s)
+def similarity (l r : Word) := (l.zip r).countP fun (a,b) => a == b
+def cluster (support : List Word) :=
+ ["held","returned"].map fun pivot => (pivot,support.filter fun w => w.head? == some pivot)
+def transition (w : Word) (action : String) : Option Word :=
+ if action == "retain" then some w else if action == "flip-first" then do
+   let s ← w.head?
+   return (if s == "held" then "returned" else "held") :: w.tail
+ else none
+def observation : Nat → Bool

@@ -1,0 +1,20 @@
+import SFT.Biology.AutocatalyticIgnition
+#print axioms SFT.Biology.AutocatalyticIgnition.conditions
+#print axioms SFT.Biology.AutocatalyticIgnition.supported
+#print axioms SFT.Biology.AutocatalyticIgnition.belowCounts
+#print axioms SFT.Biology.AutocatalyticIgnition.fraction
+#print axioms SFT.Biology.AutocatalyticIgnition.record
+#print axioms SFT.Biology.AutocatalyticIgnition.ignition
+#print axioms SFT.Biology.AutocatalyticIgnition.oneSeedCloses
+#print axioms SFT.Biology.AutocatalyticIgnition.exactBoundary
+#print axioms SFT.Biology.AutocatalyticIgnition.belowCannotClose
+#print axioms SFT.Biology.AutocatalyticIgnition.boundaryPositive
+#print axioms SFT.Biology.AutocatalyticIgnition.successorBoundary
+#print axioms SFT.Biology.AutocatalyticIgnition.conditionsRetained
+#print axioms SFT.Biology.AutocatalyticIgnition.belowEnumeration
+#print axioms SFT.Biology.AutocatalyticIgnition.fiveRoleBoundary
+#print axioms SFT.Biology.AutocatalyticIgnition.fiveRoleShare
+#print axioms SFT.Biology.AutocatalyticIgnition.fiveRoleControls
+#print axioms SFT.Biology.AutocatalyticIgnition.allFiveBelowFail
+#print axioms SFT.Biology.AutocatalyticIgnition.booleanRejected
+#print axioms SFT.Biology.AutocatalyticIgnition.minimumAccepted

@@ -1,0 +1,14 @@
+1 => (table 2 [1]).any fun t => ((words 2).mapM fun w => do return (w,← step w 1)) == some t
+2 => (words 3).length == (words 3).eraseDups.length && (words 3).eraseDups.length == 8
+3 => (run ["held","returned"] [1,2]).any fun r => r.1 == ["returned","held"]
+5 => (run ["held","held"] [1,2]).any fun r => r.1 == ["returned","returned"]
+6 => (table 2 [1]).any fun t => let inv := t.map Prod.swap; t.all inv.contains && inv.all t.contains
+7 => (run ["held","held"] [1,2,1]).any fun r => r.2.length == 3
+8 => ((words 3).map fun w => (w,w.zipIdx.map fun (s,i) => (i+1,s))).length == 8
+9 => (if "a" != "b" then "phase-returned" else "phase-held") == "phase-returned"
+15 => (run ["held","returned"] [1,2]).any fun r => r.1 == ["returned","held"]
+16 => (([1,2,1] : List Nat).zipIdx.map fun (p,i) => (i+1,p)).length == 3
+19 => (words 2).eraseDups == words 2
+20 => (table 2 [1]).any fun t => t.length == 4 && (t.map Prod.snd).eraseDups.length == 4
+21 => (product [1,2] 3).length == 8
+24 => relations.length == 24

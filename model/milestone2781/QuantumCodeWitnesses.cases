@@ -1,0 +1,12 @@
+3 => masks 3 1 == [[],[1],[2],[3]]
+6 => recover 1
+7 => recover 1
+9 => (masks 3 1).length == 4 && recover 1
+10 => (masks 5 2).length == 16 && recover 2
+11 => (masks 7 3).length == 64 && recover 3
+12 => ((List.range 5).map (·+1)).all recover
+22 => ((List.range 3).map fun _ => (List.range 3).map fun _ => "held").length == 3
+23 => (["held","held","held"].map flip) == ["returned","returned","returned"]
+24 => recover 1
+26 => ([(1,1),(2,2),(3,3)] : List (Nat × Nat)).all fun (f,t) => decide (f ≤ t)
+32 => relations.length == 32

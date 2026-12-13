@@ -1,0 +1,7 @@
+import SFT.SocialCollectiveSystems.DissipativeCycleEntryWitnesses
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycleEntryWitnesses.cycleCheck
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycleEntryWitnesses.balanceCheck
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycleEntryWitnesses.witnesses
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycleEntryWitnesses.cycleCheckPassed
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycleEntryWitnesses.balanceCheckPassed
+#print axioms SFT.SocialCollectiveSystems.DissipativeCycleEntryWitnesses.allWitnessesPass

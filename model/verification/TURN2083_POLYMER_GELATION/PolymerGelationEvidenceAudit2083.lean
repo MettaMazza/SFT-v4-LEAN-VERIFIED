@@ -1,0 +1,22 @@
+import SFT.Chemistry.PolymerGelationEvidence
+#print axioms SFT.Chemistry.PolymerGelationEvidence.witnesses
+#print axioms SFT.Chemistry.PolymerGelationEvidence.claimId
+#print axioms SFT.Chemistry.PolymerGelationEvidence.dependencies
+#print axioms SFT.Chemistry.PolymerGelationEvidence.candidateRecord
+#print axioms SFT.Chemistry.PolymerGelationEvidence.completenessRecord
+#print axioms SFT.Chemistry.PolymerGelationEvidence.registrationData
+#print axioms SFT.Chemistry.PolymerGelationEvidence.registration
+#print axioms SFT.Chemistry.PolymerGelationEvidence.generatedCandidateData
+#print axioms SFT.Chemistry.PolymerGelationEvidence.censusData
+#print axioms SFT.Chemistry.PolymerGelationEvidence.census
+#print axioms SFT.Chemistry.PolymerGelationEvidence.decisionData
+#print axioms SFT.Chemistry.PolymerGelationEvidence.decideCandidate
+#print axioms SFT.Chemistry.PolymerGelationEvidence.closureValue
+#print axioms SFT.Chemistry.PolymerGelationEvidence.exclusions
+#print axioms SFT.Chemistry.PolymerGelationEvidence.closureData
+#print axioms SFT.Chemistry.PolymerGelationEvidence.closure
+#print axioms SFT.Chemistry.PolymerGelationEvidence.control
+#print axioms SFT.Chemistry.PolymerGelationEvidence.runControls
+#print axioms SFT.Chemistry.PolymerGelationEvidence.registrationNoAxioms
+#print axioms SFT.Chemistry.PolymerGelationEvidence.registrationNoFreeParameters
+#print axioms SFT.Chemistry.PolymerGelationEvidence.decisionSurvival

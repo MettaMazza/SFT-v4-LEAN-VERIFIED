@@ -1,0 +1,148 @@
+{
+  "program": {
+    "instructions": [
+      {
+        "arguments": [
+          "registered-premise"
+        ],
+        "destination": "premise",
+        "opcode": "input"
+      },
+      {
+        "arguments": [
+          "chemical-observation",
+          "complete-nmr-relaxation-exchange-vector"
+        ],
+        "destination": "prediction",
+        "opcode": "label"
+      },
+      {
+        "arguments": [
+          "premise",
+          "prediction"
+        ],
+        "destination": "bound-result",
+        "opcode": "pair"
+      },
+      {
+        "arguments": [
+          "prediction"
+        ],
+        "destination": "",
+        "opcode": "emit"
+      }
+    ],
+    "program_id": "SFT-EXP-CHEM-NMR-RELAXATION-EXCHANGE-008-prediction",
+    "schema": "sft-v3-fold-program/1"
+  },
+  "registration": {
+    "all_rows_required": true,
+    "claim_id": "SFT-CHEM-NMR-RELAXATION-EXCHANGE-008",
+    "comparison_implementation_inaccessible_to_prediction_execution": true,
+    "development_observation_disclosed": true,
+    "experiment_id": "SFT-EXP-CHEM-NMR-RELAXATION-EXCHANGE-008",
+    "external_target_api_absent_from_candidate_generator_and_eliminator": true,
+    "falsification_condition": "The claim halts if its survivor is nonunique; any registered NMR value, site, reference, condition, unit, uncertainty, ambiguity, absent field, adverse orientation, page or source byte is omitted; the independent reconstruction disagrees; or any external result selects the law. Eight dimensions exhaust carrier/site, states, process, finite resource, exact relation, observation, adversity and extension.",
+    "frozen_relation": "held-molecular-carrier-and-site__held-source-and-destination-states__held-relaxation-or-exchange-process__finite-positive-observation-interval__exact-positive-time-or-counted-transition-rate__held-condition-unit-and-uncertainty__measured-bounded-unavailable-unresolved-custody__successor-retains-and-appends-complete-transitions",
+    "not_claimed_as_unknown-target_forward_prediction": true,
+    "observation_may_have_informed_question_and_candidate_relation": true,
+    "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+    "prediction_program": {
+      "instructions": [
+        {
+          "arguments": [
+            "registered-premise"
+          ],
+          "destination": "premise",
+          "opcode": "input"
+        },
+        {
+          "arguments": [
+            "chemical-observation",
+            "complete-nmr-relaxation-exchange-vector"
+          ],
+          "destination": "prediction",
+          "opcode": "label"
+        },
+        {
+          "arguments": [
+            "premise",
+            "prediction"
+          ],
+          "destination": "bound-result",
+          "opcode": "pair"
+        },
+        {
+          "arguments": [
+            "prediction"
+          ],
+          "destination": "",
+          "opcode": "emit"
+        }
+      ],
+      "program_id": "SFT-EXP-CHEM-NMR-RELAXATION-EXCHANGE-008-prediction",
+      "schema": "sft-v3-fold-program/1"
+    },
+    "provenance": "observational_derivation",
+    "sealed_consequence_label": "complete-nmr-relaxation-exchange-vector",
+    "target_content_inaccessible_to_prediction_execution": true,
+    "target_references": [
+      [
+        "SFT-CHEM-ANAL-008-IDENTITY",
+        "IUPAC-NMR-NOMENCLATURE-2001",
+        "identity",
+        "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+        "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+      ],
+      [
+        "SFT-CHEM-ANAL-008-RELAXATION-PROCESSES",
+        "BMRB-ENTRY-52365-RELAXATION",
+        "relaxation processes",
+        "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+        "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+      ],
+      [
+        "SFT-CHEM-ANAL-008-COMPLETE-RELAXATION-VECTOR",
+        "BMRB-ENTRY-27257-H-EXCHANGE",
+        "complete relaxation vector",
+        "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+        "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+      ],
+      [
+        "SFT-CHEM-ANAL-008-EXCHANGE-STATES",
+        "IUPAC-NMR-NOMENCLATURE-2001",
+        "exchange states",
+        "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+        "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+      ],
+      [
+        "SFT-CHEM-ANAL-008-COMPLETE-EXCHANGE-VECTOR",
+        "BMRB-ENTRY-52365-RELAXATION",
+        "complete exchange vector",
+        "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+        "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+      ],
+      [
+        "SFT-CHEM-ANAL-008-TIME-RATE-UNITS-ERRORS",
+        "BMRB-ENTRY-27257-H-EXCHANGE",
+        "time rate units errors",
+        "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+        "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+      ],
+      [
+        "SFT-CHEM-ANAL-008-STATUS-ADVERSE-ABSENT",
+        "IUPAC-NMR-NOMENCLATURE-2001",
+        "status adverse absent",
+        "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+        "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+      ],
+      [
+        "SFT-CHEM-ANAL-008-COMPLETE-SOURCE",
+        "ANAL-006-008-NMR-SOURCE-INVENTORY",
+        "complete source",
+        "experiments/external_sources/chemistry/snapshots/anal-006-008-nmr-v1/complete-postseal-analysis-v1.json",
+        "sha256:a95a8b59121d797be9d6603d39da196c08bfad173965090b879f6a0644c1280d"
+      ]
+    ]
+  }
+}

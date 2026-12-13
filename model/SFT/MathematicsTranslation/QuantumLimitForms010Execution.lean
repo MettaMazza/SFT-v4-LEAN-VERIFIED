@@ -1,0 +1,50 @@
+import SFT.MathematicsTranslation.ReversibleCensus
+import SFT.MathematicsTranslation.QuantumLimitForms010
+import SFT.MathematicsTranslation.Binding2724
+import SFT.MathematicsTranslation.QuantumLimitExecution
+import SFT.MathematicsTranslation.ProductLaws
+
+namespace SFT.MathematicsTranslation.QuantumLimitForms010Execution
+open QuantumLimitForms.Entry010
+
+def binding := binding2724
+def specification := spec
+
+set_option maxRecDepth 12000
+set_option maxHeartbeats 4000000
+
+theorem independentObservation : QuantumLimitIndependent.witness 10 = true := by first | decide +kernel | cbv
+
+theorem exactObservation : observed = true := by first | decide +kernel | cbv
+
+def joinedCheck : Bool :=
+  FiniteProductCensus.join (ReversibleKernel.candidateRecords spec) (survivorId spec)
+
+theorem distinctNamesAndOneSurvivor : joinedCheck = true :=
+  ReversibleCensus.reversible spec (by simp only [spec, exactObservation]; first | decide +kernel | cbv) (by decide +kernel) (by decide +kernel)
+
+theorem declaredSize : coordinateCount spec.dimensions = 256 := by decide +kernel
+
+theorem generatedSize : (product spec.dimensions).length = 256 :=
+  (product_cardinality _).trans declaredSize
+
+theorem fullDomain (cs : Coordinates) :
+    cs ∈ product spec.dimensions ↔ Generated spec.dimensions cs :=
+  product_exact _ _
+
+theorem oneAdmitted : ∃ cs, Admitted spec.dimensions cs ∧ ∀ ys, Admitted spec.dimensions ys → ys = cs := by
+  let cs : Coordinates := [("model","complete-classical-quantum-Fold-model"), ("limit","observation-closure-and-record-cost"), ("trace","complete-source-phase-joint-observation-trace"), ("resource","complete-support-time-space-query-and-record-ledger"), ("enumeration","literal-complete-product"), ("provenance","there-is-no-nothing-lineage"), ("observation","post-registry-exact-execution"), ("boundary","explicit-formal-finite-physical-handoff")]
+  have h : Admitted spec.dimensions cs := by
+    dsimp only [cs, spec, QuantumLimitForms.dimensions]
+    refine Admitted.step (c := ⟨"complete-classical-quantum-Fold-model",true,"complete-classical-quantum-Fold-model retains the required exact model structure."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"observation-closure-and-record-cost",true,"observation-closure-and-record-cost retains the required exact limit structure."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"complete-source-phase-joint-observation-trace",true,"complete-source-phase-joint-observation-trace retains the required exact trace structure."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"complete-support-time-space-query-and-record-ledger",true,"complete-support-time-space-query-and-record-ledger retains the required exact resource structure."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"literal-complete-product",true,"literal-complete-product retains the required exact enumeration structure."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"there-is-no-nothing-lineage",true,"there-is-no-nothing-lineage retains the required exact provenance structure."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"post-registry-exact-execution",true,"post-registry-exact-execution retains the required exact observation structure."⟩) rfl ?_
+    refine Admitted.step (c := ⟨"explicit-formal-finite-physical-handoff",true,"explicit-formal-finite-physical-handoff retains the required exact boundary structure."⟩) rfl ?_
+    exact Admitted.empty
+  exact ⟨cs,h,fun _ ht => admitted_unique ht h⟩
+
+end SFT.MathematicsTranslation.QuantumLimitForms010Execution

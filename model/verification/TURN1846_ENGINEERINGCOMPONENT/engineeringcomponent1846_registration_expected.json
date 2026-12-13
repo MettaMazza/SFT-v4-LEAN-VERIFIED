@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ENG-COMPONENT-001-E1",
+  "claim_id": "SFT-ENG-COMPONENT-001",
+  "frozen_relation": "bounded-part-state-capability-carrier__component-boundary-declared__part-to-declared-function-relation__identity-version-input-output-state-and-failure-held__science-design-test-and-decision-classes-explicit__root-bound-forward-translation__positive-finite-extension-preserves-platforms-failures-and-versions__no-extra-rule",
+  "source_snapshot_path": "experiments/engineering_translation/targets/SFT-ENG-COMPONENT-001.json",
+  "source_snapshot_hash": "sha256:d8c659ee581e3a01f855bfd351f6f0efabf4178b04fbe09d38e099eaa6b15539",
+  "target_ids": [
+    "sft-eng-component-001-external-engineering-record"
+  ],
+  "target_locators": [
+    [
+      "sft-eng-component-001-external-engineering-record",
+      "NASA-SE-HANDBOOK-001",
+      "https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ENG-COMPONENT-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "engineering:bounded-part-state-capability-carrier__part-to-declared-function-relation__identity-version-input-output-state-and-failure-held__component-boundary-declared"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "engineering:bounded-part-state-capability-carrier__part-to-declared-function-relation__identity-version-input-output-state-and-failure-held__component-boundary-declared",
+  "falsification_condition": "Reject if a name or vendor identity substitutes for measured behavior.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

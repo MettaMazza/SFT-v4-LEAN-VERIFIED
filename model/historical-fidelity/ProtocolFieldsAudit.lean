@@ -1,0 +1,5 @@
+import SFT.EngineeringTranslation.VacuumRecurrenceProtocol
+#print axioms SFT.EngineeringTranslation.VacuumRecurrenceProtocol.distinctFields
+#print axioms SFT.EngineeringTranslation.VacuumRecurrenceProtocol.stopBlocks
+#print axioms SFT.EngineeringTranslation.VacuumRecurrenceProtocol.incomplete
+#print axioms SFT.EngineeringTranslation.VacuumRecurrenceProtocol.unperformed

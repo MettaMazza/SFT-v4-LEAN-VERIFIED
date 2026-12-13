@@ -1,0 +1,249 @@
+{
+  "claim_id": "SFT-CHEM-CHROMATOGRAPHIC-RETENTION-RESOLUTION-018",
+  "title": "Fold chromatographic retention and resolution law",
+  "statement": "Held analyte, matrix and mobile/stationary phases force complete exact retention, peak and pairwise resolution custody at fixed conditions.",
+  "dependencies": [
+    "SFT-FOUNDATION-FORM-ENFORCEMENT-001",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-CHEM-ANALYTICAL-COMPLETE-RECORD-001",
+    "SFT-CHEM-ANALYTICAL-SAMPLE-001",
+    "SFT-CHEM-ANALYTICAL-SELECTIVITY-INTERFERENCE-005",
+    "SFT-CHEM-COUPLED-MASS-HEAT-CHARGE-TRANSPORT-019"
+  ],
+  "generation_rule": "Generate the literal product of the eight frozen ANAL-018 custody decisions.",
+  "grammar_boundary": "Eight binary dimensions exhaust the registered ANAL-018 carrier, relation, exact-support, condition, custody and extension forms; 2^8 = 256 generated candidates.",
+  "dimensions": [
+    {
+      "key": "analyte",
+      "choices": [
+        {
+          "name": "retention-number-without-analyte",
+          "admitted": false,
+          "reason": "A time/index alone loses analyte identity."
+        },
+        {
+          "name": "held-analyte-and-matrix",
+          "admitted": true,
+          "reason": "Analyte and matrix remain."
+        }
+      ]
+    },
+    {
+      "key": "phases",
+      "choices": [
+        {
+          "name": "phase-free-retention",
+          "admitted": false,
+          "reason": "Retention depends on both phase identities."
+        },
+        {
+          "name": "held-mobile-and-stationary-phases",
+          "admitted": true,
+          "reason": "Both phases remain."
+        }
+      ]
+    },
+    {
+      "key": "coordinate",
+      "choices": [
+        {
+          "name": "floating-retention-value",
+          "admitted": false,
+          "reason": "A float is not native exact support."
+        },
+        {
+          "name": "exact-positive-retention-coordinate-or-EmptyOne",
+          "admitted": true,
+          "reason": "Retention is exact or absent."
+        }
+      ]
+    },
+    {
+      "key": "peak",
+      "choices": [
+        {
+          "name": "apex-only-peak",
+          "admitted": false,
+          "reason": "An apex alone loses complete peak support."
+        },
+        {
+          "name": "complete-positive-peak-support",
+          "admitted": true,
+          "reason": "Complete peak support remains."
+        }
+      ]
+    },
+    {
+      "key": "resolution",
+      "choices": [
+        {
+          "name": "named-separated-or-not",
+          "admitted": false,
+          "reason": "A category hides pairwise distances and widths."
+        },
+        {
+          "name": "exact-pairwise-resolution-relation",
+          "admitted": true,
+          "reason": "Resolution is exact and pairwise."
+        }
+      ]
+    },
+    {
+      "key": "condition",
+      "choices": [
+        {
+          "name": "unconditioned-retention-index",
+          "admitted": false,
+          "reason": "Temperature, flow and phase conditions matter."
+        },
+        {
+          "name": "held-temperature-flow-column-condition",
+          "admitted": true,
+          "reason": "All conditions remain."
+        }
+      ]
+    },
+    {
+      "key": "custody",
+      "choices": [
+        {
+          "name": "selected-resolved-analytes",
+          "admitted": false,
+          "reason": "Selection erases coelution and unresolved rows."
+        },
+        {
+          "name": "complete-coelution-error-absence-custody",
+          "admitted": true,
+          "reason": "Every status remains."
+        }
+      ]
+    },
+    {
+      "key": "extension",
+      "choices": [
+        {
+          "name": "refitted-added-analyte",
+          "admitted": false,
+          "reason": "Refitting can change earlier peaks."
+        },
+        {
+          "name": "successor-retains-and-appends-complete-peaks",
+          "admitted": true,
+          "reason": "Extension preserves prior peaks."
+        }
+      ]
+    }
+  ],
+  "exact_result": "held-analyte-and-matrix__held-mobile-and-stationary-phases__exact-positive-retention-coordinate-or-EmptyOne__complete-positive-peak-support__exact-pairwise-resolution-relation__held-temperature-flow-column-condition__complete-coelution-error-absence-custody__successor-retains-and-appends-complete-peaks",
+  "induction_base": "One complete held ANAL-018 record supplies the first lawful exact support or structural EmptyOne case.",
+  "induction_step": "Every successor appends a complete held record without changing any earlier carrier, condition, comparison, adverse result or uncertainty custody.",
+  "exclusions": [
+    "no numerical zero negative irrational imaginary continuum fitted free random or imported native parameter",
+    "no external value equation model fit sign zero outcome prominent row or favorable subset selects the survivor",
+    "all favorable adverse absent unavailable unresolved predicted fitted uncertain superseded and transport rows remain"
+  ],
+  "operational_witnesses": [
+    [
+      "analyte",
+      "Analyte and matrix remain.",
+      true
+    ],
+    [
+      "phases",
+      "Both phases remain.",
+      true
+    ],
+    [
+      "coordinate",
+      "Retention is exact or absent.",
+      true
+    ],
+    [
+      "peak",
+      "Complete peak support remains.",
+      true
+    ],
+    [
+      "resolution",
+      "Resolution is exact and pairwise.",
+      true
+    ],
+    [
+      "condition",
+      "All conditions remain.",
+      true
+    ],
+    [
+      "custody",
+      "Every status remains.",
+      true
+    ],
+    [
+      "extension",
+      "Extension preserves prior peaks.",
+      true
+    ]
+  ],
+  "experiment_id": "SFT-EXP-CHEM-CHROMATOGRAPHIC-RETENTION-RESOLUTION-018",
+  "expected_observation_label": "complete-anal-018-postseal-source-vector",
+  "target_rows": [
+    {
+      "target_id": "SFT-CHEM-ANAL-018-ANALYTE-PHASE-IDENTITY",
+      "source_id": "NIST-WEBBOOK-GAS-CHROMATOGRAPHY",
+      "source_locator": "sft chem anal 018 analyte phase identity",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-018-COMPLETE-RETENTION-VECTOR",
+      "source_id": "NIST-WEBBOOK-BENZENE-MULTIMODAL",
+      "source_locator": "sft chem anal 018 complete retention vector",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-018-COMPLETE-PEAK-SUPPORT",
+      "source_id": "NIST-WEBBOOK-CYCLOHEXANE-MULTIMODAL",
+      "source_locator": "sft chem anal 018 complete peak support",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-018-PAIRWISE-RESOLUTION",
+      "source_id": "NIST-WEBBOOK-GAS-CHROMATOGRAPHY",
+      "source_locator": "sft chem anal 018 pairwise resolution",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-018-TEMPERATURE-FLOW-COLUMN-CONDITION",
+      "source_id": "NIST-WEBBOOK-BENZENE-MULTIMODAL",
+      "source_locator": "sft chem anal 018 temperature flow column condition",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-018-REFERENCE-ERROR-CUSTODY",
+      "source_id": "NIST-WEBBOOK-CYCLOHEXANE-MULTIMODAL",
+      "source_locator": "sft chem anal 018 reference error custody",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-018-STATUS-ADVERSE-ABSENT",
+      "source_id": "NIST-WEBBOOK-GAS-CHROMATOGRAPHY",
+      "source_locator": "sft chem anal 018 status adverse absent",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    },
+    {
+      "target_id": "SFT-CHEM-ANAL-018-COMPLETE-SOURCE",
+      "source_id": "NIST-WEBBOOK-BENZENE-MULTIMODAL",
+      "source_locator": "sft chem anal 018 complete source",
+      "snapshot_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+      "snapshot_hash": "sha256:c4eedffde052b92f065bf990b18b96ec9941ea458f35e6e7a3fd466e6b561f4a"
+    }
+  ],
+  "observation_registry_path": "experiments/external_sources/chemistry/snapshots/anal-012-022-whole-subfield-v1/complete-postseal-analysis-v1.json",
+  "falsification_condition": "ANAL-018 halts if its survivor is nonunique; any registered source, target, value, line, page, condition, unit, uncertainty, favorable, adverse, absent, unavailable, unresolved, fitted, superseded or transport row is omitted; the implementation-distinct reconstruction disagrees; any dependency is missing; or external evidence selects the native law."
+}

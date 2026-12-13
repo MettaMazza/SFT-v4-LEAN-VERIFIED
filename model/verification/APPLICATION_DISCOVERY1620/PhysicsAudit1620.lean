@@ -1,0 +1,27 @@
+import SFT.Applications.Discovery.NuclearCallbacks
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.rutherford
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.comptonShift
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.crossSectionScatteringForced
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.deuteronLightestBoundForced
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.bindingMev
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.fissionFusionGains
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.fissionFusionEnergyForced
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.survivingFractions
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.radioactiveDecayModesForced
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.oscillatorClosures
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.nuclearMagicNumbersForced
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.nuclearBindingValleyForced
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.yukawaRange
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.nuclearForceResidualForced
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.massSquared
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.hadronSpectrumMultipletsForced
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.nucleonBoundThreeQuarkForced
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.testVi1CrossSectionScatteringForced
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.testV8DeuteronLightestBoundForced
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.testV7FissionFusionEnergyForced
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.testV6RadioactiveDecayModesForced
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.testV5NuclearMagicNumbersForced
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.testV4NuclearBindingValleyForced
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.testV3NuclearForceResidualForced
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.testV2HadronSpectrumMultipletsForced
+#print axioms SFT.Applications.Discovery.NuclearCallbacks.testV1NucleonBoundThreeQuarkForced

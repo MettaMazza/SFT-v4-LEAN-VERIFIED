@@ -1,0 +1,20 @@
+import SFT.Physics.CategoryCleanParticleCensus
+#print axioms SFT.Physics.CategoryCleanParticleCensus.primeSectors
+#print axioms SFT.Physics.CategoryCleanParticleCensus.newSectors
+#print axioms SFT.Physics.CategoryCleanParticleCensus.knownFermionKinds
+#print axioms SFT.Physics.CategoryCleanParticleCensus.categoryCleanParticleCensus
+#print axioms SFT.Physics.CategoryCleanParticleCensus.originalLadder
+#print axioms SFT.Physics.CategoryCleanParticleCensus.completeCarrierCounts
+#print axioms SFT.Physics.CategoryCleanParticleCensus.exactGaugeTotal
+#print axioms SFT.Physics.CategoryCleanParticleCensus.exactPredictedCarriers
+#print axioms SFT.Physics.CategoryCleanParticleCensus.exactBosons
+#print axioms SFT.Physics.CategoryCleanParticleCensus.exactKnownKinds
+#print axioms SFT.Physics.CategoryCleanParticleCensus.distinctKnownKinds
+#print axioms SFT.Physics.CategoryCleanParticleCensus.exactSmithions
+#print axioms SFT.Physics.CategoryCleanParticleCensus.exactTotal
+#print axioms SFT.Physics.CategoryCleanParticleCensus.inventoryGaugeCorrespondence
+#print axioms SFT.Physics.CategoryCleanParticleCensus.inventoryNewCorrespondence
+#print axioms SFT.Physics.CategoryCleanParticleCensus.inventorySmithionCorrespondence
+#print axioms SFT.Physics.CategoryCleanParticleCensus.categoryTotal
+#print axioms SFT.Physics.CategoryCleanParticleCensus.censusAssembly
+#print axioms SFT.Physics.CategoryCleanParticleCensus.appendMember

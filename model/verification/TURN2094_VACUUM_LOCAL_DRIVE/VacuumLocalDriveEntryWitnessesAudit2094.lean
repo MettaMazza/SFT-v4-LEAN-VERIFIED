@@ -1,0 +1,9 @@
+import SFT.Physics.VacuumLocalDriveEntryWitnesses
+#print axioms SFT.Physics.VacuumLocalDriveEntryWitnesses.transferCheck
+#print axioms SFT.Physics.VacuumLocalDriveEntryWitnesses.traceCheck
+#print axioms SFT.Physics.VacuumLocalDriveEntryWitnesses.reconstructionCheck
+#print axioms SFT.Physics.VacuumLocalDriveEntryWitnesses.witnesses
+#print axioms SFT.Physics.VacuumLocalDriveEntryWitnesses.transferPassed
+#print axioms SFT.Physics.VacuumLocalDriveEntryWitnesses.tracePassed
+#print axioms SFT.Physics.VacuumLocalDriveEntryWitnesses.reconstructionPassed
+#print axioms SFT.Physics.VacuumLocalDriveEntryWitnesses.allWitnessesPass

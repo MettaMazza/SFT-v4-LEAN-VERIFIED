@@ -1,0 +1,13 @@
+import SFT.Chemistry.SmithiumSpectroscopicClasses
+#print axioms SFT.Chemistry.SmithiumSpectroscopicClasses.spectroscopicClassRecord
+#print axioms SFT.Chemistry.SmithiumSpectroscopicClasses.exactRecord
+#print axioms SFT.Chemistry.SmithiumSpectroscopicClasses.generatedEighteenStates
+#print axioms SFT.Chemistry.SmithiumSpectroscopicClasses.predecessorOccupation
+#print axioms SFT.Chemistry.SmithiumSpectroscopicClasses.completeOccupationAndHoles
+#print axioms SFT.Chemistry.SmithiumSpectroscopicClasses.foldConventionalRank
+#print axioms SFT.Chemistry.SmithiumSpectroscopicClasses.adjacentRankPairs
+#print axioms SFT.Chemistry.SmithiumSpectroscopicClasses.oneRankApart
+#print axioms SFT.Chemistry.SmithiumSpectroscopicClasses.allFourE1Directions
+#print axioms SFT.Chemistry.SmithiumSpectroscopicClasses.exactlyFourClasses
+#print axioms SFT.Chemistry.SmithiumSpectroscopicClasses.noLineValueInvented
+#print axioms SFT.Chemistry.SmithiumSpectroscopicClasses.ionOccupationDoesNotChangeAdjacency

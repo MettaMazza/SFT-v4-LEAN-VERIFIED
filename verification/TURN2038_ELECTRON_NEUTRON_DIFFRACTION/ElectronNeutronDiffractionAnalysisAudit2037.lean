@@ -1,8 +1,0 @@
-import SFT.Chemistry.ElectronNeutronDiffractionAnalysis
-#print axioms SFT.Chemistry.ElectronNeutronDiffractionAnalysis.claimId
-#print axioms SFT.Chemistry.ElectronNeutronDiffractionAnalysis.targetIds
-#print axioms SFT.Chemistry.ElectronNeutronDiffractionAnalysis.nearestTable
-#print axioms SFT.Chemistry.ElectronNeutronDiffractionAnalysis.directHtmlRows
-#print axioms SFT.Chemistry.ElectronNeutronDiffractionAnalysis.independentSurface
-#print axioms SFT.Chemistry.ElectronNeutronDiffractionAnalysis.resolvedAnalysis
-#print axioms SFT.Chemistry.ElectronNeutronDiffractionAnalysis.exactAnalysis

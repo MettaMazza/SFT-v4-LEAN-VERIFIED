@@ -29,7 +29,7 @@ What should the author clarify, correct, or investigate? This section may be lef
 Please disclose relevant competing interests and any assistance used in preparing the review. Public affiliation and identity are optional here. Do not post private contact details, credentials or unpublished correspondence.
 
 ---
-Reading guide: https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/main/peer-review/START_HERE.txt
+Reading guide: https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/main/model/peer-review/START_HERE.txt
 
 Foundational PREreview page: https://prereview.org/preprints/doi-10.5281-zenodo.24336763
 

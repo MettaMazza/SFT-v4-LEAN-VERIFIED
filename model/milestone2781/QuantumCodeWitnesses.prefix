@@ -1,0 +1,18 @@
+import SFT.MathematicsTranslation.FiniteLiteral
+namespace SFT.MathematicsTranslation.QuantumCodeWitnesses
+open SFT.MathematicsTranslation.FiniteLiteral
+
+def flip (x : String) := if x == "held" then "returned" else "held"
+def combinations : Nat → List Nat → List (List Nat)
+ | 0, _ => [[]]
+ | _+1, [] => []
+ | k+1, x::xs => ((combinations k xs).map (x :: ·)) ++ combinations (k+1) xs
+def masks (width order : Nat) :=
+ (List.range (order+1)).flatMap fun k => combinations k ((List.range width).map (·+1))
+def recover (order : Nat) :=
+ let source := List.replicate (2*order+1) "held"
+ let rows := (masks source.length order).map fun mask =>
+   let word := mask.foldl (fun (w : List String) place => w.modify (place-1) flip) source
+   decide (word.count "held" > word.count "returned")
+ rows.all id
+def component (relations : List String) : Nat → Bool

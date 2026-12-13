@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "validator_sha256": "3a31bbba68b1eafcad435f6cbe31249c0ec07007ef09c886a7386e274241f23d",
+  "cases": [
+    {
+      "case": "original",
+      "exit_code": 0,
+      "result": {
+        "certificate": {
+          "candidate_count": 256,
+          "candidate_order_reconstructed": true,
+          "decision_vector_reconstructed": true,
+          "dependency_packages_present": true,
+          "exact_family_check": true,
+          "unique_survivor_count": 1
+        },
+        "passed": true,
+        "recomputed_from_declared_inputs": true,
+        "validated_seal_hash": "native-tesla2088"
+      }
+    },
+    {
+      "case": "omitted_candidate",
+      "exit_code": 1,
+      "result": {
+        "certificate": {
+          "candidate_count": 255,
+          "candidate_order_reconstructed": false,
+          "decision_vector_reconstructed": true,
+          "dependency_packages_present": true,
+          "exact_family_check": true,
+          "unique_survivor_count": 1
+        },
+        "passed": false,
+        "recomputed_from_declared_inputs": true,
+        "validated_seal_hash": "native-tesla2088"
+      }
+    },
+    {
+      "case": "additional_survivor",
+      "exit_code": 1,
+      "result": {
+        "certificate": {
+          "candidate_count": 256,
+          "candidate_order_reconstructed": true,
+          "decision_vector_reconstructed": false,
+          "dependency_packages_present": true,
+          "exact_family_check": true,
+          "unique_survivor_count": 1
+        },
+        "passed": false,
+        "recomputed_from_declared_inputs": true,
+        "validated_seal_hash": "native-tesla2088"
+      }
+    },
+    {
+      "case": "failed_control",
+      "exit_code": 1,
+      "result": {
+        "certificate": {
+          "candidate_count": 256,
+          "candidate_order_reconstructed": true,
+          "decision_vector_reconstructed": true,
+          "dependency_packages_present": true,
+          "exact_family_check": true,
+          "unique_survivor_count": 1
+        },
+        "passed": false,
+        "recomputed_from_declared_inputs": true,
+        "validated_seal_hash": "native-tesla2088"
+      }
+    }
+  ]
+}

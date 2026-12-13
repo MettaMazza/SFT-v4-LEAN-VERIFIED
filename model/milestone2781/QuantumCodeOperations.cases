@@ -1,0 +1,17 @@
+1 => ("logical-held", encode "held" 1) == ("logical-held", some ["held","held","held"])
+2 => (encode "returned" 1 >>= decode) == some "returned"
+3 => masks 3 1 == [[],[1],[2],[3]]
+4 => syndrome ["held","returned","held"] == ["distinct","distinct"]
+5 => (([[1],[2],[3]] : List (List Nat)).mapM (fun m => (faults ["held","held","held"] m).map syndrome)).any fun xs => xs.eraseDups.length == 3
+6 => recovered "held" 1
+7 => recovered "returned" 1
+9 => countRecovered 1 4
+10 => countRecovered 2 16
+11 => countRecovered 3 64
+12 => ((List.range 5).map (·+1)).all fun k => (encode "held" k).any (fun w => w.length == 2*k+1) && recovered "held" k
+13 => let w := ["held","returned","held"]; let p := 2; w.take (p-1) ++ ["held"] ++ w.drop p == ["held","held","held"]
+17 => syndrome ["held","held","held"] == ["same","same"]
+22 => (concatenate "held" 1 1).any (fun ws => ws.length == 3) && (concatenate "held" 1 1).any (fun ws => ws.all (fun w => w.length == 3))
+23 => (["held","returned"].mapM fun s => ((encode s 1 >>= decode).map flip)) == some ["returned","held"]
+24 => ((encode "held" 1).bind fun w => decode (w.map flip)) == some "returned"
+26 => ([(1,1),(2,2),(3,3)] : List (Nat × Nat)).all fun (f,k) => decide (f ≤ k)

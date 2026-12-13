@@ -1,3 +1,0 @@
-import SFT.CrossBranchSynthesis.WaveModeIdentityEntryWitnesses
-#print axioms SFT.CrossBranchSynthesis.WaveModeIdentityEntryWitnesses.witnesses
-#print axioms SFT.CrossBranchSynthesis.WaveModeIdentityEntryWitnesses.allWitnessesPass

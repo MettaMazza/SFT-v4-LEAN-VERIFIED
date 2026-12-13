@@ -1,0 +1,57 @@
+{
+  "experiment_id": "SFT-EXP-ASTRO-WHITE-DWARF-NEUTRON-STAR-001-E1",
+  "claim_id": "SFT-ASTRO-WHITE-DWARF-NEUTRON-STAR-001",
+  "frozen_relation": "progenitor-degenerate-remnant-carrier__remnant-class-bounded__mass-composition-pressure-endpoint-relation__mass-radius-composition-field-rotation-and-errors-held__evidence-class-explicit__root-bound-forward-forcing__positive-finite-extension-retains-all-rows__no-extra-rule",
+  "source_snapshot_path": "experiments/astronomy_cosmology/targets/SFT-ASTRO-WHITE-DWARF-NEUTRON-STAR-001.json",
+  "source_snapshot_hash": "sha256:3a868b28ceb426ff50ff2fdf069e1924d2c6eeb64c9e85baaa10ef2a8a805f9f",
+  "target_ids": [
+    "sft-astro-white-dwarf-neutron-star-001-external-astronomy-evidence"
+  ],
+  "target_locators": [
+    [
+      "sft-astro-white-dwarf-neutron-star-001-external-astronomy-evidence",
+      "GWOSC-PUBLIC-001",
+      "https://gwosc.org/about/"
+    ]
+  ],
+  "prediction_program": {
+    "schema": "sft-v3-fold-program/1",
+    "program_id": "SFT-EXP-ASTRO-WHITE-DWARF-NEUTRON-STAR-001-E1-prediction",
+    "instructions": [
+      {
+        "opcode": "input",
+        "destination": "premise",
+        "arguments": [
+          "registered-premise"
+        ]
+      },
+      {
+        "opcode": "label",
+        "destination": "prediction",
+        "arguments": [
+          "physical-observation",
+          "astronomy:progenitor-degenerate-remnant-carrier__mass-composition-pressure-endpoint-relation__mass-radius-composition-field-rotation-and-errors-held__remnant-class-bounded"
+        ]
+      },
+      {
+        "opcode": "pair",
+        "destination": "bound-result",
+        "arguments": [
+          "premise",
+          "prediction"
+        ]
+      },
+      {
+        "opcode": "emit",
+        "destination": "",
+        "arguments": [
+          "prediction"
+        ]
+      }
+    ]
+  },
+  "expected_observation_label": "astronomy:progenitor-degenerate-remnant-carrier__mass-composition-pressure-endpoint-relation__mass-radius-composition-field-rotation-and-errors-held__remnant-class-bounded",
+  "falsification_condition": "Reject if a theoretical limit replaces measurement.",
+  "all_rows_required": true,
+  "target_inaccessible_before_seal": true
+}

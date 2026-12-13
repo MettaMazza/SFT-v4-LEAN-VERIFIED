@@ -1,0 +1,31 @@
+import SFT.MathematicsTranslation.FiniteLiteral
+namespace SFT.MathematicsTranslation.QuantumLimitOperations
+open SFT.MathematicsTranslation.FiniteLiteral
+abbrev Word := List String
+def product : Nat → List Word
+ | 0 => [[]]
+ | k+1 => ["held","returned"].flatMap fun a => (product k).map (a :: ·)
+def words (width : Nat) : Option (List Word) := if width < 1 then none else some (product width)
+structure State where
+ word : Word
+ support : List Word
+ phase : String
+def embed (word : Word) := (State.mk word [word] "phase-held", word)
+def classical := (embed ["held","returned"]).1
+def flipFirst (w : Word) : Option Word := do
+ let s ← w.head?
+ return (if s == "held" then "returned" else "held") :: w.tail
+def reversible (width : Nat) := do
+ let ws ← words width
+ let rows ← ws.mapM fun w => do return (w,← flipFirst w)
+ if (rows.map Prod.snd).eraseDups.length != rows.length then none else some rows
+def observe (ws : List Word) (phase : String) (selected : Word) :=
+ if !ws.contains selected then none else some (selected,ws,phase,ws.filter (· != selected))
+def factorable (support : List Word) : Option Bool := do
+ let l ← support.mapM fun row => row[0]?
+ let r ← support.mapM fun row => row[1]?
+ let cross := l.eraseDups.flatMap fun x => r.eraseDups.map fun y => [x,y]
+ return support.all cross.contains && cross.all support.contains
+def phasePair := [State.mk ["held"] [["held"]] "phase-held",State.mk ["held"] [["held"]] "phase-returned"]
+def negateAnswer (s : String) := if s == "halts" then "continues" else "halts"
+def observation : Nat → Bool

@@ -1,0 +1,3 @@
+import SFT.Chemistry.InorganicCoordinationValidationVectorEntryWitnesses
+#print axioms SFT.Chemistry.InorganicCoordinationValidationVectorEntryWitnesses.witnesses
+#print axioms SFT.Chemistry.InorganicCoordinationValidationVectorEntryWitnesses.allWitnessesPass

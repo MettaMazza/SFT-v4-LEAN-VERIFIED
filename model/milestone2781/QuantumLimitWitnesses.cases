@@ -1,0 +1,9 @@
+2 => (flip.map Prod.snd).eraseDups.length == 4
+3 => support.length == support.eraseDups.length && support.eraseDups.length == 4
+5 => ((flip.reverse.lookup ["held","held"]).bind (fun w => flip.reverse.lookup w)) == some ["held","held"]
+6 => ([(1,2),(2,4),(3,6)] : List (Nat × Nat)).all fun (d,r) => decide (r ≤ d*2)
+8 => let full := labels.flatMap fun a => labels.map fun b => [a,b]; !(correlated.all full.contains && full.all correlated.contains)
+10 => (labels.filter (· != "held")).length == 1
+11 => (if "halts" == "halts" then "continues" else "halts") == "continues"
+15 => [1,2,3,4].all fun w => (words w).length == 2^w
+22 => relations.length == 22

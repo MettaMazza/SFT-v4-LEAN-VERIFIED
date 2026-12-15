@@ -299,11 +299,11 @@ The evidence bundle contains the access data, prior papers, proof logs and sourc
 
 ### Authorship, timeline and proof evidence
 
-[1] Smith, M. Zero Was Never Proved, Math Is Not a Language, and Corporate “AI Mathematics”. Unified case, 11 December 2026. §§2–9. https://zenodo.org/records/25099794
+[1] Smith, M. Zero Was Never Proved, Math Is Not a Language, and Corporate “AI Mathematics”. Unified case, 11 December 2026. §§2–9. https://zenodo.org/records/25240651
 
-[2] Smith, M. My December 10 provenance accusation and November 28 synthesis hypothesis. https://zenodo.org/records/25046319 https://zenodo.org/records/24624929
+[2] Smith, M. My December 10 provenance accusation and November 28 synthesis hypothesis. https://zenodo.org/records/25240650 https://zenodo.org/records/24624929
 
-[3] Smith, M. Anthropic and Levent Alpöge audit, 13 December. https://zenodo.org/records/25141441
+[3] Smith, M. Anthropic and Levent Alpöge audit, 13 December. https://zenodo.org/records/25240653
 
 [4] Smith, M. The Continuum Was the Bug. Original and revision. https://zenodo.org/records/21026491 https://zenodo.org/records/21483049
 
@@ -345,7 +345,7 @@ The evidence bundle contains the access data, prior papers, proof logs and sourc
 
 # Recovering Fold histories from two-leg shtukas
 
-Maria Smith · SFT · 15 December 2026 · doi.org/10.5281/zenodo.25238656
+Maria Smith · SFT · 15 December 2026 · doi.org/10.5281/zenodo.25240656
 
 **Claim.** The positive rational Fold system occurs on isomorphism classes of rank-two shtukas on the projective line over the binary field. The two predecessors of each state are different classes with identical Frobenius pullbacks. A compatible sequence of these classes recovers every bit of a Fold history. The order of the coefficient in the multiplicative group recovers the reduced denominator.
 

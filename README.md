@@ -6,7 +6,7 @@ This edition presents the complete formalisation of Smithian Fold Theory in Lean
 
 **[Read the paper (PDF)](model/publication/editions/0.12/SFT_PAPER.pdf)** · [Read the manuscript as text](model/publication/editions/0.12/ZENODO_PAPER_DRAFT.txt) · [Review an individual claim](model/milestone2781/review/Guide.md)
 
-**[SFT Absolute Shtuki — Read the paper (PDF)](peer-review/sft-absolute-shtuki-provenance/SFT-Absolute-Shtuki.pdf)** · [Zenodo](https://doi.org/10.5281/zenodo.25238656) · [Lean proofs and evidence](peer-review/sft-absolute-shtuki-provenance/)
+**[SFT Absolute Shtuki — Read the paper (PDF)](peer-review/sft-absolute-shtuki-provenance/SFT-Absolute-Shtuki.pdf)** · [Zenodo](https://doi.org/10.5281/zenodo.25240656) · [Lean proofs and evidence](peer-review/sft-absolute-shtuki-provenance/)
 
 Maria Smith’s grand unifying theory derives mathematics and physical constants from first principles with zero free parameters. Starting from One, the Fold construction generates counts and exact ratios. Smith uses the same construction to connect electromagnetism, particle masses, cosmology and gravity. In the finite quantum-gravity model, quantum states and their gravitational source share a lattice. Lean 4 proves exact local conservation on that lattice.
 

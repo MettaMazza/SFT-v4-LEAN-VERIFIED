@@ -4,7 +4,7 @@ My Case Against OpenAI, ChatGPT, Anthropic, Claude and Levent Alpöge for Scrapi
 
 Maria Smith · Ernos Labs · 15 December 2026
 
-[Zenodo record](https://doi.org/10.5281/zenodo.25238656) · [PDF](SFT-Absolute-Shtuki.pdf) · [Markdown](SFT-Absolute-Shtuki.md)
+[Zenodo record](https://doi.org/10.5281/zenodo.25240656) · [PDF](SFT-Absolute-Shtuki.pdf) · [Markdown](SFT-Absolute-Shtuki.md)
 
 - [Original Lean sources and proof reports](SFT-Absolute-Shtuka-20261215.zip)
 - [Four additional Lean modules and reports](Fold-Shtuka-Proofs.zip)

@@ -1,0 +1,46 @@
+{
+  "creators": [
+    {
+      "name": "Smith, Maria",
+      "affiliation": "Ernos Labs",
+      "orcid": "0009-0006-4259-6932"
+    }
+  ],
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "title": "FoldProse: A Zero-Axiom, Self-Hosting Plain-English Programming Language as a Constructive Computational Proof of Smithian Fold Theory",
+  "version": "1.0",
+  "publication_date": "2026-12-15",
+  "keywords": [
+    "Smithian Fold Theory",
+    "FoldProse",
+    "Lean 4",
+    "Zero-axiom formalization",
+    "Verified compiler",
+    "Self-hosting compiler",
+    "Prefix-free bytecode",
+    "Constructive mathematics",
+    "Programming languages"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25120662",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/MettaMazza/FoldProse",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    }
+  ],
+  "description": "<p><strong>Zero axioms. Zero semantic zero. Zero floats. Zero signed negatives. A self-hosting plain-English programming language constructively proved inside Smithian Fold Theory (SFT v4) in Lean 4.35.0.</strong></p><p>Maria Smith presents <strong>FoldProse (.fp)</strong>, a statically typed, plain-English Fluid Prose programming language whose value ontology, type system, big-step semantics, prefix-free virtual machine bytecode (.sftbc), compiler, universal codec round-trip, and five-gate SFT.Engine admission are formally verified in Lean 4.35.0 with empty axiom-dependency sets across <strong>14 pure modules (11,065 lines, 2,794 kernel-audited declarations, 0 axiom violations)</strong>.</p><h3>Key Verified Results</h3><ul><li><strong>Universal Compiler Soundness:</strong> <code>Soundness.compileProgram_sound</code> proves <code>runVM (compileProgram p) fuel io = evalProgram p fuel io</code> for every FoldProse program, fuel bound, and I/O state with zero axioms.</li><li><strong>Universal Prefix-Free Bytecode Codec:</strong> <code>Bytecode.opcodeStreamUniqueParse</code> (via <code>SFT.InformationScience.CompressionPrefix</code>) and <code>CodecSoundness.decodeLines_encodeLines_universal</code> prove unique prefix-free parsing and universal codec round-trip (plus end-to-end <code>compile_encode_decode_run_sound</code>) with zero semantic <code>0</code> numerals on the wire.</li><li><strong>Unicode Surrogate Guard:</strong> <code>Values.charFromCountGuarded_never_nul</code> universally eliminates silent <code>Char.ofNat</code> NUL fallback.</li><li><strong>Five-Gate SFT.Engine Admission:</strong> Bound to 7 real <code>model_admitted</code> SFT-V4 claims from <code>COVERAGE.json</code> across a 2<sup>8</sup> = 256-candidate Cartesian grammar with 1 unique survivor (<code>FP-CAND-00</code>) and all <strong>520 real canonical SHA-256 digests</strong> live-verified.</li><li><strong>3-Stage Byte-Identical Self-Hosting Fixpoint:</strong> A 3,610-line compiler written entirely in plain-English FoldProse (<code>compiler.fp</code>) compiles itself across <code>boot0 &rarr; stage1 &rarr; stage2 &rarr; stage3</code> to a byte-identical 88,026-byte fixpoint (<code>sha256:12ee20bc0b8f503b1c65f9ecd630ee430134caf37c309b709ddb2b01ee790e23</code>) and runs exact SFT math and playable interactive demos with three-way parity.</li></ul><p><strong>Epistemic scope:</strong> FoldProse establishes a constructive computational proof of SFT's internal mathematical consistency and algorithmic completeness; independent empirical physical reality rests separately on SFT's parameter-free measurement comparisons (e.g., CODATA 2022, DOI 10.5281/zenodo.25120662).</p><p><strong>Repositories &amp; Contact:</strong> Standalone language repository: <a href=\"https://github.com/MettaMazza/FoldProse\">github.com/MettaMazza/FoldProse</a> &middot; Parent SFT Lean repository: <a href=\"https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED\">github.com/MettaMazza/SFT-v4-LEAN-VERIFIED</a> &middot; Author correspondence: <a href=\"mailto:Maria.smith.sftoe@gmail.com\">Maria.smith.sftoe@gmail.com</a> &middot; SFT Discord: <a href=\"https://discord.gg/QCNkzq6kZC\">https://discord.gg/QCNkzq6kZC</a></p>"
+}

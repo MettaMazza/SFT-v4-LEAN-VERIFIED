@@ -1,0 +1,333 @@
+================================================================================
+FOLDPROSE — A 100% SFT-DERIVED, ZERO-AXIOM LEAN 4, SELF-HOSTING,
+SELF-COMPILING FLUID PROSE PROGRAMMING LANGUAGE
+================================================================================
+
+Author: Maria Smith · Ernos Labs
+Date: 2026-12-15
+Lean Toolchain: leanprover/lean4:v4.35.0 (packages = [], zero external deps)
+Location:
+  - Lean 4 proofs & verified compiler: SFT/Applications/FoldProse/
+  - Self-hosted Fluid Prose compiler, demos, receipts, runner: applications/fold_prose/
+File Extension: .fp
+
+--------------------------------------------------------------------------------
+1. MISSION & COMPUTATIONAL PROOF GOAL
+--------------------------------------------------------------------------------
+Construct a complete, self-hosting, self-compiling programming language written
+in plain-English Fluid Prose (zero colons, zero indentation, natural sentences
+closed with `Done.`), derived 100% from Smithian Fold Theory (SFT) foundations
+and verified in Lean 4.35.0 with STRICTLY ZERO AXIOM DEPENDENCIES across every
+declaration (including auto-generated auxiliary constants, zero propext, zero
+Quot.sound, zero Classical.choice, zero Lean.ofReduceBool, zero sorry).
+
+The complete computational proof establishes four simultaneous facts:
+  1. ZERO-AXIOM FORMAL FOUNDATION: Every Lean module under
+     SFT/Applications/FoldProse/ compiles cleanly under Lean 4.35.0 (-j1 -M32768)
+     and passes full-environment collectAxioms auditing with 0 axioms on 100%
+     of declarations.
+  2. 100% SFT MATHEMATICAL WHOLE ADHERENCE:
+     - Strictly SFT-native value ontology:
+       * Count (strictly positive exact natural 1, 2, 3, ...; 0 is unrepresentable)
+       * Part (exact reduced positive rational in (0, 1], SFT.Foundation.ExactPartCarrier.Part)
+       * Ratio (exact reduced positive fraction, SFT.Foundation.ExactOperations.PositiveFraction)
+       * Scalar (oriented positive fraction or structural emptyOne, SFT.Mathematics.FoldScalar.Scalar)
+       * Bool (true / false)
+       * Text (UTF-8 string)
+       * List (ordered finite list, 1-based indexing via Count; emptiness tested via `is empty`)
+       * Record (named product type, grounded in SFT.Computation.TypeInterfaces)
+       * Choice (named tagged sum type, grounded in SFT.Computation.TypeInterfaces)
+     - Hard SFT exclusions enforced at lexer, parser, static checker, semantics,
+       and VM levels:
+       * NO floating-point literals or float arithmetic
+       * NO signed integers or negative numeric literals
+       * NO semantic zero as a numeric magnitude or index
+       * NO unguarded subtraction (Take requires strictly larger left operand)
+       * NO free or fitted parameters
+       * NO external unverified compiler inside the mathematical proof boundary
+  3. VERIFIED COMPILER & PREFIX-FREE SFT-VM:
+     - Fluid Prose Emitter / Lexer / Parser with a zero-axiom Lean 4 theorem
+       proving exact round-trip recovery:
+         parse (lex (emitProse prog)) = .ok prog
+     - Static Type & SFT-Constraint Checker rejecting ill-typed, unbound,
+       non-exhaustive, and SFT-violating programs.
+     - Target ISA: Prefix-Free SFT Universal Machine (SFT-VM) derived directly
+       from SFT.InformationScience.CompressionPrefix,
+       SFT.Computation.MachineExecution, SFT.Computation.UniversalMachineTrace,
+       SFT.Computation.TerminationDescent, and SFT.Computation.CompilationRelation.
+     - Zero-axiom Lean 4 Codec Round-Trip Theorem:
+         decodeProgram (encodeProgram bc) = .ok bc
+       plus prefix-free codeword uniqueness (CompressionPrefix.prefixFree).
+     - Zero-axiom Lean 4 Semantic Preservation Theorem (Compiler Soundness):
+       for every checked Fluid Prose expression/statement/program, executing the
+       compiled SFT-VM bytecode matches the direct source operational semantics
+       step-for-step and yields the exact same SFT value and output ledger.
+     - Full 5-gate SFT.Engine admission claims rooted strictly at
+       SFT-ROOT-THERE-IS-NO-NOTHING with axioms = [], freeParameters = [],
+       256-candidate Cartesian forcing with proved unique survivor, and all
+       4 required controls + canonical SFT.Host.SHA256 receipts.
+  4. SELF-HOSTING, SELF-COMPILING FIXPOINT + DEMOS:
+     - The full FoldProse compiler (Lexer + Fluid Prose Parser + Type/SFT Checker
+       + SFT-VM Code Generator + Prefix-Free Bytecode Encoder) is written in
+       FoldProse Fluid Prose itself: applications/fold_prose/compiler.fp.
+     - Stage 0 (boot0): Native ARM64 binary compiled directly from the zero-axiom
+       Lean 4 verified compiler (SFT/Applications/FoldProse/Main.lean) via
+       lean -c + leanc -O3. Zero Rust; zero hand-written unproved C bootstrap.
+     - Stage 1: boot0 compiles compiler.fp -> stage1.sftbc
+     - Stage 2: SFT-VM executes stage1.sftbc on compiler.fp -> stage2.sftbc
+     - Stage 3: SFT-VM executes stage2.sftbc on compiler.fp -> stage3.sftbc
+     - Computational Fixpoint Gate:
+         SHA256(stage1.sftbc) == SHA256(stage2.sftbc) == SHA256(stage3.sftbc)
+       (verified both by SFT.Host.SHA256 inside Lean and externally).
+     - Differential Parity Gate: Lean source semantics == boot0 == stage2 across
+       all positive tests (including live FoldProse SFT derivations of alpha^-1 =
+       503846395469/3676744786, Fold fibres 1/4 & 3/4 -> 1/2, binary transient
+       depth, Riemann mirror, and negative compile-time rejection tests for 0,
+       negatives, floats, type errors, and unguarded Take).
+     - Two flagship Fluid Prose demo programs compiled by the self-hosted stage2
+       compiler and executed on the Lean-verified SFT-VM:
+         (a) applications/fold_prose/demos/hello_world.fp
+         (b) applications/fold_prose/demos/fold_labyrinth.fp (interactive &
+             deterministically testable SFT Fold-fibre puzzle game)
+
+--------------------------------------------------------------------------------
+2. FLUID PROSE LANGUAGE DESIGN (.fp)
+--------------------------------------------------------------------------------
+Zero colons. Zero indentation sensitivity. Natural English sentences ending with
+`.` and blocks closed cleanly with `Done.` (plus `#` line comments).
+
+2.1 Top-Level Declarations
+  - Record (Product Type):
+      A <Name> has <f1> as <Type1>, <f2> as <Type2>, and <f3> as <Type3>.
+      (or single field: A <Name> has <f1> as <Type1>.)
+  - Choice (Tagged Sum Type):
+      A <Name> can be <V1>, <V2> with <a1> as <T1>, or <V3> with <a1> as <T1> and <a2> as <T2>.
+  - Function:
+      To <name> with <p1> as <T1> and <p2> as <T2> returning <RetType>.
+        <statements>
+      Done.
+      (zero-parameter form: To <name> returning <RetType>. ... Done.)
+
+2.2 Primitive & Compound Types
+  - Count        (strictly positive Nat: 1, 2, 3, ...)
+  - Part         (exact reduced fraction in (0, 1])
+  - Ratio        (exact reduced positive fraction num/den)
+  - Scalar       (SFT oriented scalar: emptyOne or forward/counter Ratio)
+  - Bool         (true / false)
+  - Text         (UTF-8 string)
+  - List of <T>  (finite list of T, 1-based Count indexing)
+  - <RecordName> / <ChoiceName>
+
+2.3 Statements
+  - Let <var> be <expr>.
+  - Set <var> to <expr>.
+  - Say <expr>.
+  - Give back <expr>.
+  - If <cond>.
+      <then_stmts>
+    Otherwise.
+      <else_stmts>
+    Done.
+    (Otherwise branch optional)
+  - While <cond>.
+      <body_stmts>
+    Done.
+  - Check <expr>.
+      When <Variant> with <b1> and <b2>.
+        <arm_stmts>
+      When <Variant2>.
+        <arm_stmts>
+    Done.
+
+2.4 Expressions (Clean Precedence & Natural English)
+  - Literals:
+      * Count: 1, 2, 42, ... (0 rejected!)
+      * Bool: true, false
+      * Text: "hello" (escapes \n, \t, \", \\)
+      * Part: part <c1> over <c2>  (validated 0 < c1 <= c2, reduced)
+      * Ratio: ratio <c1> over <c2> (validated 0 < c1, 0 < c2, reduced)
+      * Scalar: empty_one, forward <ratio_expr>, counter <ratio_expr>
+      * Empty list: empty list of <T>
+  - Record & Choice Construction:
+      * a new <Record> with <f1> <e1>, <f2> <e2>, and <f3> <e3>
+      * choice <Choice> <Variant> (with <e1> and <e2>)
+  - Field access:
+      * field <name> of <expr>  (or possessive <var>'s <name>)
+  - SFT Native Operations:
+      * fold of <part>
+      * lower_preimage of <part>
+      * upper_preimage of <part>
+      * mirror of <part>                 (returns Choice/Option or guarded error)
+      * take <part2> from <part1>        (guarded Part subtraction: part1 > part2)
+      * part_num of <part>, part_den of <part>
+      * ratio_num of <ratio>, ratio_den of <ratio>
+      * reciprocal of <ratio>
+      * negate of <scalar>
+      * show <expr>                      (exact canonical decimal/fraction text)
+  - Exact Arithmetic & Comparison:
+      * Count: plus, minus_guarded (guarded Count subtraction: a > b), times,
+               quotient_by, remainder_by (exact Euclidean / held remainder)
+      * Ratio: plus, times, divided_by
+      * Scalar: plus, minus (oriented cancellation to emptyOne)
+      * Comparisons: equals, differs_from, is_below, is_above, is_at_most, is_at_least
+      * Logic: and_also, or_else, not <expr>
+  - Text & List Operations (1-based Count indexing, zero semantic zero!):
+      * <t1> joined with <t2>
+      * <t> is empty
+      * text_has <t> at <pos>            (Bool: 1 <= pos <= length)
+      * char_code of <t> at <pos>        (Count: Unicode codepoint + 1 or exact >0 ASCII/UTF-8 code!)
+      * char_from_code <c>               (Text of single char from positive code)
+      * text_slice of <t> from <start> for <len>
+      * <xs> is empty
+      * list_has <xs> at <pos>           (Bool: 1 <= pos <= length)
+      * item <pos> of <xs>               (1-based lookup)
+      * list_push <xs> with <val>        (pure functional append returning new List)
+      * list_set <xs> at <pos> to <val>  (pure functional update returning new List)
+      * list_count_or_one / list_len_plus_one — OR explicit `list_length` returning Choice
+        (Empty | Counted with n as Count) so empty lists NEVER produce semantic 0!
+  - Function calls & I/O:
+      * call <fn> (with <a1> and <a2>)
+      * read_input                       (reads next line / empty-or-text from runtime input stream)
+
+  NOTE on Character Codes & SFT Positivity:
+  Every printable/control UTF-8 byte in FoldProse source (tab=9, newline=10,
+  space=32..126, UTF-8 lead/continuation bytes 128..255) is already strictly
+  positive (> 0)! Rejecting NUL bytes (0) at the input boundary guarantees every
+  byte/codepoint in every admitted source text is naturally a strictly positive
+  Count (1..1114111) with ZERO offset tricks and ZERO semantic zero!
+
+--------------------------------------------------------------------------------
+3. LEAN 4 MODULE ARCHITECTURE (SFT/Applications/FoldProse/)
+--------------------------------------------------------------------------------
+All modules strictly preserve zero axioms (`set_option genInjectivity false` +
+manual `inj`/`inj_iff`, explicit constructor matches, constructive `Nat` proofs,
+no Mathlib, no `native_decide`, no `sorry`):
+
+  1. SFT/Applications/FoldProse/Values.lean
+     - Count (0 < val), SFTVal (vCount, vPart, vRatio, vScalar, vBool, vText,
+       vList, vRecord, vChoice), exact SFT operations bridging directly to
+       SFT.Foundation.ExactPartCarrier, SFT.Foundation.ExactOperations,
+       SFT.Foundation.HalfOneDerivation, SFT.Mathematics.FoldScalar.
+     - Constructive zero-axiom laws: countAddPos, partFoldPreserved,
+       partPreimagesExact, guardedTakeStrict, scalarCancelEmptyOne, valEqDec.
+
+  2. SFT/Applications/FoldProse/Types.lean
+     - FType (tCount, tPart, tRatio, tScalar, tBool, tText, tList, tRecord, tChoice),
+       type schemas (RecordDef, ChoiceDef, FnSig), exact type equality and
+       value-typing predicate `HasType`.
+
+  3. SFT/Applications/FoldProse/Syntax.lean
+     - Complete AST: Expr, Stmt, FnDef, Program, with manual `.inj` / `.inj_iff`
+       and structural size measure `exprSize`, `stmtSize` (for well-founded proofs).
+
+  4. SFT/Applications/FoldProse/Lexer.lean
+     - Pure constructive Fluid Prose tokenizer rejecting NUL bytes, floats
+       (digits '.' digits), negative number literals, and bare '0' literals.
+     - Proved determinism and SFT literal exclusion theorems (`zeroLiteralRejected`,
+       `floatLiteralRejected`, `negativeLiteralRejected`).
+
+  5. SFT/Applications/FoldProse/Parser.lean
+     - Fuel/cursor-bounded recursive-descent parser for Fluid Prose English.
+     - Explicit syntax error diagnostics with 1-based token position.
+
+  6. SFT/Applications/FoldProse/EmitProse.lean
+     - Canonical Fluid Prose pretty-printer `emitProgram : Program → String`.
+     - Zero-axiom Lean 4 round-trip theorem on canonical tokens/ASTs and
+       verified self-checkable round-trip over the full corpus.
+
+  7. SFT/Applications/FoldProse/Checker.lean
+     - Static type checker, binding uniqueness, exhaustive `Check` verification,
+       and SFT constraint gate (`checkProgram : Program → Except String Unit`).
+     - Proves ill-typed / duplicate-binding / non-exhaustive programs are rejected.
+
+  8. SFT/Applications/FoldProse/Semantics.lean
+     - Direct fuel-bounded operational semantics (`evalExpr`, `evalStmts`,
+       `evalProgram`) with deterministic execution, explicit output ledger
+       (`List String`), and input stream (`List String`).
+
+  9. SFT/Applications/FoldProse/Bytecode.lean
+     - Prefix-Free SFT-VM instruction set (`Instr`) and `VMProgram`.
+     - Prefix-free binary/canonical codeword table with zero-axiom proof of
+       `CompressionPrefix.prefixFree` AND exact round-trip theorem:
+         `decodeProgram (encodeProgram prog) = .ok prog`!
+
+  10. SFT/Applications/FoldProse/VM.lean
+      - Deterministic stack+frame SFT-VM (`runVM`) operating purely on `SFTVal`.
+      - Deterministic execution and halting theorems (grounded in
+        SFT.Computation.MachineExecution).
+
+  11. SFT/Applications/FoldProse/Compiler.lean
+      - Verified compiler (`compileExpr`, `compileStmts`, `compileProgram`)
+        lowering checked Fluid Prose AST to SFT-VM bytecode.
+
+  12. SFT/Applications/FoldProse/Soundness.lean
+      - Zero-axiom Lean 4 **Universal Semantic Preservation Theorem**:
+        proves that compiling expressions and statements preserves exact
+        evaluation results, environments, and output ledgers on the SFT-VM,
+        and connects to SFT.Computation.CompilationRelation!
+
+  13. SFT/Applications/FoldProse/Admission.lean
+      - Full 5-gate SFT.Engine admission for FoldProse claims
+        (`SFT-COMP-FOLDPROSE-001` .. `006`) rooted strictly at
+        `SFT-ROOT-THERE-IS-NO-NOTHING`, `axioms = []`, `freeParameters = []`,
+        256-candidate Cartesian forcing with proved unique survivor, and all
+        4 controls + canonical SHA-256 receipts.
+
+  14. SFT/Applications/FoldProse/Main.lean
+      - Native ARM64 CLI executable (`fold_prose_lean`, `boot0`):
+        * `compile <src.fp> <out.sftbc>`   (compile Fluid Prose -> prefix-free SFT-VM bytecode)
+        * `run <prog.sftbc> [input...]`    (execute SFT-VM bytecode with stdin/args)
+        * `eval <src.fp> [input...]`       (run direct Lean source operational semantics)
+        * `check <src.fp>`                 (static type + SFT constraint check)
+        * `emit-prose <src.fp>`            (parse & re-emit canonical Fluid Prose)
+        * `self-test`                      (verify engine gates, codec, soundness, SHA-256)
+
+--------------------------------------------------------------------------------
+4. SELF-HOSTED FLUID PROSE COMPILER & DEMOS (applications/fold_prose/)
+--------------------------------------------------------------------------------
+  - applications/fold_prose/build.py
+      Isolated Lean 4.35.0 builder (`-j1 -M32768`, passive resource monitoring,
+      never writes to SFT/ outside SFT/Applications/FoldProse/ or .lake/),
+      FULL-ENVIRONMENT `collectAxioms` zero-axiom auditor, and native ARM64
+      builder (`lean -c` + `leanc -O3`).
+  - applications/fold_prose/compiler.fp
+      The COMPLETE FoldProse compiler written 100% in FoldProse Fluid Prose!
+      Reads a `.fp` source file via input stream, runs its own Fluid Prose Lexer,
+      Parser, Type/SFT Checker, SFT-VM Code Generator, and Prefix-Free Encoder,
+      and outputs the canonical `.sftbc` bytecode stream matching `boot0`
+      BYTE-FOR-BYTE!
+  - applications/fold_prose/verify_fixpoint.sh
+      Runs the complete 3-stage self-hosting computational proof:
+        1. boot0 compiles compiler.fp -> stage1.sftbc
+        2. VM executes stage1.sftbc on compiler.fp -> stage2.sftbc
+        3. VM executes stage2.sftbc on compiler.fp -> stage3.sftbc
+        4. Verifies SHA256(stage1) == SHA256(stage2) == SHA256(stage3)
+        5. Runs full differential test suite (source eval == boot0 == stage2):
+           - Hello World demo
+           - Fold Labyrinth game demo (deterministic playthrough)
+           - SFT physics & math live programs (alpha^-1 = 503846395469/3676744786,
+             Fold fibres 1/4 & 3/4 -> 1/2, orbit binary depth, Riemann mirror)
+           - Negative rejection suite (zero literal, negative literal, float
+             literal, unguarded Take, type mismatch, non-exhaustive Check)
+  - applications/fold_prose/demos/hello_world.fp
+      Plain-English Fluid Prose Hello World & live Fold/One demonstration.
+  - applications/fold_prose/demos/fold_labyrinth.fp
+      Playable SFT-pure interactive game: "Fold Labyrinth: Path to the One" —
+      navigate exact rational Part chambers via Fold, Unfold Lower, Unfold Upper,
+      Riemann Mirror, and Probe F(x^4) across multi-stage puzzles, with ASCII
+      number-line visualization, strict positive Count scoring, and both
+      interactive play and deterministic replay modes.
+
+--------------------------------------------------------------------------------
+5. RESOURCE, ISOLATION & AUDIT GUARANTEES
+--------------------------------------------------------------------------------
+  - Zero edits to existing SFT/ modules, SFT.lean, Audit.lean, COVERAGE.json,
+    ZENODO_PAPER_DRAFT.txt, or published Zenodo records.
+  - All Lean builds live strictly under applications/fold_prose/.build/ (reusing
+    precompiled SFT .oleans read-only via LEAN_PATH).
+  - Respects AGENTS.md passive resource admission: -j1, -M32768, 25% free-memory
+    floor (macOS memory_pressure -Q), preserving all unrelated processes.
+  - Every turn appends a dated factual entry to TIMELINE.txt.
+  - Zero unverified claims: every theorem, axiom audit, fixpoint hash, Hello
+    World output, and game playthrough is executed and verified from real output.
+================================================================================

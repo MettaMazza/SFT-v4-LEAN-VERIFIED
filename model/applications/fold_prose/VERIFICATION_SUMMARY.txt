@@ -1,0 +1,96 @@
+================================================================================
+FOLDPROSE (SFT v4) — FULL VERIFICATION & SELF-HOSTING FIXPOINT RECEIPT
+Generated: 2026-12-15T17:37:00Z
+Toolchain: Lean 4.35.0 (zero axioms, packages = [], no Mathlib)
+Target:    Prefix-Free SFT-VM Bytecode (.sftbc) + Native ARM64 Host (boot0)
+================================================================================
+
+1. FULL-ENVIRONMENT ZERO-AXIOM LEAN 4.35.0 AUDIT (collectAxioms)
+   Receipt: applications/fold_prose/.build/receipts/audit_summary.json
+   Result:  PASS — 14 pure modules, 2,794 declarations, 0 axiom violations, 0 warnings
+
+   - SFT.Applications.FoldProse.Values:         247 decls, 0 violations
+   - SFT.Applications.FoldProse.Types:          150 decls, 0 violations
+   - SFT.Applications.FoldProse.Syntax:         386 decls, 0 violations
+   - SFT.Applications.FoldProse.Lexer:           82 decls, 0 violations
+   - SFT.Applications.FoldProse.Parser:         147 decls, 0 violations
+   - SFT.Applications.FoldProse.EmitProse:       54 decls, 0 violations
+   - SFT.Applications.FoldProse.Checker:        193 decls, 0 violations
+   - SFT.Applications.FoldProse.Semantics:      165 decls, 0 violations
+   - SFT.Applications.FoldProse.Bytecode:       308 decls, 0 violations
+   - SFT.Applications.FoldProse.VM:              74 decls, 0 violations
+   - SFT.Applications.FoldProse.Compiler:        37 decls, 0 violations
+   - SFT.Applications.FoldProse.Soundness:      322 decls, 0 violations
+   - SFT.Applications.FoldProse.CodecSoundness: 403 decls, 0 violations
+   - SFT.Applications.FoldProse.Admission:      226 decls, 0 violations
+   TOTAL:                                     2,794 decls, 0 violations
+
+2. KEY PROVEN ZERO-AXIOM THEOREMS
+   - Values.mkCount_zero_rejected / countSubGuarded_self_rejected / scalarCancelSelf
+   - Values.charFromCountGuarded_surrogate_rejected / charFromCountGuarded_beyond_max_rejected
+   - Values.charFromCountGuarded_never_nul (universal Unicode-scalar NUL-fallback guard)
+   - Values.partFoldPreimagesExact (exact 2-fibre preimage law)
+   - Lexer.zeroLiteralRejected / negativeLiteralRejected / floatLiteralRejected
+   - EmitProse.sampleHelloRoundTrip / sampleFoldRoundTrip
+   - Checker.illTypedProgramRejected / nonExhaustiveCheckRejected / missingReturnRejected
+   - Bytecode.opcodeCodebookPrefixFree / opcodeStreamUniqueParse (via CompressionPrefix)
+   - Bytecode.unOpTag_roundtrip / binOpTag_roundtrip / sampleHelloCodecRoundTrip
+   - Soundness.compileProgram_sound:
+       forall (p : Program) (fuel : Nat) (io : IOState),
+         runVM (compileProgram p) fuel io = evalProgram p fuel io
+   - CodecSoundness.parsePosCountText_natToText / partFromCounts_exact / ratioFromCounts_exact
+   - CodecSoundness.splitSpaces_join / parsePTLine_encodeEscapedText
+   - CodecSoundness.decodeLines_encodeLines_universal:
+       forall (p : VMProgram), WellFormedVMProgram p -> decodeLines (encodeLines p) = .ok p
+   - CodecSoundness.compile_encode_decode_run_sound:
+       forall (p : Program) (fuel : Nat) (io : IOState),
+         WellFormedVMProgram (compileProgram p) ->
+         (match decodeLines (encodeLines (compileProgram p)) with
+          | .error e => .error e
+          | .ok vmp => runVM vmp fuel io) = evalProgram p fuel io
+   - Admission.gate1_registration_pass .. gate5_controls_pass & allFiveGatesPass_true:
+       * Bound to 7 real `model_admitted: True` SFT-V4 COVERAGE.json claim IDs & receipt hashes:
+           1. SFT-ROOT-THERE-IS-NO-NOTHING
+           2. SFT-FOUNDATION-ONE-001
+           3. SFT-INFO-COMPRESSION-REDUNDANCY-001
+           4. SFT-COMP-FORM-LANGUAGE-GRAMMAR-001
+           5. SFT-COMP-FORM-ABSTRACT-MACHINE-001
+           6. SFT-COMP-SEM-TYPE-001
+           7. SFT-COMP-SEM-COMPILATION-001
+       * 256-candidate 2^8 Cartesian forcing, 1 unique survivor: FP-CAND-00
+       * ZERO placeholder hashes: ALL 520 real `SFT.Host.Canonical.identity` SHA-256 digests
+         (3 certificate headers + 1 census cert + 4 controls + 256 traces + 256 decision proofs)
+         live-verified by `Admission.verifyAll520CanonicalHashes` in `boot0 self-test`.
+
+3. 3-STAGE BYTE-IDENTICAL SELF-COMPILATION FIXPOINT (compiler.fp)
+   Source: applications/fold_prose/compiler.fp (3,610 lines, 141,871 bytes, 0 semantic zeros)
+   Compiled bytecode: 88,026 bytes, 10,868 prefix-free SFT-VM instruction lines
+
+   stage1.sftbc (boot0 -> compiler.fp):
+     SHA-256 = 12ee20bc0b8f503b1c65f9ecd630ee430134caf37c309b709ddb2b01ee790e23
+   stage2.sftbc (stage1 on SFT-VM -> compiler.fp):
+     SHA-256 = 12ee20bc0b8f503b1c65f9ecd630ee430134caf37c309b709ddb2b01ee790e23
+   stage3.sftbc (stage2 on SFT-VM -> compiler.fp):
+     SHA-256 = 12ee20bc0b8f503b1c65f9ecd630ee430134caf37c309b709ddb2b01ee790e23
+   Cross-checked with both SFT.Host.SHA256Streaming.digest and macOS shasum -a 256: EXACT MATCH.
+
+4. FLAGSHIP DEMOS & DIFFERENTIAL PARITY (eval == boot0 == stage2)
+   - Hello World (applications/fold_prose/demos/hello_world.fp):
+     boot0 == stage2 SHA-256 = 6a8970aef00d244be9cf232c6fc191b5837d945ad056988c944ee74ef6da687f
+     Verifies Fold fibres (1/4, 3/4 -> 1/2), Riemann mirror (1/4 -> 3/4), guarded Take (1/2),
+     FoldScalar cancellation (empty_one), and exact SFT alpha^-1 = 503846395469/3676744786 (137).
+   - Playable SFT Game (applications/fold_prose/demos/fold_labyrinth.fp):
+     boot0 == stage2 SHA-256 = 5e22adc6217af5f9d00c0f6d7c7c7becdb8f98e0f3b73149e84bb2a0eed52e3a
+     3 chambers cleared par-optimally (final exact SFT score = 31); live interactive `play` mode
+     verified byte-identical to deterministic SFT-VM `run` and source `eval`.
+   - SFT Physics Suite (applications/fold_prose/tests/pos_sft_physics.fp):
+     boot0 == stage2 SHA-256 = 640d9173e77caede6b6ff9f060400df3add90716a94992da2a393f126a4e535a
+   - Canonical Fluid Prose `emit-prose` round-trip: PASS
+   - Negative SFT controls (neg_zero, neg_negative, neg_float, neg_nonexhaustive + surrogate NUL guard):
+     ALL REJECTED identically by both boot0 and self-hosted stage2.
+
+5. QUICK RUN COMMANDS
+   - Re-verify full fixpoint & parity: ./applications/fold_prose/verify_fixpoint.sh
+   - Run Hello World demo:             ./applications/fold_prose/demos/run_hello.sh
+   - Play Fold Labyrinth live:         ./applications/fold_prose/play_game.sh
+================================================================================

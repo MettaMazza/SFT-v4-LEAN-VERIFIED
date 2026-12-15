@@ -4,7 +4,7 @@
 Version 1.0 · 15 December 2026 · Claim ID: `SFT-COMP-FOLDPROSE-001`  
 Correspondence: [Maria.smith.sftoe@gmail.com](mailto:Maria.smith.sftoe@gmail.com) · SFT Discord: [discord.gg/QCNkzq6kZC](https://discord.gg/QCNkzq6kZC)  
 Standalone Repository: [github.com/MettaMazza/FoldProse](https://github.com/MettaMazza/FoldProse) · Parent SFT Lean Repository: [github.com/MettaMazza/SFT-v4-LEAN-VERIFIED](https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED)  
-DOI: `PENDING_ZENODO_DOI`
+DOI: [10.5281/zenodo.25249867](https://doi.org/10.5281/zenodo.25249867)
 
 ## Abstract
 
@@ -31,16 +31,16 @@ We maintain a strict separation between two complementary forms of scientific ev
 
 | Verification Artifact | Verified Metric / Outcome |
 |---|---|
-| Pure Lean 4.35.0 core (`Values` .. `Admission`) | **14 modules · 11,065 lines · 2,794 declarations · 0 axiom violations · 0 warnings** |
-| Transitive Lean closure (no Mathlib, `packages = []`) | **100 modules** (15 FoldProse + 85 core SFT modules, 597.5 KiB) |
-| Universal compiler soundness (`compileProgram_sound`) | \(\forall\, p, \mathrm{fuel}, \mathrm{io}:\;\mathrm{runVM}(\mathrm{compileProgram}\;p)\;\mathrm{fuel}\;\mathrm{io} = \mathrm{evalProgram}\;p\;\mathrm{fuel}\;\mathrm{io}\) |
-| Universal bytecode codec (`decodeLines_encodeLines_universal`) | \(\forall\, p:\;\mathrm{WellFormedVMProgram}\;p \implies \mathrm{decodeLines}(\mathrm{encodeLines}\;p) = \mathrm{Except.ok}\;p\) |
-| End-to-end execution (`compile_encode_decode_run_sound`) | Compile \(\to\) encode \(\to\) decode \(\to\) runVM \(=\) `evalProgram` (0 axioms) |
-| Unicode scalar guard (`charFromCountGuarded_never_nul`) | Rejects surrogates (`55296..57343`) and `> 0x10FFFF`; never yields NUL |
-| Five-gate `SFT.Engine` admission (`allFiveGatesPass_true`) | 7 admitted `COVERAGE.json` claims · \(2^8 = 256\) candidates · 1 unique survivor (`FP-CAND-00`) · **all 520 real SHA-256 digests live-verified** |
-| Self-hosted Fluid Prose compiler (`compiler.fp`) | 3,610 lines · 141,871 bytes · 0 forbidden `0` or negative literals |
-| 3-stage fixpoint (`stage1 == stage2 == stage3`) | `sha256:12ee20bc0b8f503b1c65f9ecd630ee430134caf37c309b709ddb2b01ee790e23` (88,026 bytes, 10,868 lines) |
-| Flagship demos & negative controls (`verify_fixpoint.sh`) | **7/7 checks pass** (`eval == boot0 == stage2` byte-identical parity) |
+| Pure Lean 4.35.0 core | **14 modules · 11,065 lines · 2,794 declarations · 0 axiom violations · 0 warnings** |
+| Transitive Lean closure | **100 modules** (15 FoldProse + 85 core SFT, 597.5 KiB, no Mathlib, `packages = []`) |
+| Universal compiler soundness | `compileProgram_sound`: \(\forall\, p, \mathrm{fuel}, \mathrm{io}:\;\mathrm{runVM}(\mathrm{compileProgram}\;p)\;\mathrm{fuel}\;\mathrm{io} = \mathrm{evalProgram}\;p\;\mathrm{fuel}\;\mathrm{io}\) |
+| Universal bytecode codec | `decodeLines_encodeLines_universal`: \(\forall\, p:\;\mathrm{WellFormedVMProgram}\;p \implies \mathrm{decodeLines}(\mathrm{encodeLines}\;p) = \mathrm{Except.ok}\;p\) |
+| End-to-end execution | `compile_encode_decode_run_sound`: compile \(\to\) encode \(\to\) decode \(\to\) runVM \(=\) `evalProgram` (0 axioms) |
+| Unicode scalar guard | `charFromCountGuarded_never_nul`: rejects surrogates (`55296..57343`) and `> 0x10FFFF`; never yields NUL |
+| Five-gate `SFT.Engine` admission | `allFiveGatesPass_true`: 7 admitted `COVERAGE.json` claims · \(2^8 = 256\) candidates · 1 survivor (`FP-CAND-00`) · **all 520 real SHA-256 digests live-verified** |
+| Self-hosted Fluid Prose compiler | `compiler.fp`: 3,610 lines · 141,871 bytes · 0 forbidden `0` or negative literals |
+| 3-stage fixpoint | `stage1 == stage2 == stage3`: `sha256:12ee20bc0b8f503b1c65f9ecd630ee430134caf37c309b709ddb2b01ee790e23` (88,026 bytes, 10,868 lines) |
+| Flagship demos & controls | `verify_fixpoint.sh`: **7/7 checks pass** (`eval == boot0 == stage2` byte-identical parity) |
 
 ---
 
@@ -78,17 +78,20 @@ The Riemann mirror operator (`mirror of x`) computes \(1 - x\) on proper parts (
 
 4. **Guarded Unicode Scalar Conversion (`charFromCountGuarded`).** Standard Lean `Char.ofNat` silently maps invalid surrogate code points (`55296..57343`) and out-of-range code points (`> 0x10FFFF`) to NUL (`0`), which would violate SFT's prohibition on synthesizing zero. FoldProse replaces raw `Char.ofNat` in `Semantics.lean` with `Values.charFromCountGuarded` and proves three zero-axiom theorems: `charFromCountGuarded_surrogate_rejected`, `charFromCountGuarded_beyond_max_rejected`, and the universal theorem:
 \[
-\forall\, (c : \mathrm{Count})\,(s : \mathrm{String}),\; \mathrm{charFromCountGuarded}\;c = \mathrm{Except.ok}\;s \implies \exists\, \chi,\; s = \mathrm{String.ofList}\;[\chi] \land \chi.\mathrm{val.toNat} = c.\mathrm{val} \land 0 < \chi.\mathrm{val.toNat}.
+\begin{aligned}
+\forall\, (c : \mathrm{Count})\,(s : \mathrm{String}),\quad & \mathrm{charFromCountGuarded}\;c = \mathrm{Except.ok}\;s \\
+&\implies \exists\, \chi,\; s = \mathrm{String.ofList}\;[\chi] \land \chi.\mathrm{val.toNat} = c.\mathrm{val} \land 0 < \chi.\mathrm{val.toNat}.
+\end{aligned}
 \]
 
 ### 2.2 Complete FoldProse Type System
 
-| FoldProse Type | Lean Representation | Runtime Carrier | Indexing / Invariant |
+| FoldProse Type | Lean Type | Runtime Carrier | Indexing / Invariant |
 |---|---|---|---|
 | `Count` | `FType.tCount` | `Values.Count` | Strictly positive \(n \ge 1\) |
 | `Part` | `FType.tPart` | `ExactPartCarrier.Part` | Reduced \(0 < p/q \le 1\) |
-| `Ratio` | `FType.tRatio` | `ExactOperations.PositiveFraction` | Reduced \(p/q > 0\) |
-| `Scalar` | `FType.tScalar` | `FoldScalar.FoldScalar` | `forward r` / `counter r` / `empty_one` |
+| `Ratio` | `FType.tRatio` | `PositiveFraction` | Reduced \(p/q > 0\) |
+| `Scalar` | `FType.tScalar` | `FoldScalar` | `forward r` / `counter r` / `empty_one` |
 | `Bool` | `FType.tBool` | `Bool` | `true` / `false` |
 | `Text` | `FType.tText` | `String` | 1-based character indexing |
 | `List of T` | `FType.tList T` | `List SFTVal` | Homogeneous, 1-based indexing |
@@ -137,9 +140,9 @@ No numeral `0` appears anywhere in canonical `.sftbc` files: positive counts ser
 
 ### 5.1 Complete 14-Module Zero-Axiom Audit
 
-Every pure FoldProse module is audited via Lean's `Lean.collectAxioms` across the full environment (`applications/fold_prose/build.py`, receipt `audit_summary.json`):
+Every pure module under `SFT.Applications.FoldProse.*` is audited via Lean's `Lean.collectAxioms` across the full environment (`applications/fold_prose/build.py`, receipt `audit_summary.json`):
 
-| Layer | Module (`SFT.Applications.FoldProse.*`) | Lines | Decls | Axiom Violations | Primary Theorems |
+| Layer | Lean Module | Lines | Decls | Ax. | Key Theorems |
 |---|---|---:|---:|---:|---|
 | 1 | `Values` | 585 | 247 | 0 | `mkCount_zero_rejected`, `partFoldPreimagesExact`, `scalarCancelSelf`, `charFromCountGuarded_never_nul` |
 | 2 | `Types` | 203 | 150 | 0 | `ftypeBeq_refl`, manual `.inj` lemmas |
@@ -181,7 +184,11 @@ Define `WellFormedVMProgram p` to hold when every function, parameter, variable,
 
 **Corollary (`CodecSoundness.compile_encode_decode_run_sound`, L3029).** *For every FoldProse `Program` \(p\), `fuel`, and `io` with `WellFormedVMProgram (compileProgram p)`,*
 \[
-\left(\mathrm{match}\;\mathrm{decodeLines}(\mathrm{encodeLines}(\mathrm{compileProgram}\;p))\;\mathrm{with}\;|\;\mathrm{error}\;e \Rightarrow \mathrm{error}\;e\;|\;\mathrm{ok}\;v \Rightarrow \mathrm{runVM}\;v\;\mathrm{fuel}\;\mathrm{io}\right) = \mathrm{evalProgram}\;p\;\mathrm{fuel}\;\mathrm{io}.
+\begin{aligned}
+&\left(\mathrm{match}\;\mathrm{decodeLines}(\mathrm{encodeLines}(\mathrm{compileProgram}\;p))\;\mathrm{with}\right. \\
+&\qquad \left.\mid\;\mathrm{error}\;e \Rightarrow \mathrm{error}\;e \;\mid\; \mathrm{ok}\;v \Rightarrow \mathrm{runVM}\;v\;\mathrm{fuel}\;\mathrm{io}\right)
+= \mathrm{evalProgram}\;p\;\mathrm{fuel}\;\mathrm{io}.
+\end{aligned}
 \]
 
 ---
@@ -241,17 +248,17 @@ Using the native ARM64 `boot0` binary compiled from the verified Lean core (`app
 
 All three compiled artifacts are **byte-for-byte identical**, verified independently by both the zero-axiom Lean streaming hasher (`SFT.Host.SHA256Streaming.digest`) and macOS `shasum -a 256`:
 
-| Stage | Producer | Size (bytes) | Lines | Verified SHA-256 Digest |
-|---|---|---:|---:|---|
-| `stage1.sftbc` | Lean `boot0` \(\to\) `compiler.fp` | 88,026 | 10,868 | `12ee20bc0b8f503b1c65f9ecd630ee430134caf37c309b709ddb2b01ee790e23` |
-| `stage2.sftbc` | `stage1.sftbc` on SFT-VM \(\to\) `compiler.fp` | 88,026 | 10,868 | `12ee20bc0b8f503b1c65f9ecd630ee430134caf37c309b709ddb2b01ee790e23` |
-| `stage3.sftbc` | `stage2.sftbc` on SFT-VM \(\to\) `compiler.fp` | 88,026 | 10,868 | `12ee20bc0b8f503b1c65f9ecd630ee430134caf37c309b709ddb2b01ee790e23` |
+| Stage | Pipeline (on `compiler.fp`) | Size (B) | Lines | Verified SHA-256 Digest |
+|---:|---|---:|---:|---|
+| 1 | `boot0` \(\to\) `stage1.sftbc` | 88,026 | 10,868 | `12ee20bc0b8f503b1c65f9ecd630ee430134caf37c309b709ddb2b01ee790e23` |
+| 2 | `stage1.sftbc` \(\to\) `stage2.sftbc` | 88,026 | 10,868 | `12ee20bc0b8f503b1c65f9ecd630ee430134caf37c309b709ddb2b01ee790e23` |
+| 3 | `stage2.sftbc` \(\to\) `stage3.sftbc` | 88,026 | 10,868 | `12ee20bc0b8f503b1c65f9ecd630ee430134caf37c309b709ddb2b01ee790e23` |
 
 ---
 
 ## 8. Flagship Demonstrations and Differential Parity
 
-Every demonstration program is compiled independently by both `boot0` and the self-hosted `stage2.sftbc` compiler, verified to emit byte-identical `.sftbc` bytecode, and verified to produce byte-identical stdout across three independent execution paths: reference Lean big-step `eval`, `boot0`-compiled SFT-VM `run`, and `stage2`-compiled SFT-VM `run`.
+Every demo compiles under both `boot0` and self-hosted `stage2.sftbc` to byte-identical `.sftbc` bytecode and produces byte-identical stdout across reference `eval`, `boot0` SFT-VM `run`, and `stage2` SFT-VM `run`.
 
 ### 8.1 Demo 1: Hello World & Live SFT Mathematics (`demos/hello_world.fp`)
 A 47-line plain-English program exercising `Record` (`FibrePair`), exact Fold preimages (`1/4` and `3/4` mapping under `fold` to `1/2`), Riemann mirror (`mirror of 1/4 = 3/4`), guarded `take` (`3/4 - 1/4 = 1/2`), oriented `FoldScalar` cancellation (`forward (1/2) minus forward (1/2) = empty_one`), and exact SFT \(\alpha^{-1} = 503846395469 / 3676744786\) with positive integer quotient `137`. Both `boot0` and `stage2` emit byte-identical bytecode (`sha256:6a8970aef00d244be9cf232c6fc191b5837d945ad056988c944ee74ef6da687f`, 1,447 bytes).
@@ -277,7 +284,7 @@ Transparency requires stating exact verification boundaries explicitly:
 
 ### 9.1 Full Reproducibility
 
-All Lean sources (the 15 FoldProse modules plus the exact 85 transitive core SFT modules), the 3,610-line `compiler.fp`, demos, tests, documentation, build script (`build.py`), and verification harness (`verify_fixpoint.sh`) are archived both in the standalone repository ([github.com/MettaMazza/FoldProse](https://github.com/MettaMazza/FoldProse), commit `PENDING_STANDALONE_SHA`), the parent SFT Lean repository ([github.com/MettaMazza/SFT-v4-LEAN-VERIFIED](https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED), commit `PENDING_SFT_SHA`), and `SOURCE_AND_EVIDENCE.zip` accompanying this Zenodo record. With Lean 4.35.0 installed, two commands reproduce every proof, axiom audit, native link, 520 live SHA-256 checks, 3-stage fixpoint, and demo:
+All Lean sources (the 15 FoldProse modules plus the exact 85 transitive core SFT modules), the 3,610-line `compiler.fp`, demos, tests, documentation, build script (`build.py`), and verification harness (`verify_fixpoint.sh`) are archived both in the standalone repository ([github.com/MettaMazza/FoldProse](https://github.com/MettaMazza/FoldProse), verified code commit `cd2c4c6a4279b3e1a61b3c8e5393072b2dca3081`), the parent SFT Lean repository ([github.com/MettaMazza/SFT-v4-LEAN-VERIFIED](https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED), verified code commit `cd278052a983e40b039808c1806093d3fe312438`), and `SOURCE_AND_EVIDENCE.zip` accompanying this Zenodo record. With Lean 4.35.0 installed, two commands reproduce every proof, axiom audit, native link, 520 live SHA-256 checks, 3-stage fixpoint, and demo:
 
 ```bash
 ./scripts/build_all.sh       # 14-module zero-axiom audit (2,794 decls, 0 violations) + boot0 link

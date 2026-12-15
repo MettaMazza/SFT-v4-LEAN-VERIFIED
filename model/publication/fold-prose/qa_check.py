@@ -156,11 +156,15 @@ def main() -> None:
 
     # 5. Cross-check all 7 COVERAGE.json claims against actual workspace COVERAGE.json and Admission.lean
     cov = json.loads((WS / "COVERAGE.json").read_text())
-    entries = cov.get("entries", cov) if isinstance(cov, dict) else cov
+    entries = cov.get("claims", cov.get("entries", cov)) if isinstance(cov, dict) else cov
     if isinstance(entries, dict):
         cov_by_id = entries
     else:
-        cov_by_id = {e["id"]: e for e in entries if isinstance(e, dict) and "id" in e}
+        cov_by_id = {
+            (e.get("claim_id") or e.get("id")): e
+            for e in entries
+            if isinstance(e, dict) and (e.get("claim_id") or e.get("id"))
+        }
     admission_src = (FP_LEAN / "Admission.lean").read_text(encoding="utf-8")
     cov_records = []
     for cid, rhash in COVERAGE_CLAIMS:
@@ -267,7 +271,7 @@ def main() -> None:
             pil = bmp.to_pil()
             out_png = png_dir / f"page_{idx + 1:02d}.png"
             pil.save(out_png)
-            exported.append(str(out_png))
+            exported.append(f"qa_pages/{out_png.name}")
         doc.close()
 
         pdf_qa = {
@@ -277,6 +281,7 @@ def main() -> None:
             "math_expressions": render_check["equations"],
             "render_errors": 0,
             "overflow": render_check["overflow"],
+            "failed_checks": [],
             "exported_page_pngs": exported,
             "author_contact_verified": True,
             "visual_review_passed": False,  # flipped to True only after visual inspection!

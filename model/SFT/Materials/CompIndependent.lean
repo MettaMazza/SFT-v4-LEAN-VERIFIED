@@ -1,6 +1,13 @@
+import SFT.Host.RationalArithmetic
 import SFT.Materials.CompLedgerSource
 import Std
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.CompIndependent
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def relation : String → Except String String
@@ -27,7 +34,7 @@ def reconstruct (cid : String) : Bool :=
   ["a","b","a"].length == 3 && [("a","b")].length == 1,["p1","p2"].eraseDups.length == 2 && ["s1","s2"].length == [("s1","s2")].length+1,
   [1,2].sum == 3,([(1,1),(1,2)].filter (fun x => x.1 == x.2)).length == 1]
  let ids := ["SFT-MAT-COMP-DATA-REPRESENTATION-001", "SFT-MAT-COMP-STRUCTURE-PROPERTY-002", "SFT-MAT-COMP-FINITE-SIMULATION-003", "SFT-MAT-COMP-MULTISCALE-COMPOSITION-004", "SFT-MAT-COMP-ERROR-PROPAGATION-005", "SFT-MAT-COMP-INVERSE-PROBLEM-006", "SFT-MAT-COMP-LEARNING-BOUNDARY-007", "SFT-MAT-COMP-DATABASE-PROVENANCE-008", "SFT-MAT-COMP-PHASE-FIELD-009", "SFT-MAT-COMP-MOLECULAR-DYNAMICS-010", "SFT-MAT-COMP-ELECTRONIC-STRUCTURE-011", "SFT-MAT-COMP-SIMULATION-EXPERIMENT-012"]
- tests[ids.idxOf cid]?.getD false
+ (tests.drop (ids.idxOf cid)).head?.getD false
 
 def surface (cid : String) : Except String (List String × String) := do
  let axes := [("label-only","complete-positive-computational-material-carrier"),

@@ -6,6 +6,7 @@ open SFT.Physics SFT.Mathematics.GraphOperations
 
 -- Original FUNC-PHOTONIC: retain the complete electromagnetic cell carrier,
 -- generated geometry/recurrence boundary and actual propagation records.
+set_option genInjectivity false in
 structure Record (P S T CS C WS WC : Type) where
  boundary : CollectiveBand.Boundary
  cells : String → FieldElectromagnetic.Carrier P S T CS C
@@ -18,6 +19,25 @@ structure Record (P S T CS C WS WC : Type) where
    (MechanicalEvents.events (FieldLocality.trace a.propagation)).map (fun e => e.carrier) ∈ CollectiveBand.support boundary
  spectralConditions : SFT.Host.Canonical.Value
  provenance : SFT.Host.Canonical.Value
+
+theorem Record.mk.inj {P S T CS C WS WC : Type} {boundary : SFT.Physics.CollectiveBand.Boundary} {cells : String → SFT.Physics.FieldElectromagnetic.Carrier P S T CS C} {transport : SFT.Physics.WavePropagation.Transport WS WC String (SFT.Physics.FieldElectromagnetic.Carrier P S T CS C)} {sourceCell : String} {sourceHeld : sourceCell ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells (SFT.Physics.CollectiveBand.Boundary.lattice boundary)))} {sourceCarrier : SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.WavePropagation.Transport.source transport) = cells sourceCell} {adjacency : ∀ (a b : SFT.Physics.MechanicalEvents.Event String), SFT.Physics.WavePropagation.Transport.adjacent transport a b ↔ (SFT.Physics.QuantityCarrier.Observation.carrier a, SFT.Physics.QuantityCarrier.Observation.carrier b) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells (SFT.Physics.CollectiveBand.Boundary.lattice boundary)))} {arrivalWithinBoundary : ∀ (a : SFT.Physics.FieldLocality.Arrival (SFT.Physics.WavePropagation.Transport.adjacent transport) (SFT.Physics.WavePropagation.Transport.start transport)), a ∈ SFT.Physics.WavePropagation.Transport.arrivals transport → List.map (fun e => SFT.Physics.QuantityCarrier.Observation.carrier e) (SFT.Physics.MechanicalEvents.events (SFT.Physics.FieldLocality.trace (SFT.Physics.FieldLocality.Arrival.propagation a))) ∈ SFT.Physics.CollectiveBand.support boundary} {spectralConditions provenance : SFT.Host.Canonical.Value} {boundary_1 : SFT.Physics.CollectiveBand.Boundary} {cells_1 : String → SFT.Physics.FieldElectromagnetic.Carrier P S T CS C} {transport_1 : SFT.Physics.WavePropagation.Transport WS WC String (SFT.Physics.FieldElectromagnetic.Carrier P S T CS C)} {sourceCell_1 : String} {sourceHeld_1 : sourceCell_1 ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells (SFT.Physics.CollectiveBand.Boundary.lattice boundary_1)))} {sourceCarrier_1 : SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.WavePropagation.Transport.source transport_1) = cells_1 sourceCell_1} {adjacency_1 : ∀ (a b : SFT.Physics.MechanicalEvents.Event String), SFT.Physics.WavePropagation.Transport.adjacent transport_1 a b ↔ (SFT.Physics.QuantityCarrier.Observation.carrier a, SFT.Physics.QuantityCarrier.Observation.carrier b) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells (SFT.Physics.CollectiveBand.Boundary.lattice boundary_1)))} {arrivalWithinBoundary_1 : ∀ (a : SFT.Physics.FieldLocality.Arrival (SFT.Physics.WavePropagation.Transport.adjacent transport_1) (SFT.Physics.WavePropagation.Transport.start transport_1)), a ∈ SFT.Physics.WavePropagation.Transport.arrivals transport_1 → List.map (fun e => SFT.Physics.QuantityCarrier.Observation.carrier e) (SFT.Physics.MechanicalEvents.events (SFT.Physics.FieldLocality.trace (SFT.Physics.FieldLocality.Arrival.propagation a))) ∈ SFT.Physics.CollectiveBand.support boundary_1} {spectralConditions_1 provenance_1 : SFT.Host.Canonical.Value} (h : Record.mk boundary cells transport sourceCell sourceHeld sourceCarrier adjacency arrivalWithinBoundary spectralConditions provenance = Record.mk boundary_1 cells_1 transport_1 sourceCell_1 sourceHeld_1 sourceCarrier_1 adjacency_1 arrivalWithinBoundary_1 spectralConditions_1 provenance_1) :
+    boundary = boundary_1 ∧ cells = cells_1 ∧ transport = transport_1 ∧ sourceCell = sourceCell_1 ∧ spectralConditions = spectralConditions_1 ∧ provenance = provenance_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {P S T CS C WS WC : Type} {boundary : SFT.Physics.CollectiveBand.Boundary} {cells : String → SFT.Physics.FieldElectromagnetic.Carrier P S T CS C} {transport : SFT.Physics.WavePropagation.Transport WS WC String (SFT.Physics.FieldElectromagnetic.Carrier P S T CS C)} {sourceCell : String} {sourceHeld : sourceCell ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells (SFT.Physics.CollectiveBand.Boundary.lattice boundary)))} {sourceCarrier : SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.WavePropagation.Transport.source transport) = cells sourceCell} {adjacency : ∀ (a b : SFT.Physics.MechanicalEvents.Event String), SFT.Physics.WavePropagation.Transport.adjacent transport a b ↔ (SFT.Physics.QuantityCarrier.Observation.carrier a, SFT.Physics.QuantityCarrier.Observation.carrier b) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells (SFT.Physics.CollectiveBand.Boundary.lattice boundary)))} {arrivalWithinBoundary : ∀ (a : SFT.Physics.FieldLocality.Arrival (SFT.Physics.WavePropagation.Transport.adjacent transport) (SFT.Physics.WavePropagation.Transport.start transport)), a ∈ SFT.Physics.WavePropagation.Transport.arrivals transport → List.map (fun e => SFT.Physics.QuantityCarrier.Observation.carrier e) (SFT.Physics.MechanicalEvents.events (SFT.Physics.FieldLocality.trace (SFT.Physics.FieldLocality.Arrival.propagation a))) ∈ SFT.Physics.CollectiveBand.support boundary} {spectralConditions provenance : SFT.Host.Canonical.Value} {boundary_1 : SFT.Physics.CollectiveBand.Boundary} {cells_1 : String → SFT.Physics.FieldElectromagnetic.Carrier P S T CS C} {transport_1 : SFT.Physics.WavePropagation.Transport WS WC String (SFT.Physics.FieldElectromagnetic.Carrier P S T CS C)} {sourceCell_1 : String} {sourceHeld_1 : sourceCell_1 ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells (SFT.Physics.CollectiveBand.Boundary.lattice boundary_1)))} {sourceCarrier_1 : SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.WavePropagation.Transport.source transport_1) = cells_1 sourceCell_1} {adjacency_1 : ∀ (a b : SFT.Physics.MechanicalEvents.Event String), SFT.Physics.WavePropagation.Transport.adjacent transport_1 a b ↔ (SFT.Physics.QuantityCarrier.Observation.carrier a, SFT.Physics.QuantityCarrier.Observation.carrier b) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells (SFT.Physics.CollectiveBand.Boundary.lattice boundary_1)))} {arrivalWithinBoundary_1 : ∀ (a : SFT.Physics.FieldLocality.Arrival (SFT.Physics.WavePropagation.Transport.adjacent transport_1) (SFT.Physics.WavePropagation.Transport.start transport_1)), a ∈ SFT.Physics.WavePropagation.Transport.arrivals transport_1 → List.map (fun e => SFT.Physics.QuantityCarrier.Observation.carrier e) (SFT.Physics.MechanicalEvents.events (SFT.Physics.FieldLocality.trace (SFT.Physics.FieldLocality.Arrival.propagation a))) ∈ SFT.Physics.CollectiveBand.support boundary_1} {spectralConditions_1 provenance_1 : SFT.Host.Canonical.Value} :
+    Record.mk boundary cells transport sourceCell sourceHeld sourceCarrier adjacency arrivalWithinBoundary spectralConditions provenance = Record.mk boundary_1 cells_1 transport_1 sourceCell_1 sourceHeld_1 sourceCarrier_1 adjacency_1 arrivalWithinBoundary_1 spectralConditions_1 provenance_1 ↔ boundary = boundary_1 ∧ cells = cells_1 ∧ transport = transport_1 ∧ sourceCell = sourceCell_1 ∧ spectralConditions = spectralConditions_1 ∧ provenance = provenance_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    rfl
+
 
 variable {P S T CS C WS WC : Type}
 
@@ -104,12 +124,30 @@ theorem frequencyAtEveryCell (r : Record P S T CS C WS WC) :
  r.transport.arrivals.map (fun _ => WavePeriodFrequency.frequency r.transport.wave) :=
  WavePropagation.frequencyAtEveryCell _
 
+set_option genInjectivity false in
 structure Output (P S T CS C WS WC : Type) where
  input : Record P S T CS C WS WC
  cells : List (String × List String × FieldElectromagnetic.Carrier P S T CS C)
  support : List (List String)
  propagation : List (QuantityCarrier.Observation (FieldElectromagnetic.Carrier P S T CS C) ×
    WavePeriodFrequency.Wave WS WC × MechanicalEvents.Event String × MechanicalAngularMotion.Position input.transport.wave.cycle)
+
+theorem Output.mk.inj {P S T CS C WS WC : Type} {input : Record P S T CS C WS WC} {cells : List (String × List String × SFT.Physics.FieldElectromagnetic.Carrier P S T CS C)} {support : List (List String)} {propagation : List (SFT.Physics.QuantityCarrier.Observation (SFT.Physics.FieldElectromagnetic.Carrier P S T CS C) × SFT.Physics.WavePeriodFrequency.Wave WS WC × SFT.Physics.MechanicalEvents.Event String × SFT.Physics.MechanicalAngularMotion.Position (SFT.Physics.WavePeriodFrequency.Wave.cycle (SFT.Physics.WavePropagation.Transport.wave (Record.transport input))))} {input_1 : Record P S T CS C WS WC} {cells_1 : List (String × List String × SFT.Physics.FieldElectromagnetic.Carrier P S T CS C)} {support_1 : List (List String)} {propagation_1 : List (SFT.Physics.QuantityCarrier.Observation (SFT.Physics.FieldElectromagnetic.Carrier P S T CS C) × SFT.Physics.WavePeriodFrequency.Wave WS WC × SFT.Physics.MechanicalEvents.Event String × SFT.Physics.MechanicalAngularMotion.Position (SFT.Physics.WavePeriodFrequency.Wave.cycle (SFT.Physics.WavePropagation.Transport.wave (Record.transport input_1))))} (h : Output.mk input cells support propagation = Output.mk input_1 cells_1 support_1 propagation_1) :
+    input = input_1 ∧ cells = cells_1 ∧ support = support_1 ∧ propagation ≍ propagation_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, HEq.rfl⟩
+
+theorem Output.mk.inj_iff {P S T CS C WS WC : Type} {input : Record P S T CS C WS WC} {cells : List (String × List String × SFT.Physics.FieldElectromagnetic.Carrier P S T CS C)} {support : List (List String)} {propagation : List (SFT.Physics.QuantityCarrier.Observation (SFT.Physics.FieldElectromagnetic.Carrier P S T CS C) × SFT.Physics.WavePeriodFrequency.Wave WS WC × SFT.Physics.MechanicalEvents.Event String × SFT.Physics.MechanicalAngularMotion.Position (SFT.Physics.WavePeriodFrequency.Wave.cycle (SFT.Physics.WavePropagation.Transport.wave (Record.transport input))))} {input_1 : Record P S T CS C WS WC} {cells_1 : List (String × List String × SFT.Physics.FieldElectromagnetic.Carrier P S T CS C)} {support_1 : List (List String)} {propagation_1 : List (SFT.Physics.QuantityCarrier.Observation (SFT.Physics.FieldElectromagnetic.Carrier P S T CS C) × SFT.Physics.WavePeriodFrequency.Wave WS WC × SFT.Physics.MechanicalEvents.Event String × SFT.Physics.MechanicalAngularMotion.Position (SFT.Physics.WavePeriodFrequency.Wave.cycle (SFT.Physics.WavePropagation.Transport.wave (Record.transport input_1))))} :
+    Output.mk input cells support propagation = Output.mk input_1 cells_1 support_1 propagation_1 ↔ input = input_1 ∧ cells = cells_1 ∧ support = support_1 ∧ propagation ≍ propagation_1 := by
+  constructor
+  · exact Output.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def record (r : Record P S T CS C WS WC) : Output P S T CS C WS WC :=
  ⟨r,cellRecords r,propagationSupport r,WavePropagation.records r.transport⟩

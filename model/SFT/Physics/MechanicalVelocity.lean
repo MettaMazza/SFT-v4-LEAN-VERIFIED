@@ -10,6 +10,7 @@ def quotient (distance duration : PositiveFraction) : PositiveFraction :=
     (Nat.mul_pos distance.positive (Nat.pos_of_ne_zero duration.denominatorNonzero))
     (Nat.mul_pos (Nat.pos_of_ne_zero distance.denominatorNonzero) duration.positive)
 
+set_option genInjectivity false in
 structure Velocity (Support State ClockState : Type) where
   displacement : Displacement Support
   first : Event State
@@ -17,6 +18,24 @@ structure Velocity (Support State ClockState : Type) where
   path : Path first last
   clock : Recurrence ClockState
   present : 0 < count path
+
+theorem Velocity.mk.inj {Support State ClockState : Type} {displacement : SFT.Physics.MechanicalLocation.Displacement Support} {first last : SFT.Physics.MechanicalEvents.Event State} {path : SFT.Physics.MechanicalEvents.Path first last} {clock : SFT.Physics.MechanicalDuration.Recurrence ClockState} {present : 0 < SFT.Physics.MechanicalEvents.count path} {displacement_1 : SFT.Physics.MechanicalLocation.Displacement Support} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event State} {path_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {clock_1 : SFT.Physics.MechanicalDuration.Recurrence ClockState} {present_1 : 0 < SFT.Physics.MechanicalEvents.count path_1} (h : Velocity.mk displacement first last path clock present = Velocity.mk displacement_1 first_1 last_1 path_1 clock_1 present_1) :
+    displacement = displacement_1 ∧ first = first_1 ∧ last = last_1 ∧ path ≍ path_1 ∧ clock = clock_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, HEq.rfl, rfl⟩
+
+theorem Velocity.mk.inj_iff {Support State ClockState : Type} {displacement : SFT.Physics.MechanicalLocation.Displacement Support} {first last : SFT.Physics.MechanicalEvents.Event State} {path : SFT.Physics.MechanicalEvents.Path first last} {clock : SFT.Physics.MechanicalDuration.Recurrence ClockState} {present : 0 < SFT.Physics.MechanicalEvents.count path} {displacement_1 : SFT.Physics.MechanicalLocation.Displacement Support} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event State} {path_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {clock_1 : SFT.Physics.MechanicalDuration.Recurrence ClockState} {present_1 : 0 < SFT.Physics.MechanicalEvents.count path_1} :
+    Velocity.mk displacement first last path clock present = Velocity.mk displacement_1 first_1 last_1 path_1 clock_1 present_1 ↔ displacement = displacement_1 ∧ first = first_1 ∧ last = last_1 ∧ path ≍ path_1 ∧ clock = clock_1 := by
+  constructor
+  · exact Velocity.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 def speed {Support State ClockState : Type} (v : Velocity Support State ClockState) :=
   quotient v.displacement.separation (positiveRatio v.path v.clock v.present)

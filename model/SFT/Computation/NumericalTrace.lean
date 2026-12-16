@@ -10,14 +10,17 @@ abbrev Record := String × List Number × List NumericalError.Row
 -- its exact registered table row; its error record uses the original kernel.
 def records (table : ValueTable) (reference : List Number) : List String → Option (List Record)
  | [] => some []
- | state :: rest => match lookupFirst table state with
-   | none => none
-   | some approximation => match exactErrorLedger reference approximation with
-     | .error _ => none
-     | .ok ledger => match records table reference rest with
-       | none => none
-       | some suffix => some ((state,approximation,ledger) :: suffix)
+ | state :: rest =>
+      (lookupFirst table state).bind (fun approximation =>
+        (exactErrorLedger reference approximation).toOption.bind (fun ledger =>
+          (records table reference rest).map (fun suffix => (state,approximation,ledger)::suffix)))
 
+private theorem recordStep (table : ValueTable) (reference : List Number) (state : String) (rest : List String) :
+    records table reference (state::rest) =
+      (lookupFirst table state).bind (fun approximation =>
+        (exactErrorLedger reference approximation).toOption.bind (fun ledger =>
+          (records table reference rest).map (fun suffix => (state,approximation,ledger)::suffix))) := by
+  rfl
 inductive Records (table : ValueTable) (reference : List Number) : List String → List Record → Prop where
  | base : Records table reference [] []
  | next (state : String) (states : List String) (approximation : List Number) (ledger : List NumericalError.Row) (rest : List Record)
@@ -31,24 +34,24 @@ theorem replay (table : ValueTable) (reference : List Number) (states : List Str
   induction certificate with
   | base => rfl
   | next state states approximation ledger rest registered exact tail ih =>
-    unfold records; rw [registered]; dsimp only; rw [exact]; dsimp only; rw [ih]
+    rw [recordStep]; rw [registered]; dsimp only [Option.bind, Except.toOption]; rw [exact]; dsimp only [Option.bind, Except.toOption]; rw [ih]; rfl
 
 theorem reconstruct (table : ValueTable) (reference : List Number) (states : List String) (rows : List Record)
     (accepted : records table reference states = some rows) : Records table reference states rows := by
   induction states generalizing rows with
   | nil => cases accepted; exact .base
   | cons state states ih =>
-    unfold records at accepted
+    rw [recordStep] at accepted
     cases registered : lookupFirst table state with
     | none => rw [registered] at accepted; cases accepted
     | some approximation =>
       rw [registered] at accepted
-      dsimp only at accepted
+      dsimp only [Option.bind, Except.toOption] at accepted
       cases exact : exactErrorLedger reference approximation with
       | error reason => rw [exact] at accepted; cases accepted
       | ok ledger =>
         rw [exact] at accepted
-        dsimp only at accepted
+        dsimp only [Option.bind, Except.toOption] at accepted
         cases suffix : records table reference states with
         | none => rw [suffix] at accepted; cases accepted
         | some rest => rw [suffix] at accepted; cases accepted; exact .next _ _ _ _ _ registered exact (ih _ suffix)
@@ -100,13 +103,13 @@ theorem nativeUpdateTrace (table : ValueTable) (reference : List Number) (system
 
 theorem missingStateRejects (table : ValueTable) (reference : List Number) (state : String) (rest : List String)
     (missing : lookupFirst table state = none) : records table reference (state::rest) = none := by
-  unfold records; rw [missing]
+  rw [recordStep]; rw [missing]; rfl
 
 theorem invalidLedgerRejects (table : ValueTable) (reference approximation : List Number)
     (state : String) (rest : List String) (reason : String)
     (registered : lookupFirst table state = some approximation)
     (invalid : exactErrorLedger reference approximation = .error reason) : records table reference (state::rest) = none := by
-  unfold records; rw [registered]; dsimp only; rw [invalid]
+  rw [recordStep]; rw [registered]; dsimp only [Option.bind, Except.toOption]; rw [invalid]
 
 
 theorem successorRecord (table : ValueTable) (reference : List Number) (states : List String) (rows : List Record)

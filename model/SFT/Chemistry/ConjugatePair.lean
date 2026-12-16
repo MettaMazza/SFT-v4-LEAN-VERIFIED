@@ -28,9 +28,24 @@ def admit (raw : Raw) : Except String Raw :=
   .error "a conjugate pair retains two identities and one proton carrier"
  else .ok raw
 
+set_option genInjectivity false in
 structure Pair where
  raw : Raw
  accepted : admit raw=.ok raw
+
+theorem Pair.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} (h : Pair.mk raw accepted = Pair.mk raw_1 accepted_1) :
+    raw = raw_1 := by
+  cases h
+  exact rfl
+
+theorem Pair.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} :
+    Pair.mk raw accepted = Pair.mk raw_1 accepted_1 ↔ raw = raw_1 := by
+  constructor
+  · exact Pair.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 inductive Role where
  | donor | acceptor

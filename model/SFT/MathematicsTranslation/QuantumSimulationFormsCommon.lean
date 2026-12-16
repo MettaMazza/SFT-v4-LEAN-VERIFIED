@@ -1,6 +1,11 @@
 import SFT.MathematicsTranslation.ReversibleKernel
 import SFT.MathematicsTranslation.QuantumSimulationOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.QuantumSimulationForms
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 def dimensions (relation : String) : List Dimension := [
   binaryDimension "model" "Which model coordinate preserves the quantum obligation?" "imported-or-partial-quantum-model" "imported-or-partial-quantum-model removes the required exact model structure." "complete-source-bound-Fold-model" "complete-source-bound-Fold-model retains the required exact model structure.",
   binaryDimension "simulation" "Which simulation coordinate preserves the quantum obligation?" "opaque-or-target-selected-simulator" "opaque-or-target-selected-simulator removes the required exact simulation structure." relation (relation ++ " retains the required exact simulation structure."),

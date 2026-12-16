@@ -26,9 +26,24 @@ def admit (raw : Raw) : Except String Raw :=
  decide (raw.acceptorEvent.raw.acceptor≠raw.species) then
  .error "an amphoteric record requires the same species in donor and acceptor roles"
  else .ok raw
+set_option genInjectivity false in
 structure Record where
  raw : Raw
  accepted : admit raw=.ok raw
+
+theorem Record.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} (h : Record.mk raw accepted = Record.mk raw_1 accepted_1) :
+    raw = raw_1 := by
+  cases h
+  exact rfl
+
+theorem Record.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} :
+    Record.mk raw accepted = Record.mk raw_1 accepted_1 ↔ raw = raw_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 theorem donorIsSpecies (record : Record) : record.raw.donorEvent.raw.donor=record.raw.species := by
  by_cases same : record.raw.donorEvent.raw.donor=record.raw.species

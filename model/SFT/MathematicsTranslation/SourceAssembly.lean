@@ -3,7 +3,14 @@ import SFT.Engine.RegistrationGate
 import SFT.Translation1500Sources
 import SFT.Chemistry.CapabilityTraceChunks
 
+import SFT.Host.ListIteration
+import SFT.Host.Text
+set_option backward.match.sparseCases false
+open scoped SFT.Host.ListIteration
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 namespace SFT.MathematicsTranslation.SourceAssembly
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 open SFT.Translation1500Sources
 
@@ -50,8 +57,8 @@ def assemble (decode : ByteArray → Except String Value) (b : Binding)
   let census ← decode (← fileBytes files "census/claims.json")
   let mut certs : List Certificate := []
   for f in files do
-    if deps.any (fun cid => f.path.startsWith ("claims/" ++ cid ++ "/certificate") &&
-        f.path.endsWith ".json" && (f.path.splitOn "/").length == 3) then
+    if deps.any (fun cid => SFT.Host.Text.isPrefix ("claims/" ++ cid ++ "/certificate").toUTF8.data.toList f.path.toUTF8.data.toList &&
+        SFT.Host.Text.isPrefix ".json".toUTF8.data.toList.reverse f.path.toUTF8.data.toList.reverse && (SFT.Host.Text.chars f.path).count (Char.ofNat 47) == 2) then
       certs := ⟨f.path,← decode f.bytes⟩ :: certs
   let paths ← sourcePaths b deps census certs.reverse
   let pairs ← paths.mapM fun p => do return (p,fileHash (← fileBytes files p))
@@ -117,9 +124,15 @@ def independentReview (identity : ArchivedValidator) (sealedDoc response : Value
    (!passed,"independent validation failed")]
  return (record,issues.map Value.text)
 
+set_option genInjectivity false in
 inductive ReviewStep (σ : Type) where
   | halt (record : Value)
   | proceed (beginExperiment : σ → Except String (σ → Except String Value))
+
+theorem ReviewStep.halt.inj {σ : Type} {a b} (h : @ReviewStep.halt σ a = @ReviewStep.halt σ b) : a = b := by cases h; rfl
+theorem ReviewStep.halt.inj_iff {σ : Type} {a b} : @ReviewStep.halt σ a = @ReviewStep.halt σ b ↔ a = b := ⟨ReviewStep.halt.inj,congrArg _⟩
+theorem ReviewStep.proceed.inj {σ : Type} {a b} (h : @ReviewStep.proceed σ a = @ReviewStep.proceed σ b) : a = b := by cases h; rfl
+theorem ReviewStep.proceed.inj_iff {σ : Type} {a b} : @ReviewStep.proceed σ a = @ReviewStep.proceed σ b ↔ a = b := ⟨ReviewStep.proceed.inj,congrArg _⟩
 
 -- Preserve the raw native reply even when the command status prevents admission.
 -- Delay empirical preparation until the independent response has passed.

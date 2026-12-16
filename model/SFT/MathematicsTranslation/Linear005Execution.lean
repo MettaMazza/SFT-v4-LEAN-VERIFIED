@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1749
 import SFT.MathematicsTranslation.LinearExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Linear005Execution
 open Linear.Entry005
 
@@ -60,11 +61,11 @@ theorem determinantBranches (p q r s : Nat) :
     ("opposed",q*r-p*s)),p*s,q*r) = _)
   constructor
   · intro h; rw [if_pos h]
-  · intro h; rw [if_neg (show ¬ p*s ≥ q*r by omega)]
+  · intro h; rw [if_neg (Nat.not_le_of_gt h)]
 
 theorem balancedOrientation (p q r s : Nat) (h : p*s = q*r) :
     orientedDet [[p,q],[r,s]] = (("held",0),p*s,q*r) := by
-  rw [(determinantBranches p q r s).1 (by omega), h, Nat.sub_self]
+  rw [(determinantBranches p q r s).1 (Nat.le_of_eq h.symm), h, Nat.sub_self]
 end SFT.MathematicsTranslation.Linear
 
 namespace SFT.MathematicsTranslation.Linear

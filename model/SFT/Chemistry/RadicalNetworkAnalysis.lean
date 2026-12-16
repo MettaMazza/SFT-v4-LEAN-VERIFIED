@@ -6,11 +6,20 @@ open JointCorrelationTargets (field text)
 open ConformerPrediction (get equal)
 open ConformerAnalysis (array)
 abbrev J := Canonical.Value
+set_option genInjectivity false in
 /-- Complete table-wrap sequence; text fields contain ElementTree itertext content. -/
 structure Table where
  caption : String
  headers : List String
  rows : List (List String)
+theorem Table.mk.inj {a0 b0 : String} {a1 b1 : List String} {a2 b2 : List (List String)} (h : Table.mk a0 a1 a2 = Table.mk b0 b1 b2) : a0 = b0 ∧ a1 = b1 ∧ a2 = b2 := by cases h; exact ⟨rfl,rfl,rfl⟩
+theorem Table.mk.inj_iff {a0 b0 : String} {a1 b1 : List String} {a2 b2 : List (List String)} : Table.mk a0 a1 a2 = Table.mk b0 b1 b2 ↔ a0 = b0 ∧ a1 = b1 ∧ a2 = b2 := by
+  refine ⟨Table.mk.inj,?_⟩
+  rintro ⟨h0,h1,h2⟩
+  cases h0
+  cases h1
+  cases h2
+  rfl
 set_option genInjectivity false in
 structure Input where
  source : RadicalNetworkSource.Input

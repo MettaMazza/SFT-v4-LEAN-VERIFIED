@@ -1,5 +1,10 @@
 import SFT.MathematicsTranslation.FormalComputationObservations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.ReversibleObservations
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open FormalComputation
 abbrev Rows := List (String × String)
 def invert (rs : Rows) (emptyAllowed := false) :=
@@ -24,7 +29,7 @@ def flip (s : String) := if s=="held" then "returned" else "held"
 def tapeStep (cfg : Config) : Option (Config × Record) := do
   let (s,w,h):=cfg
   if h+1≥w.length then none else
-    let old ← w[h]?
+    let old ← (w.drop h).head?
     return ((flip s,w.take h++[flip old]++w.drop (h+1),h+1),(s,old,h))
 def restoreTape (cfg : Config) (record : Record) : Config :=
   let (_,w,_):=cfg; let (s,l,h):=record; (s,w.take h++[l]++w.drop (h+1),h)

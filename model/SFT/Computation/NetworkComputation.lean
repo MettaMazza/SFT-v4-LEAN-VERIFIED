@@ -116,6 +116,7 @@ inductive Trace (n : Network) : List Node → List Action → List (List Node) �
       ActionAdmitted n a → Change a before middle → Trace n middle actions states after →
       Trace n before (a::actions) (before::states) after
 
+set_option genInjectivity false in
 structure Execution (n : Network) where
   initial : List Node
   actions : List Action
@@ -126,6 +127,24 @@ structure Execution (n : Network) where
   trace : Trace n initial actions states result
   deliveries : ∀ d, d ∈ messages → DeliveryAdmitted n d
   initialSupport : ∀ node, node ∈ initial → ∃ m, m ∈ n.machines ∧ m.process = node.process
+
+theorem Execution.mk.inj {n : Network} {initial : List Node} {actions : List Action} {states : List (List Node)} {result : List Node} {messages : List SFT.Computation.Communication.Delivery} {schedule : actions ∈ Network.schedules n} {trace : Trace n initial actions states result} {deliveries : ∀ (d : SFT.Computation.Communication.Delivery), d ∈ messages → DeliveryAdmitted n d} {initialSupport : ∀ (node : Node), node ∈ initial → ∃ m, m ∈ Network.machines n ∧ LocalMachine.process m = Node.process node} {initial_1 : List Node} {actions_1 : List Action} {states_1 : List (List Node)} {result_1 : List Node} {messages_1 : List SFT.Computation.Communication.Delivery} {schedule_1 : actions_1 ∈ Network.schedules n} {trace_1 : Trace n initial_1 actions_1 states_1 result_1} {deliveries_1 : ∀ (d : SFT.Computation.Communication.Delivery), d ∈ messages_1 → DeliveryAdmitted n d} {initialSupport_1 : ∀ (node : Node), node ∈ initial_1 → ∃ m, m ∈ Network.machines n ∧ LocalMachine.process m = Node.process node} (h : Execution.mk initial actions states result messages schedule trace deliveries initialSupport = Execution.mk initial_1 actions_1 states_1 result_1 messages_1 schedule_1 trace_1 deliveries_1 initialSupport_1) :
+    initial = initial_1 ∧ actions = actions_1 ∧ states = states_1 ∧ result = result_1 ∧ messages = messages_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Execution.mk.inj_iff {n : Network} {initial : List Node} {actions : List Action} {states : List (List Node)} {result : List Node} {messages : List SFT.Computation.Communication.Delivery} {schedule : actions ∈ Network.schedules n} {trace : Trace n initial actions states result} {deliveries : ∀ (d : SFT.Computation.Communication.Delivery), d ∈ messages → DeliveryAdmitted n d} {initialSupport : ∀ (node : Node), node ∈ initial → ∃ m, m ∈ Network.machines n ∧ LocalMachine.process m = Node.process node} {initial_1 : List Node} {actions_1 : List Action} {states_1 : List (List Node)} {result_1 : List Node} {messages_1 : List SFT.Computation.Communication.Delivery} {schedule_1 : actions_1 ∈ Network.schedules n} {trace_1 : Trace n initial_1 actions_1 states_1 result_1} {deliveries_1 : ∀ (d : SFT.Computation.Communication.Delivery), d ∈ messages_1 → DeliveryAdmitted n d} {initialSupport_1 : ∀ (node : Node), node ∈ initial_1 → ∃ m, m ∈ Network.machines n ∧ LocalMachine.process m = Node.process node} :
+    Execution.mk initial actions states result messages schedule trace deliveries initialSupport = Execution.mk initial_1 actions_1 states_1 result_1 messages_1 schedule_1 trace_1 deliveries_1 initialSupport_1 ↔ initial = initial_1 ∧ actions = actions_1 ∧ states = states_1 ∧ result = result_1 ∧ messages = messages_1 := by
+  constructor
+  · exact Execution.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 theorem localSource (n : Network) (a : Action) (h : ActionAdmitted n a) :
     ∃ m, m ∈ n.machines ∧ m.process = a.process ∧ (a.before,a.label,a.after) ∈ m.system.transitions := by

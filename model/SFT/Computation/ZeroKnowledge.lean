@@ -127,12 +127,27 @@ theorem exactCorrectness (m : Model) : correct m = true ↔
   · intro h r held; exact (hasIff _ _).mp (allTrueAtMember _ _ h r held)
   · intro h; exact (allTrueIffMembers _ _).mpr (fun r held => (hasIff _ _).mpr (h r held))
 
+set_option genInjectivity false in
 structure SimulationTrace (m : Model) where
   row : SimRow
   held : row ∈ m.simulated
   statementHeld : row.statement ∈ m.statements
   execution : StateTransition.run m.simulator row.initial row.actions = .ok row.trace
   terminal : row.trace.getLast? = some row.transcript
+
+theorem SimulationTrace.mk.inj {m : Model} {row : SimRow} {held : row ∈ Model.simulated m} {statementHeld : SimRow.statement row ∈ Model.statements m} {execution : SFT.Computation.StateTransition.run (Model.simulator m) (SimRow.initial row) (SimRow.actions row) = Except.ok (SimRow.trace row)} {terminal : List.getLast? (SimRow.trace row) = Option.some (SimRow.transcript row)} {row_1 : SimRow} {held_1 : row_1 ∈ Model.simulated m} {statementHeld_1 : SimRow.statement row_1 ∈ Model.statements m} {execution_1 : SFT.Computation.StateTransition.run (Model.simulator m) (SimRow.initial row_1) (SimRow.actions row_1) = Except.ok (SimRow.trace row_1)} {terminal_1 : List.getLast? (SimRow.trace row_1) = Option.some (SimRow.transcript row_1)} (h : SimulationTrace.mk row held statementHeld execution terminal = SimulationTrace.mk row_1 held_1 statementHeld_1 execution_1 terminal_1) :
+    row = row_1 := by
+  cases h
+  exact rfl
+
+theorem SimulationTrace.mk.inj_iff {m : Model} {row : SimRow} {held : row ∈ Model.simulated m} {statementHeld : SimRow.statement row ∈ Model.statements m} {execution : SFT.Computation.StateTransition.run (Model.simulator m) (SimRow.initial row) (SimRow.actions row) = Except.ok (SimRow.trace row)} {terminal : List.getLast? (SimRow.trace row) = Option.some (SimRow.transcript row)} {row_1 : SimRow} {held_1 : row_1 ∈ Model.simulated m} {statementHeld_1 : SimRow.statement row_1 ∈ Model.statements m} {execution_1 : SFT.Computation.StateTransition.run (Model.simulator m) (SimRow.initial row_1) (SimRow.actions row_1) = Except.ok (SimRow.trace row_1)} {terminal_1 : List.getLast? (SimRow.trace row_1) = Option.some (SimRow.transcript row_1)} :
+    SimulationTrace.mk row held statementHeld execution terminal = SimulationTrace.mk row_1 held_1 statementHeld_1 execution_1 terminal_1 ↔ row = row_1 := by
+  constructor
+  · exact SimulationTrace.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 theorem simulatorExecution (m : Model) (s : SimulationTrace m) :
     StateTransition.Execution m.simulator s.row.initial s.row.actions s.row.trace :=

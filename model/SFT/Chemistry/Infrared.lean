@@ -26,6 +26,7 @@ theorem Molecule.mk.inj_iff {x0 x1 x2 y0 y1 y2} : Molecule.mk x0 x1 x2 = Molecul
     rfl
 
 
+set_option genInjectivity false in
 structure State (molecule : Molecule) where
  identity : HeldLabel
  internalRecurrence : SFT.Physics.MechanicalDuration.Recurrence Value
@@ -33,12 +34,49 @@ structure State (molecule : Molecule) where
  interaction : List String
  sourceRecord : Value
 
+theorem State.mk.inj {molecule : Molecule} {identity : HeldLabel} {internalRecurrence : SFT.Physics.MechanicalDuration.Recurrence Value} {displacementRecord : Value} {interaction : List String} {sourceRecord : Value} {identity_1 : HeldLabel} {internalRecurrence_1 : SFT.Physics.MechanicalDuration.Recurrence Value} {displacementRecord_1 : Value} {interaction_1 : List String} {sourceRecord_1 : Value} (h : @State.mk molecule identity internalRecurrence displacementRecord interaction sourceRecord = @State.mk molecule identity_1 internalRecurrence_1 displacementRecord_1 interaction_1 sourceRecord_1) :
+    identity = identity_1 ∧ internalRecurrence = internalRecurrence_1 ∧ displacementRecord = displacementRecord_1 ∧ interaction = interaction_1 ∧ sourceRecord = sourceRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem State.mk.inj_iff {molecule : Molecule} {identity : HeldLabel} {internalRecurrence : SFT.Physics.MechanicalDuration.Recurrence Value} {displacementRecord : Value} {interaction : List String} {sourceRecord : Value} {identity_1 : HeldLabel} {internalRecurrence_1 : SFT.Physics.MechanicalDuration.Recurrence Value} {displacementRecord_1 : Value} {interaction_1 : List String} {sourceRecord_1 : Value} :
+    @State.mk molecule identity internalRecurrence displacementRecord interaction sourceRecord = @State.mk molecule identity_1 internalRecurrence_1 displacementRecord_1 interaction_1 sourceRecord_1 ↔ identity = identity_1 ∧ internalRecurrence = internalRecurrence_1 ∧ displacementRecord = displacementRecord_1 ∧ interaction = interaction_1 ∧ sourceRecord = sourceRecord_1 := by
+  constructor
+  · exact State.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
+
+set_option genInjectivity false in
 structure Transition (molecule : Molecule) where
  before : State molecule
  after : State molecule
  incident : SFT.Physics.MechanicalDuration.Recurrence Value
  response : SFT.Physics.CapabilityValues.PositiveCount
  sourceRecord : Value
+
+theorem Transition.mk.inj {molecule : Molecule} {before after : State molecule} {incident : SFT.Physics.MechanicalDuration.Recurrence Value} {response : SFT.Physics.CapabilityValues.PositiveCount} {sourceRecord : Value} {before_1 after_1 : State molecule} {incident_1 : SFT.Physics.MechanicalDuration.Recurrence Value} {response_1 : SFT.Physics.CapabilityValues.PositiveCount} {sourceRecord_1 : Value} (h : Transition.mk before after incident response sourceRecord = Transition.mk before_1 after_1 incident_1 response_1 sourceRecord_1) :
+    before = before_1 ∧ after = after_1 ∧ incident = incident_1 ∧ response = response_1 ∧ sourceRecord = sourceRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Transition.mk.inj_iff {molecule : Molecule} {before after : State molecule} {incident : SFT.Physics.MechanicalDuration.Recurrence Value} {response : SFT.Physics.CapabilityValues.PositiveCount} {sourceRecord : Value} {before_1 after_1 : State molecule} {incident_1 : SFT.Physics.MechanicalDuration.Recurrence Value} {response_1 : SFT.Physics.CapabilityValues.PositiveCount} {sourceRecord_1 : Value} :
+    Transition.mk before after incident response sourceRecord = Transition.mk before_1 after_1 incident_1 response_1 sourceRecord_1 ↔ before = before_1 ∧ after = after_1 ∧ incident = incident_1 ∧ response = response_1 ∧ sourceRecord = sourceRecord_1 := by
+  constructor
+  · exact Transition.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 def coupled {m : Molecule} (row : Transition m) : Bool :=
  decide (row.before.interaction ≠ row.after.interaction)
@@ -89,12 +127,30 @@ theorem separatedDecisions {m : Molecule} (rows : List (Transition m)) (row : Tr
  intro both
  exact ((visibleExactly rows row).mp both.1).2 ((noncoupledExactly rows row).mp both.2).2
 
+set_option genInjectivity false in
 structure Spectrum (molecule : Molecule) where
  states : List (State molecule)
  transitions : List (Transition molecule)
  endpoints : ∀ row∈transitions, row.before∈states ∧ row.after∈states
  method : HeldLabel
  conditions : Value
+
+theorem Spectrum.mk.inj {molecule : Molecule} {states : List (State molecule)} {transitions : List (Transition molecule)} {endpoints : ∀ (row : Transition molecule), row ∈ transitions → Transition.before row ∈ states ∧ Transition.after row ∈ states} {method : HeldLabel} {conditions : Value} {states_1 : List (State molecule)} {transitions_1 : List (Transition molecule)} {endpoints_1 : ∀ (row : Transition molecule), row ∈ transitions_1 → Transition.before row ∈ states_1 ∧ Transition.after row ∈ states_1} {method_1 : HeldLabel} {conditions_1 : Value} (h : Spectrum.mk states transitions endpoints method conditions = Spectrum.mk states_1 transitions_1 endpoints_1 method_1 conditions_1) :
+    states = states_1 ∧ transitions = transitions_1 ∧ method = method_1 ∧ conditions = conditions_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Spectrum.mk.inj_iff {molecule : Molecule} {states : List (State molecule)} {transitions : List (Transition molecule)} {endpoints : ∀ (row : Transition molecule), row ∈ transitions → Transition.before row ∈ states ∧ Transition.after row ∈ states} {method : HeldLabel} {conditions : Value} {states_1 : List (State molecule)} {transitions_1 : List (Transition molecule)} {endpoints_1 : ∀ (row : Transition molecule), row ∈ transitions_1 → Transition.before row ∈ states_1 ∧ Transition.after row ∈ states_1} {method_1 : HeldLabel} {conditions_1 : Value} :
+    Spectrum.mk states transitions endpoints method conditions = Spectrum.mk states_1 transitions_1 endpoints_1 method_1 conditions_1 ↔ states = states_1 ∧ transitions = transitions_1 ∧ method = method_1 ∧ conditions = conditions_1 := by
+  constructor
+  · exact Spectrum.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 -- Every declared pair is retained, including the pairs without a changed interaction.
 def decisionTrace {m : Molecule} (spectrum : Spectrum m) :=

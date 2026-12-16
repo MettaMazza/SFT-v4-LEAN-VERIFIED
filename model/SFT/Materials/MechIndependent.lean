@@ -1,6 +1,13 @@
+import SFT.Host.RationalArithmetic
 import SFT.Materials.MechLedgerSource
 import Std
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.MechIndependent
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def relation : String → Except String String
@@ -26,7 +33,7 @@ def reconstruct (cid : String) : Bool :=
   (([1,2,3].zip [2,3]).map (fun x => x.2-x.1)) == [1,1],5-3+1 == 3,5-1 == 4,2+3+5 == 10,
   (2:Rat)/8 == 1/4,["bare","film","film","broken"].count "film" == 2,(6:Rat)/3 == 2]
  let ids := ["SFT-MAT-MECH-TENSOR-STRESS-STRAIN-001", "SFT-MAT-MECH-TRANSVERSE-STRAIN-002", "SFT-MAT-MECH-VISCOELASTIC-MEMORY-003", "SFT-MAT-MECH-VISCOPLASTIC-FLOW-004", "SFT-MAT-MECH-YIELD-PATH-005", "SFT-MAT-MECH-WORK-HARDENING-006", "SFT-MAT-MECH-FRACTURE-ENERGY-007", "SFT-MAT-MECH-CRACK-GROWTH-008", "SFT-MAT-MECH-FATIGUE-009", "SFT-MAT-MECH-CREEP-RUPTURE-010", "SFT-MAT-MECH-IMPACT-011", "SFT-MAT-MECH-FRICTION-CONTACT-012", "SFT-MAT-MECH-LUBRICATION-TRIBOFILM-013", "SFT-MAT-MECH-RHEOLOGY-014"]
- tests[ids.idxOf cid]?.getD false
+ (tests.drop (ids.idxOf cid)).head?.getD false
 
 def surface (cid : String) : Except String (List String × String) := do
  let axes := [("answer-only","complete-positive-mechanical-carrier"),

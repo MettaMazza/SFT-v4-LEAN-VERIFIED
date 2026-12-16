@@ -30,9 +30,25 @@ theorem Boundary.mk.inj_iff {x0 x1 x2 x3 x4 y0 y1 y2 y3 y4} : Boundary.mk x0 x1 
     rfl
 
 
+set_option genInjectivity false in
 structure Record (Alternative : Type) where
  boundary : Boundary
  decisions : List (Decision Alternative)
+
+theorem Record.mk.inj {Alternative : Type} {boundary : Boundary} {decisions : List (SFT.Physics.MeasurementUncertainty.Decision Alternative)} {boundary_1 : Boundary} {decisions_1 : List (SFT.Physics.MeasurementUncertainty.Decision Alternative)} (h : Record.mk boundary decisions = Record.mk boundary_1 decisions_1) :
+    boundary = boundary_1 ∧ decisions = decisions_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Record.mk.inj_iff {Alternative : Type} {boundary : Boundary} {decisions : List (SFT.Physics.MeasurementUncertainty.Decision Alternative)} {boundary_1 : Boundary} {decisions_1 : List (SFT.Physics.MeasurementUncertainty.Decision Alternative)} :
+    Record.mk boundary decisions = Record.mk boundary_1 decisions_1 ↔ boundary = boundary_1 ∧ decisions = decisions_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {A : Type}
 def alternatives (r : Record A) : List (Decision A) := retained r.decisions

@@ -58,7 +58,7 @@ def main : IO Unit := do
  let inputs : List SurfaceInput ← IO.ofExcept (do
   (← items views "surfaces").mapM fun row => do
    let pages ← (← items row "pages").mapM fun page =>
-    if page == SFT.Host.EntryIO.Json.null then pure none else do return some (← page.getStr?)
+    if let .null := page then pure none else do return some (← page.getStr?)
    return ⟨← text row "path",pages,[]⟩)
  let before ← IO.ofExcept (field input "before" >>= protectedSnapshot)
  let after ← IO.ofExcept (field input "after" >>= protectedSnapshot)

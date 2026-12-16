@@ -15,13 +15,13 @@ def convert : Nat → SFT.Host.EntryIO.Json → Except String Value
    | .num _ => do pure (.integer (← j.getInt?))
    | .str s => .ok (.text s)
    | .arr xs => do pure (.array (← xs.mapM (convert n)))
-   | .obj fs => do pure (.object (← fs.toList.mapM (fun (k,v) => do pure (k,← convert n v))))
+   | .obj fs => do pure (.object (← fs.mapM (fun (k,v) => do pure (k,← convert n v))))
 
 def main (args : List String) : IO Unit := do
- let root := args[0]!
- let derivationSeal := args[1]!
- let host := args[2]!
- let implementation := args[3]!
+ let root := (args.drop 0).head!
+ let derivationSeal := (args.drop 1).head!
+ let host := (args.drop 2).head!
+ let implementation := (args.drop 3).head!
  let before : HostilePackage.Snapshot := ⟨"registered-protected-root",[],"unchanged"⟩
  let files ← (FizeauRecords.sourceHashes.map Prod.fst).mapM fun name => do
   pure (name,← IO.FS.readBinFile (System.FilePath.mk (root ++ "/" ++ name)))

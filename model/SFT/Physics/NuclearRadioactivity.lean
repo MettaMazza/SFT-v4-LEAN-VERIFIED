@@ -3,11 +3,27 @@ namespace SFT.Physics.NuclearRadioactivity
 open SFT.Foundation.ExactOperations SFT.Mathematics.ExactRatioRelations
 open SFT.QuantumComputation.ReversibleModel
 
+set_option genInjectivity false in
 structure Support (p : QuantumPhysicalState.Prepared) where
   paths : List (QuantumPhysicalEvolution.Evolution p)
   nonempty : 0 < paths.length
   observed : State → String
   noStableReturn : ∀ path ∈ paths, observed path.terminal ≠ observed p.state
+
+theorem Support.mk.inj {p : SFT.Physics.QuantumPhysicalState.Prepared} {paths : List (SFT.Physics.QuantumPhysicalEvolution.Evolution p)} {nonempty : 0 < List.length paths} {observed : SFT.QuantumComputation.ReversibleModel.State → String} {noStableReturn : ∀ (path : SFT.Physics.QuantumPhysicalEvolution.Evolution p), path ∈ paths → observed (SFT.Physics.QuantumPhysicalEvolution.Evolution.terminal path) ≠ observed (SFT.Physics.QuantumPhysicalState.Prepared.state p)} {paths_1 : List (SFT.Physics.QuantumPhysicalEvolution.Evolution p)} {nonempty_1 : 0 < List.length paths_1} {observed_1 : SFT.QuantumComputation.ReversibleModel.State → String} {noStableReturn_1 : ∀ (path : SFT.Physics.QuantumPhysicalEvolution.Evolution p), path ∈ paths_1 → observed_1 (SFT.Physics.QuantumPhysicalEvolution.Evolution.terminal path) ≠ observed_1 (SFT.Physics.QuantumPhysicalState.Prepared.state p)} (h : Support.mk paths nonempty observed noStableReturn = Support.mk paths_1 nonempty_1 observed_1 noStableReturn_1) :
+    paths = paths_1 ∧ observed = observed_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Support.mk.inj_iff {p : SFT.Physics.QuantumPhysicalState.Prepared} {paths : List (SFT.Physics.QuantumPhysicalEvolution.Evolution p)} {nonempty : 0 < List.length paths} {observed : SFT.QuantumComputation.ReversibleModel.State → String} {noStableReturn : ∀ (path : SFT.Physics.QuantumPhysicalEvolution.Evolution p), path ∈ paths → observed (SFT.Physics.QuantumPhysicalEvolution.Evolution.terminal path) ≠ observed (SFT.Physics.QuantumPhysicalState.Prepared.state p)} {paths_1 : List (SFT.Physics.QuantumPhysicalEvolution.Evolution p)} {nonempty_1 : 0 < List.length paths_1} {observed_1 : SFT.QuantumComputation.ReversibleModel.State → String} {noStableReturn_1 : ∀ (path : SFT.Physics.QuantumPhysicalEvolution.Evolution p), path ∈ paths_1 → observed_1 (SFT.Physics.QuantumPhysicalEvolution.Evolution.terminal path) ≠ observed_1 (SFT.Physics.QuantumPhysicalState.Prepared.state p)} :
+    Support.mk paths nonempty observed noStableReturn = Support.mk paths_1 nonempty_1 observed_1 noStableReturn_1 ↔ paths = paths_1 ∧ observed = observed_1 := by
+  constructor
+  · exact Support.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 def selected {p : QuantumPhysicalState.Prepared} (s : Support p) (event : String) :=
   s.paths.filter (fun path => s.observed path.terminal == event)

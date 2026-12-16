@@ -4,16 +4,49 @@ namespace SFT.Chemistry.PolymerChain
 open SFT.Foundation.Count.TraceDerivation SFT.Mathematics.GraphOperations
 open SFT.Mathematics.DiscreteObjects
 
+set_option genInjectivity false in
 structure Occurrence (unit : Functional.Group) where
  identity : String
  embedding : Functional.Embedding unit
 
+theorem Occurrence.mk.inj {unit : SFT.Chemistry.Functional.Group} {identity : String} {embedding : SFT.Chemistry.Functional.Embedding unit} {identity_1 : String} {embedding_1 : SFT.Chemistry.Functional.Embedding unit} (h : Occurrence.mk identity embedding = Occurrence.mk identity_1 embedding_1) :
+    identity = identity_1 ∧ embedding = embedding_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Occurrence.mk.inj_iff {unit : SFT.Chemistry.Functional.Group} {identity : String} {embedding : SFT.Chemistry.Functional.Embedding unit} {identity_1 : String} {embedding_1 : SFT.Chemistry.Functional.Embedding unit} :
+    Occurrence.mk identity embedding = Occurrence.mk identity_1 embedding_1 ↔ identity = identity_1 ∧ embedding = embedding_1 := by
+  constructor
+  · exact Occurrence.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+
+set_option genInjectivity false in
 structure Connection (unit : Functional.Group) (Word Cell : Type) where
  left : Occurrence unit
  right : Occurrence unit
  covalent : CovalentSharing.BoundChannels Word Cell
  leftAtomHeld : covalent.bond.support.raw.left∈Functional.imageSupport left.embedding
  rightAtomHeld : covalent.bond.support.raw.right∈Functional.imageSupport right.embedding
+
+theorem Connection.mk.inj {unit : SFT.Chemistry.Functional.Group} {Word Cell : Type} {left right : Occurrence unit} {covalent : SFT.Chemistry.CovalentSharing.BoundChannels Word Cell} {leftAtomHeld : SFT.Chemistry.BondClosure.Raw.left (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support (SFT.Chemistry.CovalentSharing.BoundChannels.bond covalent))) ∈ SFT.Chemistry.Functional.imageSupport (Occurrence.embedding left)} {rightAtomHeld : SFT.Chemistry.BondClosure.Raw.right (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support (SFT.Chemistry.CovalentSharing.BoundChannels.bond covalent))) ∈ SFT.Chemistry.Functional.imageSupport (Occurrence.embedding right)} {left_1 right_1 : Occurrence unit} {covalent_1 : SFT.Chemistry.CovalentSharing.BoundChannels Word Cell} {leftAtomHeld_1 : SFT.Chemistry.BondClosure.Raw.left (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support (SFT.Chemistry.CovalentSharing.BoundChannels.bond covalent_1))) ∈ SFT.Chemistry.Functional.imageSupport (Occurrence.embedding left_1)} {rightAtomHeld_1 : SFT.Chemistry.BondClosure.Raw.right (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support (SFT.Chemistry.CovalentSharing.BoundChannels.bond covalent_1))) ∈ SFT.Chemistry.Functional.imageSupport (Occurrence.embedding right_1)} (h : Connection.mk left right covalent leftAtomHeld rightAtomHeld = Connection.mk left_1 right_1 covalent_1 leftAtomHeld_1 rightAtomHeld_1) :
+    left = left_1 ∧ right = right_1 ∧ covalent = covalent_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Connection.mk.inj_iff {unit : SFT.Chemistry.Functional.Group} {Word Cell : Type} {left right : Occurrence unit} {covalent : SFT.Chemistry.CovalentSharing.BoundChannels Word Cell} {leftAtomHeld : SFT.Chemistry.BondClosure.Raw.left (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support (SFT.Chemistry.CovalentSharing.BoundChannels.bond covalent))) ∈ SFT.Chemistry.Functional.imageSupport (Occurrence.embedding left)} {rightAtomHeld : SFT.Chemistry.BondClosure.Raw.right (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support (SFT.Chemistry.CovalentSharing.BoundChannels.bond covalent))) ∈ SFT.Chemistry.Functional.imageSupport (Occurrence.embedding right)} {left_1 right_1 : Occurrence unit} {covalent_1 : SFT.Chemistry.CovalentSharing.BoundChannels Word Cell} {leftAtomHeld_1 : SFT.Chemistry.BondClosure.Raw.left (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support (SFT.Chemistry.CovalentSharing.BoundChannels.bond covalent_1))) ∈ SFT.Chemistry.Functional.imageSupport (Occurrence.embedding left_1)} {rightAtomHeld_1 : SFT.Chemistry.BondClosure.Raw.right (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support (SFT.Chemistry.CovalentSharing.BoundChannels.bond covalent_1))) ∈ SFT.Chemistry.Functional.imageSupport (Occurrence.embedding right_1)} :
+    Connection.mk left right covalent leftAtomHeld rightAtomHeld = Connection.mk left_1 right_1 covalent_1 leftAtomHeld_1 rightAtomHeld_1 ↔ left = left_1 ∧ right = right_1 ∧ covalent = covalent_1 := by
+  constructor
+  · exact Connection.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def connectionEdge {unit : Functional.Group} {Word Cell : Type} (c : Connection unit Word Cell) : Edge :=
  (c.left.identity,c.right.identity)
@@ -23,6 +56,7 @@ def copyTrace {unit : Functional.Group} (first : Occurrence unit) (middle : List
 
 def names {unit : Functional.Group} (copies : List (Occurrence unit)) := copies.map Occurrence.identity
 
+set_option genInjectivity false in
 structure Incidence (unit : Functional.Group) (Word Cell : Type) where
  first : Occurrence unit
  middle : List (Occurrence unit)
@@ -31,6 +65,23 @@ structure Incidence (unit : Functional.Group) (Word Cell : Type) where
  connections : List (Connection unit Word Cell)
  completeOrder : connections.map connectionEdge=adjacentPairs (names (copyTrace first middle last))
  allCopies : ∀ c∈connections, c.left∈copyTrace first middle last ∧ c.right∈copyTrace first middle last
+
+theorem Incidence.mk.inj {unit : SFT.Chemistry.Functional.Group} {Word Cell : Type} {first : Occurrence unit} {middle : List (Occurrence unit)} {last : Occurrence unit} {unique : SFT.Mathematics.DiscreteObjects.distinct (names (copyTrace first middle last)) = Bool.true} {connections : List (Connection unit Word Cell)} {completeOrder : List.map connectionEdge connections = SFT.Mathematics.GraphOperations.adjacentPairs (names (copyTrace first middle last))} {allCopies : ∀ (c : Connection unit Word Cell), c ∈ connections → Connection.left c ∈ copyTrace first middle last ∧ Connection.right c ∈ copyTrace first middle last} {first_1 : Occurrence unit} {middle_1 : List (Occurrence unit)} {last_1 : Occurrence unit} {unique_1 : SFT.Mathematics.DiscreteObjects.distinct (names (copyTrace first_1 middle_1 last_1)) = Bool.true} {connections_1 : List (Connection unit Word Cell)} {completeOrder_1 : List.map connectionEdge connections_1 = SFT.Mathematics.GraphOperations.adjacentPairs (names (copyTrace first_1 middle_1 last_1))} {allCopies_1 : ∀ (c : Connection unit Word Cell), c ∈ connections_1 → Connection.left c ∈ copyTrace first_1 middle_1 last_1 ∧ Connection.right c ∈ copyTrace first_1 middle_1 last_1} (h : Incidence.mk first middle last unique connections completeOrder allCopies = Incidence.mk first_1 middle_1 last_1 unique_1 connections_1 completeOrder_1 allCopies_1) :
+    first = first_1 ∧ middle = middle_1 ∧ last = last_1 ∧ connections = connections_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Incidence.mk.inj_iff {unit : SFT.Chemistry.Functional.Group} {Word Cell : Type} {first : Occurrence unit} {middle : List (Occurrence unit)} {last : Occurrence unit} {unique : SFT.Mathematics.DiscreteObjects.distinct (names (copyTrace first middle last)) = Bool.true} {connections : List (Connection unit Word Cell)} {completeOrder : List.map connectionEdge connections = SFT.Mathematics.GraphOperations.adjacentPairs (names (copyTrace first middle last))} {allCopies : ∀ (c : Connection unit Word Cell), c ∈ connections → Connection.left c ∈ copyTrace first middle last ∧ Connection.right c ∈ copyTrace first middle last} {first_1 : Occurrence unit} {middle_1 : List (Occurrence unit)} {last_1 : Occurrence unit} {unique_1 : SFT.Mathematics.DiscreteObjects.distinct (names (copyTrace first_1 middle_1 last_1)) = Bool.true} {connections_1 : List (Connection unit Word Cell)} {completeOrder_1 : List.map connectionEdge connections_1 = SFT.Mathematics.GraphOperations.adjacentPairs (names (copyTrace first_1 middle_1 last_1))} {allCopies_1 : ∀ (c : Connection unit Word Cell), c ∈ connections_1 → Connection.left c ∈ copyTrace first_1 middle_1 last_1 ∧ Connection.right c ∈ copyTrace first_1 middle_1 last_1} :
+    Incidence.mk first middle last unique connections completeOrder allCopies = Incidence.mk first_1 middle_1 last_1 unique_1 connections_1 completeOrder_1 allCopies_1 ↔ first = first_1 ∧ middle = middle_1 ∧ last = last_1 ∧ connections = connections_1 := by
+  constructor
+  · exact Incidence.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def copies {unit : Functional.Group} {Word Cell : Type} (c : Incidence unit Word Cell) := copyTrace c.first c.middle c.last
 
@@ -625,11 +676,27 @@ theorem positiveConnections {unit : Functional.Group} {Word Cell : Type}
 
 -- Global connectedness is the source boundary. Unit connectedness is a
 -- sufficient construction theorem above, not an additional record guard.
+set_option genInjectivity false in
 structure Chain (unit : Functional.Group) (Word Cell : Type) where
  repeatIdentity : SFT.Physics.CapabilityValues.HeldLabel
  identityFamily : repeatIdentity.family="repeat-unit"
  incidence : Incidence unit Word Cell
  connected : MolecularCarrier.connected (atomicGraph incidence).nodes (atomicGraph incidence).edges=true
+
+theorem Chain.mk.inj {unit : SFT.Chemistry.Functional.Group} {Word Cell : Type} {repeatIdentity : SFT.Physics.CapabilityValues.HeldLabel} {identityFamily : SFT.Physics.CapabilityValues.HeldLabel.family repeatIdentity = "repeat-unit"} {incidence : Incidence unit Word Cell} {connected : SFT.Chemistry.MolecularCarrier.connected (SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (atomicGraph incidence)) (SFT.Mathematics.GraphOperations.GeneratedGraph.edges (atomicGraph incidence)) = Bool.true} {repeatIdentity_1 : SFT.Physics.CapabilityValues.HeldLabel} {identityFamily_1 : SFT.Physics.CapabilityValues.HeldLabel.family repeatIdentity_1 = "repeat-unit"} {incidence_1 : Incidence unit Word Cell} {connected_1 : SFT.Chemistry.MolecularCarrier.connected (SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (atomicGraph incidence_1)) (SFT.Mathematics.GraphOperations.GeneratedGraph.edges (atomicGraph incidence_1)) = Bool.true} (h : Chain.mk repeatIdentity identityFamily incidence connected = Chain.mk repeatIdentity_1 identityFamily_1 incidence_1 connected_1) :
+    repeatIdentity = repeatIdentity_1 ∧ incidence = incidence_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Chain.mk.inj_iff {unit : SFT.Chemistry.Functional.Group} {Word Cell : Type} {repeatIdentity : SFT.Physics.CapabilityValues.HeldLabel} {identityFamily : SFT.Physics.CapabilityValues.HeldLabel.family repeatIdentity = "repeat-unit"} {incidence : Incidence unit Word Cell} {connected : SFT.Chemistry.MolecularCarrier.connected (SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (atomicGraph incidence)) (SFT.Mathematics.GraphOperations.GeneratedGraph.edges (atomicGraph incidence)) = Bool.true} {repeatIdentity_1 : SFT.Physics.CapabilityValues.HeldLabel} {identityFamily_1 : SFT.Physics.CapabilityValues.HeldLabel.family repeatIdentity_1 = "repeat-unit"} {incidence_1 : Incidence unit Word Cell} {connected_1 : SFT.Chemistry.MolecularCarrier.connected (SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (atomicGraph incidence_1)) (SFT.Mathematics.GraphOperations.GeneratedGraph.edges (atomicGraph incidence_1)) = Bool.true} :
+    Chain.mk repeatIdentity identityFamily incidence connected = Chain.mk repeatIdentity_1 identityFamily_1 incidence_1 connected_1 ↔ repeatIdentity = repeatIdentity_1 ∧ incidence = incidence_1 := by
+  constructor
+  · exact Chain.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 def constructChain {unit : Functional.Group} {Word Cell : Type}
  (identity : SFT.Physics.CapabilityValues.HeldLabel) (family : identity.family="repeat-unit")

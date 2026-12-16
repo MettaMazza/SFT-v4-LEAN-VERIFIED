@@ -4,24 +4,29 @@ import SFT.Chemistry.CapabilityTraceChunks
 import SFT.Chemistry.CanonicalPackageChunks
 import SFT.Physics.TargetCustody
 import SFT.Computation.MathematicalModelling
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.CombExternal
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Chemistry SFT.Host SFT.Host.Canonical SFT.Physics ValidationVectorV2Source
 abbrev PredictionSeal := LeptonCustody.PredictionSeal
 abbrev Snapshot := HostilePackage.Snapshot
 
 open SFT.Chemistry.HandoffSource
 abbrev Spec := LawSpec
-def number (s : Spec) := (s.claimId.splitOn "-").getLast?.getD ""
+def number (s : Spec) := String.ofList (((SFT.Host.Text.chars s.claimId).reverse.takeWhile (· != '-')).reverse)
 def registryPath := "census/mathematics_comb_001_012_target_registry_v1.json"
 def vectorPath := "experiments/external_sources/mathematics/comb_001_012_observation_vector_v1.json"
 def registryHash := "sha256:59f628e3c351f4a53bd64c1d785525d53d5b5757f4a074987e85fab0fbe395d3"
 def vectorHash := "sha256:64cd60f4e0ae74f1832bb7682b5a7f7d44768830a5f7c3b309e01d658be4bcfb"
 def asciiUnit (c : Char) : String :=
  let n := c.toNat
- if n < 127 then String.singleton c
+ if n < 127 then String.ofList [c]
  else if n < 65536 then "\\u" ++ hex4 n
  else "\\u" ++ hex4 (55296 + (n-65536)/1024) ++ "\\u" ++ hex4 (56320 + (n-65536)%1024)
-def asciiJSON (v : Value) := String.join ((render v).toList.map asciiUnit)
+def asciiJSON (v : Value) := SFT.Host.Text.join ((SFT.Host.Text.chars (render v)).map asciiUnit)
 def experimentId (s : Spec) := "SFT-EXP-MATH-COMB-" ++ number s ++ "-V1"
 def targetId (s : Spec) := "MATH-COMB-" ++ number s ++ "-EXACT-OBSERVATION-V1"
 def expectedLabel (s : Spec) := "complete-comb-" ++ number s ++ "-observation-retained"

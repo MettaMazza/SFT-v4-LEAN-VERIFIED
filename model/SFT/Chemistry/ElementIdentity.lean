@@ -2,8 +2,23 @@ import SFT.Chemistry.AmountCount
 namespace SFT.Chemistry.ElementIdentity
 
 -- elements_periodicity_batch_1.py ELEMENT_BOUNDARY/DIMENSIONS/SPECS[0].
+set_option genInjectivity false in
 structure Proton where
  label : String
+
+theorem Proton.mk.inj {label label_1 : String} (h : Proton.mk label = Proton.mk label_1) :
+    label = label_1 := by
+  cases h
+  exact rfl
+
+theorem Proton.mk.inj_iff {label label_1 : String} :
+    Proton.mk label = Proton.mk label_1 ↔ label = label_1 := by
+  constructor
+  · exact Proton.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 set_option genInjectivity false in
 structure Nucleus where
@@ -28,11 +43,28 @@ def count (n : Nucleus) : Nat := (protons n).length
 
 def appendProton (n : Nucleus) (p : Proton) : Nucleus := ⟨n.first,n.rest ++ [p]⟩
 
+set_option genInjectivity false in
 structure Atom where
  nucleus : Nucleus
  massNumber : Nat
  positiveMass : 0 < massNumber
  electrons : List String
+
+theorem Atom.mk.inj {nucleus : Nucleus} {massNumber : Nat} {positiveMass : 0 < massNumber} {electrons : List String} {nucleus_1 : Nucleus} {massNumber_1 : Nat} {positiveMass_1 : 0 < massNumber_1} {electrons_1 : List String} (h : Atom.mk nucleus massNumber positiveMass electrons = Atom.mk nucleus_1 massNumber_1 positiveMass_1 electrons_1) :
+    nucleus = nucleus_1 ∧ massNumber = massNumber_1 ∧ electrons = electrons_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Atom.mk.inj_iff {nucleus : Nucleus} {massNumber : Nat} {positiveMass : 0 < massNumber} {electrons : List String} {nucleus_1 : Nucleus} {massNumber_1 : Nat} {positiveMass_1 : 0 < massNumber_1} {electrons_1 : List String} :
+    Atom.mk nucleus massNumber positiveMass electrons = Atom.mk nucleus_1 massNumber_1 positiveMass_1 electrons_1 ↔ nucleus = nucleus_1 ∧ massNumber = massNumber_1 ∧ electrons = electrons_1 := by
+  constructor
+  · exact Atom.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def identity (a : Atom) : Nat := count a.nucleus
 def sameElement (a b : Atom) : Prop := identity a = identity b
@@ -73,10 +105,27 @@ theorem massDoesNotMergeElements (a b : Atom) (_sameMass : a.massNumber = b.mass
  (different : identity a ≠ identity b) : ¬ sameElement a b := different
 
 -- A finite membership trace records construction; it does not restrict the class.
+set_option genInjectivity false in
 structure Trace (Substance : Type) where
  anchor : Atom
  members : List Atom
  substanceCorrespondence : Substance
+
+theorem Trace.mk.inj {Substance : Type} {anchor : Atom} {members : List Atom} {substanceCorrespondence : Substance} {anchor_1 : Atom} {members_1 : List Atom} {substanceCorrespondence_1 : Substance} (h : Trace.mk anchor members substanceCorrespondence = Trace.mk anchor_1 members_1 substanceCorrespondence_1) :
+    anchor = anchor_1 ∧ members = members_1 ∧ substanceCorrespondence = substanceCorrespondence_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Trace.mk.inj_iff {Substance : Type} {anchor : Atom} {members : List Atom} {substanceCorrespondence : Substance} {anchor_1 : Atom} {members_1 : List Atom} {substanceCorrespondence_1 : Substance} :
+    Trace.mk anchor members substanceCorrespondence = Trace.mk anchor_1 members_1 substanceCorrespondence_1 ↔ anchor = anchor_1 ∧ members = members_1 ∧ substanceCorrespondence = substanceCorrespondence_1 := by
+  constructor
+  · exact Trace.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 variable {S : Type}
 def admitted (t : Trace S) : Prop := t.members ≠ [] ∧ ∀ a, a ∈ t.members → classContains t.anchor a

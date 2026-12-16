@@ -2,11 +2,29 @@ import SFT.Physics.QuantumPhysicalNoSignalling
 namespace SFT.Physics.MatterMassEnergy
 open SFT.Foundation.ExactOperations SFT.Mathematics.ExactRatioRelations
 
+set_option genInjectivity false in
 structure Conversion (Support State Clock : Type) where
   inertial : QuantumPhysicalState.Prepared
   content : PositiveFraction
   limit : WaveSpeedRelation.SpatialRepeat Support State Clock
   sourceTrace : List SFT.Host.Canonical.Value
+
+theorem Conversion.mk.inj {Support State Clock : Type} {inertial : SFT.Physics.QuantumPhysicalState.Prepared} {content : SFT.Foundation.ExactOperations.PositiveFraction} {limit : SFT.Physics.WaveSpeedRelation.SpatialRepeat Support State Clock} {sourceTrace : List SFT.Host.Canonical.Value} {inertial_1 : SFT.Physics.QuantumPhysicalState.Prepared} {content_1 : SFT.Foundation.ExactOperations.PositiveFraction} {limit_1 : SFT.Physics.WaveSpeedRelation.SpatialRepeat Support State Clock} {sourceTrace_1 : List SFT.Host.Canonical.Value} (h : Conversion.mk inertial content limit sourceTrace = Conversion.mk inertial_1 content_1 limit_1 sourceTrace_1) :
+    inertial = inertial_1 ∧ content = content_1 ∧ limit = limit_1 ∧ sourceTrace = sourceTrace_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Conversion.mk.inj_iff {Support State Clock : Type} {inertial : SFT.Physics.QuantumPhysicalState.Prepared} {content : SFT.Foundation.ExactOperations.PositiveFraction} {limit : SFT.Physics.WaveSpeedRelation.SpatialRepeat Support State Clock} {sourceTrace : List SFT.Host.Canonical.Value} {inertial_1 : SFT.Physics.QuantumPhysicalState.Prepared} {content_1 : SFT.Foundation.ExactOperations.PositiveFraction} {limit_1 : SFT.Physics.WaveSpeedRelation.SpatialRepeat Support State Clock} {sourceTrace_1 : List SFT.Host.Canonical.Value} :
+    Conversion.mk inertial content limit sourceTrace = Conversion.mk inertial_1 content_1 limit_1 sourceTrace_1 ↔ inertial = inertial_1 ∧ content = content_1 ∧ limit = limit_1 ∧ sourceTrace = sourceTrace_1 := by
+  constructor
+  · exact Conversion.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def value {Support State Clock : Type} (c : Conversion Support State Clock) :=
   compose c.content (compose (WaveSpeedRelation.speed c.limit) (WaveSpeedRelation.speed c.limit))

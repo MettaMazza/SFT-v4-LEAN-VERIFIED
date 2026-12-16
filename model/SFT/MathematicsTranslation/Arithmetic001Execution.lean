@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1691
 import SFT.MathematicsTranslation.ArithmeticExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Arithmetic001Execution
 open Arithmetic.Entry001
 
@@ -51,6 +52,7 @@ end SFT.MathematicsTranslation.Arithmetic001Execution
 
 namespace SFT.MathematicsTranslation.SourceAssembly
 open SFT.Host.Canonical
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 
 theorem nonzeroStopsBeforeExperiment {σ : Type} (doc manifest reply : Value)
     (validator : ArchivedValidator) (n : Nat)

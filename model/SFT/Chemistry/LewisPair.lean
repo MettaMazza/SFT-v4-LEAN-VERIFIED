@@ -32,12 +32,30 @@ def admit (raw : Raw) : Except String Raw :=
  | first::second::_rest => if first=second then .error message else .ok raw
 
 -- The declared source tuple has two entries; raw admission retains Python's executable guard.
+set_option genInjectivity false in
 structure Relation where
  donor : String
  acceptor : String
  first : HeldLabel
  second : HeldLabel
  accepted : admit ⟨donor,acceptor,[first,second]⟩=.ok ⟨donor,acceptor,[first,second]⟩
+
+theorem Relation.mk.inj {donor acceptor : String} {first second : HeldLabel} {accepted : admit (Raw.mk donor acceptor [first, second]) = Except.ok (Raw.mk donor acceptor [first, second])} {donor_1 acceptor_1 : String} {first_1 second_1 : HeldLabel} {accepted_1 : admit (Raw.mk donor_1 acceptor_1 [first_1, second_1]) = Except.ok (Raw.mk donor_1 acceptor_1 [first_1, second_1])} (h : Relation.mk donor acceptor first second accepted = Relation.mk donor_1 acceptor_1 first_1 second_1 accepted_1) :
+    donor = donor_1 ∧ acceptor = acceptor_1 ∧ first = first_1 ∧ second = second_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Relation.mk.inj_iff {donor acceptor : String} {first second : HeldLabel} {accepted : admit (Raw.mk donor acceptor [first, second]) = Except.ok (Raw.mk donor acceptor [first, second])} {donor_1 acceptor_1 : String} {first_1 second_1 : HeldLabel} {accepted_1 : admit (Raw.mk donor_1 acceptor_1 [first_1, second_1]) = Except.ok (Raw.mk donor_1 acceptor_1 [first_1, second_1])} :
+    Relation.mk donor acceptor first second accepted = Relation.mk donor_1 acceptor_1 first_1 second_1 accepted_1 ↔ donor = donor_1 ∧ acceptor = acceptor_1 ∧ first = first_1 ∧ second = second_1 := by
+  constructor
+  · exact Relation.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 def raw (pair : Relation) : Raw := ⟨pair.donor,pair.acceptor,[pair.first,pair.second]⟩
 def occurrences (pair : Relation) := [pair.first,pair.second]
 theorem exactlyTwo (pair : Relation) : (occurrences pair).length=2 := rfl

@@ -4,6 +4,7 @@ import SFT.MathematicsTranslation.Binding2044
 import SFT.MathematicsTranslation.SignalSamplesExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.SignalSamples002Execution
 open SignalSamples.Entry002
 
@@ -21,7 +22,7 @@ def joinedCheck : Bool :=
   FiniteProductCensus.join (InformationKernel.candidateRecords spec) (survivorId spec)
 
 theorem distinctNamesAndOneSurvivor : joinedCheck = true :=
-  FiniteProductCensus.info spec (by first | decide +kernel | cbv) (by decide +kernel) (by decide +kernel)
+  FiniteProductCensus.info spec (by first | decide +kernel | rfl) (by decide +kernel) (by decide +kernel)
 
 theorem declaredSize : coordinateCount spec.dimensions = 256 := by decide +kernel
 

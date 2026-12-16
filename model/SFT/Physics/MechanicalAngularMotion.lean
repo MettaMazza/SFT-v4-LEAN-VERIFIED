@@ -37,15 +37,48 @@ theorem joinCount {State : Type} {a b c : Event State} (p : Path a b) (q : Path 
   unfold count
   rw [joinChanges,appendLength]
 
+set_option genInjectivity false in
 structure Cycle (State : Type) where
   recurrence : Recurrence State
   held : MechanicalLocation.Held
 
+theorem Cycle.mk.inj {State : Type} {recurrence : SFT.Physics.MechanicalDuration.Recurrence State} {held : SFT.Physics.MechanicalLocation.Held} {recurrence_1 : SFT.Physics.MechanicalDuration.Recurrence State} {held_1 : SFT.Physics.MechanicalLocation.Held} (h : Cycle.mk recurrence held = Cycle.mk recurrence_1 held_1) :
+    recurrence = recurrence_1 ∧ held = held_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Cycle.mk.inj_iff {State : Type} {recurrence : SFT.Physics.MechanicalDuration.Recurrence State} {held : SFT.Physics.MechanicalLocation.Held} {recurrence_1 : SFT.Physics.MechanicalDuration.Recurrence State} {held_1 : SFT.Physics.MechanicalLocation.Held} :
+    Cycle.mk recurrence held = Cycle.mk recurrence_1 held_1 ↔ recurrence = recurrence_1 ∧ held = held_1 := by
+  constructor
+  · exact Cycle.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+
+set_option genInjectivity false in
 structure Position {State : Type} (cycle : Cycle State) where
   event : Event State
   initialPath : Path cycle.recurrence.first event
   remainingPath : Path event cycle.recurrence.last
   complete : join initialPath remainingPath = cycle.recurrence.path
+
+theorem Position.mk.inj {State : Type} {cycle : Cycle State} {event : SFT.Physics.MechanicalEvents.Event State} {initialPath : SFT.Physics.MechanicalEvents.Path (SFT.Physics.MechanicalDuration.Recurrence.first (Cycle.recurrence cycle)) event} {remainingPath : SFT.Physics.MechanicalEvents.Path event (SFT.Physics.MechanicalDuration.Recurrence.last (Cycle.recurrence cycle))} {complete : join initialPath remainingPath = SFT.Physics.MechanicalDuration.Recurrence.path (Cycle.recurrence cycle)} {event_1 : SFT.Physics.MechanicalEvents.Event State} {initialPath_1 : SFT.Physics.MechanicalEvents.Path (SFT.Physics.MechanicalDuration.Recurrence.first (Cycle.recurrence cycle)) event_1} {remainingPath_1 : SFT.Physics.MechanicalEvents.Path event_1 (SFT.Physics.MechanicalDuration.Recurrence.last (Cycle.recurrence cycle))} {complete_1 : join initialPath_1 remainingPath_1 = SFT.Physics.MechanicalDuration.Recurrence.path (Cycle.recurrence cycle)} (h : Position.mk event initialPath remainingPath complete = Position.mk event_1 initialPath_1 remainingPath_1 complete_1) :
+    event = event_1 ∧ initialPath ≍ initialPath_1 ∧ remainingPath ≍ remainingPath_1 := by
+  cases h
+  exact ⟨rfl, HEq.rfl, HEq.rfl⟩
+
+theorem Position.mk.inj_iff {State : Type} {cycle : Cycle State} {event : SFT.Physics.MechanicalEvents.Event State} {initialPath : SFT.Physics.MechanicalEvents.Path (SFT.Physics.MechanicalDuration.Recurrence.first (Cycle.recurrence cycle)) event} {remainingPath : SFT.Physics.MechanicalEvents.Path event (SFT.Physics.MechanicalDuration.Recurrence.last (Cycle.recurrence cycle))} {complete : join initialPath remainingPath = SFT.Physics.MechanicalDuration.Recurrence.path (Cycle.recurrence cycle)} {event_1 : SFT.Physics.MechanicalEvents.Event State} {initialPath_1 : SFT.Physics.MechanicalEvents.Path (SFT.Physics.MechanicalDuration.Recurrence.first (Cycle.recurrence cycle)) event_1} {remainingPath_1 : SFT.Physics.MechanicalEvents.Path event_1 (SFT.Physics.MechanicalDuration.Recurrence.last (Cycle.recurrence cycle))} {complete_1 : join initialPath_1 remainingPath_1 = SFT.Physics.MechanicalDuration.Recurrence.path (Cycle.recurrence cycle)} :
+    Position.mk event initialPath remainingPath complete = Position.mk event_1 initialPath_1 remainingPath_1 complete_1 ↔ event = event_1 ∧ initialPath ≍ initialPath_1 ∧ remainingPath ≍ remainingPath_1 := by
+  constructor
+  · exact Position.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def start {State : Type} (c : Cycle State) : Position c :=
   ⟨c.recurrence.first,.one _,c.recurrence.path,by
@@ -109,6 +142,7 @@ theorem closedCarrierIdentity {State : Type} (c : Cycle State) :
     (terminal c).event.carrier = (start c).event.carrier := c.recurrence.returnsToCarrier
 
 -- Both positions and the connecting interval are parts of this same ordered trace.
+set_option genInjectivity false in
 structure Motion (State Clock : Type) where
   cycle : Cycle State
   before : Position cycle
@@ -117,6 +151,24 @@ structure Motion (State Clock : Type) where
   intervalMatches : join before.initialPath interval = after.initialPath
   clock : Recurrence Clock
   present : 0 < count interval
+
+theorem Motion.mk.inj {State Clock : Type} {cycle : Cycle State} {before after : Position cycle} {interval : SFT.Physics.MechanicalEvents.Path (Position.event before) (Position.event after)} {intervalMatches : join (Position.initialPath before) interval = Position.initialPath after} {clock : SFT.Physics.MechanicalDuration.Recurrence Clock} {present : 0 < SFT.Physics.MechanicalEvents.count interval} {cycle_1 : Cycle State} {before_1 after_1 : Position cycle_1} {interval_1 : SFT.Physics.MechanicalEvents.Path (Position.event before_1) (Position.event after_1)} {intervalMatches_1 : join (Position.initialPath before_1) interval_1 = Position.initialPath after_1} {clock_1 : SFT.Physics.MechanicalDuration.Recurrence Clock} {present_1 : 0 < SFT.Physics.MechanicalEvents.count interval_1} (h : Motion.mk cycle before after interval intervalMatches clock present = Motion.mk cycle_1 before_1 after_1 interval_1 intervalMatches_1 clock_1 present_1) :
+    cycle = cycle_1 ∧ before ≍ before_1 ∧ after ≍ after_1 ∧ interval ≍ interval_1 ∧ clock = clock_1 := by
+  cases h
+  exact ⟨rfl, HEq.rfl, HEq.rfl, HEq.rfl, rfl⟩
+
+theorem Motion.mk.inj_iff {State Clock : Type} {cycle : Cycle State} {before after : Position cycle} {interval : SFT.Physics.MechanicalEvents.Path (Position.event before) (Position.event after)} {intervalMatches : join (Position.initialPath before) interval = Position.initialPath after} {clock : SFT.Physics.MechanicalDuration.Recurrence Clock} {present : 0 < SFT.Physics.MechanicalEvents.count interval} {cycle_1 : Cycle State} {before_1 after_1 : Position cycle_1} {interval_1 : SFT.Physics.MechanicalEvents.Path (Position.event before_1) (Position.event after_1)} {intervalMatches_1 : join (Position.initialPath before_1) interval_1 = Position.initialPath after_1} {clock_1 : SFT.Physics.MechanicalDuration.Recurrence Clock} {present_1 : 0 < SFT.Physics.MechanicalEvents.count interval_1} :
+    Motion.mk cycle before after interval intervalMatches clock present = Motion.mk cycle_1 before_1 after_1 interval_1 intervalMatches_1 clock_1 present_1 ↔ cycle = cycle_1 ∧ before ≍ before_1 ∧ after ≍ after_1 ∧ interval ≍ interval_1 ∧ clock = clock_1 := by
+  constructor
+  · exact Motion.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 def duration {State Clock : Type} (m : Motion State Clock) := positiveRatio m.interval m.clock m.present
 

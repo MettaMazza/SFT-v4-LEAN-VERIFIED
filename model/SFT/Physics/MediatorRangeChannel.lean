@@ -6,9 +6,24 @@ open SFT.Mathematics.LimitComputations (equalRat)
 set_option maxRecDepth 100000
 set_option maxHeartbeats 100000000
 def one : Rat := normalize 1 1 (by decide)
+set_option genInjectivity false in
 inductive MassRecord where
  | emptyOne
  | positive (mass : Rat)
+
+theorem MassRecord.positive.inj {mass mass_1 : Rat} (h : MassRecord.positive mass = MassRecord.positive mass_1) :
+    mass = mass_1 := by
+  cases h
+  exact rfl
+
+theorem MassRecord.positive.inj_iff {mass mass_1 : Rat} :
+    MassRecord.positive mass = MassRecord.positive mass_1 ↔ mass = mass_1 := by
+  constructor
+  · exact MassRecord.positive.inj
+  · rintro h0
+    cases h0
+    rfl
+
 def preservedMassRecord : FoldFirstReturn.Input → Except String MassRecord
  | .nonFraction => .error "channel sum must be one exact positive part"
  | .fraction value =>

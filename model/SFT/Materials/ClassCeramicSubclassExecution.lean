@@ -26,6 +26,12 @@ theorem sharedResponseRetained (x : String) (s f : Names) (c p : String)
     (hc : c.isEmpty = false) (hp : p.isEmpty = false) :
     ceramic (x :: s) (x :: f) c p =
       .ok (x :: s,x :: f,c,p,false) := by
-  simp [ceramic, hc, hp]
+  unfold ceramic
+  rw [hc,hp]
+  have elem : (x :: f).contains x = true := by
+    change List.elem x (x :: f) = true
+    rw [List.elem.eq_2, show (x == x) = true from decide_eq_true (rfl : x = x)]
+  rw [List.any.eq_2,elem]
   rfl
+
 end SFT.Materials.ClassCeramicSubclassExecution

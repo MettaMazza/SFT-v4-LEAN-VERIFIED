@@ -1,6 +1,11 @@
 import SFT.MathematicsTranslation.DataRecords012
 import SFT.MathematicsTranslation.InformationKernel
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.DataRecordsCustodyCheck
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 def specFor (seen : Bool) : LawSpec where
   claimId := "SFT-INFO-RECORD-CUSTODY-REPRODUCIBILITY-012"
   title := "Record custody and reproducibility certificate"

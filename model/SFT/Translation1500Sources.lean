@@ -1,5 +1,10 @@
 import SFT.Materials.CrysSource
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Translation1500Sources
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 set_option genInjectivity false in
@@ -28,14 +33,14 @@ def currentCertificate (cid : String) (census : Value) (candidates : List Certif
  let expected ← str pair.2 "receipt_hash"
  let folder := "claims/" ++ cid ++ "/"
  let matchesByName := candidates.filter fun c =>
-  c.path.startsWith (folder ++ "certificate") && c.path.endsWith ".json" &&
-  !(c.path.drop folder.length).toString.contains "/"
+  SFT.Host.Text.isPrefix (folder ++ "certificate").toUTF8.data.toList c.path.toUTF8.data.toList && SFT.Host.Text.isPrefix ".json".toUTF8.data.toList.reverse c.path.toUTF8.data.toList.reverse &&
+  !((SFT.Host.Text.chars c.path).drop (SFT.Host.Text.chars folder).length).contains '/'
  let matchesByReceipt ← matchesByName.filterM fun c => do
   let fields ← object c.body
   pure (fields.any fun p => p.1 == "engine_receipt_hash" && sameValue p.2 (.text expected))
  match matchesByReceipt with
  | [c] => pure c.path
- | other => throw s!"{cid} current certificate count {other.length}"
+ | other => throw (cid ++ " current certificate count " ++ String.ofList (Nat.toDigits 10 other.length))
 
 def dependencies (ids : List String) (census : Value) (certs : List Certificate) :
     Except String (List String) := do

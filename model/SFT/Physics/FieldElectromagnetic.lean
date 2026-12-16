@@ -4,12 +4,29 @@ open MechanicalEvents
 
 -- field_laws.py ELECTROMAGNETIC_COMPOSITION: both observations belong to one
 -- source/propagation carrier. Separate labels cannot create independent sources.
+set_option genInjectivity false in
 structure Carrier (Part Support State ClockState Clock : Type) where
   electric : FieldElectricPotential.ElectricInteraction Part Support State ClockState Clock
   magnetic : FieldMagnetic.Response Support State ClockState
   commonSource : magnetic.transport.charge = electric.charge
   induction : FieldInduction.BoundaryWork Part Support State ClockState Clock
   commonMagnetic : induction.linked.after = magnetic
+
+theorem Carrier.mk.inj {Part Support State ClockState Clock : Type} {electric : SFT.Physics.FieldElectricPotential.ElectricInteraction Part Support State ClockState Clock} {magnetic : SFT.Physics.FieldMagnetic.Response Support State ClockState} {commonSource : SFT.Physics.FieldMagnetic.Transport.charge (SFT.Physics.FieldMagnetic.Response.transport magnetic) = SFT.Physics.FieldElectricPotential.ElectricInteraction.charge electric} {induction : SFT.Physics.FieldInduction.BoundaryWork Part Support State ClockState Clock} {commonMagnetic : SFT.Physics.FieldInduction.LinkedChange.after (SFT.Physics.FieldInduction.BoundaryWork.linked induction) = magnetic} {electric_1 : SFT.Physics.FieldElectricPotential.ElectricInteraction Part Support State ClockState Clock} {magnetic_1 : SFT.Physics.FieldMagnetic.Response Support State ClockState} {commonSource_1 : SFT.Physics.FieldMagnetic.Transport.charge (SFT.Physics.FieldMagnetic.Response.transport magnetic_1) = SFT.Physics.FieldElectricPotential.ElectricInteraction.charge electric_1} {induction_1 : SFT.Physics.FieldInduction.BoundaryWork Part Support State ClockState Clock} {commonMagnetic_1 : SFT.Physics.FieldInduction.LinkedChange.after (SFT.Physics.FieldInduction.BoundaryWork.linked induction_1) = magnetic_1} (h : Carrier.mk electric magnetic commonSource induction commonMagnetic = Carrier.mk electric_1 magnetic_1 commonSource_1 induction_1 commonMagnetic_1) :
+    electric = electric_1 ∧ magnetic = magnetic_1 ∧ induction = induction_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Carrier.mk.inj_iff {Part Support State ClockState Clock : Type} {electric : SFT.Physics.FieldElectricPotential.ElectricInteraction Part Support State ClockState Clock} {magnetic : SFT.Physics.FieldMagnetic.Response Support State ClockState} {commonSource : SFT.Physics.FieldMagnetic.Transport.charge (SFT.Physics.FieldMagnetic.Response.transport magnetic) = SFT.Physics.FieldElectricPotential.ElectricInteraction.charge electric} {induction : SFT.Physics.FieldInduction.BoundaryWork Part Support State ClockState Clock} {commonMagnetic : SFT.Physics.FieldInduction.LinkedChange.after (SFT.Physics.FieldInduction.BoundaryWork.linked induction) = magnetic} {electric_1 : SFT.Physics.FieldElectricPotential.ElectricInteraction Part Support State ClockState Clock} {magnetic_1 : SFT.Physics.FieldMagnetic.Response Support State ClockState} {commonSource_1 : SFT.Physics.FieldMagnetic.Transport.charge (SFT.Physics.FieldMagnetic.Response.transport magnetic_1) = SFT.Physics.FieldElectricPotential.ElectricInteraction.charge electric_1} {induction_1 : SFT.Physics.FieldInduction.BoundaryWork Part Support State ClockState Clock} {commonMagnetic_1 : SFT.Physics.FieldInduction.LinkedChange.after (SFT.Physics.FieldInduction.BoundaryWork.linked induction_1) = magnetic_1} :
+    Carrier.mk electric magnetic commonSource induction commonMagnetic = Carrier.mk electric_1 magnetic_1 commonSource_1 induction_1 commonMagnetic_1 ↔ electric = electric_1 ∧ magnetic = magnetic_1 ∧ induction = induction_1 := by
+  constructor
+  · exact Carrier.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 variable {Part Support State ClockState Clock : Type}
 

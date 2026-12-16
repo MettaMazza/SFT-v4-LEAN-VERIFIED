@@ -3,11 +3,28 @@ namespace SFT.Physics.MechanicalConstraintOscillation
 open MechanicalEvents MechanicalDuration
 
 -- A source-bound reversal carries its complete observed displacement record.
+set_option genInjectivity false in
 structure RestoringStep (Support : Type) where
   before : Event (MechanicalLocation.Displacement Support)
   after : Event (MechanicalLocation.Displacement Support)
   transfer : Change before after
   restores : after.carrier = MechanicalLocation.reverse before.carrier
+
+theorem RestoringStep.mk.inj {Support : Type} {before after : SFT.Physics.MechanicalEvents.Event (SFT.Physics.MechanicalLocation.Displacement Support)} {transfer : SFT.Physics.MechanicalEvents.Change before after} {restores : SFT.Physics.QuantityCarrier.Observation.carrier after = SFT.Physics.MechanicalLocation.reverse (SFT.Physics.QuantityCarrier.Observation.carrier before)} {before_1 after_1 : SFT.Physics.MechanicalEvents.Event (SFT.Physics.MechanicalLocation.Displacement Support)} {transfer_1 : SFT.Physics.MechanicalEvents.Change before_1 after_1} {restores_1 : SFT.Physics.QuantityCarrier.Observation.carrier after_1 = SFT.Physics.MechanicalLocation.reverse (SFT.Physics.QuantityCarrier.Observation.carrier before_1)} (h : RestoringStep.mk before after transfer restores = RestoringStep.mk before_1 after_1 transfer_1 restores_1) :
+    before = before_1 ∧ after = after_1 ∧ transfer ≍ transfer_1 := by
+  cases h
+  exact ⟨rfl, rfl, HEq.rfl⟩
+
+theorem RestoringStep.mk.inj_iff {Support : Type} {before after : SFT.Physics.MechanicalEvents.Event (SFT.Physics.MechanicalLocation.Displacement Support)} {transfer : SFT.Physics.MechanicalEvents.Change before after} {restores : SFT.Physics.QuantityCarrier.Observation.carrier after = SFT.Physics.MechanicalLocation.reverse (SFT.Physics.QuantityCarrier.Observation.carrier before)} {before_1 after_1 : SFT.Physics.MechanicalEvents.Event (SFT.Physics.MechanicalLocation.Displacement Support)} {transfer_1 : SFT.Physics.MechanicalEvents.Change before_1 after_1} {restores_1 : SFT.Physics.QuantityCarrier.Observation.carrier after_1 = SFT.Physics.MechanicalLocation.reverse (SFT.Physics.QuantityCarrier.Observation.carrier before_1)} :
+    RestoringStep.mk before after transfer restores = RestoringStep.mk before_1 after_1 transfer_1 restores_1 ↔ before = before_1 ∧ after = after_1 ∧ transfer ≍ transfer_1 := by
+  constructor
+  · exact RestoringStep.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 theorem reversalRetainsMagnitude {Support : Type} (s : RestoringStep Support) :
     s.after.carrier.separation = s.before.carrier.separation := by
@@ -17,6 +34,7 @@ theorem reversalRetainsMagnitude {Support : Type} (s : RestoringStep Support) :
 theorem reversalHoldsOpposite {Support : Type} (s : RestoringStep Support) :
     s.after.carrier.held = MechanicalLocation.opposite s.before.carrier.held := by rw [s.restores]; rfl
 
+set_option genInjectivity false in
 structure Oscillation (Support : Type) where
   first : Event (MechanicalLocation.Displacement Support)
   middle : Event (MechanicalLocation.Displacement Support)
@@ -25,6 +43,24 @@ structure Oscillation (Support : Type) where
   returning : Change middle last
   firstReversal : middle.carrier = MechanicalLocation.reverse first.carrier
   secondReversal : last.carrier = MechanicalLocation.reverse middle.carrier
+
+theorem Oscillation.mk.inj {Support : Type} {first middle last : SFT.Physics.MechanicalEvents.Event (SFT.Physics.MechanicalLocation.Displacement Support)} {outward : SFT.Physics.MechanicalEvents.Change first middle} {returning : SFT.Physics.MechanicalEvents.Change middle last} {firstReversal : SFT.Physics.QuantityCarrier.Observation.carrier middle = SFT.Physics.MechanicalLocation.reverse (SFT.Physics.QuantityCarrier.Observation.carrier first)} {secondReversal : SFT.Physics.QuantityCarrier.Observation.carrier last = SFT.Physics.MechanicalLocation.reverse (SFT.Physics.QuantityCarrier.Observation.carrier middle)} {first_1 middle_1 last_1 : SFT.Physics.MechanicalEvents.Event (SFT.Physics.MechanicalLocation.Displacement Support)} {outward_1 : SFT.Physics.MechanicalEvents.Change first_1 middle_1} {returning_1 : SFT.Physics.MechanicalEvents.Change middle_1 last_1} {firstReversal_1 : SFT.Physics.QuantityCarrier.Observation.carrier middle_1 = SFT.Physics.MechanicalLocation.reverse (SFT.Physics.QuantityCarrier.Observation.carrier first_1)} {secondReversal_1 : SFT.Physics.QuantityCarrier.Observation.carrier last_1 = SFT.Physics.MechanicalLocation.reverse (SFT.Physics.QuantityCarrier.Observation.carrier middle_1)} (h : Oscillation.mk first middle last outward returning firstReversal secondReversal = Oscillation.mk first_1 middle_1 last_1 outward_1 returning_1 firstReversal_1 secondReversal_1) :
+    first = first_1 ∧ middle = middle_1 ∧ last = last_1 ∧ outward ≍ outward_1 ∧ returning ≍ returning_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, HEq.rfl, HEq.rfl⟩
+
+theorem Oscillation.mk.inj_iff {Support : Type} {first middle last : SFT.Physics.MechanicalEvents.Event (SFT.Physics.MechanicalLocation.Displacement Support)} {outward : SFT.Physics.MechanicalEvents.Change first middle} {returning : SFT.Physics.MechanicalEvents.Change middle last} {firstReversal : SFT.Physics.QuantityCarrier.Observation.carrier middle = SFT.Physics.MechanicalLocation.reverse (SFT.Physics.QuantityCarrier.Observation.carrier first)} {secondReversal : SFT.Physics.QuantityCarrier.Observation.carrier last = SFT.Physics.MechanicalLocation.reverse (SFT.Physics.QuantityCarrier.Observation.carrier middle)} {first_1 middle_1 last_1 : SFT.Physics.MechanicalEvents.Event (SFT.Physics.MechanicalLocation.Displacement Support)} {outward_1 : SFT.Physics.MechanicalEvents.Change first_1 middle_1} {returning_1 : SFT.Physics.MechanicalEvents.Change middle_1 last_1} {firstReversal_1 : SFT.Physics.QuantityCarrier.Observation.carrier middle_1 = SFT.Physics.MechanicalLocation.reverse (SFT.Physics.QuantityCarrier.Observation.carrier first_1)} {secondReversal_1 : SFT.Physics.QuantityCarrier.Observation.carrier last_1 = SFT.Physics.MechanicalLocation.reverse (SFT.Physics.QuantityCarrier.Observation.carrier middle_1)} :
+    Oscillation.mk first middle last outward returning firstReversal secondReversal = Oscillation.mk first_1 middle_1 last_1 outward_1 returning_1 firstReversal_1 secondReversal_1 ↔ first = first_1 ∧ middle = middle_1 ∧ last = last_1 ∧ outward ≍ outward_1 ∧ returning ≍ returning_1 := by
+  constructor
+  · exact Oscillation.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 def path {Support : Type} (o : Oscillation Support) : Path o.first o.last :=
   .append (.append (.one _) o.outward) o.returning
@@ -85,11 +121,28 @@ theorem phaseUsesRetainedRecurrence {Support : Type} (o : Oscillation Support)
   MechanicalAngularMotion.exactPhaseRatio p h
 
 -- Arbitrarily long finite restoring paths retain each source-bound step.
+set_option genInjectivity false in
 inductive RestoringPath {Support : Type} : Event (MechanicalLocation.Displacement Support) →
     Event (MechanicalLocation.Displacement Support) → Type where
   | one (a : Event (MechanicalLocation.Displacement Support)) : RestoringPath a a
   | append {a b c : Event (MechanicalLocation.Displacement Support)} : RestoringPath a b → Change b c →
       c.carrier = MechanicalLocation.reverse b.carrier → RestoringPath a c
+
+theorem RestoringPath.append.inj {Support : Type} {a b c : SFT.Physics.MechanicalEvents.Event (SFT.Physics.MechanicalLocation.Displacement Support)} {a_1 : RestoringPath a b} {a_2 : SFT.Physics.MechanicalEvents.Change b c} {a_3 : SFT.Physics.QuantityCarrier.Observation.carrier c = SFT.Physics.MechanicalLocation.reverse (SFT.Physics.QuantityCarrier.Observation.carrier b)} {b_1 : SFT.Physics.MechanicalEvents.Event (SFT.Physics.MechanicalLocation.Displacement Support)} {a_4 : RestoringPath a b_1} {a_5 : SFT.Physics.MechanicalEvents.Change b_1 c} {a_6 : SFT.Physics.QuantityCarrier.Observation.carrier c = SFT.Physics.MechanicalLocation.reverse (SFT.Physics.QuantityCarrier.Observation.carrier b_1)} (h : RestoringPath.append a_1 a_2 a_3 = RestoringPath.append a_4 a_5 a_6) :
+    b = b_1 ∧ a_1 ≍ a_4 ∧ a_2 ≍ a_5 := by
+  cases h
+  exact ⟨rfl, HEq.rfl, HEq.rfl⟩
+
+theorem RestoringPath.append.inj_iff {Support : Type} {a b c : SFT.Physics.MechanicalEvents.Event (SFT.Physics.MechanicalLocation.Displacement Support)} {a_1 : RestoringPath a b} {a_2 : SFT.Physics.MechanicalEvents.Change b c} {a_3 : SFT.Physics.QuantityCarrier.Observation.carrier c = SFT.Physics.MechanicalLocation.reverse (SFT.Physics.QuantityCarrier.Observation.carrier b)} {b_1 : SFT.Physics.MechanicalEvents.Event (SFT.Physics.MechanicalLocation.Displacement Support)} {a_4 : RestoringPath a b_1} {a_5 : SFT.Physics.MechanicalEvents.Change b_1 c} {a_6 : SFT.Physics.QuantityCarrier.Observation.carrier c = SFT.Physics.MechanicalLocation.reverse (SFT.Physics.QuantityCarrier.Observation.carrier b_1)} :
+    RestoringPath.append a_1 a_2 a_3 = RestoringPath.append a_4 a_5 a_6 ↔ b = b_1 ∧ a_1 ≍ a_4 ∧ a_2 ≍ a_5 := by
+  constructor
+  · exact RestoringPath.append.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def trace {Support : Type} {a b : Event (MechanicalLocation.Displacement Support)} :
     RestoringPath a b → Path a b

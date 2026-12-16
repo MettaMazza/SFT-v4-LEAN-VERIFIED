@@ -24,11 +24,29 @@ theorem everyCurvingSourceRetained {a b : Event State} (path : FieldLocality.Pro
    | cons row rest ih => exact congrArg (List.cons row.sourceIdentity) ih
   exact (mapping _).symm
 
+set_option genInjectivity false in
 structure ImagePath (State : Type) (adjacent : Event State → Event State → Prop) (emitter observer : Event State) where
  path : FieldLocality.Propagation adjacent emitter observer
  observedSupport : List String
  directionRecord : SFT.Host.Canonical.Value
  observationRecord : SFT.Host.Canonical.Value
+
+theorem ImagePath.mk.inj {State : Type} {adjacent : SFT.Physics.MechanicalEvents.Event State → SFT.Physics.MechanicalEvents.Event State → Prop} {emitter observer : SFT.Physics.MechanicalEvents.Event State} {path : SFT.Physics.FieldLocality.Propagation adjacent emitter observer} {observedSupport : List String} {directionRecord observationRecord : SFT.Host.Canonical.Value} {path_1 : SFT.Physics.FieldLocality.Propagation adjacent emitter observer} {observedSupport_1 : List String} {directionRecord_1 observationRecord_1 : SFT.Host.Canonical.Value} (h : ImagePath.mk path observedSupport directionRecord observationRecord = ImagePath.mk path_1 observedSupport_1 directionRecord_1 observationRecord_1) :
+    path = path_1 ∧ observedSupport = observedSupport_1 ∧ directionRecord = directionRecord_1 ∧ observationRecord = observationRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem ImagePath.mk.inj_iff {State : Type} {adjacent : SFT.Physics.MechanicalEvents.Event State → SFT.Physics.MechanicalEvents.Event State → Prop} {emitter observer : SFT.Physics.MechanicalEvents.Event State} {path : SFT.Physics.FieldLocality.Propagation adjacent emitter observer} {observedSupport : List String} {directionRecord observationRecord : SFT.Host.Canonical.Value} {path_1 : SFT.Physics.FieldLocality.Propagation adjacent emitter observer} {observedSupport_1 : List String} {directionRecord_1 observationRecord_1 : SFT.Host.Canonical.Value} :
+    ImagePath.mk path observedSupport directionRecord observationRecord = ImagePath.mk path_1 observedSupport_1 directionRecord_1 observationRecord_1 ↔ path = path_1 ∧ observedSupport = observedSupport_1 ∧ directionRecord = directionRecord_1 ∧ observationRecord = observationRecord_1 := by
+  constructor
+  · exact ImagePath.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 variable {emitter observer : Event State}
 

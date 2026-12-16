@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1976
 import SFT.MathematicsTranslation.ValidationExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Validation008Execution
 open Validation.Entry008
 

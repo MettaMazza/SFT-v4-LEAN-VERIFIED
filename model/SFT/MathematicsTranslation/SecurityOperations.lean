@@ -1,5 +1,11 @@
+import SFT.MathematicsTranslation.FiniteSort
 import SFT.MathematicsTranslation.DistributedOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.SecurityOperations
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open FormalComputation ComputabilityOperations
 def fibres := ["left","right"]
 def flip (s : String) := if s=="left" then "right" else "left"
@@ -30,10 +36,10 @@ def extract (rs : Edges) :=
   if eqSet (m.map Prod.fst) fibres && m.lookup "left"==m.lookup "right" then (m.lookup "left").getD "" else "insufficient-transcripts"
 def views (s : String) :=
   (fibres.map (fun c => (c,if c=="left" then s else flip s)),fibres.map (fun c => (c,if c==s then "left" else "right")))
-def multi (xs : Word) := let out:=xs.mergeSort; (out,xs.zipIdx.map fun (v,i) => (i,v,out))
+def multi (xs : Word) := let out:=(FiniteSort.sort xs SFT.Host.Text.le); (out,xs.zipIdx.map fun (v,i) => (i,v,out))
 def transfer (msgs : Word) (c : String) := do
   let i ← fibres.idxOf? c
-  let v ← msgs[i]?
+  let v ← (msgs.drop i).head?
   return (v,("messages",msgs,"choice-hidden"),("choice",c,"selected",v))
 def pairs := fibres.flatMap fun a => fibres.map (a,·)
 def budgets := ["before","after"].flatMap fun x => ["single","concurrent"].flatMap fun y => ["static","adaptive"].map fun z => (x,y,z)

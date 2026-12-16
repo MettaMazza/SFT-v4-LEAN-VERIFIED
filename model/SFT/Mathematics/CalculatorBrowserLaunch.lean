@@ -37,10 +37,25 @@ def resolveAddress (probe : Except String String) (dns : Except String String) (
  match close with
  | .error e => (trace,.error e)
  | .ok _ => (trace,result.bind localAddress)
+set_option genInjectivity false in
 inductive ServeResult where
  | returned
  | keyboardInterrupt
  | failed : String → ServeResult
+
+theorem ServeResult.failed.inj {a a_1 : String} (h : ServeResult.failed a = ServeResult.failed a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem ServeResult.failed.inj_iff {a a_1 : String} :
+    ServeResult.failed a = ServeResult.failed a_1 ↔ a = a_1 := by
+  constructor
+  · exact ServeResult.failed.inj
+  · rintro h0
+    cases h0
+    rfl
+
 set_option genInjectivity false in
 structure HostResults where
  bind : Except String Int

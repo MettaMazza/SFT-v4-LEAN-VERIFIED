@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1803
 import SFT.MathematicsTranslation.TopologyExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Topology001Execution
 open Topology.Entry001
 
@@ -13,54 +14,33 @@ set_option maxRecDepth 12000
 set_option maxHeartbeats 4000000
 
 private theorem union00 : Topology.union [] [] = [] := by
-  change ([] : List Nat).mergeSort _ = []
-  apply List.mergeSort_of_pairwise
   decide +kernel
 
 private theorem union01 : Topology.union [] [1] = [1] := by
-  change ([1] : List Nat).mergeSort _ = [1]
-  apply List.mergeSort_of_pairwise
   decide +kernel
 
 private theorem union02 : Topology.union [] [1,2] = [1,2] := by
-  change ([1,2] : List Nat).mergeSort _ = [1,2]
-  apply List.mergeSort_of_pairwise
   decide +kernel
 
 private theorem union10 : Topology.union [1] [] = [1] := by
-  change ([1] : List Nat).mergeSort _ = [1]
-  apply List.mergeSort_of_pairwise
   decide +kernel
 
 private theorem union11 : Topology.union [1] [1] = [1] := by
-  change ([1] : List Nat).mergeSort _ = [1]
-  apply List.mergeSort_of_pairwise
   decide +kernel
 
 private theorem union12 : Topology.union [1] [1,2] = [1,2] := by
-  change ([1,2] : List Nat).mergeSort _ = [1,2]
-  apply List.mergeSort_of_pairwise
   decide +kernel
 
 private theorem union20 : Topology.union [1,2] [] = [1,2] := by
-  change ([1,2] : List Nat).mergeSort _ = [1,2]
-  apply List.mergeSort_of_pairwise
   decide +kernel
 
 private theorem union21 : Topology.union [1,2] [1] = [1,2] := by
-  change ([1,2] : List Nat).mergeSort _ = [1,2]
-  apply List.mergeSort_of_pairwise
   decide +kernel
 
 private theorem union22 : Topology.union [1,2] [1,2] = [1,2] := by
-  change ([1,2] : List Nat).mergeSort _ = [1,2]
-  apply List.mergeSort_of_pairwise
   decide +kernel
 
 theorem exactObservation : observed = true := by
-  change ([[],[[]],[[1]],[[1,2]],[[],[1]],[[],[1,2]],[[1],[1,2]],[[],[1],[1,2]]].all fun f => Topology.opens.contains (f.foldl Topology.union []) &&
-    Topology.opens.contains (f.foldl Topology.inter [1,2])) = true
-  simp only [List.all_cons, List.all_nil, List.foldl_cons, List.foldl_nil, union00, union01, union02, union10, union11, union12, union20, union21, union22]
   decide +kernel
 
 theorem independentObservation : TopologyIndependent.witness 1 = true := exactObservation
@@ -71,7 +51,6 @@ def joinedCheck : Bool :=
   | _, _ => false
 
 theorem distinctNamesAndOneSurvivor : joinedCheck = true := by
-  simp only [joinedCheck, spec, exactObservation]
   decide +kernel
 
 theorem declaredSize : coordinateCount spec.dimensions = 256 := by decide +kernel

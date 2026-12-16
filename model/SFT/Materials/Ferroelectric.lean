@@ -64,6 +64,7 @@ theorem connectedPolarRegion (c : PolarClass) (a b : String)
  GraphOperations.PathWitness (CollectivePhaseOrder.inducedGraph c.region.cells c.region.macrostate.members) a b :=
  CollectivePhaseOrder.exactConnectedSupport _ _ _ ha hb
 
+set_option genInjectivity false in
 structure Switching (P S T CS C : Type) where
  first : MechanicalEvents.Event PolarClass
  last : MechanicalEvents.Event PolarClass
@@ -75,6 +76,25 @@ structure Switching (P S T CS C : Type) where
    action.sourceIdentity = step.sourceIdentity ∧ action.actionRecord = step.actionRecord
  hysteresisConditions : SFT.Host.Canonical.Value
  provenance : SFT.Host.Canonical.Value
+
+theorem Switching.mk.inj {P S T CS C : Type} {first last : SFT.Physics.MechanicalEvents.Event PolarClass} {path : SFT.Physics.MechanicalEvents.Path first last} {opposed : PolarClass.held (SFT.Physics.QuantityCarrier.Observation.carrier last) = SFT.Physics.MechanicalLocation.opposite (PolarClass.held (SFT.Physics.QuantityCarrier.Observation.carrier first))} {fields : List (SFT.Physics.FieldElectricPotential.ElectricInteraction P S T CS C)} {fieldDriven : ∀ (step : SFT.Physics.MechanicalEvents.Row PolarClass), step ∈ SFT.Physics.MechanicalEvents.changes path → ∃ field, field ∈ fields ∧ ∃ action, action ∈ SFT.Physics.MechanicalEvents.changes (SFT.Physics.MechanicalForce.Force.interval (SFT.Physics.MechanicalWorkEnergy.Work.force (SFT.Physics.FieldElectricPotential.ElectricInteraction.work field))) ∧ SFT.Physics.MechanicalEvents.Row.sourceIdentity action = SFT.Physics.MechanicalEvents.Row.sourceIdentity step ∧ SFT.Physics.MechanicalEvents.Row.actionRecord action = SFT.Physics.MechanicalEvents.Row.actionRecord step} {hysteresisConditions provenance : SFT.Host.Canonical.Value} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event PolarClass} {path_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {opposed_1 : PolarClass.held (SFT.Physics.QuantityCarrier.Observation.carrier last_1) = SFT.Physics.MechanicalLocation.opposite (PolarClass.held (SFT.Physics.QuantityCarrier.Observation.carrier first_1))} {fields_1 : List (SFT.Physics.FieldElectricPotential.ElectricInteraction P S T CS C)} {fieldDriven_1 : ∀ (step : SFT.Physics.MechanicalEvents.Row PolarClass), step ∈ SFT.Physics.MechanicalEvents.changes path_1 → ∃ field, field ∈ fields_1 ∧ ∃ action, action ∈ SFT.Physics.MechanicalEvents.changes (SFT.Physics.MechanicalForce.Force.interval (SFT.Physics.MechanicalWorkEnergy.Work.force (SFT.Physics.FieldElectricPotential.ElectricInteraction.work field))) ∧ SFT.Physics.MechanicalEvents.Row.sourceIdentity action = SFT.Physics.MechanicalEvents.Row.sourceIdentity step ∧ SFT.Physics.MechanicalEvents.Row.actionRecord action = SFT.Physics.MechanicalEvents.Row.actionRecord step} {hysteresisConditions_1 provenance_1 : SFT.Host.Canonical.Value} (h : Switching.mk first last path opposed fields fieldDriven hysteresisConditions provenance = Switching.mk first_1 last_1 path_1 opposed_1 fields_1 fieldDriven_1 hysteresisConditions_1 provenance_1) :
+    first = first_1 ∧ last = last_1 ∧ path ≍ path_1 ∧ fields = fields_1 ∧ hysteresisConditions = hysteresisConditions_1 ∧ provenance = provenance_1 := by
+  cases h
+  exact ⟨rfl, rfl, HEq.rfl, rfl, rfl, rfl⟩
+
+theorem Switching.mk.inj_iff {P S T CS C : Type} {first last : SFT.Physics.MechanicalEvents.Event PolarClass} {path : SFT.Physics.MechanicalEvents.Path first last} {opposed : PolarClass.held (SFT.Physics.QuantityCarrier.Observation.carrier last) = SFT.Physics.MechanicalLocation.opposite (PolarClass.held (SFT.Physics.QuantityCarrier.Observation.carrier first))} {fields : List (SFT.Physics.FieldElectricPotential.ElectricInteraction P S T CS C)} {fieldDriven : ∀ (step : SFT.Physics.MechanicalEvents.Row PolarClass), step ∈ SFT.Physics.MechanicalEvents.changes path → ∃ field, field ∈ fields ∧ ∃ action, action ∈ SFT.Physics.MechanicalEvents.changes (SFT.Physics.MechanicalForce.Force.interval (SFT.Physics.MechanicalWorkEnergy.Work.force (SFT.Physics.FieldElectricPotential.ElectricInteraction.work field))) ∧ SFT.Physics.MechanicalEvents.Row.sourceIdentity action = SFT.Physics.MechanicalEvents.Row.sourceIdentity step ∧ SFT.Physics.MechanicalEvents.Row.actionRecord action = SFT.Physics.MechanicalEvents.Row.actionRecord step} {hysteresisConditions provenance : SFT.Host.Canonical.Value} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event PolarClass} {path_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {opposed_1 : PolarClass.held (SFT.Physics.QuantityCarrier.Observation.carrier last_1) = SFT.Physics.MechanicalLocation.opposite (PolarClass.held (SFT.Physics.QuantityCarrier.Observation.carrier first_1))} {fields_1 : List (SFT.Physics.FieldElectricPotential.ElectricInteraction P S T CS C)} {fieldDriven_1 : ∀ (step : SFT.Physics.MechanicalEvents.Row PolarClass), step ∈ SFT.Physics.MechanicalEvents.changes path_1 → ∃ field, field ∈ fields_1 ∧ ∃ action, action ∈ SFT.Physics.MechanicalEvents.changes (SFT.Physics.MechanicalForce.Force.interval (SFT.Physics.MechanicalWorkEnergy.Work.force (SFT.Physics.FieldElectricPotential.ElectricInteraction.work field))) ∧ SFT.Physics.MechanicalEvents.Row.sourceIdentity action = SFT.Physics.MechanicalEvents.Row.sourceIdentity step ∧ SFT.Physics.MechanicalEvents.Row.actionRecord action = SFT.Physics.MechanicalEvents.Row.actionRecord step} {hysteresisConditions_1 provenance_1 : SFT.Host.Canonical.Value} :
+    Switching.mk first last path opposed fields fieldDriven hysteresisConditions provenance = Switching.mk first_1 last_1 path_1 opposed_1 fields_1 fieldDriven_1 hysteresisConditions_1 provenance_1 ↔ first = first_1 ∧ last = last_1 ∧ path ≍ path_1 ∧ fields = fields_1 ∧ hysteresisConditions = hysteresisConditions_1 ∧ provenance = provenance_1 := by
+  constructor
+  · exact Switching.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    rfl
+
 
 variable {P S T CS C : Type}
 

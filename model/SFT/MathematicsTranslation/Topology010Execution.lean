@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1812
 import SFT.MathematicsTranslation.TopologyExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Topology010Execution
 open Topology.Entry010
 

@@ -1,6 +1,11 @@
 import SFT.Materials.MatValidExperiment
 import SFT.Chemistry.HandoffSource
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.MatValidIndependent
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 abbrev Certificates := List (String × Value)
 def surface (n : String) : Except String (List String × String) := do
@@ -31,8 +36,8 @@ def complete (n : String) (members : List String) (reg v census : Value) (certs 
   let some current := memberRow cs cid | return false
   let receipt ← field current "receipt_hash"
   let folder := "claims/" ++ cid ++ "/"
-  let candidates := certs.filter (fun p => p.1.startsWith (folder ++ "certificate") && p.1.endsWith ".json" &&
-    !(p.1.drop folder.length).toString.contains "/" && sameValue (get p.2 "engine_receipt_hash") receipt)
+  let candidates := certs.filter (fun p => SFT.Host.Text.isPrefix (folder ++ "certificate").toUTF8.data.toList p.1.toUTF8.data.toList && SFT.Host.Text.isPrefix ".json".toUTF8.data.toList.reverse p.1.toUTF8.data.toList.reverse &&
+    !((SFT.Host.Text.chars p.1).drop (SFT.Host.Text.chars folder).length).contains '/' && sameValue (get p.2 "engine_receipt_hash") receipt)
   if candidates.length != 1 then return false
  pure true
 

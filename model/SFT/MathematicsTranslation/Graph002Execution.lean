@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1732
 import SFT.MathematicsTranslation.GraphExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Graph002Execution
 open Graph.Entry002
 
@@ -50,6 +51,27 @@ theorem oneAdmitted : ∃ cs, Admitted spec.dimensions cs ∧ ∀ ys, Admitted s
 end SFT.MathematicsTranslation.Graph002Execution
 
 namespace SFT.MathematicsTranslation.Graph
+private theorem nRefl (n : Nat) : (n == n) = true := by
+  induction n with
+  | zero => rfl
+  | succ n ih => exact ih
+private theorem vecEq (xs ys : List Nat) : (xs == ys) = true ↔ xs = ys := by
+  induction xs generalizing ys with
+  | nil =>
+    cases ys
+    · exact ⟨fun _ => rfl,fun _ => rfl⟩
+    · constructor <;> intro h <;> cases h
+  | cons x xs ih =>
+    cases ys with
+    | nil => constructor <;> intro h <;> cases h
+    | cons y ys =>
+      change ((x == y) && (xs == ys)) = true ↔ _
+      constructor
+      · intro h
+        have p : (x == y) = true ∧ (xs == ys) = true := by
+          revert h; cases x == y <;> cases xs == ys <;> decide
+        rw [Nat.eq_of_beq_eq_true p.1,(ih _).mp p.2]
+      · intro h; cases h; rw [nRefl,(ih _).mpr rfl]; rfl
 theorem unchangedFold (step : List Nat → List Nat) (s : List Nat)
     (h : step s = s) (ticks : List Nat) :
     ticks.foldl (fun t _ => step t) s = s := by
@@ -63,16 +85,59 @@ theorem earlyStopExact (step : List Nat → List Nat) (s : List Nat) (ticks : Li
   | nil => rfl
   | cons x xs ih =>
     rw [List.length_cons, untilStable, List.foldl_cons]
-    by_cases h : step s = s
-    · simp [h, unchangedFold step s h xs]
-    · simp [h, ih]
+    cases h : step s == s with
+    | true =>
+      have a := (vecEq _ _).mp h
+      rw [a,unchangedFold step s a xs]; rfl
+    | false => exact ih _
+
 end SFT.MathematicsTranslation.Graph
 
 namespace SFT.MathematicsTranslation.Graph
 
 private def endpoints (es : List Edge) := es.flatMap fun (a,b) => [a,b]
-private def missing (u seen : List Nat) := u.filter fun x => decide (x ∉ seen)
-private def gains (u s t : List Nat) : Prop := t = s ∨ (missing u t).length < (missing u s).length
+private def gaps : List Nat → List Nat → Nat
+  | [], _ => 0
+  | x::xs, seen => gaps xs seen + (if seen.contains x then 0 else 1)
+private def gains (u s t : List Nat) : Prop := t = s ∨ gaps u t < gaps u s
+
+private theorem gapsBound (u s : List Nat) : gaps u s ≤ u.length := by
+  induction u with
+  | nil => exact Nat.le_refl _
+  | cons x xs ih =>
+    rw [gaps,List.length_cons]
+    exact Nat.add_le_add ih (by split <;> decide)
+
+private theorem appendHit (x b : Nat) (s : List Nat) :
+    (s ++ [b]).contains x = (s.contains x || x == b) := by
+  induction s with
+  | nil => change List.elem x [b] = (false || x == b); rw [List.elem.eq_2]; cases x == b <;> rfl
+  | cons y ys ih =>
+    unfold List.contains at *
+    rw [List.cons_append,List.elem.eq_2,List.elem.eq_2 x y ys]
+    cases x == y
+    · exact ih
+    · rfl
+
+private theorem gapMono (u s : List Nat) (b : Nat) : gaps u (s ++ [b]) ≤ gaps u s := by
+  induction u with
+  | nil => exact Nat.le_refl _
+  | cons x xs ih =>
+    rw [gaps,gaps,appendHit]
+    exact Nat.add_le_add ih (by cases s.contains x <;> cases x == b <;> decide)
+
+private theorem gapStrict (u s : List Nat) (b : Nat) (hb : b ∈ u) (fresh : s.contains b = false) :
+    gaps u (s ++ [b]) < gaps u s := by
+  induction u with
+  | nil => cases hb
+  | cons x xs ih =>
+    rw [gaps,gaps,appendHit]
+    cases hb with
+    | head =>
+      rw [fresh,nRefl]
+      exact Nat.add_lt_add_of_le_of_lt (gapMono xs s b) (by decide)
+    | tail _ h =>
+      exact Nat.add_lt_add_of_lt_of_le (ih h) (by cases s.contains x <;> cases x == b <;> decide)
 
 private theorem gainsTrans {u s t v : List Nat} (h : gains u s t) (k : gains u t v) : gains u s v := by
   rcases h with rfl | h
@@ -86,22 +151,9 @@ private theorem advanceGains (u s : List Nat) (a b : Nat) (hb : b ∈ u) : gains
   split
   next h =>
     right
-    have fresh : b ∉ s := by
-      simp only [Bool.and_eq_true] at h
-      simpa using h.2
-    have refilter : missing u (s ++ [b]) = (missing u s).filter (fun x => decide (x ≠ b)) := by
-      unfold missing
-      rw [List.filter_filter]
-      apply List.filter_congr
-      intro x _
-      by_cases old : x ∈ s <;> by_cases same : x = b <;> simp [old,same]
-    rw [refilter]
-    have present : b ∈ missing u s := by simp [missing,hb,fresh]
-    have smaller := List.length_filter_le (fun x => decide (x ≠ b)) (missing u s)
-    apply Nat.lt_of_le_of_ne smaller
-    intro eq
-    have bad := (List.length_filter_eq_length_iff.mp eq) b present
-    simpa using bad
+    apply gapStrict u s b hb
+    revert h; cases s.contains a <;> cases s.contains b <;> decide
+
   next => exact Or.inl rfl
 
 private theorem sweepGains (both : Bool) (es : List Edge) (s : List Nat) (u : List Nat)
@@ -110,23 +162,27 @@ private theorem sweepGains (both : Bool) (es : List Edge) (s : List Nat) (u : Li
   | nil => exact Or.inl rfl
   | cons e es ih =>
     obtain ⟨a,b⟩ := e
-    obtain ⟨ha,hb⟩ := cover (a,b) (by simp)
-    have tailCover : ∀ e ∈ es, e.1 ∈ u ∧ e.2 ∈ u := fun e he => cover e (by simp [he])
+    obtain ⟨ha,hb⟩ := cover (a,b) (.head _)
+    have tailCover : ∀ e ∈ es, e.1 ∈ u ∧ e.2 ∈ u := fun e he => cover e (.tail _ he)
     have first := advanceGains u s a b hb
     cases both with
     | false => exact gainsTrans first (ih _ tailCover)
     | true => exact gainsTrans (gainsTrans first (advanceGains u _ b a ha)) (ih _ tailCover)
 
 private theorem stops (step : List Nat → List Nat) (u s : List Nat) (fuel : Nat)
-    (progress : ∀ t, gains u t (step t)) (bound : (missing u s).length < fuel) :
+    (progress : ∀ t, gains u t (step t)) (bound : gaps u s < fuel) :
     step (untilStable step s fuel) = untilStable step s fuel := by
   induction fuel generalizing s with
-  | zero => omega
+  | zero => exact (Nat.not_lt_zero _ bound).elim
   | succ n ih =>
-    rcases progress s with h | h
-    · simp [untilStable,h]
-    · have ne : step s ≠ s := by intro eq; rw [eq] at h; omega
-      simpa [untilStable,ne] using ih (step s) (by omega)
+    rw [untilStable]
+    cases test : step s == s with
+    | true => exact (vecEq _ _).mp test
+    | false =>
+      cases progress s with
+      | inl he => have bad := (vecEq _ _).mpr he; rw [test] at bad; cases bad
+      | inr hs => exact ih _ (Nat.lt_of_lt_of_le hs (Nat.le_of_lt_succ bound))
+
 
 theorem saturateStable (both : Bool) (es : List Edge) (start : Nat) :
     sweep both es (saturate both es start) = saturate both es start := by
@@ -134,15 +190,26 @@ theorem saturateStable (both : Bool) (es : List Edge) (start : Nat) :
   · intro t
     apply sweepGains
     intro e he
-    constructor
-    · exact List.mem_flatMap.mpr ⟨e,he,by cases e; simp⟩
-    · exact List.mem_flatMap.mpr ⟨e,he,by cases e; simp⟩
+    clear t
+    induction es with
+    | nil => cases he
+    | cons p ps ih =>
+      obtain ⟨a,b⟩ := p
+      cases he with
+      | head => exact ⟨.head _,.tail _ (.head _)⟩
+      | tail _ h =>
+        obtain ⟨ha,hb⟩ := ih h
+        exact ⟨.tail _ (.tail _ ha),.tail _ (.tail _ hb)⟩
   · have len : (endpoints es).length = 2*es.length := by
       induction es with
       | nil => rfl
-      | cons e es ih => obtain ⟨a,b⟩ := e; simp [endpoints,List.flatMap_cons] at ih ⊢; omega
-    have h := List.length_filter_le (fun x => decide (x ∉ [start])) (endpoints es)
-    unfold missing
-    omega
+      | cons e es ih =>
+        obtain ⟨a,b⟩ := e
+        change (endpoints es).length + 2 = 2*es.length.succ
+        rw [ih,Nat.mul_succ]
+    apply Nat.lt_succ_of_le
+    rw [← len]
+    exact gapsBound _ _
+
 
 end SFT.MathematicsTranslation.Graph

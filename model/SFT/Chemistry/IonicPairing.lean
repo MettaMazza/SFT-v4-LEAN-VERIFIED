@@ -156,12 +156,29 @@ theorem appendedPairRetained (pairs : List Pair) (next prior : Pair) (member : p
 
 -- Ionic and shared support may coexist. The original exact composition
 -- closes their complete retained parts to One; no fitted cutoff is present.
+set_option genInjectivity false in
 structure Character where
  firstIonic : ExactComposition.Component
  otherIonic : List ExactComposition.Component
  shared : List ExactComposition.Component
  complete : ExactComposition.exactComposition (firstIonic::otherIonic++shared) =
    .ok (firstIonic::otherIonic++shared)
+
+theorem Character.mk.inj {firstIonic : SFT.Chemistry.ExactComposition.Component} {otherIonic shared : List SFT.Chemistry.ExactComposition.Component} {complete : SFT.Chemistry.ExactComposition.exactComposition (firstIonic :: otherIonic ++ shared) = Except.ok (firstIonic :: otherIonic ++ shared)} {firstIonic_1 : SFT.Chemistry.ExactComposition.Component} {otherIonic_1 shared_1 : List SFT.Chemistry.ExactComposition.Component} {complete_1 : SFT.Chemistry.ExactComposition.exactComposition (firstIonic_1 :: otherIonic_1 ++ shared_1) = Except.ok (firstIonic_1 :: otherIonic_1 ++ shared_1)} (h : Character.mk firstIonic otherIonic shared complete = Character.mk firstIonic_1 otherIonic_1 shared_1 complete_1) :
+    firstIonic = firstIonic_1 ∧ otherIonic = otherIonic_1 ∧ shared = shared_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Character.mk.inj_iff {firstIonic : SFT.Chemistry.ExactComposition.Component} {otherIonic shared : List SFT.Chemistry.ExactComposition.Component} {complete : SFT.Chemistry.ExactComposition.exactComposition (firstIonic :: otherIonic ++ shared) = Except.ok (firstIonic :: otherIonic ++ shared)} {firstIonic_1 : SFT.Chemistry.ExactComposition.Component} {otherIonic_1 shared_1 : List SFT.Chemistry.ExactComposition.Component} {complete_1 : SFT.Chemistry.ExactComposition.exactComposition (firstIonic_1 :: otherIonic_1 ++ shared_1) = Except.ok (firstIonic_1 :: otherIonic_1 ++ shared_1)} :
+    Character.mk firstIonic otherIonic shared complete = Character.mk firstIonic_1 otherIonic_1 shared_1 complete_1 ↔ firstIonic = firstIonic_1 ∧ otherIonic = otherIonic_1 ∧ shared = shared_1 := by
+  constructor
+  · exact Character.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def ionicComponents (character : Character) := character.firstIonic::character.otherIonic
 def wholeComponents (character : Character) := ionicComponents character ++ character.shared

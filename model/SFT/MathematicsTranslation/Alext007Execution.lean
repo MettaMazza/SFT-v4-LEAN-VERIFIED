@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1715
 import SFT.MathematicsTranslation.AlextExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Alext007Execution
 open Alext.Entry007
 
@@ -51,14 +52,28 @@ end SFT.MathematicsTranslation.Alext007Execution
 
 namespace SFT.MathematicsTranslation.Alext
 
+private theorem positiveDiff {a b : Nat} (h : b < a) : 0 < a - b := by
+  induction b generalizing a with
+  | zero => exact h
+  | succ b ih =>
+    cases a with
+    | zero => exact False.elim (Nat.not_lt_zero _ h)
+    | succ a => rw [Nat.succ_sub_succ]; exact ih (Nat.lt_of_succ_lt_succ h)
+
+set_option genInjectivity false in
 inductive HeldAxis where
   | absent
   | forward (magnitude : Nat) (positive : 0 < magnitude)
   | reverse (magnitude : Nat) (positive : 0 < magnitude)
 
+theorem HeldAxis.forward.inj {x y p q} (h : HeldAxis.forward x p = HeldAxis.forward y q) : x = y := by cases h; rfl
+theorem HeldAxis.forward.inj_iff {x y p q} : HeldAxis.forward x p = HeldAxis.forward y q ↔ x = y := ⟨HeldAxis.forward.inj,by intro h; cases h; rfl⟩
+theorem HeldAxis.reverse.inj {x y p q} (h : HeldAxis.reverse x p = HeldAxis.reverse y q) : x = y := by cases h; rfl
+theorem HeldAxis.reverse.inj_iff {x y p q} : HeldAxis.reverse x p = HeldAxis.reverse y q ↔ x = y := ⟨HeldAxis.reverse.inj,by intro h; cases h; rfl⟩
+
 def resolveAxis (forward reverse : Nat) : HeldAxis :=
-  if h : reverse < forward then .forward (forward-reverse) (by omega)
-  else if h' : forward < reverse then .reverse (reverse-forward) (by omega)
+  if h : reverse < forward then .forward (forward-reverse) (positiveDiff h)
+  else if h' : forward < reverse then .reverse (reverse-forward) (positiveDiff h')
   else .absent
 
 def heldContributions (a b c d : Nat) : Nat × Nat × Nat :=
@@ -69,17 +84,15 @@ def resolveContributions (t : Nat × Nat × Nat) : HeldAxis × HeldAxis :=
 
 theorem absenceExactly (a b : Nat) : resolveAxis a b = .absent ↔ a = b := by
   unfold resolveAxis
-  split
-  · constructor
-    · intro h; cases h
-    · omega
-  · split
-    · constructor
-      · intro h; cases h
-      · omega
-    · constructor
-      · intro _; omega
-      · intro _; rfl
+  by_cases h : b < a
+  · rw [dite_eq_left h]
+    exact ⟨fun e => (nomatch e),fun e => False.elim ((Nat.ne_of_gt h) e)⟩
+  rw [dite_eq_right h]
+  by_cases k : a < b
+  · rw [dite_eq_left k]
+    exact ⟨fun e => (nomatch e),fun e => False.elim ((Nat.ne_of_lt k) e)⟩
+  rw [dite_eq_right k]
+  exact ⟨fun _ => Nat.le_antisymm (Nat.le_of_not_gt h) (Nat.le_of_not_gt k),fun _ => rfl⟩
 
 theorem heldSquare :
     heldContributions 1 1 1 1 = (1,1,2) ∧

@@ -4,6 +4,7 @@ namespace SFT.Materials.PropertyContext
 open SFT.Host.Canonical
 
 -- MATERIALS_OBLIGATIONS[5]: the entire conditional observation boundary.
+set_option genInjectivity false in
 structure Boundary (C : Type) where
  material : MaterialCarrier.Record C
  direction : Value
@@ -11,9 +12,43 @@ structure Boundary (C : Type) where
  history : List Value
  method : Value
 
+theorem Boundary.mk.inj {C : Type} {material : SFT.Materials.MaterialCarrier.Record C} {direction scale : SFT.Host.Canonical.Value} {history : List SFT.Host.Canonical.Value} {method : SFT.Host.Canonical.Value} {material_1 : SFT.Materials.MaterialCarrier.Record C} {direction_1 scale_1 : SFT.Host.Canonical.Value} {history_1 : List SFT.Host.Canonical.Value} {method_1 : SFT.Host.Canonical.Value} (h : Boundary.mk material direction scale history method = Boundary.mk material_1 direction_1 scale_1 history_1 method_1) :
+    material = material_1 ∧ direction = direction_1 ∧ scale = scale_1 ∧ history = history_1 ∧ method = method_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Boundary.mk.inj_iff {C : Type} {material : SFT.Materials.MaterialCarrier.Record C} {direction scale : SFT.Host.Canonical.Value} {history : List SFT.Host.Canonical.Value} {method : SFT.Host.Canonical.Value} {material_1 : SFT.Materials.MaterialCarrier.Record C} {direction_1 scale_1 : SFT.Host.Canonical.Value} {history_1 : List SFT.Host.Canonical.Value} {method_1 : SFT.Host.Canonical.Value} :
+    Boundary.mk material direction scale history method = Boundary.mk material_1 direction_1 scale_1 history_1 method_1 ↔ material = material_1 ∧ direction = direction_1 ∧ scale = scale_1 ∧ history = history_1 ∧ method = method_1 := by
+  constructor
+  · exact Boundary.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
+
+set_option genInjectivity false in
 structure Record (C : Type) where
  boundary : Boundary C
  relation : List (Value × Value)
+
+theorem Record.mk.inj {C : Type} {boundary : Boundary C} {relation : List (SFT.Host.Canonical.Value × SFT.Host.Canonical.Value)} {boundary_1 : Boundary C} {relation_1 : List (SFT.Host.Canonical.Value × SFT.Host.Canonical.Value)} (h : Record.mk boundary relation = Record.mk boundary_1 relation_1) :
+    boundary = boundary_1 ∧ relation = relation_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Record.mk.inj_iff {C : Type} {boundary : Boundary C} {relation : List (SFT.Host.Canonical.Value × SFT.Host.Canonical.Value)} {boundary_1 : Boundary C} {relation_1 : List (SFT.Host.Canonical.Value × SFT.Host.Canonical.Value)} :
+    Record.mk boundary relation = Record.mk boundary_1 relation_1 ↔ boundary = boundary_1 ∧ relation = relation_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {C : Type}
 

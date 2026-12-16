@@ -7,12 +7,31 @@ open SFT.Foundation.CommonRefinement
 -- MATERIALS_OBLIGATIONS[14]: the labels and phase traces are the probe
 -- carrier. The return test is computed over every site, not supplied as a
 -- premise asserting that a probe is coherent. Phase is a representation type.
+set_option genInjectivity false in
 structure Probe (Phase : Type) where
  label : String
  source : MechanicalEvents.Event Phase
  arrival : String → MechanicalEvents.Event Phase
  path : (site : String) → MechanicalEvents.Path source (arrival site)
  support : String → PositiveFraction
+
+theorem Probe.mk.inj {Phase : Type} {label : String} {source : SFT.Physics.MechanicalEvents.Event Phase} {arrival : String → SFT.Physics.MechanicalEvents.Event Phase} {path : (site : String) → SFT.Physics.MechanicalEvents.Path source (arrival site)} {support : String → SFT.Foundation.ExactOperations.PositiveFraction} {label_1 : String} {source_1 : SFT.Physics.MechanicalEvents.Event Phase} {arrival_1 : String → SFT.Physics.MechanicalEvents.Event Phase} {path_1 : (site : String) → SFT.Physics.MechanicalEvents.Path source_1 (arrival_1 site)} {support_1 : String → SFT.Foundation.ExactOperations.PositiveFraction} (h : Probe.mk label source arrival path support = Probe.mk label_1 source_1 arrival_1 path_1 support_1) :
+    label = label_1 ∧ source = source_1 ∧ arrival = arrival_1 ∧ path ≍ path_1 ∧ support = support_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, HEq.rfl, rfl⟩
+
+theorem Probe.mk.inj_iff {Phase : Type} {label : String} {source : SFT.Physics.MechanicalEvents.Event Phase} {arrival : String → SFT.Physics.MechanicalEvents.Event Phase} {path : (site : String) → SFT.Physics.MechanicalEvents.Path source (arrival site)} {support : String → SFT.Foundation.ExactOperations.PositiveFraction} {label_1 : String} {source_1 : SFT.Physics.MechanicalEvents.Event Phase} {arrival_1 : String → SFT.Physics.MechanicalEvents.Event Phase} {path_1 : (site : String) → SFT.Physics.MechanicalEvents.Path source_1 (arrival_1 site)} {support_1 : String → SFT.Foundation.ExactOperations.PositiveFraction} :
+    Probe.mk label source arrival path support = Probe.mk label_1 source_1 arrival_1 path_1 support_1 ↔ label = label_1 ∧ source = source_1 ∧ arrival = arrival_1 ∧ path ≍ path_1 ∧ support = support_1 := by
+  constructor
+  · exact Probe.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 variable {Phase : Type}
 
@@ -26,6 +45,10 @@ def returnTest [DecidableEq Phase] (p : Probe Phase) : List String → Bool
  | [] => true
  | site::rest => if (p.arrival site).carrier = p.source.carrier then returnTest p rest else false
 
+theorem returnCons [DecidableEq Phase] (p : Probe Phase) (site : String) (rest : List String) :
+   returnTest p (site::rest) =
+     (if (p.arrival site).carrier = p.source.carrier then returnTest p rest else false) := rfl
+
 theorem returnTestExactly [DecidableEq Phase] (p : Probe Phase) (sites : List String) :
  returnTest p sites = true ↔ completeReturn p sites := by
  induction sites with
@@ -34,19 +57,19 @@ theorem returnTestExactly [DecidableEq Phase] (p : Probe Phase) (sites : List St
    · intro _ site h; cases h
    · intro _; rfl
  | cons site rest ih =>
-   unfold returnTest
-   split
-   · rename_i same
+   rw [returnCons]
+   by_cases same : (p.arrival site).carrier = p.source.carrier
+   · rw [ite_eq_left same]
      constructor
      · intro h a ha
        cases ha with
        | head => exact same
        | tail _ held => exact ih.mp h a held
      · intro h; exact ih.mpr (fun a ha => h a (.tail _ ha))
-   · rename_i different
+   · rw [ite_eq_right same]
      constructor
      · intro h; cases h
-     · intro h; exact False.elim (different (h site (.head _)))
+     · intro h; exact False.elim (same (h site (.head _)))
 
 def reciprocalSupport [DecidableEq Phase] (sites : List String) (probes : List (Probe Phase)) :=
  WaveDiffraction.retained (fun p => returnTest p sites) probes

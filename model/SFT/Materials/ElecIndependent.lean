@@ -1,6 +1,13 @@
+import SFT.Host.RationalArithmetic
 import SFT.Materials.ElecLedgerSource
 import Std
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.ElecIndependent
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def relation : String → Except String String
@@ -23,7 +30,7 @@ def reconstruct (cid : String) : Bool :=
   (2:Rat)/8 == 1/4,(2:Rat)/5+3/5 == 1,(2:Rat)/5+3/5 == 1,2+3 == 5,5-3 == 2,5-3 == 2,
   5-3 == 2,2+3+5 == 10,5-3 == 2]
  let ids := ["SFT-MAT-ELEC-CONDUCTIVITY-RESISTIVITY-001", "SFT-MAT-ELEC-MOBILITY-CONCENTRATION-002", "SFT-MAT-ELEC-HALL-RESPONSE-003", "SFT-MAT-ELEC-DIELECTRIC-LOSS-004", "SFT-MAT-ELEC-IONIC-TRANSFERENCE-005", "SFT-MAT-ELEC-MIXED-TRANSPORT-006", "SFT-MAT-ELEC-FINITE-BARRIER-TUNNELLING-007", "SFT-MAT-ELEC-BAND-ALIGNMENT-008", "SFT-MAT-ELEC-CARRIER-CONFINEMENT-009", "SFT-MAT-ELEC-DEFECT-TRAP-STATES-010", "SFT-MAT-ELEC-SCREENING-DEPLETION-011", "SFT-MAT-ELEC-ELECTROCHEMICAL-INSERTION-012"]
- tests[ids.idxOf cid]?.getD false
+ (tests.drop (ids.idxOf cid)).head?.getD false
 
 def surface (cid : String) : Except String (List String × String) := do
  let axes := [("answer-only","complete-positive-electrical-carrier"),

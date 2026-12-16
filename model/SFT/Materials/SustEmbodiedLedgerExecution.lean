@@ -1,6 +1,8 @@
+import SFT.Host.RationalArithmetic
 import SFT.Materials.SustEmbodiedLedgerEntryEvidence
 import SFT.Materials.SustLedgerExperiment
 import SFT.Materials.SustIndependent
+open scoped SFT.Host.RationalArithmetic
 namespace SFT.Materials.SustEmbodiedLedgerExecution
 open SFT.Host.Canonical
 def specification : SustLedgerExperiment.Spec :=

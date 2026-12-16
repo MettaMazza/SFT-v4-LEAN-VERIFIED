@@ -3,12 +3,29 @@ namespace SFT.Physics.GravityEquivalence
 
 -- EQUIVALENCE compares local complete event traces. A constituent label
 -- cannot change the free causal path class under universal response.
+set_option genInjectivity false in
 structure UniversalFreeResponse (Constituent Trace : Type) where
  common : Trace
  gravitational : Constituent → Trace
  referenceChange : Constituent → Trace
  gravityUniversal : ∀ c, gravitational c = common
  referenceUniversal : ∀ c, referenceChange c = common
+
+theorem UniversalFreeResponse.mk.inj {Constituent Trace : Type} {common : Trace} {gravitational referenceChange : Constituent → Trace} {gravityUniversal : ∀ (c : Constituent), gravitational c = common} {referenceUniversal : ∀ (c : Constituent), referenceChange c = common} {common_1 : Trace} {gravitational_1 referenceChange_1 : Constituent → Trace} {gravityUniversal_1 : ∀ (c : Constituent), gravitational_1 c = common_1} {referenceUniversal_1 : ∀ (c : Constituent), referenceChange_1 c = common_1} (h : UniversalFreeResponse.mk common gravitational referenceChange gravityUniversal referenceUniversal = UniversalFreeResponse.mk common_1 gravitational_1 referenceChange_1 gravityUniversal_1 referenceUniversal_1) :
+    common = common_1 ∧ gravitational = gravitational_1 ∧ referenceChange = referenceChange_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem UniversalFreeResponse.mk.inj_iff {Constituent Trace : Type} {common : Trace} {gravitational referenceChange : Constituent → Trace} {gravityUniversal : ∀ (c : Constituent), gravitational c = common} {referenceUniversal : ∀ (c : Constituent), referenceChange c = common} {common_1 : Trace} {gravitational_1 referenceChange_1 : Constituent → Trace} {gravityUniversal_1 : ∀ (c : Constituent), gravitational_1 c = common_1} {referenceUniversal_1 : ∀ (c : Constituent), referenceChange_1 c = common_1} :
+    UniversalFreeResponse.mk common gravitational referenceChange gravityUniversal referenceUniversal = UniversalFreeResponse.mk common_1 gravitational_1 referenceChange_1 gravityUniversal_1 referenceUniversal_1 ↔ common = common_1 ∧ gravitational = gravitational_1 ∧ referenceChange = referenceChange_1 := by
+  constructor
+  · exact UniversalFreeResponse.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 variable {Constituent Trace Result : Type}
 

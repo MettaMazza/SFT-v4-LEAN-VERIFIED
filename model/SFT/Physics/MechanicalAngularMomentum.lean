@@ -2,6 +2,7 @@ import SFT.Physics.MechanicalAngularMotion
 namespace SFT.Physics.MechanicalAngularMomentum
 open MechanicalEvents MechanicalDuration SFT.Mathematics.FoldScalar
 
+set_option genInjectivity false in
 structure AngularMomentum (Part Support State ClockState : Type) where
   separation : MechanicalLocation.Displacement Support
   momentum : MechanicalMomentum.Momentum Part Support State ClockState
@@ -10,6 +11,24 @@ structure AngularMomentum (Part Support State ClockState : Type) where
   trailing : Path momentum.velocity.last cycle.recurrence.last
   complete : MechanicalAngularMotion.join
     (MechanicalAngularMotion.join leading momentum.velocity.path) trailing = cycle.recurrence.path
+
+theorem AngularMomentum.mk.inj {Part Support State ClockState : Type} {separation : SFT.Physics.MechanicalLocation.Displacement Support} {momentum : SFT.Physics.MechanicalMomentum.Momentum Part Support State ClockState} {cycle : SFT.Physics.MechanicalAngularMotion.Cycle State} {leading : SFT.Physics.MechanicalEvents.Path (SFT.Physics.MechanicalDuration.Recurrence.first (SFT.Physics.MechanicalAngularMotion.Cycle.recurrence cycle)) (SFT.Physics.MechanicalVelocity.Velocity.first (SFT.Physics.MechanicalMomentum.Momentum.velocity momentum))} {trailing : SFT.Physics.MechanicalEvents.Path (SFT.Physics.MechanicalVelocity.Velocity.last (SFT.Physics.MechanicalMomentum.Momentum.velocity momentum)) (SFT.Physics.MechanicalDuration.Recurrence.last (SFT.Physics.MechanicalAngularMotion.Cycle.recurrence cycle))} {complete : SFT.Physics.MechanicalAngularMotion.join (SFT.Physics.MechanicalAngularMotion.join leading (SFT.Physics.MechanicalVelocity.Velocity.path (SFT.Physics.MechanicalMomentum.Momentum.velocity momentum))) trailing = SFT.Physics.MechanicalDuration.Recurrence.path (SFT.Physics.MechanicalAngularMotion.Cycle.recurrence cycle)} {separation_1 : SFT.Physics.MechanicalLocation.Displacement Support} {momentum_1 : SFT.Physics.MechanicalMomentum.Momentum Part Support State ClockState} {cycle_1 : SFT.Physics.MechanicalAngularMotion.Cycle State} {leading_1 : SFT.Physics.MechanicalEvents.Path (SFT.Physics.MechanicalDuration.Recurrence.first (SFT.Physics.MechanicalAngularMotion.Cycle.recurrence cycle_1)) (SFT.Physics.MechanicalVelocity.Velocity.first (SFT.Physics.MechanicalMomentum.Momentum.velocity momentum_1))} {trailing_1 : SFT.Physics.MechanicalEvents.Path (SFT.Physics.MechanicalVelocity.Velocity.last (SFT.Physics.MechanicalMomentum.Momentum.velocity momentum_1)) (SFT.Physics.MechanicalDuration.Recurrence.last (SFT.Physics.MechanicalAngularMotion.Cycle.recurrence cycle_1))} {complete_1 : SFT.Physics.MechanicalAngularMotion.join (SFT.Physics.MechanicalAngularMotion.join leading_1 (SFT.Physics.MechanicalVelocity.Velocity.path (SFT.Physics.MechanicalMomentum.Momentum.velocity momentum_1))) trailing_1 = SFT.Physics.MechanicalDuration.Recurrence.path (SFT.Physics.MechanicalAngularMotion.Cycle.recurrence cycle_1)} (h : AngularMomentum.mk separation momentum cycle leading trailing complete = AngularMomentum.mk separation_1 momentum_1 cycle_1 leading_1 trailing_1 complete_1) :
+    separation = separation_1 ∧ momentum = momentum_1 ∧ cycle = cycle_1 ∧ leading ≍ leading_1 ∧ trailing ≍ trailing_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, HEq.rfl, HEq.rfl⟩
+
+theorem AngularMomentum.mk.inj_iff {Part Support State ClockState : Type} {separation : SFT.Physics.MechanicalLocation.Displacement Support} {momentum : SFT.Physics.MechanicalMomentum.Momentum Part Support State ClockState} {cycle : SFT.Physics.MechanicalAngularMotion.Cycle State} {leading : SFT.Physics.MechanicalEvents.Path (SFT.Physics.MechanicalDuration.Recurrence.first (SFT.Physics.MechanicalAngularMotion.Cycle.recurrence cycle)) (SFT.Physics.MechanicalVelocity.Velocity.first (SFT.Physics.MechanicalMomentum.Momentum.velocity momentum))} {trailing : SFT.Physics.MechanicalEvents.Path (SFT.Physics.MechanicalVelocity.Velocity.last (SFT.Physics.MechanicalMomentum.Momentum.velocity momentum)) (SFT.Physics.MechanicalDuration.Recurrence.last (SFT.Physics.MechanicalAngularMotion.Cycle.recurrence cycle))} {complete : SFT.Physics.MechanicalAngularMotion.join (SFT.Physics.MechanicalAngularMotion.join leading (SFT.Physics.MechanicalVelocity.Velocity.path (SFT.Physics.MechanicalMomentum.Momentum.velocity momentum))) trailing = SFT.Physics.MechanicalDuration.Recurrence.path (SFT.Physics.MechanicalAngularMotion.Cycle.recurrence cycle)} {separation_1 : SFT.Physics.MechanicalLocation.Displacement Support} {momentum_1 : SFT.Physics.MechanicalMomentum.Momentum Part Support State ClockState} {cycle_1 : SFT.Physics.MechanicalAngularMotion.Cycle State} {leading_1 : SFT.Physics.MechanicalEvents.Path (SFT.Physics.MechanicalDuration.Recurrence.first (SFT.Physics.MechanicalAngularMotion.Cycle.recurrence cycle_1)) (SFT.Physics.MechanicalVelocity.Velocity.first (SFT.Physics.MechanicalMomentum.Momentum.velocity momentum_1))} {trailing_1 : SFT.Physics.MechanicalEvents.Path (SFT.Physics.MechanicalVelocity.Velocity.last (SFT.Physics.MechanicalMomentum.Momentum.velocity momentum_1)) (SFT.Physics.MechanicalDuration.Recurrence.last (SFT.Physics.MechanicalAngularMotion.Cycle.recurrence cycle_1))} {complete_1 : SFT.Physics.MechanicalAngularMotion.join (SFT.Physics.MechanicalAngularMotion.join leading_1 (SFT.Physics.MechanicalVelocity.Velocity.path (SFT.Physics.MechanicalMomentum.Momentum.velocity momentum_1))) trailing_1 = SFT.Physics.MechanicalDuration.Recurrence.path (SFT.Physics.MechanicalAngularMotion.Cycle.recurrence cycle_1)} :
+    AngularMomentum.mk separation momentum cycle leading trailing complete = AngularMomentum.mk separation_1 momentum_1 cycle_1 leading_1 trailing_1 complete_1 ↔ separation = separation_1 ∧ momentum = momentum_1 ∧ cycle = cycle_1 ∧ leading ≍ leading_1 ∧ trailing ≍ trailing_1 := by
+  constructor
+  · exact AngularMomentum.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 def value {Part Support State ClockState : Type}
     (a : AngularMomentum Part Support State ClockState) : Scalar :=
@@ -53,12 +72,30 @@ theorem changedCycleDistinguished {Part Support State ClockState : Type}
 def angularScalar {Part Support State ClockState : Type}
     (a : AngularMomentum Part Support State ClockState) := value a
 
+set_option genInjectivity false in
 structure Torque (Part Support State ClockState Clock : Type) where
   first : Event (AngularMomentum Part Support State ClockState)
   last : Event (AngularMomentum Part Support State ClockState)
   interval : Path first last
   clock : Recurrence Clock
   present : 0 < count interval
+
+theorem Torque.mk.inj {Part Support State ClockState Clock : Type} {first last : SFT.Physics.MechanicalEvents.Event (AngularMomentum Part Support State ClockState)} {interval : SFT.Physics.MechanicalEvents.Path first last} {clock : SFT.Physics.MechanicalDuration.Recurrence Clock} {present : 0 < SFT.Physics.MechanicalEvents.count interval} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event (AngularMomentum Part Support State ClockState)} {interval_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {clock_1 : SFT.Physics.MechanicalDuration.Recurrence Clock} {present_1 : 0 < SFT.Physics.MechanicalEvents.count interval_1} (h : Torque.mk first last interval clock present = Torque.mk first_1 last_1 interval_1 clock_1 present_1) :
+    first = first_1 ∧ last = last_1 ∧ interval ≍ interval_1 ∧ clock = clock_1 := by
+  cases h
+  exact ⟨rfl, rfl, HEq.rfl, rfl⟩
+
+theorem Torque.mk.inj_iff {Part Support State ClockState Clock : Type} {first last : SFT.Physics.MechanicalEvents.Event (AngularMomentum Part Support State ClockState)} {interval : SFT.Physics.MechanicalEvents.Path first last} {clock : SFT.Physics.MechanicalDuration.Recurrence Clock} {present : 0 < SFT.Physics.MechanicalEvents.count interval} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event (AngularMomentum Part Support State ClockState)} {interval_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {clock_1 : SFT.Physics.MechanicalDuration.Recurrence Clock} {present_1 : 0 < SFT.Physics.MechanicalEvents.count interval_1} :
+    Torque.mk first last interval clock present = Torque.mk first_1 last_1 interval_1 clock_1 present_1 ↔ first = first_1 ∧ last = last_1 ∧ interval ≍ interval_1 ∧ clock = clock_1 := by
+  constructor
+  · exact Torque.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def before {Part Support State ClockState Clock : Type}
     (a : Torque Part Support State ClockState Clock) := a.first.carrier

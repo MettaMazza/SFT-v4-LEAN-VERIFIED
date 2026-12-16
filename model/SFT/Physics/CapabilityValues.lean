@@ -59,6 +59,7 @@ def heldLabel (family label : String) : Except String HeldLabel :=
     else .error "held labels require a named family and label"
   else .error "held labels require a named family and label"
 
+set_option genInjectivity false in
 inductive Value where
  | emptyOne : String → Value
  | count : PositiveCount → Value
@@ -67,6 +68,100 @@ inductive Value where
  | word : List Value → Value
  | pair : Value → Value → Value
  | table : List (Value × Value) → Value
+
+theorem Value.count.inj {a a_1 : PositiveCount} (h : Value.count a = Value.count a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Value.count.inj_iff {a a_1 : PositiveCount} :
+    Value.count a = Value.count a_1 ↔ a = a_1 := by
+  constructor
+  · exact Value.count.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Value.emptyOne.inj {a a_1 : String} (h : Value.emptyOne a = Value.emptyOne a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Value.emptyOne.inj_iff {a a_1 : String} :
+    Value.emptyOne a = Value.emptyOne a_1 ↔ a = a_1 := by
+  constructor
+  · exact Value.emptyOne.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Value.label.inj {a a_1 : HeldLabel} (h : Value.label a = Value.label a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Value.label.inj_iff {a a_1 : HeldLabel} :
+    Value.label a = Value.label a_1 ↔ a = a_1 := by
+  constructor
+  · exact Value.label.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Value.pair.inj {a a_1 a_2 a_3 : Value} (h : Value.pair a a_1 = Value.pair a_2 a_3) :
+    a = a_2 ∧ a_1 = a_3 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Value.pair.inj_iff {a a_1 a_2 a_3 : Value} :
+    Value.pair a a_1 = Value.pair a_2 a_3 ↔ a = a_2 ∧ a_1 = a_3 := by
+  constructor
+  · exact Value.pair.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+theorem Value.ratio.inj {a a_1 a_2 a_3 : PositiveCount} (h : Value.ratio a a_1 = Value.ratio a_2 a_3) :
+    a = a_2 ∧ a_1 = a_3 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Value.ratio.inj_iff {a a_1 a_2 a_3 : PositiveCount} :
+    Value.ratio a a_1 = Value.ratio a_2 a_3 ↔ a = a_2 ∧ a_1 = a_3 := by
+  constructor
+  · exact Value.ratio.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+theorem Value.table.inj {a a_1 : List (Value × Value)} (h : Value.table a = Value.table a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Value.table.inj_iff {a a_1 : List (Value × Value)} :
+    Value.table a = Value.table a_1 ↔ a = a_1 := by
+  constructor
+  · exact Value.table.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Value.word.inj {a a_1 : List Value} (h : Value.word a = Value.word a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Value.word.inj_iff {a a_1 : List Value} :
+    Value.word a = Value.word a_1 ↔ a = a_1 := by
+  constructor
+  · exact Value.word.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 mutual
  def equal : Value → Value → Bool

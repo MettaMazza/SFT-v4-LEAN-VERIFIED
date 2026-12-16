@@ -1,14 +1,60 @@
 import SFT.Physics.MatterExchange
 namespace SFT.Physics.MatterConservedLabels
 
+set_option genInjectivity false in
 inductive Destination (Carrier : Type) where
   | output : Carrier → Destination Carrier
   | boundary : String → Carrier → Destination Carrier
 
+theorem Destination.boundary.inj {Carrier : Type} {a : String} {a_1 : Carrier} {a_2 : String} {a_3 : Carrier} (h : Destination.boundary a a_1 = Destination.boundary a_2 a_3) :
+    a = a_2 ∧ a_1 = a_3 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Destination.boundary.inj_iff {Carrier : Type} {a : String} {a_1 : Carrier} {a_2 : String} {a_3 : Carrier} :
+    Destination.boundary a a_1 = Destination.boundary a_2 a_3 ↔ a = a_2 ∧ a_1 = a_3 := by
+  constructor
+  · exact Destination.boundary.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+theorem Destination.output.inj {Carrier : Type} {a a_1 : Carrier} (h : Destination.output a = Destination.output a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Destination.output.inj_iff {Carrier : Type} {a a_1 : Carrier} :
+    Destination.output a = Destination.output a_1 ↔ a = a_1 := by
+  constructor
+  · exact Destination.output.inj
+  · rintro h0
+    cases h0
+    rfl
+
+
+set_option genInjectivity false in
 structure Flow (Label Carrier : Type) where
   label : Label
   input : Carrier
   destination : Destination Carrier
+
+theorem Flow.mk.inj {Label Carrier : Type} {label : Label} {input : Carrier} {destination : Destination Carrier} {label_1 : Label} {input_1 : Carrier} {destination_1 : Destination Carrier} (h : Flow.mk label input destination = Flow.mk label_1 input_1 destination_1) :
+    label = label_1 ∧ input = input_1 ∧ destination = destination_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Flow.mk.inj_iff {Label Carrier : Type} {label : Label} {input : Carrier} {destination : Destination Carrier} {label_1 : Label} {input_1 : Carrier} {destination_1 : Destination Carrier} :
+    Flow.mk label input destination = Flow.mk label_1 input_1 destination_1 ↔ label = label_1 ∧ input = input_1 ∧ destination = destination_1 := by
+  constructor
+  · exact Flow.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def inputs {Label Carrier : Type} (rows : List (Flow Label Carrier)) :=
   rows.map (fun r => (r.label,r.input))

@@ -10,7 +10,12 @@ import SFT.MathematicsTranslation.ObligationEntry2765
 import SFT.MathematicsTranslation.ObligationEntry2766
 import SFT.MathematicsTranslation.ObligationEntry2767
 import SFT.MathematicsTranslation.ObligationEntry2768
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.PublishedReconstruction
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 /-- Fixed inputs from the published V3 revision. Archived certificate bindings remain available on each original entry. -/
 def binding : Nat → Option ObligationExecution.Binding
   | 2757 => some { ObligationEntry2757.binding with expectedManifest := "sha256:3e672c4f7395d73e9dbddf8bc228570dc95805121218bed8cfc5965b36b278da" }

@@ -16,6 +16,13 @@ def unvisitedNeighbors (edges : Boundary) (held : String) (visited : List String
     | none => tail
     | some node => if has visited node then tail else node :: tail
 
+theorem unvisitedCons (edge : String × String) (rest : Boundary) (held : String) (visited : List String) :
+    unvisitedNeighbors (edge :: rest) held visited =
+    (match edgeNeighbor edge held with
+     | none => unvisitedNeighbors rest held visited
+     | some node => if has visited node then unvisitedNeighbors rest held visited
+       else node :: unvisitedNeighbors rest held visited) := rfl
+
 theorem neighborEndpoint (edge : String × String) (held node : String)
     (found : edgeNeighbor edge held = some node) : node = edge.1 ∨ node = edge.2 := by
   unfold edgeNeighbor at found
@@ -31,7 +38,7 @@ theorem neighborsSupported (edges : Boundary) (held node : String) (visited : Li
   induction edges with
   | nil => cases member
   | cons edge rest ih =>
-    unfold unvisitedNeighbors at member
+    rw [unvisitedCons] at member
     cases found : edgeNeighbor edge held with
     | none =>
       rw [found] at member
@@ -40,10 +47,12 @@ theorem neighborsSupported (edges : Boundary) (held node : String) (visited : Li
     | some n =>
       rw [found] at member
       dsimp only at member
-      split at member
-      · obtain ⟨e,he,same⟩ := ih member
+      by_cases seen : has visited n = true
+      · rw [ite_eq_left seen] at member
+        obtain ⟨e,he,same⟩ := ih member
         exact ⟨e,List.Mem.tail edge he,same⟩
-      · cases member with
+      · rw [ite_eq_right seen] at member
+        cases member with
         | head => exact ⟨edge,List.Mem.head rest,neighborEndpoint edge held node found⟩
         | tail _ hm =>
           obtain ⟨e,he,same⟩ := ih hm
@@ -218,7 +227,7 @@ theorem neighborsOccurrence (edges : Boundary) (held node : String) (visited : L
     · intro h; cases h
     · intro h; obtain ⟨edge,he,_⟩ := h.1; cases he
   | cons edge rest ih =>
-    unfold unvisitedNeighbors
+    rw [unvisitedCons]
     cases found : edgeNeighbor edge held with
     | none =>
       dsimp only
@@ -367,14 +376,15 @@ theorem pathDistanceTrace (nodes : List String) (edges : Boundary) (origin targe
     (different : origin ≠ target) (success : pathDistance nodes edges origin target = .ok (some result)) :
     UndirectedTrace edges origin target result := by
   unfold pathDistance at success
-  split at success
-  · have found : pathLoop edges target (initialPathState edges origin) = some result := Except.ok.inj success
+  by_cases held : (has nodes origin && has nodes target) = true
+  · rw [ite_eq_left held, ite_eq_right different] at success
+    have found : pathLoop edges target (initialPathState edges origin) = some result := Except.ok.inj success
     apply pathLoopTrace edges origin target (initialPathState edges origin) ?_ result found
     intro item h
     cases h with
     | head => exact UndirectedTrace.start
     | tail _ h => cases h
-  · cases success
+  · rw [ite_eq_right held] at success; cases success
 
 -- The source returns immediately at the first matching neighbor. Otherwise it
 -- appends every extension in edge order, including repeated queue entries.
@@ -398,12 +408,23 @@ def scanSourceEdges (target held : String) (path visited : List String) : Bounda
         | .inl result => .inl result
         | .inr pending => .inr ((node,path ++ [node]) :: pending)
 
+theorem scanSourceCons (edge : String × String) (rest : Boundary) (target held : String) (path visited : List String) :
+    scanSourceEdges target held path visited (edge::rest) =
+    (match edgeNeighbor edge held with
+    | none => scanSourceEdges target held path visited rest
+    | some node =>
+      if has visited node then scanSourceEdges target held path visited rest
+      else if node = target then .inl (path ++ [node])
+      else match scanSourceEdges target held path visited rest with
+        | .inl result => .inl result
+        | .inr pending => .inr ((node,path ++ [node]) :: pending)) := rfl
+
 theorem scanSourceNeighbors (target held : String) (path visited : List String) (edges : Boundary) :
     scanSourceEdges target held path visited edges = scanNeighbors target path (unvisitedNeighbors edges held visited) := by
   induction edges with
   | nil => rfl
   | cons edge rest ih =>
-    unfold scanSourceEdges unvisitedNeighbors
+    rw [scanSourceCons,unvisitedCons]
     cases found : edgeNeighbor edge held with
     | none => exact ih
     | some node =>
@@ -420,7 +441,8 @@ theorem scanNeighborsDecision (target : String) (path : List String) (neighbors 
   induction neighbors with
   | nil => rfl
   | cons node rest ih =>
-    unfold scanNeighbors has
+    simp -congrConsts only [scanNeighbors]
+    rw [show has (node::rest) target = (if node = target then true else has rest target) from rfl]
     by_cases same : node = target
     · rw [ite_eq_left same,ite_eq_left same]
       cases same

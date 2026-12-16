@@ -30,9 +30,25 @@ theorem exactCapacity (n : Nat) : orbitCapacity (.integer (.ofNat (n+1))) = .ok 
  rw [AlphaCovers.binaryCountTwo,exactOrientations]
  rfl
 
+set_option genInjectivity false in
 inductive Orientation where
  | central
  | boundaryPair (predecessorStep : Nat) (side : Held)
+
+theorem Orientation.boundaryPair.inj {predecessorStep : Nat} {side : SFT.Physics.MechanicalLocation.Held} {predecessorStep_1 : Nat} {side_1 : SFT.Physics.MechanicalLocation.Held} (h : Orientation.boundaryPair predecessorStep side = Orientation.boundaryPair predecessorStep_1 side_1) :
+    predecessorStep = predecessorStep_1 ∧ side = side_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Orientation.boundaryPair.inj_iff {predecessorStep : Nat} {side : SFT.Physics.MechanicalLocation.Held} {predecessorStep_1 : Nat} {side_1 : SFT.Physics.MechanicalLocation.Held} :
+    Orientation.boundaryPair predecessorStep side = Orientation.boundaryPair predecessorStep_1 side_1 ↔ predecessorStep = predecessorStep_1 ∧ side = side_1 := by
+  constructor
+  · exact Orientation.boundaryPair.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 def orientations : Nat → List Orientation
  | 0 => [.central]

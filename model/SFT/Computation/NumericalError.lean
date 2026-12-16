@@ -3,10 +3,38 @@ import SFT.Foundation.ExactCast
 namespace SFT.Computation.NumericalError
 open SFT.Foundation.ExactOperations
 
+set_option genInjectivity false in
 inductive Number where
  | positive : PositiveFraction → Number
  | zero : Number
  | negative : PositiveFraction → Number
+
+theorem Number.negative.inj {a a_1 : SFT.Foundation.ExactOperations.PositiveFraction} (h : Number.negative a = Number.negative a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Number.negative.inj_iff {a a_1 : SFT.Foundation.ExactOperations.PositiveFraction} :
+    Number.negative a = Number.negative a_1 ↔ a = a_1 := by
+  constructor
+  · exact Number.negative.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Number.positive.inj {a a_1 : SFT.Foundation.ExactOperations.PositiveFraction} (h : Number.positive a = Number.positive a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Number.positive.inj_iff {a a_1 : SFT.Foundation.ExactOperations.PositiveFraction} :
+    Number.positive a = Number.positive a_1 ↔ a = a_1 := by
+  constructor
+  · exact Number.positive.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 abbrev Row := String × PositiveFraction × String
 

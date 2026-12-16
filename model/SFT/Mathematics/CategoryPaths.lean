@@ -3,6 +3,29 @@ import SFT.Mathematics.ExactTraceArithmetic
 namespace SFT.Mathematics.CategoryPaths
 
 -- Raw fields are exposed for comparison; admission is exactly makeArrow's guard.
+section
+private def leanQuoted (s : String) : Std.Format :=
+  let digit := fun n : Nat => Char.ofNat (if n < 10 then n + 48 else n + 87)
+  let escape := fun c : Char =>
+    if c == '\n' then ['\\','n'] else if c == '\t' then ['\\','t']
+    else if c == '\\' || c == '"' then ['\\',c]
+    else if c.toNat <= 31 || c.toNat == 127 then ['\\','x',digit (c.toNat / 16),digit (c.toNat % 16)]
+    else [c]
+  .text (String.ofList ('"' :: ((SFT.Host.Text.chars s).flatMap escape ++ ['"'])))
+
+local instance : Repr String := ⟨fun x _ => leanQuoted x⟩
+
+set_option backward.match.sparseCases false
+private def separated : List Std.Format → Std.Format
+  | [] => .nil
+  | a::as => as.foldl (fun x y => x ++ Std.Format.text "," ++ Std.Format.line ++ y) a
+
+private def atomList {α : Type} [Repr α] : List α → Std.Format
+  | [] => "[]"
+  | xs => Std.Format.bracketFill "[" (separated (xs.map repr)) "]"
+
+local instance : Repr (List String) := ⟨fun xs _ => atomList xs⟩
+
 set_option genInjectivity false in
 structure Arrow where
   name : String
@@ -10,6 +33,7 @@ structure Arrow where
   target : String
   trace : List String
   deriving DecidableEq, Repr
+end
 
 theorem Arrow.mk.inj {x0 x1 x2 x3 y0 y1 y2 y3} (h : Arrow.mk x0 x1 x2 x3 = Arrow.mk y0 y1 y2 y3) : x0 = y0 ∧ x1 = y1 ∧ x2 = y2 ∧ x3 = y3 := by
   cases h

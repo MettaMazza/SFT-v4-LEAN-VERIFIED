@@ -1,6 +1,11 @@
 import SFT.MathematicsTranslation.ReversibleKernel
 import SFT.MathematicsTranslation.QuantumCommunicationOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.QuantumCommunicationForms
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 def dimensions (relation : String) : List Dimension := [
   binaryDimension "channel" "Which channel coordinate preserves the quantum obligation?" "partial-or-opaque-channel" "partial-or-opaque-channel removes the required exact channel structure." "complete-source-image-environment-relation" "complete-source-image-environment-relation retains the required exact channel structure.",
   binaryDimension "communication" "Which communication coordinate preserves the quantum obligation?" "imported-protocol-or-security-answer" "imported-protocol-or-security-answer removes the required exact communication structure." relation (relation ++ " retains the required exact communication structure."),

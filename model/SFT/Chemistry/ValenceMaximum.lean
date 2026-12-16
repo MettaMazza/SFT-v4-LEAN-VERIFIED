@@ -2,9 +2,37 @@ import SFT.Chemistry.GroupPeriodCoordinates
 namespace SFT.Chemistry.ValenceMaximum
 inductive Kind where
  | combination | substitution
+set_option genInjectivity false in
 inductive Carrier where
  | atom (record : ElementIdentity.Atom)
  | fragment (record : EntityIdentity.Entity)
+
+theorem Carrier.atom.inj {record record_1 : SFT.Chemistry.ElementIdentity.Atom} (h : Carrier.atom record = Carrier.atom record_1) :
+    record = record_1 := by
+  cases h
+  exact rfl
+
+theorem Carrier.atom.inj_iff {record record_1 : SFT.Chemistry.ElementIdentity.Atom} :
+    Carrier.atom record = Carrier.atom record_1 ↔ record = record_1 := by
+  constructor
+  · exact Carrier.atom.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Carrier.fragment.inj {record record_1 : SFT.Chemistry.EntityIdentity.Entity} (h : Carrier.fragment record = Carrier.fragment record_1) :
+    record = record_1 := by
+  cases h
+  exact rfl
+
+theorem Carrier.fragment.inj_iff {record record_1 : SFT.Chemistry.EntityIdentity.Entity} :
+    Carrier.fragment record = Carrier.fragment record_1 ↔ record = record_1 := by
+  constructor
+  · exact Carrier.fragment.inj
+  · rintro h0
+    cases h0
+    rfl
+
 set_option genInjectivity false in
 structure Boundary where
  carrier : Carrier
@@ -22,11 +50,29 @@ theorem Boundary.mk.inj_iff {x0 x1 y0 y1} : Boundary.mk x0 x1 = Boundary.mk y0 y
     cases h1
     rfl
 
+set_option genInjectivity false in
 structure Trace (boundary : Boundary) where
  kind : Kind
  firstUnivalentPartner : EntityIdentity.Entity
  furtherUnivalentPartners : List EntityIdentity.Entity
  sourceTrace : SFT.Host.Canonical.Value
+
+theorem Trace.mk.inj {boundary : Boundary} {kind : Kind} {firstUnivalentPartner : SFT.Chemistry.EntityIdentity.Entity} {furtherUnivalentPartners : List SFT.Chemistry.EntityIdentity.Entity} {sourceTrace : SFT.Host.Canonical.Value} {kind_1 : Kind} {firstUnivalentPartner_1 : SFT.Chemistry.EntityIdentity.Entity} {furtherUnivalentPartners_1 : List SFT.Chemistry.EntityIdentity.Entity} {sourceTrace_1 : SFT.Host.Canonical.Value} (h : @Trace.mk boundary kind firstUnivalentPartner furtherUnivalentPartners sourceTrace = @Trace.mk boundary kind_1 firstUnivalentPartner_1 furtherUnivalentPartners_1 sourceTrace_1) :
+    kind = kind_1 ∧ firstUnivalentPartner = firstUnivalentPartner_1 ∧ furtherUnivalentPartners = furtherUnivalentPartners_1 ∧ sourceTrace = sourceTrace_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Trace.mk.inj_iff {boundary : Boundary} {kind : Kind} {firstUnivalentPartner : SFT.Chemistry.EntityIdentity.Entity} {furtherUnivalentPartners : List SFT.Chemistry.EntityIdentity.Entity} {sourceTrace : SFT.Host.Canonical.Value} {kind_1 : Kind} {firstUnivalentPartner_1 : SFT.Chemistry.EntityIdentity.Entity} {furtherUnivalentPartners_1 : List SFT.Chemistry.EntityIdentity.Entity} {sourceTrace_1 : SFT.Host.Canonical.Value} :
+    @Trace.mk boundary kind firstUnivalentPartner furtherUnivalentPartners sourceTrace = @Trace.mk boundary kind_1 firstUnivalentPartner_1 furtherUnivalentPartners_1 sourceTrace_1 ↔ kind = kind_1 ∧ firstUnivalentPartner = firstUnivalentPartner_1 ∧ furtherUnivalentPartners = furtherUnivalentPartners_1 ∧ sourceTrace = sourceTrace_1 := by
+  constructor
+  · exact Trace.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def count {boundary : Boundary} (trace : Trace boundary) : Nat := 1 + trace.furtherUnivalentPartners.length
 
@@ -109,10 +155,27 @@ theorem typicalNonmaximumRejected {boundary : Boundary} (first : Trace boundary)
  exact Nat.lt_irrefl _ h
 
 -- The census is retained, including all combination and substitution traces.
+set_option genInjectivity false in
 structure Census where
  boundary : Boundary
  first : Trace boundary
  rest : List (Trace boundary)
+
+theorem Census.mk.inj {boundary : Boundary} {first : Trace boundary} {rest : List (Trace boundary)} {boundary_1 : Boundary} {first_1 : Trace boundary_1} {rest_1 : List (Trace boundary_1)} (h : Census.mk boundary first rest = Census.mk boundary_1 first_1 rest_1) :
+    boundary = boundary_1 ∧ first ≍ first_1 ∧ rest ≍ rest_1 := by
+  cases h
+  exact ⟨rfl, HEq.rfl, HEq.rfl⟩
+
+theorem Census.mk.inj_iff {boundary : Boundary} {first : Trace boundary} {rest : List (Trace boundary)} {boundary_1 : Boundary} {first_1 : Trace boundary_1} {rest_1 : List (Trace boundary_1)} :
+    Census.mk boundary first rest = Census.mk boundary_1 first_1 rest_1 ↔ boundary = boundary_1 ∧ first ≍ first_1 ∧ rest ≍ rest_1 := by
+  constructor
+  · exact Census.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def valence (census : Census) := count (maximum census.first census.rest)
 def extend (census : Census) (fresh : Trace census.boundary) : Census :=

@@ -4,6 +4,7 @@ import SFT.MathematicsTranslation.Binding1723
 import SFT.MathematicsTranslation.CombExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Comb005Execution
 open Comb.Entry005
 
@@ -52,26 +53,42 @@ end SFT.MathematicsTranslation.Comb005Execution
 
 namespace SFT.MathematicsTranslation.CombEnumeration
 
+private theorem rangeStep (m : Nat) : List.range (m+1) = List.range m ++ [m] := by
+  have aux (k : Nat) (acc : List Nat) :
+      List.range.loop k (acc ++ [m]) = List.range.loop k acc ++ [m] := by
+    induction k generalizing acc with
+    | zero => rfl
+    | succ k ih => exact ih (k::acc)
+  exact aux m []
+
+private theorem sizeMap {α β : Type} (xs : List α) (f : α → β) : (xs.map f).length = xs.length := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih => exact congrArg Nat.succ ih
+private theorem foldLast {α : Type} (xs : List Nat) (a : Nat) (step : α → Nat → α) (v : α) :
+    (xs ++ [a]).foldl step v = step (xs.foldl step v) a := by
+  induction xs generalizing v with
+  | nil => rfl
+  | cons x xs ih => exact ih _
 theorem prefixWordCount (alphabet : List Nat) (n : Nat) :
     (words alphabet n).length = alphabet.length ^ n := by
   induction n with
-  | zero => simp [words]
+  | zero => rfl
   | succ n ih =>
     rw [words, Nat.pow_succ']
     apply uniformBranches
     intro x _
-    rw [List.length_map, ih]
+    rw [sizeMap, ih]
 
 theorem suffixWordCount (alphabet : List Nat) (n : Nat) :
     (CombIndependent.words alphabet n).length = alphabet.length ^ n := by
   induction n with
-  | zero => simp [CombIndependent.words]
+  | zero => rfl
   | succ n ih =>
     unfold CombIndependent.words at *
-    rw [List.range_succ, List.foldl_append, Nat.pow_succ, ← ih]
-    simp only [List.foldl_cons, List.foldl_nil]
+    rw [rangeStep, foldLast, Nat.pow_succ, ← ih]
     apply uniformBranches
     intro x _
-    exact List.length_map _
+    exact sizeMap _ _
 
 end SFT.MathematicsTranslation.CombEnumeration

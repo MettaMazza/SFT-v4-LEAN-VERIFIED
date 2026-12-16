@@ -5,12 +5,30 @@ variable {Content : Type}
 
 -- MATERIALS_OBLIGATIONS[19]: an added occupied site versus a changed
 -- occupant at a retained reference site. Input labels/content are held data.
+set_option genInjectivity false in
 structure AddedSite (Content : Type) (reference : List (String × Content)) where
  site : String
  occupant : Content
  fresh : site ∉ reference.map Prod.fst
  provenance : SFT.Host.Canonical.Value
  boundary : String
+
+theorem AddedSite.mk.inj {Content : Type} {reference : List (String × Content)} {site : String} {occupant : Content} {fresh : ¬site ∈ List.map Prod.fst reference} {provenance : SFT.Host.Canonical.Value} {boundary site_1 : String} {occupant_1 : Content} {fresh_1 : ¬site_1 ∈ List.map Prod.fst reference} {provenance_1 : SFT.Host.Canonical.Value} {boundary_1 : String} (h : AddedSite.mk site occupant fresh provenance boundary = AddedSite.mk site_1 occupant_1 fresh_1 provenance_1 boundary_1) :
+    site = site_1 ∧ occupant = occupant_1 ∧ provenance = provenance_1 ∧ boundary = boundary_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem AddedSite.mk.inj_iff {Content : Type} {reference : List (String × Content)} {site : String} {occupant : Content} {fresh : ¬site ∈ List.map Prod.fst reference} {provenance : SFT.Host.Canonical.Value} {boundary site_1 : String} {occupant_1 : Content} {fresh_1 : ¬site_1 ∈ List.map Prod.fst reference} {provenance_1 : SFT.Host.Canonical.Value} {boundary_1 : String} :
+    AddedSite.mk site occupant fresh provenance boundary = AddedSite.mk site_1 occupant_1 fresh_1 provenance_1 boundary_1 ↔ site = site_1 ∧ occupant = occupant_1 ∧ provenance = provenance_1 ∧ boundary = boundary_1 := by
+  constructor
+  · exact AddedSite.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def insert {reference : List (String × Content)} (record : AddedSite Content reference) :=
  reference ++ [(record.site,record.occupant)]

@@ -3,7 +3,12 @@ import SFT.Chemistry.CapabilityTraceChunks
 import SFT.Chemistry.CanonicalPackageChunks
 import SFT.Physics.TargetCustody
 import SFT.Computation.MathematicalModelling
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.MatValidExperiment
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host SFT.Host.Canonical SFT.Physics SFT.Chemistry ValidationVectorV2Source
 abbrev PredictionSeal := LeptonCustody.PredictionSeal
 abbrev Snapshot := HostilePackage.Snapshot
@@ -98,12 +103,23 @@ def outputMatches (output : CapabilityValues.Value) (released : Value) : Bool :=
  | .pair _ _ => false
  | .table _ => false
 def boolText (b : Bool) : String := if b then "True" else "False"
+private def changeMessage (msg : String) : String :=
+ let key := SFT.Host.Text.chars "Chemistry VALID vector"
+ let repl := SFT.Host.Text.chars "Materials VALID vector"
+ let rec go : Nat → List Char → List Char
+  | 0, xs => xs
+  | _, [] => []
+  | k+1, x::xs =>
+   if (x::xs).take key.length == key then repl ++ go k ((x::xs).drop key.length)
+   else x :: go k xs
+ let cs := SFT.Host.Text.chars msg
+ String.ofList (go cs.length cs)
 def validate (s : Spec) (registry vector : Value) (vectorBytes : ByteArray) (files : List File)
  (derivationSeal host implementation : String) (before : Snapshot) : Except String (Snapshot → Except String Value) := do
  validateSpec s registry
  let checked ← match check s.number s.members registry vector vectorBytes files with
   | .ok x => pure x
-  | .error msg => throw (msg.replace "Chemistry VALID vector" "Materials VALID vector")
+  | .error msg => throw (changeMessage msg)
  let reg := registration s
  let rh := CanonicalExecutionChunks.identity reg
  let doc := document s

@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1741
 import SFT.MathematicsTranslation.GraphExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Graph011Execution
 open Graph.Entry011
 

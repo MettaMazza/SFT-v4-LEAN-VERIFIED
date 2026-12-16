@@ -1,5 +1,11 @@
 import SFT.Chemistry.HandoffSource
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.OnePresentationIndependent
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def claim := "SFT-FOUNDATION-ONE-PURE-CONSCIOUSNESS-002"
@@ -13,7 +19,7 @@ def records :=
     rows.flatMap fun w => states.map (fun s => w ++ [s])) ([[]] : List (List String))
   coverage.flatMap fun c => product.map fun word =>
     let coords := axes.zip word
-    let name := String.intercalate "__" ((c ++ "-presented-occurrence") ::
+    let name := SFT.Host.Text.intercalate "__" ((c ++ "-presented-occurrence") ::
       coords.map fun (axis,s) => axis ++ "-" ++ s)
     (name,c,coords)
 

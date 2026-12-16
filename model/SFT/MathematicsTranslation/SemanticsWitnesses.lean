@@ -1,5 +1,10 @@
 import SFT.MathematicsTranslation.SemanticsObservations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.SemanticsWitnesses
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SemanticsOperations SemanticsObservations
 
 def component : Nat → Bool

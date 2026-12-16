@@ -6,10 +6,27 @@ open SFT.Physics.MechanicalEvents SFT.Physics.MechanicalConservation SFT.Host.Ca
 
 -- SUST-LIFECYCLE: complete source/process/use paths and an explicitly
 -- recorded recovery path when present. A recovery claim is checked, not assumed.
+set_option genInjectivity false in
 structure Recovery {Composition : Type} (used : Event (MaterialCarrier.Record Composition)) where
  recovered : Event (MaterialCarrier.Record Composition)
  path : Path used recovered
 
+theorem Recovery.mk.inj {Composition : Type} {used recovered : SFT.Physics.MechanicalEvents.Event (SFT.Materials.MaterialCarrier.Record Composition)} {path : SFT.Physics.MechanicalEvents.Path used recovered} {recovered_1 : SFT.Physics.MechanicalEvents.Event (SFT.Materials.MaterialCarrier.Record Composition)} {path_1 : SFT.Physics.MechanicalEvents.Path used recovered_1} (h : Recovery.mk recovered path = Recovery.mk recovered_1 path_1) :
+    recovered = recovered_1 ∧ path ≍ path_1 := by
+  cases h
+  exact ⟨rfl, HEq.rfl⟩
+
+theorem Recovery.mk.inj_iff {Composition : Type} {used recovered : SFT.Physics.MechanicalEvents.Event (SFT.Materials.MaterialCarrier.Record Composition)} {path : SFT.Physics.MechanicalEvents.Path used recovered} {recovered_1 : SFT.Physics.MechanicalEvents.Event (SFT.Materials.MaterialCarrier.Record Composition)} {path_1 : SFT.Physics.MechanicalEvents.Path used recovered_1} :
+    Recovery.mk recovered path = Recovery.mk recovered_1 path_1 ↔ recovered = recovered_1 ∧ path ≍ path_1 := by
+  constructor
+  · exact Recovery.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+
+set_option genInjectivity false in
 structure Record (Composition Flow Loss : Type) where
  source : Event (MaterialCarrier.Record Composition)
  processed : Event (MaterialCarrier.Record Composition)
@@ -22,6 +39,30 @@ structure Record (Composition Flow Loss : Type) where
  quality : Event (MaterialCarrier.Record Composition) → Value
  systemBoundary : Value
  provenance : Value
+
+theorem Record.mk.inj {Composition Flow Loss : Type} {source processed used : SFT.Physics.MechanicalEvents.Event (SFT.Materials.MaterialCarrier.Record Composition)} {processing : SFT.Physics.MechanicalEvents.Path source processed} {usePath : SFT.Physics.MechanicalEvents.Path processed used} {recovery : Option (Recovery used)} {flows : SFT.Physics.MechanicalEvents.Row (SFT.Materials.MaterialCarrier.Record Composition) → SFT.Physics.MechanicalConservation.Network String Flow} {losses : SFT.Physics.MechanicalEvents.Row (SFT.Materials.MaterialCarrier.Record Composition) → SFT.Physics.MechanicalConservation.Network String Loss} {quality : SFT.Physics.MechanicalEvents.Event (SFT.Materials.MaterialCarrier.Record Composition) → SFT.Host.Canonical.Value} {systemBoundary provenance : SFT.Host.Canonical.Value} {source_1 processed_1 used_1 : SFT.Physics.MechanicalEvents.Event (SFT.Materials.MaterialCarrier.Record Composition)} {processing_1 : SFT.Physics.MechanicalEvents.Path source_1 processed_1} {usePath_1 : SFT.Physics.MechanicalEvents.Path processed_1 used_1} {recovery_1 : Option (Recovery used_1)} {flows_1 : SFT.Physics.MechanicalEvents.Row (SFT.Materials.MaterialCarrier.Record Composition) → SFT.Physics.MechanicalConservation.Network String Flow} {losses_1 : SFT.Physics.MechanicalEvents.Row (SFT.Materials.MaterialCarrier.Record Composition) → SFT.Physics.MechanicalConservation.Network String Loss} {quality_1 : SFT.Physics.MechanicalEvents.Event (SFT.Materials.MaterialCarrier.Record Composition) → SFT.Host.Canonical.Value} {systemBoundary_1 provenance_1 : SFT.Host.Canonical.Value} (h : Record.mk source processed used processing usePath recovery flows losses quality systemBoundary provenance = Record.mk source_1 processed_1 used_1 processing_1 usePath_1 recovery_1 flows_1 losses_1 quality_1 systemBoundary_1 provenance_1) :
+    source = source_1 ∧ processed = processed_1 ∧ used = used_1 ∧ processing ≍ processing_1 ∧ usePath ≍ usePath_1 ∧ recovery ≍ recovery_1 ∧ flows = flows_1 ∧ losses = losses_1 ∧ quality = quality_1 ∧ systemBoundary = systemBoundary_1 ∧ provenance = provenance_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, HEq.rfl, HEq.rfl, HEq.rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {Composition Flow Loss : Type} {source processed used : SFT.Physics.MechanicalEvents.Event (SFT.Materials.MaterialCarrier.Record Composition)} {processing : SFT.Physics.MechanicalEvents.Path source processed} {usePath : SFT.Physics.MechanicalEvents.Path processed used} {recovery : Option (Recovery used)} {flows : SFT.Physics.MechanicalEvents.Row (SFT.Materials.MaterialCarrier.Record Composition) → SFT.Physics.MechanicalConservation.Network String Flow} {losses : SFT.Physics.MechanicalEvents.Row (SFT.Materials.MaterialCarrier.Record Composition) → SFT.Physics.MechanicalConservation.Network String Loss} {quality : SFT.Physics.MechanicalEvents.Event (SFT.Materials.MaterialCarrier.Record Composition) → SFT.Host.Canonical.Value} {systemBoundary provenance : SFT.Host.Canonical.Value} {source_1 processed_1 used_1 : SFT.Physics.MechanicalEvents.Event (SFT.Materials.MaterialCarrier.Record Composition)} {processing_1 : SFT.Physics.MechanicalEvents.Path source_1 processed_1} {usePath_1 : SFT.Physics.MechanicalEvents.Path processed_1 used_1} {recovery_1 : Option (Recovery used_1)} {flows_1 : SFT.Physics.MechanicalEvents.Row (SFT.Materials.MaterialCarrier.Record Composition) → SFT.Physics.MechanicalConservation.Network String Flow} {losses_1 : SFT.Physics.MechanicalEvents.Row (SFT.Materials.MaterialCarrier.Record Composition) → SFT.Physics.MechanicalConservation.Network String Loss} {quality_1 : SFT.Physics.MechanicalEvents.Event (SFT.Materials.MaterialCarrier.Record Composition) → SFT.Host.Canonical.Value} {systemBoundary_1 provenance_1 : SFT.Host.Canonical.Value} :
+    Record.mk source processed used processing usePath recovery flows losses quality systemBoundary provenance = Record.mk source_1 processed_1 used_1 processing_1 usePath_1 recovery_1 flows_1 losses_1 quality_1 systemBoundary_1 provenance_1 ↔ source = source_1 ∧ processed = processed_1 ∧ used = used_1 ∧ processing ≍ processing_1 ∧ usePath ≍ usePath_1 ∧ recovery ≍ recovery_1 ∧ flows = flows_1 ∧ losses = losses_1 ∧ quality = quality_1 ∧ systemBoundary = systemBoundary_1 ∧ provenance = provenance_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    cases h7
+    cases h8
+    cases h9
+    cases h10
+    rfl
+
 
 variable {Composition Flow Loss : Type}
 

@@ -1,6 +1,13 @@
+import SFT.Host.RationalArithmetic
 import SFT.Materials.DegrLedgerSource
 import Std
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.DegrIndependent
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def relation : String → Except String String
@@ -22,7 +29,7 @@ def reconstruct (cid : String) : Bool :=
   ([1/10,2/10,3/10,4/10] : List Rat).sum == 1,3+2 == 5 && (2:Rat)/5 == 2/5,(3:Rat)/2 == 3/2,
   3+2 == 5 && ["light","water"].length == 2,1+2 == 3 && [1,2,3].length == 3]
  let ids := ["SFT-MAT-DEGR-OXIDATION-SCALE-001", "SFT-MAT-DEGR-CORROSION-PATH-002", "SFT-MAT-DEGR-PASSIVATION-BREAKDOWN-003", "SFT-MAT-DEGR-STRESS-CORROSION-004", "SFT-MAT-DEGR-HYDROGEN-EMBRITTLEMENT-005", "SFT-MAT-DEGR-WEAR-MODE-DISTINCTION-006", "SFT-MAT-DEGR-RADIATION-DEFECT-RECOVERY-007", "SFT-MAT-DEGR-PHYSICAL-AGEING-008", "SFT-MAT-DEGR-WEATHERING-009", "SFT-MAT-DEGR-SERVICE-LIFE-EVIDENCE-010"]
- tests[ids.idxOf cid]?.getD false
+ (tests.drop (ids.idxOf cid)).head?.getD false
 
 def surface (cid : String) : Except String (List String × String) := do
  let axes := [("label-only","complete-positive-degradation-carrier"),

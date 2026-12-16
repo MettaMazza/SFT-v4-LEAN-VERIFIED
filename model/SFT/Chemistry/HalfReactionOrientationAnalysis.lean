@@ -5,9 +5,17 @@ open SFT.Host SFT.Host.Canonical SFT.Physics
 open NuclideCarrierAnalysis hiding claimId targetIds authorities validateAuthorities verifySurfaces
 set_option maxRecDepth 30000
 set_option maxHeartbeats 100000000
+set_option genInjectivity false in
 inductive FoldTree where
  | empty
  | node (key : Nat) (value : String) (left right : FoldTree)
+theorem FoldTree.node.inj {a b c d e f g h} (eq : FoldTree.node a b c d = FoldTree.node e f g h) :
+ a=e ∧ b=f ∧ c=g ∧ d=h := by cases eq; exact ⟨rfl,rfl,rfl,rfl⟩
+theorem FoldTree.node.inj_iff {a b c d e f g h} : FoldTree.node a b c d = FoldTree.node e f g h ↔
+ a=e ∧ b=f ∧ c=g ∧ d=h := by
+ constructor
+ · exact FoldTree.node.inj
+ · rintro ⟨rfl,rfl,rfl,rfl⟩; rfl
 def lookupFold : FoldTree → Nat → Option String
  | .empty,_=>none
  | .node key value left right,n=>if n==key then some value else if n<key then lookupFold left n else lookupFold right n

@@ -4,12 +4,28 @@ open SFT.Foundation.ExactOperations SFT.Mathematics.ExactRatioRelations
 open MechanicalEvents MechanicalDuration
 
 -- CLOCK_RATE retains two complete positive causal paths with common endpoints.
+set_option genInjectivity false in
 structure SharedPaths (State : Type) (adjacent : Event State → Event State → Prop)
  (first last : Event State) where
  left : FieldLocality.Propagation adjacent first last
  right : FieldLocality.Propagation adjacent first last
  leftPresent : 0 < count (FieldLocality.trace left)
  rightPresent : 0 < count (FieldLocality.trace right)
+
+theorem SharedPaths.mk.inj {State : Type} {adjacent : SFT.Physics.MechanicalEvents.Event State → SFT.Physics.MechanicalEvents.Event State → Prop} {first last : SFT.Physics.MechanicalEvents.Event State} {left right : SFT.Physics.FieldLocality.Propagation adjacent first last} {leftPresent : 0 < SFT.Physics.MechanicalEvents.count (SFT.Physics.FieldLocality.trace left)} {rightPresent : 0 < SFT.Physics.MechanicalEvents.count (SFT.Physics.FieldLocality.trace right)} {left_1 right_1 : SFT.Physics.FieldLocality.Propagation adjacent first last} {leftPresent_1 : 0 < SFT.Physics.MechanicalEvents.count (SFT.Physics.FieldLocality.trace left_1)} {rightPresent_1 : 0 < SFT.Physics.MechanicalEvents.count (SFT.Physics.FieldLocality.trace right_1)} (h : SharedPaths.mk left right leftPresent rightPresent = SharedPaths.mk left_1 right_1 leftPresent_1 rightPresent_1) :
+    left = left_1 ∧ right = right_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem SharedPaths.mk.inj_iff {State : Type} {adjacent : SFT.Physics.MechanicalEvents.Event State → SFT.Physics.MechanicalEvents.Event State → Prop} {first last : SFT.Physics.MechanicalEvents.Event State} {left right : SFT.Physics.FieldLocality.Propagation adjacent first last} {leftPresent : 0 < SFT.Physics.MechanicalEvents.count (SFT.Physics.FieldLocality.trace left)} {rightPresent : 0 < SFT.Physics.MechanicalEvents.count (SFT.Physics.FieldLocality.trace right)} {left_1 right_1 : SFT.Physics.FieldLocality.Propagation adjacent first last} {leftPresent_1 : 0 < SFT.Physics.MechanicalEvents.count (SFT.Physics.FieldLocality.trace left_1)} {rightPresent_1 : 0 < SFT.Physics.MechanicalEvents.count (SFT.Physics.FieldLocality.trace right_1)} :
+    SharedPaths.mk left right leftPresent rightPresent = SharedPaths.mk left_1 right_1 leftPresent_1 rightPresent_1 ↔ left = left_1 ∧ right = right_1 := by
+  constructor
+  · exact SharedPaths.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {State : Type} {adjacent : Event State → Event State → Prop} {a b : Event State}
 

@@ -1,6 +1,11 @@
 import SFT.MathematicsTranslation.ReversibleKernel
 import SFT.MathematicsTranslation.QuantumHandoffOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.QuantumHandoffForms
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 def dimensions (relation : String) : List Dimension := [
   binaryDimension "ownership" "Which ownership coordinate preserves the quantum obligation?" "duplicated-or-implicit-owner" "duplicated-or-implicit-owner removes the required exact ownership structure." "single-registered-owner" "single-registered-owner retains the required exact ownership structure.",
   binaryDimension "handoff" "Which handoff coordinate preserves the quantum obligation?" "opaque-or-law-selecting-consumer" "opaque-or-law-selecting-consumer removes the required exact handoff structure." relation (relation ++ " retains the required exact handoff structure."),

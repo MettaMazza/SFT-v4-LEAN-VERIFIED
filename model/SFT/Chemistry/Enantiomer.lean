@@ -5,10 +5,26 @@ open SFT.Mathematics.DiscreteObjects SFT.Mathematics.GraphOperations
 open SFT.Mathematics.CombinatorialArrangements
 
 -- The reflected member is constructed, retaining both complete records.
+set_option genInjectivity false in
 structure MirrorPair where
  left : OrientedMolecule
  right : OrientedMolecule
  reflection : right=mirrorMolecule left
+
+theorem MirrorPair.mk.inj {left right : SFT.Chemistry.Chirality.OrientedMolecule} {reflection : right = SFT.Chemistry.Chirality.mirrorMolecule left} {left_1 right_1 : SFT.Chemistry.Chirality.OrientedMolecule} {reflection_1 : right_1 = SFT.Chemistry.Chirality.mirrorMolecule left_1} (h : MirrorPair.mk left right reflection = MirrorPair.mk left_1 right_1 reflection_1) :
+    left = left_1 ∧ right = right_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem MirrorPair.mk.inj_iff {left right : SFT.Chemistry.Chirality.OrientedMolecule} {reflection : right = SFT.Chemistry.Chirality.mirrorMolecule left} {left_1 right_1 : SFT.Chemistry.Chirality.OrientedMolecule} {reflection_1 : right_1 = SFT.Chemistry.Chirality.mirrorMolecule left_1} :
+    MirrorPair.mk left right reflection = MirrorPair.mk left_1 right_1 reflection_1 ↔ left = left_1 ∧ right = right_1 := by
+  constructor
+  · exact MirrorPair.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 def generate (left : OrientedMolecule) : MirrorPair := ⟨left,mirrorMolecule left,rfl⟩
 def classify (pair : MirrorPair) : Bool := chiral pair.left

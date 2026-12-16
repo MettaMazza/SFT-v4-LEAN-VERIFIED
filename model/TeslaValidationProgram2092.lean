@@ -38,11 +38,11 @@ def main : IO Unit := do
  let raw ← SFT.Host.Utf8Read.readFile "work/tesla2092_analysis_io.json"
  let input ← IO.ofExcept (SFT.Host.EntryIO.Json.parse raw)
  let sources ← IO.ofExcept (items input "sources")
- let q ← IO.ofExcept (pageList (sources[0]!))
- let d ← IO.ofExcept (text (sources[1]!) "text")
- let t ← IO.ofExcept (pageList (sources[2]!))
- let e ← IO.ofExcept (pageList (sources[3]!))
- let s ← IO.ofExcept (text (sources[4]!) "text")
+ let q ← IO.ofExcept (pageList ((sources.drop 0).head!))
+ let d ← IO.ofExcept (text ((sources.drop 1).head!) "text")
+ let t ← IO.ofExcept (pageList ((sources.drop 2).head!))
+ let e ← IO.ofExcept (pageList ((sources.drop 3).head!))
+ let s ← IO.ofExcept (text ((sources.drop 4).head!) "text")
  let texts : SourceTexts := ⟨q,d,t,e,s⟩
  let mut files : List SFT.Materials.MaterialSource.Snapshot := []
  for path in sourcePath::preregistrationPath::(sourceFiles.map Prod.fst) do

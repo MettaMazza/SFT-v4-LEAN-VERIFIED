@@ -94,6 +94,7 @@ theorem partitionDisjoint (rows : List Component) (row : Component) :
  rw [yes] at no
  cases no
 
+set_option genInjectivity false in
 structure Portion where
  sample : HeldLabel
  family : sample.family="analytical-sample"
@@ -101,6 +102,23 @@ structure Portion where
  rows : List Component
  analyteHeld : ∃ row∈rows, isAnalyte row=true
  sampling : SFT.Host.Canonical.Value
+
+theorem Portion.mk.inj {sample : SFT.Physics.CapabilityValues.HeldLabel} {family : SFT.Physics.CapabilityValues.HeldLabel.family sample = "analytical-sample"} {source : SFT.Physics.CapabilityValues.HeldLabel} {rows : List Component} {analyteHeld : ∃ row, row ∈ rows ∧ isAnalyte row = Bool.true} {sampling : SFT.Host.Canonical.Value} {sample_1 : SFT.Physics.CapabilityValues.HeldLabel} {family_1 : SFT.Physics.CapabilityValues.HeldLabel.family sample_1 = "analytical-sample"} {source_1 : SFT.Physics.CapabilityValues.HeldLabel} {rows_1 : List Component} {analyteHeld_1 : ∃ row, row ∈ rows_1 ∧ isAnalyte row = Bool.true} {sampling_1 : SFT.Host.Canonical.Value} (h : Portion.mk sample family source rows analyteHeld sampling = Portion.mk sample_1 family_1 source_1 rows_1 analyteHeld_1 sampling_1) :
+    sample = sample_1 ∧ source = source_1 ∧ rows = rows_1 ∧ sampling = sampling_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Portion.mk.inj_iff {sample : SFT.Physics.CapabilityValues.HeldLabel} {family : SFT.Physics.CapabilityValues.HeldLabel.family sample = "analytical-sample"} {source : SFT.Physics.CapabilityValues.HeldLabel} {rows : List Component} {analyteHeld : ∃ row, row ∈ rows ∧ isAnalyte row = Bool.true} {sampling : SFT.Host.Canonical.Value} {sample_1 : SFT.Physics.CapabilityValues.HeldLabel} {family_1 : SFT.Physics.CapabilityValues.HeldLabel.family sample_1 = "analytical-sample"} {source_1 : SFT.Physics.CapabilityValues.HeldLabel} {rows_1 : List Component} {analyteHeld_1 : ∃ row, row ∈ rows_1 ∧ isAnalyte row = Bool.true} {sampling_1 : SFT.Host.Canonical.Value} :
+    Portion.mk sample family source rows analyteHeld sampling = Portion.mk sample_1 family_1 source_1 rows_1 analyteHeld_1 sampling_1 ↔ sample = sample_1 ∧ source = source_1 ∧ rows = rows_1 ∧ sampling = sampling_1 := by
+  constructor
+  · exact Portion.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def sourceMap (portion : Portion) := portion.rows.map (fun row => (row.identity,row.sourceOrigin))
 def responseMap (portion : Portion) := portion.rows.map (fun row => (row.identity,row.responses))

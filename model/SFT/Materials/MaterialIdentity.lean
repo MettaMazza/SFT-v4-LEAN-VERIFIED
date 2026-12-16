@@ -58,10 +58,51 @@ theorem initialAdmitted (c : EntityIdentity.Record) (rs : List (String × String
  admitted (initial c rs boundary observations) := by
  intro h; cases h
 
+set_option genInjectivity false in
 inductive Extension where
  | constituent (record : EntityIdentity.Record)
  | relation (record : String × String × String)
  | observation (record : String × String)
+
+theorem Extension.constituent.inj {record record_1 : SFT.Chemistry.EntityIdentity.Record} (h : Extension.constituent record = Extension.constituent record_1) :
+    record = record_1 := by
+  cases h
+  exact rfl
+
+theorem Extension.constituent.inj_iff {record record_1 : SFT.Chemistry.EntityIdentity.Record} :
+    Extension.constituent record = Extension.constituent record_1 ↔ record = record_1 := by
+  constructor
+  · exact Extension.constituent.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Extension.observation.inj {record record_1 : String × String} (h : Extension.observation record = Extension.observation record_1) :
+    record = record_1 := by
+  cases h
+  exact rfl
+
+theorem Extension.observation.inj_iff {record record_1 : String × String} :
+    Extension.observation record = Extension.observation record_1 ↔ record = record_1 := by
+  constructor
+  · exact Extension.observation.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Extension.relation.inj {record record_1 : String × String × String} (h : Extension.relation record = Extension.relation record_1) :
+    record = record_1 := by
+  cases h
+  exact rfl
+
+theorem Extension.relation.inj_iff {record record_1 : String × String × String} :
+    Extension.relation record = Extension.relation record_1 ↔ record = record_1 := by
+  constructor
+  · exact Extension.relation.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def extend (a : Record) : Extension → Record
  | .constituent c => { a with constituents := a.constituents ++ [c] }

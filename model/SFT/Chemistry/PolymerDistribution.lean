@@ -6,12 +6,31 @@ open SFT.Foundation.ExactOperations SFT.Mathematics.FoldScalar
 open SFT.Mathematics.ExactRatioRelations
 
 -- Resolved source observations retain their complete chain and measurement record.
+set_option genInjectivity false in
 structure Row (Word Cell : Type) where
  unit : Functional.Group
  chain : PolymerChain.Chain unit Word Cell
  multiplicity : SFT.Physics.CapabilityValues.PositiveCount
  molarMass : PositiveFraction
  observation : SFT.Host.Canonical.Value
+
+theorem Row.mk.inj {Word Cell : Type} {unit : SFT.Chemistry.Functional.Group} {chain : SFT.Chemistry.PolymerChain.Chain unit Word Cell} {multiplicity : SFT.Physics.CapabilityValues.PositiveCount} {molarMass : SFT.Foundation.ExactOperations.PositiveFraction} {observation : SFT.Host.Canonical.Value} {unit_1 : SFT.Chemistry.Functional.Group} {chain_1 : SFT.Chemistry.PolymerChain.Chain unit_1 Word Cell} {multiplicity_1 : SFT.Physics.CapabilityValues.PositiveCount} {molarMass_1 : SFT.Foundation.ExactOperations.PositiveFraction} {observation_1 : SFT.Host.Canonical.Value} (h : Row.mk unit chain multiplicity molarMass observation = Row.mk unit_1 chain_1 multiplicity_1 molarMass_1 observation_1) :
+    unit = unit_1 ∧ chain ≍ chain_1 ∧ multiplicity = multiplicity_1 ∧ molarMass = molarMass_1 ∧ observation = observation_1 := by
+  cases h
+  exact ⟨rfl, HEq.rfl, rfl, rfl, rfl⟩
+
+theorem Row.mk.inj_iff {Word Cell : Type} {unit : SFT.Chemistry.Functional.Group} {chain : SFT.Chemistry.PolymerChain.Chain unit Word Cell} {multiplicity : SFT.Physics.CapabilityValues.PositiveCount} {molarMass : SFT.Foundation.ExactOperations.PositiveFraction} {observation : SFT.Host.Canonical.Value} {unit_1 : SFT.Chemistry.Functional.Group} {chain_1 : SFT.Chemistry.PolymerChain.Chain unit_1 Word Cell} {multiplicity_1 : SFT.Physics.CapabilityValues.PositiveCount} {molarMass_1 : SFT.Foundation.ExactOperations.PositiveFraction} {observation_1 : SFT.Host.Canonical.Value} :
+    Row.mk unit chain multiplicity molarMass observation = Row.mk unit_1 chain_1 multiplicity_1 molarMass_1 observation_1 ↔ unit = unit_1 ∧ chain ≍ chain_1 ∧ multiplicity = multiplicity_1 ∧ molarMass = molarMass_1 ∧ observation = observation_1 := by
+  constructor
+  · exact Row.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 def length {Word Cell : Type} (row : Row Word Cell) := PolymerChain.extent row.chain.incidence
 
@@ -21,11 +40,29 @@ def numberWeight {Word Cell : Type} (row : Row Word Cell) : PositiveFraction :=
 def massWeight {Word Cell : Type} (row : Row Word Cell) : PositiveFraction :=
  compose (numberWeight row) row.molarMass
 
+set_option genInjectivity false in
 structure Population (Word Cell : Type) where
  first : Row Word Cell
  rest : List (Row Word Cell)
  sample : SFT.Host.Canonical.Value
  method : SFT.Host.Canonical.Value
+
+theorem Population.mk.inj {Word Cell : Type} {first : Row Word Cell} {rest : List (Row Word Cell)} {sample method : SFT.Host.Canonical.Value} {first_1 : Row Word Cell} {rest_1 : List (Row Word Cell)} {sample_1 method_1 : SFT.Host.Canonical.Value} (h : Population.mk first rest sample method = Population.mk first_1 rest_1 sample_1 method_1) :
+    first = first_1 ∧ rest = rest_1 ∧ sample = sample_1 ∧ method = method_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Population.mk.inj_iff {Word Cell : Type} {first : Row Word Cell} {rest : List (Row Word Cell)} {sample method : SFT.Host.Canonical.Value} {first_1 : Row Word Cell} {rest_1 : List (Row Word Cell)} {sample_1 method_1 : SFT.Host.Canonical.Value} :
+    Population.mk first rest sample method = Population.mk first_1 rest_1 sample_1 method_1 ↔ first = first_1 ∧ rest = rest_1 ∧ sample = sample_1 ∧ method = method_1 := by
+  constructor
+  · exact Population.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def rows {Word Cell : Type} (p : Population Word Cell) := p.first::p.rest
 
@@ -208,10 +245,27 @@ theorem totalSuccessorExact {Word Cell : Type} (weight : Row Word Cell → Posit
 
 -- The complete observed census is retained even when there are no resolved
 -- rows. Positive weighted readouts are constructed only for nonempty data.
+set_option genInjectivity false in
 structure Census (Word Cell : Type) where
  observations : List (Row Word Cell)
  sample : SFT.Host.Canonical.Value
  method : SFT.Host.Canonical.Value
+
+theorem Census.mk.inj {Word Cell : Type} {observations : List (Row Word Cell)} {sample method : SFT.Host.Canonical.Value} {observations_1 : List (Row Word Cell)} {sample_1 method_1 : SFT.Host.Canonical.Value} (h : Census.mk observations sample method = Census.mk observations_1 sample_1 method_1) :
+    observations = observations_1 ∧ sample = sample_1 ∧ method = method_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Census.mk.inj_iff {Word Cell : Type} {observations : List (Row Word Cell)} {sample method : SFT.Host.Canonical.Value} {observations_1 : List (Row Word Cell)} {sample_1 method_1 : SFT.Host.Canonical.Value} :
+    Census.mk observations sample method = Census.mk observations_1 sample_1 method_1 ↔ observations = observations_1 ∧ sample = sample_1 ∧ method = method_1 := by
+  constructor
+  · exact Census.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def positiveSample {Word Cell : Type} (census : Census Word Cell) : Option (Population Word Cell) :=
  match census.observations with

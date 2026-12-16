@@ -21,10 +21,15 @@ end SFT.Materials.SoftResponsiveExecution
 
 namespace SFT.Materials.SoftResponsiveExecution
 open SoftLedgerLaws
+private theorem natSelf (a : Nat) : (a == a) = true := by
+  induction a with
+  | zero => rfl
+  | succ a ih => exact ih
+local instance : LawfulBEq Nat where
+ rfl := natSelf _
+ eq_of_beq := Nat.eq_of_beq_eq_true
 theorem numericStatesRetainHistory {α : Type} (x y z : α) (tail : List α) :
     responsiveRecords "heat" (0 : Nat) 1 2 3 (x :: y :: z :: tail) =
       .ok ("heat",0,1,2,3,x :: y :: z :: tail,MechanicalLedgerLaws.ratio 3 2,true) := by
-  have h : ¬ tail.length + 1 + 1 + 1 < 3 := by omega
-  simp [responsiveRecords, MechanicalLedgerLaws.pos, h]
-  rfl
+  with_unfolding_all rfl
 end SFT.Materials.SoftResponsiveExecution

@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1745
 import SFT.MathematicsTranslation.LinearExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Linear001Execution
 open Linear.Entry001
 
@@ -53,11 +54,35 @@ namespace SFT.MathematicsTranslation.Linear
 
 theorem pairedLength (xs ys : List Nat) :
     (List.zipWith Nat.add xs ys).length = min xs.length ys.length :=
-  List.length_zipWith
+  by
+    induction xs generalizing ys with
+    | nil => exact (if_pos (Nat.zero_le ys.length) : (if 0 ≤ ys.length then 0 else ys.length) = 0).symm
+    | cons x xs ih =>
+      cases ys with
+      | nil => rfl
+      | cons y ys =>
+        change (List.zipWith Nat.add xs ys).length.succ = min xs.length.succ ys.length.succ
+        rw [ih,Nat.min_def,Nat.min_def]
+        cases Nat.le_total xs.length ys.length with
+        | inl h => rw [if_pos h,if_pos (Nat.succ_le_succ h)]
+        | inr h =>
+          cases Nat.lt_or_eq_of_le h with
+          | inl k => rw [if_neg (Nat.not_le_of_gt k),if_neg (Nat.not_le_of_gt (Nat.succ_lt_succ k))]
+          | inr k => rw [k,if_pos (Nat.le_refl _),if_pos (Nat.le_refl _)]
+
 
 theorem pairedCoordinate (xs ys : List Nat) (i : Nat)
     (hx : i < xs.length) (hy : i < ys.length) :
-    (List.zipWith Nat.add xs ys)[i]'(by rw [List.length_zipWith]; omega) =
+    (List.zipWith Nat.add xs ys)[i]'(by rw [pairedLength,Nat.min_def]; split <;> assumption) =
       xs[i] + ys[i] := by
-  exact List.getElem_zipWith
+  induction xs generalizing ys i with
+  | nil => exact (Nat.not_lt_zero i hx).elim
+  | cons x xs ih =>
+    cases ys with
+    | nil => exact (Nat.not_lt_zero i hy).elim
+    | cons y ys =>
+      cases i with
+      | zero => rfl
+      | succ i => exact ih ys i (Nat.lt_of_succ_lt_succ hx) (Nat.lt_of_succ_lt_succ hy)
+
 end SFT.MathematicsTranslation.Linear

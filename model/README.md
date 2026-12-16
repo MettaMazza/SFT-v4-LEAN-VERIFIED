@@ -2,9 +2,9 @@
 
 This edition presents the complete formalisation of Smithian Fold Theory in Lean 4. It brings together the V1 and V2 derivations and all 2,781 entries in the V3 register.
 
-**[Paper and complete release on Zenodo](https://doi.org/10.5281/zenodo.25120662)** · [Review package](https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/releases/tag/v0.12)
+**[Paper and complete release on Zenodo](https://doi.org/10.5281/zenodo.25265019)** · [Review package](https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/releases/tag/v1.0)
 
-**[Read the paper (PDF)](publication/editions/0.12/SFT_PAPER.pdf)** · [Read the manuscript as text](publication/editions/0.12/ZENODO_PAPER_DRAFT.txt) · [Review an individual claim](milestone2781/review/Guide.md)
+**[Read the paper (PDF)](publication/editions/1.0/SFT_PAPER.pdf)** · [Read the manuscript as text](publication/editions/1.0/ZENODO_PAPER_DRAFT.txt) · [Review an individual claim](milestone2781/review/Guide.md)
 
 Maria Smith’s grand unifying theory derives mathematics and physical constants from first principles with zero free parameters. Starting from One, the Fold construction generates counts and exact ratios. Smith uses the same construction to connect electromagnetism, particle masses, cosmology and gravity. In the finite quantum-gravity model, quantum states and their gravitational source share a lattice. Lean 4 proves exact local conservation on that lattice.
 

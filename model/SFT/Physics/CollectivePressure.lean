@@ -4,6 +4,7 @@ open SFT.Mathematics.GraphOperations
 open SFT.Mathematics.FoldScalar
 open SFT.Foundation.ExactOperations
 
+set_option genInjectivity false in
 structure BoundaryRecurrence (State : Type) where
  network : CollectiveCoarseGrain.NetworkObservation
  heldRegion : List String
@@ -11,6 +12,23 @@ structure BoundaryRecurrence (State : Type) where
  computed : crossingCut network.graph heldRegion = .ok boundary
  boundaryPositive : 0 < boundary.length
  recurrence : MechanicalDuration.Recurrence State
+
+theorem BoundaryRecurrence.mk.inj {State : Type} {network : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {heldRegion : List String} {boundary : List SFT.Mathematics.GraphOperations.Edge} {computed : SFT.Mathematics.GraphOperations.crossingCut (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network) heldRegion = Except.ok boundary} {boundaryPositive : 0 < List.length boundary} {recurrence : SFT.Physics.MechanicalDuration.Recurrence State} {network_1 : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {heldRegion_1 : List String} {boundary_1 : List SFT.Mathematics.GraphOperations.Edge} {computed_1 : SFT.Mathematics.GraphOperations.crossingCut (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network_1) heldRegion_1 = Except.ok boundary_1} {boundaryPositive_1 : 0 < List.length boundary_1} {recurrence_1 : SFT.Physics.MechanicalDuration.Recurrence State} (h : BoundaryRecurrence.mk network heldRegion boundary computed boundaryPositive recurrence = BoundaryRecurrence.mk network_1 heldRegion_1 boundary_1 computed_1 boundaryPositive_1 recurrence_1) :
+    network = network_1 ∧ heldRegion = heldRegion_1 ∧ boundary = boundary_1 ∧ recurrence = recurrence_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem BoundaryRecurrence.mk.inj_iff {State : Type} {network : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {heldRegion : List String} {boundary : List SFT.Mathematics.GraphOperations.Edge} {computed : SFT.Mathematics.GraphOperations.crossingCut (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network) heldRegion = Except.ok boundary} {boundaryPositive : 0 < List.length boundary} {recurrence : SFT.Physics.MechanicalDuration.Recurrence State} {network_1 : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {heldRegion_1 : List String} {boundary_1 : List SFT.Mathematics.GraphOperations.Edge} {computed_1 : SFT.Mathematics.GraphOperations.crossingCut (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network_1) heldRegion_1 = Except.ok boundary_1} {boundaryPositive_1 : 0 < List.length boundary_1} {recurrence_1 : SFT.Physics.MechanicalDuration.Recurrence State} :
+    BoundaryRecurrence.mk network heldRegion boundary computed boundaryPositive recurrence = BoundaryRecurrence.mk network_1 heldRegion_1 boundary_1 computed_1 boundaryPositive_1 recurrence_1 ↔ network = network_1 ∧ heldRegion = heldRegion_1 ∧ boundary = boundary_1 ∧ recurrence = recurrence_1 := by
+  constructor
+  · exact BoundaryRecurrence.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def supportRecurrence {State : Type} (b : BoundaryRecurrence State) : PositiveFraction :=
  normalizePositive (b.boundary.length * MechanicalEvents.count b.recurrence.path) 1
@@ -22,9 +40,24 @@ def supportRecurrence {State : Type} (b : BoundaryRecurrence State) : PositiveFr
 def stress {State : Type} (b : BoundaryRecurrence State) (momentum : Scalar) : Scalar :=
  multiply momentum (.positive .forward (SFT.Mathematics.ExactRatioRelations.reciprocal (supportRecurrence b)))
 
+set_option genInjectivity false in
 inductive ClosedMagnitude where
  | emptyOne
  | positive (magnitude : PositiveFraction)
+
+theorem ClosedMagnitude.positive.inj {magnitude magnitude_1 : SFT.Foundation.ExactOperations.PositiveFraction} (h : ClosedMagnitude.positive magnitude = ClosedMagnitude.positive magnitude_1) :
+    magnitude = magnitude_1 := by
+  cases h
+  exact rfl
+
+theorem ClosedMagnitude.positive.inj_iff {magnitude magnitude_1 : SFT.Foundation.ExactOperations.PositiveFraction} :
+    ClosedMagnitude.positive magnitude = ClosedMagnitude.positive magnitude_1 ↔ magnitude = magnitude_1 := by
+  constructor
+  · exact ClosedMagnitude.positive.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def closeOrientation : Scalar → ClosedMagnitude
  | .emptyOne => .emptyOne

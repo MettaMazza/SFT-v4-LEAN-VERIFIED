@@ -1,8 +1,10 @@
+import SFT.MathematicsTranslation.ArithmeticIndependent
 import SFT.MathematicsTranslation.Arithmetic016
 import SFT.MathematicsTranslation.Binding1706
 import SFT.MathematicsTranslation.ArithmeticExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Arithmetic016Execution
 open Arithmetic.Entry016
 
@@ -50,22 +52,41 @@ theorem oneAdmitted : ∃ cs, Admitted spec.dimensions cs ∧ ∀ ys, Admitted s
 end SFT.MathematicsTranslation.Arithmetic016Execution
 
 namespace SFT.MathematicsTranslation.Arithmetic
+private theorem countAgreement (count : Nat → Nat → Nat → Nat)
+    (zero : ∀ n m, count 0 n m = if n = 0 then 1 else 0)
+    (step : ∀ k n m, count (k+1) n m = if n = 0 then 1 else
+      ((interval m n).map fun x => if 0 < x then count k (n-x) x else 0).sum)
+    (k n m : Nat) (bound : n ≤ k) : (partitions n m).length = count k n m := by
+  induction k generalizing n m with
+  | zero => cases Nat.eq_zero_of_le_zero bound; rw [partitions_eq,zero]; rfl
+  | succ k ih =>
+    rw [partitions_eq,step]
+    by_cases hz : n = 0
+    · rw [ite_eq_left hz,ite_eq_left hz]; rfl
+    rw [ite_eq_right hz,ite_eq_right hz]
+    have app {α : Type} (xs ys : List α) : (xs ++ ys).length = xs.length + ys.length := by
+      induction xs with
+      | nil => exact (Nat.zero_add _).symm
+      | cons x xs h => rw [List.cons_append,List.length_cons,List.length_cons,Nat.succ_add,h]
+    have mapLen {α β : Type} (f : α → β) (xs : List α) : (xs.map f).length = xs.length := by
+      induction xs with
+      | nil => rfl
+      | cons x xs h => exact congrArg Nat.succ h
+    generalize interval m n = xs
+    induction xs with
+    | nil => rfl
+    | cons x xs recStep =>
+      unfold List.flatMap at recStep
+      rw [List.flatMap,List.map_cons,List.flatten_cons,app,List.map_cons,List.sum_cons,recStep]
+      by_cases hx : 0 < x
+      · rw [ite_eq_left hx,ite_eq_left hx,mapLen,ih _ _ (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le (Nat.sub_lt (Nat.pos_of_ne_zero hz) hx) bound))]
+      · rw [ite_eq_right hx,ite_eq_right hx]; rfl
 
 theorem partitionCountAgreement (n least : Nat) :
     (partitions n least).length = ArithmeticIndependent.partitions n least := by
-  induction n using Nat.strongRecOn generalizing least with
-  | ind n ih =>
-    rw [partitions_eq, ArithmeticIndependent.partitions]
-    by_cases hz : n = 0
-    · simp [hz]
-    · rw [ite_eq_right hz, dite_eq_right hz, List.length_flatMap]
-      unfold interval ArithmeticIndependent.span
-      simp only [List.map_subtype, List.unattach_attach]
-      apply congrArg List.sum
-      apply List.map_congr_left
-      intro k _
-      by_cases hk : 0 < k
-      · simp only [ite_eq_left hk, dite_eq_left hk, List.length_map]
-        exact ih (n-k) (Nat.sub_lt (Nat.pos_of_ne_zero hz) hk) k
-      · simp [hk]
+  unfold ArithmeticIndependent.partitions
+  apply countAgreement
+  · intros; rfl
+  · intros; rfl
+  · exact Nat.le_refl _
 end SFT.MathematicsTranslation.Arithmetic

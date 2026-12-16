@@ -5,12 +5,31 @@ open SFT.Physics.MechanicalEvents SFT.Physics.MechanicalConservation
 open SFT.Foundation.Count.TraceDerivation
 
 -- MATERIALS_OBLIGATIONS[74]: complete contact/load/motion history.
+set_option genInjectivity false in
 structure State (Content Friction : Type) where
  firstSurface : MaterialCarrier.Record Content
  secondSurface : MaterialCarrier.Record Content
  loadMotion : SFT.Host.Canonical.Value
  friction : Friction
 
+theorem State.mk.inj {Content Friction : Type} {firstSurface secondSurface : SFT.Materials.MaterialCarrier.Record Content} {loadMotion : SFT.Host.Canonical.Value} {friction : Friction} {firstSurface_1 secondSurface_1 : SFT.Materials.MaterialCarrier.Record Content} {loadMotion_1 : SFT.Host.Canonical.Value} {friction_1 : Friction} (h : State.mk firstSurface secondSurface loadMotion friction = State.mk firstSurface_1 secondSurface_1 loadMotion_1 friction_1) :
+    firstSurface = firstSurface_1 ∧ secondSurface = secondSurface_1 ∧ loadMotion = loadMotion_1 ∧ friction = friction_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem State.mk.inj_iff {Content Friction : Type} {firstSurface secondSurface : SFT.Materials.MaterialCarrier.Record Content} {loadMotion : SFT.Host.Canonical.Value} {friction : Friction} {firstSurface_1 secondSurface_1 : SFT.Materials.MaterialCarrier.Record Content} {loadMotion_1 : SFT.Host.Canonical.Value} {friction_1 : Friction} :
+    State.mk firstSurface secondSurface loadMotion friction = State.mk firstSurface_1 secondSurface_1 loadMotion_1 friction_1 ↔ firstSurface = firstSurface_1 ∧ secondSurface = secondSurface_1 ∧ loadMotion = loadMotion_1 ∧ friction = friction_1 := by
+  constructor
+  · exact State.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
+
+set_option genInjectivity false in
 structure Record (Content Friction : Type) where
  first : Event (State Content Friction)
  last : Event (State Content Friction)
@@ -19,6 +38,26 @@ structure Record (Content Friction : Type) where
  debrisSites : List String
  contactBoundary : SFT.Host.Canonical.Value
  provenance : SFT.Host.Canonical.Value
+
+theorem Record.mk.inj {Content Friction : Type} {first last : SFT.Physics.MechanicalEvents.Event (State Content Friction)} {path : SFT.Physics.MechanicalEvents.Path first last} {transfer : SFT.Physics.MechanicalEvents.Row (State Content Friction) → SFT.Physics.MechanicalConservation.Network String (SFT.Materials.MaterialCarrier.Constituent Content)} {debrisSites : List String} {contactBoundary provenance : SFT.Host.Canonical.Value} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event (State Content Friction)} {path_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {transfer_1 : SFT.Physics.MechanicalEvents.Row (State Content Friction) → SFT.Physics.MechanicalConservation.Network String (SFT.Materials.MaterialCarrier.Constituent Content)} {debrisSites_1 : List String} {contactBoundary_1 provenance_1 : SFT.Host.Canonical.Value} (h : Record.mk first last path transfer debrisSites contactBoundary provenance = Record.mk first_1 last_1 path_1 transfer_1 debrisSites_1 contactBoundary_1 provenance_1) :
+    first = first_1 ∧ last = last_1 ∧ path ≍ path_1 ∧ transfer = transfer_1 ∧ debrisSites = debrisSites_1 ∧ contactBoundary = contactBoundary_1 ∧ provenance = provenance_1 := by
+  cases h
+  exact ⟨rfl, rfl, HEq.rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {Content Friction : Type} {first last : SFT.Physics.MechanicalEvents.Event (State Content Friction)} {path : SFT.Physics.MechanicalEvents.Path first last} {transfer : SFT.Physics.MechanicalEvents.Row (State Content Friction) → SFT.Physics.MechanicalConservation.Network String (SFT.Materials.MaterialCarrier.Constituent Content)} {debrisSites : List String} {contactBoundary provenance : SFT.Host.Canonical.Value} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event (State Content Friction)} {path_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {transfer_1 : SFT.Physics.MechanicalEvents.Row (State Content Friction) → SFT.Physics.MechanicalConservation.Network String (SFT.Materials.MaterialCarrier.Constituent Content)} {debrisSites_1 : List String} {contactBoundary_1 provenance_1 : SFT.Host.Canonical.Value} :
+    Record.mk first last path transfer debrisSites contactBoundary provenance = Record.mk first_1 last_1 path_1 transfer_1 debrisSites_1 contactBoundary_1 provenance_1 ↔ first = first_1 ∧ last = last_1 ∧ path ≍ path_1 ∧ transfer = transfer_1 ∧ debrisSites = debrisSites_1 ∧ contactBoundary = contactBoundary_1 ∧ provenance = provenance_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    rfl
+
 
 variable {Content Friction : Type}
 

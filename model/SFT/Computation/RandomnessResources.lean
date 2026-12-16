@@ -67,10 +67,38 @@ theorem terminalLabel (before : List String) (terminal : String) :
     | nil => rfl
     | cons next tail => exact ih
 
+set_option genInjectivity false in
 inductive Outcome where
  | failed : String → Outcome
  | returned : Option String → Outcome
  deriving DecidableEq
+
+theorem Outcome.failed.inj {a a_1 : String} (h : Outcome.failed a = Outcome.failed a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Outcome.failed.inj_iff {a a_1 : String} :
+    Outcome.failed a = Outcome.failed a_1 ↔ a = a_1 := by
+  constructor
+  · exact Outcome.failed.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Outcome.returned.inj {a a_1 : Option String} (h : Outcome.returned a = Outcome.returned a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Outcome.returned.inj_iff {a a_1 : Option String} :
+    Outcome.returned a = Outcome.returned a_1 ↔ a = a_1 := by
+  constructor
+  · exact Outcome.returned.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def outcome (branch : Branch) : Outcome :=
   match run branch.2.machine branch.2.initial branch.2.actions with

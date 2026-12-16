@@ -83,6 +83,7 @@ theorem exactChecker (boundary : Boundary) (proof : ProofObject) : check boundar
 
 -- The registered interpretation retains proofs of rule soundness and premises.
 -- A conclusion label alone supplies no correctness proof.
+set_option genInjectivity false in
 structure Interpretation (boundary : Boundary) where
   meaning : Proposition → Prop
   rulesSound : ∀ record, record ∈ boundary.rules →
@@ -90,6 +91,20 @@ structure Interpretation (boundary : Boundary) where
   premisesSound : ∀ premise, premise ∈ boundary.premises → meaning premise
   conclusionMeaning : meaning boundary.conclusion →
     ProgramCorrectness.Correct boundary.inputs boundary.specification boundary.program
+
+theorem Interpretation.mk.inj {boundary : Boundary} {meaning : SFT.Mathematics.LogicForms.Proposition → Prop} {rulesSound : ∀ (record : SFT.Mathematics.LogicInference.Rule), record ∈ Boundary.rules boundary → (∀ (premise : SFT.Mathematics.LogicForms.Proposition), premise ∈ Prod.fst (Prod.snd record) → meaning premise) → meaning (Prod.snd (Prod.snd record))} {premisesSound : ∀ (premise : SFT.Mathematics.LogicForms.Proposition), premise ∈ Boundary.premises boundary → meaning premise} {conclusionMeaning : meaning (Boundary.conclusion boundary) → SFT.Computation.ProgramCorrectness.Correct (Boundary.inputs boundary) (Boundary.specification boundary) (Boundary.program boundary)} {meaning_1 : SFT.Mathematics.LogicForms.Proposition → Prop} {rulesSound_1 : ∀ (record : SFT.Mathematics.LogicInference.Rule), record ∈ Boundary.rules boundary → (∀ (premise : SFT.Mathematics.LogicForms.Proposition), premise ∈ Prod.fst (Prod.snd record) → meaning_1 premise) → meaning_1 (Prod.snd (Prod.snd record))} {premisesSound_1 : ∀ (premise : SFT.Mathematics.LogicForms.Proposition), premise ∈ Boundary.premises boundary → meaning_1 premise} {conclusionMeaning_1 : meaning_1 (Boundary.conclusion boundary) → SFT.Computation.ProgramCorrectness.Correct (Boundary.inputs boundary) (Boundary.specification boundary) (Boundary.program boundary)} (h : Interpretation.mk meaning rulesSound premisesSound conclusionMeaning = Interpretation.mk meaning_1 rulesSound_1 premisesSound_1 conclusionMeaning_1) :
+    meaning = meaning_1 := by
+  cases h
+  exact rfl
+
+theorem Interpretation.mk.inj_iff {boundary : Boundary} {meaning : SFT.Mathematics.LogicForms.Proposition → Prop} {rulesSound : ∀ (record : SFT.Mathematics.LogicInference.Rule), record ∈ Boundary.rules boundary → (∀ (premise : SFT.Mathematics.LogicForms.Proposition), premise ∈ Prod.fst (Prod.snd record) → meaning premise) → meaning (Prod.snd (Prod.snd record))} {premisesSound : ∀ (premise : SFT.Mathematics.LogicForms.Proposition), premise ∈ Boundary.premises boundary → meaning premise} {conclusionMeaning : meaning (Boundary.conclusion boundary) → SFT.Computation.ProgramCorrectness.Correct (Boundary.inputs boundary) (Boundary.specification boundary) (Boundary.program boundary)} {meaning_1 : SFT.Mathematics.LogicForms.Proposition → Prop} {rulesSound_1 : ∀ (record : SFT.Mathematics.LogicInference.Rule), record ∈ Boundary.rules boundary → (∀ (premise : SFT.Mathematics.LogicForms.Proposition), premise ∈ Prod.fst (Prod.snd record) → meaning_1 premise) → meaning_1 (Prod.snd (Prod.snd record))} {premisesSound_1 : ∀ (premise : SFT.Mathematics.LogicForms.Proposition), premise ∈ Boundary.premises boundary → meaning_1 premise} {conclusionMeaning_1 : meaning_1 (Boundary.conclusion boundary) → SFT.Computation.ProgramCorrectness.Correct (Boundary.inputs boundary) (Boundary.specification boundary) (Boundary.program boundary)} :
+    Interpretation.mk meaning rulesSound premisesSound conclusionMeaning = Interpretation.mk meaning_1 rulesSound_1 premisesSound_1 conclusionMeaning_1 ↔ meaning = meaning_1 := by
+  constructor
+  · exact Interpretation.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 theorem correctness (boundary : Boundary) (interpretation : Interpretation boundary) (proof : ProofObject)
     (passed : check boundary proof = true) :

@@ -8,6 +8,7 @@ abbrev Row := List String × MotionRecord String
 
 -- Consecutive records describe the same complete source and collective class;
 -- the next motion observation is exactly the preceding receiving observation.
+set_option genInjectivity false in
 inductive History (t : Transport) : Row → Row → Type where
  | one (row : Row) (held : row ∈ t.records) : History t row row
  | append {first previous : Row} (prior : History t first previous)
@@ -16,6 +17,21 @@ inductive History (t : Transport) : Row → Row → Type where
    (sameCollective : collectiveMap next.2.carriers = collectiveMap previous.2.carriers)
    (motionContinues : motionMap next.2.carriers = previous.2.transfers.receiver) :
    History t first next
+
+theorem History.append.inj {t : SFT.Physics.CollectiveSuperconductivity.Transport} {first previous : Row} {prior : History t first previous} {next : Row} {held : next ∈ SFT.Physics.CollectiveSuperconductivity.Transport.records t} {sameSource : SFT.Physics.ThermoHeatWork.ObservedTransfers.sourceSupport (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.transfers (Prod.snd next)) = SFT.Physics.ThermoHeatWork.ObservedTransfers.sourceSupport (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.transfers (Prod.snd previous))} {sameCollective : SFT.Physics.SuperconductivityLabelClosure.collectiveMap (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.carriers (Prod.snd next)) = SFT.Physics.SuperconductivityLabelClosure.collectiveMap (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.carriers (Prod.snd previous))} {motionContinues : SFT.Physics.SuperconductivityLabelClosure.motionMap (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.carriers (Prod.snd next)) = SFT.Physics.ThermoHeatWork.ObservedTransfers.receiver (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.transfers (Prod.snd previous))} {previous_1 : Row} {prior_1 : History t first previous_1} {held_1 : next ∈ SFT.Physics.CollectiveSuperconductivity.Transport.records t} {sameSource_1 : SFT.Physics.ThermoHeatWork.ObservedTransfers.sourceSupport (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.transfers (Prod.snd next)) = SFT.Physics.ThermoHeatWork.ObservedTransfers.sourceSupport (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.transfers (Prod.snd previous_1))} {sameCollective_1 : SFT.Physics.SuperconductivityLabelClosure.collectiveMap (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.carriers (Prod.snd next)) = SFT.Physics.SuperconductivityLabelClosure.collectiveMap (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.carriers (Prod.snd previous_1))} {motionContinues_1 : SFT.Physics.SuperconductivityLabelClosure.motionMap (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.carriers (Prod.snd next)) = SFT.Physics.ThermoHeatWork.ObservedTransfers.receiver (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.transfers (Prod.snd previous_1))} (h : History.append prior next held sameSource sameCollective motionContinues = History.append prior_1 next held_1 sameSource_1 sameCollective_1 motionContinues_1) :
+    previous = previous_1 ∧ prior ≍ prior_1 := by
+  cases h
+  exact ⟨rfl, HEq.rfl⟩
+
+theorem History.append.inj_iff {t : SFT.Physics.CollectiveSuperconductivity.Transport} {first previous : Row} {prior : History t first previous} {next : Row} {held : next ∈ SFT.Physics.CollectiveSuperconductivity.Transport.records t} {sameSource : SFT.Physics.ThermoHeatWork.ObservedTransfers.sourceSupport (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.transfers (Prod.snd next)) = SFT.Physics.ThermoHeatWork.ObservedTransfers.sourceSupport (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.transfers (Prod.snd previous))} {sameCollective : SFT.Physics.SuperconductivityLabelClosure.collectiveMap (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.carriers (Prod.snd next)) = SFT.Physics.SuperconductivityLabelClosure.collectiveMap (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.carriers (Prod.snd previous))} {motionContinues : SFT.Physics.SuperconductivityLabelClosure.motionMap (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.carriers (Prod.snd next)) = SFT.Physics.ThermoHeatWork.ObservedTransfers.receiver (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.transfers (Prod.snd previous))} {previous_1 : Row} {prior_1 : History t first previous_1} {held_1 : next ∈ SFT.Physics.CollectiveSuperconductivity.Transport.records t} {sameSource_1 : SFT.Physics.ThermoHeatWork.ObservedTransfers.sourceSupport (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.transfers (Prod.snd next)) = SFT.Physics.ThermoHeatWork.ObservedTransfers.sourceSupport (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.transfers (Prod.snd previous_1))} {sameCollective_1 : SFT.Physics.SuperconductivityLabelClosure.collectiveMap (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.carriers (Prod.snd next)) = SFT.Physics.SuperconductivityLabelClosure.collectiveMap (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.carriers (Prod.snd previous_1))} {motionContinues_1 : SFT.Physics.SuperconductivityLabelClosure.motionMap (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.carriers (Prod.snd next)) = SFT.Physics.ThermoHeatWork.ObservedTransfers.receiver (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.transfers (Prod.snd previous_1))} :
+    History.append prior next held sameSource sameCollective motionContinues = History.append prior_1 next held_1 sameSource_1 sameCollective_1 motionContinues_1 ↔ previous = previous_1 ∧ prior ≍ prior_1 := by
+  constructor
+  · exact History.append.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {t : Transport} {first last : Row}
 

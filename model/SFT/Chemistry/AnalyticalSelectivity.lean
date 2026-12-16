@@ -2,12 +2,30 @@ import SFT.Chemistry.AnalyticalCalibration
 namespace SFT.Chemistry.AnalyticalSelectivity
 open SFT.Foundation.Count.TraceDerivation SFT.Mathematics.DiscreteObjects
 
+set_option genInjectivity false in
 structure ResponseRow (portion : AnalyticalSample.Portion) (Response : Type) where
  component : AnalyticalSample.Component
  componentHeld : component∈portion.rows
  response : Response
  source : SFT.Host.Canonical.Value
 
+theorem ResponseRow.mk.inj {portion : SFT.Chemistry.AnalyticalSample.Portion} {Response : Type} {component : SFT.Chemistry.AnalyticalSample.Component} {componentHeld : component ∈ SFT.Chemistry.AnalyticalSample.Portion.rows portion} {response : Response} {source : SFT.Host.Canonical.Value} {component_1 : SFT.Chemistry.AnalyticalSample.Component} {componentHeld_1 : component_1 ∈ SFT.Chemistry.AnalyticalSample.Portion.rows portion} {response_1 : Response} {source_1 : SFT.Host.Canonical.Value} (h : ResponseRow.mk component componentHeld response source = ResponseRow.mk component_1 componentHeld_1 response_1 source_1) :
+    component = component_1 ∧ response = response_1 ∧ source = source_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem ResponseRow.mk.inj_iff {portion : SFT.Chemistry.AnalyticalSample.Portion} {Response : Type} {component : SFT.Chemistry.AnalyticalSample.Component} {componentHeld : component ∈ SFT.Chemistry.AnalyticalSample.Portion.rows portion} {response : Response} {source : SFT.Host.Canonical.Value} {component_1 : SFT.Chemistry.AnalyticalSample.Component} {componentHeld_1 : component_1 ∈ SFT.Chemistry.AnalyticalSample.Portion.rows portion} {response_1 : Response} {source_1 : SFT.Host.Canonical.Value} :
+    ResponseRow.mk component componentHeld response source = ResponseRow.mk component_1 componentHeld_1 response_1 source_1 ↔ component = component_1 ∧ response = response_1 ∧ source = source_1 := by
+  constructor
+  · exact ResponseRow.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
+
+set_option genInjectivity false in
 structure Observation (portion : AnalyticalSample.Portion) (Response : Type) where
  analyte : ResponseRow portion Response
  analyteRole : AnalyticalSample.isAnalyte analyte.component=true
@@ -15,17 +33,53 @@ structure Observation (portion : AnalyticalSample.Portion) (Response : Type) whe
  method : SFT.Physics.CapabilityValues.HeldLabel
  conditions : SFT.Host.Canonical.Value
 
+theorem Observation.mk.inj {portion : SFT.Chemistry.AnalyticalSample.Portion} {Response : Type} {analyte : ResponseRow portion Response} {analyteRole : SFT.Chemistry.AnalyticalSample.isAnalyte (ResponseRow.component analyte) = Bool.true} {interferents : List (ResponseRow portion Response)} {method : SFT.Physics.CapabilityValues.HeldLabel} {conditions : SFT.Host.Canonical.Value} {analyte_1 : ResponseRow portion Response} {analyteRole_1 : SFT.Chemistry.AnalyticalSample.isAnalyte (ResponseRow.component analyte_1) = Bool.true} {interferents_1 : List (ResponseRow portion Response)} {method_1 : SFT.Physics.CapabilityValues.HeldLabel} {conditions_1 : SFT.Host.Canonical.Value} (h : Observation.mk analyte analyteRole interferents method conditions = Observation.mk analyte_1 analyteRole_1 interferents_1 method_1 conditions_1) :
+    analyte = analyte_1 ∧ interferents = interferents_1 ∧ method = method_1 ∧ conditions = conditions_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Observation.mk.inj_iff {portion : SFT.Chemistry.AnalyticalSample.Portion} {Response : Type} {analyte : ResponseRow portion Response} {analyteRole : SFT.Chemistry.AnalyticalSample.isAnalyte (ResponseRow.component analyte) = Bool.true} {interferents : List (ResponseRow portion Response)} {method : SFT.Physics.CapabilityValues.HeldLabel} {conditions : SFT.Host.Canonical.Value} {analyte_1 : ResponseRow portion Response} {analyteRole_1 : SFT.Chemistry.AnalyticalSample.isAnalyte (ResponseRow.component analyte_1) = Bool.true} {interferents_1 : List (ResponseRow portion Response)} {method_1 : SFT.Physics.CapabilityValues.HeldLabel} {conditions_1 : SFT.Host.Canonical.Value} :
+    Observation.mk analyte analyteRole interferents method conditions = Observation.mk analyte_1 analyteRole_1 interferents_1 method_1 conditions_1 ↔ analyte = analyte_1 ∧ interferents = interferents_1 ∧ method = method_1 ∧ conditions = conditions_1 := by
+  constructor
+  · exact Observation.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
+
 variable {portion : AnalyticalSample.Portion} {R : Type}
 
 def distinguishable [DecidableEq R] (o : Observation portion R) (row : ResponseRow portion R) : Bool :=
  decide (o.analyte.response≠row.response)
 
+set_option genInjectivity false in
 structure Comparison (portion : AnalyticalSample.Portion) (Response : Type) where
  analyte : ResponseRow portion Response
  interferent : ResponseRow portion Response
  distinguished : Bool
  method : SFT.Physics.CapabilityValues.HeldLabel
  conditions : SFT.Host.Canonical.Value
+
+theorem Comparison.mk.inj {portion : SFT.Chemistry.AnalyticalSample.Portion} {Response : Type} {analyte interferent : ResponseRow portion Response} {distinguished : Bool} {method : SFT.Physics.CapabilityValues.HeldLabel} {conditions : SFT.Host.Canonical.Value} {analyte_1 interferent_1 : ResponseRow portion Response} {distinguished_1 : Bool} {method_1 : SFT.Physics.CapabilityValues.HeldLabel} {conditions_1 : SFT.Host.Canonical.Value} (h : Comparison.mk analyte interferent distinguished method conditions = Comparison.mk analyte_1 interferent_1 distinguished_1 method_1 conditions_1) :
+    analyte = analyte_1 ∧ interferent = interferent_1 ∧ distinguished = distinguished_1 ∧ method = method_1 ∧ conditions = conditions_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Comparison.mk.inj_iff {portion : SFT.Chemistry.AnalyticalSample.Portion} {Response : Type} {analyte interferent : ResponseRow portion Response} {distinguished : Bool} {method : SFT.Physics.CapabilityValues.HeldLabel} {conditions : SFT.Host.Canonical.Value} {analyte_1 interferent_1 : ResponseRow portion Response} {distinguished_1 : Bool} {method_1 : SFT.Physics.CapabilityValues.HeldLabel} {conditions_1 : SFT.Host.Canonical.Value} :
+    Comparison.mk analyte interferent distinguished method conditions = Comparison.mk analyte_1 interferent_1 distinguished_1 method_1 conditions_1 ↔ analyte = analyte_1 ∧ interferent = interferent_1 ∧ distinguished = distinguished_1 ∧ method = method_1 ∧ conditions = conditions_1 := by
+  constructor
+  · exact Comparison.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 def compare [DecidableEq R] (o : Observation portion R) (row : ResponseRow portion R) : Comparison portion R :=
  ⟨o.analyte,row,distinguishable o row,o.method,o.conditions⟩

@@ -5,19 +5,53 @@ open SFT.Chemistry
 -- obligations.py MATERIALS_OBLIGATIONS[0]; derivation.py _blueprint.
 -- Composition is the exact record type supplied by the source dependency.
 -- The proofs quantify over its representation; no scientific value is fitted.
+set_option genInjectivity false in
 structure Constituent (Composition : Type) where
  identity : EntityIdentity.Record
  composition : Composition
+
+theorem Constituent.mk.inj {Composition : Type} {identity : SFT.Chemistry.EntityIdentity.Record} {composition : Composition} {identity_1 : SFT.Chemistry.EntityIdentity.Record} {composition_1 : Composition} (h : Constituent.mk identity composition = Constituent.mk identity_1 composition_1) :
+    identity = identity_1 ∧ composition = composition_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Constituent.mk.inj_iff {Composition : Type} {identity : SFT.Chemistry.EntityIdentity.Record} {composition : Composition} {identity_1 : SFT.Chemistry.EntityIdentity.Record} {composition_1 : Composition} :
+    Constituent.mk identity composition = Constituent.mk identity_1 composition_1 ↔ identity = identity_1 ∧ composition = composition_1 := by
+  constructor
+  · exact Constituent.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 -- Retain the actual constituent composition; no uniform-composition premise.
 def fromSubstance {C : Type} (row : SubstanceIdentity.Constituent C) : Constituent C :=
  ⟨row.entity.record,row.composition⟩
 
+set_option genInjectivity false in
 structure Record (Composition : Type) where
  constituents : List (Constituent Composition)
  bonding : List (String × String × String)
  boundary : String
  observations : List (String × String)
+
+theorem Record.mk.inj {Composition : Type} {constituents : List (Constituent Composition)} {bonding : List (String × String × String)} {boundary : String} {observations : List (String × String)} {constituents_1 : List (Constituent Composition)} {bonding_1 : List (String × String × String)} {boundary_1 : String} {observations_1 : List (String × String)} (h : Record.mk constituents bonding boundary observations = Record.mk constituents_1 bonding_1 boundary_1 observations_1) :
+    constituents = constituents_1 ∧ bonding = bonding_1 ∧ boundary = boundary_1 ∧ observations = observations_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {Composition : Type} {constituents : List (Constituent Composition)} {bonding : List (String × String × String)} {boundary : String} {observations : List (String × String)} {constituents_1 : List (Constituent Composition)} {bonding_1 : List (String × String × String)} {boundary_1 : String} {observations_1 : List (String × String)} :
+    Record.mk constituents bonding boundary observations = Record.mk constituents_1 bonding_1 boundary_1 observations_1 ↔ constituents = constituents_1 ∧ bonding = bonding_1 ∧ boundary = boundary_1 ∧ observations = observations_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 variable {C : Type}
 
@@ -53,10 +87,51 @@ theorem initialAdmitted (c : Constituent C) (rs : List (String × String × Stri
  admitted (initial c rs boundary observations) := by
  intro h; cases h
 
+set_option genInjectivity false in
 inductive Extension (Composition : Type) where
  | constituent (record : Constituent Composition)
  | relation (record : String × String × String)
  | observation (record : String × String)
+
+theorem Extension.constituent.inj {Composition : Type} {record record_1 : Constituent Composition} (h : Extension.constituent record = Extension.constituent record_1) :
+    record = record_1 := by
+  cases h
+  exact rfl
+
+theorem Extension.constituent.inj_iff {Composition : Type} {record record_1 : Constituent Composition} :
+    Extension.constituent record = Extension.constituent record_1 ↔ record = record_1 := by
+  constructor
+  · exact Extension.constituent.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Extension.observation.inj {Composition : Type} {record record_1 : String × String} (h : @Extension.observation Composition record = @Extension.observation Composition record_1) :
+    record = record_1 := by
+  cases h
+  exact rfl
+
+theorem Extension.observation.inj_iff {Composition : Type} {record record_1 : String × String} :
+    @Extension.observation Composition record = @Extension.observation Composition record_1 ↔ record = record_1 := by
+  constructor
+  · exact Extension.observation.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Extension.relation.inj {Composition : Type} {record record_1 : String × String × String} (h : @Extension.relation Composition record = @Extension.relation Composition record_1) :
+    record = record_1 := by
+  cases h
+  exact rfl
+
+theorem Extension.relation.inj_iff {Composition : Type} {record record_1 : String × String × String} :
+    @Extension.relation Composition record = @Extension.relation Composition record_1 ↔ record = record_1 := by
+  constructor
+  · exact Extension.relation.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def extend (a : Record C) : Extension C → Record C
  | .constituent c => { a with constituents := a.constituents ++ [c] }

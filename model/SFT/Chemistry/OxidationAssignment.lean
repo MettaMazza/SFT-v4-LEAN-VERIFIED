@@ -32,9 +32,24 @@ def admit (r : Raw) : Except String Raw :=
  !(r.assignmentTrace.all fun row => SFT.Host.Text.equal row.family "bond-electron-assignment") then
  .error "oxidation assignment requires positive support, orientation and a complete trace"
  else .ok r
+set_option genInjectivity false in
 structure Record where
  raw : Raw
  accepted : admit raw = .ok raw
+
+theorem Record.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} (h : Record.mk raw accepted = Record.mk raw_1 accepted_1) :
+    raw = raw_1 := by
+  cases h
+  exact rfl
+
+theorem Record.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} :
+    Record.mk raw accepted = Record.mk raw_1 accepted_1 ↔ raw = raw_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def originalRaw : Raw := ⟨"atom-a",⟨1,by decide⟩,⟨"oxidation-orientation","assigned-away",rfl,rfl⟩,
  [⟨"bond-electron-assignment","bond-a-b-electron-one",rfl,rfl⟩]⟩
@@ -43,11 +58,28 @@ theorem magnitudePositive (r : Raw) : 0 < r.carrierCount.value := r.carrierCount
 
 -- The declared ionic approximation retains each covalent electron pair and
 -- its endpoint order. That source order is retained for equal division.
+set_option genInjectivity false in
 structure Pair where
  bond : BondPolarity.Bond
  firstElectron : HeldLabel
  secondElectron : HeldLabel
  distinct : firstElectron ≠ secondElectron
+
+theorem Pair.mk.inj {bond : SFT.Chemistry.BondPolarity.Bond} {firstElectron secondElectron : HeldLabel} {distinct : firstElectron ≠ secondElectron} {bond_1 : SFT.Chemistry.BondPolarity.Bond} {firstElectron_1 secondElectron_1 : HeldLabel} {distinct_1 : firstElectron_1 ≠ secondElectron_1} (h : Pair.mk bond firstElectron secondElectron distinct = Pair.mk bond_1 firstElectron_1 secondElectron_1 distinct_1) :
+    bond = bond_1 ∧ firstElectron = firstElectron_1 ∧ secondElectron = secondElectron_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Pair.mk.inj_iff {bond : SFT.Chemistry.BondPolarity.Bond} {firstElectron secondElectron : HeldLabel} {distinct : firstElectron ≠ secondElectron} {bond_1 : SFT.Chemistry.BondPolarity.Bond} {firstElectron_1 secondElectron_1 : HeldLabel} {distinct_1 : firstElectron_1 ≠ secondElectron_1} :
+    Pair.mk bond firstElectron secondElectron distinct = Pair.mk bond_1 firstElectron_1 secondElectron_1 distinct_1 ↔ bond = bond_1 ∧ firstElectron = firstElectron_1 ∧ secondElectron = secondElectron_1 := by
+  constructor
+  · exact Pair.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 set_option genInjectivity false in
 structure Assigned where

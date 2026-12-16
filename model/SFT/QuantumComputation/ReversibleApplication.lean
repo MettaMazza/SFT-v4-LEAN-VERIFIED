@@ -20,6 +20,17 @@ def transformBranches (gate : Gate) (cycle : List String) (amount : Nat) :
         | none => none
         | some tail => some ((target,shifted)::tail)
 
+theorem transformBranchesCons (gate : Gate) (cycle : List String) (amount : Nat)
+    (word : Word) (phase : String) (rest : List (Word × String)) :
+    transformBranches gate cycle amount ((word,phase)::rest) =
+    (match lookupFirst gate.wordMap word with
+    | none => none
+    | some target => match shiftPhase cycle amount phase with
+      | none => none
+      | some shifted => match transformBranches gate cycle amount rest with
+        | none => none
+        | some tail => some ((target,shifted)::tail)) := rfl
+
 def applyGate (state : State) (gate : Gate) (inversePhase : Bool := false) : Except String State :=
   if domainMatches state gate then
     let amount := gate.phaseSuccessors.length % state.phaseCycle.length
@@ -48,7 +59,7 @@ theorem transformedBranchesInverse (gate : Gate)
   | nil => cases forward; rfl
   | cons row rest ih =>
     obtain ⟨word,phase⟩ := row
-    unfold transformBranches at forward
+    rw [transformBranchesCons] at forward
     cases w : lookupFirst gate.wordMap word with
     | none => rw [w] at forward; cases forward
     | some target =>
@@ -66,7 +77,7 @@ theorem transformedBranchesInverse (gate : Gate)
           have phaseBack := phaseInverse cycle uniqueCycle positive phase shifted amount
             (held _ (.head _)) amountBound p
           have tailBack := ih tail (fun row member => held row (.tail _ member)) t
-          unfold transformBranches
+          rw [transformBranchesCons]
           rw [wordBack,phaseBack,tailBack]
 
 theorem domainExactly (state : State) (gate : Gate) : domainMatches state gate = true ↔
@@ -145,7 +156,7 @@ theorem transformedSupport (gate : Gate) (cycle : List String) (amount : Nat)
     · intro ⟨row,member,_⟩; cases member
   | cons row rest ih =>
     obtain ⟨word,phase⟩ := row
-    unfold transformBranches at forward
+    rw [transformBranchesCons] at forward
     cases w : lookupFirst gate.wordMap word with
     | none => rw [w] at forward; cases forward
     | some image =>
@@ -229,7 +240,7 @@ theorem transformationExists (gate : Gate) (cycle : List String) (positive : 0 <
     obtain ⟨tail,t,tailHeld⟩ := ih (fun row member => wordsHeld row (.tail _ member))
       (fun row member => phasesHeld row (.tail _ member))
     refine ⟨(target,shifted)::tail,?_,?_⟩
-    · unfold transformBranches
+    · rw [transformBranchesCons]
       rw [w,p,t]
     · intro row member
       cases member with
@@ -246,7 +257,7 @@ theorem transformedDistinct (gate : Gate) (uniqueTargets : distinct (gate.wordMa
   | cons row rest ih =>
     obtain ⟨word,phase⟩ := row
     have original := (distinctCons _ _).mp uniqueWords
-    unfold transformBranches at forward
+    rw [transformBranchesCons] at forward
     cases w : lookupFirst gate.wordMap word with
     | none => rw [w] at forward; cases forward
     | some target =>
@@ -280,7 +291,7 @@ theorem transformedLength (gate : Gate) (cycle : List String) (amount : Nat)
   | nil => cases forward; rfl
   | cons row rest ih =>
     obtain ⟨word,phase⟩ := row
-    unfold transformBranches at forward
+    rw [transformBranchesCons] at forward
     cases w : lookupFirst gate.wordMap word with
     | none => rw [w] at forward; cases forward
     | some target =>

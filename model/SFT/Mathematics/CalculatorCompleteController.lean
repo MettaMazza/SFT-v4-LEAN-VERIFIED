@@ -23,6 +23,7 @@ def quoted (text : String) : String :=
    Text.append (if width==2 then "\\x" else if width==4 then "\\u" else "\\U") (String.ofList (List.replicate (width-digits.length) '0' ++ digits))
   else String.ofList [c]
  Text.join [String.ofList [quoteChar],Text.join body,String.ofList [quoteChar]]
+set_option genInjectivity false in
 structure State where
  session : CalculatorCompleteSession.Session := {}
  expression : String := ""
@@ -30,6 +31,25 @@ structure State where
  exactDetails : String := "Enter an expression or press a calculator key."
  error : String := ""
  justEvaluated : Bool := false
+
+theorem State.mk.inj {session : SFT.Mathematics.CalculatorCompleteSession.Session} {expression result exactDetails error : String} {justEvaluated : Bool} {session_1 : SFT.Mathematics.CalculatorCompleteSession.Session} {expression_1 result_1 exactDetails_1 error_1 : String} {justEvaluated_1 : Bool} (h : State.mk session expression result exactDetails error justEvaluated = State.mk session_1 expression_1 result_1 exactDetails_1 error_1 justEvaluated_1) :
+    session = session_1 ∧ expression = expression_1 ∧ result = result_1 ∧ exactDetails = exactDetails_1 ∧ error = error_1 ∧ justEvaluated = justEvaluated_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem State.mk.inj_iff {session : SFT.Mathematics.CalculatorCompleteSession.Session} {expression result exactDetails error : String} {justEvaluated : Bool} {session_1 : SFT.Mathematics.CalculatorCompleteSession.Session} {expression_1 result_1 exactDetails_1 error_1 : String} {justEvaluated_1 : Bool} :
+    State.mk session expression result exactDetails error justEvaluated = State.mk session_1 expression_1 result_1 exactDetails_1 error_1 justEvaluated_1 ↔ session = session_1 ∧ expression = expression_1 ∧ result = result_1 ∧ exactDetails = exactDetails_1 ∧ error = error_1 ∧ justEvaluated = justEvaluated_1 := by
+  constructor
+  · exact State.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    rfl
+
 set_option genInjectivity false in
 structure View where
  expression : String

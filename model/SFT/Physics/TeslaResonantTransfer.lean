@@ -4,9 +4,18 @@ import SFT.Physics.ThermoFirstLaw
 namespace SFT.Physics.TeslaResonantTransfer
 open SFT.Foundation.ExactOperations SFT.Mathematics.FoldScalar
 open GeneratorOperations (CountInput)
+set_option genInjectivity false in
 inductive PartInput where
  | fraction (value : Scalar)
  | other
+
+theorem PartInput.fraction.inj {x y} (h : PartInput.fraction x = PartInput.fraction y) : x = y := by
+  cases h
+  rfl
+
+theorem PartInput.fraction.inj_iff {x y} : PartInput.fraction x = PartInput.fraction y ↔ x = y :=
+  ⟨PartInput.fraction.inj, congrArg PartInput.fraction⟩
+
 def exactPositivePart : PartInput → Except String PositiveFraction
  | .fraction (.positive .forward value)=>.ok value
  | .fraction (.positive .counter _)=>.error "transfer carriers must be exact and positive"

@@ -6,6 +6,7 @@ open SFT.Mathematics.GraphOperations SFT.Mathematics.DiscreteObjects
 open SFT.InformationScience.QuantitySupport SFT.InformationScience.CompressionSupport
 open SFT.QuantumComputation.ReversibleModel
 
+set_option genInjectivity false in
 structure Boundary where
  lattice : CollectiveLattice.Translation
  preparation : QuantumPhysicalState.Prepared
@@ -13,6 +14,23 @@ structure Boundary where
  observedClass : List String → String
  constituentSupport : ∀ word, word ∈ SFT.QuantumComputation.ReversibleModel.support preparation.state ↔
    ∃ cell, cell ∈ lattice.cells.graph.nodes ∧ word = lattice.word cell
+
+theorem Boundary.mk.inj {lattice : SFT.Physics.CollectiveLattice.Translation} {preparation : SFT.Physics.QuantumPhysicalState.Prepared} {depth : Nat} {observedClass : List String → String} {constituentSupport : ∀ (word : SFT.QuantumComputation.ReversibleModel.Word), word ∈ SFT.QuantumComputation.ReversibleModel.support (SFT.Physics.QuantumPhysicalState.Prepared.state preparation) ↔ ∃ cell, cell ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells lattice)) ∧ word = SFT.Physics.CollectiveLattice.Translation.word lattice cell} {lattice_1 : SFT.Physics.CollectiveLattice.Translation} {preparation_1 : SFT.Physics.QuantumPhysicalState.Prepared} {depth_1 : Nat} {observedClass_1 : List String → String} {constituentSupport_1 : ∀ (word : SFT.QuantumComputation.ReversibleModel.Word), word ∈ SFT.QuantumComputation.ReversibleModel.support (SFT.Physics.QuantumPhysicalState.Prepared.state preparation_1) ↔ ∃ cell, cell ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells lattice_1)) ∧ word = SFT.Physics.CollectiveLattice.Translation.word lattice_1 cell} (h : Boundary.mk lattice preparation depth observedClass constituentSupport = Boundary.mk lattice_1 preparation_1 depth_1 observedClass_1 constituentSupport_1) :
+    lattice = lattice_1 ∧ preparation = preparation_1 ∧ depth = depth_1 ∧ observedClass = observedClass_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Boundary.mk.inj_iff {lattice : SFT.Physics.CollectiveLattice.Translation} {preparation : SFT.Physics.QuantumPhysicalState.Prepared} {depth : Nat} {observedClass : List String → String} {constituentSupport : ∀ (word : SFT.QuantumComputation.ReversibleModel.Word), word ∈ SFT.QuantumComputation.ReversibleModel.support (SFT.Physics.QuantumPhysicalState.Prepared.state preparation) ↔ ∃ cell, cell ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells lattice)) ∧ word = SFT.Physics.CollectiveLattice.Translation.word lattice cell} {lattice_1 : SFT.Physics.CollectiveLattice.Translation} {preparation_1 : SFT.Physics.QuantumPhysicalState.Prepared} {depth_1 : Nat} {observedClass_1 : List String → String} {constituentSupport_1 : ∀ (word : SFT.QuantumComputation.ReversibleModel.Word), word ∈ SFT.QuantumComputation.ReversibleModel.support (SFT.Physics.QuantumPhysicalState.Prepared.state preparation_1) ↔ ∃ cell, cell ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells lattice_1)) ∧ word = SFT.Physics.CollectiveLattice.Translation.word lattice_1 cell} :
+    Boundary.mk lattice preparation depth observedClass constituentSupport = Boundary.mk lattice_1 preparation_1 depth_1 observedClass_1 constituentSupport_1 ↔ lattice = lattice_1 ∧ preparation = preparation_1 ∧ depth = depth_1 ∧ observedClass = observedClass_1 := by
+  constructor
+  · exact Boundary.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 theorem everyLatticeConstituentPrepared (b : Boundary) (cell : String)
  (held : cell ∈ b.lattice.cells.graph.nodes) :

@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1733
 import SFT.MathematicsTranslation.GraphExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Graph003Execution
 open Graph.Entry003
 
@@ -52,11 +53,23 @@ end SFT.MathematicsTranslation.Graph003Execution
 namespace SFT.MathematicsTranslation.Graph
 theorem fourCuts : cutCapacities = [3,3,4,3] := by decide +kernel
 
+private theorem tight {x y a b : Nat} (hx : x ≤ a) (hy : y ≤ b) (h : x+y = a+b) : x = a ∧ y = b := by
+  constructor
+  · exact (Nat.lt_or_eq_of_le hx).resolve_left fun k => Nat.ne_of_lt (Nat.add_lt_add_of_lt_of_le k hy) h
+  · exact (Nat.lt_or_eq_of_le hy).resolve_left fun k => Nat.ne_of_lt (Nat.add_lt_add_of_le_of_lt hx k) h
+
 theorem uniqueMaximumFlow (sa sb ab atFlow bt : Nat)
     (c₁ : sa ≤ 2) (c₂ : sb ≤ 1) (c₃ : ab ≤ 1)
     (c₄ : atFlow ≤ 1) (c₅ : bt ≤ 2)
     (a : sa = ab + atFlow) (b : sb + ab = bt) :
     sa + sb ≤ 3 ∧
     (sa + sb = 3 ↔ sa = 2 ∧ sb = 1 ∧ ab = 1 ∧ atFlow = 1 ∧ bt = 2) := by
-  omega
+  refine ⟨Nat.add_le_add c₁ c₂, ?_, ?_⟩
+  · intro h
+    obtain ⟨hs,ht⟩ := tight c₁ c₂ h
+    obtain ⟨hu,hv⟩ := tight c₃ c₄ (a.symm.trans hs)
+    exact ⟨hs,ht,hu,hv,by rw [← b,ht,hu]⟩
+  · intro h
+    rw [h.1,h.2.1]
+
 end SFT.MathematicsTranslation.Graph

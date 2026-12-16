@@ -28,6 +28,7 @@ def admit (r : Raw) : Except String Raw :=
  if SFT.Host.Text.equal r.solutionBoundary.family "solution-boundary" then .ok r
  else .error "solution boundary is invalid"
 
+set_option genInjectivity false in
 structure Organization where
  solution : SolutionSupport.Record
  valid : SolutionSupport.admitted solution=true
@@ -35,6 +36,23 @@ structure Organization where
  phaseBinding : solution.phase=phase.raw.identity
  sourceRecord : SFT.Host.Canonical.Value
 
+theorem Organization.mk.inj {solution : SFT.Chemistry.SolutionSupport.Record} {valid : SFT.Chemistry.SolutionSupport.admitted solution = Bool.true} {phase : SFT.Chemistry.ChemicalPhase.Record} {phaseBinding : SFT.Chemistry.SolutionSupport.Record.phase solution = SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw phase)} {sourceRecord : SFT.Host.Canonical.Value} {solution_1 : SFT.Chemistry.SolutionSupport.Record} {valid_1 : SFT.Chemistry.SolutionSupport.admitted solution_1 = Bool.true} {phase_1 : SFT.Chemistry.ChemicalPhase.Record} {phaseBinding_1 : SFT.Chemistry.SolutionSupport.Record.phase solution_1 = SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw phase_1)} {sourceRecord_1 : SFT.Host.Canonical.Value} (h : Organization.mk solution valid phase phaseBinding sourceRecord = Organization.mk solution_1 valid_1 phase_1 phaseBinding_1 sourceRecord_1) :
+    solution = solution_1 ∧ phase = phase_1 ∧ sourceRecord = sourceRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Organization.mk.inj_iff {solution : SFT.Chemistry.SolutionSupport.Record} {valid : SFT.Chemistry.SolutionSupport.admitted solution = Bool.true} {phase : SFT.Chemistry.ChemicalPhase.Record} {phaseBinding : SFT.Chemistry.SolutionSupport.Record.phase solution = SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw phase)} {sourceRecord : SFT.Host.Canonical.Value} {solution_1 : SFT.Chemistry.SolutionSupport.Record} {valid_1 : SFT.Chemistry.SolutionSupport.admitted solution_1 = Bool.true} {phase_1 : SFT.Chemistry.ChemicalPhase.Record} {phaseBinding_1 : SFT.Chemistry.SolutionSupport.Record.phase solution_1 = SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw phase_1)} {sourceRecord_1 : SFT.Host.Canonical.Value} :
+    Organization.mk solution valid phase phaseBinding sourceRecord = Organization.mk solution_1 valid_1 phase_1 phaseBinding_1 sourceRecord_1 ↔ solution = solution_1 ∧ phase = phase_1 ∧ sourceRecord = sourceRecord_1 := by
+  constructor
+  · exact Organization.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
+
+set_option genInjectivity false in
 structure Record where
  raw : Raw
  accepted : admit raw=.ok raw
@@ -49,6 +67,24 @@ structure Record where
  capacitySupport : List HeldLabel
  dissolvedTest : String → HeldLabel → Bool
  saturation : ChemicalEquilibrium.stateCount dissolvedTest recurrence.beforeState=capacitySupport.length
+
+theorem Record.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {organization : Organization} {recurrence : SFT.Chemistry.ChemicalEquilibrium.Recurrence} {dissolutionCount : Raw.dissolvedEvents raw = SFT.Chemistry.ChemicalEquilibrium.Raw.forwardEvents (SFT.Chemistry.ChemicalEquilibrium.Recurrence.raw recurrence)} {returnCount : Raw.returnedEvents raw = SFT.Chemistry.ChemicalEquilibrium.Raw.reverseEvents (SFT.Chemistry.ChemicalEquilibrium.Recurrence.raw recurrence)} {sameBoundary : Raw.solutionBoundary raw = SFT.Chemistry.ChemicalEquilibrium.Recurrence.boundary recurrence} {phaseConditions : SFT.Chemistry.ChemicalEquilibrium.Recurrence.conditions recurrence = SFT.Host.Canonical.Value.array [SFT.Host.Canonical.Value.text (SFT.Physics.CapabilityValues.HeldLabel.label (SFT.Chemistry.ChemicalPhase.Boundary.temperature (SFT.Chemistry.ChemicalPhase.Record.boundary (Organization.phase organization)))), SFT.Host.Canonical.Value.text (SFT.Physics.CapabilityValues.HeldLabel.label (SFT.Chemistry.ChemicalPhase.Boundary.pressure (SFT.Chemistry.ChemicalPhase.Record.boundary (Organization.phase organization)))), SFT.Host.Canonical.Value.text (SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw (Organization.phase organization)))]} {capacitySupport : List HeldLabel} {dissolvedTest : String → HeldLabel → Bool} {saturation : SFT.Chemistry.ChemicalEquilibrium.stateCount dissolvedTest (SFT.Chemistry.ChemicalEquilibrium.Recurrence.beforeState recurrence) = List.length capacitySupport} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} {organization_1 : Organization} {recurrence_1 : SFT.Chemistry.ChemicalEquilibrium.Recurrence} {dissolutionCount_1 : Raw.dissolvedEvents raw_1 = SFT.Chemistry.ChemicalEquilibrium.Raw.forwardEvents (SFT.Chemistry.ChemicalEquilibrium.Recurrence.raw recurrence_1)} {returnCount_1 : Raw.returnedEvents raw_1 = SFT.Chemistry.ChemicalEquilibrium.Raw.reverseEvents (SFT.Chemistry.ChemicalEquilibrium.Recurrence.raw recurrence_1)} {sameBoundary_1 : Raw.solutionBoundary raw_1 = SFT.Chemistry.ChemicalEquilibrium.Recurrence.boundary recurrence_1} {phaseConditions_1 : SFT.Chemistry.ChemicalEquilibrium.Recurrence.conditions recurrence_1 = SFT.Host.Canonical.Value.array [SFT.Host.Canonical.Value.text (SFT.Physics.CapabilityValues.HeldLabel.label (SFT.Chemistry.ChemicalPhase.Boundary.temperature (SFT.Chemistry.ChemicalPhase.Record.boundary (Organization.phase organization_1)))), SFT.Host.Canonical.Value.text (SFT.Physics.CapabilityValues.HeldLabel.label (SFT.Chemistry.ChemicalPhase.Boundary.pressure (SFT.Chemistry.ChemicalPhase.Record.boundary (Organization.phase organization_1)))), SFT.Host.Canonical.Value.text (SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw (Organization.phase organization_1)))]} {capacitySupport_1 : List HeldLabel} {dissolvedTest_1 : String → HeldLabel → Bool} {saturation_1 : SFT.Chemistry.ChemicalEquilibrium.stateCount dissolvedTest_1 (SFT.Chemistry.ChemicalEquilibrium.Recurrence.beforeState recurrence_1) = List.length capacitySupport_1} (h : Record.mk raw accepted organization recurrence dissolutionCount returnCount sameBoundary phaseConditions capacitySupport dissolvedTest saturation = Record.mk raw_1 accepted_1 organization_1 recurrence_1 dissolutionCount_1 returnCount_1 sameBoundary_1 phaseConditions_1 capacitySupport_1 dissolvedTest_1 saturation_1) :
+    raw = raw_1 ∧ organization = organization_1 ∧ recurrence = recurrence_1 ∧ capacitySupport = capacitySupport_1 ∧ dissolvedTest = dissolvedTest_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {organization : Organization} {recurrence : SFT.Chemistry.ChemicalEquilibrium.Recurrence} {dissolutionCount : Raw.dissolvedEvents raw = SFT.Chemistry.ChemicalEquilibrium.Raw.forwardEvents (SFT.Chemistry.ChemicalEquilibrium.Recurrence.raw recurrence)} {returnCount : Raw.returnedEvents raw = SFT.Chemistry.ChemicalEquilibrium.Raw.reverseEvents (SFT.Chemistry.ChemicalEquilibrium.Recurrence.raw recurrence)} {sameBoundary : Raw.solutionBoundary raw = SFT.Chemistry.ChemicalEquilibrium.Recurrence.boundary recurrence} {phaseConditions : SFT.Chemistry.ChemicalEquilibrium.Recurrence.conditions recurrence = SFT.Host.Canonical.Value.array [SFT.Host.Canonical.Value.text (SFT.Physics.CapabilityValues.HeldLabel.label (SFT.Chemistry.ChemicalPhase.Boundary.temperature (SFT.Chemistry.ChemicalPhase.Record.boundary (Organization.phase organization)))), SFT.Host.Canonical.Value.text (SFT.Physics.CapabilityValues.HeldLabel.label (SFT.Chemistry.ChemicalPhase.Boundary.pressure (SFT.Chemistry.ChemicalPhase.Record.boundary (Organization.phase organization)))), SFT.Host.Canonical.Value.text (SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw (Organization.phase organization)))]} {capacitySupport : List HeldLabel} {dissolvedTest : String → HeldLabel → Bool} {saturation : SFT.Chemistry.ChemicalEquilibrium.stateCount dissolvedTest (SFT.Chemistry.ChemicalEquilibrium.Recurrence.beforeState recurrence) = List.length capacitySupport} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} {organization_1 : Organization} {recurrence_1 : SFT.Chemistry.ChemicalEquilibrium.Recurrence} {dissolutionCount_1 : Raw.dissolvedEvents raw_1 = SFT.Chemistry.ChemicalEquilibrium.Raw.forwardEvents (SFT.Chemistry.ChemicalEquilibrium.Recurrence.raw recurrence_1)} {returnCount_1 : Raw.returnedEvents raw_1 = SFT.Chemistry.ChemicalEquilibrium.Raw.reverseEvents (SFT.Chemistry.ChemicalEquilibrium.Recurrence.raw recurrence_1)} {sameBoundary_1 : Raw.solutionBoundary raw_1 = SFT.Chemistry.ChemicalEquilibrium.Recurrence.boundary recurrence_1} {phaseConditions_1 : SFT.Chemistry.ChemicalEquilibrium.Recurrence.conditions recurrence_1 = SFT.Host.Canonical.Value.array [SFT.Host.Canonical.Value.text (SFT.Physics.CapabilityValues.HeldLabel.label (SFT.Chemistry.ChemicalPhase.Boundary.temperature (SFT.Chemistry.ChemicalPhase.Record.boundary (Organization.phase organization_1)))), SFT.Host.Canonical.Value.text (SFT.Physics.CapabilityValues.HeldLabel.label (SFT.Chemistry.ChemicalPhase.Boundary.pressure (SFT.Chemistry.ChemicalPhase.Record.boundary (Organization.phase organization_1)))), SFT.Host.Canonical.Value.text (SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw (Organization.phase organization_1)))]} {capacitySupport_1 : List HeldLabel} {dissolvedTest_1 : String → HeldLabel → Bool} {saturation_1 : SFT.Chemistry.ChemicalEquilibrium.stateCount dissolvedTest_1 (SFT.Chemistry.ChemicalEquilibrium.Recurrence.beforeState recurrence_1) = List.length capacitySupport_1} :
+    Record.mk raw accepted organization recurrence dissolutionCount returnCount sameBoundary phaseConditions capacitySupport dissolvedTest saturation = Record.mk raw_1 accepted_1 organization_1 recurrence_1 dissolutionCount_1 returnCount_1 sameBoundary_1 phaseConditions_1 capacitySupport_1 dissolvedTest_1 saturation_1 ↔ raw = raw_1 ∧ organization = organization_1 ∧ recurrence = recurrence_1 ∧ capacitySupport = capacitySupport_1 ∧ dissolvedTest = dissolvedTest_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 theorem solventAndSoluteRetained (r : Record) :
  (∃ row∈r.organization.solution.rows, row.role=SolutionSupport.Role.solvent) ∧

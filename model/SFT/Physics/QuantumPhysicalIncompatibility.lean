@@ -3,10 +3,27 @@ namespace SFT.Physics.QuantumPhysicalIncompatibility
 
 -- Source occurrences and complete phase/action/provenance records are retained.
 -- The candidate family is the original generated family of joint refinements.
+set_option genInjectivity false in
 structure Refinement (Source Joint Left Right : Type) where
   generated : Source → Joint
   left : Joint → Left
   right : Joint → Right
+
+theorem Refinement.mk.inj {Source Joint Left Right : Type} {generated : Source → Joint} {left : Joint → Left} {right : Joint → Right} {generated_1 : Source → Joint} {left_1 : Joint → Left} {right_1 : Joint → Right} (h : Refinement.mk generated left right = Refinement.mk generated_1 left_1 right_1) :
+    generated = generated_1 ∧ left = left_1 ∧ right = right_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Refinement.mk.inj_iff {Source Joint Left Right : Type} {generated : Source → Joint} {left : Joint → Left} {right : Joint → Right} {generated_1 : Source → Joint} {left_1 : Joint → Left} {right_1 : Joint → Right} :
+    Refinement.mk generated left right = Refinement.mk generated_1 left_1 right_1 ↔ generated = generated_1 ∧ left = left_1 ∧ right = right_1 := by
+  constructor
+  · exact Refinement.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 variable {Source Joint Left Right : Type} [DecidableEq Left] [DecidableEq Right]
 

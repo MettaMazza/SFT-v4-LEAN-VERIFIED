@@ -3,7 +3,12 @@ import SFT.MathematicsTranslation.Binding2027
 import SFT.MathematicsTranslation.InformationMeasuresExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.InformationMeasures001Execution
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open InformationMeasures.Entry001
 
 def binding := binding2027

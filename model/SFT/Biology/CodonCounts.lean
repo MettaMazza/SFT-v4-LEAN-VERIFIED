@@ -37,6 +37,18 @@ def boxWidths : List Nat :=
 
 def partitionWords : List Word := codonBoxes.flatMap Prod.snd
 
+section
+set_option backward.match.sparseCases false
+private def separated : List Std.Format → Std.Format
+  | [] => .nil
+  | a::as => as.foldl (fun x y => x ++ Std.Format.text "," ++ Std.Format.line ++ y) a
+
+private def atomList {α : Type} [Repr α] : List α → Std.Format
+  | [] => "[]"
+  | xs => Std.Format.bracketFill "[" (separated (xs.map repr)) "]"
+
+local instance : Repr (List Nat) := ⟨fun xs _ => atomList xs⟩
+
 set_option genInjectivity false in
 structure Certificate where
   heldDistinctions : Nat
@@ -50,6 +62,7 @@ structure Certificate where
   partitionComplete : Bool
   eachWordOnce : Bool
   deriving BEq, Repr
+end
 
 theorem Certificate.mk.inj {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 y0 y1 y2 y3 y4 y5 y6 y7 y8 y9} (h : Certificate.mk x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 = Certificate.mk y0 y1 y2 y3 y4 y5 y6 y7 y8 y9) : x0 = y0 ∧ x1 = y1 ∧ x2 = y2 ∧ x3 = y3 ∧ x4 = y4 ∧ x5 = y5 ∧ x6 = y6 ∧ x7 = y7 ∧ x8 = y8 ∧ x9 = y9 := by
   cases h

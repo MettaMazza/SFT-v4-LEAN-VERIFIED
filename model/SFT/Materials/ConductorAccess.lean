@@ -9,11 +9,28 @@ open SFT.Foundation.FractionReduction SFT.Foundation.ExactOperations
 -- filling and finite activation gap, at the declared transport conditions.
 -- These records hold the declared carrier relations; they introduce no fitted
 -- conductivity law or numerical threshold.
+set_option genInjectivity false in
 structure Relation where
  nodes : List String
  edges : List Edge
  graph : GeneratedGraph
  accepted : makeGraph nodes edges = .ok graph
+
+theorem Relation.mk.inj {nodes : List String} {edges : List SFT.Mathematics.GraphOperations.Edge} {graph : SFT.Mathematics.GraphOperations.GeneratedGraph} {accepted : SFT.Mathematics.GraphOperations.makeGraph nodes edges = Except.ok graph} {nodes_1 : List String} {edges_1 : List SFT.Mathematics.GraphOperations.Edge} {graph_1 : SFT.Mathematics.GraphOperations.GeneratedGraph} {accepted_1 : SFT.Mathematics.GraphOperations.makeGraph nodes_1 edges_1 = Except.ok graph_1} (h : Relation.mk nodes edges graph accepted = Relation.mk nodes_1 edges_1 graph_1 accepted_1) :
+    nodes = nodes_1 ∧ edges = edges_1 ∧ graph = graph_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Relation.mk.inj_iff {nodes : List String} {edges : List SFT.Mathematics.GraphOperations.Edge} {graph : SFT.Mathematics.GraphOperations.GeneratedGraph} {accepted : SFT.Mathematics.GraphOperations.makeGraph nodes edges = Except.ok graph} {nodes_1 : List String} {edges_1 : List SFT.Mathematics.GraphOperations.Edge} {graph_1 : SFT.Mathematics.GraphOperations.GeneratedGraph} {accepted_1 : SFT.Mathematics.GraphOperations.makeGraph nodes_1 edges_1 = Except.ok graph_1} :
+    Relation.mk nodes edges graph accepted = Relation.mk nodes_1 edges_1 graph_1 accepted_1 ↔ nodes = nodes_1 ∧ edges = edges_1 ∧ graph = graph_1 := by
+  constructor
+  · exact Relation.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 set_option genInjectivity false in
 structure Activation where
@@ -33,6 +50,7 @@ theorem Activation.mk.inj_iff {x0 x1 y0 y1} : Activation.mk x0 x1 = Activation.m
     rfl
 
 
+set_option genInjectivity false in
 structure Boundary where
  occupied : List String
  accessible : List String
@@ -46,6 +64,25 @@ structure Boundary where
  accessibleHeld : ∀ label, label ∈ accessible → label ∈ direct.graph.nodes
  activatedBandSupport : ∀ a, activated = some a → ∀ label,
    label ∈ a.relation.graph.nodes ↔ label ∈ direct.graph.nodes
+
+theorem Boundary.mk.inj {occupied accessible : List String} {direct : Relation} {activated : Option Activation} {conditions : String} {band : SFT.Physics.CollectiveBand.Boundary} {directBandSupport : ∀ (label : String), label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph direct) ↔ ∃ trace, trace ∈ SFT.Physics.CollectiveBand.support band ∧ SFT.Physics.CollectiveBand.Boundary.observedClass band trace = label} {occupiedHeld : ∀ (label : String), label ∈ occupied → label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph direct)} {accessibleHeld : ∀ (label : String), label ∈ accessible → label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph direct)} {activatedBandSupport : ∀ (a : Activation), activated = Option.some a → ∀ (label : String), label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph (Activation.relation a)) ↔ label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph direct)} {occupied_1 accessible_1 : List String} {direct_1 : Relation} {activated_1 : Option Activation} {conditions_1 : String} {band_1 : SFT.Physics.CollectiveBand.Boundary} {directBandSupport_1 : ∀ (label : String), label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph direct_1) ↔ ∃ trace, trace ∈ SFT.Physics.CollectiveBand.support band_1 ∧ SFT.Physics.CollectiveBand.Boundary.observedClass band_1 trace = label} {occupiedHeld_1 : ∀ (label : String), label ∈ occupied_1 → label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph direct_1)} {accessibleHeld_1 : ∀ (label : String), label ∈ accessible_1 → label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph direct_1)} {activatedBandSupport_1 : ∀ (a : Activation), activated_1 = Option.some a → ∀ (label : String), label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph (Activation.relation a)) ↔ label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph direct_1)} (h : Boundary.mk occupied accessible direct activated conditions band directBandSupport occupiedHeld accessibleHeld activatedBandSupport = Boundary.mk occupied_1 accessible_1 direct_1 activated_1 conditions_1 band_1 directBandSupport_1 occupiedHeld_1 accessibleHeld_1 activatedBandSupport_1) :
+    occupied = occupied_1 ∧ accessible = accessible_1 ∧ direct = direct_1 ∧ activated = activated_1 ∧ conditions = conditions_1 ∧ band = band_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Boundary.mk.inj_iff {occupied accessible : List String} {direct : Relation} {activated : Option Activation} {conditions : String} {band : SFT.Physics.CollectiveBand.Boundary} {directBandSupport : ∀ (label : String), label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph direct) ↔ ∃ trace, trace ∈ SFT.Physics.CollectiveBand.support band ∧ SFT.Physics.CollectiveBand.Boundary.observedClass band trace = label} {occupiedHeld : ∀ (label : String), label ∈ occupied → label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph direct)} {accessibleHeld : ∀ (label : String), label ∈ accessible → label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph direct)} {activatedBandSupport : ∀ (a : Activation), activated = Option.some a → ∀ (label : String), label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph (Activation.relation a)) ↔ label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph direct)} {occupied_1 accessible_1 : List String} {direct_1 : Relation} {activated_1 : Option Activation} {conditions_1 : String} {band_1 : SFT.Physics.CollectiveBand.Boundary} {directBandSupport_1 : ∀ (label : String), label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph direct_1) ↔ ∃ trace, trace ∈ SFT.Physics.CollectiveBand.support band_1 ∧ SFT.Physics.CollectiveBand.Boundary.observedClass band_1 trace = label} {occupiedHeld_1 : ∀ (label : String), label ∈ occupied_1 → label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph direct_1)} {accessibleHeld_1 : ∀ (label : String), label ∈ accessible_1 → label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph direct_1)} {activatedBandSupport_1 : ∀ (a : Activation), activated_1 = Option.some a → ∀ (label : String), label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph (Activation.relation a)) ↔ label ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Relation.graph direct_1)} :
+    Boundary.mk occupied accessible direct activated conditions band directBandSupport occupiedHeld accessibleHeld activatedBandSupport = Boundary.mk occupied_1 accessible_1 direct_1 activated_1 conditions_1 band_1 directBandSupport_1 occupiedHeld_1 accessibleHeld_1 activatedBandSupport_1 ↔ occupied = occupied_1 ∧ accessible = accessible_1 ∧ direct = direct_1 ∧ activated = activated_1 ∧ conditions = conditions_1 ∧ band = band_1 := by
+  constructor
+  · exact Boundary.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    rfl
+
 
 def directPaths (b : Boundary) := CarrierAccess.paths b.direct.graph b.occupied b.accessible
 def activatedPaths (b : Boundary) :=

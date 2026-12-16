@@ -1,6 +1,10 @@
 import SFT.Physics.GrandLockObservationAnalysis
 
+import SFT.Host.ListIteration
 namespace HistoricalSelection
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Physics
 open SFT.Physics.RunningConvergenceMeasurement SFT.Physics.GrandLockDependency
 
@@ -9,8 +13,8 @@ def terms : List String :=
  ["unfavourable","unfavorable","non-overlap","mismatch","tension","not observed","not directly"]
 
 def screened (statement result : String) : Bool :=
- let combined := (statement ++ " " ++ result).toLower
- terms.any fun token => decide ((combined.splitOn token).length > 1)
+ let combined := SFT.Host.Text.lowerAscii (statement ++ " " ++ result)
+ terms.any fun token => SFT.Host.Text.contains combined token
 
 def row (r : Value) : Except String (String × Bool) := do
  let name ← text (← field r "claim_id")
@@ -51,7 +55,7 @@ def reconstruct (pre record : Value) : Except String (List String × List String
  unless ids.length == 347 && (unique ids).length == 347 do throw "census differs"
  unless GrandLockObservationAnalysis.adverseExact selected ids do throw "original list conditions failed"
  let .integer count ← field pre "unfavorable_or_scope_boundary_count" | throw "invalid count"
- unless count == Int.ofNat selected.length do throw "selected count differs"
+ unless decide (count = Int.ofNat selected.length) do throw "selected count differs"
  for source in [pre,record] do
    unless agrees ids (← stringList (← field source "physics_claim_ids")) do throw "census order differs"
    unless agrees selected (← stringList (← field source key)) do throw "selected IDs or order differ"

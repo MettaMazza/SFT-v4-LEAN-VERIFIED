@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1770
 import SFT.MathematicsTranslation.AlgebraExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Algebra012Execution
 open Algebra.Entry012
 
@@ -13,14 +14,13 @@ set_option maxRecDepth 12000
 set_option maxHeartbeats 4000000
 
 private theorem cosetCount : (Algebra.cosets 6 3).length = 3 := by
-  simp only [Algebra.cosets, List.map_cons, List.map_nil, List.mergeSort_pair]
   decide +kernel
 
 theorem independentObservation : AlgebraIndependent.witness 12 = true := by
-  simp only [AlgebraIndependent.witness, cosetCount] <;> decide +kernel
+  decide +kernel
 
 theorem exactObservation : observed = true := by
-  simp only [observed, Algebra.observation, cosetCount] <;> decide +kernel
+  decide +kernel
 
 def joinedCheck : Bool :=
   match candidateRecords spec, survivorId spec with
@@ -28,7 +28,7 @@ def joinedCheck : Bool :=
   | _, _ => false
 
 theorem distinctNamesAndOneSurvivor : joinedCheck = true := by
-  simp only [joinedCheck, spec, observed, Algebra.observation, cosetCount] <;> decide +kernel
+  decide +kernel
 
 theorem declaredSize : coordinateCount spec.dimensions = 256 := by decide +kernel
 

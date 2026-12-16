@@ -47,10 +47,26 @@ theorem layoutCannotSelectOrder (a b : Row) (left right : String) :
 theorem layoutRetainsIsotopes (r : Row) (location : String) :
  (relocate r location).isotopeSupport = r.isotopeSupport := rfl
 
+set_option genInjectivity false in
 inductive Sequence : Row → Type where
  | first (row : Row) (admitted : valid row) (one : coordinate row = 1) : Sequence row
  | next {prior : Row} (history : Sequence prior) (row : Row) (admitted : valid row)
    (successor : coordinate row = coordinate prior + 1) : Sequence row
+
+theorem Sequence.next.inj {prior : Row} {history : Sequence prior} {row : Row} {admitted : valid row} {successor : coordinate row = coordinate prior + 1} {prior_1 : Row} {history_1 : Sequence prior_1} {admitted_1 : valid row} {successor_1 : coordinate row = coordinate prior_1 + 1} (h : Sequence.next history row admitted successor = Sequence.next history_1 row admitted_1 successor_1) :
+    prior = prior_1 ∧ history ≍ history_1 := by
+  cases h
+  exact ⟨rfl, HEq.rfl⟩
+
+theorem Sequence.next.inj_iff {prior : Row} {history : Sequence prior} {row : Row} {admitted : valid row} {successor : coordinate row = coordinate prior + 1} {prior_1 : Row} {history_1 : Sequence prior_1} {admitted_1 : valid row} {successor_1 : coordinate row = coordinate prior_1 + 1} :
+    Sequence.next history row admitted successor = Sequence.next history_1 row admitted_1 successor_1 ↔ prior = prior_1 ∧ history ≍ history_1 := by
+  constructor
+  · exact Sequence.next.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 def records {last : Row} : Sequence last → List Row
  | .first row _ _ => [row]

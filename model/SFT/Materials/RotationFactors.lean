@@ -105,10 +105,38 @@ theorem factorEquation (s : FactorState) : factorRun s = factorBody s (fun n _ =
 
 def factorLoop (r d : Nat) (hr : 0 < r) (hd : 1 < d) : List Nat := factorRun ⟨r,d,hr,hd⟩
 
+set_option genInjectivity false in
 inductive FactorInput where
  | integer : Int → FactorInput
  | boolean : Bool → FactorInput
  | other : FactorInput
+
+theorem FactorInput.boolean.inj {a a_1 : Bool} (h : FactorInput.boolean a = FactorInput.boolean a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem FactorInput.boolean.inj_iff {a a_1 : Bool} :
+    FactorInput.boolean a = FactorInput.boolean a_1 ↔ a = a_1 := by
+  constructor
+  · exact FactorInput.boolean.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem FactorInput.integer.inj {a a_1 : Int} (h : FactorInput.integer a = FactorInput.integer a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem FactorInput.integer.inj_iff {a a_1 : Int} :
+    FactorInput.integer a = FactorInput.integer a_1 ↔ a = a_1 := by
+  constructor
+  · exact FactorInput.integer.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def positivePrimeFactors : FactorInput → Except String (List Nat)
  | .integer (.ofNat (n+1)) => .ok (factorLoop (n+1) 2 (Nat.zero_lt_succ _) (by decide))

@@ -1,6 +1,11 @@
 import SFT.MathematicsTranslation.ReversibleKernel
 import SFT.MathematicsTranslation.QuantumCodeOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.QuantumCodeForms
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 def dimensions (relation : String) : List Dimension := [
   binaryDimension "code" "Which code coordinate preserves the quantum obligation?" "imported-or-partial-code" "imported-or-partial-code removes the required exact code structure." "complete-logical-physical-code-support" "complete-logical-physical-code-support retains the required exact code structure.",
   binaryDimension "correction" "Which correction coordinate preserves the quantum obligation?" "imported-recovery-or-threshold" "imported-recovery-or-threshold removes the required exact correction structure." relation (relation ++ " retains the required exact correction structure."),

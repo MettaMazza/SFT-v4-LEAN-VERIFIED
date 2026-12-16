@@ -4,8 +4,8 @@ namespace SFT.Mathematics.LocalSeparation
 open SFT.Foundation.ExactOperations SFT.Foundation.FractionReduction
 open SFT.Foundation.ExactCast SFT.Foundation.FoldCastLaws
 
-/-- An ordered held pair after a common finite refinement. -/
 set_option genInjectivity false in
+/-- An ordered held pair after a common finite refinement. -/
 structure HeldPair where
  lower : Nat
  upper : Nat

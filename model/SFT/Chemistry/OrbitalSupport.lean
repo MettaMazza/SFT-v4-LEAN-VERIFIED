@@ -2,9 +2,25 @@ import SFT.Chemistry.ElectronCountSpin
 namespace SFT.Chemistry.OrbitalSupport
 open SFT.Host SFT.Physics.CapabilityValues ElectronCountSpin
 abbrev AxisRank := CountOrEmpty
+set_option genInjectivity false in
 inductive Observation where
  | emptyOne : String → Observation
  | held : HeldLabel → Observation
+
+theorem Observation.emptyOne.inj {x y} (h : Observation.emptyOne x = Observation.emptyOne y) : x = y := by
+  cases h
+  rfl
+
+theorem Observation.emptyOne.inj_iff {x y} : Observation.emptyOne x = Observation.emptyOne y ↔ x = y :=
+  ⟨Observation.emptyOne.inj, congrArg Observation.emptyOne⟩
+
+theorem Observation.held.inj {x y} (h : Observation.held x = Observation.held y) : x = y := by
+  cases h
+  rfl
+
+theorem Observation.held.inj_iff {x y} : Observation.held x = Observation.held y ↔ x = y :=
+  ⟨Observation.held.inj, congrArg Observation.held⟩
+
 set_option genInjectivity false in
 structure MolecularSupportCell where
  molecularCarrier : HeldLabel

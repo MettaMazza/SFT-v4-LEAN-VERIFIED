@@ -1,7 +1,12 @@
 import SFT.MathematicsTranslation.ObligationRoutes
 import SFT.MathematicsTranslation.RegisteredDerivation
 import SFT.MathematicsTranslation.GeneratedEvidence
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.ObligationCensus
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource DerivationSteps
 abbrev digest := CanonicalExecutionChunks.identity
 

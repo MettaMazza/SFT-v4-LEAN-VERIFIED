@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1743
 import SFT.MathematicsTranslation.GraphExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Graph013Execution
 open Graph.Entry013
 
@@ -65,6 +66,15 @@ theorem completeFourAction (a b c d : Nat) :
     mv matrix [a,b,c,d] =
     let twice := 2*(a+b+c+d)
     [twice+a,twice+b,twice+c,twice+d] := by
-  simp [mv,matrix,List.zipWith,List.sum,Nat.mul_add] <;> omega
+  change [3*a+(2*b+(2*c+(2*d+0))),2*a+(3*b+(2*c+(2*d+0))),
+    2*a+(2*b+(3*c+(2*d+0))),2*a+(2*b+(2*c+(3*d+0)))] = _
+  have three (x : Nat) : 3*x = 2*x+x := Nat.succ_mul 2 x
+  dsimp only
+  rw [three,three,three,three,Nat.mul_add,Nat.mul_add,Nat.mul_add]
+  have move (x y z : Nat) : x+(y+z) = (x+y)+z := (Nat.add_assoc _ _ _).symm
+  conv => lhs; simp only [Nat.add_zero,move]
+  rw [Nat.add_right_comm (2*a) a,Nat.add_right_comm _ a,Nat.add_right_comm _ a,
+    Nat.add_right_comm _ b,Nat.add_right_comm _ b,Nat.add_right_comm _ c]
+
 
 end SFT.MathematicsTranslation.Graph

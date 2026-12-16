@@ -4,10 +4,38 @@ open ClassicalLedger
 open SFT.Mathematics.ProbabilityObservations
 open SFT.Foundation.ExactOperations
 
+set_option genInjectivity false in
 inductive Resolution where
   | classicalState : String → Resolution
   | unresolvedClass : List String → Resolution
   deriving DecidableEq
+
+theorem Resolution.classicalState.inj {a a_1 : String} (h : Resolution.classicalState a = Resolution.classicalState a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Resolution.classicalState.inj_iff {a a_1 : String} :
+    Resolution.classicalState a = Resolution.classicalState a_1 ↔ a = a_1 := by
+  constructor
+  · exact Resolution.classicalState.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Resolution.unresolvedClass.inj {a a_1 : List String} (h : Resolution.unresolvedClass a = Resolution.unresolvedClass a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Resolution.unresolvedClass.inj_iff {a a_1 : List String} :
+    Resolution.unresolvedClass a = Resolution.unresolvedClass a_1 ↔ a = a_1 := by
+  constructor
+  · exact Resolution.unresolvedClass.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def resolveMembers (members : List String) : Resolution :=
   match members with

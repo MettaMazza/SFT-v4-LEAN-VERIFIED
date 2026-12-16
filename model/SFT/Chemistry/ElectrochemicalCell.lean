@@ -31,9 +31,24 @@ def admit (r : Raw) : Except String Raw :=
  !(decide (r.electronPath.getLast?=some r.reductionSite)) then
  .error "electrochemical cell requires separated sites and complete electron/ionic paths"
  else .ok r
+set_option genInjectivity false in
 structure Cell where
  raw : Raw
  accepted : admit raw=.ok raw
+
+theorem Cell.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} (h : Cell.mk raw accepted = Cell.mk raw_1 accepted_1) :
+    raw = raw_1 := by
+  cases h
+  exact rfl
+
+theorem Cell.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} :
+    Cell.mk raw accepted = Cell.mk raw_1 accepted_1 ↔ raw = raw_1 := by
+  constructor
+  · exact Cell.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def original : Raw := ⟨"oxidation-site","reduction-site",
  ["oxidation-site","wire","reduction-site"],["reduction-site","ionic-bridge","oxidation-site"]⟩
@@ -91,6 +106,7 @@ theorem pathConservesCarrier (carrier : RedoxTransfer.HeldLabel) (path : List St
  SFT.Physics.MatterConservedLabels.outputCount test (RedoxTransfer.flows (steps carrier path)) :=
  RedoxTransfer.pairedLossGain _ _
 
+set_option genInjectivity false in
 structure Cycle (Part Support State ClockState Clock : Type) where
  cell : Cell
  redox : RedoxTransfer.Transfer
@@ -102,6 +118,24 @@ structure Cycle (Part Support State ClockState Clock : Type) where
  work : SFT.Physics.MechanicalWorkEnergy.EnergyTransfer Part Support State ClockState Clock
  chemicalChanges : List (SFT.Physics.MechanicalEvents.Row (SFT.Physics.MechanicalMomentum.Momentum Part Support State ClockState))
  workBinding : SFT.Physics.MechanicalEvents.changes work.force.interval=chemicalChanges
+
+theorem Cycle.mk.inj {Part Support State ClockState Clock : Type} {cell : Cell} {redox : SFT.Chemistry.RedoxTransfer.Transfer} {oxidationBinding : SFT.Chemistry.RedoxTransfer.Raw.donor (SFT.Chemistry.RedoxTransfer.Transfer.raw redox) = Raw.oxidationSite (Cell.raw cell)} {reductionBinding : SFT.Chemistry.RedoxTransfer.Raw.acceptor (SFT.Chemistry.RedoxTransfer.Transfer.raw redox) = Raw.reductionSite (Cell.raw cell)} {ionicCarrier : SFT.Chemistry.RedoxTransfer.HeldLabel} {ionicStart : List.head? (Raw.ionicPath (Cell.raw cell)) = Option.some (Raw.reductionSite (Cell.raw cell))} {ionicEnd : List.getLast? (Raw.ionicPath (Cell.raw cell)) = Option.some (Raw.oxidationSite (Cell.raw cell))} {work : SFT.Physics.MechanicalWorkEnergy.EnergyTransfer Part Support State ClockState Clock} {chemicalChanges : List (SFT.Physics.MechanicalEvents.Row (SFT.Physics.MechanicalMomentum.Momentum Part Support State ClockState))} {workBinding : SFT.Physics.MechanicalEvents.changes (SFT.Physics.MechanicalForce.Force.interval (SFT.Physics.MechanicalWorkEnergy.Work.force work)) = chemicalChanges} {cell_1 : Cell} {redox_1 : SFT.Chemistry.RedoxTransfer.Transfer} {oxidationBinding_1 : SFT.Chemistry.RedoxTransfer.Raw.donor (SFT.Chemistry.RedoxTransfer.Transfer.raw redox_1) = Raw.oxidationSite (Cell.raw cell_1)} {reductionBinding_1 : SFT.Chemistry.RedoxTransfer.Raw.acceptor (SFT.Chemistry.RedoxTransfer.Transfer.raw redox_1) = Raw.reductionSite (Cell.raw cell_1)} {ionicCarrier_1 : SFT.Chemistry.RedoxTransfer.HeldLabel} {ionicStart_1 : List.head? (Raw.ionicPath (Cell.raw cell_1)) = Option.some (Raw.reductionSite (Cell.raw cell_1))} {ionicEnd_1 : List.getLast? (Raw.ionicPath (Cell.raw cell_1)) = Option.some (Raw.oxidationSite (Cell.raw cell_1))} {work_1 : SFT.Physics.MechanicalWorkEnergy.EnergyTransfer Part Support State ClockState Clock} {chemicalChanges_1 : List (SFT.Physics.MechanicalEvents.Row (SFT.Physics.MechanicalMomentum.Momentum Part Support State ClockState))} {workBinding_1 : SFT.Physics.MechanicalEvents.changes (SFT.Physics.MechanicalForce.Force.interval (SFT.Physics.MechanicalWorkEnergy.Work.force work_1)) = chemicalChanges_1} (h : Cycle.mk cell redox oxidationBinding reductionBinding ionicCarrier ionicStart ionicEnd work chemicalChanges workBinding = Cycle.mk cell_1 redox_1 oxidationBinding_1 reductionBinding_1 ionicCarrier_1 ionicStart_1 ionicEnd_1 work_1 chemicalChanges_1 workBinding_1) :
+    cell = cell_1 ∧ redox = redox_1 ∧ ionicCarrier = ionicCarrier_1 ∧ work = work_1 ∧ chemicalChanges = chemicalChanges_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Cycle.mk.inj_iff {Part Support State ClockState Clock : Type} {cell : Cell} {redox : SFT.Chemistry.RedoxTransfer.Transfer} {oxidationBinding : SFT.Chemistry.RedoxTransfer.Raw.donor (SFT.Chemistry.RedoxTransfer.Transfer.raw redox) = Raw.oxidationSite (Cell.raw cell)} {reductionBinding : SFT.Chemistry.RedoxTransfer.Raw.acceptor (SFT.Chemistry.RedoxTransfer.Transfer.raw redox) = Raw.reductionSite (Cell.raw cell)} {ionicCarrier : SFT.Chemistry.RedoxTransfer.HeldLabel} {ionicStart : List.head? (Raw.ionicPath (Cell.raw cell)) = Option.some (Raw.reductionSite (Cell.raw cell))} {ionicEnd : List.getLast? (Raw.ionicPath (Cell.raw cell)) = Option.some (Raw.oxidationSite (Cell.raw cell))} {work : SFT.Physics.MechanicalWorkEnergy.EnergyTransfer Part Support State ClockState Clock} {chemicalChanges : List (SFT.Physics.MechanicalEvents.Row (SFT.Physics.MechanicalMomentum.Momentum Part Support State ClockState))} {workBinding : SFT.Physics.MechanicalEvents.changes (SFT.Physics.MechanicalForce.Force.interval (SFT.Physics.MechanicalWorkEnergy.Work.force work)) = chemicalChanges} {cell_1 : Cell} {redox_1 : SFT.Chemistry.RedoxTransfer.Transfer} {oxidationBinding_1 : SFT.Chemistry.RedoxTransfer.Raw.donor (SFT.Chemistry.RedoxTransfer.Transfer.raw redox_1) = Raw.oxidationSite (Cell.raw cell_1)} {reductionBinding_1 : SFT.Chemistry.RedoxTransfer.Raw.acceptor (SFT.Chemistry.RedoxTransfer.Transfer.raw redox_1) = Raw.reductionSite (Cell.raw cell_1)} {ionicCarrier_1 : SFT.Chemistry.RedoxTransfer.HeldLabel} {ionicStart_1 : List.head? (Raw.ionicPath (Cell.raw cell_1)) = Option.some (Raw.reductionSite (Cell.raw cell_1))} {ionicEnd_1 : List.getLast? (Raw.ionicPath (Cell.raw cell_1)) = Option.some (Raw.oxidationSite (Cell.raw cell_1))} {work_1 : SFT.Physics.MechanicalWorkEnergy.EnergyTransfer Part Support State ClockState Clock} {chemicalChanges_1 : List (SFT.Physics.MechanicalEvents.Row (SFT.Physics.MechanicalMomentum.Momentum Part Support State ClockState))} {workBinding_1 : SFT.Physics.MechanicalEvents.changes (SFT.Physics.MechanicalForce.Force.interval (SFT.Physics.MechanicalWorkEnergy.Work.force work_1)) = chemicalChanges_1} :
+    Cycle.mk cell redox oxidationBinding reductionBinding ionicCarrier ionicStart ionicEnd work chemicalChanges workBinding = Cycle.mk cell_1 redox_1 oxidationBinding_1 reductionBinding_1 ionicCarrier_1 ionicStart_1 ionicEnd_1 work_1 chemicalChanges_1 workBinding_1 ↔ cell = cell_1 ∧ redox = redox_1 ∧ ionicCarrier = ionicCarrier_1 ∧ work = work_1 ∧ chemicalChanges = chemicalChanges_1 := by
+  constructor
+  · exact Cycle.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 variable {Part Support State ClockState Clock : Type}
 def electronSteps (c : Cycle Part Support State ClockState Clock) := steps c.redox.raw.electron c.cell.raw.electronPath

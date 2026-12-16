@@ -5,11 +5,27 @@ namespace SFT.Physics.SpacetimeInertial
 -- INERTIAL_TRANSFORMATION: a reference names each complete generated record
 -- once, and reading the name recovers that same record. No coordinate metric
 -- or extra transformation coefficient is introduced.
+set_option genInjectivity false in
 structure Frame (Record Label : Type) where
  name : Record → Label
  read : Label → Record
  readName : ∀ r, read (name r) = r
  nameRead : ∀ l, name (read l) = l
+
+theorem Frame.mk.inj {Record Label : Type} {name : Record → Label} {read : Label → Record} {readName : ∀ (r : Record), read (name r) = r} {nameRead : ∀ (l : Label), name (read l) = l} {name_1 : Record → Label} {read_1 : Label → Record} {readName_1 : ∀ (r : Record), read_1 (name_1 r) = r} {nameRead_1 : ∀ (l : Label), name_1 (read_1 l) = l} (h : Frame.mk name read readName nameRead = Frame.mk name_1 read_1 readName_1 nameRead_1) :
+    name = name_1 ∧ read = read_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Frame.mk.inj_iff {Record Label : Type} {name : Record → Label} {read : Label → Record} {readName : ∀ (r : Record), read (name r) = r} {nameRead : ∀ (l : Label), name (read l) = l} {name_1 : Record → Label} {read_1 : Label → Record} {readName_1 : ∀ (r : Record), read_1 (name_1 r) = r} {nameRead_1 : ∀ (l : Label), name_1 (read_1 l) = l} :
+    Frame.mk name read readName nameRead = Frame.mk name_1 read_1 readName_1 nameRead_1 ↔ name = name_1 ∧ read = read_1 := by
+  constructor
+  · exact Frame.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {Record A B C : Type}
 
@@ -90,10 +106,27 @@ theorem coordinateDistortionExcluded (a : Frame Record A) (b : Frame Record B) (
  fun preserves => different (uniqueRecordPreservingRelabeling a b f preserves x)
 
 -- The complete invariant record has exactly the three source components.
+set_option genInjectivity false in
 structure InvariantRecord (Event Causal Paths : Type) where
  coincidence : Event
  interval : SpacetimeInterval.Separation Causal
  limitingPaths : Paths
+
+theorem InvariantRecord.mk.inj {Event Causal Paths : Type} {coincidence : Event} {interval : SFT.Physics.SpacetimeInterval.Separation Causal} {limitingPaths : Paths} {coincidence_1 : Event} {interval_1 : SFT.Physics.SpacetimeInterval.Separation Causal} {limitingPaths_1 : Paths} (h : InvariantRecord.mk coincidence interval limitingPaths = InvariantRecord.mk coincidence_1 interval_1 limitingPaths_1) :
+    coincidence = coincidence_1 ∧ interval = interval_1 ∧ limitingPaths = limitingPaths_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem InvariantRecord.mk.inj_iff {Event Causal Paths : Type} {coincidence : Event} {interval : SFT.Physics.SpacetimeInterval.Separation Causal} {limitingPaths : Paths} {coincidence_1 : Event} {interval_1 : SFT.Physics.SpacetimeInterval.Separation Causal} {limitingPaths_1 : Paths} :
+    InvariantRecord.mk coincidence interval limitingPaths = InvariantRecord.mk coincidence_1 interval_1 limitingPaths_1 ↔ coincidence = coincidence_1 ∧ interval = interval_1 ∧ limitingPaths = limitingPaths_1 := by
+  constructor
+  · exact InvariantRecord.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 theorem threeInvariantsDetermineRecord {Event Causal Paths : Type}
  (x y : InvariantRecord Event Causal Paths)

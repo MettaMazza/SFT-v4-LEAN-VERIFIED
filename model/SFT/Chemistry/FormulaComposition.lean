@@ -25,9 +25,25 @@ theorem Coordinate.mk.inj_iff {x0 x1 y0 y1} : Coordinate.mk x0 x1 = Coordinate.m
     rfl
 
 
+set_option genInjectivity false in
 structure Formula (Structure : Type) where
  composition : List Coordinate
  structureRecord : List Structure
+
+theorem Formula.mk.inj {Structure : Type} {composition : List Coordinate} {structureRecord : List Structure} {composition_1 : List Coordinate} {structureRecord_1 : List Structure} (h : Formula.mk composition structureRecord = Formula.mk composition_1 structureRecord_1) :
+    composition = composition_1 ∧ structureRecord = structureRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Formula.mk.inj_iff {Structure : Type} {composition : List Coordinate} {structureRecord : List Structure} {composition_1 : List Coordinate} {structureRecord_1 : List Structure} :
+    Formula.mk composition structureRecord = Formula.mk composition_1 structureRecord_1 ↔ composition = composition_1 ∧ structureRecord = structureRecord_1 := by
+  constructor
+  · exact Formula.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {S : Type}
 def admitted (f : Formula S) : Prop :=

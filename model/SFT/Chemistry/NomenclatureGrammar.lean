@@ -61,6 +61,7 @@ def extensionName : Extension → String
   | .rejected => "free-naming-exception"
   | .admitted => "no-extra-rule"
 
+set_option genInjectivity false in
 structure Candidate where
   carrier : Carrier
   parts : Parts
@@ -70,6 +71,27 @@ structure Candidate where
   decode : Decode
   record : Record
   extension : Extension
+
+theorem Candidate.mk.inj {carrier : Carrier} {parts : Parts} {«prefix» : Prefix} {order : Order} {binding : Binding} {decode : Decode} {record : Record} {extension : Extension} {carrier_1 : Carrier} {parts_1 : Parts} {prefix_1 : Prefix} {order_1 : Order} {binding_1 : Binding} {decode_1 : Decode} {record_1 : Record} {extension_1 : Extension} (h : Candidate.mk carrier parts «prefix» order binding decode record extension = Candidate.mk carrier_1 parts_1 prefix_1 order_1 binding_1 decode_1 record_1 extension_1) :
+    carrier = carrier_1 ∧ parts = parts_1 ∧ «prefix» = prefix_1 ∧ order = order_1 ∧ binding = binding_1 ∧ decode = decode_1 ∧ record = record_1 ∧ extension = extension_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Candidate.mk.inj_iff {carrier : Carrier} {parts : Parts} {«prefix» : Prefix} {order : Order} {binding : Binding} {decode : Decode} {record : Record} {extension : Extension} {carrier_1 : Carrier} {parts_1 : Parts} {prefix_1 : Prefix} {order_1 : Order} {binding_1 : Binding} {decode_1 : Decode} {record_1 : Record} {extension_1 : Extension} :
+    Candidate.mk carrier parts «prefix» order binding decode record extension = Candidate.mk carrier_1 parts_1 prefix_1 order_1 binding_1 decode_1 record_1 extension_1 ↔ carrier = carrier_1 ∧ parts = parts_1 ∧ «prefix» = prefix_1 ∧ order = order_1 ∧ binding = binding_1 ∧ decode = decode_1 ∧ record = record_1 ∧ extension = extension_1 := by
+  constructor
+  · exact Candidate.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    cases h7
+    rfl
+
 
 def sourceFields (c : Candidate) : List String := [carrierName c.carrier, partsName c.parts, prefixName c.«prefix», orderName c.order, bindingName c.binding, decodeName c.decode, recordName c.record, extensionName c.extension]
 

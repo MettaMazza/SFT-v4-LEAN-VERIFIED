@@ -29,15 +29,31 @@ theorem Carrier.mk.inj_iff {x0 x1 x2 x3 x4 y0 y1 y2 y3 y4} : Carrier.mk x0 x1 x2
     rfl
 
 
+set_option genInjectivity false in
 structure CrystallineTranslation (c : Carrier) where
  translation : Lattice.Record
  sameGraph : translation.cells.graph = c.cells.graph
  sameWord : ∀ x, translation.word x = c.word x
  moved : ∃ x ∈ c.cells.graph.nodes, translation.shift x ≠ x
 
+theorem CrystallineTranslation.mk.inj {c : Carrier} {translation : SFT.Materials.Lattice.Record} {sameGraph : SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells translation) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Carrier.cells c)} {sameWord : ∀ (x : String), SFT.Physics.CollectiveLattice.Translation.word translation x = Carrier.word c x} {moved : ∃ x, x ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Carrier.cells c)) ∧ SFT.Physics.CollectiveLattice.Translation.shift translation x ≠ x} {translation_1 : SFT.Materials.Lattice.Record} {sameGraph_1 : SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells translation_1) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Carrier.cells c)} {sameWord_1 : ∀ (x : String), SFT.Physics.CollectiveLattice.Translation.word translation_1 x = Carrier.word c x} {moved_1 : ∃ x, x ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Carrier.cells c)) ∧ SFT.Physics.CollectiveLattice.Translation.shift translation_1 x ≠ x} (h : CrystallineTranslation.mk translation sameGraph sameWord moved = CrystallineTranslation.mk translation_1 sameGraph_1 sameWord_1 moved_1) :
+    translation = translation_1 := by
+  cases h
+  exact rfl
+
+theorem CrystallineTranslation.mk.inj_iff {c : Carrier} {translation : SFT.Materials.Lattice.Record} {sameGraph : SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells translation) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Carrier.cells c)} {sameWord : ∀ (x : String), SFT.Physics.CollectiveLattice.Translation.word translation x = Carrier.word c x} {moved : ∃ x, x ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Carrier.cells c)) ∧ SFT.Physics.CollectiveLattice.Translation.shift translation x ≠ x} {translation_1 : SFT.Materials.Lattice.Record} {sameGraph_1 : SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells translation_1) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Carrier.cells c)} {sameWord_1 : ∀ (x : String), SFT.Physics.CollectiveLattice.Translation.word translation_1 x = Carrier.word c x} {moved_1 : ∃ x, x ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Carrier.cells c)) ∧ SFT.Physics.CollectiveLattice.Translation.shift translation_1 x ≠ x} :
+    CrystallineTranslation.mk translation sameGraph sameWord moved = CrystallineTranslation.mk translation_1 sameGraph_1 sameWord_1 moved_1 ↔ translation = translation_1 := by
+  constructor
+  · exact CrystallineTranslation.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
+
 -- Exactly the source's absence of a crystalline translation class.
 def noncrystalline (c : Carrier) : Prop := ¬ Nonempty (CrystallineTranslation c)
 
+set_option genInjectivity false in
 structure Record (Clock : Type) where
  first : MechanicalEvents.Event Carrier
  last : MechanicalEvents.Event Carrier
@@ -46,6 +62,25 @@ structure Record (Clock : Type) where
  clock : MechanicalDuration.Recurrence Clock
  preparation : SFT.Host.Canonical.Value
  relaxationObservation : SFT.Host.Canonical.Value
+
+theorem Record.mk.inj {Clock : Type} {first last : SFT.Physics.MechanicalEvents.Event Carrier} {history : SFT.Physics.MechanicalEvents.Path first last} {glassBoundary : noncrystalline (SFT.Physics.QuantityCarrier.Observation.carrier last)} {clock : SFT.Physics.MechanicalDuration.Recurrence Clock} {preparation relaxationObservation : SFT.Host.Canonical.Value} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event Carrier} {history_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {glassBoundary_1 : noncrystalline (SFT.Physics.QuantityCarrier.Observation.carrier last_1)} {clock_1 : SFT.Physics.MechanicalDuration.Recurrence Clock} {preparation_1 relaxationObservation_1 : SFT.Host.Canonical.Value} (h : Record.mk first last history glassBoundary clock preparation relaxationObservation = Record.mk first_1 last_1 history_1 glassBoundary_1 clock_1 preparation_1 relaxationObservation_1) :
+    first = first_1 ∧ last = last_1 ∧ history ≍ history_1 ∧ clock = clock_1 ∧ preparation = preparation_1 ∧ relaxationObservation = relaxationObservation_1 := by
+  cases h
+  exact ⟨rfl, rfl, HEq.rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {Clock : Type} {first last : SFT.Physics.MechanicalEvents.Event Carrier} {history : SFT.Physics.MechanicalEvents.Path first last} {glassBoundary : noncrystalline (SFT.Physics.QuantityCarrier.Observation.carrier last)} {clock : SFT.Physics.MechanicalDuration.Recurrence Clock} {preparation relaxationObservation : SFT.Host.Canonical.Value} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event Carrier} {history_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {glassBoundary_1 : noncrystalline (SFT.Physics.QuantityCarrier.Observation.carrier last_1)} {clock_1 : SFT.Physics.MechanicalDuration.Recurrence Clock} {preparation_1 relaxationObservation_1 : SFT.Host.Canonical.Value} :
+    Record.mk first last history glassBoundary clock preparation relaxationObservation = Record.mk first_1 last_1 history_1 glassBoundary_1 clock_1 preparation_1 relaxationObservation_1 ↔ first = first_1 ∧ last = last_1 ∧ history ≍ history_1 ∧ clock = clock_1 ∧ preparation = preparation_1 ∧ relaxationObservation = relaxationObservation_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    rfl
+
 
 variable {Clock : Type}
 

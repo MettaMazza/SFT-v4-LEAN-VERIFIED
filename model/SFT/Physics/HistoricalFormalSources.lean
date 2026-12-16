@@ -1,26 +1,29 @@
 import Lean.Data.Json
+import SFT.Host.Utf8Read
+import SFT.Host.EntryIO
 import SFT.Physics.CollectiveObservationValidation
 import SFT.Physics.StellarObservationValidation
 
 namespace SFT.Physics.HistoricalFormalSources
+set_option backward.match.sparseCases false
 open SFT.Host.Canonical
 
 -- The two pinned JSON documents use only integral numbers and unique keys.
 -- Their complete byte sequences remain subject to the original hash checks.
-def convert : Nat → Lean.Json → Except String Value
+def convert : Nat → SFT.Host.EntryIO.Json → Except String Value
  | 0,_ => .error "record nesting exceeds limit"
  | _+1,.null => pure .null
  | _+1,.bool b => pure (.boolean b)
  | _+1,.str s => pure (.text s)
  | _+1,.num n => if n.exponent == 0 then pure (.integer n.mantissa) else throw "noninteger"
- | n+1,.arr a => do pure (.array (← a.toList.mapM (convert n)))
+ | n+1,.arr a => do pure (.array (← a.mapM (convert n)))
  | n+1,.obj o => do
-   let fields ← o.toList.mapM fun (k,v) => do pure (k,← convert n v)
+   let fields ← o.mapM fun (k,v) => do pure (k,← convert n v)
    pure (.object fields)
 
 def decode (bytes : ByteArray) : Except String Value := do
- let some s := String.fromUTF8? bytes | throw "invalid UTF-8"
- convert 64 (← Lean.Json.parse s)
+ let some s := SFT.Host.Utf8Read.fromBytes bytes | throw "invalid UTF-8"
+ convert 64 (← SFT.Host.EntryIO.Json.parse s)
 
 abbrev Files := List (String × ByteArray)
 

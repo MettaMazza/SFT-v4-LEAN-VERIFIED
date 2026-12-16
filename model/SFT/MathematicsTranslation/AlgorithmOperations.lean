@@ -1,5 +1,13 @@
+import SFT.Host.RationalArithmetic
+import SFT.MathematicsTranslation.FiniteSort
 import SFT.MathematicsTranslation.ComplexityOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.AlgorithmOperations
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open FormalComputation ComputabilityOperations
 def linear (w : Word) (target : String) := Id.run do
   let mut trace : List (Nat × String) := []
@@ -14,10 +22,10 @@ def ordered (w : Word) (target : String) := Id.run do
   for _ in List.range w.length do
     if lo≥hi then break
     let mid := (lo+hi)/2
-    let x := w[mid]!
+    let x := (w.drop (mid)).head!
     trace := trace++[(lo,mid,hi,x)]
     if x==target then return (some mid,trace)
-    if x<target then lo:=mid+1 else hi:=mid
+    if !(SFT.Host.Text.le target x) then lo:=mid+1 else hi:=mid
   return (none,trace)
 def insertion (xs : List Nat) := xs.foldl (fun (acc,trace) x =>
   let idx := (acc.takeWhile (·≤x)).length
@@ -33,7 +41,7 @@ def edits (a b : Word) := Id.run do
     let mut row := [i+1]
     let last := rows.getLast!
     for (y,j) in b.zipIdx do
-      row := row++[min (min (last[j+1]!+1) (row.getLast!+1)) (last[j]! + (if x==y then 0 else 1))]
+      row := row++[min (min ((last.drop (j+1)).head!+1) (row.getLast!+1)) ((last.drop (j)).head! + (if x==y then 0 else 1))]
     rows := rows++[row]
   return (rows.getLast!.getLast!,rows)
 abbrev Graph := List (String × Word)
@@ -101,10 +109,10 @@ def hull (ps : List Pt) := (arrangements 2 ps).filterMap fun pair => do
   if sides.contains "left" && sides.contains "right" then none else some (p,q)
 def tiling (n : Nat) :=
   let vals := (List.range (n-1)).foldl (fun (vs : List Nat) _ => vs ++ [vs.getLast!+vs.dropLast.getLast!]) [1,1]
-  (vals[n]!,vals)
+  ((vals.drop (n)).head!,vals)
 def greedy (ivs : List Pt) := Id.run do
   let mut chosen : List Pt := []
-  for iv in ivs.mergeSort (fun a b => a.2≤b.2) do
+  for iv in FiniteSort.sort ivs (fun a b => a.2≤b.2) do
     if chosen.getLast?.all (fun last => iv.1≥last.2) then chosen:=chosen++[iv]
   return chosen
 def combinations {α} : Nat → List α → List (List α)
@@ -115,9 +123,22 @@ def best (items : List Pt) (limit : Nat) :=
   let all := (List.range (items.length+1)).flatMap (fun n => combinations n items)
   let valid := (all.filter (fun row => (row.map Prod.fst).sum≤limit)).map (fun row => ((row.map Prod.snd).sum,row))
   (valid.foldl (fun a b => if b.1>a.1 then b else a) valid.head!,valid)
+set_option genInjectivity false in
 inductive Layer where
   | atom (n : Nat)
   | group (children : List Layer)
+theorem Layer.atom.inj {a0 b0 : Nat} (h : Layer.atom a0 = Layer.atom b0) : a0 = b0 := by cases h; exact rfl
+theorem Layer.atom.inj_iff {a0 b0 : Nat} : Layer.atom a0 = Layer.atom b0 ↔ a0 = b0 := by
+  refine ⟨Layer.atom.inj,?_⟩
+  rintro h0
+  cases h0
+  rfl
+theorem Layer.group.inj {a0 b0 : List Layer} (h : Layer.group a0 = Layer.group b0) : a0 = b0 := by cases h; exact rfl
+theorem Layer.group.inj_iff {a0 b0 : List Layer} : Layer.group a0 = Layer.group b0 ↔ a0 = b0 := by
+  refine ⟨Layer.group.inj,?_⟩
+  rintro h0
+  cases h0
+  rfl
 def groupPairs : List Layer → List Layer
   | [] => []
   | [x] => [.group [x]]
@@ -140,10 +161,25 @@ def localRounds (g : Graph) (source : String) := Id.run do
   return rows
 def stream (xs : Word) := xs.foldl (fun (s,t) x => let next := (s++[x]).eraseDups; (next,t++[next])) (([],[]) : Word × Language)
 def ratIter (r : Rat) (steps : Nat) := steps.repeat (fun (v,t) => let n:Rat := (v+1)/2; (n,t++[n])) (r,[r])
+set_option genInjectivity false in
 inductive Expr where
   | atom (v : String)
   | node (op : String) (l r : Expr)
-  deriving DecidableEq,Repr
+  deriving DecidableEq
+theorem Expr.atom.inj {a0 b0 : String} (h : Expr.atom a0 = Expr.atom b0) : a0 = b0 := by cases h; exact rfl
+theorem Expr.atom.inj_iff {a0 b0 : String} : Expr.atom a0 = Expr.atom b0 ↔ a0 = b0 := by
+  refine ⟨Expr.atom.inj,?_⟩
+  rintro h0
+  cases h0
+  rfl
+theorem Expr.node.inj {a0 b0 : String} {a1 b1 : Expr} {a2 b2 : Expr} (h : Expr.node a0 a1 a2 = Expr.node b0 b1 b2) : a0 = b0 ∧ a1 = b1 ∧ a2 = b2 := by cases h; exact ⟨rfl,rfl,rfl⟩
+theorem Expr.node.inj_iff {a0 b0 : String} {a1 b1 : Expr} {a2 b2 : Expr} : Expr.node a0 a1 a2 = Expr.node b0 b1 b2 ↔ a0 = b0 ∧ a1 = b1 ∧ a2 = b2 := by
+  refine ⟨Expr.node.inj,?_⟩
+  rintro ⟨h0,h1,h2⟩
+  cases h0
+  cases h1
+  cases h2
+  rfl
 def simplify : Expr → Expr
   | .atom v => .atom v
   | .node op l r => let a:=simplify l; let b:=simplify r; if op=="join" && a==b then a else .node op a b

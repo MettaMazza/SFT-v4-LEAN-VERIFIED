@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1752
 import SFT.MathematicsTranslation.LinearRemainingExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Linear008Execution
 open Linear.Entry008
 
@@ -49,8 +50,9 @@ theorem oneAdmitted : ∃ cs, Admitted spec.dimensions cs ∧ ∀ ys, Admitted s
 
 end SFT.MathematicsTranslation.Linear008Execution
 
-namespace SFT.MathematicsTranslation.SourceAssembly
+namespace SFT.MathematicsTranslation.SourceAssembly.Linear008Execution
 open SFT.Host.Canonical
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 
 theorem nonzeroStopsBeforeExperiment {σ : Type} (doc manifest reply : Value)
     (validator : ArchivedValidator) (n : Nat)
@@ -62,4 +64,4 @@ theorem nonzeroStopsBeforeExperiment {σ : Type} (doc manifest reply : Value)
         ("halt",.text "independent_validation"),
         ("violations",.array [.text ("validator raised: external validator exited " ++ toString (Nat.succ n) ++ ": ")])])) := by
   with_unfolding_all rfl
-end SFT.MathematicsTranslation.SourceAssembly
+end SFT.MathematicsTranslation.SourceAssembly.Linear008Execution

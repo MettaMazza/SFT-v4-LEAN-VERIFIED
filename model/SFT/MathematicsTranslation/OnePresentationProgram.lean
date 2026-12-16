@@ -1,6 +1,11 @@
 import SFT.MathematicsTranslation.OnePresentationForms
 import SFT.MathematicsTranslation.RegisteredProgram
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.OnePresentationProgram
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry OnePresentationForms
 
 def cid := "SFT-FOUNDATION-ONE-PURE-CONSCIOUSNESS-002"
@@ -51,7 +56,7 @@ def controls (source : String) : Value :=
     (.falsePremise,!(records.filter (fun r => r.presentationCoverage == "none")).any survives,"reject an unpresented form as the One"),
     (.tamperedSource,hash (.object [("changed",.text source)]) != source,"reject a changed source identity"),
     (.tamperedArtifact,survivors.length == 1 && survivors.head?.any (fun r => r.identifier == exactResult),"reject a missing, duplicate or differentiated survivor"),
-    (.boundary,boundary.contains "Biological realization","refuse to import a biological carrier or differentiated phenomenal content")]
+    (.boundary,SFT.Host.Text.contains boundary "Biological realization","refuse to import a biological carrier or differentiated phenomenal content")]
   .array (cases.map fun (k,b,desc) => SFT.Engine.controlResultValue {
     kind := k, passed := b, expectedBehavior := desc, observedBehavior := if b then desc else "control failed",
     receiptHash := hash (.array [.text cid,.text (SFT.Engine.kindName k),.boolean b,.text desc]) })

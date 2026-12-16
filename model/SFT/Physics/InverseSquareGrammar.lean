@@ -214,19 +214,208 @@ theorem candidatesComplete (c : Candidate) : c ∈ candidates := by
     apply CommonRefinement.memFlatMap _ _ record _ hrecord
     exact Count.TraceDerivation.memMap _ extension _ hextension
 
-set_option maxHeartbeats 100000000 in
+-- The sixteen fixed prefixes each retain the full 256 remaining cases.
+private theorem sourceDecisionMatchesCriteriaPart0 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .rejected .rejected scale allocation profile generality measurement record extension) = criteriaDecision (Candidate.mk .rejected .rejected .rejected .rejected scale allocation profile generality measurement record extension) := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart1 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .rejected .admitted scale allocation profile generality measurement record extension) = criteriaDecision (Candidate.mk .rejected .rejected .rejected .admitted scale allocation profile generality measurement record extension) := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart2 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .admitted .rejected scale allocation profile generality measurement record extension) = criteriaDecision (Candidate.mk .rejected .rejected .admitted .rejected scale allocation profile generality measurement record extension) := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart3 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .admitted .admitted scale allocation profile generality measurement record extension) = criteriaDecision (Candidate.mk .rejected .rejected .admitted .admitted scale allocation profile generality measurement record extension) := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart4 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .rejected .rejected scale allocation profile generality measurement record extension) = criteriaDecision (Candidate.mk .rejected .admitted .rejected .rejected scale allocation profile generality measurement record extension) := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart5 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .rejected .admitted scale allocation profile generality measurement record extension) = criteriaDecision (Candidate.mk .rejected .admitted .rejected .admitted scale allocation profile generality measurement record extension) := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart6 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .admitted .rejected scale allocation profile generality measurement record extension) = criteriaDecision (Candidate.mk .rejected .admitted .admitted .rejected scale allocation profile generality measurement record extension) := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart7 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .admitted .admitted scale allocation profile generality measurement record extension) = criteriaDecision (Candidate.mk .rejected .admitted .admitted .admitted scale allocation profile generality measurement record extension) := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart8 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .rejected .rejected scale allocation profile generality measurement record extension) = criteriaDecision (Candidate.mk .admitted .rejected .rejected .rejected scale allocation profile generality measurement record extension) := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart9 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .rejected .admitted scale allocation profile generality measurement record extension) = criteriaDecision (Candidate.mk .admitted .rejected .rejected .admitted scale allocation profile generality measurement record extension) := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart10 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .admitted .rejected scale allocation profile generality measurement record extension) = criteriaDecision (Candidate.mk .admitted .rejected .admitted .rejected scale allocation profile generality measurement record extension) := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart11 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .admitted .admitted scale allocation profile generality measurement record extension) = criteriaDecision (Candidate.mk .admitted .rejected .admitted .admitted scale allocation profile generality measurement record extension) := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart12 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .rejected .rejected scale allocation profile generality measurement record extension) = criteriaDecision (Candidate.mk .admitted .admitted .rejected .rejected scale allocation profile generality measurement record extension) := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart13 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .rejected .admitted scale allocation profile generality measurement record extension) = criteriaDecision (Candidate.mk .admitted .admitted .rejected .admitted scale allocation profile generality measurement record extension) := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart14 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .admitted .rejected scale allocation profile generality measurement record extension) = criteriaDecision (Candidate.mk .admitted .admitted .admitted .rejected scale allocation profile generality measurement record extension) := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart15 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .admitted .admitted scale allocation profile generality measurement record extension) = criteriaDecision (Candidate.mk .admitted .admitted .admitted .admitted scale allocation profile generality measurement record extension) := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals rfl
+
 theorem sourceDecisionMatchesCriteria (c : Candidate) : survives c = criteriaDecision c := by
   cases c with
   | mk source conservation rank coverage scale allocation profile generality measurement record extension =>
-    cases source <;> cases conservation <;> cases rank <;> cases coverage <;> cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
-    all_goals rfl
+    cases source <;> cases conservation <;> cases rank <;> cases coverage
+    · exact sourceDecisionMatchesCriteriaPart0 scale allocation profile generality measurement record extension
+    · exact sourceDecisionMatchesCriteriaPart1 scale allocation profile generality measurement record extension
+    · exact sourceDecisionMatchesCriteriaPart2 scale allocation profile generality measurement record extension
+    · exact sourceDecisionMatchesCriteriaPart3 scale allocation profile generality measurement record extension
+    · exact sourceDecisionMatchesCriteriaPart4 scale allocation profile generality measurement record extension
+    · exact sourceDecisionMatchesCriteriaPart5 scale allocation profile generality measurement record extension
+    · exact sourceDecisionMatchesCriteriaPart6 scale allocation profile generality measurement record extension
+    · exact sourceDecisionMatchesCriteriaPart7 scale allocation profile generality measurement record extension
+    · exact sourceDecisionMatchesCriteriaPart8 scale allocation profile generality measurement record extension
+    · exact sourceDecisionMatchesCriteriaPart9 scale allocation profile generality measurement record extension
+    · exact sourceDecisionMatchesCriteriaPart10 scale allocation profile generality measurement record extension
+    · exact sourceDecisionMatchesCriteriaPart11 scale allocation profile generality measurement record extension
+    · exact sourceDecisionMatchesCriteriaPart12 scale allocation profile generality measurement record extension
+    · exact sourceDecisionMatchesCriteriaPart13 scale allocation profile generality measurement record extension
+    · exact sourceDecisionMatchesCriteriaPart14 scale allocation profile generality measurement record extension
+    · exact sourceDecisionMatchesCriteriaPart15 scale allocation profile generality measurement record extension
 
-set_option maxHeartbeats 100000000 in
+private theorem uniqueCriteriaSurvivorPart0 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .rejected .rejected scale allocation profile generality measurement record extension) = true ↔ (Candidate.mk .rejected .rejected .rejected .rejected scale allocation profile generality measurement record extension) = survivor := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart1 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .rejected .admitted scale allocation profile generality measurement record extension) = true ↔ (Candidate.mk .rejected .rejected .rejected .admitted scale allocation profile generality measurement record extension) = survivor := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart2 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .admitted .rejected scale allocation profile generality measurement record extension) = true ↔ (Candidate.mk .rejected .rejected .admitted .rejected scale allocation profile generality measurement record extension) = survivor := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart3 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .admitted .admitted scale allocation profile generality measurement record extension) = true ↔ (Candidate.mk .rejected .rejected .admitted .admitted scale allocation profile generality measurement record extension) = survivor := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart4 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .rejected .rejected scale allocation profile generality measurement record extension) = true ↔ (Candidate.mk .rejected .admitted .rejected .rejected scale allocation profile generality measurement record extension) = survivor := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart5 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .rejected .admitted scale allocation profile generality measurement record extension) = true ↔ (Candidate.mk .rejected .admitted .rejected .admitted scale allocation profile generality measurement record extension) = survivor := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart6 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .admitted .rejected scale allocation profile generality measurement record extension) = true ↔ (Candidate.mk .rejected .admitted .admitted .rejected scale allocation profile generality measurement record extension) = survivor := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart7 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .admitted .admitted scale allocation profile generality measurement record extension) = true ↔ (Candidate.mk .rejected .admitted .admitted .admitted scale allocation profile generality measurement record extension) = survivor := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart8 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .rejected .rejected scale allocation profile generality measurement record extension) = true ↔ (Candidate.mk .admitted .rejected .rejected .rejected scale allocation profile generality measurement record extension) = survivor := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart9 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .rejected .admitted scale allocation profile generality measurement record extension) = true ↔ (Candidate.mk .admitted .rejected .rejected .admitted scale allocation profile generality measurement record extension) = survivor := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart10 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .admitted .rejected scale allocation profile generality measurement record extension) = true ↔ (Candidate.mk .admitted .rejected .admitted .rejected scale allocation profile generality measurement record extension) = survivor := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart11 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .admitted .admitted scale allocation profile generality measurement record extension) = true ↔ (Candidate.mk .admitted .rejected .admitted .admitted scale allocation profile generality measurement record extension) = survivor := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart12 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .rejected .rejected scale allocation profile generality measurement record extension) = true ↔ (Candidate.mk .admitted .admitted .rejected .rejected scale allocation profile generality measurement record extension) = survivor := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart13 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .rejected .admitted scale allocation profile generality measurement record extension) = true ↔ (Candidate.mk .admitted .admitted .rejected .admitted scale allocation profile generality measurement record extension) = survivor := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart14 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .admitted .rejected scale allocation profile generality measurement record extension) = true ↔ (Candidate.mk .admitted .admitted .admitted .rejected scale allocation profile generality measurement record extension) = survivor := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart15 (scale : Scale) (allocation : Allocation) (profile : Profile) (generality : Generality) (measurement : Measurement) (record : Record) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .admitted .admitted scale allocation profile generality measurement record extension) = true ↔ (Candidate.mk .admitted .admitted .admitted .admitted scale allocation profile generality measurement record extension) = survivor := by
+  cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
 theorem uniqueCriteriaSurvivor (c : Candidate) : criteriaDecision c = true ↔ c = survivor := by
   cases c with
   | mk source conservation rank coverage scale allocation profile generality measurement record extension =>
-    cases source <;> cases conservation <;> cases rank <;> cases coverage <;> cases scale <;> cases allocation <;> cases profile <;> cases generality <;> cases measurement <;> cases record <;> cases extension
-    all_goals constructor <;> intro h <;> first | rfl | cases h
+    cases source <;> cases conservation <;> cases rank <;> cases coverage
+    · exact uniqueCriteriaSurvivorPart0 scale allocation profile generality measurement record extension
+    · exact uniqueCriteriaSurvivorPart1 scale allocation profile generality measurement record extension
+    · exact uniqueCriteriaSurvivorPart2 scale allocation profile generality measurement record extension
+    · exact uniqueCriteriaSurvivorPart3 scale allocation profile generality measurement record extension
+    · exact uniqueCriteriaSurvivorPart4 scale allocation profile generality measurement record extension
+    · exact uniqueCriteriaSurvivorPart5 scale allocation profile generality measurement record extension
+    · exact uniqueCriteriaSurvivorPart6 scale allocation profile generality measurement record extension
+    · exact uniqueCriteriaSurvivorPart7 scale allocation profile generality measurement record extension
+    · exact uniqueCriteriaSurvivorPart8 scale allocation profile generality measurement record extension
+    · exact uniqueCriteriaSurvivorPart9 scale allocation profile generality measurement record extension
+    · exact uniqueCriteriaSurvivorPart10 scale allocation profile generality measurement record extension
+    · exact uniqueCriteriaSurvivorPart11 scale allocation profile generality measurement record extension
+    · exact uniqueCriteriaSurvivorPart12 scale allocation profile generality measurement record extension
+    · exact uniqueCriteriaSurvivorPart13 scale allocation profile generality measurement record extension
+    · exact uniqueCriteriaSurvivorPart14 scale allocation profile generality measurement record extension
+    · exact uniqueCriteriaSurvivorPart15 scale allocation profile generality measurement record extension
 
 theorem uniqueSurvivor (c : Candidate) : survives c = true ↔ c = survivor := by
   rw [sourceDecisionMatchesCriteria]

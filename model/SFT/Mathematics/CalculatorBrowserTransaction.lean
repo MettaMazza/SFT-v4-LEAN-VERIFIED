@@ -3,11 +3,52 @@ namespace SFT.Mathematics.CalculatorBrowserTransaction
 open SFT.Mathematics SFT.Host CalculatorValues CalculatorBrowserNative
 abbrev Controller := CalculatorCompleteController.State
 -- Source payload tests distinguish strings, integers (including Python bool), and other values.
+set_option genInjectivity false in
 inductive Field where
  | text : String → Field
  | integer : Int → Field
  | boolean : Bool → Field
  | other : Field
+
+theorem Field.boolean.inj {a a_1 : Bool} (h : Field.boolean a = Field.boolean a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Field.boolean.inj_iff {a a_1 : Bool} :
+    Field.boolean a = Field.boolean a_1 ↔ a = a_1 := by
+  constructor
+  · exact Field.boolean.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Field.integer.inj {a a_1 : Int} (h : Field.integer a = Field.integer a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Field.integer.inj_iff {a a_1 : Int} :
+    Field.integer a = Field.integer a_1 ↔ a = a_1 := by
+  constructor
+  · exact Field.integer.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Field.text.inj {a a_1 : String} (h : Field.text a = Field.text a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Field.text.inj_iff {a a_1 : String} :
+    Field.text a = Field.text a_1 ↔ a = a_1 := by
+  constructor
+  · exact Field.text.inj
+  · rintro h0
+    cases h0
+    rfl
+
 set_option genInjectivity false in
 structure Payload where
  action : Field := .other

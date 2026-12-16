@@ -28,6 +28,7 @@ def admit (r : Raw) : Except String Raw :=
  !(SFT.Host.Text.equal r.secondPhase.family "phase") || decide (r.firstPhase=r.secondPhase) then
  .error "interface requires two retained phase identities" else .ok r
 
+set_option genInjectivity false in
 structure Boundary where
  raw : Raw
  accepted : admit raw=.ok raw
@@ -42,6 +43,27 @@ structure Boundary where
  adsorbate : HeldLabel
  conditions : SFT.Host.Canonical.Value
  sourceRecord : SFT.Host.Canonical.Value
+
+theorem Boundary.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {surfacePhase bulkPhase : SFT.Chemistry.ChemicalPhase.Record} {surfaceBinding : SFT.Physics.CapabilityValues.HeldLabel.label (Raw.firstPhase raw) = SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw surfacePhase)} {bulkBinding : SFT.Physics.CapabilityValues.HeldLabel.label (Raw.secondPhase raw) = SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw bulkPhase)} {interface : SFT.Chemistry.ChemicalPhase.Interface (SFT.Chemistry.ChemicalPhase.Record.boundary surfacePhase) (SFT.Chemistry.ChemicalPhase.Record.root surfacePhase)} {bulkBoundaryBinding : SFT.Chemistry.ChemicalPhase.Record.boundary bulkPhase = SFT.Chemistry.ChemicalPhase.Record.boundary surfacePhase} {bulkRootBinding : SFT.Chemistry.ChemicalPhase.Record.root bulkPhase = SFT.Chemistry.ChemicalPhase.Interface.outside interface} {adsorbent adsorbate : HeldLabel} {conditions sourceRecord : SFT.Host.Canonical.Value} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} {surfacePhase_1 bulkPhase_1 : SFT.Chemistry.ChemicalPhase.Record} {surfaceBinding_1 : SFT.Physics.CapabilityValues.HeldLabel.label (Raw.firstPhase raw_1) = SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw surfacePhase_1)} {bulkBinding_1 : SFT.Physics.CapabilityValues.HeldLabel.label (Raw.secondPhase raw_1) = SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw bulkPhase_1)} {interface_1 : SFT.Chemistry.ChemicalPhase.Interface (SFT.Chemistry.ChemicalPhase.Record.boundary surfacePhase_1) (SFT.Chemistry.ChemicalPhase.Record.root surfacePhase_1)} {bulkBoundaryBinding_1 : SFT.Chemistry.ChemicalPhase.Record.boundary bulkPhase_1 = SFT.Chemistry.ChemicalPhase.Record.boundary surfacePhase_1} {bulkRootBinding_1 : SFT.Chemistry.ChemicalPhase.Record.root bulkPhase_1 = SFT.Chemistry.ChemicalPhase.Interface.outside interface_1} {adsorbent_1 adsorbate_1 : HeldLabel} {conditions_1 sourceRecord_1 : SFT.Host.Canonical.Value} (h : Boundary.mk raw accepted surfacePhase bulkPhase surfaceBinding bulkBinding interface bulkBoundaryBinding bulkRootBinding adsorbent adsorbate conditions sourceRecord = Boundary.mk raw_1 accepted_1 surfacePhase_1 bulkPhase_1 surfaceBinding_1 bulkBinding_1 interface_1 bulkBoundaryBinding_1 bulkRootBinding_1 adsorbent_1 adsorbate_1 conditions_1 sourceRecord_1) :
+    raw = raw_1 ∧ surfacePhase = surfacePhase_1 ∧ bulkPhase = bulkPhase_1 ∧ interface ≍ interface_1 ∧ adsorbent = adsorbent_1 ∧ adsorbate = adsorbate_1 ∧ conditions = conditions_1 ∧ sourceRecord = sourceRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, HEq.rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Boundary.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {surfacePhase bulkPhase : SFT.Chemistry.ChemicalPhase.Record} {surfaceBinding : SFT.Physics.CapabilityValues.HeldLabel.label (Raw.firstPhase raw) = SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw surfacePhase)} {bulkBinding : SFT.Physics.CapabilityValues.HeldLabel.label (Raw.secondPhase raw) = SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw bulkPhase)} {interface : SFT.Chemistry.ChemicalPhase.Interface (SFT.Chemistry.ChemicalPhase.Record.boundary surfacePhase) (SFT.Chemistry.ChemicalPhase.Record.root surfacePhase)} {bulkBoundaryBinding : SFT.Chemistry.ChemicalPhase.Record.boundary bulkPhase = SFT.Chemistry.ChemicalPhase.Record.boundary surfacePhase} {bulkRootBinding : SFT.Chemistry.ChemicalPhase.Record.root bulkPhase = SFT.Chemistry.ChemicalPhase.Interface.outside interface} {adsorbent adsorbate : HeldLabel} {conditions sourceRecord : SFT.Host.Canonical.Value} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} {surfacePhase_1 bulkPhase_1 : SFT.Chemistry.ChemicalPhase.Record} {surfaceBinding_1 : SFT.Physics.CapabilityValues.HeldLabel.label (Raw.firstPhase raw_1) = SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw surfacePhase_1)} {bulkBinding_1 : SFT.Physics.CapabilityValues.HeldLabel.label (Raw.secondPhase raw_1) = SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw bulkPhase_1)} {interface_1 : SFT.Chemistry.ChemicalPhase.Interface (SFT.Chemistry.ChemicalPhase.Record.boundary surfacePhase_1) (SFT.Chemistry.ChemicalPhase.Record.root surfacePhase_1)} {bulkBoundaryBinding_1 : SFT.Chemistry.ChemicalPhase.Record.boundary bulkPhase_1 = SFT.Chemistry.ChemicalPhase.Record.boundary surfacePhase_1} {bulkRootBinding_1 : SFT.Chemistry.ChemicalPhase.Record.root bulkPhase_1 = SFT.Chemistry.ChemicalPhase.Interface.outside interface_1} {adsorbent_1 adsorbate_1 : HeldLabel} {conditions_1 sourceRecord_1 : SFT.Host.Canonical.Value} :
+    Boundary.mk raw accepted surfacePhase bulkPhase surfaceBinding bulkBinding interface bulkBoundaryBinding bulkRootBinding adsorbent adsorbate conditions sourceRecord = Boundary.mk raw_1 accepted_1 surfacePhase_1 bulkPhase_1 surfaceBinding_1 bulkBinding_1 interface_1 bulkBoundaryBinding_1 bulkRootBinding_1 adsorbent_1 adsorbate_1 conditions_1 sourceRecord_1 ↔ raw = raw_1 ∧ surfacePhase = surfacePhase_1 ∧ bulkPhase = bulkPhase_1 ∧ interface ≍ interface_1 ∧ adsorbent = adsorbent_1 ∧ adsorbate = adsorbate_1 ∧ conditions = conditions_1 ∧ sourceRecord = sourceRecord_1 := by
+  constructor
+  · exact Boundary.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    cases h7
+    rfl
+
 
 theorem phaseIdentitiesDiffer (b : Boundary) : b.raw.firstPhase≠b.raw.secondPhase := by
  intro same
@@ -174,9 +196,26 @@ theorem changeConserves {before after : State} (event : Change before after) (te
  | departureAt sb sa bb ba c => exact (arbitraryTransferConserves _ _ _ _ _ _).symm
  | residence => rfl
 
+set_option genInjectivity false in
 inductive History : State → State → Type where
  | base (s : State) : History s s
  | next {initial before after : State} (prior : History initial before) (event : Change before after) : History initial after
+
+theorem History.next.inj {initial before after : State} {prior : History initial before} {event : Change before after} {before_1 : State} {prior_1 : History initial before_1} {event_1 : Change before_1 after} (h : History.next prior event = History.next prior_1 event_1) :
+    before = before_1 ∧ prior ≍ prior_1 ∧ event ≍ event_1 := by
+  cases h
+  exact ⟨rfl, HEq.rfl, HEq.rfl⟩
+
+theorem History.next.inj_iff {initial before after : State} {prior : History initial before} {event : Change before after} {before_1 : State} {prior_1 : History initial before_1} {event_1 : Change before_1 after} :
+    History.next prior event = History.next prior_1 event_1 ↔ before = before_1 ∧ prior ≍ prior_1 ∧ event ≍ event_1 := by
+  constructor
+  · exact History.next.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 theorem fullHistoryConserves {initial final : State} (history : History initial final) (test : HeldLabel → Bool) :
  total test initial=total test final := by
@@ -195,9 +234,25 @@ theorem positiveCountHasSupport (test : HeldLabel → Bool) (word : List HeldLab
  | nil => exact False.elim (Nat.lt_irrefl _ positive)
  | cons c rest => exact Nat.zero_lt_succ _
 
+set_option genInjectivity false in
 inductive Concentration where
  | empty
  | positive (selected support : PositiveCount)
+
+theorem Concentration.positive.inj {selected support selected_1 support_1 : PositiveCount} (h : Concentration.positive selected support = Concentration.positive selected_1 support_1) :
+    selected = selected_1 ∧ support = support_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Concentration.positive.inj_iff {selected support selected_1 support_1 : PositiveCount} :
+    Concentration.positive selected support = Concentration.positive selected_1 support_1 ↔ selected = selected_1 ∧ support = support_1 := by
+  constructor
+  · exact Concentration.positive.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 def concentration (test : HeldLabel → Bool) (word : List HeldLabel) : Concentration :=
  if selected : 0<count test word then
@@ -226,6 +281,7 @@ theorem twoPositiveConcentrationsDiffer (a x b y : PositiveCount)
 theorem emptyAndPresentDiffer (a x : PositiveCount) :
  sameConcentration .empty (.positive a x)=false ∧ sameConcentration (.positive a x) .empty=false := ⟨rfl,rfl⟩
 
+set_option genInjectivity false in
 structure Record where
  boundary : Boundary
  initial : State
@@ -234,6 +290,23 @@ structure Record where
  completeCarrierSupport : initial.surface.length+initial.bulk.length=boundary.raw.carriers.value
  localized : boundary.adsorbate∈current.surface
  concentrationDistinguished : distinguished boundary current=true
+
+theorem Record.mk.inj {boundary : Boundary} {initial current : State} {history : History initial current} {completeCarrierSupport : List.length (State.surface initial) + List.length (State.bulk initial) = SFT.Physics.CapabilityValues.PositiveCount.value (Raw.carriers (Boundary.raw boundary))} {localized : Boundary.adsorbate boundary ∈ State.surface current} {concentrationDistinguished : distinguished boundary current = Bool.true} {boundary_1 : Boundary} {initial_1 current_1 : State} {history_1 : History initial_1 current_1} {completeCarrierSupport_1 : List.length (State.surface initial_1) + List.length (State.bulk initial_1) = SFT.Physics.CapabilityValues.PositiveCount.value (Raw.carriers (Boundary.raw boundary_1))} {localized_1 : Boundary.adsorbate boundary_1 ∈ State.surface current_1} {concentrationDistinguished_1 : distinguished boundary_1 current_1 = Bool.true} (h : Record.mk boundary initial current history completeCarrierSupport localized concentrationDistinguished = Record.mk boundary_1 initial_1 current_1 history_1 completeCarrierSupport_1 localized_1 concentrationDistinguished_1) :
+    boundary = boundary_1 ∧ initial = initial_1 ∧ current = current_1 ∧ history ≍ history_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, HEq.rfl⟩
+
+theorem Record.mk.inj_iff {boundary : Boundary} {initial current : State} {history : History initial current} {completeCarrierSupport : List.length (State.surface initial) + List.length (State.bulk initial) = SFT.Physics.CapabilityValues.PositiveCount.value (Raw.carriers (Boundary.raw boundary))} {localized : Boundary.adsorbate boundary ∈ State.surface current} {concentrationDistinguished : distinguished boundary current = Bool.true} {boundary_1 : Boundary} {initial_1 current_1 : State} {history_1 : History initial_1 current_1} {completeCarrierSupport_1 : List.length (State.surface initial_1) + List.length (State.bulk initial_1) = SFT.Physics.CapabilityValues.PositiveCount.value (Raw.carriers (Boundary.raw boundary_1))} {localized_1 : Boundary.adsorbate boundary_1 ∈ State.surface current_1} {concentrationDistinguished_1 : distinguished boundary_1 current_1 = Bool.true} :
+    Record.mk boundary initial current history completeCarrierSupport localized concentrationDistinguished = Record.mk boundary_1 initial_1 current_1 history_1 completeCarrierSupport_1 localized_1 concentrationDistinguished_1 ↔ boundary = boundary_1 ∧ initial = initial_1 ∧ current = current_1 ∧ history ≍ history_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def sourceTrace (r : Record) :=
  (r.boundary.raw,r.boundary.adsorbate,r.boundary.adsorbent,r.boundary.conditions,

@@ -67,8 +67,8 @@ theorem orbitSource (model : Model) (trajectory : List String) (orbit : Orbit)
       transitionTime trajectory = .ok orbit.time ∧ orbit.returnTrace = firstReturn trajectory ∧
       ∀ state, state ∈ trajectory → state ∈ model.states := by
   unfold admitOrbit at accepted
-  split at accepted
-  · rename_i h
+  by_cases h : (trajectory.all (has model.states) && trajectoryValid model.updates trajectory) = true
+  · rw [ite_eq_left h] at accepted
     have held := (andTrue _ _).mp h
     cases t : transitionTime trajectory with
     | error e => rw [t] at accepted; cases accepted
@@ -77,7 +77,7 @@ theorem orbitSource (model : Model) (trajectory : List String) (orbit : Orbit)
       cases accepted
       exact ⟨rfl,held.2,rfl,rfl,fun state member =>
         (hasIff _ _).mp ((allTrueIffMembers _ _).mp held.1 state member)⟩
-  · cases accepted
+  · rw [ite_eq_right h] at accepted; cases accepted
 
 theorem orbitReconstruction (model : Model) (trajectory : List String)
     (held : ∀ state, state ∈ trajectory → state ∈ model.states)

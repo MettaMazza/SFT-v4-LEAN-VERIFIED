@@ -3,6 +3,7 @@ import SFT.Physics.WaveSpeedRelation
 namespace SFT.Physics.CosmoRedshift
 open SFT.Foundation.ExactOperations
 
+set_option genInjectivity false in
 structure Record (Emission Observation SourceClock ObserverClock Cell Carrier : Type) where
  source : QuantityCarrier.Observation Carrier
  emitted : WavePeriodFrequency.Wave Emission SourceClock
@@ -13,6 +14,28 @@ structure Record (Emission Observation SourceClock ObserverClock Cell Carrier : 
  path : FieldLocality.Propagation adjacent emissionEvent observationEvent
  sourceLabel : String
  detectorLabel : String
+
+theorem Record.mk.inj {Emission Observation SourceClock ObserverClock Cell Carrier : Type} {source : SFT.Physics.QuantityCarrier.Observation Carrier} {emitted : SFT.Physics.WavePeriodFrequency.Wave Emission SourceClock} {observed : SFT.Physics.WavePeriodFrequency.Wave Observation ObserverClock} {emissionEvent observationEvent : SFT.Physics.MechanicalEvents.Event Cell} {adjacent : SFT.Physics.MechanicalEvents.Event Cell → SFT.Physics.MechanicalEvents.Event Cell → Prop} {path : SFT.Physics.FieldLocality.Propagation adjacent emissionEvent observationEvent} {sourceLabel detectorLabel : String} {source_1 : SFT.Physics.QuantityCarrier.Observation Carrier} {emitted_1 : SFT.Physics.WavePeriodFrequency.Wave Emission SourceClock} {observed_1 : SFT.Physics.WavePeriodFrequency.Wave Observation ObserverClock} {emissionEvent_1 observationEvent_1 : SFT.Physics.MechanicalEvents.Event Cell} {adjacent_1 : SFT.Physics.MechanicalEvents.Event Cell → SFT.Physics.MechanicalEvents.Event Cell → Prop} {path_1 : SFT.Physics.FieldLocality.Propagation adjacent_1 emissionEvent_1 observationEvent_1} {sourceLabel_1 detectorLabel_1 : String} (h : Record.mk source emitted observed emissionEvent observationEvent adjacent path sourceLabel detectorLabel = Record.mk source_1 emitted_1 observed_1 emissionEvent_1 observationEvent_1 adjacent_1 path_1 sourceLabel_1 detectorLabel_1) :
+    source = source_1 ∧ emitted = emitted_1 ∧ observed = observed_1 ∧ emissionEvent = emissionEvent_1 ∧ observationEvent = observationEvent_1 ∧ adjacent = adjacent_1 ∧ path ≍ path_1 ∧ sourceLabel = sourceLabel_1 ∧ detectorLabel = detectorLabel_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, HEq.rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {Emission Observation SourceClock ObserverClock Cell Carrier : Type} {source : SFT.Physics.QuantityCarrier.Observation Carrier} {emitted : SFT.Physics.WavePeriodFrequency.Wave Emission SourceClock} {observed : SFT.Physics.WavePeriodFrequency.Wave Observation ObserverClock} {emissionEvent observationEvent : SFT.Physics.MechanicalEvents.Event Cell} {adjacent : SFT.Physics.MechanicalEvents.Event Cell → SFT.Physics.MechanicalEvents.Event Cell → Prop} {path : SFT.Physics.FieldLocality.Propagation adjacent emissionEvent observationEvent} {sourceLabel detectorLabel : String} {source_1 : SFT.Physics.QuantityCarrier.Observation Carrier} {emitted_1 : SFT.Physics.WavePeriodFrequency.Wave Emission SourceClock} {observed_1 : SFT.Physics.WavePeriodFrequency.Wave Observation ObserverClock} {emissionEvent_1 observationEvent_1 : SFT.Physics.MechanicalEvents.Event Cell} {adjacent_1 : SFT.Physics.MechanicalEvents.Event Cell → SFT.Physics.MechanicalEvents.Event Cell → Prop} {path_1 : SFT.Physics.FieldLocality.Propagation adjacent_1 emissionEvent_1 observationEvent_1} {sourceLabel_1 detectorLabel_1 : String} :
+    Record.mk source emitted observed emissionEvent observationEvent adjacent path sourceLabel detectorLabel = Record.mk source_1 emitted_1 observed_1 emissionEvent_1 observationEvent_1 adjacent_1 path_1 sourceLabel_1 detectorLabel_1 ↔ source = source_1 ∧ emitted = emitted_1 ∧ observed = observed_1 ∧ emissionEvent = emissionEvent_1 ∧ observationEvent = observationEvent_1 ∧ adjacent = adjacent_1 ∧ path ≍ path_1 ∧ sourceLabel = sourceLabel_1 ∧ detectorLabel = detectorLabel_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    cases h7
+    cases h8
+    rfl
+
 
 variable {Emission Observation SourceClock ObserverClock Cell Carrier : Type}
 

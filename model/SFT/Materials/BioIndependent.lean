@@ -1,6 +1,13 @@
+import SFT.Host.RationalArithmetic
 import SFT.Materials.BioLedgerSource
 import Std
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.BioIndependent
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def relation : String → Except String String
@@ -19,7 +26,7 @@ def reconstruct (cid : String) : Bool :=
   (5:Rat)/(5+3) == 5/8,3+2 == 5 && (3:Rat)/5 == 3/5,3+4+1 == 8,
   3+2 == 5 && (3:Rat)/5 == 3/5,([2/8,5/8,1/8] : List Rat).sum == 1,(3:Rat)/5 == 3/5]
  let ids := ["SFT-MAT-BIO-BIOCOMPATIBILITY-INTERFACE-001", "SFT-MAT-BIO-BIORESORPTION-DEGRADATION-002", "SFT-MAT-BIO-SCAFFOLD-POROSITY-CONNECTIVITY-003", "SFT-MAT-BIO-CELL-MATERIAL-ADHESION-004", "SFT-MAT-BIO-MECHANICAL-MATCHING-005", "SFT-MAT-BIO-CONTROLLED-RELEASE-006", "SFT-MAT-BIO-MINERALIZED-ORGANIZATION-007", "SFT-MAT-BIO-BIOFABRICATED-IDENTITY-008"]
- tests[ids.idxOf cid]?.getD false
+ (tests.drop (ids.idxOf cid)).head?.getD false
 
 def surface (cid : String) : Except String (List String × String) := do
  let axes := [("label-only","complete-positive-biomaterial-carrier"),

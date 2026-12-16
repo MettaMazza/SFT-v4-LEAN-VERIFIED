@@ -1,7 +1,13 @@
 import SFT.MathematicsTranslation.FiniteSort
 import SFT.Materials.SustLedgerSource
 import Std
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.SustIndependent
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def relation : String → Except String String
@@ -20,10 +26,10 @@ def reconstruct (cid : String) : Bool :=
  let tests : List Bool := [["a","b"].eraseDups.length == 2 && 1+2 == 3,decide (2 < 3) && "shortfall" != "sufficient",
   ["a","b"].length == ["repair"].length+1,2+1 == 3,["a","b"].eraseDups.length == 2 && [("a","b",1,"m")].length == 1,
   decide (2 > 1) && 2-1 == 1,["exposure"].length == ["observation"].length,
-  SFT.MathematicsTranslation.FiniteSort.sort ["f1","f2"].eraseDups (· ≤ ·) == SFT.MathematicsTranslation.FiniteSort.sort ["f2","f1"].eraseDups (· ≤ ·),
+  SFT.MathematicsTranslation.FiniteSort.sort ["f1","f2"].eraseDups SFT.Host.Text.le == SFT.MathematicsTranslation.FiniteSort.sort ["f2","f1"].eraseDups SFT.Host.Text.le,
   ["identity"].eraseDups.length == 1 && ["material","fate","residual","source"].all (fun x => !x.isEmpty)]
  let ids := ["SFT-MAT-SUST-EMBODIED-LEDGER-001", "SFT-MAT-SUST-AVAILABILITY-BOUNDARY-002", "SFT-MAT-SUST-REUSE-REMANUFACTURE-003", "SFT-MAT-SUST-RECOVERY-YIELD-004", "SFT-MAT-SUST-CIRCULAR-FLOW-005", "SFT-MAT-SUST-DURABILITY-EXTENSION-006", "SFT-MAT-SUST-TOXICITY-HANDOFF-007", "SFT-MAT-SUST-SUBSTITUTION-FUNCTION-008", "SFT-MAT-SUST-END-OF-LIFE-CUSTODY-009"]
- tests[ids.idxOf cid]?.getD false
+ (tests.drop (ids.idxOf cid)).head?.getD false
 
 def surface (cid : String) : Except String (List String × String) := do
  let axes := [("summary-label-only","complete-positive-sustainable-material-carrier"),

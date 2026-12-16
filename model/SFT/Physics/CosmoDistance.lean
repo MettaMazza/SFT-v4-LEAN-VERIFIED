@@ -25,9 +25,25 @@ theorem classMembershipExactly (representative record : ObservationRecord) :
 inductive ProjectionKind where
  | luminosity | propagation | simultaneousSeparation
 
+set_option genInjectivity false in
 structure Projection (Emission Observation SourceClock ObserverClock Cell Carrier : Type) where
  kind : ProjectionKind
  record : CosmoRedshift.Record Emission Observation SourceClock ObserverClock Cell Carrier
+
+theorem Projection.mk.inj {Emission Observation SourceClock ObserverClock Cell Carrier : Type} {kind : ProjectionKind} {record : SFT.Physics.CosmoRedshift.Record Emission Observation SourceClock ObserverClock Cell Carrier} {kind_1 : ProjectionKind} {record_1 : SFT.Physics.CosmoRedshift.Record Emission Observation SourceClock ObserverClock Cell Carrier} (h : Projection.mk kind record = Projection.mk kind_1 record_1) :
+    kind = kind_1 ∧ record = record_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Projection.mk.inj_iff {Emission Observation SourceClock ObserverClock Cell Carrier : Type} {kind : ProjectionKind} {record : SFT.Physics.CosmoRedshift.Record Emission Observation SourceClock ObserverClock Cell Carrier} {kind_1 : ProjectionKind} {record_1 : SFT.Physics.CosmoRedshift.Record Emission Observation SourceClock ObserverClock Cell Carrier} :
+    Projection.mk kind record = Projection.mk kind_1 record_1 ↔ kind = kind_1 ∧ record = record_1 := by
+  constructor
+  · exact Projection.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 local notation "DistanceProjection" => Projection Emission Observation SourceClock ObserverClock Cell Carrier
 

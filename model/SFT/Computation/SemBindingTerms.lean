@@ -4,12 +4,85 @@ open SFT.Mathematics.DiscreteObjects SFT.Mathematics.GeometryTopology
 
 -- The explicitly generated SEMX tuple shapes. Value payloads are retained
 -- parametrically because free_names and rename_bound never inspect them.
+set_option genInjectivity false in
 inductive Term (Value : Type) where
  | value : Value → Term Value
  | name : String → Term Value
  | join : Term Value → Term Value → Term Value
  | letE : String → Term Value → Term Value → Term Value
  | same : Term Value → Term Value → Term Value → Term Value → Term Value
+
+theorem Term.join.inj {Value : Type} {a a_1 a_2 a_3 : Term Value} (h : Term.join a a_1 = Term.join a_2 a_3) :
+    a = a_2 ∧ a_1 = a_3 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Term.join.inj_iff {Value : Type} {a a_1 a_2 a_3 : Term Value} :
+    Term.join a a_1 = Term.join a_2 a_3 ↔ a = a_2 ∧ a_1 = a_3 := by
+  constructor
+  · exact Term.join.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+theorem Term.letE.inj {Value : Type} {a : String} {a_1 a_2 : Term Value} {a_3 : String} {a_4 a_5 : Term Value} (h : Term.letE a a_1 a_2 = Term.letE a_3 a_4 a_5) :
+    a = a_3 ∧ a_1 = a_4 ∧ a_2 = a_5 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Term.letE.inj_iff {Value : Type} {a : String} {a_1 a_2 : Term Value} {a_3 : String} {a_4 a_5 : Term Value} :
+    Term.letE a a_1 a_2 = Term.letE a_3 a_4 a_5 ↔ a = a_3 ∧ a_1 = a_4 ∧ a_2 = a_5 := by
+  constructor
+  · exact Term.letE.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
+theorem Term.name.inj {Value : Type} {a a_1 : String} (h : @Term.name Value a = @Term.name Value a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Term.name.inj_iff {Value : Type} {a a_1 : String} :
+    @Term.name Value a = @Term.name Value a_1 ↔ a = a_1 := by
+  constructor
+  · exact Term.name.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Term.same.inj {Value : Type} {a a_1 a_2 a_3 a_4 a_5 a_6 a_7 : Term Value} (h : Term.same a a_1 a_2 a_3 = Term.same a_4 a_5 a_6 a_7) :
+    a = a_4 ∧ a_1 = a_5 ∧ a_2 = a_6 ∧ a_3 = a_7 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Term.same.inj_iff {Value : Type} {a a_1 a_2 a_3 a_4 a_5 a_6 a_7 : Term Value} :
+    Term.same a a_1 a_2 a_3 = Term.same a_4 a_5 a_6 a_7 ↔ a = a_4 ∧ a_1 = a_5 ∧ a_2 = a_6 ∧ a_3 = a_7 := by
+  constructor
+  · exact Term.same.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
+theorem Term.value.inj {Value : Type} {a a_1 : Value} (h : Term.value a = Term.value a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Term.value.inj_iff {Value : Type} {a a_1 : Value} :
+    Term.value a = Term.value a_1 ↔ a = a_1 := by
+  constructor
+  · exact Term.value.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def wellFormed {Value : Type} (bound : List String) : Term Value → Bool
  | .value _ => true

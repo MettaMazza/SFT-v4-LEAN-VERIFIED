@@ -4,9 +4,40 @@ open SymbolicEvaluation NumericalError SymbolicValues
 open SFT.Mathematics.DiscreteObjects
 
 abbrev Result := Except String Number
+set_option genInjectivity false in
 inductive Event where
  | enter (environment : Environment) (expression : Expr)
  | leave (environment : Environment) (expression : Expr) (result : Result)
+
+theorem Event.enter.inj {environment : SFT.Computation.SymbolicEvaluation.Environment} {expression : SFT.Computation.SymbolicEvaluation.Expr} {environment_1 : SFT.Computation.SymbolicEvaluation.Environment} {expression_1 : SFT.Computation.SymbolicEvaluation.Expr} (h : Event.enter environment expression = Event.enter environment_1 expression_1) :
+    environment = environment_1 ∧ expression = expression_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Event.enter.inj_iff {environment : SFT.Computation.SymbolicEvaluation.Environment} {expression : SFT.Computation.SymbolicEvaluation.Expr} {environment_1 : SFT.Computation.SymbolicEvaluation.Environment} {expression_1 : SFT.Computation.SymbolicEvaluation.Expr} :
+    Event.enter environment expression = Event.enter environment_1 expression_1 ↔ environment = environment_1 ∧ expression = expression_1 := by
+  constructor
+  · exact Event.enter.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+theorem Event.leave.inj {environment : SFT.Computation.SymbolicEvaluation.Environment} {expression : SFT.Computation.SymbolicEvaluation.Expr} {result : Result} {environment_1 : SFT.Computation.SymbolicEvaluation.Environment} {expression_1 : SFT.Computation.SymbolicEvaluation.Expr} {result_1 : Result} (h : Event.leave environment expression result = Event.leave environment_1 expression_1 result_1) :
+    environment = environment_1 ∧ expression = expression_1 ∧ result = result_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Event.leave.inj_iff {environment : SFT.Computation.SymbolicEvaluation.Environment} {expression : SFT.Computation.SymbolicEvaluation.Expr} {result : Result} {environment_1 : SFT.Computation.SymbolicEvaluation.Environment} {expression_1 : SFT.Computation.SymbolicEvaluation.Expr} {result_1 : Result} :
+    Event.leave environment expression result = Event.leave environment_1 expression_1 result_1 ↔ environment = environment_1 ∧ expression = expression_1 ∧ result = result_1 := by
+  constructor
+  · exact Event.leave.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def frame (env : Environment) (e : Expr) (children : List Event) (result : Result) : List Event :=
   .enter env e :: children ++ [.leave env e result]
@@ -30,6 +61,23 @@ def run (env : Environment) (e : Expr) : Result × List Event :=
 
 termination_by structural e
 
+private theorem runStep (env : Environment) (e : Expr) : run env e =
+  if distinct (env.map Prod.fst) then
+    match e with
+    | .join left right =>
+      let first := run env left
+      match first.1 with
+      | .error reason => (.error reason, frame env e first.2 (.error reason))
+      | .ok a =>
+        let second := run env right
+        match second.1 with
+        | .error reason => (.error reason, frame env e (first.2 ++ second.2) (.error reason))
+        | .ok b => (.ok (add a b), frame env e (first.2 ++ second.2) (.ok (add a b)))
+    | .value x => (evaluate env (.value x), frame env (.value x) [] (evaluate env (.value x)))
+    | .name x => (evaluate env (.name x), frame env (.name x) [] (evaluate env (.name x)))
+    | .outside x => (evaluate env (.outside x), frame env (.outside x) [] (evaluate env (.outside x)))
+  else (.error "binding identity occurs twice", frame env e [] (.error "binding identity occurs twice")) := by cases e <;> rfl
+
 inductive Execution (env : Environment) : Expr → Result → List Event → Prop where
  | duplicate (e) (h : distinct (env.map Prod.fst) = false) :
      Execution env e (.error "binding identity occurs twice") (frame env e [] (.error "binding identity occurs twice"))
@@ -52,19 +100,19 @@ inductive Execution (env : Environment) : Expr → Result → List Event → Pro
 theorem reconstruct (env : Environment) (e : Expr) : Execution env e (run env e).1 (run env e).2 := by
   induction e with
   | value v => cases h : distinct (env.map Prod.fst) with
-               | false => unfold run; rw [h]; exact .duplicate _ h
-               | true => unfold run; rw [h]; exact .value _ h
+               | false => rw [runStep,h]; exact .duplicate _ h
+               | true => rw [runStep,h]; exact .value _ h
   | name n => cases h : distinct (env.map Prod.fst) with
-              | false => unfold run; rw [h]; exact .duplicate _ h
-              | true => unfold run; rw [h]; exact .name _ h
+              | false => rw [runStep,h]; exact .duplicate _ h
+              | true => rw [runStep,h]; exact .name _ h
   | outside tag => cases h : distinct (env.map Prod.fst) with
-                   | false => unfold run; rw [h]; exact .duplicate _ h
-                   | true => unfold run; rw [h]; exact .outside _ h
+                   | false => rw [runStep,h]; exact .duplicate _ h
+                   | true => rw [runStep,h]; exact .outside _ h
   | join l r il ir =>
     cases h : distinct (env.map Prod.fst) with
-    | false => unfold run; rw [h]; exact .duplicate _ h
+    | false => rw [runStep,h]; exact .duplicate _ h
     | true =>
-      unfold run; rw [h]; dsimp only
+      rw [runStep,h]; dsimp only
       cases first : (run env l).1 with
       | error reason => rw [first] at il; exact .leftFailure _ _ _ _ h il
       | ok a =>
@@ -76,19 +124,32 @@ theorem reconstruct (env : Environment) (e : Expr) : Execution env e (run env e)
 theorem replay (env : Environment) (e : Expr) (result : Result) (rows : List Event)
     (proof : Execution env e result rows) : run env e = (result,rows) := by
   induction proof with
-  | duplicate e h => unfold run; rw [h]; rfl
-  | value v h => unfold run; rw [h]; rfl
-  | name n h => unfold run; rw [h]; rfl
-  | outside tag h => unfold run; rw [h]; rfl
-  | leftFailure l r reason rows h left il => unfold run; rw [h]; dsimp only; rw [il]; rfl
-  | rightFailure l r a reason first second h left right il ir => unfold run; rw [h]; dsimp only; rw [il]; dsimp only; rw [ir]; rfl
-  | join l r a b first second h left right il ir => unfold run; rw [h]; dsimp only; rw [il]; dsimp only; rw [ir]; rfl
+  | duplicate e h => rw [runStep,h]; rfl
+  | value v h => rw [runStep,h]; rfl
+  | name n h => rw [runStep,h]; rfl
+  | outside tag h => rw [runStep,h]; rfl
+  | leftFailure l r reason rows h left il => rw [runStep,h]; dsimp only; rw [il]; rfl
+  | rightFailure l r a reason first second h left right il ir => rw [runStep,h]; dsimp only; rw [il]; dsimp only; rw [ir]; rfl
+  | join l r a b first second h left right il ir => rw [runStep,h]; dsimp only; rw [il]; dsimp only; rw [ir]; rfl
 
 theorem exactExecution (env : Environment) (e : Expr) (result : Result) (rows : List Event) :
     Execution env e result rows ↔ run env e = (result,rows) := by
   constructor
   · exact replay env e result rows
   · intro h; have p := reconstruct env e; rw [h] at p; exact p
+
+private def joinValue (a b : Result) : Result :=
+  match a with
+  | .error reason => .error reason
+  | .ok x => match b with
+    | .error reason => .error reason
+    | .ok y => .ok (add x y)
+private theorem evalJoin (env : Environment) (l r : Expr) (h : distinct (env.map Prod.fst) = true) :
+    evaluate env (.join l r) = joinValue (evaluate env l) (evaluate env r) := by
+  have raw : evaluate env (.join l r) =
+      (if distinct (env.map Prod.fst) then joinValue (evaluate env l) (evaluate env r)
+       else .error "binding identity occurs twice") := rfl
+  rw [raw,h]; rfl
 
 theorem sourceResult (env : Environment) (e : Expr) (result : Result) (rows : List Event)
     (proof : Execution env e result rows) : evaluate env e = result := by
@@ -97,9 +158,9 @@ theorem sourceResult (env : Environment) (e : Expr) (result : Result) (rows : Li
   | value => rfl
   | name => rfl
   | outside => rfl
-  | leftFailure l r reason rows h left il => unfold evaluate; rw [h]; dsimp only; rw [il]; rfl
-  | rightFailure l r a reason first second h left right il ir => unfold evaluate; rw [h]; dsimp only; rw [il]; dsimp only; rw [ir]; rfl
-  | join l r a b first second h left right il ir => unfold evaluate; rw [h]; dsimp only; rw [il]; dsimp only; rw [ir]; rfl
+  | leftFailure l r reason rows h left il => rw [evalJoin _ _ _ h,il]; rfl
+  | rightFailure l r a reason first second h left right il ir => rw [evalJoin _ _ _ h,il,ir]; rfl
+  | join l r a b first second h left right il ir => rw [evalJoin _ _ _ h,il,ir]; rfl
 
 theorem resultCorrespondence (env : Environment) (e : Expr) : (run env e).1 = evaluate env e :=
   (sourceResult _ _ _ _ (reconstruct env e)).symm
@@ -137,8 +198,9 @@ theorem literalBase (env : Environment) (part : SFT.Foundation.ExactOperations.P
     (unique : distinct (env.map Prod.fst) = true) :
     run env (.value (some (.positive part))) =
       (.ok (.positive part),frame env (.value (some (.positive part))) [] (.ok (.positive part))) := by
-  unfold run; rw [unique]; dsimp only
-  unfold evaluate; rw [unique]; rfl
+  have h := replay env _ _ _ (.value (some (.positive part)) unique)
+  rw [SymbolicEvaluation.replay _ _ _ unique (.value part)] at h
+  exact h
 
 theorem joinSuccessor (env : Environment) (l r : Expr) (a b : Number) (first second : List Event)
     (unique : distinct (env.map Prod.fst) = true)

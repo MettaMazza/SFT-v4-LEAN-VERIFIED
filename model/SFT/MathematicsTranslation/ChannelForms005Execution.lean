@@ -4,7 +4,12 @@ import SFT.MathematicsTranslation.Binding2075
 import SFT.MathematicsTranslation.ChannelFormsExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.ChannelForms005Execution
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open ChannelForms.Entry005
 
 def binding := binding2075
@@ -21,7 +26,7 @@ def joinedCheck : Bool :=
   FiniteProductCensus.join (InformationKernel.candidateRecords spec) (survivorId spec)
 
 theorem distinctNamesAndOneSurvivor : joinedCheck = true :=
-  FiniteProductCensus.info spec (by first | decide +kernel | cbv) (by decide +kernel) (by decide +kernel)
+  FiniteProductCensus.info spec (by first | decide +kernel | rfl) (by decide +kernel) (by decide +kernel)
 
 theorem declaredSize : coordinateCount spec.dimensions = 256 := by decide +kernel
 

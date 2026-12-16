@@ -3,10 +3,38 @@ namespace SFT.Physics.SmithionRoots
 open LeptonIntervals VacuumLedgerProofs GeneratorOperations SmithionInvariants
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 100000000
+set_option genInjectivity false in
 inductive Side where
  | empty
  | positive (magnitude : Rat)
  | counter (magnitude : Rat)
+
+theorem Side.counter.inj {magnitude magnitude_1 : Rat} (h : Side.counter magnitude = Side.counter magnitude_1) :
+    magnitude = magnitude_1 := by
+  cases h
+  exact rfl
+
+theorem Side.counter.inj_iff {magnitude magnitude_1 : Rat} :
+    Side.counter magnitude = Side.counter magnitude_1 ↔ magnitude = magnitude_1 := by
+  constructor
+  · exact Side.counter.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Side.positive.inj {magnitude magnitude_1 : Rat} (h : Side.positive magnitude = Side.positive magnitude_1) :
+    magnitude = magnitude_1 := by
+  cases h
+  exact rfl
+
+theorem Side.positive.inj_iff {magnitude magnitude_1 : Rat} :
+    Side.positive magnitude = Side.positive magnitude_1 ↔ magnitude = magnitude_1 := by
+  constructor
+  · exact Side.positive.inj
+  · rintro h0
+    cases h0
+    rfl
+
 def cubicSide (x second third : Rat) : Side :=
  let positive := add (multiply (multiply x x) x) (multiply second x)
  let counter := add (multiply x x) third

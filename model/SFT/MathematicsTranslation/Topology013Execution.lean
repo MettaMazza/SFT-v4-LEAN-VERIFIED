@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1815
 import SFT.MathematicsTranslation.TopologyExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Topology013Execution
 open Topology.Entry013
 
@@ -13,17 +14,7 @@ set_option maxRecDepth 12000
 set_option maxHeartbeats 4000000
 
 theorem exactObservation : observed = true := by
-  let le := fun (a b : Nat) => decide (a ≤ b)
-  let l := [1,2,3,1,2,3]
-  let r := [2,3,1,2,3,1]
-  change (l.mergeSort le == r.mergeSort le) = true
-  apply beq_iff_eq.mpr
-  apply List.Perm.eq_of_pairwise (le := fun x y => le x y = true)
-  · intros; simp_all [le]; omega
-  · apply List.pairwise_mergeSort <;> (intros; simp_all [le]; omega)
-  · apply List.pairwise_mergeSort <;> (intros; simp_all [le]; omega)
-  · have h : l.Perm r := by decide +kernel
-    exact (List.mergeSort_perm l le).trans (h.trans (List.mergeSort_perm r le).symm)
+  decide +kernel
 
 theorem independentObservation : TopologyIndependent.witness 13 = true := exactObservation
 
@@ -33,7 +24,6 @@ def joinedCheck : Bool :=
   | _, _ => false
 
 theorem distinctNamesAndOneSurvivor : joinedCheck = true := by
-  simp only [joinedCheck, spec, exactObservation]
   decide +kernel
 
 theorem declaredSize : coordinateCount spec.dimensions = 256 := by decide +kernel

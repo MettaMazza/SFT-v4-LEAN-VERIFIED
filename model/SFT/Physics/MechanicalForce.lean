@@ -9,12 +9,30 @@ def momentumScalar {Part Support State ClockState : Type}
   .positive (MechanicalAcceleration.scalarOrientation (MechanicalMomentum.orientation p))
     (MechanicalMomentum.magnitude p)
 
+set_option genInjectivity false in
 structure Force (Part Support State ClockState Clock : Type) where
   first : Event (MechanicalMomentum.Momentum Part Support State ClockState)
   last : Event (MechanicalMomentum.Momentum Part Support State ClockState)
   interval : Path first last
   clock : Recurrence Clock
   present : 0 < count interval
+
+theorem Force.mk.inj {Part Support State ClockState Clock : Type} {first last : SFT.Physics.MechanicalEvents.Event (SFT.Physics.MechanicalMomentum.Momentum Part Support State ClockState)} {interval : SFT.Physics.MechanicalEvents.Path first last} {clock : SFT.Physics.MechanicalDuration.Recurrence Clock} {present : 0 < SFT.Physics.MechanicalEvents.count interval} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event (SFT.Physics.MechanicalMomentum.Momentum Part Support State ClockState)} {interval_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {clock_1 : SFT.Physics.MechanicalDuration.Recurrence Clock} {present_1 : 0 < SFT.Physics.MechanicalEvents.count interval_1} (h : Force.mk first last interval clock present = Force.mk first_1 last_1 interval_1 clock_1 present_1) :
+    first = first_1 ∧ last = last_1 ∧ interval ≍ interval_1 ∧ clock = clock_1 := by
+  cases h
+  exact ⟨rfl, rfl, HEq.rfl, rfl⟩
+
+theorem Force.mk.inj_iff {Part Support State ClockState Clock : Type} {first last : SFT.Physics.MechanicalEvents.Event (SFT.Physics.MechanicalMomentum.Momentum Part Support State ClockState)} {interval : SFT.Physics.MechanicalEvents.Path first last} {clock : SFT.Physics.MechanicalDuration.Recurrence Clock} {present : 0 < SFT.Physics.MechanicalEvents.count interval} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event (SFT.Physics.MechanicalMomentum.Momentum Part Support State ClockState)} {interval_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {clock_1 : SFT.Physics.MechanicalDuration.Recurrence Clock} {present_1 : 0 < SFT.Physics.MechanicalEvents.count interval_1} :
+    Force.mk first last interval clock present = Force.mk first_1 last_1 interval_1 clock_1 present_1 ↔ first = first_1 ∧ last = last_1 ∧ interval ≍ interval_1 ∧ clock = clock_1 := by
+  constructor
+  · exact Force.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def before {Part Support State ClockState Clock : Type}
     (a : Force Part Support State ClockState Clock) := a.first.carrier

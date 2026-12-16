@@ -5,6 +5,7 @@ open SFT.Host.Canonical
 
 -- FUNC-BIOMATERIAL: the original joint interface, its two directed ledgers,
 -- and declared exposure/function records. Outcomes enter after the relation.
+set_option genInjectivity false in
 structure Record (Content Response : Type) where
  carrier : MaterialInterface.Carrier
  data : Edge → MaterialInterface.Payload Content Response
@@ -13,6 +14,24 @@ structure Record (Content Response : Type) where
  exposure : Value
  functionBoundary : Value
  biologicalOutcome : Value
+
+theorem Record.mk.inj {Content Response : Type} {carrier : SFT.Materials.MaterialInterface.Carrier} {data : SFT.Mathematics.GraphOperations.Edge → SFT.Materials.MaterialInterface.Payload Content Response} {transferBound : ∀ (e : SFT.Mathematics.GraphOperations.Edge), e ∈ SFT.Materials.MaterialInterface.boundary carrier → ∀ (t : SFT.Physics.MechanicalConservation.Transfer String Content), t ∈ SFT.Materials.MaterialInterface.Payload.content (data e) → SFT.Materials.MaterialInterface.onBoundary e t} {responseBound : ∀ (e : SFT.Mathematics.GraphOperations.Edge), e ∈ SFT.Materials.MaterialInterface.boundary carrier → ∀ (t : SFT.Physics.MechanicalConservation.Transfer String Response), t ∈ SFT.Materials.MaterialInterface.Payload.traction (data e) → SFT.Materials.MaterialInterface.onBoundary e t} {exposure functionBoundary biologicalOutcome : SFT.Host.Canonical.Value} {carrier_1 : SFT.Materials.MaterialInterface.Carrier} {data_1 : SFT.Mathematics.GraphOperations.Edge → SFT.Materials.MaterialInterface.Payload Content Response} {transferBound_1 : ∀ (e : SFT.Mathematics.GraphOperations.Edge), e ∈ SFT.Materials.MaterialInterface.boundary carrier_1 → ∀ (t : SFT.Physics.MechanicalConservation.Transfer String Content), t ∈ SFT.Materials.MaterialInterface.Payload.content (data_1 e) → SFT.Materials.MaterialInterface.onBoundary e t} {responseBound_1 : ∀ (e : SFT.Mathematics.GraphOperations.Edge), e ∈ SFT.Materials.MaterialInterface.boundary carrier_1 → ∀ (t : SFT.Physics.MechanicalConservation.Transfer String Response), t ∈ SFT.Materials.MaterialInterface.Payload.traction (data_1 e) → SFT.Materials.MaterialInterface.onBoundary e t} {exposure_1 functionBoundary_1 biologicalOutcome_1 : SFT.Host.Canonical.Value} (h : Record.mk carrier data transferBound responseBound exposure functionBoundary biologicalOutcome = Record.mk carrier_1 data_1 transferBound_1 responseBound_1 exposure_1 functionBoundary_1 biologicalOutcome_1) :
+    carrier = carrier_1 ∧ data = data_1 ∧ exposure = exposure_1 ∧ functionBoundary = functionBoundary_1 ∧ biologicalOutcome = biologicalOutcome_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {Content Response : Type} {carrier : SFT.Materials.MaterialInterface.Carrier} {data : SFT.Mathematics.GraphOperations.Edge → SFT.Materials.MaterialInterface.Payload Content Response} {transferBound : ∀ (e : SFT.Mathematics.GraphOperations.Edge), e ∈ SFT.Materials.MaterialInterface.boundary carrier → ∀ (t : SFT.Physics.MechanicalConservation.Transfer String Content), t ∈ SFT.Materials.MaterialInterface.Payload.content (data e) → SFT.Materials.MaterialInterface.onBoundary e t} {responseBound : ∀ (e : SFT.Mathematics.GraphOperations.Edge), e ∈ SFT.Materials.MaterialInterface.boundary carrier → ∀ (t : SFT.Physics.MechanicalConservation.Transfer String Response), t ∈ SFT.Materials.MaterialInterface.Payload.traction (data e) → SFT.Materials.MaterialInterface.onBoundary e t} {exposure functionBoundary biologicalOutcome : SFT.Host.Canonical.Value} {carrier_1 : SFT.Materials.MaterialInterface.Carrier} {data_1 : SFT.Mathematics.GraphOperations.Edge → SFT.Materials.MaterialInterface.Payload Content Response} {transferBound_1 : ∀ (e : SFT.Mathematics.GraphOperations.Edge), e ∈ SFT.Materials.MaterialInterface.boundary carrier_1 → ∀ (t : SFT.Physics.MechanicalConservation.Transfer String Content), t ∈ SFT.Materials.MaterialInterface.Payload.content (data_1 e) → SFT.Materials.MaterialInterface.onBoundary e t} {responseBound_1 : ∀ (e : SFT.Mathematics.GraphOperations.Edge), e ∈ SFT.Materials.MaterialInterface.boundary carrier_1 → ∀ (t : SFT.Physics.MechanicalConservation.Transfer String Response), t ∈ SFT.Materials.MaterialInterface.Payload.traction (data_1 e) → SFT.Materials.MaterialInterface.onBoundary e t} {exposure_1 functionBoundary_1 biologicalOutcome_1 : SFT.Host.Canonical.Value} :
+    Record.mk carrier data transferBound responseBound exposure functionBoundary biologicalOutcome = Record.mk carrier_1 data_1 transferBound_1 responseBound_1 exposure_1 functionBoundary_1 biologicalOutcome_1 ↔ carrier = carrier_1 ∧ data = data_1 ∧ exposure = exposure_1 ∧ functionBoundary = functionBoundary_1 ∧ biologicalOutcome = biologicalOutcome_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 variable {Content Response : Type}
 

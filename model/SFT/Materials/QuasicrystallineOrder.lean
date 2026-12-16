@@ -9,12 +9,31 @@ open SFT.Foundation.CommonRefinement SFT.Foundation.Count.TraceDerivation
 -- site/word/adjacency translation records of the registered lattice dependency.
 -- A family supplies each finite successor; no completed infinite list is used.
 -- The word and probe are retained carrier data, not fitted model constants.
+set_option genInjectivity false in
 structure Organization (Phase : Type) where
  site : Nat → String
  probe : Probe Phase
  orientation : Phase → SFT.Mathematics.FoldScalar.Orientation
  observationBoundary : String
  rotationalOrder : PositiveCount
+
+theorem Organization.mk.inj {Phase : Type} {site : Nat → String} {probe : SFT.Materials.ReciprocalSupport.Probe Phase} {orientation : Phase → SFT.Mathematics.FoldScalar.Orientation} {observationBoundary : String} {rotationalOrder : SFT.Materials.RotationTotient.PositiveCount} {site_1 : Nat → String} {probe_1 : SFT.Materials.ReciprocalSupport.Probe Phase} {orientation_1 : Phase → SFT.Mathematics.FoldScalar.Orientation} {observationBoundary_1 : String} {rotationalOrder_1 : SFT.Materials.RotationTotient.PositiveCount} (h : Organization.mk site probe orientation observationBoundary rotationalOrder = Organization.mk site_1 probe_1 orientation_1 observationBoundary_1 rotationalOrder_1) :
+    site = site_1 ∧ probe = probe_1 ∧ orientation = orientation_1 ∧ observationBoundary = observationBoundary_1 ∧ rotationalOrder = rotationalOrder_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Organization.mk.inj_iff {Phase : Type} {site : Nat → String} {probe : SFT.Materials.ReciprocalSupport.Probe Phase} {orientation : Phase → SFT.Mathematics.FoldScalar.Orientation} {observationBoundary : String} {rotationalOrder : SFT.Materials.RotationTotient.PositiveCount} {site_1 : Nat → String} {probe_1 : SFT.Materials.ReciprocalSupport.Probe Phase} {orientation_1 : Phase → SFT.Mathematics.FoldScalar.Orientation} {observationBoundary_1 : String} {rotationalOrder_1 : SFT.Materials.RotationTotient.PositiveCount} :
+    Organization.mk site probe orientation observationBoundary rotationalOrder = Organization.mk site_1 probe_1 orientation_1 observationBoundary_1 rotationalOrder_1 ↔ site = site_1 ∧ probe = probe_1 ∧ orientation = orientation_1 ∧ observationBoundary = observationBoundary_1 ∧ rotationalOrder = rotationalOrder_1 := by
+  constructor
+  · exact Organization.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 variable {Phase : Type}
 def laterSites (o : Organization Phase) : Nat → List String
@@ -25,14 +44,32 @@ def sites (o : Organization Phase) (n : Nat) : List String := o.site 0 :: laterS
 def coherentRecurrence (o : Organization Phase) : Prop :=
  ∀ n, completeReturn o.probe (sites o n)
 -- The material word and adjacency remain attached to the complete site carrier.
+set_option genInjectivity false in
 structure MaterialFamily (Phase : Type) extends Organization Phase where
  word : String → List String
  network : Nat → CollectiveCoarseGrain.NetworkObservation
  completeSites : ∀ n, (network n).graph.nodes = sites toOrganization n
 
+theorem MaterialFamily.mk.inj {Phase : Type} {toOrganization : Organization Phase} {word : String → List String} {network : Nat → SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {completeSites : ∀ (n : Nat), SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (network n)) = sites toOrganization n} {toOrganization_1 : Organization Phase} {word_1 : String → List String} {network_1 : Nat → SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {completeSites_1 : ∀ (n : Nat), SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (network_1 n)) = sites toOrganization_1 n} (h : MaterialFamily.mk toOrganization word network completeSites = MaterialFamily.mk toOrganization_1 word_1 network_1 completeSites_1) :
+    toOrganization = toOrganization_1 ∧ word = word_1 ∧ network = network_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem MaterialFamily.mk.inj_iff {Phase : Type} {toOrganization : Organization Phase} {word : String → List String} {network : Nat → SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {completeSites : ∀ (n : Nat), SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (network n)) = sites toOrganization n} {toOrganization_1 : Organization Phase} {word_1 : String → List String} {network_1 : Nat → SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {completeSites_1 : ∀ (n : Nat), SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (network_1 n)) = sites toOrganization_1 n} :
+    MaterialFamily.mk toOrganization word network completeSites = MaterialFamily.mk toOrganization_1 word_1 network_1 completeSites_1 ↔ toOrganization = toOrganization_1 ∧ word = word_1 ∧ network = network_1 := by
+  constructor
+  · exact MaterialFamily.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
+
 -- A period uses one held translation action at every finite depth. Each
 -- component is the original lattice translation, including word and adjacency
 -- recurrence. Structural identity is excluded by a moved held site.
+set_option genInjectivity false in
 structure TranslationPeriod (o : MaterialFamily Phase) where
  shift : String → String
  translation : Nat → Lattice.Record
@@ -40,6 +77,21 @@ structure TranslationPeriod (o : MaterialFamily Phase) where
  sameWord : ∀ n site, (translation n).word site = o.word site
  sameShift : ∀ n site, (translation n).shift site = shift site
  nontrivial : ∃ n site, site ∈ (o.network n).graph.nodes ∧ shift site ≠ site
+
+theorem TranslationPeriod.mk.inj {Phase : Type} {o : MaterialFamily Phase} {shift : String → String} {translation : Nat → SFT.Materials.Lattice.Record} {sameGraph : ∀ (n : Nat), SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells (translation n)) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (MaterialFamily.network o n)} {sameWord : ∀ (n : Nat) (site : String), SFT.Physics.CollectiveLattice.Translation.word (translation n) site = MaterialFamily.word o site} {sameShift : ∀ (n : Nat) (site : String), SFT.Physics.CollectiveLattice.Translation.shift (translation n) site = shift site} {nontrivial : ∃ n site, site ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (MaterialFamily.network o n)) ∧ shift site ≠ site} {shift_1 : String → String} {translation_1 : Nat → SFT.Materials.Lattice.Record} {sameGraph_1 : ∀ (n : Nat), SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells (translation_1 n)) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (MaterialFamily.network o n)} {sameWord_1 : ∀ (n : Nat) (site : String), SFT.Physics.CollectiveLattice.Translation.word (translation_1 n) site = MaterialFamily.word o site} {sameShift_1 : ∀ (n : Nat) (site : String), SFT.Physics.CollectiveLattice.Translation.shift (translation_1 n) site = shift_1 site} {nontrivial_1 : ∃ n site, site ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (MaterialFamily.network o n)) ∧ shift_1 site ≠ site} (h : TranslationPeriod.mk shift translation sameGraph sameWord sameShift nontrivial = TranslationPeriod.mk shift_1 translation_1 sameGraph_1 sameWord_1 sameShift_1 nontrivial_1) :
+    shift = shift_1 ∧ translation = translation_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem TranslationPeriod.mk.inj_iff {Phase : Type} {o : MaterialFamily Phase} {shift : String → String} {translation : Nat → SFT.Materials.Lattice.Record} {sameGraph : ∀ (n : Nat), SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells (translation n)) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (MaterialFamily.network o n)} {sameWord : ∀ (n : Nat) (site : String), SFT.Physics.CollectiveLattice.Translation.word (translation n) site = MaterialFamily.word o site} {sameShift : ∀ (n : Nat) (site : String), SFT.Physics.CollectiveLattice.Translation.shift (translation n) site = shift site} {nontrivial : ∃ n site, site ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (MaterialFamily.network o n)) ∧ shift site ≠ site} {shift_1 : String → String} {translation_1 : Nat → SFT.Materials.Lattice.Record} {sameGraph_1 : ∀ (n : Nat), SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells (translation_1 n)) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (MaterialFamily.network o n)} {sameWord_1 : ∀ (n : Nat) (site : String), SFT.Physics.CollectiveLattice.Translation.word (translation_1 n) site = MaterialFamily.word o site} {sameShift_1 : ∀ (n : Nat) (site : String), SFT.Physics.CollectiveLattice.Translation.shift (translation_1 n) site = shift_1 site} {nontrivial_1 : ∃ n site, site ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (MaterialFamily.network o n)) ∧ shift_1 site ≠ site} :
+    TranslationPeriod.mk shift translation sameGraph sameWord sameShift nontrivial = TranslationPeriod.mk shift_1 translation_1 sameGraph_1 sameWord_1 sameShift_1 nontrivial_1 ↔ shift = shift_1 ∧ translation = translation_1 := by
+  constructor
+  · exact TranslationPeriod.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 def noFiniteTranslation (o : MaterialFamily Phase) : Prop :=
  ¬ Nonempty (TranslationPeriod o)

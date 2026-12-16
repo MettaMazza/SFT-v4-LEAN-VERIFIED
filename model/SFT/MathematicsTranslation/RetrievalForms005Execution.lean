@@ -4,6 +4,7 @@ import SFT.MathematicsTranslation.Binding2149
 import SFT.MathematicsTranslation.RetrievalFormsExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.RetrievalForms005Execution
 open RetrievalForms.Entry005
 
@@ -21,7 +22,7 @@ def joinedCheck : Bool :=
   FiniteProductCensus.join (InformationKernel.candidateRecords spec) (survivorId spec)
 
 theorem distinctNamesAndOneSurvivor : joinedCheck = true :=
-  FiniteProductCensus.info spec (by first | decide +kernel | cbv) (by decide +kernel) (by decide +kernel)
+  FiniteProductCensus.info spec (by first | decide +kernel | rfl) (by decide +kernel) (by decide +kernel)
 
 theorem declaredSize : coordinateCount spec.dimensions = 256 := by decide +kernel
 

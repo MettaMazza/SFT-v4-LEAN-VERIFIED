@@ -1,6 +1,13 @@
+import SFT.Host.RationalArithmetic
 import SFT.Materials.MagscLedgerSource
 import Std
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.MagscIndependent
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def relation : String → Except String String
@@ -22,10 +29,10 @@ def reconstruct (cid : String) : Bool :=
  let tests : List Bool := [(2:Rat)/4 == 1/2,"opposed" == "opposed",["mobile","frozen"].idxOf "frozen"+1 == 2,
   decide (2 < 4) && ["nucleated","grown","moved"].getLast? == some "moved",
   (1,2) == (1,2) && ["forward","reverse"].eraseDups == ["forward","reverse"].eraseDups,
-  5-3 == 2,(6:Rat)/4 == 3/2,(3:Rat)/5 == 3/5,5-2 == 3 && ["Meissner","mixed","normal"][1]? == some "mixed",
+  5-3 == 2,(6:Rat)/4 == 3/2,(3:Rat)/5 == 3/5,5-2 == 3 && (["Meissner","mixed","normal"].drop 1).head? == some "mixed",
   3+2 == 5,(4:Rat)/2 == 2,3+2 == 5 && decide (3 < 4)]
  let ids := ["SFT-MAT-MAGSC-PARAMAGNETIC-RESPONSE-001", "SFT-MAT-MAGSC-DIAMAGNETIC-RESPONSE-002", "SFT-MAT-MAGSC-SPIN-GLASS-FREEZING-003", "SFT-MAT-MAGSC-DOMAINS-WALLS-004", "SFT-MAT-MAGSC-HYSTERESIS-LOOP-005", "SFT-MAT-MAGSC-MAGNETOCRYSTALLINE-ANISOTROPY-006", "SFT-MAT-MAGSC-MAGNETORESISTANCE-007", "SFT-MAT-MAGSC-SPIN-TRANSPORT-RELAXATION-008", "SFT-MAT-MAGSC-SC-CRITICAL-FIELDS-009", "SFT-MAT-MAGSC-SC-VORTEX-PINNING-010", "SFT-MAT-MAGSC-SC-COHERENCE-LENGTH-011", "SFT-MAT-MAGSC-SUPERFLUID-CRITICAL-FLOW-012"]
- tests[ids.idxOf cid]?.getD false
+ (tests.drop (ids.idxOf cid)).head?.getD false
 
 def surface (cid : String) : Except String (List String × String) := do
  let axes := [("answer-only","complete-positive-magnetic-carrier"),

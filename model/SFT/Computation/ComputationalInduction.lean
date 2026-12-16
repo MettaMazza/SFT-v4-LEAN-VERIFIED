@@ -38,10 +38,25 @@ theorem falsifiedSuccessor (m : Model) (next : Evidence) (h : Hypothesis) (absen
 theorem minimalityMeaning (m : Model) (name : String) : name ∈ minimalRules m ↔
     name ∈ feasible m ∧ ∀ better, ¬ (better,name) ∈ m.objective := exactOptima _ _
 
+set_option genInjectivity false in
 structure SuccessorCertificate (h : Hypothesis) where
   generated : Nat → Evidence
   base : generated 0 ∈ h.2
   step : ∀ n, generated n ∈ h.2 → generated (n+1) ∈ h.2
+
+theorem SuccessorCertificate.mk.inj {h : SFT.Computation.Inference.Hypothesis} {generated : Nat → SFT.Computation.Inference.Evidence} {base : generated 0 ∈ Prod.snd h} {step : ∀ (n : Nat), generated n ∈ Prod.snd h → generated (n + 1) ∈ Prod.snd h} {generated_1 : Nat → SFT.Computation.Inference.Evidence} {base_1 : generated_1 0 ∈ Prod.snd h} {step_1 : ∀ (n : Nat), generated_1 n ∈ Prod.snd h → generated_1 (n + 1) ∈ Prod.snd h} (h : SuccessorCertificate.mk generated base step = SuccessorCertificate.mk generated_1 base_1 step_1) :
+    generated = generated_1 := by
+  cases h
+  exact rfl
+
+theorem SuccessorCertificate.mk.inj_iff {h : SFT.Computation.Inference.Hypothesis} {generated : Nat → SFT.Computation.Inference.Evidence} {base : generated 0 ∈ Prod.snd h} {step : ∀ (n : Nat), generated n ∈ Prod.snd h → generated (n + 1) ∈ Prod.snd h} {generated_1 : Nat → SFT.Computation.Inference.Evidence} {base_1 : generated_1 0 ∈ Prod.snd h} {step_1 : ∀ (n : Nat), generated_1 n ∈ Prod.snd h → generated_1 (n + 1) ∈ Prod.snd h} :
+    SuccessorCertificate.mk generated base step = SuccessorCertificate.mk generated_1 base_1 step_1 ↔ generated = generated_1 := by
+  constructor
+  · exact SuccessorCertificate.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 theorem generatedContinuation (h : Hypothesis) (certificate : SuccessorCertificate h) (n : Nat) :
     certificate.generated n ∈ h.2 := by

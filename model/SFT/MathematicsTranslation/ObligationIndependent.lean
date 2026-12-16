@@ -1,7 +1,14 @@
+import SFT.Host.Utf8Read
 import SFT.MathematicsTranslation.ObligationIndependentProof
 import SFT.MathematicsTranslation.GeneratedEvidence
 
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.ObligationIndependent
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource DerivationSteps
 abbrev hash := CanonicalExecutionChunks.identity
 abbrev Axis := String × List String × String
@@ -24,8 +31,8 @@ def dynamicAxes (spec : Value) : Except String (List Axis) := do
     if choices.length != 2 then throw "bad route dimension"
     let vals ← choices.mapM fun v => do
       let xs ← array v
-      let some first := xs[0]? | throw "missing choice name"
-      let some b := xs[1]? | throw "missing choice flag"
+      let some first := (xs.drop 0).head? | throw "missing choice name"
+      let some b := (xs.drop 1).head? | throw "missing choice flag"
       return (← text first,sameValue b (.boolean true))
     let [accepted] := vals.filter Prod.snd | throw "route dimension not unique"
     return (key,vals.map Prod.fst,accepted.1)
@@ -33,7 +40,7 @@ def dynamicAxes (spec : Value) : Except String (List Axis) := do
 def surface (axes : List Axis) :=
   let rows := axes.foldl (fun (acc : List Coordinates) (key,options,_) =>
     acc.flatMap fun row => options.map fun v => row ++ [(key,v)]) [[]]
-  (rows.map candidateOf, String.intercalate "__" (axes.map fun (_,_,winner) => winner))
+  (rows.map candidateOf, SFT.Host.Text.intercalate "__" (axes.map fun (_,_,winner) => winner))
 
 def verify (kind : Kind) (claim : String) (decode : ByteArray → Except String Value) (files : List File)
     (sealedDoc : Value) : Except String Value := do
@@ -57,9 +64,9 @@ def verify (kind : Kind) (claim : String) (decode : ByteArray → Except String 
     if hash sourceRecord != (← str spec "source_statement_hash") then throw "source statement hash mismatch"
     let sourceBytes ← fileBytes files (← str binding "source_file_path")
     if fileHash sourceBytes != (← str spec "source_file_sha256") then throw "source file hash mismatch"
-    let some text := String.fromUTF8? sourceBytes | throw "invalid source encoding"
+    let some text := SFT.Host.Utf8Read.fromBytes sourceBytes | throw "invalid source encoding"
     let tokens ← strings (← field spec "required_source_tokens")
-    unless tokens.all (fun (token : String) => text.contains token) do throw "source token missing"
+    unless tokens.all (fun (token : String) => SFT.Host.Text.contains text token) do throw "source token missing"
     unless sameValue (get sourceRecord "upstream_declared_axioms") (.array (ObligationIndependentChecks.axioms.map Value.text)) &&
       ObligationIndependentChecks.numeric (get sourceRecord "upstream_sorry_count") == some 0 do throw "source manifest evidence mismatch"
   else

@@ -3,12 +3,31 @@ namespace SFT.Materials.Traceability
 open SFT.Chemistry
 
 -- MATERIALS_OBLIGATIONS[6]: the complete measurement and its actual chain.
+set_option genInjectivity false in
 structure Record (Alternative : Type) where
  result : TraceabilityChain.Record Alternative
  conditions : SFT.Host.Canonical.Value
  anchor : TraceabilityChain.Anchor Alternative
  calibration : List (TraceabilityChain.Certificate Alternative)
  chain : TraceabilityChain.Chain anchor calibration result
+
+theorem Record.mk.inj {Alternative : Type} {result : SFT.Chemistry.TraceabilityChain.Record Alternative} {conditions : SFT.Host.Canonical.Value} {anchor : SFT.Chemistry.TraceabilityChain.Anchor Alternative} {calibration : List (SFT.Chemistry.TraceabilityChain.Certificate Alternative)} {chain : SFT.Chemistry.TraceabilityChain.Chain anchor calibration result} {result_1 : SFT.Chemistry.TraceabilityChain.Record Alternative} {conditions_1 : SFT.Host.Canonical.Value} {anchor_1 : SFT.Chemistry.TraceabilityChain.Anchor Alternative} {calibration_1 : List (SFT.Chemistry.TraceabilityChain.Certificate Alternative)} {chain_1 : SFT.Chemistry.TraceabilityChain.Chain anchor_1 calibration_1 result_1} (h : Record.mk result conditions anchor calibration chain = Record.mk result_1 conditions_1 anchor_1 calibration_1 chain_1) :
+    result = result_1 ∧ conditions = conditions_1 ∧ anchor = anchor_1 ∧ calibration = calibration_1 ∧ chain ≍ chain_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, HEq.rfl⟩
+
+theorem Record.mk.inj_iff {Alternative : Type} {result : SFT.Chemistry.TraceabilityChain.Record Alternative} {conditions : SFT.Host.Canonical.Value} {anchor : SFT.Chemistry.TraceabilityChain.Anchor Alternative} {calibration : List (SFT.Chemistry.TraceabilityChain.Certificate Alternative)} {chain : SFT.Chemistry.TraceabilityChain.Chain anchor calibration result} {result_1 : SFT.Chemistry.TraceabilityChain.Record Alternative} {conditions_1 : SFT.Host.Canonical.Value} {anchor_1 : SFT.Chemistry.TraceabilityChain.Anchor Alternative} {calibration_1 : List (SFT.Chemistry.TraceabilityChain.Certificate Alternative)} {chain_1 : SFT.Chemistry.TraceabilityChain.Chain anchor_1 calibration_1 result_1} :
+    Record.mk result conditions anchor calibration chain = Record.mk result_1 conditions_1 anchor_1 calibration_1 chain_1 ↔ result = result_1 ∧ conditions = conditions_1 ∧ anchor = anchor_1 ∧ calibration = calibration_1 ∧ chain ≍ chain_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 variable {A : Type}
 

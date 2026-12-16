@@ -93,9 +93,24 @@ theorem noSuperpositionExactly (carrier : List String)
 -- The explicit orientation reflection is also used by pinned
 -- coordination_isomerism_law_v1._mirror: EmptyOne is retained and the
 -- two held Fold fibre labels are exchanged. Other labels are retained.
+set_option genInjectivity false in
 inductive OrientationCell where
  | emptyOne
  | held (label : HeldLabel)
+
+theorem OrientationCell.held.inj {label label_1 : HeldLabel} (h : OrientationCell.held label = OrientationCell.held label_1) :
+    label = label_1 := by
+  cases h
+  exact rfl
+
+theorem OrientationCell.held.inj_iff {label label_1 : HeldLabel} :
+    OrientationCell.held label = OrientationCell.held label_1 ↔ label = label_1 := by
+  constructor
+  · exact OrientationCell.held.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 
 def reflectLabel (x : HeldLabel) : HeldLabel :=

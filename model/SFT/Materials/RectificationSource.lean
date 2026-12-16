@@ -4,9 +4,24 @@ import SFT.Host.Canonical
 namespace SFT.Materials.RectificationSource
 open SFT.Host SFT.Materials.RotationTotient
 
+set_option genInjectivity false in
 inductive ForwardState where
  | retained : PositiveCount → ForwardState
  | opened : ForwardState
+
+theorem ForwardState.retained.inj {a a_1 : SFT.Materials.RotationTotient.PositiveCount} (h : ForwardState.retained a = ForwardState.retained a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem ForwardState.retained.inj_iff {a a_1 : SFT.Materials.RotationTotient.PositiveCount} :
+    ForwardState.retained a = ForwardState.retained a_1 ↔ a = a_1 := by
+  constructor
+  · exact ForwardState.retained.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def forwardState (barrier applied : PositiveCount) : ForwardState :=
  if h : applied.val < barrier.val then

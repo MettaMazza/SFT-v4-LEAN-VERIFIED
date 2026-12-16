@@ -3,12 +3,31 @@ namespace SFT.Physics.MechanicalConservation
 
 -- The source's closed boundary is a complete source/destination ledger.
 -- Occurrences, rather than equal-valued labels, identify individual transfers.
+set_option genInjectivity false in
 structure Transfer (Node Carrier : Type) where
   source : Node
   destination : Node
   carrier : Carrier
   sourceIdentity : String
   actionRecord : SFT.Host.Canonical.Value
+
+theorem Transfer.mk.inj {Node Carrier : Type} {source destination : Node} {carrier : Carrier} {sourceIdentity : String} {actionRecord : SFT.Host.Canonical.Value} {source_1 destination_1 : Node} {carrier_1 : Carrier} {sourceIdentity_1 : String} {actionRecord_1 : SFT.Host.Canonical.Value} (h : Transfer.mk source destination carrier sourceIdentity actionRecord = Transfer.mk source_1 destination_1 carrier_1 sourceIdentity_1 actionRecord_1) :
+    source = source_1 ∧ destination = destination_1 ∧ carrier = carrier_1 ∧ sourceIdentity = sourceIdentity_1 ∧ actionRecord = actionRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Transfer.mk.inj_iff {Node Carrier : Type} {source destination : Node} {carrier : Carrier} {sourceIdentity : String} {actionRecord : SFT.Host.Canonical.Value} {source_1 destination_1 : Node} {carrier_1 : Carrier} {sourceIdentity_1 : String} {actionRecord_1 : SFT.Host.Canonical.Value} :
+    Transfer.mk source destination carrier sourceIdentity actionRecord = Transfer.mk source_1 destination_1 carrier_1 sourceIdentity_1 actionRecord_1 ↔ source = source_1 ∧ destination = destination_1 ∧ carrier = carrier_1 ∧ sourceIdentity = sourceIdentity_1 ∧ actionRecord = actionRecord_1 := by
+  constructor
+  · exact Transfer.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 abbrev Network (Node Carrier : Type) := List (Transfer Node Carrier)
 
@@ -83,9 +102,37 @@ theorem changedProvenanceDistinguished {Node Carrier : Type} (a b : Transfer Nod
   | inr h => exact h (congrArg Transfer.actionRecord eq)
 
 -- The generic ledger retains the entire previously derived mechanical record.
+set_option genInjectivity false in
 inductive MechanicalCarrier (Part Support State ClockState Clock : Type) where
   | momentum : MechanicalMomentum.Momentum Part Support State ClockState → MechanicalCarrier Part Support State ClockState Clock
   | energy : MechanicalWorkEnergy.EnergyTransfer Part Support State ClockState Clock → MechanicalCarrier Part Support State ClockState Clock
+
+theorem MechanicalCarrier.energy.inj {Part Support State ClockState Clock : Type} {a a_1 : SFT.Physics.MechanicalWorkEnergy.EnergyTransfer Part Support State ClockState Clock} (h : MechanicalCarrier.energy a = MechanicalCarrier.energy a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem MechanicalCarrier.energy.inj_iff {Part Support State ClockState Clock : Type} {a a_1 : SFT.Physics.MechanicalWorkEnergy.EnergyTransfer Part Support State ClockState Clock} :
+    MechanicalCarrier.energy a = MechanicalCarrier.energy a_1 ↔ a = a_1 := by
+  constructor
+  · exact MechanicalCarrier.energy.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem MechanicalCarrier.momentum.inj {Part Support State ClockState Clock : Type} {a a_1 : SFT.Physics.MechanicalMomentum.Momentum Part Support State ClockState} (h : MechanicalCarrier.momentum (Clock := Clock) a = MechanicalCarrier.momentum (Clock := Clock) a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem MechanicalCarrier.momentum.inj_iff {Part Support State ClockState Clock : Type} {a a_1 : SFT.Physics.MechanicalMomentum.Momentum Part Support State ClockState} :
+    MechanicalCarrier.momentum (Clock := Clock) a = MechanicalCarrier.momentum (Clock := Clock) a_1 ↔ a = a_1 := by
+  constructor
+  · exact MechanicalCarrier.momentum.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 theorem closedMechanicalSupport {Node Part Support State ClockState Clock : Type}
     (network : Network Node (MechanicalCarrier Part Support State ClockState Clock)) :

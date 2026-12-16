@@ -1,6 +1,11 @@
 import SFT.MathematicsTranslation.ReversibleKernel
 import SFT.MathematicsTranslation.QuantumComplexityOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.QuantumComplexityForms
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 def dimensions (relation : String) : List Dimension := [
   binaryDimension "input" "Which input coordinate preserves the quantum obligation?" "ambiguous-or-mismatched-size" "ambiguous-or-mismatched-size removes the required exact input structure." "canonical-input-and-promise-size" "canonical-input-and-promise-size retains the required exact input structure.",
   binaryDimension "complexity" "Which complexity coordinate preserves the quantum obligation?" "imported-class-or-bound" "imported-class-or-bound removes the required exact complexity structure." relation (relation ++ " retains the required exact complexity structure."),

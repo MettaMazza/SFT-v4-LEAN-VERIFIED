@@ -47,7 +47,7 @@ theorem pressureCounts :
 
 theorem changedObservationOnly :
     ((changed pressure).all fun p =>
-      p.1[3]? == some priorLabel && p.2[3]? == some frozenLabel &&
+      (p.1.drop 3).head? == some priorLabel && (p.2.drop 3).head? == some frozenLabel &&
       p.1.set 3 frozenLabel == p.2) = true := by decide +kernel
 
 end SFT.Materials.ExtLabelHistory

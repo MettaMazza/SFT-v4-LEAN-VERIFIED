@@ -55,6 +55,7 @@ theorem Event.mk.inj_iff {x0 x1 x2 y0 y1 y2} : Event.mk x0 x1 x2 = Event.mk y0 y
     cases h2
     rfl
 
+set_option genInjectivity false in
 structure Observation where
  raw : Raw
  accepted : admit raw=.ok raw
@@ -66,6 +67,25 @@ structure Observation where
  sameReaction : ∀ event∈events, event.reactionIdentity=reactionIdentity
  speciesAmounts : List (HeldLabel × PositiveCount)
  conditions : SFT.Host.Canonical.Value
+
+theorem Observation.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {reactionIdentity : HeldLabel} {events : List Event} {recurrences : List HeldLabel} {completeEvents : List.length events = SFT.Physics.CapabilityValues.PositiveCount.value (Raw.completedEvents raw)} {completeRecurrences : List.length recurrences = SFT.Physics.CapabilityValues.PositiveCount.value (Raw.recurrenceIntervals raw)} {sameReaction : ∀ (event : Event), event ∈ events → Event.reactionIdentity event = reactionIdentity} {speciesAmounts : List (HeldLabel × PositiveCount)} {conditions : SFT.Host.Canonical.Value} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} {reactionIdentity_1 : HeldLabel} {events_1 : List Event} {recurrences_1 : List HeldLabel} {completeEvents_1 : List.length events_1 = SFT.Physics.CapabilityValues.PositiveCount.value (Raw.completedEvents raw_1)} {completeRecurrences_1 : List.length recurrences_1 = SFT.Physics.CapabilityValues.PositiveCount.value (Raw.recurrenceIntervals raw_1)} {sameReaction_1 : ∀ (event : Event), event ∈ events_1 → Event.reactionIdentity event = reactionIdentity_1} {speciesAmounts_1 : List (HeldLabel × PositiveCount)} {conditions_1 : SFT.Host.Canonical.Value} (h : Observation.mk raw accepted reactionIdentity events recurrences completeEvents completeRecurrences sameReaction speciesAmounts conditions = Observation.mk raw_1 accepted_1 reactionIdentity_1 events_1 recurrences_1 completeEvents_1 completeRecurrences_1 sameReaction_1 speciesAmounts_1 conditions_1) :
+    raw = raw_1 ∧ reactionIdentity = reactionIdentity_1 ∧ events = events_1 ∧ recurrences = recurrences_1 ∧ speciesAmounts = speciesAmounts_1 ∧ conditions = conditions_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Observation.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {reactionIdentity : HeldLabel} {events : List Event} {recurrences : List HeldLabel} {completeEvents : List.length events = SFT.Physics.CapabilityValues.PositiveCount.value (Raw.completedEvents raw)} {completeRecurrences : List.length recurrences = SFT.Physics.CapabilityValues.PositiveCount.value (Raw.recurrenceIntervals raw)} {sameReaction : ∀ (event : Event), event ∈ events → Event.reactionIdentity event = reactionIdentity} {speciesAmounts : List (HeldLabel × PositiveCount)} {conditions : SFT.Host.Canonical.Value} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} {reactionIdentity_1 : HeldLabel} {events_1 : List Event} {recurrences_1 : List HeldLabel} {completeEvents_1 : List.length events_1 = SFT.Physics.CapabilityValues.PositiveCount.value (Raw.completedEvents raw_1)} {completeRecurrences_1 : List.length recurrences_1 = SFT.Physics.CapabilityValues.PositiveCount.value (Raw.recurrenceIntervals raw_1)} {sameReaction_1 : ∀ (event : Event), event ∈ events_1 → Event.reactionIdentity event = reactionIdentity_1} {speciesAmounts_1 : List (HeldLabel × PositiveCount)} {conditions_1 : SFT.Host.Canonical.Value} :
+    Observation.mk raw accepted reactionIdentity events recurrences completeEvents completeRecurrences sameReaction speciesAmounts conditions = Observation.mk raw_1 accepted_1 reactionIdentity_1 events_1 recurrences_1 completeEvents_1 completeRecurrences_1 sameReaction_1 speciesAmounts_1 conditions_1 ↔ raw = raw_1 ∧ reactionIdentity = reactionIdentity_1 ∧ events = events_1 ∧ recurrences = recurrences_1 ∧ speciesAmounts = speciesAmounts_1 ∧ conditions = conditions_1 := by
+  constructor
+  · exact Observation.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    rfl
+
 
 theorem exactObservedQuotient (o : Observation) : o.events.length*(rate o.raw).denominator=
  (rate o.raw).numerator*o.recurrences.length := by

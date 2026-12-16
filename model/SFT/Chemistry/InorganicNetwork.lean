@@ -46,9 +46,17 @@ theorem Redox.mk.inj_iff {x0 x1 x2 x3 y0 y1 y2 y3} : Redox.mk x0 x1 x2 x3 = Redo
     cases h3
     rfl
 
+set_option genInjectivity false in
 inductive Support (α : Type) where
  | emptyOne : String → Support α
  | rows : List α → Support α
+theorem Support.emptyOne.inj {α : Type} {x y : String} (h : @Support.emptyOne α x = @Support.emptyOne α y) : x = y := by cases h; rfl
+theorem Support.emptyOne.inj_iff {α : Type} {x y : String} : @Support.emptyOne α x = @Support.emptyOne α y ↔ x = y :=
+  ⟨Support.emptyOne.inj,congrArg _⟩
+theorem Support.rows.inj {α : Type} {x y : List α} (h : Support.rows x = Support.rows y) : x = y := by cases h; rfl
+theorem Support.rows.inj_iff {α : Type} {x y : List α} : Support.rows x = Support.rows y ↔ x = y :=
+  ⟨Support.rows.inj,congrArg _⟩
+
 set_option genInjectivity false in
 structure Network where
  network : HeldLabel

@@ -6,6 +6,7 @@ import SFT.MathematicsTranslation.Binding1728
 import SFT.MathematicsTranslation.CombExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Comb010Execution
 open Comb.Entry010
 
@@ -62,6 +63,16 @@ theorem codePruning (ws : List (List Nat)) (d : Nat) :
         (List.range (2^ws.length)) 0 := by
   rw [← pruningExact]
   unfold maxCode
-  simp only [selectedPopulation]
+  generalize List.range (2^ws.length) = masks
+  generalize (0 : Nat) = best
+  induction masks generalizing best with
+  | nil => rfl
+  | cons m ms ih =>
+    rw [List.foldl_cons,List.foldl_cons]
+    apply Eq.trans (ih _)
+    by_cases h : population m ws.length ≤ best
+    · rw [if_pos h,if_pos (show (selected ws m).length ≤ best by rw [selectedPopulation]; exact h)]
+    · rw [if_neg h,if_neg (show ¬ (selected ws m).length ≤ best by rw [selectedPopulation]; exact h)]
+
 end SFT.MathematicsTranslation.Comb
 

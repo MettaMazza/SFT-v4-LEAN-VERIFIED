@@ -4,10 +4,25 @@ open QuantitySupport QuantityProfile
 open SFT.Mathematics.DiscreteObjects
 open SFT.Foundation.Count.TraceDerivation
 
+set_option genInjectivity false in
 inductive Closed where
   | emptyOne
   | branches : List Word → Closed
   deriving DecidableEq
+
+theorem Closed.branches.inj {a a_1 : List SFT.InformationScience.QuantitySupport.Word} (h : Closed.branches a = Closed.branches a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Closed.branches.inj_iff {a a_1 : List SFT.InformationScience.QuantitySupport.Word} :
+    Closed.branches a = Closed.branches a_1 ↔ a = a_1 := by
+  constructor
+  · exact Closed.branches.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 set_option genInjectivity false in
 structure Record where

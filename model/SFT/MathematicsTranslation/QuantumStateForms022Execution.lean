@@ -4,6 +4,7 @@ import SFT.MathematicsTranslation.Binding2528
 import SFT.MathematicsTranslation.QuantumStateExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.QuantumStateForms022Execution
 open QuantumStateForms.Entry022
 
@@ -13,15 +14,15 @@ def specification := spec
 set_option maxRecDepth 12000
 set_option maxHeartbeats 4000000
 
-theorem independentObservation : QuantumStateIndependent.witness 22 = true := by first | decide +kernel | cbv
+theorem independentObservation : QuantumStateIndependent.witness 22 = true := by first | decide +kernel | rfl
 
-theorem exactObservation : observed = true := by first | decide +kernel | cbv
+theorem exactObservation : observed = true := by first | decide +kernel | rfl
 
 def joinedCheck : Bool :=
   FiniteProductCensus.join (ReversibleKernel.candidateRecords spec) (survivorId spec)
 
 theorem distinctNamesAndOneSurvivor : joinedCheck = true :=
-  ReversibleCensus.reversible spec (by first | decide +kernel | cbv) (by decide +kernel) (by decide +kernel)
+  ReversibleCensus.reversible spec (by first | decide +kernel | rfl) (by decide +kernel) (by decide +kernel)
 
 theorem declaredSize : coordinateCount spec.dimensions = 256 := by decide +kernel
 

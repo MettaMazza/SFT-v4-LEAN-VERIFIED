@@ -70,12 +70,68 @@ def direct (centre carbon : String) (n : PositiveCount) : Except String Incidenc
  let electrons ← ((List.range n.value).map (fun i => i+1)).mapM fun i =>
   heldLabel "held-bond-electron" (Text.intercalate "-" [centre,carbon,toString i])
  incidence c a electrons
+set_option genInjectivity false in
 inductive Input where
  | empty (identity : String := "empty-One")
  | rows (values : List Incidence)
+
+theorem Input.empty.inj {identity identity_1 : String} (h : Input.empty identity = Input.empty identity_1) :
+    identity = identity_1 := by
+  cases h
+  exact rfl
+
+theorem Input.empty.inj_iff {identity identity_1 : String} :
+    Input.empty identity = Input.empty identity_1 ↔ identity = identity_1 := by
+  constructor
+  · exact Input.empty.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Input.rows.inj {values values_1 : List Incidence} (h : Input.rows values = Input.rows values_1) :
+    values = values_1 := by
+  cases h
+  exact rfl
+
+theorem Input.rows.inj_iff {values values_1 : List Incidence} :
+    Input.rows values = Input.rows values_1 ↔ values = values_1 := by
+  constructor
+  · exact Input.rows.inj
+  · rintro h0
+    cases h0
+    rfl
+
+set_option genInjectivity false in
 inductive BondSupport where
  | empty (identity : String := "empty-One")
  | positive (value : Topology)
+
+theorem BondSupport.empty.inj {identity identity_1 : String} (h : BondSupport.empty identity = BondSupport.empty identity_1) :
+    identity = identity_1 := by
+  cases h
+  exact rfl
+
+theorem BondSupport.empty.inj_iff {identity identity_1 : String} :
+    BondSupport.empty identity = BondSupport.empty identity_1 ↔ identity = identity_1 := by
+  constructor
+  · exact BondSupport.empty.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem BondSupport.positive.inj {value value_1 : Topology} (h : BondSupport.positive value = BondSupport.positive value_1) :
+    value = value_1 := by
+  cases h
+  exact rfl
+
+theorem BondSupport.positive.inj_iff {value value_1 : Topology} :
+    BondSupport.positive value = BondSupport.positive value_1 ↔ value = value_1 := by
+  constructor
+  · exact BondSupport.positive.inj
+  · rintro h0
+    cases h0
+    rfl
+
 def forceRows (entity : String) (rows : List Incidence) : Except String Topology := do
  if h : 0<rows.length then
   topology (← heldLabel "chemical-entity" entity) rows ⟨rows.length,h⟩

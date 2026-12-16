@@ -7,6 +7,7 @@ open SFT.Mathematics.FoldScalar
 
 -- MECH-FATIGUE-CREEP: retain the generated material, loading history,
 -- damage/defect organization and declared temperature/time observations.
+set_option genInjectivity false in
 structure State (C : Type) where
  material : MaterialCarrier.Record C
  load : Scalar
@@ -14,6 +15,25 @@ structure State (C : Type) where
  damageDefects : SFT.Host.Canonical.Value
  temperature : SFT.Host.Canonical.Value
 
+theorem State.mk.inj {C : Type} {material : SFT.Materials.MaterialCarrier.Record C} {load deformation : SFT.Mathematics.FoldScalar.Scalar} {damageDefects temperature : SFT.Host.Canonical.Value} {material_1 : SFT.Materials.MaterialCarrier.Record C} {load_1 deformation_1 : SFT.Mathematics.FoldScalar.Scalar} {damageDefects_1 temperature_1 : SFT.Host.Canonical.Value} (h : State.mk material load deformation damageDefects temperature = State.mk material_1 load_1 deformation_1 damageDefects_1 temperature_1) :
+    material = material_1 ∧ load = load_1 ∧ deformation = deformation_1 ∧ damageDefects = damageDefects_1 ∧ temperature = temperature_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem State.mk.inj_iff {C : Type} {material : SFT.Materials.MaterialCarrier.Record C} {load deformation : SFT.Mathematics.FoldScalar.Scalar} {damageDefects temperature : SFT.Host.Canonical.Value} {material_1 : SFT.Materials.MaterialCarrier.Record C} {load_1 deformation_1 : SFT.Mathematics.FoldScalar.Scalar} {damageDefects_1 temperature_1 : SFT.Host.Canonical.Value} :
+    State.mk material load deformation damageDefects temperature = State.mk material_1 load_1 deformation_1 damageDefects_1 temperature_1 ↔ material = material_1 ∧ load = load_1 ∧ deformation = deformation_1 ∧ damageDefects = damageDefects_1 ∧ temperature = temperature_1 := by
+  constructor
+  · exact State.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
+
+set_option genInjectivity false in
 structure Segment (C Clock : Type) where
  first : Event (State C)
  last : Event (State C)
@@ -21,16 +41,92 @@ structure Segment (C Clock : Type) where
  clock : Recurrence Clock
  boundary : SFT.Host.Canonical.Value
 
+theorem Segment.mk.inj {C Clock : Type} {first last : SFT.Physics.MechanicalEvents.Event (State C)} {path : SFT.Physics.MechanicalEvents.Path first last} {clock : SFT.Physics.MechanicalDuration.Recurrence Clock} {boundary : SFT.Host.Canonical.Value} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event (State C)} {path_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {clock_1 : SFT.Physics.MechanicalDuration.Recurrence Clock} {boundary_1 : SFT.Host.Canonical.Value} (h : Segment.mk first last path clock boundary = Segment.mk first_1 last_1 path_1 clock_1 boundary_1) :
+    first = first_1 ∧ last = last_1 ∧ path ≍ path_1 ∧ clock = clock_1 ∧ boundary = boundary_1 := by
+  cases h
+  exact ⟨rfl, rfl, HEq.rfl, rfl, rfl⟩
+
+theorem Segment.mk.inj_iff {C Clock : Type} {first last : SFT.Physics.MechanicalEvents.Event (State C)} {path : SFT.Physics.MechanicalEvents.Path first last} {clock : SFT.Physics.MechanicalDuration.Recurrence Clock} {boundary : SFT.Host.Canonical.Value} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event (State C)} {path_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {clock_1 : SFT.Physics.MechanicalDuration.Recurrence Clock} {boundary_1 : SFT.Host.Canonical.Value} :
+    Segment.mk first last path clock boundary = Segment.mk first_1 last_1 path_1 clock_1 boundary_1 ↔ first = first_1 ∧ last = last_1 ∧ path ≍ path_1 ∧ clock = clock_1 ∧ boundary = boundary_1 := by
+  constructor
+  · exact Segment.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
+
+set_option genInjectivity false in
 structure Cycle (C Clock : Type) extends Segment C Clock where
  nonempty : 0 < count path
  returnsLoad : last.carrier.load = first.carrier.load
 
+theorem Cycle.mk.inj {C Clock : Type} {toSegment : Segment C Clock} {nonempty : 0 < SFT.Physics.MechanicalEvents.count (Segment.path toSegment)} {returnsLoad : State.load (SFT.Physics.QuantityCarrier.Observation.carrier (Segment.last toSegment)) = State.load (SFT.Physics.QuantityCarrier.Observation.carrier (Segment.first toSegment))} {toSegment_1 : Segment C Clock} {nonempty_1 : 0 < SFT.Physics.MechanicalEvents.count (Segment.path toSegment_1)} {returnsLoad_1 : State.load (SFT.Physics.QuantityCarrier.Observation.carrier (Segment.last toSegment_1)) = State.load (SFT.Physics.QuantityCarrier.Observation.carrier (Segment.first toSegment_1))} (h : Cycle.mk toSegment nonempty returnsLoad = Cycle.mk toSegment_1 nonempty_1 returnsLoad_1) :
+    toSegment = toSegment_1 := by
+  cases h
+  exact rfl
+
+theorem Cycle.mk.inj_iff {C Clock : Type} {toSegment : Segment C Clock} {nonempty : 0 < SFT.Physics.MechanicalEvents.count (Segment.path toSegment)} {returnsLoad : State.load (SFT.Physics.QuantityCarrier.Observation.carrier (Segment.last toSegment)) = State.load (SFT.Physics.QuantityCarrier.Observation.carrier (Segment.first toSegment))} {toSegment_1 : Segment C Clock} {nonempty_1 : 0 < SFT.Physics.MechanicalEvents.count (Segment.path toSegment_1)} {returnsLoad_1 : State.load (SFT.Physics.QuantityCarrier.Observation.carrier (Segment.last toSegment_1)) = State.load (SFT.Physics.QuantityCarrier.Observation.carrier (Segment.first toSegment_1))} :
+    Cycle.mk toSegment nonempty returnsLoad = Cycle.mk toSegment_1 nonempty_1 returnsLoad_1 ↔ toSegment = toSegment_1 := by
+  constructor
+  · exact Cycle.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
+
+set_option genInjectivity false in
 structure Sustained (C Clock : Type) extends Segment C Clock where
  heldLoad : ∀ e, e ∈ events path → e.carrier.load = first.carrier.load
 
+theorem Sustained.mk.inj {C Clock : Type} {toSegment : Segment C Clock} {heldLoad : ∀ (e : SFT.Physics.MechanicalEvents.Event (State C)), e ∈ SFT.Physics.MechanicalEvents.events (Segment.path toSegment) → State.load (SFT.Physics.QuantityCarrier.Observation.carrier e) = State.load (SFT.Physics.QuantityCarrier.Observation.carrier (Segment.first toSegment))} {toSegment_1 : Segment C Clock} {heldLoad_1 : ∀ (e : SFT.Physics.MechanicalEvents.Event (State C)), e ∈ SFT.Physics.MechanicalEvents.events (Segment.path toSegment_1) → State.load (SFT.Physics.QuantityCarrier.Observation.carrier e) = State.load (SFT.Physics.QuantityCarrier.Observation.carrier (Segment.first toSegment_1))} (h : Sustained.mk toSegment heldLoad = Sustained.mk toSegment_1 heldLoad_1) :
+    toSegment = toSegment_1 := by
+  cases h
+  exact rfl
+
+theorem Sustained.mk.inj_iff {C Clock : Type} {toSegment : Segment C Clock} {heldLoad : ∀ (e : SFT.Physics.MechanicalEvents.Event (State C)), e ∈ SFT.Physics.MechanicalEvents.events (Segment.path toSegment) → State.load (SFT.Physics.QuantityCarrier.Observation.carrier e) = State.load (SFT.Physics.QuantityCarrier.Observation.carrier (Segment.first toSegment))} {toSegment_1 : Segment C Clock} {heldLoad_1 : ∀ (e : SFT.Physics.MechanicalEvents.Event (State C)), e ∈ SFT.Physics.MechanicalEvents.events (Segment.path toSegment_1) → State.load (SFT.Physics.QuantityCarrier.Observation.carrier e) = State.load (SFT.Physics.QuantityCarrier.Observation.carrier (Segment.first toSegment_1))} :
+    Sustained.mk toSegment heldLoad = Sustained.mk toSegment_1 heldLoad_1 ↔ toSegment = toSegment_1 := by
+  constructor
+  · exact Sustained.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
+
+set_option genInjectivity false in
 inductive Process (C Clock : Type) where
  | cyclic : Cycle C Clock → Process C Clock
  | sustained : Sustained C Clock → Process C Clock
+
+theorem Process.cyclic.inj {C Clock : Type} {a a_1 : Cycle C Clock} (h : Process.cyclic a = Process.cyclic a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Process.cyclic.inj_iff {C Clock : Type} {a a_1 : Cycle C Clock} :
+    Process.cyclic a = Process.cyclic a_1 ↔ a = a_1 := by
+  constructor
+  · exact Process.cyclic.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Process.sustained.inj {C Clock : Type} {a a_1 : Sustained C Clock} (h : Process.sustained a = Process.sustained a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Process.sustained.inj_iff {C Clock : Type} {a a_1 : Sustained C Clock} :
+    Process.sustained a = Process.sustained a_1 ↔ a = a_1 := by
+  constructor
+  · exact Process.sustained.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def segment {C Clock : Type} : Process C Clock → Segment C Clock
  | .cyclic c => c.toSegment

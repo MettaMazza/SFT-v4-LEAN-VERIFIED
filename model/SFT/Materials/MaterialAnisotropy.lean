@@ -4,6 +4,7 @@ open SFT.Foundation.Count.TraceDerivation
 
 -- MATERIALS_OBLIGATIONS[66]. Direction and Response preserve the supplied
 -- directional carrier and response relation types; no tensor law is added.
+set_option genInjectivity false in
 structure Record (Composition Direction Response : Type) where
  specimen : Specimen.Record Composition
  directions : List Direction
@@ -11,6 +12,25 @@ structure Record (Composition Direction Response : Type) where
  conditions : SFT.Host.Canonical.Value
  method : SFT.Host.Canonical.Value
  coordinateSymmetryBoundary : SFT.Host.Canonical.Value
+
+theorem Record.mk.inj {Composition Direction Response : Type} {specimen : SFT.Materials.Specimen.Record Composition} {directions : List Direction} {response : Direction → Response} {conditions method coordinateSymmetryBoundary : SFT.Host.Canonical.Value} {specimen_1 : SFT.Materials.Specimen.Record Composition} {directions_1 : List Direction} {response_1 : Direction → Response} {conditions_1 method_1 coordinateSymmetryBoundary_1 : SFT.Host.Canonical.Value} (h : Record.mk specimen directions response conditions method coordinateSymmetryBoundary = Record.mk specimen_1 directions_1 response_1 conditions_1 method_1 coordinateSymmetryBoundary_1) :
+    specimen = specimen_1 ∧ directions = directions_1 ∧ response = response_1 ∧ conditions = conditions_1 ∧ method = method_1 ∧ coordinateSymmetryBoundary = coordinateSymmetryBoundary_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {Composition Direction Response : Type} {specimen : SFT.Materials.Specimen.Record Composition} {directions : List Direction} {response : Direction → Response} {conditions method coordinateSymmetryBoundary : SFT.Host.Canonical.Value} {specimen_1 : SFT.Materials.Specimen.Record Composition} {directions_1 : List Direction} {response_1 : Direction → Response} {conditions_1 method_1 coordinateSymmetryBoundary_1 : SFT.Host.Canonical.Value} :
+    Record.mk specimen directions response conditions method coordinateSymmetryBoundary = Record.mk specimen_1 directions_1 response_1 conditions_1 method_1 coordinateSymmetryBoundary_1 ↔ specimen = specimen_1 ∧ directions = directions_1 ∧ response = response_1 ∧ conditions = conditions_1 ∧ method = method_1 ∧ coordinateSymmetryBoundary = coordinateSymmetryBoundary_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    rfl
+
 
 variable {Composition Direction Response : Type}
 

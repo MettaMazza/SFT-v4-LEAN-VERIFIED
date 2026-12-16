@@ -3,15 +3,47 @@ import SFT.Physics.FieldElectromagnetic
 namespace SFT.Physics.CollectivePlasma
 open MechanicalConservation FieldElectricDistinction
 
+set_option genInjectivity false in
 structure Coupling (Part Support State ClockState Clock : Type) where
  transfer : Transfer String Charge
  field : FieldElectromagnetic.Carrier Part Support State ClockState Clock
  commonCharge : transfer.carrier = field.electric.charge
 
+theorem Coupling.mk.inj {Part Support State ClockState Clock : Type} {transfer : SFT.Physics.MechanicalConservation.Transfer String SFT.Physics.FieldElectricDistinction.Charge} {field : SFT.Physics.FieldElectromagnetic.Carrier Part Support State ClockState Clock} {commonCharge : SFT.Physics.MechanicalConservation.Transfer.carrier transfer = SFT.Physics.FieldElectricPotential.ElectricInteraction.charge (SFT.Physics.FieldElectromagnetic.Carrier.electric field)} {transfer_1 : SFT.Physics.MechanicalConservation.Transfer String SFT.Physics.FieldElectricDistinction.Charge} {field_1 : SFT.Physics.FieldElectromagnetic.Carrier Part Support State ClockState Clock} {commonCharge_1 : SFT.Physics.MechanicalConservation.Transfer.carrier transfer_1 = SFT.Physics.FieldElectricPotential.ElectricInteraction.charge (SFT.Physics.FieldElectromagnetic.Carrier.electric field_1)} (h : Coupling.mk transfer field commonCharge = Coupling.mk transfer_1 field_1 commonCharge_1) :
+    transfer = transfer_1 ∧ field = field_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Coupling.mk.inj_iff {Part Support State ClockState Clock : Type} {transfer : SFT.Physics.MechanicalConservation.Transfer String SFT.Physics.FieldElectricDistinction.Charge} {field : SFT.Physics.FieldElectromagnetic.Carrier Part Support State ClockState Clock} {commonCharge : SFT.Physics.MechanicalConservation.Transfer.carrier transfer = SFT.Physics.FieldElectricPotential.ElectricInteraction.charge (SFT.Physics.FieldElectromagnetic.Carrier.electric field)} {transfer_1 : SFT.Physics.MechanicalConservation.Transfer String SFT.Physics.FieldElectricDistinction.Charge} {field_1 : SFT.Physics.FieldElectromagnetic.Carrier Part Support State ClockState Clock} {commonCharge_1 : SFT.Physics.MechanicalConservation.Transfer.carrier transfer_1 = SFT.Physics.FieldElectricPotential.ElectricInteraction.charge (SFT.Physics.FieldElectromagnetic.Carrier.electric field_1)} :
+    Coupling.mk transfer field commonCharge = Coupling.mk transfer_1 field_1 commonCharge_1 ↔ transfer = transfer_1 ∧ field = field_1 := by
+  constructor
+  · exact Coupling.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+
+set_option genInjectivity false in
 structure Plasma (Part Support State ClockState Clock : Type) where
  flow : CollectiveFlow.Flow Charge
  couplings : List (Coupling Part Support State ClockState Clock)
  complete : couplings.map Coupling.transfer = flow.transfers
+
+theorem Plasma.mk.inj {Part Support State ClockState Clock : Type} {flow : SFT.Physics.CollectiveFlow.Flow SFT.Physics.FieldElectricDistinction.Charge} {couplings : List (Coupling Part Support State ClockState Clock)} {complete : List.map Coupling.transfer couplings = SFT.Physics.CollectiveFlow.Flow.transfers flow} {flow_1 : SFT.Physics.CollectiveFlow.Flow SFT.Physics.FieldElectricDistinction.Charge} {couplings_1 : List (Coupling Part Support State ClockState Clock)} {complete_1 : List.map Coupling.transfer couplings_1 = SFT.Physics.CollectiveFlow.Flow.transfers flow_1} (h : Plasma.mk flow couplings complete = Plasma.mk flow_1 couplings_1 complete_1) :
+    flow = flow_1 ∧ couplings = couplings_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Plasma.mk.inj_iff {Part Support State ClockState Clock : Type} {flow : SFT.Physics.CollectiveFlow.Flow SFT.Physics.FieldElectricDistinction.Charge} {couplings : List (Coupling Part Support State ClockState Clock)} {complete : List.map Coupling.transfer couplings = SFT.Physics.CollectiveFlow.Flow.transfers flow} {flow_1 : SFT.Physics.CollectiveFlow.Flow SFT.Physics.FieldElectricDistinction.Charge} {couplings_1 : List (Coupling Part Support State ClockState Clock)} {complete_1 : List.map Coupling.transfer couplings_1 = SFT.Physics.CollectiveFlow.Flow.transfers flow_1} :
+    Plasma.mk flow couplings complete = Plasma.mk flow_1 couplings_1 complete_1 ↔ flow = flow_1 ∧ couplings = couplings_1 := by
+  constructor
+  · exact Plasma.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {Part Support State ClockState Clock : Type}
 

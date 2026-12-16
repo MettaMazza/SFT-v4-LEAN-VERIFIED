@@ -59,10 +59,26 @@ theorem Evolution.mk.inj_iff {x0 x1 x2 x3 x4 x5 x6 x7 y0 y1 y2 y3 y4 y5 y6 y7} :
     rfl
 
 
+set_option genInjectivity false in
 inductive History (system : Evolution) : String → Nat → String → Type where
  | start (initial : String) : History system initial 0 initial
  | append {initial before : String} {n : Nat} (prior : History system initial n before)
    (after : String) (step : image system.transition before=some after) : History system initial (Nat.succ n) after
+
+theorem History.append.inj {system : Evolution} {initial before : String} {n : Nat} {prior : History system initial n before} {after : String} {step : SFT.Mathematics.GeometryTopology.image (Evolution.transition system) before = Option.some after} {before_1 : String} {prior_1 : History system initial n before_1} {step_1 : SFT.Mathematics.GeometryTopology.image (Evolution.transition system) before_1 = Option.some after} (h : History.append prior after step = History.append prior_1 after step_1) :
+    before = before_1 ∧ prior ≍ prior_1 := by
+  cases h
+  exact ⟨rfl, HEq.rfl⟩
+
+theorem History.append.inj_iff {system : Evolution} {initial before : String} {n : Nat} {prior : History system initial n before} {after : String} {step : SFT.Mathematics.GeometryTopology.image (Evolution.transition system) before = Option.some after} {before_1 : String} {prior_1 : History system initial n before_1} {step_1 : SFT.Mathematics.GeometryTopology.image (Evolution.transition system) before_1 = Option.some after} :
+    History.append prior after step = History.append prior_1 after step_1 ↔ before = before_1 ∧ prior ≍ prior_1 := by
+  constructor
+  · exact History.append.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {system : Evolution} {initial final : String} {n : Nat}
 

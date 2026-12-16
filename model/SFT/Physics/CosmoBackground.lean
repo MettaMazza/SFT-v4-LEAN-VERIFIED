@@ -1,9 +1,37 @@
 import SFT.Physics.CosmoExpansion
 namespace SFT.Physics.CosmoBackground
 
+set_option genInjectivity false in
 inductive Contribution (Observation : Type) where
  | foreground : Observation → Contribution Observation
  | background : Observation → Contribution Observation
+
+theorem Contribution.background.inj {Observation : Type} {a a_1 : Observation} (h : Contribution.background a = Contribution.background a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Contribution.background.inj_iff {Observation : Type} {a a_1 : Observation} :
+    Contribution.background a = Contribution.background a_1 ↔ a = a_1 := by
+  constructor
+  · exact Contribution.background.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Contribution.foreground.inj {Observation : Type} {a a_1 : Observation} (h : Contribution.foreground a = Contribution.foreground a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Contribution.foreground.inj_iff {Observation : Type} {a a_1 : Observation} :
+    Contribution.foreground a = Contribution.foreground a_1 ↔ a = a_1 := by
+  constructor
+  · exact Contribution.foreground.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def observation {Observation : Type} : Contribution Observation → Observation
  | .foreground value => value
@@ -47,20 +75,55 @@ theorem backgroundMembership {Observation : Type} (rows : List (Contribution Obs
      | head => exact List.Mem.head _
      | tail _ h => exact List.Mem.tail _ (ih.mpr h)
 
+set_option genInjectivity false in
 structure Cell (Observation : Type) where
  direction : String
  frequency : String
  completeContributions : List (Contribution Observation)
  thermalClass : String
 
+theorem Cell.mk.inj {Observation : Type} {direction frequency : String} {completeContributions : List (Contribution Observation)} {thermalClass direction_1 frequency_1 : String} {completeContributions_1 : List (Contribution Observation)} {thermalClass_1 : String} (h : Cell.mk direction frequency completeContributions thermalClass = Cell.mk direction_1 frequency_1 completeContributions_1 thermalClass_1) :
+    direction = direction_1 ∧ frequency = frequency_1 ∧ completeContributions = completeContributions_1 ∧ thermalClass = thermalClass_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Cell.mk.inj_iff {Observation : Type} {direction frequency : String} {completeContributions : List (Contribution Observation)} {thermalClass direction_1 frequency_1 : String} {completeContributions_1 : List (Contribution Observation)} {thermalClass_1 : String} :
+    Cell.mk direction frequency completeContributions thermalClass = Cell.mk direction_1 frequency_1 completeContributions_1 thermalClass_1 ↔ direction = direction_1 ∧ frequency = frequency_1 ∧ completeContributions = completeContributions_1 ∧ thermalClass = thermalClass_1 := by
+  constructor
+  · exact Cell.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
+
 def fullSupport (directions frequencies : List String) := directions.flatMap (fun d => frequencies.map (fun f => (d,f)))
 
+set_option genInjectivity false in
 structure Field (Observation : Type) where
  directions : List String
  frequencies : List String
  cells : List (Cell Observation)
  present : cells ≠ []
  complete : cells.map (fun row => (row.direction,row.frequency))=fullSupport directions frequencies
+
+theorem Field.mk.inj {Observation : Type} {directions frequencies : List String} {cells : List (Cell Observation)} {present : cells ≠ []} {complete : List.map (fun row => (Cell.direction row, Cell.frequency row)) cells = fullSupport directions frequencies} {directions_1 frequencies_1 : List String} {cells_1 : List (Cell Observation)} {present_1 : cells_1 ≠ []} {complete_1 : List.map (fun row => (Cell.direction row, Cell.frequency row)) cells_1 = fullSupport directions_1 frequencies_1} (h : Field.mk directions frequencies cells present complete = Field.mk directions_1 frequencies_1 cells_1 present_1 complete_1) :
+    directions = directions_1 ∧ frequencies = frequencies_1 ∧ cells = cells_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Field.mk.inj_iff {Observation : Type} {directions frequencies : List String} {cells : List (Cell Observation)} {present : cells ≠ []} {complete : List.map (fun row => (Cell.direction row, Cell.frequency row)) cells = fullSupport directions frequencies} {directions_1 frequencies_1 : List String} {cells_1 : List (Cell Observation)} {present_1 : cells_1 ≠ []} {complete_1 : List.map (fun row => (Cell.direction row, Cell.frequency row)) cells_1 = fullSupport directions_1 frequencies_1} :
+    Field.mk directions frequencies cells present complete = Field.mk directions_1 frequencies_1 cells_1 present_1 complete_1 ↔ directions = directions_1 ∧ frequencies = frequencies_1 ∧ cells = cells_1 := by
+  constructor
+  · exact Field.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 -- The thermal-class reading is retained observation data. The law identifies
 -- invariance across the complete declared support; it does not fit that class.

@@ -1,6 +1,13 @@
+import SFT.Host.RationalArithmetic
+import SFT.MathematicsTranslation.FiniteSort
 import SFT.MathematicsTranslation.ReversibleKernel
 import Init.Data.Rat.Basic
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.QuantumComplexityOperations
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 def labels := ["held","returned"]
 def support := labels.flatMap fun a => labels.map (fun b => (a,b))
 def inputSize {α : Type} (word : List α) := if word.isEmpty then none else some word.length
@@ -11,7 +18,7 @@ def ratio (rows accepted : List String) : Option Rat := if rows.isEmpty then non
 def dominates (l r : List Nat) :=
  (l.zip r).all (fun (a,b) => a≤b) && (l.zip r).any (fun (a,b) => a<b)
 def slices (rows : List (Nat × Nat)) :=
- (rows.map Prod.fst).eraseDups.mergeSort.map fun p => (p,rows.filterMap fun (k,v) => if k==p then some v else none)
+ (FiniteSort.sort (rows.map Prod.fst).eraseDups (fun x y => decide (x ≤ y))).map fun p => (p,rows.filterMap fun (k,v) => if k==p then some v else none)
 def observation : Nat → Bool
  | 1 => inputSize ["held","returned","held"]==some 3
  | 2 => resources [["g1","g2"],["g3"]] 2==[("gate_count",3),("depth",2),("width",2),("live_support",4)]

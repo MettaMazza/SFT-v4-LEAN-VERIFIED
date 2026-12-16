@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1721
 import SFT.MathematicsTranslation.CombExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Comb003Execution
 open Comb.Entry003
 

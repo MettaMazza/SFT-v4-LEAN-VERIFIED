@@ -4,6 +4,7 @@ namespace SFT.Materials.WeakLinkTransfer
 open SFT.Physics SFT.QuantumComputation.ReversibleModel
 open SFT.QuantumComputation.ReversiblePhase SFT.QuantumComputation.PhaseInterference
 
+set_option genInjectivity false in
 structure Link where
  transfer : MechanicalConservation.Transfer QuantumPhysicalState.Prepared
    (QuantumPhysicalIdentity.Pair MechanicalLocation.Held)
@@ -12,6 +13,23 @@ structure Link where
  phaseTrace : List String
  generated : phaseAction transfer.source.state phaseTrace = .ok transfer.destination.state
  conditions : SFT.Host.Canonical.Value
+
+theorem Link.mk.inj {transfer : SFT.Physics.MechanicalConservation.Transfer SFT.Physics.QuantumPhysicalState.Prepared (SFT.Physics.QuantumPhysicalIdentity.Pair SFT.Physics.MechanicalLocation.Held)} {pairedLabel : SFT.Physics.MechanicalLocation.Held} {paired : SFT.Physics.MechanicalConservation.Transfer.carrier transfer = SFT.Materials.PairedCarrier.pair pairedLabel} {phaseTrace : List String} {generated : SFT.QuantumComputation.ReversibleModel.phaseAction (SFT.Physics.QuantumPhysicalState.Prepared.state (SFT.Physics.MechanicalConservation.Transfer.source transfer)) phaseTrace = Except.ok (SFT.Physics.QuantumPhysicalState.Prepared.state (SFT.Physics.MechanicalConservation.Transfer.destination transfer))} {conditions : SFT.Host.Canonical.Value} {transfer_1 : SFT.Physics.MechanicalConservation.Transfer SFT.Physics.QuantumPhysicalState.Prepared (SFT.Physics.QuantumPhysicalIdentity.Pair SFT.Physics.MechanicalLocation.Held)} {pairedLabel_1 : SFT.Physics.MechanicalLocation.Held} {paired_1 : SFT.Physics.MechanicalConservation.Transfer.carrier transfer_1 = SFT.Materials.PairedCarrier.pair pairedLabel_1} {phaseTrace_1 : List String} {generated_1 : SFT.QuantumComputation.ReversibleModel.phaseAction (SFT.Physics.QuantumPhysicalState.Prepared.state (SFT.Physics.MechanicalConservation.Transfer.source transfer_1)) phaseTrace_1 = Except.ok (SFT.Physics.QuantumPhysicalState.Prepared.state (SFT.Physics.MechanicalConservation.Transfer.destination transfer_1))} {conditions_1 : SFT.Host.Canonical.Value} (h : Link.mk transfer pairedLabel paired phaseTrace generated conditions = Link.mk transfer_1 pairedLabel_1 paired_1 phaseTrace_1 generated_1 conditions_1) :
+    transfer = transfer_1 ∧ pairedLabel = pairedLabel_1 ∧ phaseTrace = phaseTrace_1 ∧ conditions = conditions_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Link.mk.inj_iff {transfer : SFT.Physics.MechanicalConservation.Transfer SFT.Physics.QuantumPhysicalState.Prepared (SFT.Physics.QuantumPhysicalIdentity.Pair SFT.Physics.MechanicalLocation.Held)} {pairedLabel : SFT.Physics.MechanicalLocation.Held} {paired : SFT.Physics.MechanicalConservation.Transfer.carrier transfer = SFT.Materials.PairedCarrier.pair pairedLabel} {phaseTrace : List String} {generated : SFT.QuantumComputation.ReversibleModel.phaseAction (SFT.Physics.QuantumPhysicalState.Prepared.state (SFT.Physics.MechanicalConservation.Transfer.source transfer)) phaseTrace = Except.ok (SFT.Physics.QuantumPhysicalState.Prepared.state (SFT.Physics.MechanicalConservation.Transfer.destination transfer))} {conditions : SFT.Host.Canonical.Value} {transfer_1 : SFT.Physics.MechanicalConservation.Transfer SFT.Physics.QuantumPhysicalState.Prepared (SFT.Physics.QuantumPhysicalIdentity.Pair SFT.Physics.MechanicalLocation.Held)} {pairedLabel_1 : SFT.Physics.MechanicalLocation.Held} {paired_1 : SFT.Physics.MechanicalConservation.Transfer.carrier transfer_1 = SFT.Materials.PairedCarrier.pair pairedLabel_1} {phaseTrace_1 : List String} {generated_1 : SFT.QuantumComputation.ReversibleModel.phaseAction (SFT.Physics.QuantumPhysicalState.Prepared.state (SFT.Physics.MechanicalConservation.Transfer.source transfer_1)) phaseTrace_1 = Except.ok (SFT.Physics.QuantumPhysicalState.Prepared.state (SFT.Physics.MechanicalConservation.Transfer.destination transfer_1))} {conditions_1 : SFT.Host.Canonical.Value} :
+    Link.mk transfer pairedLabel paired phaseTrace generated conditions = Link.mk transfer_1 pairedLabel_1 paired_1 phaseTrace_1 generated_1 conditions_1 ↔ transfer = transfer_1 ∧ pairedLabel = pairedLabel_1 ∧ phaseTrace = phaseTrace_1 ∧ conditions = conditions_1 := by
+  constructor
+  · exact Link.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def phaseDistinction (link : Link) :=
  link.phaseTrace.length % link.transfer.source.state.phaseCycle.length

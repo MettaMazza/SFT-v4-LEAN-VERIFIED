@@ -1,7 +1,15 @@
+import SFT.MathematicsTranslation.FiniteSort
+import SFT.Host.RationalArithmetic
 import SFT.Chemistry.HandoffSource
 import Init.Data.Rat.Basic
 
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.ObligationIndependentChecks
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def signed : Value → Option Int
@@ -36,8 +44,8 @@ def ramsey :=
   let position := edges.zipIdx
   (digits edges.length).all fun colouring =>
     triples.any fun t =>
-      let indices := (choose 2 t).mapM (fun e => position.lookup e.mergeSort)
-      indices.any fun ix => ix.head?.any fun i => ix.tail.all fun j => colouring[j]? == colouring[i]?
+      let indices := (choose 2 t).mapM (fun e => position.lookup (FiniteSort.sort e (· ≤ ·)))
+      indices.any fun ix => ix.head?.any fun i => ix.tail.all fun j => (colouring.drop j).head? == (colouring.drop i).head?
 
 def factorial : Nat → Nat
   | 0 => 1
@@ -45,7 +53,7 @@ def factorial : Nat → Nat
 def factorialTable (xs : List Nat) :=
   let maximum := xs.foldl max 0
   let table := (List.range maximum).foldl (fun (t : List Nat) n => t ++ [t.getLast! * (n+1)]) [1]
-  !xs.isEmpty && xs.all fun n => n > 0 && table[n]? == some (factorial n)
+  !xs.isEmpty && xs.all fun n => n > 0 && (table.drop n).head? == some (factorial n)
 
 def check (row : Value) : Except String Bool := do
   let k ← str row "kind"

@@ -5,6 +5,41 @@ namespace SFT.QuantumComputation.ReversibleModel
 open SFT.Mathematics.DiscreteObjects
 abbrev Word := List String
 
+section
+private def leanQuoted (s : String) : Std.Format :=
+  let digit := fun n : Nat => Char.ofNat (if n < 10 then n + 48 else n + 87)
+  let escape := fun c : Char =>
+    if c == '\n' then ['\\','n'] else if c == '\t' then ['\\','t']
+    else if c == '\\' || c == '"' then ['\\',c]
+    else if c.toNat <= 31 || c.toNat == 127 then ['\\','x',digit (c.toNat / 16),digit (c.toNat % 16)]
+    else [c]
+  .text (String.ofList ('"' :: ((SFT.Host.Text.chars s).flatMap escape ++ ['"'])))
+
+local instance : Repr String := ⟨fun x _ => leanQuoted x⟩
+
+set_option backward.match.sparseCases false
+private def separated : List Std.Format → Std.Format
+  | [] => .nil
+  | a::as => as.foldl (fun x y => x ++ Std.Format.text "," ++ Std.Format.line ++ y) a
+
+private def atomList {α : Type} [Repr α] : List α → Std.Format
+  | [] => "[]"
+  | xs => Std.Format.bracketFill "[" (separated (xs.map repr)) "]"
+
+local instance : Repr (List String) := ⟨fun xs _ => atomList xs⟩
+
+local instance : Repr (List (Word × Word)) where
+  reprPrec xs _ := match xs with
+    | [] => "[]"
+    | _ => Std.Format.bracket "[" (separated (xs.map (fun v =>
+        Std.Format.bracket "(" (separated [repr v.1, repr v.2]) ")"))) "]"
+
+local instance : Repr (List (Word × String)) where
+  reprPrec xs _ := match xs with
+    | [] => "[]"
+    | _ => Std.Format.bracket "[" (separated (xs.map (fun v =>
+        Std.Format.bracket "(" (separated [repr v.1, repr v.2]) ")"))) "]"
+
 set_option genInjectivity false in
 structure Gate where
   wordMap : List (Word × Word)
@@ -60,8 +95,7 @@ theorem inverseNonempty (rows : List (Word × Word)) : (invertRows rows).isEmpty
   cases rows <;> rfl
 
 theorem inverseAdmission (gate : Gate) : validGate (inverse gate) = validGate gate := by
-  unfold validGate inverse
-  dsimp only
+  simp -congrConsts only [validGate, inverse]
   rw [inverseSources,inverseTargets,inverseNonempty]
   cases gate.wordMap.isEmpty <;> cases distinct (gate.wordMap.map Prod.fst) <;>
     cases distinct (gate.wordMap.map Prod.snd) <;> cases gate.phaseSuccessors.isEmpty <;> rfl
@@ -78,8 +112,7 @@ theorem gateAdmission (gate : Gate) :
     makeGate gate.wordMap gate.phaseSuccessors = .ok gate ↔ validGate gate = true := by
   cases gate with
   | mk rows successors =>
-    unfold makeGate validGate
-    dsimp only
+    simp -congrConsts only [makeGate, validGate]
     cases rows.isEmpty <;> cases distinct (rows.map Prod.fst) <;>
       cases distinct (rows.map Prod.snd) <;> cases successors.isEmpty
     all_goals constructor <;> intro h
@@ -95,6 +128,7 @@ structure State where
   branches : List (Word × String)
   phaseCycle : List String
   deriving Repr
+end
 
 theorem State.mk.inj {x0 x1 y0 y1} (h : State.mk x0 x1 = State.mk y0 y1) : x0 = y0 ∧ x1 = y1 := by
   cases h
@@ -122,37 +156,38 @@ def makeState (branches : List (Word × String)) (cycle : List String) : Except 
 theorem admittedStateSupport (state : State)
     (accepted : makeState state.branches state.phaseCycle = .ok state) :
     distinct (support state) = true := by
-  unfold makeState at accepted
-  split at accepted
-  · cases accepted
-  · split at accepted
-    · cases accepted
-    · rename_i h
-      cases e : distinct (support state) with
-      | true => rfl
-      | false =>
-        have rejected : (!distinct (state.branches.map Prod.fst)) = true := by change (!distinct (support state)) = true; rw [e]; rfl
-        exact False.elim (h rejected)
+  simp -congrConsts only [makeState] at accepted
+  by_cases p0 : (state.branches.isEmpty || !distinct state.phaseCycle || decide (state.phaseCycle.length < 2)) = true
+  · rw [ite_eq_left p0] at accepted; cases accepted
+  rw [ite_eq_right p0] at accepted
+  by_cases h : (!distinct (state.branches.map Prod.fst)) = true
+  · rw [ite_eq_left h] at accepted; cases accepted
+  rw [ite_eq_right h] at accepted
+  cases e : distinct (support state) with
+  | true => rfl
+  | false =>
+    have rejected : (!distinct (state.branches.map Prod.fst)) = true := by change (!distinct (support state)) = true; rw [e]; rfl
+    exact False.elim (h rejected)
 
 theorem admittedPhaseCycle (state : State)
     (accepted : makeState state.branches state.phaseCycle = .ok state) :
     state.branches.isEmpty = false ∧ distinct state.phaseCycle = true ∧ 2 ≤ state.phaseCycle.length := by
-  unfold makeState at accepted
-  split at accepted
-  · cases accepted
-  · rename_i h
-    have nonempty : state.branches.isEmpty = false := by
-      cases e : state.branches.isEmpty with
-      | false => rfl
-      | true => exact False.elim (h (by rw [e]; rfl))
-    have unique : distinct state.phaseCycle = true := by
-      cases e : distinct state.phaseCycle with
-      | true => rfl
-      | false => exact False.elim (h (by rw [e]; cases state.branches.isEmpty <;> rfl))
-    have bound : ¬ state.phaseCycle.length < 2 := by
-      intro low
-      exact h (by rw [nonempty,unique]; exact decide_eq_true low)
-    exact ⟨nonempty,unique,Nat.le_of_not_lt bound⟩
+  simp -congrConsts only [makeState] at accepted
+  by_cases h : (state.branches.isEmpty || !distinct state.phaseCycle || decide (state.phaseCycle.length < 2)) = true
+  · rw [ite_eq_left h] at accepted; cases accepted
+  rw [ite_eq_right h] at accepted
+  have nonempty : state.branches.isEmpty = false := by
+    cases e : state.branches.isEmpty with
+    | false => rfl
+    | true => exact False.elim (h (by rw [e]; rfl))
+  have unique : distinct state.phaseCycle = true := by
+    cases e : distinct state.phaseCycle with
+    | true => rfl
+    | false => exact False.elim (h (by rw [e]; cases state.branches.isEmpty <;> rfl))
+  have bound : ¬ state.phaseCycle.length < 2 := by
+    intro low
+    exact h (by rw [nonempty,unique]; exact decide_eq_true low)
+  exact ⟨nonempty,unique,Nat.le_of_not_lt bound⟩
 
 def phaseIndex (label : String) : List String → Option Nat
   | [] => none
@@ -270,36 +305,38 @@ theorem noOutsidePhases (cycle : List String) (branches : List (Word × String))
 theorem admittedPhaseMember (state : State)
     (accepted : makeState state.branches state.phaseCycle = .ok state) :
     ∀ row, row ∈ state.branches → row.2 ∈ state.phaseCycle := by
-  unfold makeState at accepted
-  split at accepted
-  · cases accepted
-  · split at accepted
-    · cases accepted
-    · split at accepted
-      · cases accepted
-      · rename_i clean
-        have absent : state.branches.any (fun row => !has state.phaseCycle row.2) = false := by
-          cases e : state.branches.any (fun row => !has state.phaseCycle row.2) with
-          | false => rfl
-          | true => exact False.elim (clean e)
-        intro row member
-        have extract : ∀ (rows : List (Word × String)),
-            rows.any (fun row => !has state.phaseCycle row.2) = false →
-            ∀ item, item ∈ rows → has state.phaseCycle item.2 = true := by
-          intro rows
-          induction rows with
-          | nil => intro h item m; cases m
-          | cons first rest ih =>
-            intro h item m
-            change (!has state.phaseCycle first.2 || rest.any (fun row => !has state.phaseCycle row.2)) = false at h
-            cases e : has state.phaseCycle first.2 with
-            | false => rw [e] at h; cases h
-            | true =>
-              rw [e] at h
-              cases m with
-              | head => exact e
-              | tail _ m => exact ih h item m
-        exact (hasIff _ _).mp (extract _ absent row member)
+  simp -congrConsts only [makeState] at accepted
+  by_cases p0 : (state.branches.isEmpty || !distinct state.phaseCycle || decide (state.phaseCycle.length < 2)) = true
+  · rw [ite_eq_left p0] at accepted; cases accepted
+  rw [ite_eq_right p0] at accepted
+  by_cases p1 : (!distinct (state.branches.map Prod.fst)) = true
+  · rw [ite_eq_left p1] at accepted; cases accepted
+  rw [ite_eq_right p1] at accepted
+  by_cases clean : (state.branches.any (fun row => !has state.phaseCycle row.2)) = true
+  · rw [ite_eq_left clean] at accepted; cases accepted
+  rw [ite_eq_right clean] at accepted
+  have absent : state.branches.any (fun row => !has state.phaseCycle row.2) = false := by
+    cases e : state.branches.any (fun row => !has state.phaseCycle row.2) with
+    | false => rfl
+    | true => exact False.elim (clean e)
+  intro row member
+  have extract : ∀ (rows : List (Word × String)),
+      rows.any (fun row => !has state.phaseCycle row.2) = false →
+      ∀ item, item ∈ rows → has state.phaseCycle item.2 = true := by
+    intro rows
+    induction rows with
+    | nil => intro h item m; cases m
+    | cons first rest ih =>
+      intro h item m
+      change (!has state.phaseCycle first.2 || rest.any (fun row => !has state.phaseCycle row.2)) = false at h
+      cases e : has state.phaseCycle first.2 with
+      | false => rw [e] at h; cases h
+      | true =>
+        rw [e] at h
+        cases m with
+        | head => exact e
+        | tail _ m => exact ih h item m
+  exact (hasIff _ _).mp (extract _ absent row member)
 
 theorem shiftedBranchesExist (cycle : List String) (positive : 0 < cycle.length) (shift : Nat)
     (branches : List (Word × String)) (held : ∀ row, row ∈ branches → row.2 ∈ cycle) :
@@ -342,7 +379,7 @@ theorem phaseActionPreserves (state : State) (steps : List String)
   have cycleBound : decide (state.phaseCycle.length < 2) = false :=
     decide_eq_false (Nat.not_lt_of_ge properties.2.2)
   have made : makeState shifted state.phaseCycle = .ok ⟨shifted,state.phaseCycle⟩ := by
-    unfold makeState
+    simp -congrConsts only [makeState]
     rw [branchesNonempty,properties.2.1,cycleBound,distinctWords,phases]
     rfl
   refine ⟨⟨shifted,state.phaseCycle⟩, ?_, same, rfl, made⟩
@@ -352,14 +389,17 @@ theorem phaseActionPreserves (state : State) (steps : List String)
 
 theorem makeStateSource (branches : List (Word × String)) (cycle : List String) (state : State)
     (accepted : makeState branches cycle = .ok state) : state = ⟨branches,cycle⟩ := by
-  unfold makeState at accepted
-  split at accepted
-  · cases accepted
-  · split at accepted
-    · cases accepted
-    · split at accepted
-      · cases accepted
-      · cases accepted; rfl
+  simp -congrConsts only [makeState] at accepted
+  by_cases p0 : (branches.isEmpty || !distinct cycle || decide (cycle.length < 2)) = true
+  · rw [ite_eq_left p0] at accepted; cases accepted
+  rw [ite_eq_right p0] at accepted
+  by_cases p1 : (!distinct (branches.map Prod.fst)) = true
+  · rw [ite_eq_left p1] at accepted; cases accepted
+  rw [ite_eq_right p1] at accepted
+  by_cases h : (branches.any (fun row => !has cycle row.2)) = true
+  · rw [ite_eq_left h] at accepted; cases accepted
+  rw [ite_eq_right h] at accepted
+  cases accepted; rfl
 
 def completeSupport (alphabet positions cycle : List String) : Except String State :=
   if alphabet.isEmpty || positions.isEmpty || !distinct alphabet || !distinct positions then
@@ -378,10 +418,17 @@ theorem labelledSupport (words : List Word) (phase : String) :
 theorem completeSupportWords (alphabet positions cycle : List String) (state : State)
     (accepted : completeSupport alphabet positions cycle = .ok state) :
     support state = SFT.InformationScience.QuantitySupport.words alphabet positions.length := by
-  unfold completeSupport at accepted
-  split at accepted
-  · cases accepted
-  · cases cycle with
+  change (
+  if alphabet.isEmpty || positions.isEmpty || !distinct alphabet || !distinct positions then
+    Except.error "support requires unique generated alphabet and positions"
+  else match cycle with
+    | [] => Except.error "IndexError: tuple index out of range"
+    | first::_ => makeState
+        ((SFT.InformationScience.QuantitySupport.words alphabet positions.length).map (fun word => (word,first))) cycle) = Except.ok state at accepted
+  by_cases bad : (alphabet.isEmpty || positions.isEmpty || !distinct alphabet || !distinct positions) = true
+  · rw [ite_eq_left bad] at accepted; cases accepted
+  · rw [ite_eq_right bad] at accepted
+    cases cycle with
     | nil => cases accepted
     | cons first rest =>
       have exactState := makeStateSource _ _ _ accepted

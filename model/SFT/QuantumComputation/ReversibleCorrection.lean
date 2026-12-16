@@ -145,10 +145,12 @@ theorem decodeMasksComplete (encoded : List String) (opposite label : String) (m
 theorem encodeAdmission (label : String) (trace encoded : List String)
     (accepted : encode label trace = .ok encoded) :
     (label = "held" ∨ label = "returned") ∧ encoded = List.replicate (2*trace.length+1) label := by
-  unfold encode at accepted
-  split at accepted
-  · cases accepted
-  · rename_i guard
+  change (if !has ["held","returned"] label || trace.isEmpty || !distinct trace then
+    Except.error "code requires a held label and nonempty generated fault-depth trace"
+    else Except.ok (List.replicate (2*trace.length+1) label)) = Except.ok encoded at accepted
+  by_cases guard : (!has ["held","returned"] label || trace.isEmpty || !distinct trace) = true
+  · rw [ite_eq_left guard] at accepted; cases accepted
+  · rw [ite_eq_right guard] at accepted
     have allowed : has ["held","returned"] label = true := by
       cases h : has ["held","returned"] label with
       | true => rfl

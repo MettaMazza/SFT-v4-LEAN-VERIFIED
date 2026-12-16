@@ -1,8 +1,13 @@
 import SFT.MathematicsTranslation.ExtendedAssembly
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.FormalKernel
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Foundation SFT.Chemistry ValidationVectorV2Source HandoffSource
 def validate (s : LawSpec) : Except String Unit := do
- unless s.claimId.startsWith "SFT-COMP-" do throw "classical-computation claim identity is invalid"
+ unless SFT.Host.Text.isPrefix "SFT-COMP-".toUTF8.data.toList s.claimId.toUTF8.data.toList do throw "classical-computation claim identity is invalid"
  if s.dependencies.isEmpty || s.dimensions.length != 8 || s.witnesses.isEmpty then
   throw "classical-computation law lacks dependencies, eight dimensions or witnesses"
  let keys := s.dimensions.map Dimension.key
@@ -91,7 +96,7 @@ def controls (s : LawSpec) (hash : String) : Except String (List FoldControls.Co
       observed := "literal product contains one survivor and unique identities" },
     { kind := .boundary, passed := boundaryPass s,
       expected := "halt imported models, parameters or excluded quantum machinery",
-      observed := String.intercalate "; " s.boundaryExclusions }]
+      observed := SFT.Host.Text.intercalate "; " s.boundaryExclusions }]
 
 
 

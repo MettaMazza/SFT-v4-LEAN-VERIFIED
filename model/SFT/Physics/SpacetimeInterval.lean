@@ -4,15 +4,49 @@ open SFT.Foundation.ExactOperations MechanicalEvents MechanicalDuration Mechanic
 
 -- INTERVAL in spacetime_gravity_laws.py. Reference descriptions vary;
 -- the complete exact separation and causal records are retained.
+set_option genInjectivity false in
 structure Separation (Causal : Type) where
   temporal : Duration
   spatial : PositiveFraction
   orientation : Held
   causal : Causal
 
+theorem Separation.mk.inj {Causal : Type} {temporal : SFT.Physics.MechanicalDuration.Duration} {spatial : SFT.Foundation.ExactOperations.PositiveFraction} {orientation : SFT.Physics.MechanicalLocation.Held} {causal : Causal} {temporal_1 : SFT.Physics.MechanicalDuration.Duration} {spatial_1 : SFT.Foundation.ExactOperations.PositiveFraction} {orientation_1 : SFT.Physics.MechanicalLocation.Held} {causal_1 : Causal} (h : Separation.mk temporal spatial orientation causal = Separation.mk temporal_1 spatial_1 orientation_1 causal_1) :
+    temporal = temporal_1 ∧ spatial = spatial_1 ∧ orientation = orientation_1 ∧ causal = causal_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Separation.mk.inj_iff {Causal : Type} {temporal : SFT.Physics.MechanicalDuration.Duration} {spatial : SFT.Foundation.ExactOperations.PositiveFraction} {orientation : SFT.Physics.MechanicalLocation.Held} {causal : Causal} {temporal_1 : SFT.Physics.MechanicalDuration.Duration} {spatial_1 : SFT.Foundation.ExactOperations.PositiveFraction} {orientation_1 : SFT.Physics.MechanicalLocation.Held} {causal_1 : Causal} :
+    Separation.mk temporal spatial orientation causal = Separation.mk temporal_1 spatial_1 orientation_1 causal_1 ↔ temporal = temporal_1 ∧ spatial = spatial_1 ∧ orientation = orientation_1 ∧ causal = causal_1 := by
+  constructor
+  · exact Separation.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
+
+set_option genInjectivity false in
 structure Description (Causal : Type) where
   separation : Separation Causal
   referenceLabels : List String
+
+theorem Description.mk.inj {Causal : Type} {separation : Separation Causal} {referenceLabels : List String} {separation_1 : Separation Causal} {referenceLabels_1 : List String} (h : Description.mk separation referenceLabels = Description.mk separation_1 referenceLabels_1) :
+    separation = separation_1 ∧ referenceLabels = referenceLabels_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Description.mk.inj_iff {Causal : Type} {separation : Separation Causal} {referenceLabels : List String} {separation_1 : Separation Causal} {referenceLabels_1 : List String} :
+    Description.mk separation referenceLabels = Description.mk separation_1 referenceLabels_1 ↔ separation = separation_1 ∧ referenceLabels = referenceLabels_1 := by
+  constructor
+  · exact Description.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {Causal : Type}
 def canonical (d : Description Causal) : Separation Causal := d.separation

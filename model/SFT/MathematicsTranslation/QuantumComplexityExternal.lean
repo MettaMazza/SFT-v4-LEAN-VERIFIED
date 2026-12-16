@@ -4,24 +4,29 @@ import SFT.Chemistry.CapabilityTraceChunks
 import SFT.Chemistry.CanonicalPackageChunks
 import SFT.Physics.TargetCustody
 import SFT.Computation.MathematicalModelling
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.QuantumComplexityExternal
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Chemistry SFT.Host SFT.Host.Canonical SFT.Physics ValidationVectorV2Source
 abbrev PredictionSeal := LeptonCustody.PredictionSeal
 abbrev Snapshot := HostilePackage.Snapshot
 
 open SFT.Chemistry.HandoffSource
 abbrev Spec := LawSpec
-def number (s : Spec) := (s.claimId.splitOn "-").getLast?.getD ""
+def number (s : Spec) := String.ofList (((SFT.Host.Text.chars s.claimId).reverse.takeWhile (· != '-')).reverse)
 def registryPath := "census/quantum_qcplxx_001_026_target_registry_v1.json"
 def vectorPath := "experiments/external_sources/quantum_computation/qcplxx_001_026_observation_vector_v1.json"
 def registryHash := "sha256:319bd79923d05ef063544bb8e6b6811d1bfdb2d1ff4ca4f210737cac864863b6"
 def vectorHash := "sha256:842d659c77f7f83639002c3a916b2ccc73746918ca2ad87e25b0c5d69401a3fa"
 def asciiUnit (c : Char) : String :=
  let n := c.toNat
- if n < 127 then String.singleton c
+ if n < 127 then String.ofList [c]
  else if n < 65536 then "\\u" ++ hex4 n
  else "\\u" ++ hex4 (55296 + (n-65536)/1024) ++ "\\u" ++ hex4 (56320 + (n-65536)%1024)
-def asciiJSON (v : Value) := String.join ((render v).toList.map asciiUnit)
+def asciiJSON (v : Value) := SFT.Host.Text.join ((SFT.Host.Text.chars (render v)).map asciiUnit)
 def experimentId (s : Spec) := "SFT-EXP-QUANTUM-QCPLXX-" ++ number s ++ "-V1"
 def targetId (s : Spec) := "QUANTUM-QCPLXX-" ++ number s ++ "-EXACT-EXECUTION-V1"
 def expectedLabel (s : Spec) := "complete-qcplxx-" ++ number s ++ "-execution-retained"

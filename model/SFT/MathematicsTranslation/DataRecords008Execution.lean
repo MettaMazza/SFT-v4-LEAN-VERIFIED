@@ -3,7 +3,12 @@ import SFT.MathematicsTranslation.Binding2008
 import SFT.MathematicsTranslation.DataRecordsExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.DataRecords008Execution
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open DataRecords.Entry008
 
 def binding := binding2008

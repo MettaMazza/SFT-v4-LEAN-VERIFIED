@@ -194,19 +194,212 @@ theorem candidatesComplete (c : Candidate) : c ∈ candidates := by
     apply CommonRefinement.memFlatMap _ _ provenance _ hprovenance
     exact Count.TraceDerivation.memMap _ extension _ hextension
 
-set_option maxHeartbeats 100000000 in
+section
+set_option maxHeartbeats 100000000
+-- The sixteen fixed prefixes each retain the full 64 remaining cases.
+private theorem sourceDecisionMatchesCriteriaPart0 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .rejected .rejected second orientation retention target provenance extension) = criteriaDecision (Candidate.mk .rejected .rejected .rejected .rejected second orientation retention target provenance extension) := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart1 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .rejected .admitted second orientation retention target provenance extension) = criteriaDecision (Candidate.mk .rejected .rejected .rejected .admitted second orientation retention target provenance extension) := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart2 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .admitted .rejected second orientation retention target provenance extension) = criteriaDecision (Candidate.mk .rejected .rejected .admitted .rejected second orientation retention target provenance extension) := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart3 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .admitted .admitted second orientation retention target provenance extension) = criteriaDecision (Candidate.mk .rejected .rejected .admitted .admitted second orientation retention target provenance extension) := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart4 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .rejected .rejected second orientation retention target provenance extension) = criteriaDecision (Candidate.mk .rejected .admitted .rejected .rejected second orientation retention target provenance extension) := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart5 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .rejected .admitted second orientation retention target provenance extension) = criteriaDecision (Candidate.mk .rejected .admitted .rejected .admitted second orientation retention target provenance extension) := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart6 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .admitted .rejected second orientation retention target provenance extension) = criteriaDecision (Candidate.mk .rejected .admitted .admitted .rejected second orientation retention target provenance extension) := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart7 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .admitted .admitted second orientation retention target provenance extension) = criteriaDecision (Candidate.mk .rejected .admitted .admitted .admitted second orientation retention target provenance extension) := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart8 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .rejected .rejected second orientation retention target provenance extension) = criteriaDecision (Candidate.mk .admitted .rejected .rejected .rejected second orientation retention target provenance extension) := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart9 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .rejected .admitted second orientation retention target provenance extension) = criteriaDecision (Candidate.mk .admitted .rejected .rejected .admitted second orientation retention target provenance extension) := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart10 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .admitted .rejected second orientation retention target provenance extension) = criteriaDecision (Candidate.mk .admitted .rejected .admitted .rejected second orientation retention target provenance extension) := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart11 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .admitted .admitted second orientation retention target provenance extension) = criteriaDecision (Candidate.mk .admitted .rejected .admitted .admitted second orientation retention target provenance extension) := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart12 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .rejected .rejected second orientation retention target provenance extension) = criteriaDecision (Candidate.mk .admitted .admitted .rejected .rejected second orientation retention target provenance extension) := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart13 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .rejected .admitted second orientation retention target provenance extension) = criteriaDecision (Candidate.mk .admitted .admitted .rejected .admitted second orientation retention target provenance extension) := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart14 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .admitted .rejected second orientation retention target provenance extension) = criteriaDecision (Candidate.mk .admitted .admitted .admitted .rejected second orientation retention target provenance extension) := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart15 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .admitted .admitted second orientation retention target provenance extension) = criteriaDecision (Candidate.mk .admitted .admitted .admitted .admitted second orientation retention target provenance extension) := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
 theorem sourceDecisionMatchesCriteria (c : Candidate) : survives c = criteriaDecision c := by
   cases c with
   | mk leading turn bulk first second orientation retention target provenance extension =>
-    cases leading <;> cases turn <;> cases bulk <;> cases first <;> cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
-    all_goals rfl
+    cases leading <;> cases turn <;> cases bulk <;> cases first
+    · exact sourceDecisionMatchesCriteriaPart0 second orientation retention target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart1 second orientation retention target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart2 second orientation retention target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart3 second orientation retention target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart4 second orientation retention target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart5 second orientation retention target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart6 second orientation retention target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart7 second orientation retention target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart8 second orientation retention target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart9 second orientation retention target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart10 second orientation retention target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart11 second orientation retention target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart12 second orientation retention target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart13 second orientation retention target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart14 second orientation retention target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart15 second orientation retention target provenance extension
 
-set_option maxHeartbeats 100000000 in
+private theorem uniqueCriteriaSurvivorPart0 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .rejected .rejected second orientation retention target provenance extension) = true ↔ (Candidate.mk .rejected .rejected .rejected .rejected second orientation retention target provenance extension) = survivor := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart1 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .rejected .admitted second orientation retention target provenance extension) = true ↔ (Candidate.mk .rejected .rejected .rejected .admitted second orientation retention target provenance extension) = survivor := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart2 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .admitted .rejected second orientation retention target provenance extension) = true ↔ (Candidate.mk .rejected .rejected .admitted .rejected second orientation retention target provenance extension) = survivor := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart3 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .admitted .admitted second orientation retention target provenance extension) = true ↔ (Candidate.mk .rejected .rejected .admitted .admitted second orientation retention target provenance extension) = survivor := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart4 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .rejected .rejected second orientation retention target provenance extension) = true ↔ (Candidate.mk .rejected .admitted .rejected .rejected second orientation retention target provenance extension) = survivor := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart5 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .rejected .admitted second orientation retention target provenance extension) = true ↔ (Candidate.mk .rejected .admitted .rejected .admitted second orientation retention target provenance extension) = survivor := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart6 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .admitted .rejected second orientation retention target provenance extension) = true ↔ (Candidate.mk .rejected .admitted .admitted .rejected second orientation retention target provenance extension) = survivor := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart7 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .admitted .admitted second orientation retention target provenance extension) = true ↔ (Candidate.mk .rejected .admitted .admitted .admitted second orientation retention target provenance extension) = survivor := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart8 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .rejected .rejected second orientation retention target provenance extension) = true ↔ (Candidate.mk .admitted .rejected .rejected .rejected second orientation retention target provenance extension) = survivor := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart9 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .rejected .admitted second orientation retention target provenance extension) = true ↔ (Candidate.mk .admitted .rejected .rejected .admitted second orientation retention target provenance extension) = survivor := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart10 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .admitted .rejected second orientation retention target provenance extension) = true ↔ (Candidate.mk .admitted .rejected .admitted .rejected second orientation retention target provenance extension) = survivor := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart11 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .admitted .admitted second orientation retention target provenance extension) = true ↔ (Candidate.mk .admitted .rejected .admitted .admitted second orientation retention target provenance extension) = survivor := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart12 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .rejected .rejected second orientation retention target provenance extension) = true ↔ (Candidate.mk .admitted .admitted .rejected .rejected second orientation retention target provenance extension) = survivor := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart13 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .rejected .admitted second orientation retention target provenance extension) = true ↔ (Candidate.mk .admitted .admitted .rejected .admitted second orientation retention target provenance extension) = survivor := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart14 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .admitted .rejected second orientation retention target provenance extension) = true ↔ (Candidate.mk .admitted .admitted .admitted .rejected second orientation retention target provenance extension) = survivor := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart15 (second : Second) (orientation : Orientation) (retention : Retention) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .admitted .admitted second orientation retention target provenance extension) = true ↔ (Candidate.mk .admitted .admitted .admitted .admitted second orientation retention target provenance extension) = survivor := by
+  cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
 theorem uniqueCriteriaSurvivor (c : Candidate) : criteriaDecision c = true ↔ c = survivor := by
   cases c with
   | mk leading turn bulk first second orientation retention target provenance extension =>
-    cases leading <;> cases turn <;> cases bulk <;> cases first <;> cases second <;> cases orientation <;> cases retention <;> cases target <;> cases provenance <;> cases extension
-    all_goals constructor <;> intro h <;> first | rfl | cases h
+    cases leading <;> cases turn <;> cases bulk <;> cases first
+    · exact uniqueCriteriaSurvivorPart0 second orientation retention target provenance extension
+    · exact uniqueCriteriaSurvivorPart1 second orientation retention target provenance extension
+    · exact uniqueCriteriaSurvivorPart2 second orientation retention target provenance extension
+    · exact uniqueCriteriaSurvivorPart3 second orientation retention target provenance extension
+    · exact uniqueCriteriaSurvivorPart4 second orientation retention target provenance extension
+    · exact uniqueCriteriaSurvivorPart5 second orientation retention target provenance extension
+    · exact uniqueCriteriaSurvivorPart6 second orientation retention target provenance extension
+    · exact uniqueCriteriaSurvivorPart7 second orientation retention target provenance extension
+    · exact uniqueCriteriaSurvivorPart8 second orientation retention target provenance extension
+    · exact uniqueCriteriaSurvivorPart9 second orientation retention target provenance extension
+    · exact uniqueCriteriaSurvivorPart10 second orientation retention target provenance extension
+    · exact uniqueCriteriaSurvivorPart11 second orientation retention target provenance extension
+    · exact uniqueCriteriaSurvivorPart12 second orientation retention target provenance extension
+    · exact uniqueCriteriaSurvivorPart13 second orientation retention target provenance extension
+    · exact uniqueCriteriaSurvivorPart14 second orientation retention target provenance extension
+    · exact uniqueCriteriaSurvivorPart15 second orientation retention target provenance extension
+
+end
 
 theorem uniqueSurvivor (c : Candidate) : survives c = true ↔ c = survivor := by
   rw [sourceDecisionMatchesCriteria]

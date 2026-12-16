@@ -4,11 +4,27 @@ import SFT.InformationScience.EncodingMaps
 namespace SFT.Computation.Simulation
 open StateTransition SFT.InformationScience.EncodingMaps
 
+set_option genInjectivity false in
 structure Model where
   system : System
   admitted : create system.states system.actions system.transitions = .ok system
   observationMap : List (String × String)
   observationUnique : SFT.Mathematics.DiscreteObjects.distinct (observationMap.map Prod.fst) = true
+
+theorem Model.mk.inj {system : SFT.Computation.StateTransition.System} {admitted : SFT.Computation.StateTransition.create (SFT.Computation.StateTransition.System.states system) (SFT.Computation.StateTransition.System.actions system) (SFT.Computation.StateTransition.System.transitions system) = Except.ok system} {observationMap : List (String × String)} {observationUnique : SFT.Mathematics.DiscreteObjects.distinct (List.map Prod.fst observationMap) = Bool.true} {system_1 : SFT.Computation.StateTransition.System} {admitted_1 : SFT.Computation.StateTransition.create (SFT.Computation.StateTransition.System.states system_1) (SFT.Computation.StateTransition.System.actions system_1) (SFT.Computation.StateTransition.System.transitions system_1) = Except.ok system_1} {observationMap_1 : List (String × String)} {observationUnique_1 : SFT.Mathematics.DiscreteObjects.distinct (List.map Prod.fst observationMap_1) = Bool.true} (h : Model.mk system admitted observationMap observationUnique = Model.mk system_1 admitted_1 observationMap_1 observationUnique_1) :
+    system = system_1 ∧ observationMap = observationMap_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Model.mk.inj_iff {system : SFT.Computation.StateTransition.System} {admitted : SFT.Computation.StateTransition.create (SFT.Computation.StateTransition.System.states system) (SFT.Computation.StateTransition.System.actions system) (SFT.Computation.StateTransition.System.transitions system) = Except.ok system} {observationMap : List (String × String)} {observationUnique : SFT.Mathematics.DiscreteObjects.distinct (List.map Prod.fst observationMap) = Bool.true} {system_1 : SFT.Computation.StateTransition.System} {admitted_1 : SFT.Computation.StateTransition.create (SFT.Computation.StateTransition.System.states system_1) (SFT.Computation.StateTransition.System.actions system_1) (SFT.Computation.StateTransition.System.transitions system_1) = Except.ok system_1} {observationMap_1 : List (String × String)} {observationUnique_1 : SFT.Mathematics.DiscreteObjects.distinct (List.map Prod.fst observationMap_1) = Bool.true} :
+    Model.mk system admitted observationMap observationUnique = Model.mk system_1 admitted_1 observationMap_1 observationUnique_1 ↔ system = system_1 ∧ observationMap = observationMap_1 := by
+  constructor
+  · exact Model.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 set_option genInjectivity false in
 structure Report where
@@ -36,6 +52,14 @@ def observe (mapping : List (String × String)) : List String → Option (List S
       | none => none
       | some tail => some (observation::tail)
 
+theorem observeCons (mapping : List (String × String)) (state : String) (rest : List String) :
+    observe mapping (state::rest) =
+    (match lookupFirst mapping state with
+    | none => none
+    | some observation => match observe mapping rest with
+      | none => none
+      | some tail => some (observation::tail)) := rfl
+
 def simulate (model : Model) (initial : String) (schedule : List String) : Option Report :=
   match run model.system initial schedule with
   | .error _ => none
@@ -48,7 +72,7 @@ theorem observationLength (mapping : List (String × String)) (states observatio
   induction states generalizing observations with
   | nil => cases accepted; rfl
   | cons state rest ih =>
-    unfold observe at accepted
+    rw [observeCons] at accepted
     cases h : lookupFirst mapping state with
     | none => rw [h] at accepted; cases accepted
     | some value =>
@@ -93,7 +117,7 @@ theorem completeObservationCount (model : Model) (initial : String) (schedule : 
 
 theorem missingObservationRejected (mapping : List (String × String)) (state : String) (rest : List String)
     (missing : lookupFirst mapping state = none) : observe mapping (state::rest) = none := by
-  unfold observe
+  rw [observeCons]
   rw [missing]
 
 inductive ObservationRows (mapping : List (String × String)) : List String → List String → Prop where
@@ -108,7 +132,7 @@ theorem observationReplay (mapping : List (String × String)) (states observatio
   induction rows with
   | base => rfl
   | next state observation states observations held tail ih =>
-    unfold observe
+    rw [observeCons]
     rw [held,ih]
 
 theorem observationReconstruction (mapping : List (String × String)) (states observations : List String)
@@ -116,7 +140,7 @@ theorem observationReconstruction (mapping : List (String × String)) (states ob
   induction states generalizing observations with
   | nil => cases accepted; exact .base
   | cons state rest ih =>
-    unfold observe at accepted
+    rw [observeCons] at accepted
     cases h : lookupFirst mapping state with
     | none => rw [h] at accepted; cases accepted
     | some value =>

@@ -5,6 +5,7 @@ open SFT.Foundation.Count.TraceDerivation
 
 -- Response is the declared observation organisation, shared by every row
 -- and the sample. It is not a fitted transfer function.
+set_option genInjectivity false in
 structure ReferenceRow (Alternative Response : Type) where
  input : TraceabilityChain.Record Alternative
  anchor : TraceabilityChain.Anchor Alternative
@@ -14,12 +15,51 @@ structure ReferenceRow (Alternative Response : Type) where
  responseUncertainty : UncertaintyRecord.Record Alternative
  responseSource : SFT.Host.Canonical.Value
 
+theorem ReferenceRow.mk.inj {Alternative Response : Type} {input : SFT.Chemistry.TraceabilityChain.Record Alternative} {anchor : SFT.Chemistry.TraceabilityChain.Anchor Alternative} {registry : List (SFT.Chemistry.TraceabilityChain.Certificate Alternative)} {trace : SFT.Chemistry.TraceabilityChain.Chain anchor registry input} {response : Response} {responseUncertainty : SFT.Chemistry.UncertaintyRecord.Record Alternative} {responseSource : SFT.Host.Canonical.Value} {input_1 : SFT.Chemistry.TraceabilityChain.Record Alternative} {anchor_1 : SFT.Chemistry.TraceabilityChain.Anchor Alternative} {registry_1 : List (SFT.Chemistry.TraceabilityChain.Certificate Alternative)} {trace_1 : SFT.Chemistry.TraceabilityChain.Chain anchor_1 registry_1 input_1} {response_1 : Response} {responseUncertainty_1 : SFT.Chemistry.UncertaintyRecord.Record Alternative} {responseSource_1 : SFT.Host.Canonical.Value} (h : ReferenceRow.mk input anchor registry trace response responseUncertainty responseSource = ReferenceRow.mk input_1 anchor_1 registry_1 trace_1 response_1 responseUncertainty_1 responseSource_1) :
+    input = input_1 ∧ anchor = anchor_1 ∧ registry = registry_1 ∧ trace ≍ trace_1 ∧ response = response_1 ∧ responseUncertainty = responseUncertainty_1 ∧ responseSource = responseSource_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, HEq.rfl, rfl, rfl, rfl⟩
+
+theorem ReferenceRow.mk.inj_iff {Alternative Response : Type} {input : SFT.Chemistry.TraceabilityChain.Record Alternative} {anchor : SFT.Chemistry.TraceabilityChain.Anchor Alternative} {registry : List (SFT.Chemistry.TraceabilityChain.Certificate Alternative)} {trace : SFT.Chemistry.TraceabilityChain.Chain anchor registry input} {response : Response} {responseUncertainty : SFT.Chemistry.UncertaintyRecord.Record Alternative} {responseSource : SFT.Host.Canonical.Value} {input_1 : SFT.Chemistry.TraceabilityChain.Record Alternative} {anchor_1 : SFT.Chemistry.TraceabilityChain.Anchor Alternative} {registry_1 : List (SFT.Chemistry.TraceabilityChain.Certificate Alternative)} {trace_1 : SFT.Chemistry.TraceabilityChain.Chain anchor_1 registry_1 input_1} {response_1 : Response} {responseUncertainty_1 : SFT.Chemistry.UncertaintyRecord.Record Alternative} {responseSource_1 : SFT.Host.Canonical.Value} :
+    ReferenceRow.mk input anchor registry trace response responseUncertainty responseSource = ReferenceRow.mk input_1 anchor_1 registry_1 trace_1 response_1 responseUncertainty_1 responseSource_1 ↔ input = input_1 ∧ anchor = anchor_1 ∧ registry = registry_1 ∧ trace ≍ trace_1 ∧ response = response_1 ∧ responseUncertainty = responseUncertainty_1 ∧ responseSource = responseSource_1 := by
+  constructor
+  · exact ReferenceRow.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    rfl
+
+
+set_option genInjectivity false in
 structure SampleResponse (Alternative Response : Type) where
  portion : AnalyticalSample.Portion
  response : Response
  uncertainty : UncertaintyRecord.Record Alternative
  source : SFT.Host.Canonical.Value
 
+theorem SampleResponse.mk.inj {Alternative Response : Type} {portion : SFT.Chemistry.AnalyticalSample.Portion} {response : Response} {uncertainty : SFT.Chemistry.UncertaintyRecord.Record Alternative} {source : SFT.Host.Canonical.Value} {portion_1 : SFT.Chemistry.AnalyticalSample.Portion} {response_1 : Response} {uncertainty_1 : SFT.Chemistry.UncertaintyRecord.Record Alternative} {source_1 : SFT.Host.Canonical.Value} (h : SampleResponse.mk portion response uncertainty source = SampleResponse.mk portion_1 response_1 uncertainty_1 source_1) :
+    portion = portion_1 ∧ response = response_1 ∧ uncertainty = uncertainty_1 ∧ source = source_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem SampleResponse.mk.inj_iff {Alternative Response : Type} {portion : SFT.Chemistry.AnalyticalSample.Portion} {response : Response} {uncertainty : SFT.Chemistry.UncertaintyRecord.Record Alternative} {source : SFT.Host.Canonical.Value} {portion_1 : SFT.Chemistry.AnalyticalSample.Portion} {response_1 : Response} {uncertainty_1 : SFT.Chemistry.UncertaintyRecord.Record Alternative} {source_1 : SFT.Host.Canonical.Value} :
+    SampleResponse.mk portion response uncertainty source = SampleResponse.mk portion_1 response_1 uncertainty_1 source_1 ↔ portion = portion_1 ∧ response = response_1 ∧ uncertainty = uncertainty_1 ∧ source = source_1 := by
+  constructor
+  · exact SampleResponse.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
+
+set_option genInjectivity false in
 structure Map (Alternative Response : Type) where
  references : List (ReferenceRow Alternative Response)
  sample : SampleResponse Alternative Response
@@ -27,12 +67,49 @@ structure Map (Alternative Response : Type) where
  method : SFT.Host.Canonical.Value
  domain : SFT.Host.Canonical.Value
 
+theorem Map.mk.inj {Alternative Response : Type} {references : List (ReferenceRow Alternative Response)} {sample : SampleResponse Alternative Response} {organization : SFT.Physics.CapabilityValues.HeldLabel} {method domain : SFT.Host.Canonical.Value} {references_1 : List (ReferenceRow Alternative Response)} {sample_1 : SampleResponse Alternative Response} {organization_1 : SFT.Physics.CapabilityValues.HeldLabel} {method_1 domain_1 : SFT.Host.Canonical.Value} (h : Map.mk references sample organization method domain = Map.mk references_1 sample_1 organization_1 method_1 domain_1) :
+    references = references_1 ∧ sample = sample_1 ∧ organization = organization_1 ∧ method = method_1 ∧ domain = domain_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Map.mk.inj_iff {Alternative Response : Type} {references : List (ReferenceRow Alternative Response)} {sample : SampleResponse Alternative Response} {organization : SFT.Physics.CapabilityValues.HeldLabel} {method domain : SFT.Host.Canonical.Value} {references_1 : List (ReferenceRow Alternative Response)} {sample_1 : SampleResponse Alternative Response} {organization_1 : SFT.Physics.CapabilityValues.HeldLabel} {method_1 domain_1 : SFT.Host.Canonical.Value} :
+    Map.mk references sample organization method domain = Map.mk references_1 sample_1 organization_1 method_1 domain_1 ↔ references = references_1 ∧ sample = sample_1 ∧ organization = organization_1 ∧ method = method_1 ∧ domain = domain_1 := by
+  constructor
+  · exact Map.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
+
+set_option genInjectivity false in
 structure Comparison (Alternative Response : Type) where
  reference : ReferenceRow Alternative Response
  sample : SampleResponse Alternative Response
  organization : SFT.Physics.CapabilityValues.HeldLabel
  method : SFT.Host.Canonical.Value
  domain : SFT.Host.Canonical.Value
+
+theorem Comparison.mk.inj {Alternative Response : Type} {reference : ReferenceRow Alternative Response} {sample : SampleResponse Alternative Response} {organization : SFT.Physics.CapabilityValues.HeldLabel} {method domain : SFT.Host.Canonical.Value} {reference_1 : ReferenceRow Alternative Response} {sample_1 : SampleResponse Alternative Response} {organization_1 : SFT.Physics.CapabilityValues.HeldLabel} {method_1 domain_1 : SFT.Host.Canonical.Value} (h : Comparison.mk reference sample organization method domain = Comparison.mk reference_1 sample_1 organization_1 method_1 domain_1) :
+    reference = reference_1 ∧ sample = sample_1 ∧ organization = organization_1 ∧ method = method_1 ∧ domain = domain_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Comparison.mk.inj_iff {Alternative Response : Type} {reference : ReferenceRow Alternative Response} {sample : SampleResponse Alternative Response} {organization : SFT.Physics.CapabilityValues.HeldLabel} {method domain : SFT.Host.Canonical.Value} {reference_1 : ReferenceRow Alternative Response} {sample_1 : SampleResponse Alternative Response} {organization_1 : SFT.Physics.CapabilityValues.HeldLabel} {method_1 domain_1 : SFT.Host.Canonical.Value} :
+    Comparison.mk reference sample organization method domain = Comparison.mk reference_1 sample_1 organization_1 method_1 domain_1 ↔ reference = reference_1 ∧ sample = sample_1 ∧ organization = organization_1 ∧ method = method_1 ∧ domain = domain_1 := by
+  constructor
+  · exact Comparison.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 def compare {A R : Type} (map : Map A R) (row : ReferenceRow A R) : Comparison A R :=
  ⟨row,map.sample,map.organization,map.method,map.domain⟩

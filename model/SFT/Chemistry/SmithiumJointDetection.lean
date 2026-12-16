@@ -75,10 +75,27 @@ theorem nuclearAloneIncomplete : ¬ Complete [.nuclear] := by
 
 -- Source custody is carried with every record, and the original exact incidence
 -- relation is held rather than replaced by a score or fitted selection.
+set_option genInjectivity false in
 structure HeldEvidence (Candidate Source : Type) where
  kind : EvidenceClass
  source : Source
  supports : Candidate → Prop
+
+theorem HeldEvidence.mk.inj {Candidate Source : Type} {kind : EvidenceClass} {source : Source} {supports : Candidate → Prop} {kind_1 : EvidenceClass} {source_1 : Source} {supports_1 : Candidate → Prop} (h : HeldEvidence.mk kind source supports = HeldEvidence.mk kind_1 source_1 supports_1) :
+    kind = kind_1 ∧ source = source_1 ∧ supports = supports_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem HeldEvidence.mk.inj_iff {Candidate Source : Type} {kind : EvidenceClass} {source : Source} {supports : Candidate → Prop} {kind_1 : EvidenceClass} {source_1 : Source} {supports_1 : Candidate → Prop} :
+    HeldEvidence.mk kind source supports = HeldEvidence.mk kind_1 source_1 supports_1 ↔ kind = kind_1 ∧ source = source_1 ∧ supports = supports_1 := by
+  constructor
+  · exact HeldEvidence.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def CommonSupport {Candidate Source : Type} : List (HeldEvidence Candidate Source) → Candidate → Prop
  | [],_ => True

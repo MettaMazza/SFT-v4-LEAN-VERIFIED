@@ -77,11 +77,26 @@ def matching (f : Fault) (r : Transition) : Bool :=
 
 def recoveryRows (m : Model) (f : Fault) : List Transition := m.recovery.filter (matching f)
 
+set_option genInjectivity false in
 inductive Result where
   | outside
   | uncorrectable
   | recoverable (rows : List Transition)
   deriving DecidableEq
+
+theorem Result.recoverable.inj {rows rows_1 : List Transition} (h : Result.recoverable rows = Result.recoverable rows_1) :
+    rows = rows_1 := by
+  cases h
+  exact rfl
+
+theorem Result.recoverable.inj_iff {rows rows_1 : List Transition} :
+    Result.recoverable rows = Result.recoverable rows_1 ↔ rows = rows_1 := by
+  constructor
+  · exact Result.recoverable.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def classify (m : Model) (f : Fault) : Result :=
   if has m.generated f then

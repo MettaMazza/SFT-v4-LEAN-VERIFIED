@@ -3,12 +3,31 @@ import SFT.Materials.MaterialCarrier
 namespace SFT.Materials.ExcitationStorage
 open SFT.Physics SFT.Mathematics.FoldScalar SFT.Foundation.ExactOperations
 
+set_option genInjectivity false in
 structure Record (C Part Support State ClockState Clock : Type) where
  material : MaterialCarrier.Record C
  transition : ThermoTemperature.Transition Part Support State ClockState Clock
  phaseIdentity : String
  conditions : SFT.Host.Canonical.Value
  temperatureWindow : SFT.Host.Canonical.Value
+
+theorem Record.mk.inj {C Part Support State ClockState Clock : Type} {material : SFT.Materials.MaterialCarrier.Record C} {transition : SFT.Physics.ThermoTemperature.Transition Part Support State ClockState Clock} {phaseIdentity : String} {conditions temperatureWindow : SFT.Host.Canonical.Value} {material_1 : SFT.Materials.MaterialCarrier.Record C} {transition_1 : SFT.Physics.ThermoTemperature.Transition Part Support State ClockState Clock} {phaseIdentity_1 : String} {conditions_1 temperatureWindow_1 : SFT.Host.Canonical.Value} (h : Record.mk material transition phaseIdentity conditions temperatureWindow = Record.mk material_1 transition_1 phaseIdentity_1 conditions_1 temperatureWindow_1) :
+    material = material_1 ∧ transition = transition_1 ∧ phaseIdentity = phaseIdentity_1 ∧ conditions = conditions_1 ∧ temperatureWindow = temperatureWindow_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {C Part Support State ClockState Clock : Type} {material : SFT.Materials.MaterialCarrier.Record C} {transition : SFT.Physics.ThermoTemperature.Transition Part Support State ClockState Clock} {phaseIdentity : String} {conditions temperatureWindow : SFT.Host.Canonical.Value} {material_1 : SFT.Materials.MaterialCarrier.Record C} {transition_1 : SFT.Physics.ThermoTemperature.Transition Part Support State ClockState Clock} {phaseIdentity_1 : String} {conditions_1 temperatureWindow_1 : SFT.Host.Canonical.Value} :
+    Record.mk material transition phaseIdentity conditions temperatureWindow = Record.mk material_1 transition_1 phaseIdentity_1 conditions_1 temperatureWindow_1 ↔ material = material_1 ∧ transition = transition_1 ∧ phaseIdentity = phaseIdentity_1 ∧ conditions = conditions_1 ∧ temperatureWindow = temperatureWindow_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 variable {C Part Support State ClockState Clock : Type}
 

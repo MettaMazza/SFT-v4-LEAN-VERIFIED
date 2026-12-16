@@ -68,6 +68,7 @@ def extensionName : Extension → String
   | .rejected => "free-geometry-or-correction"
   | .admitted => "no-extra-rule"
 
+set_option genInjectivity false in
 structure Candidate where
   geometry : Geometry
   outcomes : Outcomes
@@ -78,6 +79,28 @@ structure Candidate where
   path : Path
   cause : Cause
   extension : Extension
+
+theorem Candidate.mk.inj {geometry : Geometry} {outcomes : Outcomes} {exclusivity : Exclusivity} {measure : Measure} {«section» : Section} {density : Density} {path : Path} {cause : Cause} {extension : Extension} {geometry_1 : Geometry} {outcomes_1 : Outcomes} {exclusivity_1 : Exclusivity} {measure_1 : Measure} {section_1 : Section} {density_1 : Density} {path_1 : Path} {cause_1 : Cause} {extension_1 : Extension} (h : Candidate.mk geometry outcomes exclusivity measure «section» density path cause extension = Candidate.mk geometry_1 outcomes_1 exclusivity_1 measure_1 section_1 density_1 path_1 cause_1 extension_1) :
+    geometry = geometry_1 ∧ outcomes = outcomes_1 ∧ exclusivity = exclusivity_1 ∧ measure = measure_1 ∧ «section» = section_1 ∧ density = density_1 ∧ path = path_1 ∧ cause = cause_1 ∧ extension = extension_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Candidate.mk.inj_iff {geometry : Geometry} {outcomes : Outcomes} {exclusivity : Exclusivity} {measure : Measure} {«section» : Section} {density : Density} {path : Path} {cause : Cause} {extension : Extension} {geometry_1 : Geometry} {outcomes_1 : Outcomes} {exclusivity_1 : Exclusivity} {measure_1 : Measure} {section_1 : Section} {density_1 : Density} {path_1 : Path} {cause_1 : Cause} {extension_1 : Extension} :
+    Candidate.mk geometry outcomes exclusivity measure «section» density path cause extension = Candidate.mk geometry_1 outcomes_1 exclusivity_1 measure_1 section_1 density_1 path_1 cause_1 extension_1 ↔ geometry = geometry_1 ∧ outcomes = outcomes_1 ∧ exclusivity = exclusivity_1 ∧ measure = measure_1 ∧ «section» = section_1 ∧ density = density_1 ∧ path = path_1 ∧ cause = cause_1 ∧ extension = extension_1 := by
+  constructor
+  · exact Candidate.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    cases h7
+    cases h8
+    rfl
+
 
 def sourceFields (c : Candidate) : List String := [geometryName c.geometry, outcomesName c.outcomes, exclusivityName c.exclusivity, measureName c.measure, sectionName c.«section», densityName c.density, pathName c.path, causeName c.cause, extensionName c.extension]
 

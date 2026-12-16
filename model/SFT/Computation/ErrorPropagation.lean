@@ -147,6 +147,7 @@ theorem pathComposition (first middle last : List Number) (left right : List Edg
   | identity => exact b
   | step edge rest middle tail ih => exact .step _ _ _ (ih b)
 
+set_option genInjectivity false in
 structure Propagation where
   first : List Number
   last : List Number
@@ -156,6 +157,24 @@ structure Propagation where
   localTrace : Trace edges localLedgers
   terminal : List Row
   terminalAccepted : terminalLedger first last = .ok terminal
+
+theorem Propagation.mk.inj {first last : List SFT.Computation.NumericalError.Number} {edges : List Edge} {localLedgers : List LocalLedger} {interfaces : Path first edges last} {localTrace : Trace edges localLedgers} {terminal : List SFT.Computation.NumericalError.Row} {terminalAccepted : terminalLedger first last = Except.ok terminal} {first_1 last_1 : List SFT.Computation.NumericalError.Number} {edges_1 : List Edge} {localLedgers_1 : List LocalLedger} {interfaces_1 : Path first_1 edges_1 last_1} {localTrace_1 : Trace edges_1 localLedgers_1} {terminal_1 : List SFT.Computation.NumericalError.Row} {terminalAccepted_1 : terminalLedger first_1 last_1 = Except.ok terminal_1} (h : Propagation.mk first last edges localLedgers interfaces localTrace terminal terminalAccepted = Propagation.mk first_1 last_1 edges_1 localLedgers_1 interfaces_1 localTrace_1 terminal_1 terminalAccepted_1) :
+    first = first_1 ∧ last = last_1 ∧ edges = edges_1 ∧ localLedgers = localLedgers_1 ∧ terminal = terminal_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Propagation.mk.inj_iff {first last : List SFT.Computation.NumericalError.Number} {edges : List Edge} {localLedgers : List LocalLedger} {interfaces : Path first edges last} {localTrace : Trace edges localLedgers} {terminal : List SFT.Computation.NumericalError.Row} {terminalAccepted : terminalLedger first last = Except.ok terminal} {first_1 last_1 : List SFT.Computation.NumericalError.Number} {edges_1 : List Edge} {localLedgers_1 : List LocalLedger} {interfaces_1 : Path first_1 edges_1 last_1} {localTrace_1 : Trace edges_1 localLedgers_1} {terminal_1 : List SFT.Computation.NumericalError.Row} {terminalAccepted_1 : terminalLedger first_1 last_1 = Except.ok terminal_1} :
+    Propagation.mk first last edges localLedgers interfaces localTrace terminal terminalAccepted = Propagation.mk first_1 last_1 edges_1 localLedgers_1 interfaces_1 localTrace_1 terminal_1 terminalAccepted_1 ↔ first = first_1 ∧ last = last_1 ∧ edges = edges_1 ∧ localLedgers = localLedgers_1 ∧ terminal = terminal_1 := by
+  constructor
+  · exact Propagation.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 theorem propagationSource (result : Propagation) :
     result.localLedgers.map LocalLedger.edge = result.edges ∧

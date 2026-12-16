@@ -3,14 +3,47 @@ namespace SFT.Physics.FieldGaugeEquivalence
 
 -- The original equivalence acts only on unobserved description labels.
 -- Observation and transfer records are complete, ordered source records.
+set_option genInjectivity false in
 structure Observable (Source Observation Transfer : Type) where
   source : Source
   observations : List Observation
   transfers : List Transfer
 
+theorem Observable.mk.inj {Source Observation Transfer : Type} {source : Source} {observations : List Observation} {transfers : List Transfer} {source_1 : Source} {observations_1 : List Observation} {transfers_1 : List Transfer} (h : Observable.mk source observations transfers = Observable.mk source_1 observations_1 transfers_1) :
+    source = source_1 ∧ observations = observations_1 ∧ transfers = transfers_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Observable.mk.inj_iff {Source Observation Transfer : Type} {source : Source} {observations : List Observation} {transfers : List Transfer} {source_1 : Source} {observations_1 : List Observation} {transfers_1 : List Transfer} :
+    Observable.mk source observations transfers = Observable.mk source_1 observations_1 transfers_1 ↔ source = source_1 ∧ observations = observations_1 ∧ transfers = transfers_1 := by
+  constructor
+  · exact Observable.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
+
+set_option genInjectivity false in
 structure Description (Source Observation Transfer Label : Type) where
   observable : Observable Source Observation Transfer
   unobservedLabels : List Label
+
+theorem Description.mk.inj {Source Observation Transfer Label : Type} {observable : Observable Source Observation Transfer} {unobservedLabels : List Label} {observable_1 : Observable Source Observation Transfer} {unobservedLabels_1 : List Label} (h : Description.mk observable unobservedLabels = Description.mk observable_1 unobservedLabels_1) :
+    observable = observable_1 ∧ unobservedLabels = unobservedLabels_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Description.mk.inj_iff {Source Observation Transfer Label : Type} {observable : Observable Source Observation Transfer} {unobservedLabels : List Label} {observable_1 : Observable Source Observation Transfer} {unobservedLabels_1 : List Label} :
+    Description.mk observable unobservedLabels = Description.mk observable_1 unobservedLabels_1 ↔ observable = observable_1 ∧ unobservedLabels = unobservedLabels_1 := by
+  constructor
+  · exact Description.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {Source Observation Transfer Label : Type}
 

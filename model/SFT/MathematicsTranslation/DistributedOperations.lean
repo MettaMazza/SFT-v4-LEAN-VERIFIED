@@ -1,5 +1,11 @@
+import SFT.MathematicsTranslation.FiniteSort
 import SFT.MathematicsTranslation.AlgorithmOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.DistributedOperations
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open FormalComputation ComputabilityOperations AlgorithmOperations
 def closure (r : Edges) :=
   let step := fun (s : Edges) => (s++(s.flatMap fun (a,b) => s.filterMap fun (c,d) =>
@@ -35,16 +41,16 @@ def clocks (events : Edges) (_messages : List Packet) : Option (List ((String ×
   let mut times : List ((String × String) × Nat) := []
   for (p,e) in events do
     let mut t := (current.lookup p).getD 0+1
-    if e.startsWith "receive:" then t:=(max t (← sends.lookup (e.drop 8).toString))+1
+    if SFT.Host.Text.isPrefix "receive:".toUTF8.data.toList e.toUTF8.data.toList then t:=(max t (← sends.lookup (String.ofList ((SFT.Host.Text.chars e).drop 8))))+1
     current:=assign current p t
     times:=assign times (p,e) t
-    if e.startsWith "send:" then sends:=assign sends (e.drop 5).toString t
+    if SFT.Host.Text.isPrefix "send:".toUTF8.data.toList e.toUTF8.data.toList then sends:=assign sends (String.ofList ((SFT.Host.Text.chars e).drop 5)) t
   return times
 def deliver (mode : String) (s r : Word) (p : String) := do
   let who ← s.head?
   let targets ← if mode=="point" then do pure [← r.head?] else some (if mode=="multicast" then r.dropLast else r)
   return targets.map fun k => (who,k,p)
-def consensus (vs : Word) := do return (List.replicate vs.length (← vs.mergeSort.head?),vs)
+def consensus (vs : Word) := do return (List.replicate vs.length (← (FiniteSort.sort vs SFT.Host.Text.le).head?),vs)
 def overlaps (qs : Language) (n : Nat) := qs.all fun l => qs.all fun r => (l.filter r.contains).eraseDups.length≥n
 def replicateAll (initial cmds ps : Word) := cmds.foldl (fun (states,trace) c =>
   let next := ps.foldl (fun s p => assign s p ((s.lookup p).getD []++[c])) states

@@ -2,10 +2,27 @@ import SFT.Physics.NuclearBinding
 namespace SFT.Physics.NuclearLevels
 open SFT.Foundation.ExactOperations SFT.Mathematics.FoldScalar
 
+set_option genInjectivity false in
 structure Level (Trace : Type) where
   joint : MatterHadrons.Joint
   completeTrace : Trace
   name : String
+
+theorem Level.mk.inj {Trace : Type} {joint : SFT.Physics.MatterHadrons.Joint} {completeTrace : Trace} {name : String} {joint_1 : SFT.Physics.MatterHadrons.Joint} {completeTrace_1 : Trace} {name_1 : String} (h : Level.mk joint completeTrace name = Level.mk joint_1 completeTrace_1 name_1) :
+    joint = joint_1 ∧ completeTrace = completeTrace_1 ∧ name = name_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Level.mk.inj_iff {Trace : Type} {joint : SFT.Physics.MatterHadrons.Joint} {completeTrace : Trace} {name : String} {joint_1 : SFT.Physics.MatterHadrons.Joint} {completeTrace_1 : Trace} {name_1 : String} :
+    Level.mk joint completeTrace name = Level.mk joint_1 completeTrace_1 name_1 ↔ joint = joint_1 ∧ completeTrace = completeTrace_1 ∧ name = name_1 := by
+  constructor
+  · exact Level.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def equivalent {Trace : Type} (a b : Level Trace) : Prop := a.completeTrace = b.completeTrace
 

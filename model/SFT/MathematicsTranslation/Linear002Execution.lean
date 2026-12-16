@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1746
 import SFT.MathematicsTranslation.LinearExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Linear002Execution
 open Linear.Entry002
 
@@ -64,20 +65,34 @@ theorem compositeCoordinates (x y : Nat) :
     mv a (mv b [x,y]) = [2*(x+y),3*x] ∧
     mv (mm a b) [x,y] = [2*(x+y),3*x] := by
   rw [suppliedProduct]
-  simp [mv,a,b,Nat.mul_add]
+  change [2*(1*x+(1*y+0))+(0*(1*x+(0*y+0))+0),0*(1*x+(1*y+0))+(3*(1*x+(0*y+0))+0)] = _ ∧
+    [2*x+(2*y+0),3*x+(0*y+0)] = _
+  rw [Nat.one_mul,Nat.one_mul,Nat.zero_mul,Nat.zero_mul,Nat.zero_mul,Nat.zero_add,Nat.zero_add,Nat.add_zero y,Nat.mul_add 2 x y]
+  exact ⟨rfl,rfl⟩
+
 
 theorem compositeJunction (x y u v : Nat) :
     mv a (mv b [x+u,y+v]) =
       List.zipWith Nat.add (mv a (mv b [x,y])) (mv a (mv b [u,v])) := by
   rw [(compositeCoordinates _ _).1, (compositeCoordinates x y).1,
       (compositeCoordinates u v).1]
-  simp <;> omega
+  change _ = [2*(x+y)+2*(u+v),3*x+3*u]
+  rw [Nat.add_assoc x u,Nat.add_left_comm u y,← Nat.add_assoc x y,Nat.mul_add,Nat.mul_add 3]
 
+
+private theorem localMulAssoc (a b c : Nat) : a*b*c = a*(b*c) := by
+  induction c with
+  | zero => rfl
+  | succ c ih => rw [Nat.mul_succ, Nat.mul_succ, Nat.mul_add, ih]
 theorem compositeScaling (k x y : Nat) :
     mv a (mv b [k*x,k*y]) = (mv a (mv b [x,y])).map (k * ·) := by
   rw [(compositeCoordinates _ _).1, (compositeCoordinates x y).1]
   rw [← Nat.mul_add]
-  simp [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm]
+  have comm (p r : Nat) : p*(k*r) = k*(p*r) := by
+    rw [← localMulAssoc,Nat.mul_comm p k,localMulAssoc]
+  rw [comm 2,comm 3]
+  rfl
+
 end SFT.MathematicsTranslation.Linear
 
 namespace SFT.MathematicsTranslation.Linear

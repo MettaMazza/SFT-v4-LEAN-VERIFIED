@@ -1,6 +1,13 @@
+import SFT.Host.RationalArithmetic
 import SFT.Materials.OptLedgerSource
 import Std
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.OptIndependent
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def relation : String → Except String String
@@ -22,7 +29,7 @@ def reconstruct (cid : String) : Bool :=
   2+3 == 5,3+2 == 5 && (3:Rat)/5 == 3/5,decide (2 < 4 ∧ 4 < 6) && 6-2 == 4,
   3+2 == 5 && (3:Rat)/5 == 3/5,3+2 == 5 && decide (4 ≤ 5) && (2:Rat)/5 == 2/5]
  let ids := ["SFT-MAT-OPT-ABSORPTION-EXTINCTION-001", "SFT-MAT-OPT-REFLECTION-TRANSMISSION-002", "SFT-MAT-OPT-LUMINESCENCE-YIELD-003", "SFT-MAT-OPT-LIGHT-SCATTERING-004", "SFT-MAT-OPT-BIREFRINGENCE-ANISOTROPY-005", "SFT-MAT-OPT-NONLINEAR-MIXING-006", "SFT-MAT-OPT-WAVEGUIDE-CONFINEMENT-LOSS-007", "SFT-MAT-OPT-PHOTONIC-GAP-DEFECT-008", "SFT-MAT-OPT-PLASMONIC-RESPONSE-009", "SFT-MAT-OPT-EXCITON-DYNAMICS-010"]
- tests[ids.idxOf cid]?.getD false
+ (tests.drop (ids.idxOf cid)).head?.getD false
 
 def surface (cid : String) : Except String (List String × String) := do
  let axes := [("answer-only","complete-positive-optical-carrier"),

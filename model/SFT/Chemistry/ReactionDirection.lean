@@ -73,6 +73,7 @@ theorem emptyOnlyIf (f r : Nat) (h : select f r=none) : f=r := by
    · rename_i notReverse
      exact Nat.le_antisymm (Nat.le_of_not_gt notForward) (Nat.le_of_not_gt notReverse)
 
+set_option genInjectivity false in
 structure Path where
  mechanism : ReactionMechanism.Mechanism
  steps : List ReactionMechanism.BoundStep
@@ -86,8 +87,28 @@ structure Path where
  conditions : HeldLabel
  energyConditions : ∀ r ∈ energy, r.raw.conditions=conditions
 
+theorem Path.mk.inj {mechanism : SFT.Chemistry.ReactionMechanism.Mechanism} {steps : List SFT.Chemistry.ReactionMechanism.BoundStep} {completeSteps : List.map SFT.Chemistry.ReactionMechanism.BoundStep.step steps = SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw mechanism)} {energy : List SFT.Chemistry.ReactionThermochemistry.Record} {completeEnergy : List.map (fun r => SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionThermochemistry.Record.reaction r)) energy = List.map (fun s => SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundStep.reaction s)) steps} {distinctions : List HeldLabel} {support : PositiveCount} {completeSupport : List.length distinctions = SFT.Physics.CapabilityValues.PositiveCount.value support} {conditions : HeldLabel} {energyConditions : ∀ (r : SFT.Chemistry.ReactionThermochemistry.Record), r ∈ energy → SFT.Chemistry.ReactionThermochemistry.Raw.conditions (SFT.Chemistry.ReactionThermochemistry.Record.raw r) = conditions} {mechanism_1 : SFT.Chemistry.ReactionMechanism.Mechanism} {steps_1 : List SFT.Chemistry.ReactionMechanism.BoundStep} {completeSteps_1 : List.map SFT.Chemistry.ReactionMechanism.BoundStep.step steps_1 = SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw mechanism_1)} {energy_1 : List SFT.Chemistry.ReactionThermochemistry.Record} {completeEnergy_1 : List.map (fun r => SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionThermochemistry.Record.reaction r)) energy_1 = List.map (fun s => SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundStep.reaction s)) steps_1} {distinctions_1 : List HeldLabel} {support_1 : PositiveCount} {completeSupport_1 : List.length distinctions_1 = SFT.Physics.CapabilityValues.PositiveCount.value support_1} {conditions_1 : HeldLabel} {energyConditions_1 : ∀ (r : SFT.Chemistry.ReactionThermochemistry.Record), r ∈ energy_1 → SFT.Chemistry.ReactionThermochemistry.Raw.conditions (SFT.Chemistry.ReactionThermochemistry.Record.raw r) = conditions_1} (h : Path.mk mechanism steps completeSteps energy completeEnergy distinctions support completeSupport conditions energyConditions = Path.mk mechanism_1 steps_1 completeSteps_1 energy_1 completeEnergy_1 distinctions_1 support_1 completeSupport_1 conditions_1 energyConditions_1) :
+    mechanism = mechanism_1 ∧ steps = steps_1 ∧ energy = energy_1 ∧ distinctions = distinctions_1 ∧ support = support_1 ∧ conditions = conditions_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Path.mk.inj_iff {mechanism : SFT.Chemistry.ReactionMechanism.Mechanism} {steps : List SFT.Chemistry.ReactionMechanism.BoundStep} {completeSteps : List.map SFT.Chemistry.ReactionMechanism.BoundStep.step steps = SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw mechanism)} {energy : List SFT.Chemistry.ReactionThermochemistry.Record} {completeEnergy : List.map (fun r => SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionThermochemistry.Record.reaction r)) energy = List.map (fun s => SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundStep.reaction s)) steps} {distinctions : List HeldLabel} {support : PositiveCount} {completeSupport : List.length distinctions = SFT.Physics.CapabilityValues.PositiveCount.value support} {conditions : HeldLabel} {energyConditions : ∀ (r : SFT.Chemistry.ReactionThermochemistry.Record), r ∈ energy → SFT.Chemistry.ReactionThermochemistry.Raw.conditions (SFT.Chemistry.ReactionThermochemistry.Record.raw r) = conditions} {mechanism_1 : SFT.Chemistry.ReactionMechanism.Mechanism} {steps_1 : List SFT.Chemistry.ReactionMechanism.BoundStep} {completeSteps_1 : List.map SFT.Chemistry.ReactionMechanism.BoundStep.step steps_1 = SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw mechanism_1)} {energy_1 : List SFT.Chemistry.ReactionThermochemistry.Record} {completeEnergy_1 : List.map (fun r => SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionThermochemistry.Record.reaction r)) energy_1 = List.map (fun s => SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundStep.reaction s)) steps_1} {distinctions_1 : List HeldLabel} {support_1 : PositiveCount} {completeSupport_1 : List.length distinctions_1 = SFT.Physics.CapabilityValues.PositiveCount.value support_1} {conditions_1 : HeldLabel} {energyConditions_1 : ∀ (r : SFT.Chemistry.ReactionThermochemistry.Record), r ∈ energy_1 → SFT.Chemistry.ReactionThermochemistry.Raw.conditions (SFT.Chemistry.ReactionThermochemistry.Record.raw r) = conditions_1} :
+    Path.mk mechanism steps completeSteps energy completeEnergy distinctions support completeSupport conditions energyConditions = Path.mk mechanism_1 steps_1 completeSteps_1 energy_1 completeEnergy_1 distinctions_1 support_1 completeSupport_1 conditions_1 energyConditions_1 ↔ mechanism = mechanism_1 ∧ steps = steps_1 ∧ energy = energy_1 ∧ distinctions = distinctions_1 ∧ support = support_1 ∧ conditions = conditions_1 := by
+  constructor
+  · exact Path.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    rfl
+
+
 -- The source supplies complete condition-bound path support. No target value
 -- or imported spontaneity equation enters the comparison.
+set_option genInjectivity false in
 structure Comparison where
  forward : Path
  reverse : Path
@@ -96,6 +117,23 @@ structure Comparison where
  forwardEnd : String
  forwardChain : ReactionMechanism.Chain forwardStart forwardEnd forward.mechanism.raw.steps
  reverseChain : ReactionMechanism.Chain forwardEnd forwardStart reverse.mechanism.raw.steps
+
+theorem Comparison.mk.inj {forward reverse : Path} {sameConditions : Path.conditions forward = Path.conditions reverse} {forwardStart forwardEnd : String} {forwardChain : SFT.Chemistry.ReactionMechanism.Chain forwardStart forwardEnd (SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw (Path.mechanism forward)))} {reverseChain : SFT.Chemistry.ReactionMechanism.Chain forwardEnd forwardStart (SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw (Path.mechanism reverse)))} {forward_1 reverse_1 : Path} {sameConditions_1 : Path.conditions forward_1 = Path.conditions reverse_1} {forwardStart_1 forwardEnd_1 : String} {forwardChain_1 : SFT.Chemistry.ReactionMechanism.Chain forwardStart_1 forwardEnd_1 (SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw (Path.mechanism forward_1)))} {reverseChain_1 : SFT.Chemistry.ReactionMechanism.Chain forwardEnd_1 forwardStart_1 (SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw (Path.mechanism reverse_1)))} (h : Comparison.mk forward reverse sameConditions forwardStart forwardEnd forwardChain reverseChain = Comparison.mk forward_1 reverse_1 sameConditions_1 forwardStart_1 forwardEnd_1 forwardChain_1 reverseChain_1) :
+    forward = forward_1 ∧ reverse = reverse_1 ∧ forwardStart = forwardStart_1 ∧ forwardEnd = forwardEnd_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Comparison.mk.inj_iff {forward reverse : Path} {sameConditions : Path.conditions forward = Path.conditions reverse} {forwardStart forwardEnd : String} {forwardChain : SFT.Chemistry.ReactionMechanism.Chain forwardStart forwardEnd (SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw (Path.mechanism forward)))} {reverseChain : SFT.Chemistry.ReactionMechanism.Chain forwardEnd forwardStart (SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw (Path.mechanism reverse)))} {forward_1 reverse_1 : Path} {sameConditions_1 : Path.conditions forward_1 = Path.conditions reverse_1} {forwardStart_1 forwardEnd_1 : String} {forwardChain_1 : SFT.Chemistry.ReactionMechanism.Chain forwardStart_1 forwardEnd_1 (SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw (Path.mechanism forward_1)))} {reverseChain_1 : SFT.Chemistry.ReactionMechanism.Chain forwardEnd_1 forwardStart_1 (SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw (Path.mechanism reverse_1)))} :
+    Comparison.mk forward reverse sameConditions forwardStart forwardEnd forwardChain reverseChain = Comparison.mk forward_1 reverse_1 sameConditions_1 forwardStart_1 forwardEnd_1 forwardChain_1 reverseChain_1 ↔ forward = forward_1 ∧ reverse = reverse_1 ∧ forwardStart = forwardStart_1 ∧ forwardEnd = forwardEnd_1 := by
+  constructor
+  · exact Comparison.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def direction (c : Comparison) := select c.forward.support.value c.reverse.support.value
 

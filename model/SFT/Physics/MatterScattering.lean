@@ -63,11 +63,28 @@ theorem successfulCountBounded (channels : List Channel) : (successes channels).
     · exact Nat.le_trans ih (Nat.le_succ _)
     · exact Nat.succ_le_succ ih
 
+set_option genInjectivity false in
 structure Observation where
   channels : List Channel
   observed : 0 < (successes channels).length
   geometry : PositiveFraction
   geometryRecord : SFT.Host.Canonical.Value
+
+theorem Observation.mk.inj {channels : List Channel} {observed : 0 < List.length (successes channels)} {geometry : SFT.Foundation.ExactOperations.PositiveFraction} {geometryRecord : SFT.Host.Canonical.Value} {channels_1 : List Channel} {observed_1 : 0 < List.length (successes channels_1)} {geometry_1 : SFT.Foundation.ExactOperations.PositiveFraction} {geometryRecord_1 : SFT.Host.Canonical.Value} (h : Observation.mk channels observed geometry geometryRecord = Observation.mk channels_1 observed_1 geometry_1 geometryRecord_1) :
+    channels = channels_1 ∧ geometry = geometry_1 ∧ geometryRecord = geometryRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Observation.mk.inj_iff {channels : List Channel} {observed : 0 < List.length (successes channels)} {geometry : SFT.Foundation.ExactOperations.PositiveFraction} {geometryRecord : SFT.Host.Canonical.Value} {channels_1 : List Channel} {observed_1 : 0 < List.length (successes channels_1)} {geometry_1 : SFT.Foundation.ExactOperations.PositiveFraction} {geometryRecord_1 : SFT.Host.Canonical.Value} :
+    Observation.mk channels observed geometry geometryRecord = Observation.mk channels_1 observed_1 geometry_1 geometryRecord_1 ↔ channels = channels_1 ∧ geometry = geometry_1 ∧ geometryRecord = geometryRecord_1 := by
+  constructor
+  · exact Observation.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 theorem incidentPositive (o : Observation) : 0 < o.channels.length :=
   Nat.lt_of_lt_of_le o.observed (successfulCountBounded o.channels)

@@ -5,9 +5,24 @@ namespace SFT.Physics.NucleonBinding
 open LeptonIntervals VacuumLedgerProofs GeneratorOperations
 set_option maxRecDepth 20000
 set_option maxHeartbeats 100000000
+set_option genInjectivity false in
 inductive CountArgument where
  | count (value : CountInput)
  | nonInteger
+
+theorem CountArgument.count.inj {value value_1 : SFT.Physics.GeneratorOperations.CountInput} (h : CountArgument.count value = CountArgument.count value_1) :
+    value = value_1 := by
+  cases h
+  exact rfl
+
+theorem CountArgument.count.inj_iff {value value_1 : SFT.Physics.GeneratorOperations.CountInput} :
+    CountArgument.count value = CountArgument.count value_1 ↔ value = value_1 := by
+  constructor
+  · exact CountArgument.count.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def flavourCount : CountArgument → Except String Nat
  | .count (.integer (.ofNat (n+1))) => .ok (n+1)

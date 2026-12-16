@@ -49,9 +49,26 @@ def Registered (registry : List (String × Interface)) (record : AnswerRecord) :
     record.query ∈ interface.queries ∧ (record.query,record.answer) ∈ interface.relation
 
 -- An ordered finite nesting record; every level retains the named source.
+set_option genInjectivity false in
 inductive Ledger where
   | done
   | call (record : AnswerRecord) (nested rest : Ledger)
+
+theorem Ledger.call.inj {record : AnswerRecord} {nested rest : Ledger} {record_1 : AnswerRecord} {nested_1 rest_1 : Ledger} (h : Ledger.call record nested rest = Ledger.call record_1 nested_1 rest_1) :
+    record = record_1 ∧ nested = nested_1 ∧ rest = rest_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Ledger.call.inj_iff {record : AnswerRecord} {nested rest : Ledger} {record_1 : AnswerRecord} {nested_1 rest_1 : Ledger} :
+    Ledger.call record nested rest = Ledger.call record_1 nested_1 rest_1 ↔ record = record_1 ∧ nested = nested_1 ∧ rest = rest_1 := by
+  constructor
+  · exact Ledger.call.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def records : Ledger → List AnswerRecord
   | .done => []

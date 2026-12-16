@@ -1,6 +1,13 @@
+import SFT.Host.RationalArithmetic
 import SFT.Materials.ThermLedgerSource
 import Std
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.ThermIndependent
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def relation : String → Except String String
@@ -20,7 +27,7 @@ def reconstruct (cid : String) : Bool :=
   (2:Rat)*2*3/(2*3) == 2,2+5+3 == 10 && (5:Rat)/10 == 1/2,
   (cracks.zipIdx.find? (fun p => p.1.isSome)).map (fun p => p.2+1) == some 2]
  let ids := ["SFT-MAT-THERM-DIFFUSIVITY-001", "SFT-MAT-THERM-BOUNDARY-RESISTANCE-002", "SFT-MAT-THERM-PHONON-MEAN-PATH-003", "SFT-MAT-THERM-RADIATIVE-TRANSPORT-004", "SFT-MAT-THERM-THERMOELECTRIC-BOUNDARY-005", "SFT-MAT-THERM-PHASE-STORAGE-006", "SFT-MAT-THERM-SHOCK-FATIGUE-007"]
- tests[ids.idxOf cid]?.getD false
+ (tests.drop (ids.idxOf cid)).head?.getD false
 
 def surface (cid : String) : Except String (List String × String) := do
  let axes := [("answer-only","complete-positive-thermal-carrier"),

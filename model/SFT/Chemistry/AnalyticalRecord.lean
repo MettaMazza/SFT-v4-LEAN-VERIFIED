@@ -5,18 +5,54 @@ open SFT.Foundation.Count.TraceDerivation SFT.Mathematics.DiscreteObjects
 abbrev Value := SFT.Host.Canonical.Value
 abbrev HeldLabel := SFT.Physics.CapabilityValues.HeldLabel
 
+set_option genInjectivity false in
 structure Observation (Alternative Response : Type) where
  response : Response
  uncertainty : UncertaintyRecord.Record Alternative
  source : Value
  resolution : Value
 
+theorem Observation.mk.inj {Alternative Response : Type} {response : Response} {uncertainty : SFT.Chemistry.UncertaintyRecord.Record Alternative} {source resolution : Value} {response_1 : Response} {uncertainty_1 : SFT.Chemistry.UncertaintyRecord.Record Alternative} {source_1 resolution_1 : Value} (h : Observation.mk response uncertainty source resolution = Observation.mk response_1 uncertainty_1 source_1 resolution_1) :
+    response = response_1 ∧ uncertainty = uncertainty_1 ∧ source = source_1 ∧ resolution = resolution_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Observation.mk.inj_iff {Alternative Response : Type} {response : Response} {uncertainty : SFT.Chemistry.UncertaintyRecord.Record Alternative} {source resolution : Value} {response_1 : Response} {uncertainty_1 : SFT.Chemistry.UncertaintyRecord.Record Alternative} {source_1 resolution_1 : Value} :
+    Observation.mk response uncertainty source resolution = Observation.mk response_1 uncertainty_1 source_1 resolution_1 ↔ response = response_1 ∧ uncertainty = uncertainty_1 ∧ source = source_1 ∧ resolution = resolution_1 := by
+  constructor
+  · exact Observation.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
+
+set_option genInjectivity false in
 structure Derived (Alternative Response : Type) where
  inputs : List (Observation Alternative Response)
  operation : List Response → Response
  result : Observation Alternative Response
  exactResult : result.response=operation (inputs.map Observation.response)
  operationRecord : Value
+
+theorem Derived.mk.inj {Alternative Response : Type} {inputs : List (Observation Alternative Response)} {operation : List Response → Response} {result : Observation Alternative Response} {exactResult : Observation.response result = operation (List.map Observation.response inputs)} {operationRecord : Value} {inputs_1 : List (Observation Alternative Response)} {operation_1 : List Response → Response} {result_1 : Observation Alternative Response} {exactResult_1 : Observation.response result_1 = operation_1 (List.map Observation.response inputs_1)} {operationRecord_1 : Value} (h : Derived.mk inputs operation result exactResult operationRecord = Derived.mk inputs_1 operation_1 result_1 exactResult_1 operationRecord_1) :
+    inputs = inputs_1 ∧ operation = operation_1 ∧ result = result_1 ∧ operationRecord = operationRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Derived.mk.inj_iff {Alternative Response : Type} {inputs : List (Observation Alternative Response)} {operation : List Response → Response} {result : Observation Alternative Response} {exactResult : Observation.response result = operation (List.map Observation.response inputs)} {operationRecord : Value} {inputs_1 : List (Observation Alternative Response)} {operation_1 : List Response → Response} {result_1 : Observation Alternative Response} {exactResult_1 : Observation.response result_1 = operation_1 (List.map Observation.response inputs_1)} {operationRecord_1 : Value} :
+    Derived.mk inputs operation result exactResult operationRecord = Derived.mk inputs_1 operation_1 result_1 exactResult_1 operationRecord_1 ↔ inputs = inputs_1 ∧ operation = operation_1 ∧ result = result_1 ∧ operationRecord = operationRecord_1 := by
+  constructor
+  · exact Derived.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 set_option genInjectivity false in
 structure Control where
@@ -44,6 +80,7 @@ theorem Control.mk.inj_iff {x0 x1 x2 x3 x4 y0 y1 y2 y3 y4} : Control.mk x0 x1 x2
 
 def adverse (control : Control) := !control.passed || control.tampered
 
+set_option genInjectivity false in
 structure Record (Alternative Response : Type) where
  measurand : HeldLabel
  purpose : HeldLabel
@@ -56,6 +93,28 @@ structure Record (Alternative Response : Type) where
  provenance : ∀ row∈derived, ∀ input∈row.inputs, input∈raw++derived.map Derived.result
  controls : List Control
  falsification : HeldLabel
+
+theorem Record.mk.inj {Alternative Response : Type} {measurand purpose : HeldLabel} {calibration : SFT.Chemistry.AnalyticalCalibration.Map Alternative Response} {selectivity : SFT.Chemistry.AnalyticalSelectivity.Observation (SFT.Chemistry.AnalyticalCalibration.SampleResponse.portion (SFT.Chemistry.AnalyticalCalibration.Map.sample calibration)) Response} {conditions : Value} {selectivityConditions : SFT.Chemistry.AnalyticalSelectivity.Observation.conditions selectivity = conditions} {raw : List (Observation Alternative Response)} {derived : List (Derived Alternative Response)} {provenance : ∀ (row : Derived Alternative Response), row ∈ derived → ∀ (input : Observation Alternative Response), input ∈ Derived.inputs row → input ∈ raw ++ List.map Derived.result derived} {controls : List Control} {falsification measurand_1 purpose_1 : HeldLabel} {calibration_1 : SFT.Chemistry.AnalyticalCalibration.Map Alternative Response} {selectivity_1 : SFT.Chemistry.AnalyticalSelectivity.Observation (SFT.Chemistry.AnalyticalCalibration.SampleResponse.portion (SFT.Chemistry.AnalyticalCalibration.Map.sample calibration_1)) Response} {conditions_1 : Value} {selectivityConditions_1 : SFT.Chemistry.AnalyticalSelectivity.Observation.conditions selectivity_1 = conditions_1} {raw_1 : List (Observation Alternative Response)} {derived_1 : List (Derived Alternative Response)} {provenance_1 : ∀ (row : Derived Alternative Response), row ∈ derived_1 → ∀ (input : Observation Alternative Response), input ∈ Derived.inputs row → input ∈ raw_1 ++ List.map Derived.result derived_1} {controls_1 : List Control} {falsification_1 : HeldLabel} (h : Record.mk measurand purpose calibration selectivity conditions selectivityConditions raw derived provenance controls falsification = Record.mk measurand_1 purpose_1 calibration_1 selectivity_1 conditions_1 selectivityConditions_1 raw_1 derived_1 provenance_1 controls_1 falsification_1) :
+    measurand = measurand_1 ∧ purpose = purpose_1 ∧ calibration = calibration_1 ∧ selectivity ≍ selectivity_1 ∧ conditions = conditions_1 ∧ raw = raw_1 ∧ derived = derived_1 ∧ controls = controls_1 ∧ falsification = falsification_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, HEq.rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {Alternative Response : Type} {measurand purpose : HeldLabel} {calibration : SFT.Chemistry.AnalyticalCalibration.Map Alternative Response} {selectivity : SFT.Chemistry.AnalyticalSelectivity.Observation (SFT.Chemistry.AnalyticalCalibration.SampleResponse.portion (SFT.Chemistry.AnalyticalCalibration.Map.sample calibration)) Response} {conditions : Value} {selectivityConditions : SFT.Chemistry.AnalyticalSelectivity.Observation.conditions selectivity = conditions} {raw : List (Observation Alternative Response)} {derived : List (Derived Alternative Response)} {provenance : ∀ (row : Derived Alternative Response), row ∈ derived → ∀ (input : Observation Alternative Response), input ∈ Derived.inputs row → input ∈ raw ++ List.map Derived.result derived} {controls : List Control} {falsification measurand_1 purpose_1 : HeldLabel} {calibration_1 : SFT.Chemistry.AnalyticalCalibration.Map Alternative Response} {selectivity_1 : SFT.Chemistry.AnalyticalSelectivity.Observation (SFT.Chemistry.AnalyticalCalibration.SampleResponse.portion (SFT.Chemistry.AnalyticalCalibration.Map.sample calibration_1)) Response} {conditions_1 : Value} {selectivityConditions_1 : SFT.Chemistry.AnalyticalSelectivity.Observation.conditions selectivity_1 = conditions_1} {raw_1 : List (Observation Alternative Response)} {derived_1 : List (Derived Alternative Response)} {provenance_1 : ∀ (row : Derived Alternative Response), row ∈ derived_1 → ∀ (input : Observation Alternative Response), input ∈ Derived.inputs row → input ∈ raw_1 ++ List.map Derived.result derived_1} {controls_1 : List Control} {falsification_1 : HeldLabel} :
+    Record.mk measurand purpose calibration selectivity conditions selectivityConditions raw derived provenance controls falsification = Record.mk measurand_1 purpose_1 calibration_1 selectivity_1 conditions_1 selectivityConditions_1 raw_1 derived_1 provenance_1 controls_1 falsification_1 ↔ measurand = measurand_1 ∧ purpose = purpose_1 ∧ calibration = calibration_1 ∧ selectivity ≍ selectivity_1 ∧ conditions = conditions_1 ∧ raw = raw_1 ∧ derived = derived_1 ∧ controls = controls_1 ∧ falsification = falsification_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    cases h7
+    cases h8
+    rfl
+
 
 -- The projection retains both categories completely; it does not filter by outcome.
 def observations {A R : Type} (record : Record A R) :=

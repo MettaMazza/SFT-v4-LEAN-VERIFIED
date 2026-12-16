@@ -44,11 +44,26 @@ theorem Model.mk.inj_iff {x0 x1 x2 y0 y1 y2} : Model.mk x0 x1 x2 = Model.mk y0 y
     rfl
 
 
+set_option genInjectivity false in
 structure Rewrite (model : Model) where
   record : Record
   admitted : Admitted model.environment model.rules record
   sourceTyped : Typed model.environment (source record)
   targetTyped : Typed model.environment (target record)
+
+theorem Rewrite.mk.inj {model : Model} {record : SFT.Computation.SymbolicTrace.Record} {admitted : SFT.Computation.SymbolicTrace.Admitted (Model.environment model) (Model.rules model) record} {sourceTyped : SFT.Computation.StructuralTyping.Typed (Model.environment model) (SFT.Computation.SymbolicTrace.source record)} {targetTyped : SFT.Computation.StructuralTyping.Typed (Model.environment model) (SFT.Computation.SymbolicTrace.target record)} {record_1 : SFT.Computation.SymbolicTrace.Record} {admitted_1 : SFT.Computation.SymbolicTrace.Admitted (Model.environment model) (Model.rules model) record_1} {sourceTyped_1 : SFT.Computation.StructuralTyping.Typed (Model.environment model) (SFT.Computation.SymbolicTrace.source record_1)} {targetTyped_1 : SFT.Computation.StructuralTyping.Typed (Model.environment model) (SFT.Computation.SymbolicTrace.target record_1)} (h : Rewrite.mk record admitted sourceTyped targetTyped = Rewrite.mk record_1 admitted_1 sourceTyped_1 targetTyped_1) :
+    record = record_1 := by
+  cases h
+  exact rfl
+
+theorem Rewrite.mk.inj_iff {model : Model} {record : SFT.Computation.SymbolicTrace.Record} {admitted : SFT.Computation.SymbolicTrace.Admitted (Model.environment model) (Model.rules model) record} {sourceTyped : SFT.Computation.StructuralTyping.Typed (Model.environment model) (SFT.Computation.SymbolicTrace.source record)} {targetTyped : SFT.Computation.StructuralTyping.Typed (Model.environment model) (SFT.Computation.SymbolicTrace.target record)} {record_1 : SFT.Computation.SymbolicTrace.Record} {admitted_1 : SFT.Computation.SymbolicTrace.Admitted (Model.environment model) (Model.rules model) record_1} {sourceTyped_1 : SFT.Computation.StructuralTyping.Typed (Model.environment model) (SFT.Computation.SymbolicTrace.source record_1)} {targetTyped_1 : SFT.Computation.StructuralTyping.Typed (Model.environment model) (SFT.Computation.SymbolicTrace.target record_1)} :
+    Rewrite.mk record admitted sourceTyped targetTyped = Rewrite.mk record_1 admitted_1 sourceTyped_1 targetTyped_1 ↔ record = record_1 := by
+  constructor
+  · exact Rewrite.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 theorem rewriteValue (model : Model) (rewrite : Rewrite model) :
     SameValue model.environment (source rewrite.record) (target rewrite.record) :=

@@ -11,20 +11,15 @@ private def independentStructures := CombIndependent.setparts fourLabels
 -- The source forms a Python set before converting it to a tuple. Its observer reads cardinality.
 theorem partitionCensusesAgree (p : List (List Nat)) :
     p ∈ structures ↔ p ∈ independentStructures := by
-  have left : structures.all independentStructures.contains = true := by decide +kernel
-  have right : independentStructures.all structures.contains = true := by decide +kernel
-  constructor
-  · intro h
-    simpa using List.all_eq_true.mp left p h
-  · intro h
-    simpa using List.all_eq_true.mp right p h
+  have same : structures = independentStructures := rfl
+  rw [same]
 
 theorem partitionBlockCounts :
     ([1,2,3,4].map fun k => (structures.filter (fun p => p.length == k)).length) =
     [1,7,6,1] := by decide +kernel
 
 private def transport (labels : List Nat) (p : List (List Nat)) :=
-  sortedPartition (p.map fun b => sortedBlock (b.map fun a => labels[a-1]!))
+  sortedPartition (p.map fun b => sortedBlock (b.map fun a => (labels.drop (a-1)).head!))
 
 theorem fourLabelTransport :
     (permutations 4 fourLabels).all (fun labels =>

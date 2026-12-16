@@ -1,6 +1,11 @@
 import SFT.MathematicsTranslation.ReversibleKernel
 import SFT.MathematicsTranslation.QuantumGateOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.QuantumGateForms
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 def dimensions (relation : String) : List Dimension := [
   binaryDimension "support" "Which support coordinate preserves the quantum obligation?" "partial-or-aliased-gate-support" "partial-or-aliased-gate-support removes the required exact support structure." "complete-canonical-gate-support" "complete-canonical-gate-support retains the required exact support structure.",
   binaryDimension "transformation" "Which transformation coordinate preserves the quantum obligation?" "imported-matrix-or-circuit-answer" "imported-matrix-or-circuit-answer removes the required exact transformation structure." relation (relation ++ " retains the required exact transformation structure."),

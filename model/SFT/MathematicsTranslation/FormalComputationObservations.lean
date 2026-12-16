@@ -1,6 +1,11 @@
 import SFT.MathematicsTranslation.FormalKernel
 import SFT.MathematicsTranslation.RepresentationObservations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.FormalComputation
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 abbrev Word := List String
 abbrev Language := List Word
 def alphabet := ["a","b"]
@@ -27,7 +32,7 @@ def parses (w : Word) := Id.run do
  for width in List.range' 1 w.length do
   for start in List.range (w.length-width+1) do
    let cell := fun a b => ((sizes.find? fun t => t.1==a && t.2.1==b).map (fun t => t.2.2)).getD 0
-   let result := if width==1 && w[start]?==some "a" then 1 else
+   let result := if width==1 && (w.drop start).head?==some "a" then 1 else
     ((List.range' 1 (width-1)).map fun cut => cell start cut * cell (start+cut) (width-cut)).sum
    sizes := (start,width,result)::sizes
  return ((sizes.find? fun t => t.1==0 && t.2.1==w.length).map (fun t => t.2.2)).getD 0
@@ -80,7 +85,7 @@ def observation : Nat → Bool
  | 3 => (run "a" [("a",["accept"])] ["accept","reject"] 4).2=="terminal" && (run "r" [("r",["r2"]),("r2",["r"])] ["accept","reject"] 4).2=="recurrent"
  | 4 => let a : Language := [["a"],["b"]]; let b : Language := [["b"]]
         equalSet (union [["a"]] b) a && equalSet (a.filter b.contains) b && equalSet (a.filter (fun x => !b.contains x)) [["a"]]
- | 5 => equalSet (concat [["a"]] [["b"],["a"]]) [["a","b"],["a","a"]] && equalSet ((iteration [["a"],["b"]] 2)[2]!) (Representation.words alphabet 2)
+ | 5 => equalSet (concat [["a"]] [["b"],["a"]]) [["a","b"],["a","a"]] && equalSet ((iteration [["a"],["b"]] 2).drop 2 |>.head!) (Representation.words alphabet 2)
  | 6 => parses ["a","a","a"]==2
  | 7 => (generated 2).all (fun w => parses w≥1) && !even ["a"]
  | 8 => (List.range 4).all fun n => (Representation.words alphabet n).all fun w => even w==(w.count "a"%2==0)

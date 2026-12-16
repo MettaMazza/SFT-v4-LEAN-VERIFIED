@@ -28,9 +28,24 @@ def admit (r : Raw) : Except String Raw :=
  !SourceText.nonblank r.donor || !SourceText.nonblank r.acceptor || decide (r.donor=r.acceptor) then
  .error "redox transfer requires one retained electron and distinct endpoints"
  else .ok r
+set_option genInjectivity false in
 structure Transfer where
  raw : Raw
  accepted : admit raw = .ok raw
+
+theorem Transfer.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} (h : Transfer.mk raw accepted = Transfer.mk raw_1 accepted_1) :
+    raw = raw_1 := by
+  cases h
+  exact rfl
+
+theorem Transfer.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} :
+    Transfer.mk raw accepted = Transfer.mk raw_1 accepted_1 ↔ raw = raw_1 := by
+  constructor
+  · exact Transfer.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def original : Raw := ⟨⟨"electron-carrier","electron-one",rfl,rfl⟩,"oxidation-site","reduction-site"⟩
 theorem originalAdmitted : admit original = .ok original := rfl

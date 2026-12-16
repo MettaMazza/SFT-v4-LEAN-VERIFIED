@@ -80,9 +80,14 @@ theorem Reconciliation.mk.inj_iff {x0 x1 x2 x3 x4 y0 y1 y2 y3 y4} : Reconciliati
     cases h4
     rfl
 
+set_option genInjectivity false in
 inductive Classes where
  | emptyOne : String → Classes
  | support : List HeldLabel → Classes
+theorem Classes.emptyOne.inj {x y} (h : Classes.emptyOne x = Classes.emptyOne y) : x = y := by cases h; rfl
+theorem Classes.emptyOne.inj_iff {x y} : Classes.emptyOne x = Classes.emptyOne y ↔ x = y := ⟨Classes.emptyOne.inj,congrArg _⟩
+theorem Classes.support.inj {x y} (h : Classes.support x = Classes.support y) : x = y := by cases h; rfl
+theorem Classes.support.inj_iff {x y} : Classes.support x = Classes.support y ↔ x = y := ⟨Classes.support.inj,congrArg _⟩
 set_option genInjectivity false in
 structure Defect where
  motif : HeldLabel
@@ -244,9 +249,14 @@ def defect (motif : HeldLabel) (references : List ReferenceSite) (occupancies : 
  return ⟨motif,references,occupancies,interstitials,referenceFormula,observedFormula,rows,classes,originClass⟩
 
 -- Non-EmptyOne source inputs are supplied as their original str(observed) representation.
+set_option genInjectivity false in
 inductive ObservedInput where
  | emptyOne : String → ObservedInput
  | text : String → ObservedInput
+theorem ObservedInput.emptyOne.inj {x y} (h : ObservedInput.emptyOne x = ObservedInput.emptyOne y) : x = y := by cases h; rfl
+theorem ObservedInput.emptyOne.inj_iff {x y} : ObservedInput.emptyOne x = ObservedInput.emptyOne y ↔ x = y := ⟨ObservedInput.emptyOne.inj,congrArg _⟩
+theorem ObservedInput.text.inj {x y} (h : ObservedInput.text x = ObservedInput.text y) : x = y := by cases h; rfl
+theorem ObservedInput.text.inj_iff {x y} : ObservedInput.text x = ObservedInput.text y ↔ x = y := ⟨ObservedInput.text.inj,congrArg _⟩
 
 def defectState (motif : String) (expected : List String) (observed : List ObservedInput) (extra : List String := []) : Except String Defect := do
  if expected.length != observed.length then throw "reference and occupancy boundaries differ"

@@ -85,6 +85,7 @@ def build (complexLabel sourceCarrier targetCarrier sourceState targetState : St
   transition source target ⟨targetPosition.value-sourcePosition.value,StateEnergyOrder.retainedPositiveGap sourcePosition targetPosition h⟩
    (← heldLabel "complex-transition-class" (className sourceCarrier targetCarrier))
  else throw "target position must be a positive successor"
+set_option genInjectivity false in
 structure Absorption where
  transition : Transition
  incident : List HeldLabel
@@ -92,6 +93,23 @@ structure Absorption where
  retained : List HeldLabel
  absorbedPositive : 0<absorbed.length
  retainedPositive : 0<retained.length
+
+theorem Absorption.mk.inj {transition : Transition} {incident absorbed retained : List SFT.Physics.CapabilityValues.HeldLabel} {absorbedPositive : 0 < List.length absorbed} {retainedPositive : 0 < List.length retained} {transition_1 : Transition} {incident_1 absorbed_1 retained_1 : List SFT.Physics.CapabilityValues.HeldLabel} {absorbedPositive_1 : 0 < List.length absorbed_1} {retainedPositive_1 : 0 < List.length retained_1} (h : Absorption.mk transition incident absorbed retained absorbedPositive retainedPositive = Absorption.mk transition_1 incident_1 absorbed_1 retained_1 absorbedPositive_1 retainedPositive_1) :
+    transition = transition_1 ∧ incident = incident_1 ∧ absorbed = absorbed_1 ∧ retained = retained_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Absorption.mk.inj_iff {transition : Transition} {incident absorbed retained : List SFT.Physics.CapabilityValues.HeldLabel} {absorbedPositive : 0 < List.length absorbed} {retainedPositive : 0 < List.length retained} {transition_1 : Transition} {incident_1 absorbed_1 retained_1 : List SFT.Physics.CapabilityValues.HeldLabel} {absorbedPositive_1 : 0 < List.length absorbed_1} {retainedPositive_1 : 0 < List.length retained_1} :
+    Absorption.mk transition incident absorbed retained absorbedPositive retainedPositive = Absorption.mk transition_1 incident_1 absorbed_1 retained_1 absorbedPositive_1 retainedPositive_1 ↔ transition = transition_1 ∧ incident = incident_1 ∧ absorbed = absorbed_1 ∧ retained = retained_1 := by
+  constructor
+  · exact Absorption.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 def absorption (t : Transition) (incident absorbed retained : List HeldLabel) : Except String Absorption := do
  if incident.isEmpty || !distinctLabels incident then
   throw "incident observation support must be positive and distinct"

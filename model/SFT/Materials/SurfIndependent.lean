@@ -1,6 +1,13 @@
+import SFT.Host.RationalArithmetic
 import SFT.Materials.SurfLedgerSource
 import Std
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.SurfIndependent
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def relation : String → Except String String
@@ -19,7 +26,7 @@ def reconstruct (cid : String) : Bool :=
   ["sb","bt"].length == ["bond","top"].length,[1,3,2].max?.getD 0 - [1,3,2].min?.getD 0 == 2,
   ("catalyst","catalyst").1 == ("catalyst","catalyst").2,(3:Rat)/5 == 3/5,(2:Rat)/5 == 2/5]
  let ids := ["SFT-MAT-SURF-FREE-STATE-ENERGY-001", "SFT-MAT-SURF-WETTING-CONTACT-ANGLE-002", "SFT-MAT-SURF-ADHESION-SEPARATION-003", "SFT-MAT-SURF-COATING-SUBSTRATE-004", "SFT-MAT-SURF-ROUGHNESS-SCALE-005", "SFT-MAT-SURF-REACTION-CATALYSIS-HANDOFF-006", "SFT-MAT-SURF-TRIBOFILM-RETENTION-007", "SFT-MAT-SURF-DELAMINATION-008"]
- tests[ids.idxOf cid]?.getD false
+ (tests.drop (ids.idxOf cid)).head?.getD false
 
 def surface (cid : String) : Except String (List String × String) := do
  let axes := [("label-only","complete-positive-surface-carrier"),

@@ -9,16 +9,58 @@ def canonical : List (String × List String) :=
   ("tetragonal",["primitive","body"]),("trigonal",["rhombohedral"]),
   ("hexagonal",["primitive"]),("cubic",["primitive","body","face"])]
 
+section
+
+private def leanQuoted (s : String) : Std.Format :=
+  let digit := fun n : Nat => Char.ofNat (if n < 10 then n + 48 else n + 87)
+  let escape := fun c : Char =>
+    if c == '\n' then ['\\','n'] else if c == '\t' then ['\\','t']
+    else if c == '\\' || c == '"' then ['\\',c]
+    else if c.toNat <= 31 || c.toNat == 127 then ['\\','x',digit (c.toNat / 16),digit (c.toNat % 16)]
+    else [c]
+  .text (String.ofList ('"' :: ((SFT.Host.Text.chars s).flatMap escape ++ ['"'])))
+
+local instance : Repr String := ⟨fun x _ => leanQuoted x⟩
+
+set_option genInjectivity false in
 inductive CensusError where
  | keyError (key : String)
  | runtimeError (message : String)
  deriving Repr
+
+theorem CensusError.keyError.inj {key key_1 : String} (h : CensusError.keyError key = CensusError.keyError key_1) :
+    key = key_1 := by
+  cases h
+  exact rfl
+
+theorem CensusError.keyError.inj_iff {key key_1 : String} :
+    CensusError.keyError key = CensusError.keyError key_1 ↔ key = key_1 := by
+  constructor
+  · exact CensusError.keyError.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem CensusError.runtimeError.inj {message message_1 : String} (h : CensusError.runtimeError message = CensusError.runtimeError message_1) :
+    message = message_1 := by
+  cases h
+  exact rfl
+
+theorem CensusError.runtimeError.inj_iff {message message_1 : String} :
+    CensusError.runtimeError message = CensusError.runtimeError message_1 ↔ message = message_1 := by
+  constructor
+  · exact CensusError.runtimeError.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 set_option genInjectivity false in
 structure BravaisClass where
  crystalSystem : String
  centering : String
  deriving Repr
+end
 
 theorem BravaisClass.mk.inj {x0 x1 y0 y1} (h : BravaisClass.mk x0 x1 = BravaisClass.mk y0 y1) : x0 = y0 ∧ x1 = y1 := by
   cases h

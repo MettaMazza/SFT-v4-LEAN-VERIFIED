@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1747
 import SFT.MathematicsTranslation.LinearExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Linear003Execution
 open Linear.Entry003
 
@@ -51,10 +52,33 @@ end SFT.MathematicsTranslation.Linear003Execution
 
 namespace SFT.MathematicsTranslation.Linear
 
+private theorem revMap {α β : Type} (f : α → β) (xs ys : List α) :
+    (xs.reverseAux ys).map f = (xs.map f).reverseAux (ys.map f) := by
+  induction xs generalizing ys with
+  | nil => rfl
+  | cons x xs ih => exact ih (x::ys)
+private theorem revTwice (xs ys zs : List Nat) :
+    (xs.reverseAux ys).reverseAux zs = ys.reverseAux (xs ++ zs) := by
+  induction xs generalizing ys with
+  | nil => rfl
+  | cons x xs ih => exact ih (x::ys)
+private theorem undoRev (xs : List Nat) : xs.reverse.reverse = xs := by
+  have nilRight (ys : List Nat) : ys ++ [] = ys := by
+    induction ys with
+    | nil => rfl
+    | cons y ys ih => exact congrArg (y :: ·) ih
+  exact (revTwice xs [] []).trans (nilRight xs)
 theorem reverseSystem (m : Matrix) (v rhs : List Nat) :
     mv m.reverse v = rhs.reverse ↔ mv m v = rhs := by
   unfold mv
-  rw [List.map_reverse, List.reverse_inj]
+  let f := fun row => (List.zipWith Nat.mul row v).sum
+  have eq : m.reverse.map f = (m.map f).reverse := revMap f m []
+  constructor
+  · intro h
+    exact (undoRev _).symm.trans ((congrArg List.reverse (eq.symm.trans h)).trans (undoRev _))
+  · intro h
+    exact eq.trans (congrArg List.reverse h)
+
 
 theorem fixedRightSideContrast :
     mv [[1,2],[3,4]] [1,0] = [1,3] ∧

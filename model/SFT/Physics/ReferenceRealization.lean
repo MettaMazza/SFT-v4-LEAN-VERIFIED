@@ -5,14 +5,61 @@ open SFT.Physics.DimensionReferenceTransport
 open SFT.Foundation.ExactOperations
 -- measurement_laws.py REFERENCE_REALIZATION and CALIBRATION:
 -- every exact comparison and its held source record remain in execution order.
+set_option genInjectivity false in
 structure Step (a b : Reference) where
   comparison : Comparison a b
   sourceIdentity : String
   record : SFT.Host.Canonical.Value
 
+theorem Step.mk.inj {a b : SFT.Physics.DimensionReferenceTransport.Reference} {comparison : SFT.Physics.DimensionReferenceTransport.Comparison a b} {sourceIdentity : String} {record : SFT.Host.Canonical.Value} {comparison_1 : SFT.Physics.DimensionReferenceTransport.Comparison a b} {sourceIdentity_1 : String} {record_1 : SFT.Host.Canonical.Value} (h : Step.mk comparison sourceIdentity record = Step.mk comparison_1 sourceIdentity_1 record_1) :
+    comparison = comparison_1 ∧ sourceIdentity = sourceIdentity_1 ∧ record = record_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Step.mk.inj_iff {a b : SFT.Physics.DimensionReferenceTransport.Reference} {comparison : SFT.Physics.DimensionReferenceTransport.Comparison a b} {sourceIdentity : String} {record : SFT.Host.Canonical.Value} {comparison_1 : SFT.Physics.DimensionReferenceTransport.Comparison a b} {sourceIdentity_1 : String} {record_1 : SFT.Host.Canonical.Value} :
+    Step.mk comparison sourceIdentity record = Step.mk comparison_1 sourceIdentity_1 record_1 ↔ comparison = comparison_1 ∧ sourceIdentity = sourceIdentity_1 ∧ record = record_1 := by
+  constructor
+  · exact Step.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
+
+set_option genInjectivity false in
 inductive Process : Reference → Reference → Type
   | first {a b} : Step a b → Process a b
   | append {a b c} : Process a b → Step b c → Process a c
+
+theorem Process.append.inj {a b c : SFT.Physics.DimensionReferenceTransport.Reference} {a_1 : Process a b} {a_2 : Step b c} {b_1 : SFT.Physics.DimensionReferenceTransport.Reference} {a_3 : Process a b_1} {a_4 : Step b_1 c} (h : Process.append a_1 a_2 = Process.append a_3 a_4) :
+    b = b_1 ∧ a_1 ≍ a_3 ∧ a_2 ≍ a_4 := by
+  cases h
+  exact ⟨rfl, HEq.rfl, HEq.rfl⟩
+
+theorem Process.append.inj_iff {a b c : SFT.Physics.DimensionReferenceTransport.Reference} {a_1 : Process a b} {a_2 : Step b c} {b_1 : SFT.Physics.DimensionReferenceTransport.Reference} {a_3 : Process a b_1} {a_4 : Step b_1 c} :
+    Process.append a_1 a_2 = Process.append a_3 a_4 ↔ b = b_1 ∧ a_1 ≍ a_3 ∧ a_2 ≍ a_4 := by
+  constructor
+  · exact Process.append.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
+theorem Process.first.inj {a b : SFT.Physics.DimensionReferenceTransport.Reference} {a_1 a_2 : Step a b} (h : Process.first a_1 = Process.first a_2) :
+    a_1 = a_2 := by
+  cases h
+  exact rfl
+
+theorem Process.first.inj_iff {a b : SFT.Physics.DimensionReferenceTransport.Reference} {a_1 a_2 : Step a b} :
+    Process.first a_1 = Process.first a_2 ↔ a_1 = a_2 := by
+  constructor
+  · exact Process.first.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def result {a b : Reference} : Process a b → Comparison a b
   | .first step => step.comparison

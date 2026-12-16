@@ -68,6 +68,7 @@ def extensionName : Extension → String
   | .rejected => "extra-turn-term"
   | .admitted => "no-extra-rule"
 
+set_option genInjectivity false in
 structure Candidate where
   carrier : Carrier
   sectors : Sectors
@@ -78,6 +79,28 @@ structure Candidate where
   domain : Domain
   provenance : Provenance
   extension : Extension
+
+theorem Candidate.mk.inj {carrier : Carrier} {sectors : Sectors} {«return» : Return} {depth : Depth} {support : Support} {join : Join} {domain : Domain} {provenance : Provenance} {extension : Extension} {carrier_1 : Carrier} {sectors_1 : Sectors} {return_1 : Return} {depth_1 : Depth} {support_1 : Support} {join_1 : Join} {domain_1 : Domain} {provenance_1 : Provenance} {extension_1 : Extension} (h : Candidate.mk carrier sectors «return» depth support join domain provenance extension = Candidate.mk carrier_1 sectors_1 return_1 depth_1 support_1 join_1 domain_1 provenance_1 extension_1) :
+    carrier = carrier_1 ∧ sectors = sectors_1 ∧ «return» = return_1 ∧ depth = depth_1 ∧ support = support_1 ∧ join = join_1 ∧ domain = domain_1 ∧ provenance = provenance_1 ∧ extension = extension_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Candidate.mk.inj_iff {carrier : Carrier} {sectors : Sectors} {«return» : Return} {depth : Depth} {support : Support} {join : Join} {domain : Domain} {provenance : Provenance} {extension : Extension} {carrier_1 : Carrier} {sectors_1 : Sectors} {return_1 : Return} {depth_1 : Depth} {support_1 : Support} {join_1 : Join} {domain_1 : Domain} {provenance_1 : Provenance} {extension_1 : Extension} :
+    Candidate.mk carrier sectors «return» depth support join domain provenance extension = Candidate.mk carrier_1 sectors_1 return_1 depth_1 support_1 join_1 domain_1 provenance_1 extension_1 ↔ carrier = carrier_1 ∧ sectors = sectors_1 ∧ «return» = return_1 ∧ depth = depth_1 ∧ support = support_1 ∧ join = join_1 ∧ domain = domain_1 ∧ provenance = provenance_1 ∧ extension = extension_1 := by
+  constructor
+  · exact Candidate.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    cases h7
+    cases h8
+    rfl
+
 
 def sourceFields (c : Candidate) : List String := [carrierName c.carrier, sectorsName c.sectors, returnName c.«return», depthName c.depth, supportName c.support, joinName c.join, domainName c.domain, provenanceName c.provenance, extensionName c.extension]
 

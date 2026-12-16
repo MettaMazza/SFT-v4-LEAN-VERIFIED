@@ -1,5 +1,11 @@
+import SFT.Host.RationalArithmetic
 import SFT.MathematicsTranslation.QuantumCommunicationOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.QuantumCommunicationWitnesses
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open QuantumCommunicationOperations
 def component (relations : List String) : Nat → Bool
  | 1 => ([("held","held"),("returned","returned")].map Prod.fst).eraseDups.length==2

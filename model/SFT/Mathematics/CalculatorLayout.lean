@@ -117,9 +117,37 @@ def constructor (available : List String) : StateM Builder Unit := do
  emit entry "focus_set" [] []
 def constructorCalls (available : List String) : List Canonical.Value := ((constructor available).run {}).2.calls
 def initialState (places : Int := 18) : CalculatorGUI.State := {session := {places := places}}
+set_option genInjectivity false in
 inductive LaunchResult where
  | halt (message : String)
  | run (places : Int)
+
+theorem LaunchResult.halt.inj {message message_1 : String} (h : LaunchResult.halt message = LaunchResult.halt message_1) :
+    message = message_1 := by
+  cases h
+  exact rfl
+
+theorem LaunchResult.halt.inj_iff {message message_1 : String} :
+    LaunchResult.halt message = LaunchResult.halt message_1 ↔ message = message_1 := by
+  constructor
+  · exact LaunchResult.halt.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem LaunchResult.run.inj {places places_1 : Int} (h : LaunchResult.run places = LaunchResult.run places_1) :
+    places = places_1 := by
+  cases h
+  exact rfl
+
+theorem LaunchResult.run.inj_iff {places places_1 : Int} :
+    LaunchResult.run places = LaunchResult.run places_1 ↔ places = places_1 := by
+  constructor
+  · exact LaunchResult.run.inj
+  · rintro h0
+    cases h0
+    rfl
+
 def launch (tkAvailable : Bool) (places : Int := 18) : LaunchResult :=
  if tkAvailable then .run places else .halt "this Python installation does not include the standard Tk graphical library; the terminal calculator remains available"
 def launchCalls (tkAvailable : Bool) (available : List String) : Except String (List Canonical.Value) :=

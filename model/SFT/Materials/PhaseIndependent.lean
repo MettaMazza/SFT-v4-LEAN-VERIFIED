@@ -1,6 +1,14 @@
+import SFT.MathematicsTranslation.FiniteSort
+import SFT.Host.RationalArithmetic
 import SFT.Materials.PhaseLedgerSource
 import Std
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.PhaseIndependent
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def relation : String → Except String String
@@ -17,44 +25,44 @@ def relation : String → Except String String
  | _ => throw "unknown phase claim"
 
 def reconstruct (cid : String) : Bool := Id.run do
- if cid.endsWith "LEDGER-001" then
+ if SFT.Host.Text.isPrefix "LEDGER-001".toUTF8.data.toList.reverse cid.toUTF8.data.toList.reverse then
   let ns : List Rat := [2,3,5]
   let ps := ns.map (· / ns.sum)
   return ps == [1/5,3/10,1/2] && ps.sum == 1
- if cid.endsWith "LEVER-002" then
+ if SFT.Host.Text.isPrefix "LEVER-002".toUTF8.data.toList.reverse cid.toUTF8.data.toList.reverse then
   let l : Rat := 2
   let x : Rat := 4
   let r : Rat := 8
   let a := (r-x)/(r-l)
   let b := (x-l)/(r-l)
   return a == 2/3 && b == 1/3 && l*a+r*b == x
- if cid.endsWith "HANDOFF-003" then
+ if SFT.Host.Text.isPrefix "HANDOFF-003".toUTF8.data.toList.reverse cid.toUTF8.data.toList.reverse then
   let ps := [[("x",2),("y",3)],[("x",2),("y",3)]]
   return ["x","y"].all fun k => (ps.map (fun p => p.lookup k)).eraseDups.length == 1
- if cid.endsWith "RETENTION-004" then
+ if SFT.Host.Text.isPrefix "RETENTION-004".toUTF8.data.toList.reverse cid.toUTF8.data.toList.reverse then
   let p := ["held","held","held","escaped"]
-  return (p.take 3).length == 3 && p[3]? == some "escaped"
- if cid.endsWith "INSTABILITY-005" then
+  return (p.take 3).length == 3 && (p.drop 3).head? == some "escaped"
+ if SFT.Host.Text.isPrefix "INSTABILITY-005".toUTF8.data.toList.reverse cid.toUTF8.data.toList.reverse then
   let (l,c,r) := (2,5,3)
   return decide (c+c > l+r) && c+c-l-r == 5
- if cid.endsWith "MARTENSITIC-006" then
+ if SFT.Host.Text.isPrefix "MARTENSITIC-006".toUTF8.data.toList.reverse cid.toUTF8.data.toList.reverse then
   let xs := [("a",[1,1,1],"x-forward",1),("b",[2,1,1],"x-forward",1)]
   return (xs.map Prod.fst).eraseDups.length == xs.length && xs.all (fun x => decide (x.2.2.2 ≥ 1))
- if cid.endsWith "RECONSTRUCTIVE-007" then
+ if SFT.Host.Text.isPrefix "RECONSTRUCTIVE-007".toUTF8.data.toList.reverse cid.toUTF8.data.toList.reverse then
   let atoms := ["a","b","c"]
-  let norm := fun es : List (List String) => (es.map (fun e => e.mergeSort (· ≤ ·))).eraseDups
+  let norm := fun es : List (List String) => (es.map (fun e => (SFT.MathematicsTranslation.FiniteSort.sort e SFT.Host.Text.le))).eraseDups
   let a := norm [["a","b"],["b","c"]]
   let b := norm [["a","c"],["b","c"]]
   return a.any (fun e => !b.contains e) && b.any (fun e => !a.contains e) && (a++b).all (fun e => e.all atoms.contains)
- if cid.endsWith "DISORDER-008" then
+ if SFT.Host.Text.isPrefix "DISORDER-008".toUTF8.data.toList.reverse cid.toUTF8.data.toList.reverse then
   let a := ["a","b","a","b"]
   let b := ["a","a","b","b"]
   let n := ((a.zip b).filter (fun x => x.1 == x.2)).length
-  return a.mergeSort (· ≤ ·) == b.mergeSort (· ≤ ·) && (n : Rat)/(a.length : Rat) == 1/2
- if cid.endsWith "ARREST-009" then
+  return (SFT.MathematicsTranslation.FiniteSort.sort a SFT.Host.Text.le) == (SFT.MathematicsTranslation.FiniteSort.sort b SFT.Host.Text.le) && (n : Rat)/(a.length : Rat) == 1/2
+ if SFT.Host.Text.isPrefix "ARREST-009".toUTF8.data.toList.reverse cid.toUTF8.data.toList.reverse then
   let (r,o) := (5,2)
   return decide (o < r ∧ o ≥ 1)
- if cid.endsWith "TEMPERATURE-010" then
+ if SFT.Host.Text.isPrefix "TEMPERATURE-010".toUTF8.data.toList.reverse cid.toUTF8.data.toList.reverse then
   let a : Nat × Nat × Option Nat × Nat := (1,8,none,8)
   let b : Nat × Nat × Option Nat × Nat := (2,7,some 2,8)
   return a.2.2.1.isNone && ((b.2.2.1.getD 0 : Nat) : Rat)/(b.2.2.2 : Rat) == 1/4 && decide (a.1 < b.1)

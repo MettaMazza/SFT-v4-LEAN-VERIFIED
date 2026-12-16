@@ -5,10 +5,26 @@ open SFT.Mathematics.ProbabilityObservations SFT.Mathematics.GeometryTopology
 open SFT.Mathematics.DiscreteObjects SFT.Mathematics.AlgebraOperations
 open SFT.Foundation.Count.TraceDerivation
 
+set_option genInjectivity false in
 structure Forward where
   support : List String
   mapping : Observation
   total : ∀ x, x ∈ support → ∃ y, image mapping x = some y
+
+theorem Forward.mk.inj {support : List String} {mapping : SFT.Mathematics.ProbabilityObservations.Observation} {total : ∀ (x : String), x ∈ support → ∃ y, SFT.Mathematics.GeometryTopology.image mapping x = Option.some y} {support_1 : List String} {mapping_1 : SFT.Mathematics.ProbabilityObservations.Observation} {total_1 : ∀ (x : String), x ∈ support_1 → ∃ y, SFT.Mathematics.GeometryTopology.image mapping_1 x = Option.some y} (h : Forward.mk support mapping total = Forward.mk support_1 mapping_1 total_1) :
+    support = support_1 ∧ mapping = mapping_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Forward.mk.inj_iff {support : List String} {mapping : SFT.Mathematics.ProbabilityObservations.Observation} {total : ∀ (x : String), x ∈ support → ∃ y, SFT.Mathematics.GeometryTopology.image mapping x = Option.some y} {support_1 : List String} {mapping_1 : SFT.Mathematics.ProbabilityObservations.Observation} {total_1 : ∀ (x : String), x ∈ support_1 → ∃ y, SFT.Mathematics.GeometryTopology.image mapping_1 x = Option.some y} :
+    Forward.mk support mapping total = Forward.mk support_1 mapping_1 total_1 ↔ support = support_1 ∧ mapping = mapping_1 := by
+  constructor
+  · exact Forward.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 set_option genInjectivity false in
 structure Attempt where

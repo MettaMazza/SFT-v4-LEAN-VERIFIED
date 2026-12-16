@@ -12,8 +12,8 @@ partial def convert : SFT.Host.EntryIO.Json → Except String Canonical.Value
  | .bool b => .ok (.boolean b)
  | .str s => .ok (.text s)
  | .num n => do return .integer (← SFT.Host.EntryIO.Json.getInt? (.num n))
- | .arr xs => do return .array (← xs.toList.mapM convert)
- | .obj o => do return .object (← o.toArray.toList.mapM fun (k,v)=>do return (k,← convert v))
+ | .arr xs => do return .array (← xs.mapM convert)
+ | .obj o => do return .object (← o.mapM fun (k,v)=>do return (k,← convert v))
 open SFT.Chemistry.PhotoluminescenceSource
 def protectedSnapshot (j : SFT.Host.EntryIO.Json) : Except String SFT.Physics.HostilePackage.Snapshot := do
  let pairs ← (← (← j.getObjVal? "file_hashes").getArr?).toList.mapM fun row => do
@@ -35,8 +35,8 @@ def main : IO Unit := do
  let extracted ← IO.ofExcept (jextracted.toList.mapM fun j=>do
   let path ← j.getObjValAs? String "path"
   let pages := (j.getObjValAs? Nat "pdf_pages").toOption.getD 0
-  let xml := (j.getObjValAs? Bool "xml_parsed").toOption.getD false
-  let workbook := (j.getObjValAs? Bool "workbook_opened").toOption.getD false
+  let xml := (j.getObjValD "xml_parsed").isTrue
+  let workbook := (j.getObjValD "workbook_opened").isTrue
   pure (⟨path,pages,xml,workbook⟩ : Extracted))
  let inputs ← IO.ofExcept (row.getObjVal? "xml_passage_texts" >>= SFT.Host.EntryIO.Json.getArr? >>= fun xs=>xs.toList.mapM SFT.Host.EntryIO.Json.getStr?)
  let (recorded,extent) ← IO.ofExcept (sourcePrefix analysis inventory files extracted)

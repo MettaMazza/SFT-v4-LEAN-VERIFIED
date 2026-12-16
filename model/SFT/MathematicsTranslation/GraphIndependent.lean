@@ -1,7 +1,15 @@
+import SFT.Host.RationalArithmetic
+import SFT.Host.DecimalText
 import SFT.MathematicsTranslation.FiniteSort
 import SFT.MathematicsTranslation.CombIndependent
 import SFT.Chemistry.HandoffSource
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.GraphIndependent
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 open SFT.MathematicsTranslation.CombIndependent (choose permutations words selected)
@@ -34,15 +42,15 @@ def maxflowcut :=
  let arcs : List (Nat × Nat × Nat) := [(0,1,2),(0,2,1),(1,2,1),(1,3,1),(2,3,2)]
  let fs := arcs.foldl (fun acc e => acc.flatMap fun f => (List.range (e.2.2+1)).map fun x => f ++ [x]) ([[]] : List (List Nat))
  let flows := fs.filterMap fun f =>
-   if f[0]! == f[2]!+f[3]! && f[1]!+f[2]! == f[4]! then some (f[0]!+f[1]!) else none
+   if (f.drop (0)).head! == (f.drop (2)).head!+(f.drop (3)).head! && (f.drop (1)).head!+(f.drop (2)).head! == (f.drop (4)).head! then some ((f.drop (0)).head!+(f.drop (1)).head!) else none
  let cuts := (words [0,1] 2).map fun bits =>
-   let side := [0] ++ (if bits[0]! == 1 then [1] else []) ++ (if bits[1]! == 1 then [2] else [])
+   let side := [0] ++ (if (bits.drop (0)).head! == 1 then [1] else []) ++ (if (bits.drop (1)).head! == 1 then [2] else [])
    ((arcs.filter fun (x,y,_) => side.contains x && !side.contains y).map fun e => e.2.2).sum
  flows.max? == cuts.min? && cuts.min? == some 3
 
 def colour (k : Nat) :=
  let es : List Edge := [(0,1),(1,2),(2,3),(3,4),(4,0)]
- (words (List.range k) 5).any fun c => es.all fun (a,b) => c[a]! != c[b]!
+ (words (List.range k) 5).any fun c => es.all fun (a,b) => (c.drop (a)).head! != (c.drop (b)).head!
 
 def spectral :=
  let m := [[3,2,2,2],[2,3,2,2],[2,2,3,2],[2,2,2,3]]
@@ -50,14 +58,14 @@ def spectral :=
  let p := [1,0,0,0]
  let q := [0,1,0,0]
  mul [1,1,1,1] == [9,9,9,9] && List.zipWith Nat.add (mul p) q == List.zipWith Nat.add (mul q) p &&
- ((List.range 4).map fun i => m[i]![i]!).sum == 12
+ ((List.range 4).map fun i => (((m.drop (i)).head!).drop (i)).head!).sum == 12
 
 def witness : Nat → Bool
  | 1 =>
    let c : List Edge := [(1,2),(2,3),(3,4),(4,1)]
    let r : List Edge := [(1,3),(3,2),(2,4),(4,1)]
    let ps := permutations 4 [1,2,3,4]
-   let image := fun (p : List Nat) => c.map fun (a,b) => (p[a-1]!,p[b-1]!)
+   let image := fun (p : List Nat) => c.map fun (a,b) => ((p.drop (a-1)).head!,(p.drop (b-1)).head!)
    (ps.any fun p => sameEdges (image p) r) && (ps.filter fun p => sameEdges (image p) c).length == 8
  | 2 =>
    let c : List Edge := [(1,2),(2,3),(3,4),(4,1)]
@@ -65,7 +73,7 @@ def witness : Nat → Bool
  | 3 => maxflowcut
  | 4 =>
    let vs := [1,2,3,4]
-   let es := (choose 2 vs).map fun p => (p[0]!,p[1]!)
+   let es := (choose 2 vs).map fun p => ((p.drop (0)).head!,(p.drop (1)).head!)
    ((choose 3 es).filterM (conn vs)).toOption.map List.length == some 16
  | 5 => (4:Int)-6+4 == 2 && decide (10 > 9)
  | 6 => !(colour 2) && colour 3
@@ -107,15 +115,15 @@ def axes (relation : String) : List (String × String) := [("anonymous-or-lost-v
 def surface (relation : String) : List String × String :=
  let ds := axes relation
  let forms := ds.foldl (fun acc p => acc.flatMap fun xs => [xs ++ [p.1],xs ++ [p.2]]) ([[]] : List (List String))
- (forms.map (String.intercalate "__"),String.intercalate "__" (ds.map Prod.snd))
+ (forms.map (SFT.Host.Text.intercalate "__"),SFT.Host.Text.intercalate "__" (ds.map Prod.snd))
 
 -- Python dictionary construction retains the last decision for each key.
 def put (ds : List (String × Bool)) (k : String) (b : Bool) :=
  (k,b) :: ds.filter (fun p => p.1 != k)
 
 def reconstruct (cid : String) (sealedDoc : Value) : Except String (Value × Nat) := do
- let some i := ((cid.splitOn "-").getLast?.getD "").toNat? | throw "invalid claim suffix"
- let some relation := relations[if i == 0 then relations.length-1 else i-1]? | throw "relation index out of range"
+ let some i := SFT.Host.DecimalText.parse (((SFT.Host.Text.chars cid).reverse.takeWhile (· != '-')).reverse) | throw "invalid claim suffix"
+ let some relation := (relations.drop (if i == 0 then relations.length-1 else i-1)).head? | throw "relation index out of range"
  let (ids,survivor) := surface relation
  let received ← (← rows (← field sealedDoc "census") "candidates").mapM fun r => str r "candidate_id"
  let mut decisions : List (String × Bool) := []

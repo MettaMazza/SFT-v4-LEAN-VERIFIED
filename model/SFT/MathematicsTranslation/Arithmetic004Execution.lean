@@ -1,8 +1,10 @@
+import SFT.Foundation.FractionReduction
 import SFT.MathematicsTranslation.Arithmetic004
 import SFT.MathematicsTranslation.Binding1694
 import SFT.MathematicsTranslation.ArithmeticExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Arithmetic004Execution
 open Arithmetic.Entry004
 
@@ -50,8 +52,60 @@ theorem oneAdmitted : ∃ cs, Admitted spec.dimensions cs ∧ ∀ ys, Admitted s
 end SFT.MathematicsTranslation.Arithmetic004Execution
 
 namespace SFT.MathematicsTranslation.Arithmetic
+private theorem filteredMember (p : Nat → Bool) (xs : List Nat) (x : Nat) :
+    x ∈ xs.filter p ↔ x ∈ xs ∧ p x = true := by
+  induction xs with
+  | nil => exact ⟨(fun h => nomatch h), (fun h => nomatch h.1)⟩
+  | cons y ys ih =>
+    cases hy : p y with
+    | false =>
+      rw [List.filter_cons_of_neg (by rw [hy]; decide)]
+      constructor
+      · intro h
+        exact ⟨List.Mem.tail _ (ih.mp h).1, (ih.mp h).2⟩
+      · intro ⟨h,hp⟩
+        cases h with
+        | head => rw [hy] at hp; cases hp
+        | tail _ h => exact ih.mpr ⟨h,hp⟩
+    | true =>
+      rw [List.filter_cons_of_pos hy]
+      constructor
+      · intro h
+        cases h with
+        | head => exact ⟨.head _,hy⟩
+        | tail _ h => exact ⟨.tail _ (ih.mp h).1,(ih.mp h).2⟩
+      · intro ⟨h,hp⟩
+        cases h with
+        | head => exact .head _
+        | tail _ h => exact .tail _ (ih.mpr ⟨h,hp⟩)
+private theorem segment (a m d : Nat) :
+    d ∈ List.range' a m ↔ a ≤ d ∧ d < a+m := by
+  induction m generalizing a with
+  | zero => exact ⟨fun h => (nomatch h),fun h => False.elim (Nat.not_lt_of_ge h.1 h.2)⟩
+  | succ m ih =>
+    rw [List.range'_succ]
+    constructor
+    · intro h
+      cases h with
+      | head => exact ⟨Nat.le_refl _,Nat.succ_le_succ (Nat.le_add_right _ _)⟩
+      | tail _ t =>
+        obtain ⟨l,u⟩ := (ih _).mp t
+        rw [Nat.succ_add] at u
+        exact ⟨Nat.le_trans (Nat.le_succ _) l,u⟩
+    · rintro ⟨l,u⟩
+      cases Nat.lt_or_eq_of_le l with
+      | inl lt => exact .tail _ ((ih _).mpr ⟨lt,by rw [Nat.succ_add]; exact u⟩)
+      | inr e => cases e; exact .head _
 theorem divisorMembership (n d : Nat) :
     d ∈ divisors n ↔ 1 ≤ d ∧ d ≤ n ∧ n % d = 0 := by
-  simp only [divisors, interval, List.mem_filter, List.mem_range'_1, beq_iff_eq]
-  omega
+  unfold divisors interval
+  rw [Nat.succ_sub_succ_eq_sub]
+  refine (filteredMember _ _ _).trans ?_
+  have seg := segment 1 n d
+  rw [Nat.one_add] at seg
+  constructor
+  · rintro ⟨h,e⟩
+    exact ⟨(seg.mp h).1,Nat.le_of_lt_succ (seg.mp h).2,Nat.eq_of_beq_eq_true e⟩
+  · rintro ⟨lo,hi,e⟩
+    exact ⟨seg.mpr ⟨lo,Nat.succ_le_succ hi⟩,by rw [e];rfl⟩
 end SFT.MathematicsTranslation.Arithmetic

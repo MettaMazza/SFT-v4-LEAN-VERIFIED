@@ -1,7 +1,14 @@
+import SFT.Host.RationalArithmetic
 import SFT.Chemistry.HandoffSource
 import Init.Data.Rat.Basic
 
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.AIXIndependent
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def exactPartition (scores : List Rat) : Option (List Rat) := do
@@ -15,7 +22,7 @@ abbrev AttentionRow := List Nat × List Rat × Rat
 def attention (tokens : List Rat) : Option (List AttentionRow) :=
   tokens.zipIdx.mapM fun (query,target) => do
     let sources := List.range (target+1)
-    let values ← sources.mapM fun source => tokens[source]?
+    let values ← sources.mapM fun source => (tokens.drop source).head?
     let weights ← exactPartition (values.map (query * ·))
     let out := (weights.zip values).foldl (fun acc (w,v) => acc + w*v) 0
     return (sources,weights,out)
@@ -50,8 +57,8 @@ def reconstruct (claim : String) (domains : List (String × String))
     (operational : List Bool) (sealedDoc : Value) : Except String Value := do
   let coordinates := domains.foldl (fun acc (a,b) =>
     acc.flatMap fun xs => [xs ++ [a],xs ++ [b]]) ([[]] : List (List String))
-  let generated := coordinates.map (String.intercalate "__")
-  let survivor := String.intercalate "__" (domains.map Prod.snd)
+  let generated := coordinates.map (SFT.Host.Text.intercalate "__")
+  let survivor := SFT.Host.Text.intercalate "__" (domains.map Prod.snd)
   let census ← field sealedDoc "census"
   let received ← (← rows census "candidates").mapM fun r => str r "candidate_id"
   let mut decisions : List (String × Option Int) := []
@@ -158,7 +165,7 @@ def teacherChecks : Except String (List Bool) := do
     teacher == [some (1/4),some (1/2),some (1/4)],
     (teacher.filterMap id).foldl (·+·) 0 == 1, current == (2,some (1/2)),
     better == (2,some (1/4)) && better.2.any (fun x => current.2.any fun y => decide (x < y)),
-    tied == ["held","parallel-held"], fields.all fun field => field.all fun s => !(s.contains "teacher")]
+    tied == ["held","parallel-held"], fields.all fun field => field.all fun s => !(SFT.Host.Text.contains s "teacher")]
 
 def validateTeacher (sealedDoc : Value) : Except String Value := do
   reconstruct teacherClaim teacherDomains (← teacherChecks) sealedDoc

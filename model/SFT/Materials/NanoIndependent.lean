@@ -1,7 +1,14 @@
+import SFT.Host.RationalArithmetic
 import SFT.MathematicsTranslation.FiniteSort
 import SFT.Materials.NanoLedgerSource
 import Std
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.NanoIndependent
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def relation : String → Except String String
@@ -22,9 +29,9 @@ def reconstruct (cid : String) : Bool :=
   (5,1,1) == (5,1,1),["ab","bc"].length+1 == ["a","b","c"].length,decide (4 ≤ 5) && ["ground","excited"].length == 2,
   decide ((56:Rat)/64 < 26/27),decide ((1:Rat) < 3/2 ∧ (3:Rat)/2 < 2),[("a","b"),("b","c")].length == 2,
   ((List.range 6).map Nat.succ).find? (fun n => n%2 == 0 && n%3 == 0) == some 6,(4:Rat)/(3+2) == 4/5,
-  SFT.MathematicsTranslation.FiniteSort.sort [["p1","p2"],["p3"]].flatten.eraseDups (· ≤ ·) == ["p1","p2","p3"]]
+  SFT.MathematicsTranslation.FiniteSort.sort [["p1","p2"],["p3"]].flatten.eraseDups SFT.Host.Text.le == ["p1","p2","p3"]]
  let ids := ["SFT-MAT-NANO-SIZE-SHAPE-DISTRIBUTION-001", "SFT-MAT-NANO-NANOWIRE-CONFINEMENT-002", "SFT-MAT-NANO-LAYER-STACKING-003", "SFT-MAT-NANO-QUANTUM-DOT-CONFINEMENT-004", "SFT-MAT-NANO-SURFACE-VOLUME-DOMINANCE-005", "SFT-MAT-NANO-PHASE-MELTING-BOUNDARY-006", "SFT-MAT-NANO-QUANTUM-COLLECTIVE-STATE-007", "SFT-MAT-NANO-MOIRE-SUPERSTRUCTURE-008", "SFT-MAT-NANO-NANOCOMPOSITE-INTERFACE-DENSITY-009", "SFT-MAT-NANO-AGGREGATION-DISPERSION-CUSTODY-010"]
- tests[ids.idxOf cid]?.getD false
+ (tests.drop (ids.idxOf cid)).head?.getD false
 
 def surface (cid : String) : Except String (List String × String) := do
  let axes := [("label-only","complete-positive-nanomaterial-carrier"),

@@ -4,9 +4,24 @@ namespace SFT.Physics.NuclearSequenceSource
 open SFT.Host
 
 -- The source guard treats booleans and every non-integer JSON value alike.
+set_option genInjectivity false in
 inductive Coordinate where
  | integer : Int → Coordinate
  | other
+
+theorem Coordinate.integer.inj {a a_1 : Int} (h : Coordinate.integer a = Coordinate.integer a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Coordinate.integer.inj_iff {a a_1 : Int} :
+    Coordinate.integer a = Coordinate.integer a_1 ↔ a = a_1 := by
+  constructor
+  · exact Coordinate.integer.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 set_option genInjectivity false in
 structure Record where

@@ -1,17 +1,24 @@
 import SFT.MathematicsTranslation.FormalMachineOperations
 import SFT.MathematicsTranslation.FormalComputationIndependent
 
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.FormalMachineWitnesses
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open FormalComputation FormalMachineOperations
 
 -- Enumerate complete shuffles by extending a prefix, as in the validator.
-def shuffles (a b trace : Word) : Language :=
-  match a,b with
-  | [],[] => [trace]
-  | x::xs,[] => shuffles xs [] (trace++[x])
-  | [],y::ys => shuffles [] ys (trace++[y])
-  | x::xs,y::ys => union (shuffles xs (y::ys) (trace++[x])) (shuffles (x::xs) ys (trace++[y]))
-termination_by a.length+b.length
+private def finishTrace : Word → Word → Language
+  | [], t => [t]
+  | y::ys, t => finishTrace ys (t++[y])
+private def extendTrace (x : String) (rest : Word → Word → Language) : Word → Word → Language
+  | [], t => rest [] (t++[x])
+  | y::ys, t => union (rest (y::ys) (t++[x])) (extendTrace x rest ys (t++[y]))
+def shuffles : Word → Word → Word → Language
+  | [] => finishTrace
+  | x::xs => extendTrace x (shuffles xs)
 
 def run (p : List Instruction) : Option Word × List (String × Word) :=
   let result := p.foldlM (m := Option) (fun (v,trace) (op,arg) => do

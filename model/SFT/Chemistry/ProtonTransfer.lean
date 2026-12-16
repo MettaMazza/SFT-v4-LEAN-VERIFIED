@@ -28,9 +28,24 @@ def admit (raw : Raw) : Except String Raw :=
  if !SourceText.nonblank raw.donor || !SourceText.nonblank raw.acceptor || decide (raw.donor=raw.acceptor) then
   .error "a transfer requires distinct named endpoint occurrences"
  else .ok raw
+set_option genInjectivity false in
 structure Transfer where
  raw : Raw
  accepted : admit raw=.ok raw
+
+theorem Transfer.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} (h : Transfer.mk raw accepted = Transfer.mk raw_1 accepted_1) :
+    raw = raw_1 := by
+  cases h
+  exact rfl
+
+theorem Transfer.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} :
+    Transfer.mk raw accepted = Transfer.mk raw_1 accepted_1 ↔ raw = raw_1 := by
+  constructor
+  · exact Transfer.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def flow (raw : Raw) : Flow HeldLabel String := ⟨raw.carrier,raw.donor,.output raw.acceptor⟩
 def input (raw : Raw) := (raw.carrier,raw.donor)

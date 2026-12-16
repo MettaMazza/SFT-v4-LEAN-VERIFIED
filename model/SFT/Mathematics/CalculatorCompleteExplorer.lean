@@ -90,9 +90,37 @@ def dependencies (e : Explorer) (id : String) : List String :=
    | some s => s.dependencies
 -- The explicit stack is the source recursive DFS: enter marks visited before
 -- children; leave appends after children, including cycles and shared parents.
+set_option genInjectivity false in
 inductive Visit where
  | enter (id : String)
  | leave (id : String)
+
+theorem Visit.enter.inj {id id_1 : String} (h : Visit.enter id = Visit.enter id_1) :
+    id = id_1 := by
+  cases h
+  exact rfl
+
+theorem Visit.enter.inj_iff {id id_1 : String} :
+    Visit.enter id = Visit.enter id_1 ↔ id = id_1 := by
+  constructor
+  · exact Visit.enter.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Visit.leave.inj {id id_1 : String} (h : Visit.leave id = Visit.leave id_1) :
+    id = id_1 := by
+  cases h
+  exact rfl
+
+theorem Visit.leave.inj_iff {id id_1 : String} :
+    Visit.leave id = Visit.leave id_1 ↔ id = id_1 := by
+  constructor
+  · exact Visit.leave.inj
+  · rintro h0
+    cases h0
+    rfl
+
 def chainLoop (e : Explorer) : Nat → List Visit → List String → List String → List String
  | 0,_,_,ordered => ordered
  | fuel+1,todo,seen,ordered => match todo with

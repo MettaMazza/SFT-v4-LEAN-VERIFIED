@@ -1,10 +1,16 @@
+import SFT.MathematicsTranslation.FiniteSort
 import SFT.MathematicsTranslation.SecurityOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.SecurityObservations
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open FormalComputation ComputabilityOperations AlgorithmOperations SecurityOperations
 def mapping : Edges := [("a","x"),("b","y"),("c","z")]
 def observation : Nat → Bool
   | 1 => view "A" ["pk"] [("query","left")] ["one-query"] "invert"==("A",["pk"],[("query","left")],["one-query"],"invert")
-  | 2 => (support "left").mergeSort==(support "right").mergeSort && (support "left").mergeSort==fibres
+  | 2 => (FiniteSort.sort (support "left") SFT.Host.Text.le)==(FiniteSort.sort (support "right") SFT.Host.Text.le) && (FiniteSort.sort (support "left") SFT.Host.Text.le)==fibres
   | 3 => support "left"==fibres && support "right"==["right","left"]
   | 4 => inverse mapping "z" ["a","b"]==some "absent-from-declared-query-support" && inverse mapping "z" ["a","b","c"]==some "c"
   | 5 => (fibres.map fun s => (s,(generator s).getLast!))==[("left","left"),("right","right")]
@@ -20,13 +26,13 @@ def observation : Nat → Bool
   | 15 => let (t,k):=establish "left" "right"; k==("left","right") && t.length==2
   | 16 => (combinations 2 (shares "left")).all (fun s => recover s=="left") && recover ((shares "right").take 1)=="insufficient-shares"
   | 17 => extract [("left","secret"),("right","secret")]=="secret" && extract [("left","secret")]=="insufficient-transcripts"
-  | 18 => let (r,s):=views "left"; r.mergeSort (fun a b => a.1 < b.1 || (a.1 == b.1 && a.2 ≤ b.2)) == s.mergeSort (fun a b => a.1 < b.1 || (a.1 == b.1 && a.2 ≤ b.2))
+  | 18 => let (r,s):=views "left"; (FiniteSort.sort r (fun a b => !(SFT.Host.Text.le b.1 a.1) || (a.1 == b.1 && SFT.Host.Text.le a.2 b.2))) == (FiniteSort.sort s (fun a b => !(SFT.Host.Text.le b.1 a.1) || (a.1 == b.1 && SFT.Host.Text.le a.2 b.2)))
   | 19 => let (o,v):=multi ["right","left"]; o==fibres && v.length==2
   | 20 => (transfer ["a","b"] "right").any fun (v,s,_) => v=="b" && s.2.2=="choice-hidden"
   | 21 => budgets.length==8
   | 22 => let channels := (["ciphertext"],["time","power"],"engineering-translation"); channels.2.2=="engineering-translation"
   | 23 => let r:=("registered","separately-registered",false); r.2.2==false
-  | 24 => ["classical-protocol","quantum-channel-handoff","quantum-computation-owner"][1]? == some "quantum-channel-handoff"
+  | 24 => (["classical-protocol","quantum-channel-handoff","quantum-computation-owner"].drop 1).head? == some "quantum-channel-handoff"
   | 25 => true
   | _ => false
 end SFT.MathematicsTranslation.SecurityObservations

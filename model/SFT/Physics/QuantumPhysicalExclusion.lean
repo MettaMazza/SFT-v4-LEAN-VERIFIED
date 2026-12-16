@@ -2,9 +2,25 @@ import SFT.Physics.QuantumPhysicalIdentity
 namespace SFT.Physics.QuantumPhysicalExclusion
 open QuantumPhysicalIdentity
 
+set_option genInjectivity false in
 structure Occupant (Word Cell : Type) where
   word : Word
   cell : Cell
+
+theorem Occupant.mk.inj {Word Cell : Type} {word : Word} {cell : Cell} {word_1 : Word} {cell_1 : Cell} (h : Occupant.mk word cell = Occupant.mk word_1 cell_1) :
+    word = word_1 ∧ cell = cell_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Occupant.mk.inj_iff {Word Cell : Type} {word : Word} {cell : Cell} {word_1 : Word} {cell_1 : Cell} :
+    Occupant.mk word cell = Occupant.mk word_1 cell_1 ↔ word = word_1 ∧ cell = cell_1 := by
+  constructor
+  · exact Occupant.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 -- Alternating exchange retains an opposite held orientation, not a signed magnitude.
 def alternating {Constituent : Type} (orientation : Pair Constituent → MechanicalLocation.Held)

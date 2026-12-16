@@ -2,16 +2,50 @@ import SFT.Materials.PointDefect
 namespace SFT.Materials.Vacancy
 -- MATERIALS_OBLIGATIONS[18]: the absence is the occupant state of a retained
 -- reference site. It is not site deletion or a scalar amount.
+set_option genInjectivity false in
 inductive Occupant (Content : Type) where
  | emptyOne
  | occupied (content : Content)
 
+theorem Occupant.occupied.inj {Content : Type} {content content_1 : Content} (h : Occupant.occupied content = Occupant.occupied content_1) :
+    content = content_1 := by
+  cases h
+  exact rfl
+
+theorem Occupant.occupied.inj_iff {Content : Type} {content content_1 : Content} :
+    Occupant.occupied content = Occupant.occupied content_1 ↔ content = content_1 := by
+  constructor
+  · exact Occupant.occupied.inj
+  · rintro h0
+    cases h0
+    rfl
+
+
+set_option genInjectivity false in
 structure SiteRecord (Content : Type) where
  site : String
  referenceOccupant : Content
  occupant : Occupant Content
  provenance : SFT.Host.Canonical.Value
  boundary : String
+
+theorem SiteRecord.mk.inj {Content : Type} {site : String} {referenceOccupant : Content} {occupant : Occupant Content} {provenance : SFT.Host.Canonical.Value} {boundary site_1 : String} {referenceOccupant_1 : Content} {occupant_1 : Occupant Content} {provenance_1 : SFT.Host.Canonical.Value} {boundary_1 : String} (h : SiteRecord.mk site referenceOccupant occupant provenance boundary = SiteRecord.mk site_1 referenceOccupant_1 occupant_1 provenance_1 boundary_1) :
+    site = site_1 ∧ referenceOccupant = referenceOccupant_1 ∧ occupant = occupant_1 ∧ provenance = provenance_1 ∧ boundary = boundary_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem SiteRecord.mk.inj_iff {Content : Type} {site : String} {referenceOccupant : Content} {occupant : Occupant Content} {provenance : SFT.Host.Canonical.Value} {boundary site_1 : String} {referenceOccupant_1 : Content} {occupant_1 : Occupant Content} {provenance_1 : SFT.Host.Canonical.Value} {boundary_1 : String} :
+    SiteRecord.mk site referenceOccupant occupant provenance boundary = SiteRecord.mk site_1 referenceOccupant_1 occupant_1 provenance_1 boundary_1 ↔ site = site_1 ∧ referenceOccupant = referenceOccupant_1 ∧ occupant = occupant_1 ∧ provenance = provenance_1 ∧ boundary = boundary_1 := by
+  constructor
+  · exact SiteRecord.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 variable {Content : Type}
 def vacate (record : SiteRecord Content) : SiteRecord Content :=

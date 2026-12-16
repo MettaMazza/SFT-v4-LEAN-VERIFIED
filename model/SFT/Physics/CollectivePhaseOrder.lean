@@ -6,6 +6,7 @@ open SFT.Mathematics.GraphOperations SFT.Mathematics.DiscreteObjects
 def inducedGraph (cells : CollectiveCoarseGrain.NetworkObservation) (members : List String) : GeneratedGraph :=
  ⟨members,cells.graph.edges.filter (fun edge => has members edge.1 && has members edge.2)⟩
 
+set_option genInjectivity false in
 structure OrderedRegion where
  cells : CollectiveCoarseGrain.NetworkObservation
  macrostate : ThermoTemperature.Macrostate
@@ -13,6 +14,21 @@ structure OrderedRegion where
  sameObservation : macrostate.observation = cells.observation
  connected : ∀ a b, a ∈ macrostate.members → b ∈ macrostate.members →
    PathWitness (inducedGraph cells macrostate.members) a b
+
+theorem OrderedRegion.mk.inj {cells : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {macrostate : SFT.Physics.ThermoTemperature.Macrostate} {sameSupport : SFT.Physics.ThermoTemperature.Macrostate.support macrostate = SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph cells)} {sameObservation : SFT.Physics.ThermoTemperature.Macrostate.observation macrostate = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.observation cells} {connected : ∀ (a b : String), a ∈ SFT.Physics.ThermoTemperature.Macrostate.members macrostate → b ∈ SFT.Physics.ThermoTemperature.Macrostate.members macrostate → SFT.Mathematics.GraphOperations.PathWitness (inducedGraph cells (SFT.Physics.ThermoTemperature.Macrostate.members macrostate)) a b} {cells_1 : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {macrostate_1 : SFT.Physics.ThermoTemperature.Macrostate} {sameSupport_1 : SFT.Physics.ThermoTemperature.Macrostate.support macrostate_1 = SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph cells_1)} {sameObservation_1 : SFT.Physics.ThermoTemperature.Macrostate.observation macrostate_1 = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.observation cells_1} {connected_1 : ∀ (a b : String), a ∈ SFT.Physics.ThermoTemperature.Macrostate.members macrostate_1 → b ∈ SFT.Physics.ThermoTemperature.Macrostate.members macrostate_1 → SFT.Mathematics.GraphOperations.PathWitness (inducedGraph cells_1 (SFT.Physics.ThermoTemperature.Macrostate.members macrostate_1)) a b} (h : OrderedRegion.mk cells macrostate sameSupport sameObservation connected = OrderedRegion.mk cells_1 macrostate_1 sameSupport_1 sameObservation_1 connected_1) :
+    cells = cells_1 ∧ macrostate = macrostate_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem OrderedRegion.mk.inj_iff {cells : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {macrostate : SFT.Physics.ThermoTemperature.Macrostate} {sameSupport : SFT.Physics.ThermoTemperature.Macrostate.support macrostate = SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph cells)} {sameObservation : SFT.Physics.ThermoTemperature.Macrostate.observation macrostate = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.observation cells} {connected : ∀ (a b : String), a ∈ SFT.Physics.ThermoTemperature.Macrostate.members macrostate → b ∈ SFT.Physics.ThermoTemperature.Macrostate.members macrostate → SFT.Mathematics.GraphOperations.PathWitness (inducedGraph cells (SFT.Physics.ThermoTemperature.Macrostate.members macrostate)) a b} {cells_1 : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {macrostate_1 : SFT.Physics.ThermoTemperature.Macrostate} {sameSupport_1 : SFT.Physics.ThermoTemperature.Macrostate.support macrostate_1 = SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph cells_1)} {sameObservation_1 : SFT.Physics.ThermoTemperature.Macrostate.observation macrostate_1 = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.observation cells_1} {connected_1 : ∀ (a b : String), a ∈ SFT.Physics.ThermoTemperature.Macrostate.members macrostate_1 → b ∈ SFT.Physics.ThermoTemperature.Macrostate.members macrostate_1 → SFT.Mathematics.GraphOperations.PathWitness (inducedGraph cells_1 (SFT.Physics.ThermoTemperature.Macrostate.members macrostate_1)) a b} :
+    OrderedRegion.mk cells macrostate sameSupport sameObservation connected = OrderedRegion.mk cells_1 macrostate_1 sameSupport_1 sameObservation_1 connected_1 ↔ cells = cells_1 ∧ macrostate = macrostate_1 := by
+  constructor
+  · exact OrderedRegion.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 def fraction (o : OrderedRegion) := ThermoStatisticalWeight.weight o.macrostate
 

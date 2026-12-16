@@ -1,5 +1,12 @@
+import SFT.Host.RationalArithmetic
+import SFT.MathematicsTranslation.FiniteSort
 import SFT.MathematicsTranslation.SecurityOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.LearningOperations
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open FormalComputation ComputabilityOperations
 abbrev Row := String × Word × String
 abbrev Hyp := Nat × String
@@ -7,7 +14,7 @@ def samples : List Row := [("e1",["held","open"],"left"),("e2",["open","held"],"
 def alternatives (ps : List Nat) := ps.flatMap fun p => ["left","right"].map (p,·)
 def family := alternatives [0,1]
 def best : Hyp := (0,"left")
-def classify (h : Hyp) (fs : Word) := (fs[h.1]?).map fun f => if f=="held" then h.2 else SecurityOperations.flip h.2
+def classify (h : Hyp) (fs : Word) := ((fs.drop (h.1)).head?).map fun f => if f=="held" then h.2 else SecurityOperations.flip h.2
 def risk (h : Hyp) (rows : List Row) : Option Rat := do
   if rows.isEmpty then none else
     let errors ← rows.mapM fun (_,fs,t) => return (← classify h fs) != t
@@ -26,7 +33,7 @@ def shattered (ps : Language) (hs : List Hyp) := do
   let vs ← realized ps hs
   return (vs.length==(products ["left","right"] ps.length).length,vs)
 def sufficient (rs : List Row) (indexes : List Nat) :=
-  let coords:=fun (r : Row) => indexes.map (fun i => r.2.1[i]?)
+  let coords:=fun (r : Row) => indexes.map (fun i => (r.2.1.drop i).head?)
   rs.all fun a => rs.all fun b => coords a != coords b || a.2.2==b.2.2
 def partitions (items : Word) (assignments : Language) := assignments.map fun s =>
   ["a","b"].map fun k => ((items.zip s).filter (·.2==k)).map Prod.fst
@@ -34,23 +41,34 @@ def posterior (prior likelihood : List (String × Rat)) : Option (List (String �
   let w : List (String × Rat) ← prior.mapM (m:=Option) fun (k,v) => return (k,v*(← likelihood.lookup k))
   let total := (w.map Prod.snd).sum
   if total==0 then none else some (w.map fun (k,v) => (k,v/total))
+private def descend (transition measure : Nat → Nat) :
+    (bound x : Nat) → measure x ≤ bound → Option (Nat × List Nat)
+  | 0,x,h =>
+    let y := transition x
+    if y==x then some (x,[x]) else
+    if lt : measure y < measure x then (Nat.not_lt_zero _ (Nat.lt_of_lt_of_le lt h)).elim else none
+  | k+1,x,h =>
+    let y := transition x
+    if y==x then some (x,[x]) else
+    if lt : measure y < measure x then do
+      let (v,t) ← descend transition measure k y (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le lt h))
+      return (v,x::t)
+    else none
 def descent (transition measure : Nat → Nat) (x : Nat) : Option (Nat × List Nat) :=
-  let y:=transition x
-  if y==x then some (x,[x]) else
-  if h : measure y < measure x then do
-    let (v,t) ← descent transition measure y
-    return (v,x::t)
-  else none
-termination_by measure x
+  descend transition measure (measure x) x (Nat.le_refl _)
 def online (ps ts : Word) (c : String) :=
   (((ps.zip ts).filter fun (a,b) => a != b).length,(ts.filter (· != c)).length)
 abbrev Item := Nat × Nat × String × Word
+private def pathLE : Word → Word → Bool
+  | [],_ => true
+  | _::_,[] => false
+  | x::xs,y::ys => if x==y then pathLE xs ys else SFT.Host.Text.le x y
 def itemLE (a b : Item) :=
   if a.1 != b.1 then decide (a.1<b.1) else if a.2.1 != b.2.1 then decide (a.2.1<b.2.1) else
-  if a.2.2.1 != b.2.2.1 then decide (a.2.2.1<b.2.2.1) else compare a.2.2.2 b.2.2.2 != Ordering.gt
+  if a.2.2.1 != b.2.2.1 then SFT.Host.Text.le a.2.2.1 b.2.2.1 else pathLE a.2.2.2 b.2.2.2
 abbrev Frontier := List Item
 def planStep (g : List (String × List (String × Nat))) (h : List (String × Nat)) (target : String) (q : Frontier) : Option (Sum (Nat × Word) Frontier) := do
-  let sorted := q.mergeSort itemLE
+  let sorted := FiniteSort.sort q itemLE
   let (_,cost,k,path)::rest := sorted | none
   if k==target then return .inl (cost,path)
   let add ← ((g.lookup k).getD []).mapM fun (n,w) => return (cost+w+(← h.lookup n),cost+w,n,path++[n])

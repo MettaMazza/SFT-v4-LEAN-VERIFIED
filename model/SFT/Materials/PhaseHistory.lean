@@ -2,6 +2,7 @@ import SFT.Physics.CollectivePhaseOrder
 namespace SFT.Materials.PhaseHistory
 open SFT.Physics
 
+set_option genInjectivity false in
 structure Record (Carrier : Type) where
  first : MechanicalEvents.Event CollectivePhaseOrder.OrderedRegion
  last : MechanicalEvents.Event CollectivePhaseOrder.OrderedRegion
@@ -14,6 +15,27 @@ structure Record (Carrier : Type) where
  content : MechanicalConservation.Network String Carrier
  conditions : SFT.Host.Canonical.Value
  hysteresisBoundary : SFT.Host.Canonical.Value
+
+theorem Record.mk.inj {Carrier : Type} {first last : SFT.Physics.MechanicalEvents.Event SFT.Physics.CollectivePhaseOrder.OrderedRegion} {path : SFT.Physics.MechanicalEvents.Path first last} {initialRecurrence finalRecurrence : SFT.Physics.MechanicalDuration.Recurrence (String × List String)} {initialClass : SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.MechanicalDuration.Recurrence.first initialRecurrence) = SFT.Physics.CollectivePhaseOrder.fibreView (SFT.Physics.QuantityCarrier.Observation.carrier first)} {finalClass : SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.MechanicalDuration.Recurrence.first finalRecurrence) = SFT.Physics.CollectivePhaseOrder.fibreView (SFT.Physics.QuantityCarrier.Observation.carrier last)} {changed : SFT.Physics.CollectivePhaseOrder.fibreView (SFT.Physics.QuantityCarrier.Observation.carrier first) ≠ SFT.Physics.CollectivePhaseOrder.fibreView (SFT.Physics.QuantityCarrier.Observation.carrier last)} {content : SFT.Physics.MechanicalConservation.Network String Carrier} {conditions hysteresisBoundary : SFT.Host.Canonical.Value} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event SFT.Physics.CollectivePhaseOrder.OrderedRegion} {path_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {initialRecurrence_1 finalRecurrence_1 : SFT.Physics.MechanicalDuration.Recurrence (String × List String)} {initialClass_1 : SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.MechanicalDuration.Recurrence.first initialRecurrence_1) = SFT.Physics.CollectivePhaseOrder.fibreView (SFT.Physics.QuantityCarrier.Observation.carrier first_1)} {finalClass_1 : SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.MechanicalDuration.Recurrence.first finalRecurrence_1) = SFT.Physics.CollectivePhaseOrder.fibreView (SFT.Physics.QuantityCarrier.Observation.carrier last_1)} {changed_1 : SFT.Physics.CollectivePhaseOrder.fibreView (SFT.Physics.QuantityCarrier.Observation.carrier first_1) ≠ SFT.Physics.CollectivePhaseOrder.fibreView (SFT.Physics.QuantityCarrier.Observation.carrier last_1)} {content_1 : SFT.Physics.MechanicalConservation.Network String Carrier} {conditions_1 hysteresisBoundary_1 : SFT.Host.Canonical.Value} (h : Record.mk first last path initialRecurrence finalRecurrence initialClass finalClass changed content conditions hysteresisBoundary = Record.mk first_1 last_1 path_1 initialRecurrence_1 finalRecurrence_1 initialClass_1 finalClass_1 changed_1 content_1 conditions_1 hysteresisBoundary_1) :
+    first = first_1 ∧ last = last_1 ∧ path ≍ path_1 ∧ initialRecurrence = initialRecurrence_1 ∧ finalRecurrence = finalRecurrence_1 ∧ content = content_1 ∧ conditions = conditions_1 ∧ hysteresisBoundary = hysteresisBoundary_1 := by
+  cases h
+  exact ⟨rfl, rfl, HEq.rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {Carrier : Type} {first last : SFT.Physics.MechanicalEvents.Event SFT.Physics.CollectivePhaseOrder.OrderedRegion} {path : SFT.Physics.MechanicalEvents.Path first last} {initialRecurrence finalRecurrence : SFT.Physics.MechanicalDuration.Recurrence (String × List String)} {initialClass : SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.MechanicalDuration.Recurrence.first initialRecurrence) = SFT.Physics.CollectivePhaseOrder.fibreView (SFT.Physics.QuantityCarrier.Observation.carrier first)} {finalClass : SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.MechanicalDuration.Recurrence.first finalRecurrence) = SFT.Physics.CollectivePhaseOrder.fibreView (SFT.Physics.QuantityCarrier.Observation.carrier last)} {changed : SFT.Physics.CollectivePhaseOrder.fibreView (SFT.Physics.QuantityCarrier.Observation.carrier first) ≠ SFT.Physics.CollectivePhaseOrder.fibreView (SFT.Physics.QuantityCarrier.Observation.carrier last)} {content : SFT.Physics.MechanicalConservation.Network String Carrier} {conditions hysteresisBoundary : SFT.Host.Canonical.Value} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event SFT.Physics.CollectivePhaseOrder.OrderedRegion} {path_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {initialRecurrence_1 finalRecurrence_1 : SFT.Physics.MechanicalDuration.Recurrence (String × List String)} {initialClass_1 : SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.MechanicalDuration.Recurrence.first initialRecurrence_1) = SFT.Physics.CollectivePhaseOrder.fibreView (SFT.Physics.QuantityCarrier.Observation.carrier first_1)} {finalClass_1 : SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.MechanicalDuration.Recurrence.first finalRecurrence_1) = SFT.Physics.CollectivePhaseOrder.fibreView (SFT.Physics.QuantityCarrier.Observation.carrier last_1)} {changed_1 : SFT.Physics.CollectivePhaseOrder.fibreView (SFT.Physics.QuantityCarrier.Observation.carrier first_1) ≠ SFT.Physics.CollectivePhaseOrder.fibreView (SFT.Physics.QuantityCarrier.Observation.carrier last_1)} {content_1 : SFT.Physics.MechanicalConservation.Network String Carrier} {conditions_1 hysteresisBoundary_1 : SFT.Host.Canonical.Value} :
+    Record.mk first last path initialRecurrence finalRecurrence initialClass finalClass changed content conditions hysteresisBoundary = Record.mk first_1 last_1 path_1 initialRecurrence_1 finalRecurrence_1 initialClass_1 finalClass_1 changed_1 content_1 conditions_1 hysteresisBoundary_1 ↔ first = first_1 ∧ last = last_1 ∧ path ≍ path_1 ∧ initialRecurrence = initialRecurrence_1 ∧ finalRecurrence = finalRecurrence_1 ∧ content = content_1 ∧ conditions = conditions_1 ∧ hysteresisBoundary = hysteresisBoundary_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    cases h7
+    rfl
+
 
 variable {Carrier : Type}
 

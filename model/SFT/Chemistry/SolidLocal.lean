@@ -54,9 +54,37 @@ def sameBond (a b : Bond) : Bool := sameLabel a.1 b.1 && sameLabel a.2 b.2
 def distinctBonds : List Bond → Bool
  | [] => true
  | b::bs => !(bs.any (sameBond b)) && distinctBonds bs
+set_option genInjectivity false in
 inductive Constituent where
  | emptyOne : String → Constituent
  | support : List HeldLabel → Constituent
+
+theorem Constituent.emptyOne.inj {a a_1 : String} (h : Constituent.emptyOne a = Constituent.emptyOne a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Constituent.emptyOne.inj_iff {a a_1 : String} :
+    Constituent.emptyOne a = Constituent.emptyOne a_1 ↔ a = a_1 := by
+  constructor
+  · exact Constituent.emptyOne.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Constituent.support.inj {a a_1 : List SFT.Physics.CapabilityValues.HeldLabel} (h : Constituent.support a = Constituent.support a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Constituent.support.inj_iff {a a_1 : List SFT.Physics.CapabilityValues.HeldLabel} :
+    Constituent.support a = Constituent.support a_1 ↔ a = a_1 := by
+  constructor
+  · exact Constituent.support.inj
+  · rintro h0
+    cases h0
+    rfl
+
 set_option genInjectivity false in
 structure Solid where
  motif : HeldLabel

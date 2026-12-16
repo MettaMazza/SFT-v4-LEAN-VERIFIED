@@ -25,12 +25,18 @@ theorem constructorRows (carrier law : HeldLabel) (rows : List (String × String
   else if !distinct (rows.map Prod.fst) || !distinct (rows.map Prod.snd) then
   Except.error "molecular transition must be a finite bijection"
   else Except.ok (Process.mk carrier rows law)) = .ok process at accepted
- split at accepted <;> try { cases accepted }
- split at accepted <;> try { cases accepted }
- split at accepted <;> try { cases accepted }
- rename_i nonempty
- split at accepted <;> try { cases accepted }
- rename_i unique
+ by_cases chemical : (!SFT.Host.Text.equal carrier.family "molecular-carrier") = true
+ · rw [ite_eq_left chemical] at accepted; cases accepted
+ rw [ite_eq_right chemical] at accepted
+ by_cases lawful : (!SFT.Host.Text.equal law.family "admitted-chemical-transition-law") = true
+ · rw [ite_eq_left lawful] at accepted; cases accepted
+ rw [ite_eq_right lawful] at accepted
+ by_cases nonempty : (rows.isEmpty) = true
+ · rw [ite_eq_left nonempty] at accepted; cases accepted
+ rw [ite_eq_right nonempty] at accepted
+ by_cases unique : (!distinct (rows.map Prod.fst) || !distinct (rows.map Prod.snd)) = true
+ · rw [ite_eq_left unique] at accepted; cases accepted
+ rw [ite_eq_right unique] at accepted
  have sources : distinct (rows.map Prod.fst) = true := by
   cases h : distinct (rows.map Prod.fst) with
   | true => rfl

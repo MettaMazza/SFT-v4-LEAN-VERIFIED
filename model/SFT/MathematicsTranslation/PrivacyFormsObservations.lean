@@ -1,5 +1,11 @@
+import SFT.MathematicsTranslation.FiniteSort
 import SFT.MathematicsTranslation.InformationKernel
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.PrivacyForms
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 abbrev Labels := List String
 def secrets : Labels := ["L","R"]
 def people : Labels := ["a","b","c","d"]
@@ -12,7 +18,7 @@ def possible (c : String) := secrets.filter fun s => enc.any fun r => r.1==s && 
 def distinctions [BEq α] (domain : Labels) (f : String → α) :=
  (pairs domain).filter fun (a,b) => f a != f b
 def fibres (rows : List (String × String)) :=
- ((rows.map Prod.snd).eraseDups.mergeSort).map fun k => (k,(rows.filter (fun r => r.2==k)).map Prod.fst)
+ ((FiniteSort.sort (rows.map Prod.snd).eraseDups SFT.Host.Text.le)).map fun k => (k,(rows.filter (fun r => r.2==k)).map Prod.fst)
 def pairLabel (s : String) := if ["a","b"].contains s then "x" else "y"
 def utility (s : String) := if ["a","b"].contains s then "L" else "R"
 def secondLabel (s : String) := if ["a","c"].contains s then "u" else "v"

@@ -23,6 +23,13 @@ namespace SFT.Materials.SustSubstitutionExecution
 open SustLedgerLaws
 set_option maxRecDepth 4000
 
+private theorem natSelf (a : Nat) : (a == a) = true := by
+  induction a with
+  | zero => rfl
+  | succ a ih => exact ih
+local instance : LawfulBEq Nat where
+ rfl := natSelf _
+ eq_of_beq := Nat.eq_of_beq_eq_true
 theorem functionSetBoundary :
     substitutionRecords "a" "b" [2,1,2] [1,2] [2,2,1] "c" =
       .ok ("a","b",[2,1,2],"c",true) ∧

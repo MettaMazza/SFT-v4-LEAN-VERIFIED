@@ -1,6 +1,13 @@
+import SFT.Host.RationalArithmetic
 import SFT.Materials.ClassLedgerSource
 import Std
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.ClassIndependent
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def relation : String → Except String String
@@ -26,7 +33,7 @@ def reconstruct (cid : String) : Bool :=
   [["softens","reshape","retains-chain"],["crosslinked","permanent-shape","does-not-commonly-soften"],["elastic","deform","recover"]].eraseDups.length == 3,
   ["left","middle","right"].zip ["middle","right"] == [("left","middle"),("middle","right")],(6:Rat)/(4+6+3) == 6/13]
  let ids := ["SFT-MAT-CLASS-SOLID-SOLUTION-ALLOY-001", "SFT-MAT-CLASS-INTERMETALLIC-ORDER-002", "SFT-MAT-CLASS-HIGH-ENTROPY-BOUNDARY-003", "SFT-MAT-CLASS-REFRACTORY-UHT-004", "SFT-MAT-CLASS-CEMENTITIOUS-CONCRETE-005", "SFT-MAT-CLASS-FIBRE-REINFORCED-006", "SFT-MAT-CLASS-PARTICLE-REINFORCED-007", "SFT-MAT-CLASS-METALLIC-GLASS-008", "SFT-MAT-CLASS-CERAMIC-SUBCLASSES-009", "SFT-MAT-CLASS-POLYMER-SUBCLASSES-010", "SFT-MAT-CLASS-FUNCTIONALLY-GRADED-011", "SFT-MAT-CLASS-ARCHITECTED-CELLULAR-012"]
- tests[ids.idxOf cid]?.getD false
+ (tests.drop (ids.idxOf cid)).head?.getD false
 
 def surface (cid : String) : Except String (List String × String) := do
  let axes := [("class-name-only","complete-positive-material-carrier"),

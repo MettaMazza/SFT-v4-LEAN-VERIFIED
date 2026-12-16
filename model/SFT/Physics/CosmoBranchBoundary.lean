@@ -31,13 +31,45 @@ def externalRows (inputs : MeasuredInputs) : ExternalKind → List String
  | .historicalInitialState => inputs.historicalInitialState
  | .inferredChronology => inputs.inferredChronology
 
+set_option genInjectivity false in
 structure PhysicsRelations (Emission Observation SourceClock ObserverClock Cell Carrier : Type) where
  evolution : CosmoStructureGrowth.Evolution
  observations : List (CosmoRedshift.Record Emission Observation SourceClock ObserverClock Cell Carrier)
 
+theorem PhysicsRelations.mk.inj {Emission Observation SourceClock ObserverClock Cell Carrier : Type} {evolution : SFT.Physics.CosmoStructureGrowth.Evolution} {observations : List (SFT.Physics.CosmoRedshift.Record Emission Observation SourceClock ObserverClock Cell Carrier)} {evolution_1 : SFT.Physics.CosmoStructureGrowth.Evolution} {observations_1 : List (SFT.Physics.CosmoRedshift.Record Emission Observation SourceClock ObserverClock Cell Carrier)} (h : PhysicsRelations.mk evolution observations = PhysicsRelations.mk evolution_1 observations_1) :
+    evolution = evolution_1 ∧ observations = observations_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem PhysicsRelations.mk.inj_iff {Emission Observation SourceClock ObserverClock Cell Carrier : Type} {evolution : SFT.Physics.CosmoStructureGrowth.Evolution} {observations : List (SFT.Physics.CosmoRedshift.Record Emission Observation SourceClock ObserverClock Cell Carrier)} {evolution_1 : SFT.Physics.CosmoStructureGrowth.Evolution} {observations_1 : List (SFT.Physics.CosmoRedshift.Record Emission Observation SourceClock ObserverClock Cell Carrier)} :
+    PhysicsRelations.mk evolution observations = PhysicsRelations.mk evolution_1 observations_1 ↔ evolution = evolution_1 ∧ observations = observations_1 := by
+  constructor
+  · exact PhysicsRelations.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+
+set_option genInjectivity false in
 structure Handoff (Emission Observation SourceClock ObserverClock Cell Carrier : Type) where
  physics : PhysicsRelations Emission Observation SourceClock ObserverClock Cell Carrier
  measured : MeasuredInputs
+
+theorem Handoff.mk.inj {Emission Observation SourceClock ObserverClock Cell Carrier : Type} {physics : PhysicsRelations Emission Observation SourceClock ObserverClock Cell Carrier} {measured : MeasuredInputs} {physics_1 : PhysicsRelations Emission Observation SourceClock ObserverClock Cell Carrier} {measured_1 : MeasuredInputs} (h : Handoff.mk physics measured = Handoff.mk physics_1 measured_1) :
+    physics = physics_1 ∧ measured = measured_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Handoff.mk.inj_iff {Emission Observation SourceClock ObserverClock Cell Carrier : Type} {physics : PhysicsRelations Emission Observation SourceClock ObserverClock Cell Carrier} {measured : MeasuredInputs} {physics_1 : PhysicsRelations Emission Observation SourceClock ObserverClock Cell Carrier} {measured_1 : MeasuredInputs} :
+    Handoff.mk physics measured = Handoff.mk physics_1 measured_1 ↔ physics = physics_1 ∧ measured = measured_1 := by
+  constructor
+  · exact Handoff.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {Emission Observation SourceClock ObserverClock Cell Carrier : Type}
 local notation "Transfer" => Handoff Emission Observation SourceClock ObserverClock Cell Carrier

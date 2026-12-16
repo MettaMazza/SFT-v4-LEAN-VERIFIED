@@ -1,5 +1,10 @@
 import SFT.Chemistry.HandoffSource
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.ReconciliationWitness
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 def natural (row : Value) (k : String) : Except String Nat := do
  let .integer (.ofNat n) ← field row k | throw ("expected nonnegative integer " ++ k)
@@ -7,7 +12,7 @@ def natural (row : Value) (k : String) : Except String Nat := do
 def expected := [55,26,30,28,42,22,16,28,28,22,8]
 def countWitness (i : Nat) (vector row : Value) : Except String Bool := do
  if i ≤ 10 then
-   let n := expected[i-1]!
+   let n := (expected.drop (i-1)).head!
    let rs ← strings (← field row "receipt_hashes")
    return (← natural row "claim_count") == n && rs.length == n && rs.eraseDups.length == n
  if i == 11 then
@@ -34,6 +39,6 @@ def readWitness (check : Nat → Value → Value → Except String Bool) (i : Na
  if fileHash bytes != hash then return false
  let vector ← decode bytes
  let rs ← rows vector "records"
- let some row := rs[if i == 0 then rs.length-1 else i-1]? | throw "IndexError"
+ let some row := (rs.drop (if i == 0 then rs.length-1 else i-1)).head? | throw "IndexError"
  check i vector (← field row "exact_observation")
 end SFT.MathematicsTranslation.ReconciliationWitness

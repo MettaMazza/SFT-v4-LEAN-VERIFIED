@@ -3,6 +3,7 @@ namespace SFT.Chemistry.AntiaromaticDistinction
 open SFT.Host SFT.Physics.CapabilityValues
 open MulticentreSupport (sameLabel sameWord)
 open AromaticRecurrence (Cell completeCells sameLayer)
+set_option genInjectivity false in
 inductive RecurrenceSupport where
  | emptyOne : String → RecurrenceSupport
  | positive : PositiveCount → RecurrenceSupport
@@ -57,6 +58,18 @@ theorem StabilityOrder.mk.inj_iff {x0 x1 x2 x3 x4 y0 y1 y2 y3 y4} : StabilityOrd
     rfl
 
 
+theorem RecurrenceSupport.emptyOne.inj {a0 b0 : String} (h : RecurrenceSupport.emptyOne a0 = RecurrenceSupport.emptyOne b0) : a0 = b0 := by cases h; exact rfl
+theorem RecurrenceSupport.emptyOne.inj_iff {a0 b0 : String} : RecurrenceSupport.emptyOne a0 = RecurrenceSupport.emptyOne b0 ↔ a0 = b0 := by
+  refine ⟨RecurrenceSupport.emptyOne.inj,?_⟩
+  rintro h0
+  cases h0
+  rfl
+theorem RecurrenceSupport.positive.inj {a0 b0 : PositiveCount} (h : RecurrenceSupport.positive a0 = RecurrenceSupport.positive b0) : a0 = b0 := by cases h; exact rfl
+theorem RecurrenceSupport.positive.inj_iff {a0 b0 : PositiveCount} : RecurrenceSupport.positive a0 = RecurrenceSupport.positive b0 ↔ a0 = b0 := by
+  refine ⟨RecurrenceSupport.positive.inj,?_⟩
+  rintro h0
+  cases h0
+  rfl
 def completePlane : HeldLabel := ⟨"cycle-geometry-state","complete-common-plane",rfl,rfl⟩
 def brokenPlane : HeldLabel := ⟨"cycle-geometry-state","out-of-plane-break",rfl,rfl⟩
 def completeConjugation : HeldLabel := ⟨"cycle-support-state","complete-conjugated-support",rfl,rfl⟩

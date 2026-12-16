@@ -4,6 +4,7 @@ import SFT.MathematicsTranslation.Binding2235
 import SFT.MathematicsTranslation.InformationHandoffExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.InformationHandoff005Execution
 open InformationHandoff.Entry005
 
@@ -13,15 +14,15 @@ def specification := spec
 set_option maxRecDepth 12000
 set_option maxHeartbeats 4000000
 
-theorem independentObservation : InformationHandoffIndependent.witness 5 = true := by first | decide +kernel | cbv
+theorem independentObservation : InformationHandoffIndependent.witness 5 = true := by first | decide +kernel | rfl
 
-theorem exactObservation : observed = true := by first | decide +kernel | cbv
+theorem exactObservation : observed = true := by first | decide +kernel | rfl
 
 def joinedCheck : Bool :=
   FiniteProductCensus.join (InformationKernel.candidateRecords spec) (survivorId spec)
 
 theorem distinctNamesAndOneSurvivor : joinedCheck = true :=
-  FiniteProductCensus.info spec (by first | decide +kernel | cbv) (by decide +kernel) (by decide +kernel)
+  FiniteProductCensus.info spec (by first | decide +kernel | rfl) (by decide +kernel) (by decide +kernel)
 
 theorem declaredSize : coordinateCount spec.dimensions = 256 := by decide +kernel
 

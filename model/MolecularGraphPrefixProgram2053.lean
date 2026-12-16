@@ -48,7 +48,7 @@ def main : IO Unit := do
  let input ← IO.ofExcept (SFT.Host.EntryIO.Json.parse raw)
  let document ← IO.ofExcept (field input "analysis_document" >>= decodeDocument (raw.utf8ByteSize+1))
  let files ← (authorities ++ artifacts).mapM fun (path,_)=>do
-  let bytes ← IO.FS.readBinFile (System.FilePath.mk "work/pinned1312" / path)
+  let bytes ← IO.FS.readBinFile (if (path.toUTF8.data.toList.headD 0).toNat == 47 then path else "work/pinned1312/" ++ path)
   pure (⟨path,bytes⟩ : SFT.Materials.MaterialSource.Snapshot)
  let result ← IO.ofExcept (sourcePrefix document files)
  SFT.Host.EntryIO.println (SFT.Host.Canonical.render (.object [("count",.integer result.count),("bytes",.integer result.bytes),("vector_hash",.text result.vectorHash)]))

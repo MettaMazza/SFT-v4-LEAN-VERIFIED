@@ -213,11 +213,27 @@ private theorem actualCountSuccessor (n g : Nat) (hn : 0<n) (hg : 0<g) :
  apply natRatioCongruence
  unfold nextN nextG
  rw [nextGapCounts]
+set_option genInjectivity false in
 private structure Counts where
  n : Nat
  g : Nat
  hn : 0<n
  hg : 0<g
+
+private theorem Counts.mk.inj {n g : Nat} {hn : 0 < n} {hg : 0 < g} {n_1 g_1 : Nat} {hn_1 : 0 < n_1} {hg_1 : 0 < g_1} (h : Counts.mk n g hn hg = Counts.mk n_1 g_1 hn_1 hg_1) :
+    n = n_1 ∧ g = g_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+private theorem Counts.mk.inj_iff {n g : Nat} {hn : 0 < n} {hg : 0 < g} {n_1 g_1 : Nat} {hn_1 : 0 < n_1} {hg_1 : 0 < g_1} :
+    Counts.mk n g hn hg = Counts.mk n_1 g_1 hn_1 hg_1 ↔ n = n_1 ∧ g = g_1 := by
+  constructor
+  · exact Counts.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 private def nextCounts (p : Counts) : Counts := ⟨nextN p.n p.g,nextG p.n p.g,nextNPositive p.n p.g p.hg,nextGPositive p.n p.g p.hg⟩
 private def sourceCounts : Nat → Counts
  | 0 => ⟨7,4,by decide,by decide⟩

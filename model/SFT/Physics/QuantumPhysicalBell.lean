@@ -2,12 +2,31 @@ import SFT.Physics.QuantumPhysicalEntanglement
 namespace SFT.Physics.QuantumPhysicalBell
 
 -- A complete generated record includes both settings and the common preparation.
+set_option genInjectivity false in
 structure Event (Preparation LeftSetting RightSetting LeftOutput RightOutput : Type) where
   preparation : Preparation
   leftSetting : LeftSetting
   rightSetting : RightSetting
   leftOutput : LeftOutput
   rightOutput : RightOutput
+
+theorem Event.mk.inj {Preparation LeftSetting RightSetting LeftOutput RightOutput : Type} {preparation : Preparation} {leftSetting : LeftSetting} {rightSetting : RightSetting} {leftOutput : LeftOutput} {rightOutput : RightOutput} {preparation_1 : Preparation} {leftSetting_1 : LeftSetting} {rightSetting_1 : RightSetting} {leftOutput_1 : LeftOutput} {rightOutput_1 : RightOutput} (h : Event.mk preparation leftSetting rightSetting leftOutput rightOutput = Event.mk preparation_1 leftSetting_1 rightSetting_1 leftOutput_1 rightOutput_1) :
+    preparation = preparation_1 ∧ leftSetting = leftSetting_1 ∧ rightSetting = rightSetting_1 ∧ leftOutput = leftOutput_1 ∧ rightOutput = rightOutput_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Event.mk.inj_iff {Preparation LeftSetting RightSetting LeftOutput RightOutput : Type} {preparation : Preparation} {leftSetting : LeftSetting} {rightSetting : RightSetting} {leftOutput : LeftOutput} {rightOutput : RightOutput} {preparation_1 : Preparation} {leftSetting_1 : LeftSetting} {rightSetting_1 : RightSetting} {leftOutput_1 : LeftOutput} {rightOutput_1 : RightOutput} :
+    Event.mk preparation leftSetting rightSetting leftOutput rightOutput = Event.mk preparation_1 leftSetting_1 rightSetting_1 leftOutput_1 rightOutput_1 ↔ preparation = preparation_1 ∧ leftSetting = leftSetting_1 ∧ rightSetting = rightSetting_1 ∧ leftOutput = leftOutput_1 ∧ rightOutput = rightOutput_1 := by
+  constructor
+  · exact Event.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 def completeInput {P LS RS LO RO : Type} (e : Event P LS RS LO RO) :=
   (e.preparation,e.leftSetting,e.rightSetting)

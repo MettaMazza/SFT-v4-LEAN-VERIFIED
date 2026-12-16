@@ -1,12 +1,18 @@
+import SFT.MathematicsTranslation.FiniteSort
 import SFT.MathematicsTranslation.InformationKernel
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.QuantumRecords
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 abbrev Word := String × String
 def fibre := ["L","R"]
 def cart (a b : List String) := a.flatMap fun x => b.map (x,·)
 def joint := cart fibre fibre
 def full : List Word := [("L","L"),("L","R"),("R","L"),("R","R")]
 def paired : List Word := [("L","L"),("R","R")]
-def marginals (r : List Word) := ((r.map Prod.fst).eraseDups.mergeSort,(r.map Prod.snd).eraseDups.mergeSort)
+def marginals (r : List Word) := ((FiniteSort.sort (r.map Prod.fst).eraseDups SFT.Host.Text.le),(FiniteSort.sort (r.map Prod.snd).eraseDups SFT.Host.Text.le))
 def factorable (r : List Word) := let (a,b) := marginals r; r==cart a b
 def label (w : Word) := if w.1==w.2 then "same" else "different"
 def classes := joint.map fun w => (w,label w)

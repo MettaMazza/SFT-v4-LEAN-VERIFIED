@@ -83,7 +83,7 @@ theorem exactTrace (env : Environment) (e : Expr) (result : Result)
 theorem positiveBase (env : Environment) (part : SFT.Foundation.ExactOperations.PositiveFraction)
     (unique : distinct (env.map Prod.fst) = true) : Meaning env (.value (some (.positive part))) (.ok (.positive part)) := by
   apply reconstructMeaning
-  unfold evaluate; rw [unique]; rfl
+  exact SymbolicEvaluation.replay _ _ _ unique (.value part)
 
 theorem joinAssembly (env : Environment) (l r : Expr) (a b : Number)
     (unique : distinct (env.map Prod.fst) = true)
@@ -116,15 +116,29 @@ theorem equalResults (env : Environment) (left right : Expr)
   · intro h; exact reconstructMeaning _ _ _ (same.symm.trans (resultMap _ _ _ h))
   · intro h; exact reconstructMeaning _ _ _ (same.trans (resultMap _ _ _ h))
 
+private def joinValue (a b : Result) : Result :=
+  match a with
+  | .error reason => .error reason
+  | .ok x => match b with
+    | .error reason => .error reason
+    | .ok y => .ok (add x y)
+private theorem evalJoin (env : Environment) (l r : Expr) (h : distinct (env.map Prod.fst) = true) :
+    evaluate env (.join l r) = joinValue (evaluate env l) (evaluate env r) := by
+  have raw : evaluate env (.join l r) =
+      (if distinct (env.map Prod.fst) then joinValue (evaluate env l) (evaluate env r)
+       else .error "binding identity occurs twice") := rfl
+  rw [raw,h]; rfl
+
 theorem joinMeaning (env : Environment) (a b c d : Expr)
     (left : SameMeaning env a b) (right : SameMeaning env c d) :
     SameMeaning env (.join a c) (.join b d) := by
   apply equalResults
   have il := sameResults _ _ _ left
   have ir := sameResults _ _ _ right
-  unfold evaluate
-  dsimp only
-  rw [il,ir]
+  cases h : distinct (env.map Prod.fst) with
+  | false => rw [duplicateEnvironment _ _ h,duplicateEnvironment _ _ h]
+  | true => rw [evalJoin _ _ _ h,evalJoin env b d h,il,ir]
+
 
 theorem contextualMeaning (env : Environment) (context : Context) (left right : Expr)
     (same : SameMeaning env left right) : SameMeaning env (plug context left) (plug context right) := by

@@ -56,6 +56,7 @@ theorem distinctPhases (c : Context) : donor c≠receiver c := by
  | firstToSecond => exact SurfaceAdsorption.phaseIdentitiesDiffer c.boundary
  | secondToFirst => exact fun same => SurfaceAdsorption.phaseIdentitiesDiffer c.boundary same.symm
 
+set_option genInjectivity false in
 structure Crossing (c : Context) where
  carrier : HeldLabel
  sameSpecies : carrier=c.species
@@ -64,6 +65,25 @@ structure Crossing (c : Context) where
  receiverBefore : List HeldLabel
  receiverAfter : List HeldLabel
  interfaceRecord : SFT.Host.Canonical.Value
+
+theorem Crossing.mk.inj {c : Context} {carrier : HeldLabel} {sameSpecies : carrier = Context.species c} {donorBefore donorAfter receiverBefore receiverAfter : List HeldLabel} {interfaceRecord : SFT.Host.Canonical.Value} {carrier_1 : HeldLabel} {sameSpecies_1 : carrier_1 = Context.species c} {donorBefore_1 donorAfter_1 receiverBefore_1 receiverAfter_1 : List HeldLabel} {interfaceRecord_1 : SFT.Host.Canonical.Value} (h : Crossing.mk carrier sameSpecies donorBefore donorAfter receiverBefore receiverAfter interfaceRecord = Crossing.mk carrier_1 sameSpecies_1 donorBefore_1 donorAfter_1 receiverBefore_1 receiverAfter_1 interfaceRecord_1) :
+    carrier = carrier_1 ∧ donorBefore = donorBefore_1 ∧ donorAfter = donorAfter_1 ∧ receiverBefore = receiverBefore_1 ∧ receiverAfter = receiverAfter_1 ∧ interfaceRecord = interfaceRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Crossing.mk.inj_iff {c : Context} {carrier : HeldLabel} {sameSpecies : carrier = Context.species c} {donorBefore donorAfter receiverBefore receiverAfter : List HeldLabel} {interfaceRecord : SFT.Host.Canonical.Value} {carrier_1 : HeldLabel} {sameSpecies_1 : carrier_1 = Context.species c} {donorBefore_1 donorAfter_1 receiverBefore_1 receiverAfter_1 : List HeldLabel} {interfaceRecord_1 : SFT.Host.Canonical.Value} :
+    Crossing.mk carrier sameSpecies donorBefore donorAfter receiverBefore receiverAfter interfaceRecord = Crossing.mk carrier_1 sameSpecies_1 donorBefore_1 donorAfter_1 receiverBefore_1 receiverAfter_1 interfaceRecord_1 ↔ carrier = carrier_1 ∧ donorBefore = donorBefore_1 ∧ donorAfter = donorAfter_1 ∧ receiverBefore = receiverBefore_1 ∧ receiverAfter = receiverAfter_1 ∧ interfaceRecord = interfaceRecord_1 := by
+  constructor
+  · exact Crossing.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    rfl
+
 
 def before {c : Context} (e : Crossing c) : State := match c.orientation with
  | .firstToSecond => ⟨e.donorBefore++e.carrier::e.donorAfter,e.receiverBefore++e.receiverAfter⟩

@@ -1,5 +1,12 @@
+import SFT.MathematicsTranslation.FiniteSort
+import SFT.Host.RationalArithmetic
 import SFT.MathematicsTranslation.DistributedOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.DistributedObservations
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open FormalComputation ComputabilityOperations AlgorithmOperations DistributedOperations
 def events := ["p1","p2","p3"]
 def fork : Edges := [("a","c"),("b","c")]
@@ -15,7 +22,7 @@ def yes := ["yes","yes","yes"]
 def no := ["yes","no","yes"]
 def fair (trace enabled : Word) := enabled.all trace.eraseDups.contains
 def observation : Nat → Bool
-  | 1 => ((List.range (events.length-1)).map fun i => (events[i]!,events[i+1]!))==[("p1","p2"),("p2","p3")]
+  | 1 => ((List.range (events.length-1)).map fun i => ((events.drop (i)).head!,(events.drop (i+1)).head!))==[("p1","p2"),("p2","p3")]
   | 2 => orders ["a","b","c"] fork==[["a","b","c"],["b","a","c"]]
   | 3 => eqSet (DistributedOperations.closure before) [("a","b"),("b","c"),("a","c")]
   | 4 => (custody [("send","m","p","q"),("receive","m","p","q")]).1

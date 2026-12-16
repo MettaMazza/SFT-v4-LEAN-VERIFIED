@@ -194,20 +194,212 @@ theorem candidatesComplete (c : Candidate) : c ∈ candidates := by
     apply CommonRefinement.memFlatMap _ _ target _ htarget
     exact Count.TraceDerivation.memMap _ extension _ hextension
 
-set_option maxHeartbeats 100000000 in
+section
+set_option maxHeartbeats 100000000
+-- The sixteen fixed prefixes each retain the full 64 remaining cases.
+private theorem sourceDecisionMatchesCriteriaPart0 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .rejected .rejected mass range ordering saturation target extension) = criteriaDecision (Candidate.mk .rejected .rejected .rejected .rejected mass range ordering saturation target extension) := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart1 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .rejected .admitted mass range ordering saturation target extension) = criteriaDecision (Candidate.mk .rejected .rejected .rejected .admitted mass range ordering saturation target extension) := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart2 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .admitted .rejected mass range ordering saturation target extension) = criteriaDecision (Candidate.mk .rejected .rejected .admitted .rejected mass range ordering saturation target extension) := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart3 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .admitted .admitted mass range ordering saturation target extension) = criteriaDecision (Candidate.mk .rejected .rejected .admitted .admitted mass range ordering saturation target extension) := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart4 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .rejected .rejected mass range ordering saturation target extension) = criteriaDecision (Candidate.mk .rejected .admitted .rejected .rejected mass range ordering saturation target extension) := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart5 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .rejected .admitted mass range ordering saturation target extension) = criteriaDecision (Candidate.mk .rejected .admitted .rejected .admitted mass range ordering saturation target extension) := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart6 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .admitted .rejected mass range ordering saturation target extension) = criteriaDecision (Candidate.mk .rejected .admitted .admitted .rejected mass range ordering saturation target extension) := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart7 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .admitted .admitted mass range ordering saturation target extension) = criteriaDecision (Candidate.mk .rejected .admitted .admitted .admitted mass range ordering saturation target extension) := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart8 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .rejected .rejected mass range ordering saturation target extension) = criteriaDecision (Candidate.mk .admitted .rejected .rejected .rejected mass range ordering saturation target extension) := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart9 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .rejected .admitted mass range ordering saturation target extension) = criteriaDecision (Candidate.mk .admitted .rejected .rejected .admitted mass range ordering saturation target extension) := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart10 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .admitted .rejected mass range ordering saturation target extension) = criteriaDecision (Candidate.mk .admitted .rejected .admitted .rejected mass range ordering saturation target extension) := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart11 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .admitted .admitted mass range ordering saturation target extension) = criteriaDecision (Candidate.mk .admitted .rejected .admitted .admitted mass range ordering saturation target extension) := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart12 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .rejected .rejected mass range ordering saturation target extension) = criteriaDecision (Candidate.mk .admitted .admitted .rejected .rejected mass range ordering saturation target extension) := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart13 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .rejected .admitted mass range ordering saturation target extension) = criteriaDecision (Candidate.mk .admitted .admitted .rejected .admitted mass range ordering saturation target extension) := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart14 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .admitted .rejected mass range ordering saturation target extension) = criteriaDecision (Candidate.mk .admitted .admitted .admitted .rejected mass range ordering saturation target extension) := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart15 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .admitted .admitted mass range ordering saturation target extension) = criteriaDecision (Candidate.mk .admitted .admitted .admitted .admitted mass range ordering saturation target extension) := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals rfl
+
 theorem sourceDecisionMatchesCriteria (c : Candidate) : survives c = criteriaDecision c := by
   cases c with
   | mk predecessor neutral residual strength mass range ordering saturation target extension =>
-    cases predecessor <;> cases neutral <;> cases residual <;> cases strength <;> cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
-    all_goals rfl
+    cases predecessor <;> cases neutral <;> cases residual <;> cases strength
+    · exact sourceDecisionMatchesCriteriaPart0 mass range ordering saturation target extension
+    · exact sourceDecisionMatchesCriteriaPart1 mass range ordering saturation target extension
+    · exact sourceDecisionMatchesCriteriaPart2 mass range ordering saturation target extension
+    · exact sourceDecisionMatchesCriteriaPart3 mass range ordering saturation target extension
+    · exact sourceDecisionMatchesCriteriaPart4 mass range ordering saturation target extension
+    · exact sourceDecisionMatchesCriteriaPart5 mass range ordering saturation target extension
+    · exact sourceDecisionMatchesCriteriaPart6 mass range ordering saturation target extension
+    · exact sourceDecisionMatchesCriteriaPart7 mass range ordering saturation target extension
+    · exact sourceDecisionMatchesCriteriaPart8 mass range ordering saturation target extension
+    · exact sourceDecisionMatchesCriteriaPart9 mass range ordering saturation target extension
+    · exact sourceDecisionMatchesCriteriaPart10 mass range ordering saturation target extension
+    · exact sourceDecisionMatchesCriteriaPart11 mass range ordering saturation target extension
+    · exact sourceDecisionMatchesCriteriaPart12 mass range ordering saturation target extension
+    · exact sourceDecisionMatchesCriteriaPart13 mass range ordering saturation target extension
+    · exact sourceDecisionMatchesCriteriaPart14 mass range ordering saturation target extension
+    · exact sourceDecisionMatchesCriteriaPart15 mass range ordering saturation target extension
 
-set_option maxHeartbeats 100000000 in
+private theorem uniqueCriteriaSurvivorPart0 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .rejected .rejected mass range ordering saturation target extension) = true ↔ (Candidate.mk .rejected .rejected .rejected .rejected mass range ordering saturation target extension) = survivor := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart1 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .rejected .admitted mass range ordering saturation target extension) = true ↔ (Candidate.mk .rejected .rejected .rejected .admitted mass range ordering saturation target extension) = survivor := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart2 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .admitted .rejected mass range ordering saturation target extension) = true ↔ (Candidate.mk .rejected .rejected .admitted .rejected mass range ordering saturation target extension) = survivor := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart3 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .admitted .admitted mass range ordering saturation target extension) = true ↔ (Candidate.mk .rejected .rejected .admitted .admitted mass range ordering saturation target extension) = survivor := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart4 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .rejected .rejected mass range ordering saturation target extension) = true ↔ (Candidate.mk .rejected .admitted .rejected .rejected mass range ordering saturation target extension) = survivor := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart5 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .rejected .admitted mass range ordering saturation target extension) = true ↔ (Candidate.mk .rejected .admitted .rejected .admitted mass range ordering saturation target extension) = survivor := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart6 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .admitted .rejected mass range ordering saturation target extension) = true ↔ (Candidate.mk .rejected .admitted .admitted .rejected mass range ordering saturation target extension) = survivor := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart7 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .admitted .admitted mass range ordering saturation target extension) = true ↔ (Candidate.mk .rejected .admitted .admitted .admitted mass range ordering saturation target extension) = survivor := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart8 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .rejected .rejected mass range ordering saturation target extension) = true ↔ (Candidate.mk .admitted .rejected .rejected .rejected mass range ordering saturation target extension) = survivor := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart9 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .rejected .admitted mass range ordering saturation target extension) = true ↔ (Candidate.mk .admitted .rejected .rejected .admitted mass range ordering saturation target extension) = survivor := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart10 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .admitted .rejected mass range ordering saturation target extension) = true ↔ (Candidate.mk .admitted .rejected .admitted .rejected mass range ordering saturation target extension) = survivor := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart11 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .admitted .admitted mass range ordering saturation target extension) = true ↔ (Candidate.mk .admitted .rejected .admitted .admitted mass range ordering saturation target extension) = survivor := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart12 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .rejected .rejected mass range ordering saturation target extension) = true ↔ (Candidate.mk .admitted .admitted .rejected .rejected mass range ordering saturation target extension) = survivor := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart13 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .rejected .admitted mass range ordering saturation target extension) = true ↔ (Candidate.mk .admitted .admitted .rejected .admitted mass range ordering saturation target extension) = survivor := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart14 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .admitted .rejected mass range ordering saturation target extension) = true ↔ (Candidate.mk .admitted .admitted .admitted .rejected mass range ordering saturation target extension) = survivor := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart15 (mass : Mass) (range : Range) (ordering : Ordering) (saturation : Saturation) (target : Target) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .admitted .admitted mass range ordering saturation target extension) = true ↔ (Candidate.mk .admitted .admitted .admitted .admitted mass range ordering saturation target extension) = survivor := by
+  cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
 theorem uniqueCriteriaSurvivor (c : Candidate) : criteriaDecision c = true ↔ c = survivor := by
   cases c with
   | mk predecessor neutral residual strength mass range ordering saturation target extension =>
-    cases predecessor <;> cases neutral <;> cases residual <;> cases strength <;> cases mass <;> cases range <;> cases ordering <;> cases saturation <;> cases target <;> cases extension
-    all_goals constructor <;> intro h <;> first | rfl | cases h
+    cases predecessor <;> cases neutral <;> cases residual <;> cases strength
+    · exact uniqueCriteriaSurvivorPart0 mass range ordering saturation target extension
+    · exact uniqueCriteriaSurvivorPart1 mass range ordering saturation target extension
+    · exact uniqueCriteriaSurvivorPart2 mass range ordering saturation target extension
+    · exact uniqueCriteriaSurvivorPart3 mass range ordering saturation target extension
+    · exact uniqueCriteriaSurvivorPart4 mass range ordering saturation target extension
+    · exact uniqueCriteriaSurvivorPart5 mass range ordering saturation target extension
+    · exact uniqueCriteriaSurvivorPart6 mass range ordering saturation target extension
+    · exact uniqueCriteriaSurvivorPart7 mass range ordering saturation target extension
+    · exact uniqueCriteriaSurvivorPart8 mass range ordering saturation target extension
+    · exact uniqueCriteriaSurvivorPart9 mass range ordering saturation target extension
+    · exact uniqueCriteriaSurvivorPart10 mass range ordering saturation target extension
+    · exact uniqueCriteriaSurvivorPart11 mass range ordering saturation target extension
+    · exact uniqueCriteriaSurvivorPart12 mass range ordering saturation target extension
+    · exact uniqueCriteriaSurvivorPart13 mass range ordering saturation target extension
+    · exact uniqueCriteriaSurvivorPart14 mass range ordering saturation target extension
+    · exact uniqueCriteriaSurvivorPart15 mass range ordering saturation target extension
 
+end
 theorem uniqueSurvivor (c : Candidate) : survives c = true ↔ c = survivor := by
   rw [sourceDecisionMatchesCriteria]
   exact uniqueCriteriaSurvivor c

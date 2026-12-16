@@ -2,6 +2,7 @@ import SFT.Physics.CollectivePhaseOrder
 namespace SFT.Physics.CollectiveTopological
 open SFT.Mathematics.GraphOperations
 
+set_option genInjectivity false in
 structure Complex where
  cells : CollectiveCoarseGrain.NetworkObservation
  faces : List GeneratedGraph
@@ -9,6 +10,22 @@ structure Complex where
  faceContained : ∀ face, face ∈ faces →
    (∀ node, node ∈ face.nodes → node ∈ cells.graph.nodes) ∧
    (∀ edge, edge ∈ face.edges → edge ∈ cells.graph.edges)
+
+theorem Complex.mk.inj {cells : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {faces : List SFT.Mathematics.GraphOperations.GeneratedGraph} {boundaryRecords : List (String × String)} {faceContained : ∀ (face : SFT.Mathematics.GraphOperations.GeneratedGraph), face ∈ faces → (∀ (node : String), node ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes face → node ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph cells)) ∧ ∀ (edge : SFT.Mathematics.GraphOperations.Edge), edge ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges face → edge ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph cells)} {cells_1 : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {faces_1 : List SFT.Mathematics.GraphOperations.GeneratedGraph} {boundaryRecords_1 : List (String × String)} {faceContained_1 : ∀ (face : SFT.Mathematics.GraphOperations.GeneratedGraph), face ∈ faces_1 → (∀ (node : String), node ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes face → node ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph cells_1)) ∧ ∀ (edge : SFT.Mathematics.GraphOperations.Edge), edge ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges face → edge ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph cells_1)} (h : Complex.mk cells faces boundaryRecords faceContained = Complex.mk cells_1 faces_1 boundaryRecords_1 faceContained_1) :
+    cells = cells_1 ∧ faces = faces_1 ∧ boundaryRecords = boundaryRecords_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Complex.mk.inj_iff {cells : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {faces : List SFT.Mathematics.GraphOperations.GeneratedGraph} {boundaryRecords : List (String × String)} {faceContained : ∀ (face : SFT.Mathematics.GraphOperations.GeneratedGraph), face ∈ faces → (∀ (node : String), node ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes face → node ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph cells)) ∧ ∀ (edge : SFT.Mathematics.GraphOperations.Edge), edge ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges face → edge ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph cells)} {cells_1 : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {faces_1 : List SFT.Mathematics.GraphOperations.GeneratedGraph} {boundaryRecords_1 : List (String × String)} {faceContained_1 : ∀ (face : SFT.Mathematics.GraphOperations.GeneratedGraph), face ∈ faces_1 → (∀ (node : String), node ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes face → node ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph cells_1)) ∧ ∀ (edge : SFT.Mathematics.GraphOperations.Edge), edge ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges face → edge ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph cells_1)} :
+    Complex.mk cells faces boundaryRecords faceContained = Complex.mk cells_1 faces_1 boundaryRecords_1 faceContained_1 ↔ cells = cells_1 ∧ faces = faces_1 ∧ boundaryRecords = boundaryRecords_1 := by
+  constructor
+  · exact Complex.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def endpoints (path : List String) := (path.head?,path.reverse.head?)
 

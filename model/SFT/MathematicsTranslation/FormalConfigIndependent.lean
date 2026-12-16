@@ -1,15 +1,35 @@
+import SFT.Host.DecimalText
 import SFT.MathematicsTranslation.FormalComputationReconstruction
 import SFT.Chemistry.HandoffSource
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.FormalConfigIndependent
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource FormalComputation
 
 
 def relations : List String := ["canonical-configuration-carrier", "source-complete-transition-relation", "three-way-terminal-recurrence-ledger", "complete-support-language-operations", "ordered-concatenation-successor-closure", "complete-derivation-tree-ledger", "parse-recognize-generate-equivalence", "observation-equivalent-state-quotient", "state-and-output-transduction", "typed-storage-operation-ledger", "well-founded-rewrite-normalization", "complete-critical-pair-joinability", "base-successor-recursive-composition", "generated-prefix-least-witness", "capture-avoiding-bound-substitution", "stepwise-configuration-simulation", "topological-gate-evaluation", "state-retained-sequential-unrolling", "complete-interleaving-trace-equivalence", "description-driven-universal-interpretation", "bidirectional-trace-preserving-translation", "twenty-two-obligation-no-omission-ledger"]
 def axes (relation : String) : List (String × String) := [("partial-carrier","complete-canonical-carrier"), ("hidden-or-selected-transition","source-bound-complete-transition"), ("imported-model-answer",relation), ("terminal-only-output","complete-step-trace"), ("sampled-examples","literal-complete-product"), ("outcome-selected","there-is-no-nothing-lineage"), ("preopened-target","post-registry-exact-execution"), ("fit-exception-rule","finite-successor-or-explicit-boundary")]
+set_option genInjectivity false in
 inductive EncodedField where
  | label (s : String)
  | tape (w : List String)
  deriving BEq
+theorem EncodedField.label.inj {a0 b0 : String} (h : EncodedField.label a0 = EncodedField.label b0) : a0 = b0 := by cases h; exact rfl
+theorem EncodedField.label.inj_iff {a0 b0 : String} : EncodedField.label a0 = EncodedField.label b0 ↔ a0 = b0 := by
+  refine ⟨EncodedField.label.inj,?_⟩
+  rintro h0
+  cases h0
+  rfl
+theorem EncodedField.tape.inj {a0 b0 : List String} (h : EncodedField.tape a0 = EncodedField.tape b0) : a0 = b0 := by cases h; exact rfl
+theorem EncodedField.tape.inj_iff {a0 b0 : List String} : EncodedField.tape a0 = EncodedField.tape b0 ↔ a0 = b0 := by
+  refine ⟨EncodedField.tape.inj,?_⟩
+  rintro h0
+  cases h0
+  rfl
 def configurationFields (state : String) (tape : List String) (focus : String) : List EncodedField :=
  [.label state,.tape tape,.label focus]
 def witness (i : Nat) := if i==1 then Id.run do
@@ -19,15 +39,15 @@ def witness (i : Nat) := if i==1 then Id.run do
 def surface (relation : String) : List String × String :=
  let ds := axes relation
  let forms := ds.foldl (fun acc p => acc.flatMap fun xs => [xs ++ [p.1],xs ++ [p.2]]) ([[]] : List (List String))
- (forms.map (String.intercalate "__"),String.intercalate "__" (ds.map Prod.snd))
+ (forms.map (SFT.Host.Text.intercalate "__"),SFT.Host.Text.intercalate "__" (ds.map Prod.snd))
 
 -- Python dictionary construction retains the last decision for each key.
 def put (ds : List (String × Bool)) (k : String) (b : Bool) :=
  (k,b) :: ds.filter (fun p => p.1 != k)
 
 def reconstruct (cid : String) (sealedDoc : Value) : Except String (Value × Nat) := do
- let some i := ((cid.splitOn "-").getLast?.getD "").toNat? | throw "invalid claim suffix"
- let some relation := relations[if i == 0 then relations.length-1 else i-1]? | throw "relation index out of range"
+ let some i := SFT.Host.DecimalText.parse (((SFT.Host.Text.chars cid).reverse.takeWhile (· != '-')).reverse) | throw "invalid claim suffix"
+ let some relation := (relations.drop (if i == 0 then relations.length-1 else i-1)).head? | throw "relation index out of range"
  let (ids,survivor) := surface relation
  let received ← (← rows (← field sealedDoc "census") "candidates").mapM fun r => str r "candidate_id"
  let mut decisions : List (String × Bool) := []

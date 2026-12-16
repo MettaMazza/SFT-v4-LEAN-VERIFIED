@@ -6,6 +6,7 @@ def totalInertia (first : MatterHadrons.Joint) : List MatterHadrons.Joint → Po
   | [] => first.whole.inertial
   | next::rest => sumMagnitude first.whole.inertial (totalInertia next rest)
 
+set_option genInjectivity false in
 structure Composition (Part Support State ClockState Clock : Type) where
   reaction : NuclearReactions.Reaction Part Support State ClockState Clock
   secondInput : MatterHadrons.Joint
@@ -15,6 +16,23 @@ structure Composition (Part Support State ClockState Clock : Type) where
   binding : NuclearBinding.Composition Support State Clock
   boundIsOutput : binding.bound = reaction.firstOutput
   separatedIsCompleteInput : binding.separated = totalInertia reaction.firstInput reaction.moreInputs
+
+theorem Composition.mk.inj {Part Support State ClockState Clock : Type} {reaction : SFT.Physics.NuclearReactions.Reaction Part Support State ClockState Clock} {secondInput : SFT.Physics.MatterHadrons.Joint} {restInputs : List SFT.Physics.MatterHadrons.Joint} {multipleInputs : SFT.Physics.NuclearReactions.Reaction.moreInputs reaction = secondInput :: restInputs} {oneOutput : SFT.Physics.NuclearReactions.Reaction.moreOutputs reaction = []} {binding : SFT.Physics.NuclearBinding.Composition Support State Clock} {boundIsOutput : SFT.Physics.NuclearBinding.Composition.bound binding = SFT.Physics.NuclearReactions.Reaction.firstOutput reaction} {separatedIsCompleteInput : SFT.Physics.NuclearBinding.Composition.separated binding = totalInertia (SFT.Physics.NuclearReactions.Reaction.firstInput reaction) (SFT.Physics.NuclearReactions.Reaction.moreInputs reaction)} {reaction_1 : SFT.Physics.NuclearReactions.Reaction Part Support State ClockState Clock} {secondInput_1 : SFT.Physics.MatterHadrons.Joint} {restInputs_1 : List SFT.Physics.MatterHadrons.Joint} {multipleInputs_1 : SFT.Physics.NuclearReactions.Reaction.moreInputs reaction_1 = secondInput_1 :: restInputs_1} {oneOutput_1 : SFT.Physics.NuclearReactions.Reaction.moreOutputs reaction_1 = []} {binding_1 : SFT.Physics.NuclearBinding.Composition Support State Clock} {boundIsOutput_1 : SFT.Physics.NuclearBinding.Composition.bound binding_1 = SFT.Physics.NuclearReactions.Reaction.firstOutput reaction_1} {separatedIsCompleteInput_1 : SFT.Physics.NuclearBinding.Composition.separated binding_1 = totalInertia (SFT.Physics.NuclearReactions.Reaction.firstInput reaction_1) (SFT.Physics.NuclearReactions.Reaction.moreInputs reaction_1)} (h : Composition.mk reaction secondInput restInputs multipleInputs oneOutput binding boundIsOutput separatedIsCompleteInput = Composition.mk reaction_1 secondInput_1 restInputs_1 multipleInputs_1 oneOutput_1 binding_1 boundIsOutput_1 separatedIsCompleteInput_1) :
+    reaction = reaction_1 ∧ secondInput = secondInput_1 ∧ restInputs = restInputs_1 ∧ binding = binding_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Composition.mk.inj_iff {Part Support State ClockState Clock : Type} {reaction : SFT.Physics.NuclearReactions.Reaction Part Support State ClockState Clock} {secondInput : SFT.Physics.MatterHadrons.Joint} {restInputs : List SFT.Physics.MatterHadrons.Joint} {multipleInputs : SFT.Physics.NuclearReactions.Reaction.moreInputs reaction = secondInput :: restInputs} {oneOutput : SFT.Physics.NuclearReactions.Reaction.moreOutputs reaction = []} {binding : SFT.Physics.NuclearBinding.Composition Support State Clock} {boundIsOutput : SFT.Physics.NuclearBinding.Composition.bound binding = SFT.Physics.NuclearReactions.Reaction.firstOutput reaction} {separatedIsCompleteInput : SFT.Physics.NuclearBinding.Composition.separated binding = totalInertia (SFT.Physics.NuclearReactions.Reaction.firstInput reaction) (SFT.Physics.NuclearReactions.Reaction.moreInputs reaction)} {reaction_1 : SFT.Physics.NuclearReactions.Reaction Part Support State ClockState Clock} {secondInput_1 : SFT.Physics.MatterHadrons.Joint} {restInputs_1 : List SFT.Physics.MatterHadrons.Joint} {multipleInputs_1 : SFT.Physics.NuclearReactions.Reaction.moreInputs reaction_1 = secondInput_1 :: restInputs_1} {oneOutput_1 : SFT.Physics.NuclearReactions.Reaction.moreOutputs reaction_1 = []} {binding_1 : SFT.Physics.NuclearBinding.Composition Support State Clock} {boundIsOutput_1 : SFT.Physics.NuclearBinding.Composition.bound binding_1 = SFT.Physics.NuclearReactions.Reaction.firstOutput reaction_1} {separatedIsCompleteInput_1 : SFT.Physics.NuclearBinding.Composition.separated binding_1 = totalInertia (SFT.Physics.NuclearReactions.Reaction.firstInput reaction_1) (SFT.Physics.NuclearReactions.Reaction.moreInputs reaction_1)} :
+    Composition.mk reaction secondInput restInputs multipleInputs oneOutput binding boundIsOutput separatedIsCompleteInput = Composition.mk reaction_1 secondInput_1 restInputs_1 multipleInputs_1 oneOutput_1 binding_1 boundIsOutput_1 separatedIsCompleteInput_1 ↔ reaction = reaction_1 ∧ secondInput = secondInput_1 ∧ restInputs = restInputs_1 ∧ binding = binding_1 := by
+  constructor
+  · exact Composition.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 variable {Part Support State ClockState Clock : Type}
 

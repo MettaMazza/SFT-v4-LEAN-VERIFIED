@@ -4,6 +4,7 @@ import SFT.MathematicsTranslation.Binding2245
 import SFT.MathematicsTranslation.FormalComputationExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.FormalComputation009Execution
 open FormalComputation.Entry009
 
@@ -13,15 +14,15 @@ def specification := spec
 set_option maxRecDepth 12000
 set_option maxHeartbeats 4000000
 
-theorem independentObservation : FormalComputationIndependent.witness 9 = true := by first | decide +kernel | cbv
+theorem independentObservation : FormalComputationIndependent.witness 9 = true := by first | decide +kernel | rfl
 
-theorem exactObservation : observed = true := by first | decide +kernel | cbv
+theorem exactObservation : observed = true := by first | decide +kernel | rfl
 
 def joinedCheck : Bool :=
   FiniteProductCensus.join (FormalKernel.candidateRecords spec) (survivorId spec)
 
 theorem distinctNamesAndOneSurvivor : joinedCheck = true :=
-  FiniteProductCensus.formal spec (by first | decide +kernel | cbv) (by decide +kernel) (by decide +kernel)
+  FiniteProductCensus.formal spec (by first | decide +kernel | rfl) (by decide +kernel) (by decide +kernel)
 
 theorem declaredSize : coordinateCount spec.dimensions = 256 := by decide +kernel
 

@@ -1,3 +1,4 @@
+import SFT.Physics.LeptonIntervals
 import SFT.Host.Utf8Read
 import SFT.Physics.VacuumLocalDrive
 import Lean
@@ -7,10 +8,13 @@ open scoped SFT.Host.ListIteration
 set_option backward.match.sparseCases false
 open Lean SFT.Foundation.ExactOperations SFT.Physics.VacuumLocalDrive
 open SFT.Foundation.ExactPartCarrier (Part)
+private def inputRat (num : Int) (den : Nat) : Rat :=
+ if h : den = 0 then SFT.Physics.LeptonIntervals.zero
+ else SFT.Physics.LeptonIntervals.normalize num den (Nat.pos_of_ne_zero h)
 def partInput (j : SFT.Host.EntryIO.Json) : Except String PartInput := do
  let a ← j.getArr?
  if (← a[0]!.getStr?)=="fraction" then
-  return .fraction (mkRat (← a[1]!.getInt?) (← a[2]!.getNat?))
+  return .fraction (inputRat (← a[1]!.getInt?) (← a[2]!.getNat?))
  else return .other
 def countInput (j : SFT.Host.EntryIO.Json) : Except String SFT.Physics.GeneratorOperations.CountInput :=
  match j with

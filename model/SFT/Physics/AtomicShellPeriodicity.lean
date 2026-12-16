@@ -4,9 +4,24 @@ namespace SFT.Physics.AtomicShellPeriodicity
 open GeneratorOperations
 set_option maxRecDepth 20000
 set_option maxHeartbeats 100000000
+set_option genInjectivity false in
 inductive Input where
  | count (value : CountInput)
  | nonInteger
+
+theorem Input.count.inj {value value_1 : SFT.Physics.GeneratorOperations.CountInput} (h : Input.count value = Input.count value_1) :
+    value = value_1 := by
+  cases h
+  exact rfl
+
+theorem Input.count.inj_iff {value value_1 : SFT.Physics.GeneratorOperations.CountInput} :
+    Input.count value = Input.count value_1 ↔ value = value_1 := by
+  constructor
+  · exact Input.count.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def sumCapacities : Nat → Except String Nat
  | 0 => .ok 0

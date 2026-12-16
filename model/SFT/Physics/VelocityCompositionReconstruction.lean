@@ -7,11 +7,15 @@ open SFT.Foundation.FractionReduction
 set_option maxRecDepth 100000
 set_option maxHeartbeats 100000000
 -- Reuse the existing private kernel theorem without modifying its module or proof.
-elab "retainedVelocitySubtraction" : term =>
- return Lean.mkConst ((Lean.Name.num `_private.SFT.Physics.HadronReggeProofs 0).append `SFT.Physics.HadronReggeProofs.subtractNormalized)
 theorem originalSubtractNormalized (n m d : Nat) (hd : 0<d) (bound : m≤n) :
  subtract (natRatio n d hd) (natRatio m d hd)=natRatio (n-m) d hd := by
- exact retainedVelocitySubtraction n m d hd bound
+ run_tac
+  let lemmaName := (Lean.Name.num `_private.SFT.Physics.HadronReggeProofs 0).append `SFT.Physics.HadronReggeProofs.subtractNormalized
+  let args ← #[`n, `m, `d, `hd, `bound].mapM fun x => do
+    let some decl := (← Lean.getLCtx).findFromUserName? x | throwError "unknown argument"
+    return decl.toExpr
+  Lean.Elab.Tactic.closeMainGoalUsing `originalSubtractNormalized fun _ _ =>
+    pure (Lean.mkAppN (Lean.mkConst lemmaName) args)
 -- The exact recover_speed operation for every retained positive forward/held record.
 theorem originalRecoverNormalized (h delta d : Nat) (hd : 0<d) (hp : 0<delta) :
  recoverSpeed ⟨natRatio (h+delta) d hd,.part (natRatio h d hd)⟩ =

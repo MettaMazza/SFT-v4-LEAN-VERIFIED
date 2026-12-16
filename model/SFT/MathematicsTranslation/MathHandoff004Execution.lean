@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1984
 import SFT.MathematicsTranslation.MathHandoffExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.MathHandoff004Execution
 open MathHandoff.Entry004
 

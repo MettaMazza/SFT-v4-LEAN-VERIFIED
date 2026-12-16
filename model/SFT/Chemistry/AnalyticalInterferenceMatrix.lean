@@ -22,10 +22,23 @@ theorem InputRow.mk.inj_iff {x0 x1 x2 y0 y1 y2} : InputRow.mk x0 x1 x2 = InputRo
     cases h2
     rfl
 
+set_option genInjectivity false in
 inductive Difference where
  | emptyOne
  | raises (magnitude : Rat)
  | lowers (magnitude : Rat)
+theorem Difference.raises.inj {a0 b0 : Rat} (h : Difference.raises a0 = Difference.raises b0) : a0 = b0 := by cases h; exact rfl
+theorem Difference.raises.inj_iff {a0 b0 : Rat} : Difference.raises a0 = Difference.raises b0 ↔ a0 = b0 := by
+  refine ⟨Difference.raises.inj,?_⟩
+  rintro h0
+  cases h0
+  rfl
+theorem Difference.lowers.inj {a0 b0 : Rat} (h : Difference.lowers a0 = Difference.lowers b0) : a0 = b0 := by cases h; exact rfl
+theorem Difference.lowers.inj_iff {a0 b0 : Rat} : Difference.lowers a0 = Difference.lowers b0 ↔ a0 = b0 := by
+  refine ⟨Difference.lowers.inj,?_⟩
+  rintro h0
+  cases h0
+  rfl
 set_option genInjectivity false in
 structure Row where
  interferent : HeldLabel

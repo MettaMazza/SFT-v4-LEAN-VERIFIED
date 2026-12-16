@@ -1,20 +1,25 @@
 import SFT.MathematicsTranslation.ReconciliationWitness
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.Validation
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical
 def counts := [55,26,30,28,42,22,16,28,28,22,8,305]
 def observation : Nat → Bool
- | 1 => counts[0]! == 27+18+10
- | 2 => counts[1]! == 12+14
- | 3 => counts[2]! == 14+16
- | 4 => counts[3]! == 12+16
- | 5 => counts[4]! == 14+12+16
- | 6 => counts[5]! == 12+10
- | 7 => counts[6]! == 16
- | 8 => counts[7]! == 16+12
- | 9 => counts[8]! == 16+12
- | 10 => counts[9]! == 12+10
- | 11 => counts[10]! == 8 && counts[11]! == 305
- | 12 => (counts.take 11).sum == counts[11]!
+ | 1 => (counts.drop (0)).head! == 27+18+10
+ | 2 => (counts.drop (1)).head! == 12+14
+ | 3 => (counts.drop (2)).head! == 14+16
+ | 4 => (counts.drop (3)).head! == 12+16
+ | 5 => (counts.drop (4)).head! == 14+12+16
+ | 6 => (counts.drop (5)).head! == 12+10
+ | 7 => (counts.drop (6)).head! == 16
+ | 8 => (counts.drop (7)).head! == 16+12
+ | 9 => (counts.drop (8)).head! == 16+12
+ | 10 => (counts.drop (9)).head! == 12+10
+ | 11 => (counts.drop (10)).head! == 8 && (counts.drop (11)).head! == 305
+ | 12 => (counts.take 11).sum == (counts.drop (11)).head!
  | _ => false
 def vectorFields : Value := (.object [("boundary_record_count",.integer 305)])
 def observationRow : Nat → Value

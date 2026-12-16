@@ -3,9 +3,25 @@ import SFT.Physics.MagneticCovariance
 namespace SFT.Physics.StaticFoldClock
 open SFT.Foundation ExactOperations ExactPartCarrier
 open LeptonIntervals
+set_option genInjectivity false in
 inductive Result where
  | horizon
  | accessible (metricSquare foldedMetric : Rat)
+
+theorem Result.accessible.inj {metricSquare foldedMetric metricSquare_1 foldedMetric_1 : Rat} (h : Result.accessible metricSquare foldedMetric = Result.accessible metricSquare_1 foldedMetric_1) :
+    metricSquare = metricSquare_1 ∧ foldedMetric = foldedMetric_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Result.accessible.inj_iff {metricSquare foldedMetric metricSquare_1 foldedMetric_1 : Rat} :
+    Result.accessible metricSquare foldedMetric = Result.accessible metricSquare_1 foldedMetric_1 ↔ metricSquare = metricSquare_1 ∧ foldedMetric = foldedMetric_1 := by
+  constructor
+  · exact Result.accessible.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 def staticClock : FoldFirstReturn.Input → Except String Result
  | .nonFraction => .error "well depth must be an exact positive part"

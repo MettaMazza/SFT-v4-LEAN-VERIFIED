@@ -64,11 +64,26 @@ theorem failureRejects (m : Model) (t : Target) (bad : t ∈ failures m) : passe
 theorem withheldNotTraining (m : Model) (input : String) (held : input ∈ m.withheld) (label : String) :
     (input,label) ∉ m.training.examples := fun bad => m.heldApart input held (input,label) bad rfl
 
+set_option genInjectivity false in
 structure StructuralCertificate (training : Training) (sealed : Sealed training) where
   generated : Nat → Target
   base : predict training sealed (generated 0).input = .ok (generated 0).label
   successor : ∀ n, predict training sealed (generated n).input = .ok (generated n).label →
     predict training sealed (generated (n+1)).input = .ok (generated (n+1)).label
+
+theorem StructuralCertificate.mk.inj {training : SFT.Computation.ClassificationPrediction.Training} {sealed : SFT.Computation.ClassificationPrediction.Sealed training} {generated : Nat → SFT.Computation.ClassificationPrediction.Target} {base : SFT.Computation.ClassificationPrediction.predict training sealed (SFT.Computation.ClassificationPrediction.Target.input (generated 0)) = Except.ok (SFT.Computation.ClassificationPrediction.Target.label (generated 0))} {successor : ∀ (n : Nat), SFT.Computation.ClassificationPrediction.predict training sealed (SFT.Computation.ClassificationPrediction.Target.input (generated n)) = Except.ok (SFT.Computation.ClassificationPrediction.Target.label (generated n)) → SFT.Computation.ClassificationPrediction.predict training sealed (SFT.Computation.ClassificationPrediction.Target.input (generated (n + 1))) = Except.ok (SFT.Computation.ClassificationPrediction.Target.label (generated (n + 1)))} {generated_1 : Nat → SFT.Computation.ClassificationPrediction.Target} {base_1 : SFT.Computation.ClassificationPrediction.predict training sealed (SFT.Computation.ClassificationPrediction.Target.input (generated_1 0)) = Except.ok (SFT.Computation.ClassificationPrediction.Target.label (generated_1 0))} {successor_1 : ∀ (n : Nat), SFT.Computation.ClassificationPrediction.predict training sealed (SFT.Computation.ClassificationPrediction.Target.input (generated_1 n)) = Except.ok (SFT.Computation.ClassificationPrediction.Target.label (generated_1 n)) → SFT.Computation.ClassificationPrediction.predict training sealed (SFT.Computation.ClassificationPrediction.Target.input (generated_1 (n + 1))) = Except.ok (SFT.Computation.ClassificationPrediction.Target.label (generated_1 (n + 1)))} (h : StructuralCertificate.mk generated base successor = StructuralCertificate.mk generated_1 base_1 successor_1) :
+    generated = generated_1 := by
+  cases h
+  exact rfl
+
+theorem StructuralCertificate.mk.inj_iff {training : SFT.Computation.ClassificationPrediction.Training} {sealed : SFT.Computation.ClassificationPrediction.Sealed training} {generated : Nat → SFT.Computation.ClassificationPrediction.Target} {base : SFT.Computation.ClassificationPrediction.predict training sealed (SFT.Computation.ClassificationPrediction.Target.input (generated 0)) = Except.ok (SFT.Computation.ClassificationPrediction.Target.label (generated 0))} {successor : ∀ (n : Nat), SFT.Computation.ClassificationPrediction.predict training sealed (SFT.Computation.ClassificationPrediction.Target.input (generated n)) = Except.ok (SFT.Computation.ClassificationPrediction.Target.label (generated n)) → SFT.Computation.ClassificationPrediction.predict training sealed (SFT.Computation.ClassificationPrediction.Target.input (generated (n + 1))) = Except.ok (SFT.Computation.ClassificationPrediction.Target.label (generated (n + 1)))} {generated_1 : Nat → SFT.Computation.ClassificationPrediction.Target} {base_1 : SFT.Computation.ClassificationPrediction.predict training sealed (SFT.Computation.ClassificationPrediction.Target.input (generated_1 0)) = Except.ok (SFT.Computation.ClassificationPrediction.Target.label (generated_1 0))} {successor_1 : ∀ (n : Nat), SFT.Computation.ClassificationPrediction.predict training sealed (SFT.Computation.ClassificationPrediction.Target.input (generated_1 n)) = Except.ok (SFT.Computation.ClassificationPrediction.Target.label (generated_1 n)) → SFT.Computation.ClassificationPrediction.predict training sealed (SFT.Computation.ClassificationPrediction.Target.input (generated_1 (n + 1))) = Except.ok (SFT.Computation.ClassificationPrediction.Target.label (generated_1 (n + 1)))} :
+    StructuralCertificate.mk generated base successor = StructuralCertificate.mk generated_1 base_1 successor_1 ↔ generated = generated_1 := by
+  constructor
+  · exact StructuralCertificate.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 theorem structuralFamily (training : Training) (sealed : Sealed training) (certificate : StructuralCertificate training sealed) (n : Nat) :
     predict training sealed (certificate.generated n).input = .ok (certificate.generated n).label := by

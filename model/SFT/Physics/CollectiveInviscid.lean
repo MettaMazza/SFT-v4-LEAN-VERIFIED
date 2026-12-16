@@ -5,9 +5,37 @@ open SFT.Mathematics.FoldScalar
 
 -- V3 INVISCID distinguishes the normal pressure channel from resolved
 -- tangential momentum exchange, while retaining the original records.
+set_option genInjectivity false in
 inductive Channel where
  | normal (pressure : CollectivePressure.ClosedMagnitude)
  | tangential (momentum : Scalar)
+
+theorem Channel.normal.inj {pressure pressure_1 : SFT.Physics.CollectivePressure.ClosedMagnitude} (h : Channel.normal pressure = Channel.normal pressure_1) :
+    pressure = pressure_1 := by
+  cases h
+  exact rfl
+
+theorem Channel.normal.inj_iff {pressure pressure_1 : SFT.Physics.CollectivePressure.ClosedMagnitude} :
+    Channel.normal pressure = Channel.normal pressure_1 ↔ pressure = pressure_1 := by
+  constructor
+  · exact Channel.normal.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Channel.tangential.inj {momentum momentum_1 : SFT.Mathematics.FoldScalar.Scalar} (h : Channel.tangential momentum = Channel.tangential momentum_1) :
+    momentum = momentum_1 := by
+  cases h
+  exact rfl
+
+theorem Channel.tangential.inj_iff {momentum momentum_1 : SFT.Mathematics.FoldScalar.Scalar} :
+    Channel.tangential momentum = Channel.tangential momentum_1 ↔ momentum = momentum_1 := by
+  constructor
+  · exact Channel.tangential.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def normalOnly : Network String Channel → Bool
  | [] => true
@@ -49,9 +77,24 @@ theorem normalOnlyIff (rows : Network String Channel) :
        rw [channel] at equal
        cases equal
 
+set_option genInjectivity false in
 structure InviscidFlow where
  flow : CollectiveFlow.Flow Channel
  admitted : normalOnly flow.transfers = true
+
+theorem InviscidFlow.mk.inj {flow : SFT.Physics.CollectiveFlow.Flow Channel} {admitted : normalOnly (SFT.Physics.CollectiveFlow.Flow.transfers flow) = Bool.true} {flow_1 : SFT.Physics.CollectiveFlow.Flow Channel} {admitted_1 : normalOnly (SFT.Physics.CollectiveFlow.Flow.transfers flow_1) = Bool.true} (h : InviscidFlow.mk flow admitted = InviscidFlow.mk flow_1 admitted_1) :
+    flow = flow_1 := by
+  cases h
+  exact rfl
+
+theorem InviscidFlow.mk.inj_iff {flow : SFT.Physics.CollectiveFlow.Flow Channel} {admitted : normalOnly (SFT.Physics.CollectiveFlow.Flow.transfers flow) = Bool.true} {flow_1 : SFT.Physics.CollectiveFlow.Flow Channel} {admitted_1 : normalOnly (SFT.Physics.CollectiveFlow.Flow.transfers flow_1) = Bool.true} :
+    InviscidFlow.mk flow admitted = InviscidFlow.mk flow_1 admitted_1 ↔ flow = flow_1 := by
+  constructor
+  · exact InviscidFlow.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 theorem noTangentialTransfer (f : InviscidFlow) (row : Transfer String Channel)
  (member : row ∈ f.flow.transfers) (momentum : Scalar) : row.carrier ≠ .tangential momentum := by

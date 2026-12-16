@@ -17,10 +17,17 @@ theorem initialPhaseRows (alphabet positions cycle : List String) (state : State
     ∃ phase rest, cycle = phase::rest ∧ state.phaseCycle = cycle ∧
       state.branches = (SFT.InformationScience.QuantitySupport.words alphabet positions.length).map
         (fun word => (word,phase)) := by
-  unfold completeSupport at accepted
-  split at accepted
-  · cases accepted
-  · cases cycle with
+  change (
+  if alphabet.isEmpty || positions.isEmpty || !SFT.Mathematics.DiscreteObjects.distinct alphabet || !SFT.Mathematics.DiscreteObjects.distinct positions then
+    Except.error "support requires unique generated alphabet and positions"
+  else match cycle with
+    | [] => Except.error "IndexError: tuple index out of range"
+    | first::_ => makeState
+        ((SFT.InformationScience.QuantitySupport.words alphabet positions.length).map (fun word => (word,first))) cycle) = Except.ok state at accepted
+  by_cases bad : (alphabet.isEmpty || positions.isEmpty || !SFT.Mathematics.DiscreteObjects.distinct alphabet || !SFT.Mathematics.DiscreteObjects.distinct positions) = true
+  · rw [ite_eq_left bad] at accepted; cases accepted
+  · rw [ite_eq_right bad] at accepted
+    cases cycle with
     | nil => cases accepted
     | cons phase rest =>
       have exactState := makeStateSource _ _ _ accepted
@@ -47,10 +54,17 @@ theorem completeRowMembership (alphabet positions : List String) (phase : String
 theorem generatedStateAdmitted (alphabet positions cycle : List String) (state : State)
     (accepted : completeSupport alphabet positions cycle = .ok state) :
     makeState state.branches state.phaseCycle = .ok state := by
-  unfold completeSupport at accepted
-  split at accepted
-  · cases accepted
-  · cases cycle with
+  change (
+  if alphabet.isEmpty || positions.isEmpty || !SFT.Mathematics.DiscreteObjects.distinct alphabet || !SFT.Mathematics.DiscreteObjects.distinct positions then
+    Except.error "support requires unique generated alphabet and positions"
+  else match cycle with
+    | [] => Except.error "IndexError: tuple index out of range"
+    | first::_ => makeState
+        ((SFT.InformationScience.QuantitySupport.words alphabet positions.length).map (fun word => (word,first))) cycle) = Except.ok state at accepted
+  by_cases bad : (alphabet.isEmpty || positions.isEmpty || !SFT.Mathematics.DiscreteObjects.distinct alphabet || !SFT.Mathematics.DiscreteObjects.distinct positions) = true
+  · rw [ite_eq_left bad] at accepted; cases accepted
+  · rw [ite_eq_right bad] at accepted
+    cases cycle with
     | nil => cases accepted
     | cons phase rest =>
       have exactState := makeStateSource _ _ _ accepted

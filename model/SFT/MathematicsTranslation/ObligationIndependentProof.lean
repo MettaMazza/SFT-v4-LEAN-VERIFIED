@@ -1,6 +1,12 @@
 import SFT.MathematicsTranslation.ObligationIndependentChecks
 import SFT.MathematicsTranslation.DerivationSteps
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.ObligationIndependentProof
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource DerivationSteps
 abbrev hash := CanonicalExecutionChunks.identity
 def truthAt (v : Value) (k : String) := sameValue (get v k) (.boolean true)
@@ -24,7 +30,7 @@ def certificate (kind : Kind) (spec : Value) : Except String Value := do
     unless (← str spec "schema") == "sft-v3-openai-2026-source-validity-disproof/2" do throw "schema mismatch"
     unless (← str spec "proof_outcome") == "DISPROVED" && (← str spec "proof_kind") == "validity_contradiction" do throw "target outcome mismatch"
     unless falseAt spec "outcome_axis_present" && falseAt spec "native_reconstruction_used_as_validity_premise" do throw "outcome selection or native transfer present"
-    unless (← str spec "registered_negation").contains (← str spec formulaKey) do throw "negated target mismatch"
+    unless SFT.Host.Text.contains (← str spec "registered_negation") (← str spec formulaKey) do throw "negated target mismatch"
     unless (← strings (← field spec "source_declared_axioms")) == ObligationIndependentChecks.axioms do throw "source axiom vector mismatch"
     unless sameValue (get spec "source_quantifier_and_conjunct_order") (get spec "quoted_quantifier_and_conjunct_order") do throw "quotation changed logical shape"
   let checks ← rows spec "checks"

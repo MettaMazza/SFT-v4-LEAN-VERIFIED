@@ -17,7 +17,7 @@ theorem distinctSnocParts {α : Type} [DecidableEq α] (xs : List α) (last : α
       exact absent (memAppendRight _ _ _ (List.Mem.head _))
     constructor
     · exact (distinctCons x xs).mpr ⟨noHead,tail.1⟩
-    · rw [has,ite_eq_right neq]
+    · change (if x = last then true else has xs last) = false; rw [ite_eq_right neq]
       exact tail.2
 
 theorem snocInduction {α : Type} (P : List α → Prop) (base : P [])

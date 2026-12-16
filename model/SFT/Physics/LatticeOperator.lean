@@ -125,11 +125,42 @@ def pointSourceOperator (input : CountInput) : Except String PointSource := do
  let ring := List.replicate st.neighbourCount ("opposition",one)
  pure ⟨st.neighbourCount,"source",ring,st.neighbourCount,
   equalRat (wholeRatio st.neighbourCount) (subtract (ring.foldl (fun acc row => add acc row.2) one) one)⟩
+section
+set_option backward.match.sparseCases false
+set_option genInjectivity false in
 inductive AxisPosition where
  | origin
  | lower (magnitude : Nat)
  | upper (magnitude : Nat)
  deriving BEq, DecidableEq
+end
+
+theorem AxisPosition.lower.inj {magnitude magnitude_1 : Nat} (h : AxisPosition.lower magnitude = AxisPosition.lower magnitude_1) :
+    magnitude = magnitude_1 := by
+  cases h
+  exact rfl
+
+theorem AxisPosition.lower.inj_iff {magnitude magnitude_1 : Nat} :
+    AxisPosition.lower magnitude = AxisPosition.lower magnitude_1 ↔ magnitude = magnitude_1 := by
+  constructor
+  · exact AxisPosition.lower.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem AxisPosition.upper.inj {magnitude magnitude_1 : Nat} (h : AxisPosition.upper magnitude = AxisPosition.upper magnitude_1) :
+    magnitude = magnitude_1 := by
+  cases h
+  exact rfl
+
+theorem AxisPosition.upper.inj_iff {magnitude magnitude_1 : Nat} :
+    AxisPosition.upper magnitude = AxisPosition.upper magnitude_1 ↔ magnitude = magnitude_1 := by
+  constructor
+  · exact AxisPosition.upper.inj
+  · rintro h0
+    cases h0
+    rfl
+
 def axisMagnitude : AxisPosition → Nat
  | .origin => 0
  | .lower n | .upper n => n

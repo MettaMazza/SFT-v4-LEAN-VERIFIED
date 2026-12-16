@@ -19,6 +19,14 @@ def inputs (table : Table) : List String → Option (List String)
      | none => none
      | some values => some (value :: values)
 
+theorem inputsCons (table : Table) (key : String) (rest : List String) :
+    inputs table (key :: rest) =
+    (match lookupFirst table key with
+     | none => none
+     | some value => match inputs table rest with
+       | none => none
+       | some values => some (value :: values)) := rfl
+
 def matchingResults (rules : List Rule) (key : String) (values : List String) : List String :=
   (rules.filter (fun row => decide (row.1 = key ∧ row.2.1 = values))).map (fun row => row.2.2)
 
@@ -46,14 +54,14 @@ theorem readsReconstruct (table : Table) (keys values : List String) (h : Reads 
     inputs table keys = some values := by
   induction h with
   | empty => rfl
-  | next key value keys values held tail ih => unfold inputs; rw [held,ih]
+  | next key value keys values held tail ih => rw [inputsCons,held,ih]
 
 theorem inputsReads (table : Table) (keys values : List String) (h : inputs table keys = some values) :
     Reads table keys values := by
   induction keys generalizing values with
   | nil => cases h; exact .empty
   | cons key keys ih =>
-    unfold inputs at h
+    rw [inputsCons] at h
     cases found : lookupFirst table key with
     | none => rw [found] at h; contradiction
     | some value =>
@@ -190,7 +198,7 @@ theorem reusedResult (table suffix : Table) (key value : String)
   | cons row rest ih =>
     cases row with
     | mk name answer =>
-      unfold lookupFirst at held
+      change (if name = key then some answer else lookupFirst rest key) = some value at held
       change (if name = key then some answer else lookupFirst (rest ++ suffix) key) = some value
       by_cases same : name = key
       · rw [ite_eq_left same] at held ⊢; exact held

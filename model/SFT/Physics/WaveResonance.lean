@@ -4,11 +4,29 @@ namespace SFT.Physics.WaveResonance
 open SFT.Mathematics.LeastCommonReturn
 
 -- Both recurrences are retained on the same generated refinement clock.
+set_option genInjectivity false in
 structure Pair (Driver Supported Phase : Type) where
   driver : MechanicalDuration.Recurrence Driver
   supported : MechanicalDuration.Recurrence Supported
   driverPhase : Phase
   supportedPhase : Phase
+
+theorem Pair.mk.inj {Driver Supported Phase : Type} {driver : SFT.Physics.MechanicalDuration.Recurrence Driver} {supported : SFT.Physics.MechanicalDuration.Recurrence Supported} {driverPhase supportedPhase : Phase} {driver_1 : SFT.Physics.MechanicalDuration.Recurrence Driver} {supported_1 : SFT.Physics.MechanicalDuration.Recurrence Supported} {driverPhase_1 supportedPhase_1 : Phase} (h : Pair.mk driver supported driverPhase supportedPhase = Pair.mk driver_1 supported_1 driverPhase_1 supportedPhase_1) :
+    driver = driver_1 ∧ supported = supported_1 ∧ driverPhase = driverPhase_1 ∧ supportedPhase = supportedPhase_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Pair.mk.inj_iff {Driver Supported Phase : Type} {driver : SFT.Physics.MechanicalDuration.Recurrence Driver} {supported : SFT.Physics.MechanicalDuration.Recurrence Supported} {driverPhase supportedPhase : Phase} {driver_1 : SFT.Physics.MechanicalDuration.Recurrence Driver} {supported_1 : SFT.Physics.MechanicalDuration.Recurrence Supported} {driverPhase_1 supportedPhase_1 : Phase} :
+    Pair.mk driver supported driverPhase supportedPhase = Pair.mk driver_1 supported_1 driverPhase_1 supportedPhase_1 ↔ driver = driver_1 ∧ supported = supported_1 ∧ driverPhase = driverPhase_1 ∧ supportedPhase = supportedPhase_1 := by
+  constructor
+  · exact Pair.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 variable {Driver Supported Phase : Type}
 def driverCount (p : Pair Driver Supported Phase) := MechanicalEvents.count p.driver.path

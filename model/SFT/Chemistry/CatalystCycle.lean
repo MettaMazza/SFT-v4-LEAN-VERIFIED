@@ -34,6 +34,7 @@ theorem acceptedIdentity (r : Raw) (accepted : admit r=.ok r) : r.entering=r.lea
    cases f : !(SFT.Host.Text.equal r.entering.family "chemical-carrier") <;> rw [f] at accepted <;> cases accepted
  · exact of_decide_eq_true h
 
+set_option genInjectivity false in
 structure Cycle where
  raw : Raw
  accepted : admit raw=.ok raw
@@ -43,6 +44,23 @@ structure Cycle where
  completeChemicalSteps : chemicalSteps.map ReactionMechanism.BoundStep.step=steps
  path : ReactionMechanism.Chain raw.entering.label raw.leaving.label steps
  sourceRecord : SFT.Host.Canonical.Value
+
+theorem Cycle.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {steps : List SFT.Chemistry.ReactionMechanism.Step} {completeSteps : List.length steps = SFT.Physics.CapabilityValues.PositiveCount.value (Raw.steps raw)} {chemicalSteps : List SFT.Chemistry.ReactionMechanism.BoundStep} {completeChemicalSteps : List.map SFT.Chemistry.ReactionMechanism.BoundStep.step chemicalSteps = steps} {path : SFT.Chemistry.ReactionMechanism.Chain (SFT.Physics.CapabilityValues.HeldLabel.label (Raw.entering raw)) (SFT.Physics.CapabilityValues.HeldLabel.label (Raw.leaving raw)) steps} {sourceRecord : SFT.Host.Canonical.Value} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} {steps_1 : List SFT.Chemistry.ReactionMechanism.Step} {completeSteps_1 : List.length steps_1 = SFT.Physics.CapabilityValues.PositiveCount.value (Raw.steps raw_1)} {chemicalSteps_1 : List SFT.Chemistry.ReactionMechanism.BoundStep} {completeChemicalSteps_1 : List.map SFT.Chemistry.ReactionMechanism.BoundStep.step chemicalSteps_1 = steps_1} {path_1 : SFT.Chemistry.ReactionMechanism.Chain (SFT.Physics.CapabilityValues.HeldLabel.label (Raw.entering raw_1)) (SFT.Physics.CapabilityValues.HeldLabel.label (Raw.leaving raw_1)) steps_1} {sourceRecord_1 : SFT.Host.Canonical.Value} (h : Cycle.mk raw accepted steps completeSteps chemicalSteps completeChemicalSteps path sourceRecord = Cycle.mk raw_1 accepted_1 steps_1 completeSteps_1 chemicalSteps_1 completeChemicalSteps_1 path_1 sourceRecord_1) :
+    raw = raw_1 ∧ steps = steps_1 ∧ chemicalSteps = chemicalSteps_1 ∧ sourceRecord = sourceRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Cycle.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {steps : List SFT.Chemistry.ReactionMechanism.Step} {completeSteps : List.length steps = SFT.Physics.CapabilityValues.PositiveCount.value (Raw.steps raw)} {chemicalSteps : List SFT.Chemistry.ReactionMechanism.BoundStep} {completeChemicalSteps : List.map SFT.Chemistry.ReactionMechanism.BoundStep.step chemicalSteps = steps} {path : SFT.Chemistry.ReactionMechanism.Chain (SFT.Physics.CapabilityValues.HeldLabel.label (Raw.entering raw)) (SFT.Physics.CapabilityValues.HeldLabel.label (Raw.leaving raw)) steps} {sourceRecord : SFT.Host.Canonical.Value} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} {steps_1 : List SFT.Chemistry.ReactionMechanism.Step} {completeSteps_1 : List.length steps_1 = SFT.Physics.CapabilityValues.PositiveCount.value (Raw.steps raw_1)} {chemicalSteps_1 : List SFT.Chemistry.ReactionMechanism.BoundStep} {completeChemicalSteps_1 : List.map SFT.Chemistry.ReactionMechanism.BoundStep.step chemicalSteps_1 = steps_1} {path_1 : SFT.Chemistry.ReactionMechanism.Chain (SFT.Physics.CapabilityValues.HeldLabel.label (Raw.entering raw_1)) (SFT.Physics.CapabilityValues.HeldLabel.label (Raw.leaving raw_1)) steps_1} {sourceRecord_1 : SFT.Host.Canonical.Value} :
+    Cycle.mk raw accepted steps completeSteps chemicalSteps completeChemicalSteps path sourceRecord = Cycle.mk raw_1 accepted_1 steps_1 completeSteps_1 chemicalSteps_1 completeChemicalSteps_1 path_1 sourceRecord_1 ↔ raw = raw_1 ∧ steps = steps_1 ∧ chemicalSteps = chemicalSteps_1 ∧ sourceRecord = sourceRecord_1 := by
+  constructor
+  · exact Cycle.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 theorem exactCarrierReturn (c : Cycle) : c.raw.entering=c.raw.leaving := acceptedIdentity _ c.accepted
 
@@ -77,12 +95,29 @@ theorem appendRetainsFullCycles (cycles : List Cycle) (c : Cycle) :
 
 -- The actual source comparison retains more completed reaction recurrences
 -- at the same positive interval, not a fitted catalytic rate coefficient.
+set_option genInjectivity false in
 structure RecurrenceExtension where
  before : ReactionRate.Observation
  event : ReactionRate.Event
  sameReaction : event.reactionIdentity=before.reactionIdentity
  cycle : Cycle
  cycleInEvent : cycle.raw.entering∈event.transition.trace.raw.conservedCarriers
+
+theorem RecurrenceExtension.mk.inj {before : SFT.Chemistry.ReactionRate.Observation} {event : SFT.Chemistry.ReactionRate.Event} {sameReaction : SFT.Chemistry.ReactionRate.Event.reactionIdentity event = SFT.Chemistry.ReactionRate.Observation.reactionIdentity before} {cycle : Cycle} {cycleInEvent : Raw.entering (Cycle.raw cycle) ∈ SFT.Chemistry.ReactionIdentity.Raw.conservedCarriers (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionRate.Event.transition event)))} {before_1 : SFT.Chemistry.ReactionRate.Observation} {event_1 : SFT.Chemistry.ReactionRate.Event} {sameReaction_1 : SFT.Chemistry.ReactionRate.Event.reactionIdentity event_1 = SFT.Chemistry.ReactionRate.Observation.reactionIdentity before_1} {cycle_1 : Cycle} {cycleInEvent_1 : Raw.entering (Cycle.raw cycle_1) ∈ SFT.Chemistry.ReactionIdentity.Raw.conservedCarriers (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionRate.Event.transition event_1)))} (h : RecurrenceExtension.mk before event sameReaction cycle cycleInEvent = RecurrenceExtension.mk before_1 event_1 sameReaction_1 cycle_1 cycleInEvent_1) :
+    before = before_1 ∧ event = event_1 ∧ cycle = cycle_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem RecurrenceExtension.mk.inj_iff {before : SFT.Chemistry.ReactionRate.Observation} {event : SFT.Chemistry.ReactionRate.Event} {sameReaction : SFT.Chemistry.ReactionRate.Event.reactionIdentity event = SFT.Chemistry.ReactionRate.Observation.reactionIdentity before} {cycle : Cycle} {cycleInEvent : Raw.entering (Cycle.raw cycle) ∈ SFT.Chemistry.ReactionIdentity.Raw.conservedCarriers (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionRate.Event.transition event)))} {before_1 : SFT.Chemistry.ReactionRate.Observation} {event_1 : SFT.Chemistry.ReactionRate.Event} {sameReaction_1 : SFT.Chemistry.ReactionRate.Event.reactionIdentity event_1 = SFT.Chemistry.ReactionRate.Observation.reactionIdentity before_1} {cycle_1 : Cycle} {cycleInEvent_1 : Raw.entering (Cycle.raw cycle_1) ∈ SFT.Chemistry.ReactionIdentity.Raw.conservedCarriers (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionRate.Event.transition event_1)))} :
+    RecurrenceExtension.mk before event sameReaction cycle cycleInEvent = RecurrenceExtension.mk before_1 event_1 sameReaction_1 cycle_1 cycleInEvent_1 ↔ before = before_1 ∧ event = event_1 ∧ cycle = cycle_1 := by
+  constructor
+  · exact RecurrenceExtension.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def after (r : RecurrenceExtension) := ReactionRate.appendEvent r.before r.event r.sameReaction
 
@@ -155,6 +190,7 @@ theorem composeCatalyticSegments {a b c : String} {left right : List ReactionMec
  | one s => exact .cons s second rfl
  | cons s tail adjacent ih => exact .cons s (ih second) adjacent
 
+set_option genInjectivity false in
 structure Alternative where
  cycle : Cycle
  initial : String
@@ -163,6 +199,24 @@ structure Alternative where
  after : List ReactionMechanism.Step
  beforePath : ReactionMechanism.Chain initial cycle.raw.entering.label before
  afterPath : ReactionMechanism.Chain cycle.raw.entering.label terminal after
+
+theorem Alternative.mk.inj {cycle : Cycle} {initial terminal : String} {before after : List SFT.Chemistry.ReactionMechanism.Step} {beforePath : SFT.Chemistry.ReactionMechanism.Chain initial (SFT.Physics.CapabilityValues.HeldLabel.label (Raw.entering (Cycle.raw cycle))) before} {afterPath : SFT.Chemistry.ReactionMechanism.Chain (SFT.Physics.CapabilityValues.HeldLabel.label (Raw.entering (Cycle.raw cycle))) terminal after} {cycle_1 : Cycle} {initial_1 terminal_1 : String} {before_1 after_1 : List SFT.Chemistry.ReactionMechanism.Step} {beforePath_1 : SFT.Chemistry.ReactionMechanism.Chain initial_1 (SFT.Physics.CapabilityValues.HeldLabel.label (Raw.entering (Cycle.raw cycle_1))) before_1} {afterPath_1 : SFT.Chemistry.ReactionMechanism.Chain (SFT.Physics.CapabilityValues.HeldLabel.label (Raw.entering (Cycle.raw cycle_1))) terminal_1 after_1} (h : Alternative.mk cycle initial terminal before after beforePath afterPath = Alternative.mk cycle_1 initial_1 terminal_1 before_1 after_1 beforePath_1 afterPath_1) :
+    cycle = cycle_1 ∧ initial = initial_1 ∧ terminal = terminal_1 ∧ before = before_1 ∧ after = after_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Alternative.mk.inj_iff {cycle : Cycle} {initial terminal : String} {before after : List SFT.Chemistry.ReactionMechanism.Step} {beforePath : SFT.Chemistry.ReactionMechanism.Chain initial (SFT.Physics.CapabilityValues.HeldLabel.label (Raw.entering (Cycle.raw cycle))) before} {afterPath : SFT.Chemistry.ReactionMechanism.Chain (SFT.Physics.CapabilityValues.HeldLabel.label (Raw.entering (Cycle.raw cycle))) terminal after} {cycle_1 : Cycle} {initial_1 terminal_1 : String} {before_1 after_1 : List SFT.Chemistry.ReactionMechanism.Step} {beforePath_1 : SFT.Chemistry.ReactionMechanism.Chain initial_1 (SFT.Physics.CapabilityValues.HeldLabel.label (Raw.entering (Cycle.raw cycle_1))) before_1} {afterPath_1 : SFT.Chemistry.ReactionMechanism.Chain (SFT.Physics.CapabilityValues.HeldLabel.label (Raw.entering (Cycle.raw cycle_1))) terminal_1 after_1} :
+    Alternative.mk cycle initial terminal before after beforePath afterPath = Alternative.mk cycle_1 initial_1 terminal_1 before_1 after_1 beforePath_1 afterPath_1 ↔ cycle = cycle_1 ∧ initial = initial_1 ∧ terminal = terminal_1 ∧ before = before_1 ∧ after = after_1 := by
+  constructor
+  · exact Alternative.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 def originalPath (a : Alternative) := a.before++a.after
 def catalyticPath (a : Alternative) := a.before++(a.cycle.steps++a.after)
@@ -179,10 +233,26 @@ theorem unchangedNetEndpoints (a : Alternative) :
  ⟨ReactionMechanism.completeEndpointCancellation (originalEndpoints a),
   ReactionMechanism.completeEndpointCancellation (catalyticEndpoints a)⟩
 
+set_option genInjectivity false in
 structure Catalyst where
  alternative : Alternative
  recurrence : RecurrenceExtension
  sameCycle : recurrence.cycle=alternative.cycle
+
+theorem Catalyst.mk.inj {alternative : Alternative} {recurrence : RecurrenceExtension} {sameCycle : RecurrenceExtension.cycle recurrence = Alternative.cycle alternative} {alternative_1 : Alternative} {recurrence_1 : RecurrenceExtension} {sameCycle_1 : RecurrenceExtension.cycle recurrence_1 = Alternative.cycle alternative_1} (h : Catalyst.mk alternative recurrence sameCycle = Catalyst.mk alternative_1 recurrence_1 sameCycle_1) :
+    alternative = alternative_1 ∧ recurrence = recurrence_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Catalyst.mk.inj_iff {alternative : Alternative} {recurrence : RecurrenceExtension} {sameCycle : RecurrenceExtension.cycle recurrence = Alternative.cycle alternative} {alternative_1 : Alternative} {recurrence_1 : RecurrenceExtension} {sameCycle_1 : RecurrenceExtension.cycle recurrence_1 = Alternative.cycle alternative_1} :
+    Catalyst.mk alternative recurrence sameCycle = Catalyst.mk alternative_1 recurrence_1 sameCycle_1 ↔ alternative = alternative_1 ∧ recurrence = recurrence_1 := by
+  constructor
+  · exact Catalyst.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 theorem catalystReturnAndIncreasedRate (c : Catalyst) :
  c.alternative.cycle.raw.entering=c.alternative.cycle.raw.leaving ∧

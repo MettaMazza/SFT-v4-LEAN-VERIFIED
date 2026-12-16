@@ -3,7 +3,12 @@ import SFT.MathematicsTranslation.Binding2018
 import SFT.MathematicsTranslation.FiniteSourcesExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.FiniteSources006Execution
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open FiniteSources.Entry006
 
 def binding := binding2018

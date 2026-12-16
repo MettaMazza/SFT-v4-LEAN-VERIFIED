@@ -7,9 +7,25 @@ open SFT.Mathematics.FoldScalar MechanicalEvents
 inductive Role where
   | alongMotion | transverse
 
+set_option genInjectivity false in
 structure Transport (Support State ClockState : Type) where
   charge : FieldElectricDistinction.Charge
   motion : MechanicalVelocity.Velocity Support State ClockState
+
+theorem Transport.mk.inj {Support State ClockState : Type} {charge : SFT.Physics.FieldElectricDistinction.Charge} {motion : SFT.Physics.MechanicalVelocity.Velocity Support State ClockState} {charge_1 : SFT.Physics.FieldElectricDistinction.Charge} {motion_1 : SFT.Physics.MechanicalVelocity.Velocity Support State ClockState} (h : Transport.mk charge motion = Transport.mk charge_1 motion_1) :
+    charge = charge_1 ∧ motion = motion_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Transport.mk.inj_iff {Support State ClockState : Type} {charge : SFT.Physics.FieldElectricDistinction.Charge} {motion : SFT.Physics.MechanicalVelocity.Velocity Support State ClockState} {charge_1 : SFT.Physics.FieldElectricDistinction.Charge} {motion_1 : SFT.Physics.MechanicalVelocity.Velocity Support State ClockState} :
+    Transport.mk charge motion = Transport.mk charge_1 motion_1 ↔ charge = charge_1 ∧ motion = motion_1 := by
+  constructor
+  · exact Transport.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {Support State ClockState : Type}
 
@@ -24,9 +40,25 @@ def reverseCharge (t : Transport Support State ClockState) :=
 def reverseMotion (t : Transport Support State ClockState) :=
   {t with motion := MechanicalVelocity.reverse t.motion}
 
+set_option genInjectivity false in
 structure Response (Support State ClockState : Type) where
   transport : Transport Support State ClockState
   observation : SFT.Host.Canonical.Value
+
+theorem Response.mk.inj {Support State ClockState : Type} {transport : Transport Support State ClockState} {observation : SFT.Host.Canonical.Value} {transport_1 : Transport Support State ClockState} {observation_1 : SFT.Host.Canonical.Value} (h : Response.mk transport observation = Response.mk transport_1 observation_1) :
+    transport = transport_1 ∧ observation = observation_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Response.mk.inj_iff {Support State ClockState : Type} {transport : Transport Support State ClockState} {observation : SFT.Host.Canonical.Value} {transport_1 : Transport Support State ClockState} {observation_1 : SFT.Host.Canonical.Value} :
+    Response.mk transport observation = Response.mk transport_1 observation_1 ↔ transport = transport_1 ∧ observation = observation_1 := by
+  constructor
+  · exact Response.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 def role (_ : Response Support State ClockState) : Role := .transverse
 

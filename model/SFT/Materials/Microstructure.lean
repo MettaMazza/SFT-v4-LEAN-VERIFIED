@@ -34,11 +34,65 @@ theorem Record.mk.inj_iff {x0 x1 x2 x3 x4 x5 x6 y0 y1 y2 y3 y4 y5 y6} : Record.m
     rfl
 
 
+set_option genInjectivity false in
 inductive Extension where
  | phase (row : String × List String)
  | grain (row : String × List String)
  | interface (row : String × String × String)
  | defect (row : String × List String)
+
+theorem Extension.defect.inj {row row_1 : String × List String} (h : Extension.defect row = Extension.defect row_1) :
+    row = row_1 := by
+  cases h
+  exact rfl
+
+theorem Extension.defect.inj_iff {row row_1 : String × List String} :
+    Extension.defect row = Extension.defect row_1 ↔ row = row_1 := by
+  constructor
+  · exact Extension.defect.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Extension.grain.inj {row row_1 : String × List String} (h : Extension.grain row = Extension.grain row_1) :
+    row = row_1 := by
+  cases h
+  exact rfl
+
+theorem Extension.grain.inj_iff {row row_1 : String × List String} :
+    Extension.grain row = Extension.grain row_1 ↔ row = row_1 := by
+  constructor
+  · exact Extension.grain.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Extension.interface.inj {row row_1 : String × String × String} (h : Extension.interface row = Extension.interface row_1) :
+    row = row_1 := by
+  cases h
+  exact rfl
+
+theorem Extension.interface.inj_iff {row row_1 : String × String × String} :
+    Extension.interface row = Extension.interface row_1 ↔ row = row_1 := by
+  constructor
+  · exact Extension.interface.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Extension.phase.inj {row row_1 : String × List String} (h : Extension.phase row = Extension.phase row_1) :
+    row = row_1 := by
+  cases h
+  exact rfl
+
+theorem Extension.phase.inj_iff {row row_1 : String × List String} :
+    Extension.phase row = Extension.phase row_1 ↔ row = row_1 := by
+  constructor
+  · exact Extension.phase.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def extend (record : Record) : Extension → Record
  | .phase row => {record with phases := record.phases++[row]}

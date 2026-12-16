@@ -18,7 +18,7 @@ theorem transformedRowsExactly (gate : Gate) (cycle : List String) (amount : Nat
     · intro ⟨source,held,_⟩; cases held
   | cons source rest ih =>
     obtain ⟨word,phase⟩ := source
-    unfold transformBranches at executed
+    rw [transformBranchesCons] at executed
     cases w : lookupFirst gate.wordMap word with
     | none => rw [w] at executed; cases executed
     | some image =>

@@ -31,6 +31,7 @@ def fromChange (row : ReactionIdentity.RelationChange) : BondRow := ⟨row.label
 def sourceChanges (reaction : ReactionIdentity.Reaction) :=
  (reaction.firstChange::reaction.furtherChanges).map fromChange
 
+set_option genInjectivity false in
 structure Map where
  reaction : ReactionIdentity.Reaction
  completeRows : List BondRow
@@ -38,6 +39,24 @@ structure Map where
  conditions : SFT.Host.Canonical.Value
  source : SFT.Host.Canonical.Value
  mechanism : SFT.Host.Canonical.Value
+
+theorem Map.mk.inj {reaction : SFT.Chemistry.ReactionIdentity.Reaction} {completeRows : List BondRow} {completeChanges : minimal completeRows = sourceChanges reaction} {conditions source mechanism : SFT.Host.Canonical.Value} {reaction_1 : SFT.Chemistry.ReactionIdentity.Reaction} {completeRows_1 : List BondRow} {completeChanges_1 : minimal completeRows_1 = sourceChanges reaction_1} {conditions_1 source_1 mechanism_1 : SFT.Host.Canonical.Value} (h : Map.mk reaction completeRows completeChanges conditions source mechanism = Map.mk reaction_1 completeRows_1 completeChanges_1 conditions_1 source_1 mechanism_1) :
+    reaction = reaction_1 ∧ completeRows = completeRows_1 ∧ conditions = conditions_1 ∧ source = source_1 ∧ mechanism = mechanism_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Map.mk.inj_iff {reaction : SFT.Chemistry.ReactionIdentity.Reaction} {completeRows : List BondRow} {completeChanges : minimal completeRows = sourceChanges reaction} {conditions source mechanism : SFT.Host.Canonical.Value} {reaction_1 : SFT.Chemistry.ReactionIdentity.Reaction} {completeRows_1 : List BondRow} {completeChanges_1 : minimal completeRows_1 = sourceChanges reaction_1} {conditions_1 source_1 mechanism_1 : SFT.Host.Canonical.Value} :
+    Map.mk reaction completeRows completeChanges conditions source mechanism = Map.mk reaction_1 completeRows_1 completeChanges_1 conditions_1 source_1 mechanism_1 ↔ reaction = reaction_1 ∧ completeRows = completeRows_1 ∧ conditions = conditions_1 ∧ source = source_1 ∧ mechanism = mechanism_1 := by
+  constructor
+  · exact Map.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 def pattern (m : Map) := minimal m.completeRows
 
@@ -94,6 +113,7 @@ theorem equalClassesOnSupport (support : List Map) (a b : Map) (same : SamePatte
  · intro h; exact ⟨h.1,samePatternTrans b a member (samePatternSymm a b same) h.2⟩
  · intro h; exact ⟨h.1,samePatternTrans a b member same h.2⟩
 
+set_option genInjectivity false in
 structure Family where
  first : Map
  second : Map
@@ -101,6 +121,22 @@ structure Family where
  same : SamePattern first second
  further : List Map
  allMatch : ∀ m∈further, SamePattern first m
+
+theorem Family.mk.inj {first second : Map} {different : first ≠ second} {same : SamePattern first second} {further : List Map} {allMatch : ∀ (m : Map), m ∈ further → SamePattern first m} {first_1 second_1 : Map} {different_1 : first_1 ≠ second_1} {same_1 : SamePattern first_1 second_1} {further_1 : List Map} {allMatch_1 : ∀ (m : Map), m ∈ further_1 → SamePattern first_1 m} (h : Family.mk first second different same further allMatch = Family.mk first_1 second_1 different_1 same_1 further_1 allMatch_1) :
+    first = first_1 ∧ second = second_1 ∧ further = further_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Family.mk.inj_iff {first second : Map} {different : first ≠ second} {same : SamePattern first second} {further : List Map} {allMatch : ∀ (m : Map), m ∈ further → SamePattern first m} {first_1 second_1 : Map} {different_1 : first_1 ≠ second_1} {same_1 : SamePattern first_1 second_1} {further_1 : List Map} {allMatch_1 : ∀ (m : Map), m ∈ further_1 → SamePattern first_1 m} :
+    Family.mk first second different same further allMatch = Family.mk first_1 second_1 different_1 same_1 further_1 allMatch_1 ↔ first = first_1 ∧ second = second_1 ∧ further = further_1 := by
+  constructor
+  · exact Family.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def members (f : Family) := f.first::f.second::f.further
 

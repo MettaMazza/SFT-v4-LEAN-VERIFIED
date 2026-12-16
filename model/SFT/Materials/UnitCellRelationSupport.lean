@@ -13,12 +13,29 @@ theorem shiftSupported (l : Lattice.Record) (e : Edge)
  have ends := acceptedGraphEndpoints l.cells.nodes l.cells.edges l.cells.graph l.cells.generated e held
  exact (Lattice.everyAdjacencyRecurs l 1 e.1 e.2 ends.1 ends.2).mpr held
 
+set_option genInjectivity false in
 structure State (l : Lattice.Record) where
  remaining : List Edge
  seen : List Edge
  next : Edge
  held : next∈l.cells.graph.edges
  covered : ∀ e, e∈l.cells.graph.edges → e∈remaining ∨ e∈seen
+
+theorem State.mk.inj {l : SFT.Materials.Lattice.Record} {remaining seen : List SFT.Mathematics.GraphOperations.Edge} {next : SFT.Mathematics.GraphOperations.Edge} {held : next ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells l))} {covered : ∀ (e : SFT.Mathematics.GraphOperations.Edge), e ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells l)) → e ∈ remaining ∨ e ∈ seen} {remaining_1 seen_1 : List SFT.Mathematics.GraphOperations.Edge} {next_1 : SFT.Mathematics.GraphOperations.Edge} {held_1 : next_1 ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells l))} {covered_1 : ∀ (e : SFT.Mathematics.GraphOperations.Edge), e ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells l)) → e ∈ remaining_1 ∨ e ∈ seen_1} (h : State.mk remaining seen next held covered = State.mk remaining_1 seen_1 next_1 held_1 covered_1) :
+    remaining = remaining_1 ∧ seen = seen_1 ∧ next = next_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem State.mk.inj_iff {l : SFT.Materials.Lattice.Record} {remaining seen : List SFT.Mathematics.GraphOperations.Edge} {next : SFT.Mathematics.GraphOperations.Edge} {held : next ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells l))} {covered : ∀ (e : SFT.Mathematics.GraphOperations.Edge), e ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells l)) → e ∈ remaining ∨ e ∈ seen} {remaining_1 seen_1 : List SFT.Mathematics.GraphOperations.Edge} {next_1 : SFT.Mathematics.GraphOperations.Edge} {held_1 : next_1 ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells l))} {covered_1 : ∀ (e : SFT.Mathematics.GraphOperations.Edge), e ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells l)) → e ∈ remaining_1 ∨ e ∈ seen_1} :
+    State.mk remaining seen next held covered = State.mk remaining_1 seen_1 next_1 held_1 covered_1 ↔ remaining = remaining_1 ∧ seen = seen_1 ∧ next = next_1 := by
+  constructor
+  · exact State.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def advance (l : Lattice.Record) (s : State l) : State l where
  remaining := s.remaining.filter (fun e => decide (e≠s.next))

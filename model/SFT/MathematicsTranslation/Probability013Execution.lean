@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1879
 import SFT.MathematicsTranslation.ProbabilityExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Probability013Execution
 open Probability.Entry013
 

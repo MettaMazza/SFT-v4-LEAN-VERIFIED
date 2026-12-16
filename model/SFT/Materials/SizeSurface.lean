@@ -5,6 +5,7 @@ open SFT.Physics SFT.Foundation.ExactOperations SFT.Mathematics.ExactRatioRelati
 
 -- MATERIALS_OBLIGATIONS[67]: the ratio is calculated from retained support;
 -- absent support is recorded without introducing a scalar correction.
+set_option genInjectivity false in
 structure Record (Transfer Mechanical : Type) where
  network : CollectiveCoarseGrain.NetworkObservation
  boundary : List String
@@ -20,6 +21,29 @@ structure Record (Transfer Mechanical : Type) where
  curvature : SFT.Host.Canonical.Value
  sizeShapeBoundary : SFT.Host.Canonical.Value
  provenance : SFT.Host.Canonical.Value
+
+theorem Record.mk.inj {Transfer Mechanical : Type} {network : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {boundary interior : List String} {completePartition : ∀ (x : String), x ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network) ↔ x ∈ boundary ∨ x ∈ interior} {disjoint : ∀ (x : String), x ∈ boundary → x ∈ interior → False} {accessibleStates : List String} {statesHeld : ∀ (x : String), x ∈ accessibleStates → x ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network)} {transfers : SFT.Physics.MechanicalConservation.Network String Transfer} {transferHeld : ∀ (t : SFT.Physics.MechanicalConservation.Transfer String Transfer), t ∈ transfers → SFT.Physics.MechanicalConservation.Transfer.source t ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network) ∧ SFT.Physics.MechanicalConservation.Transfer.destination t ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network)} {mechanics : List Mechanical} {surfaceStates curvature sizeShapeBoundary provenance : SFT.Host.Canonical.Value} {network_1 : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {boundary_1 interior_1 : List String} {completePartition_1 : ∀ (x : String), x ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network_1) ↔ x ∈ boundary_1 ∨ x ∈ interior_1} {disjoint_1 : ∀ (x : String), x ∈ boundary_1 → x ∈ interior_1 → False} {accessibleStates_1 : List String} {statesHeld_1 : ∀ (x : String), x ∈ accessibleStates_1 → x ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network_1)} {transfers_1 : SFT.Physics.MechanicalConservation.Network String Transfer} {transferHeld_1 : ∀ (t : SFT.Physics.MechanicalConservation.Transfer String Transfer), t ∈ transfers_1 → SFT.Physics.MechanicalConservation.Transfer.source t ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network_1) ∧ SFT.Physics.MechanicalConservation.Transfer.destination t ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network_1)} {mechanics_1 : List Mechanical} {surfaceStates_1 curvature_1 sizeShapeBoundary_1 provenance_1 : SFT.Host.Canonical.Value} (h : Record.mk network boundary interior completePartition disjoint accessibleStates statesHeld transfers transferHeld mechanics surfaceStates curvature sizeShapeBoundary provenance = Record.mk network_1 boundary_1 interior_1 completePartition_1 disjoint_1 accessibleStates_1 statesHeld_1 transfers_1 transferHeld_1 mechanics_1 surfaceStates_1 curvature_1 sizeShapeBoundary_1 provenance_1) :
+    network = network_1 ∧ boundary = boundary_1 ∧ interior = interior_1 ∧ accessibleStates = accessibleStates_1 ∧ transfers = transfers_1 ∧ mechanics = mechanics_1 ∧ surfaceStates = surfaceStates_1 ∧ curvature = curvature_1 ∧ sizeShapeBoundary = sizeShapeBoundary_1 ∧ provenance = provenance_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {Transfer Mechanical : Type} {network : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {boundary interior : List String} {completePartition : ∀ (x : String), x ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network) ↔ x ∈ boundary ∨ x ∈ interior} {disjoint : ∀ (x : String), x ∈ boundary → x ∈ interior → False} {accessibleStates : List String} {statesHeld : ∀ (x : String), x ∈ accessibleStates → x ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network)} {transfers : SFT.Physics.MechanicalConservation.Network String Transfer} {transferHeld : ∀ (t : SFT.Physics.MechanicalConservation.Transfer String Transfer), t ∈ transfers → SFT.Physics.MechanicalConservation.Transfer.source t ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network) ∧ SFT.Physics.MechanicalConservation.Transfer.destination t ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network)} {mechanics : List Mechanical} {surfaceStates curvature sizeShapeBoundary provenance : SFT.Host.Canonical.Value} {network_1 : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {boundary_1 interior_1 : List String} {completePartition_1 : ∀ (x : String), x ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network_1) ↔ x ∈ boundary_1 ∨ x ∈ interior_1} {disjoint_1 : ∀ (x : String), x ∈ boundary_1 → x ∈ interior_1 → False} {accessibleStates_1 : List String} {statesHeld_1 : ∀ (x : String), x ∈ accessibleStates_1 → x ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network_1)} {transfers_1 : SFT.Physics.MechanicalConservation.Network String Transfer} {transferHeld_1 : ∀ (t : SFT.Physics.MechanicalConservation.Transfer String Transfer), t ∈ transfers_1 → SFT.Physics.MechanicalConservation.Transfer.source t ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network_1) ∧ SFT.Physics.MechanicalConservation.Transfer.destination t ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph network_1)} {mechanics_1 : List Mechanical} {surfaceStates_1 curvature_1 sizeShapeBoundary_1 provenance_1 : SFT.Host.Canonical.Value} :
+    Record.mk network boundary interior completePartition disjoint accessibleStates statesHeld transfers transferHeld mechanics surfaceStates curvature sizeShapeBoundary provenance = Record.mk network_1 boundary_1 interior_1 completePartition_1 disjoint_1 accessibleStates_1 statesHeld_1 transfers_1 transferHeld_1 mechanics_1 surfaceStates_1 curvature_1 sizeShapeBoundary_1 provenance_1 ↔ network = network_1 ∧ boundary = boundary_1 ∧ interior = interior_1 ∧ accessibleStates = accessibleStates_1 ∧ transfers = transfers_1 ∧ mechanics = mechanics_1 ∧ surfaceStates = surfaceStates_1 ∧ curvature = curvature_1 ∧ sizeShapeBoundary = sizeShapeBoundary_1 ∧ provenance = provenance_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    cases h7
+    cases h8
+    cases h9
+    rfl
+
 
 variable {Transfer Mechanical : Type}
 

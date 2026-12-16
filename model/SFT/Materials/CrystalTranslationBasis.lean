@@ -4,11 +4,26 @@ namespace SFT.Materials.CrystalTranslationBasis
 open Lattice CrystalTranslationOrientation
 -- The registered spatial dependency supplies the generator-count window.
 -- Each generated direction retains the same complete site/word carrier.
+set_option genInjectivity false in
 structure Basis (carrier : Record) where
  directions : List Record
  stable : directions.length ∈ SFT.Physics.SpatialStability.stableCounts 2
  sameGraph : ∀ direction, direction ∈ directions → direction.cells.graph = carrier.cells.graph
  sameWord : ∀ direction, direction ∈ directions → ∀ site, direction.word site = carrier.word site
+
+theorem Basis.mk.inj {carrier : SFT.Materials.Lattice.Record} {directions : List SFT.Materials.Lattice.Record} {stable : List.length directions ∈ SFT.Physics.SpatialStability.stableCounts 2} {sameGraph : ∀ (direction : SFT.Materials.Lattice.Record), direction ∈ directions → SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells direction) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells carrier)} {sameWord : ∀ (direction : SFT.Materials.Lattice.Record), direction ∈ directions → ∀ (site : String), SFT.Physics.CollectiveLattice.Translation.word direction site = SFT.Physics.CollectiveLattice.Translation.word carrier site} {directions_1 : List SFT.Materials.Lattice.Record} {stable_1 : List.length directions_1 ∈ SFT.Physics.SpatialStability.stableCounts 2} {sameGraph_1 : ∀ (direction : SFT.Materials.Lattice.Record), direction ∈ directions_1 → SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells direction) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells carrier)} {sameWord_1 : ∀ (direction : SFT.Materials.Lattice.Record), direction ∈ directions_1 → ∀ (site : String), SFT.Physics.CollectiveLattice.Translation.word direction site = SFT.Physics.CollectiveLattice.Translation.word carrier site} (h : Basis.mk directions stable sameGraph sameWord = Basis.mk directions_1 stable_1 sameGraph_1 sameWord_1) :
+    directions = directions_1 := by
+  cases h
+  exact rfl
+
+theorem Basis.mk.inj_iff {carrier : SFT.Materials.Lattice.Record} {directions : List SFT.Materials.Lattice.Record} {stable : List.length directions ∈ SFT.Physics.SpatialStability.stableCounts 2} {sameGraph : ∀ (direction : SFT.Materials.Lattice.Record), direction ∈ directions → SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells direction) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells carrier)} {sameWord : ∀ (direction : SFT.Materials.Lattice.Record), direction ∈ directions → ∀ (site : String), SFT.Physics.CollectiveLattice.Translation.word direction site = SFT.Physics.CollectiveLattice.Translation.word carrier site} {directions_1 : List SFT.Materials.Lattice.Record} {stable_1 : List.length directions_1 ∈ SFT.Physics.SpatialStability.stableCounts 2} {sameGraph_1 : ∀ (direction : SFT.Materials.Lattice.Record), direction ∈ directions_1 → SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells direction) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells carrier)} {sameWord_1 : ∀ (direction : SFT.Materials.Lattice.Record), direction ∈ directions_1 → ∀ (site : String), SFT.Physics.CollectiveLattice.Translation.word direction site = SFT.Physics.CollectiveLattice.Translation.word carrier site} :
+    Basis.mk directions stable sameGraph sameWord = Basis.mk directions_1 stable_1 sameGraph_1 sameWord_1 ↔ directions = directions_1 := by
+  constructor
+  · exact Basis.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 variable {carrier : Record} {basis : Basis carrier}
 

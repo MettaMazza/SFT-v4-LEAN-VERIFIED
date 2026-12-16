@@ -1,6 +1,8 @@
+import SFT.Host.RationalArithmetic
 import SFT.Materials.DegrPhysicalAgeingEntryEvidence
 import SFT.Materials.DegrLedgerExperiment
 import SFT.Materials.DegrIndependent
+open scoped SFT.Host.RationalArithmetic
 namespace SFT.Materials.DegrPhysicalAgeingExecution
 open SFT.Host.Canonical
 def specification : DegrLedgerExperiment.Spec :=

@@ -4,9 +4,18 @@ namespace SFT.Physics.VacuumLocalDrive
 open SFT.Foundation.ExactPartCarrier SFT.Foundation.ExactOperations
 open SFT.Mathematics.FoldScalar
 open GeneratorOperations (CountInput)
+set_option genInjectivity false in
 inductive PartInput where
  | fraction (value : Rat)
  | other
+
+theorem PartInput.fraction.inj {x y} (h : PartInput.fraction x = PartInput.fraction y) : x = y := by
+  cases h
+  rfl
+
+theorem PartInput.fraction.inj_iff {x y} : PartInput.fraction x = PartInput.fraction y ↔ x = y :=
+  ⟨PartInput.fraction.inj, congrArg PartInput.fraction⟩
+
 def positivePart : PartInput → Except String Part
  | .fraction value => match admitFraction value with
    | some part => .ok part

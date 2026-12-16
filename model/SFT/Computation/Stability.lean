@@ -259,12 +259,30 @@ theorem unstableClassification (relation : List Amplification) (obs : Observatio
 
 theorem rejectedClassification (relation : List Amplification) : classify relation none = .rejected := rfl
 
+set_option genInjectivity false in
 structure Model where
   system : System
   admission : create system.states system.actions system.transitions = .ok system
   values : List (String × List Number)
   perturbations : List Perturbation
   amplificationRelation : List Amplification
+
+theorem Model.mk.inj {system : SFT.Computation.StateTransition.System} {admission : SFT.Computation.StateTransition.create (SFT.Computation.StateTransition.System.states system) (SFT.Computation.StateTransition.System.actions system) (SFT.Computation.StateTransition.System.transitions system) = Except.ok system} {values : List (String × List SFT.Computation.NumericalError.Number)} {perturbations : List Perturbation} {amplificationRelation : List Amplification} {system_1 : SFT.Computation.StateTransition.System} {admission_1 : SFT.Computation.StateTransition.create (SFT.Computation.StateTransition.System.states system_1) (SFT.Computation.StateTransition.System.actions system_1) (SFT.Computation.StateTransition.System.transitions system_1) = Except.ok system_1} {values_1 : List (String × List SFT.Computation.NumericalError.Number)} {perturbations_1 : List Perturbation} {amplificationRelation_1 : List Amplification} (h : Model.mk system admission values perturbations amplificationRelation = Model.mk system_1 admission_1 values_1 perturbations_1 amplificationRelation_1) :
+    system = system_1 ∧ values = values_1 ∧ perturbations = perturbations_1 ∧ amplificationRelation = amplificationRelation_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Model.mk.inj_iff {system : SFT.Computation.StateTransition.System} {admission : SFT.Computation.StateTransition.create (SFT.Computation.StateTransition.System.states system) (SFT.Computation.StateTransition.System.actions system) (SFT.Computation.StateTransition.System.transitions system) = Except.ok system} {values : List (String × List SFT.Computation.NumericalError.Number)} {perturbations : List Perturbation} {amplificationRelation : List Amplification} {system_1 : SFT.Computation.StateTransition.System} {admission_1 : SFT.Computation.StateTransition.create (SFT.Computation.StateTransition.System.states system_1) (SFT.Computation.StateTransition.System.actions system_1) (SFT.Computation.StateTransition.System.transitions system_1) = Except.ok system_1} {values_1 : List (String × List SFT.Computation.NumericalError.Number)} {perturbations_1 : List Perturbation} {amplificationRelation_1 : List Amplification} :
+    Model.mk system admission values perturbations amplificationRelation = Model.mk system_1 admission_1 values_1 perturbations_1 amplificationRelation_1 ↔ system = system_1 ∧ values = values_1 ∧ perturbations = perturbations_1 ∧ amplificationRelation = amplificationRelation_1 := by
+  constructor
+  · exact Model.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def evaluate (model : Model) (request : Perturbation) : Option Observation :=
   observe model.system model.values model.perturbations request

@@ -1,15 +1,22 @@
 import SFT.Materials.MaterialCarrier
 import SFT.Physics.MechanicalEvents
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.ProcessPath
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Physics.MechanicalEvents
 open SFT.Foundation.Count.TraceDerivation
 
 -- MATERIALS_OBLIGATIONS[68]: source-bound process/state/property records.
+set_option genInjectivity false in
 structure State (Composition Property : Type) where
  material : MaterialCarrier.Record Composition
  propertyRelations : Property
  conditions : SFT.Host.Canonical.Value
 
+set_option genInjectivity false in
 structure Record (Composition Property : Type) where
  first : Event (State Composition Property)
  last : Event (State Composition Property)
@@ -18,6 +25,20 @@ structure Record (Composition Property : Type) where
  provenance : SFT.Host.Canonical.Value
 
 variable {Composition Property : Type}
+theorem State.mk.inj {a b c d e f} (h : @State.mk Composition Property a b c = State.mk d e f) :
+ a = d ∧ b = e ∧ c = f := by cases h; exact ⟨rfl,rfl,rfl⟩
+theorem State.mk.inj_iff {a b c d e f} : @State.mk Composition Property a b c = State.mk d e f ↔
+ a = d ∧ b = e ∧ c = f := by
+ constructor
+ · exact State.mk.inj
+ · rintro ⟨rfl,rfl,rfl⟩; rfl
+theorem Record.mk.inj {a b c d e f g h i j} (eq : @Record.mk Composition Property a b c d e = Record.mk f g h i j) :
+ a = f ∧ b = g ∧ HEq c h ∧ d = i ∧ e = j := by cases eq; exact ⟨rfl,rfl,HEq.rfl,rfl,rfl⟩
+theorem Record.mk.inj_iff {a b c d e f g h i j} : @Record.mk Composition Property a b c d e = Record.mk f g h i j ↔
+ a = f ∧ b = g ∧ HEq c h ∧ d = i ∧ e = j := by
+ constructor
+ · exact Record.mk.inj
+ · rintro ⟨rfl,rfl,hc,rfl,rfl⟩; cases eq_of_heq hc; rfl
 
 def stateTable (r : Record Composition Property) :=
  (events r.path).map (fun e => (e,e.carrier.material,e.carrier.propertyRelations))

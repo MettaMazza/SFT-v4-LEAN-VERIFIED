@@ -212,12 +212,29 @@ theorem Network.mk.inj_iff {x0 x1 x2 x3 x4 y0 y1 y2 y3 y4} : Network.mk x0 x1 x2
 
 def identities (network : Network) := network.first::network.rest
 
+set_option genInjectivity false in
 structure ElectronPath (network : Network) where
  label : String
  labelHeld : SFT.Chemistry.SourceText.nonblank label=true
  nodes : List String
  valid : pathIsValid (graph (identities network) network.adjacency) nodes=true
  actions : List String
+
+theorem ElectronPath.mk.inj {network : Network} {label : String} {labelHeld : SFT.Chemistry.SourceText.nonblank label = Bool.true} {nodes : List String} {valid : SFT.Mathematics.GraphOperations.pathIsValid (graph (identities network) (Network.adjacency network)) nodes = Bool.true} {actions : List String} {label_1 : String} {labelHeld_1 : SFT.Chemistry.SourceText.nonblank label_1 = Bool.true} {nodes_1 : List String} {valid_1 : SFT.Mathematics.GraphOperations.pathIsValid (graph (identities network) (Network.adjacency network)) nodes_1 = Bool.true} {actions_1 : List String} (h : ElectronPath.mk label labelHeld nodes valid actions = ElectronPath.mk label_1 labelHeld_1 nodes_1 valid_1 actions_1) :
+    label = label_1 ∧ nodes = nodes_1 ∧ actions = actions_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem ElectronPath.mk.inj_iff {network : Network} {label : String} {labelHeld : SFT.Chemistry.SourceText.nonblank label = Bool.true} {nodes : List String} {valid : SFT.Mathematics.GraphOperations.pathIsValid (graph (identities network) (Network.adjacency network)) nodes = Bool.true} {actions : List String} {label_1 : String} {labelHeld_1 : SFT.Chemistry.SourceText.nonblank label_1 = Bool.true} {nodes_1 : List String} {valid_1 : SFT.Mathematics.GraphOperations.pathIsValid (graph (identities network) (Network.adjacency network)) nodes_1 = Bool.true} {actions_1 : List String} :
+    ElectronPath.mk label labelHeld nodes valid actions = ElectronPath.mk label_1 labelHeld_1 nodes_1 valid_1 actions_1 ↔ label = label_1 ∧ nodes = nodes_1 ∧ actions = actions_1 := by
+  constructor
+  · exact ElectronPath.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 set_option genInjectivity false in
 structure Collective where

@@ -2,6 +2,7 @@ import SFT.Physics.WaveResonance
 import SFT.Physics.FieldActionReaction
 namespace SFT.Physics.WaveEnergyMomentum
 
+set_option genInjectivity false in
 structure Transport (Part Support State ClockState Clock Cell : Type) where
   carrier : FieldRadiation.Carrier Part Support State ClockState Clock
   start : MechanicalEvents.Event Cell
@@ -10,6 +11,25 @@ structure Transport (Part Support State ClockState Clock Cell : Type) where
   held : MechanicalLocation.Held
   momentumHeld : MechanicalMomentum.orientation carrier.momentum = held
   actionRecord : SFT.Host.Canonical.Value
+
+theorem Transport.mk.inj {Part Support State ClockState Clock Cell : Type} {carrier : SFT.Physics.FieldRadiation.Carrier Part Support State ClockState Clock} {start : SFT.Physics.MechanicalEvents.Event Cell} {adjacent : SFT.Physics.MechanicalEvents.Event Cell → SFT.Physics.MechanicalEvents.Event Cell → Prop} {arrival : SFT.Physics.FieldLocality.Arrival adjacent start} {held : SFT.Physics.MechanicalLocation.Held} {momentumHeld : SFT.Physics.MechanicalMomentum.orientation (SFT.Physics.FieldRadiation.Carrier.momentum carrier) = held} {actionRecord : SFT.Host.Canonical.Value} {carrier_1 : SFT.Physics.FieldRadiation.Carrier Part Support State ClockState Clock} {start_1 : SFT.Physics.MechanicalEvents.Event Cell} {adjacent_1 : SFT.Physics.MechanicalEvents.Event Cell → SFT.Physics.MechanicalEvents.Event Cell → Prop} {arrival_1 : SFT.Physics.FieldLocality.Arrival adjacent_1 start_1} {held_1 : SFT.Physics.MechanicalLocation.Held} {momentumHeld_1 : SFT.Physics.MechanicalMomentum.orientation (SFT.Physics.FieldRadiation.Carrier.momentum carrier_1) = held_1} {actionRecord_1 : SFT.Host.Canonical.Value} (h : Transport.mk carrier start adjacent arrival held momentumHeld actionRecord = Transport.mk carrier_1 start_1 adjacent_1 arrival_1 held_1 momentumHeld_1 actionRecord_1) :
+    carrier = carrier_1 ∧ start = start_1 ∧ adjacent = adjacent_1 ∧ arrival ≍ arrival_1 ∧ held = held_1 ∧ actionRecord = actionRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, HEq.rfl, rfl, rfl⟩
+
+theorem Transport.mk.inj_iff {Part Support State ClockState Clock Cell : Type} {carrier : SFT.Physics.FieldRadiation.Carrier Part Support State ClockState Clock} {start : SFT.Physics.MechanicalEvents.Event Cell} {adjacent : SFT.Physics.MechanicalEvents.Event Cell → SFT.Physics.MechanicalEvents.Event Cell → Prop} {arrival : SFT.Physics.FieldLocality.Arrival adjacent start} {held : SFT.Physics.MechanicalLocation.Held} {momentumHeld : SFT.Physics.MechanicalMomentum.orientation (SFT.Physics.FieldRadiation.Carrier.momentum carrier) = held} {actionRecord : SFT.Host.Canonical.Value} {carrier_1 : SFT.Physics.FieldRadiation.Carrier Part Support State ClockState Clock} {start_1 : SFT.Physics.MechanicalEvents.Event Cell} {adjacent_1 : SFT.Physics.MechanicalEvents.Event Cell → SFT.Physics.MechanicalEvents.Event Cell → Prop} {arrival_1 : SFT.Physics.FieldLocality.Arrival adjacent_1 start_1} {held_1 : SFT.Physics.MechanicalLocation.Held} {momentumHeld_1 : SFT.Physics.MechanicalMomentum.orientation (SFT.Physics.FieldRadiation.Carrier.momentum carrier_1) = held_1} {actionRecord_1 : SFT.Host.Canonical.Value} :
+    Transport.mk carrier start adjacent arrival held momentumHeld actionRecord = Transport.mk carrier_1 start_1 adjacent_1 arrival_1 held_1 momentumHeld_1 actionRecord_1 ↔ carrier = carrier_1 ∧ start = start_1 ∧ adjacent = adjacent_1 ∧ arrival ≍ arrival_1 ∧ held = held_1 ∧ actionRecord = actionRecord_1 := by
+  constructor
+  · exact Transport.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    rfl
+
 
 variable {Part Support State ClockState Clock Cell : Type}
 

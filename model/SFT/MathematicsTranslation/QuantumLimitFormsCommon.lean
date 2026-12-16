@@ -1,6 +1,11 @@
 import SFT.MathematicsTranslation.ReversibleKernel
 import SFT.MathematicsTranslation.QuantumLimitOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.QuantumLimitForms
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 def dimensions (relation : String) : List Dimension := [
   binaryDimension "model" "Which model coordinate preserves the quantum obligation?" "imported-or-incomplete-limit-model" "imported-or-incomplete-limit-model removes the required exact model structure." "complete-classical-quantum-Fold-model" "complete-classical-quantum-Fold-model retains the required exact model structure.",
   binaryDimension "limit" "Which limit coordinate preserves the quantum obligation?" "assumed-or-bounded-extrapolated-limit" "assumed-or-bounded-extrapolated-limit removes the required exact limit structure." relation (relation ++ " retains the required exact limit structure."),

@@ -102,13 +102,15 @@ theorem registeredUnchanged (target : Value) :
 
 -- Retry from the original input. runWithin always returns the first decision.
 -- A tie that never resolves need not terminate. No exhausted budget votes false.
-def resolve (original : Value) : IO (Nat × Certificate) := do
-  let mut fuel := 4
-  while true do
-    match ← IO.ofExcept (residualWithin fuel original) with
-    | some c => return (fuel,c)
-    | none => fuel := 2 * fuel
-  throw (IO.userError "unreachable")
+-- IO alone repeats the original doubling search. The kernel-checked finite
+-- decision and its first-certificate proof above do not use the IO loop.
+private partial def resolveAt (original : Value) (fuel : Nat) : IO (Nat × Certificate) := do
+  match ← IO.ofExcept (residualWithin fuel original) with
+  | some c => return (fuel,c)
+  | none => resolveAt original (2 * fuel)
+
+def resolve (original : Value) : IO (Nat × Certificate) :=
+  resolveAt original 4
 
 def analyse (target : Value) : IO (Nat × Value) := do
   let original ← IO.ofExcept (field target "original")

@@ -1,9 +1,16 @@
+import SFT.Host.DecimalText
 import SFT.MathematicsTranslation.FormalMachineWitnesses
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.FormalMachineIndependent
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource FormalComputationIndependent
 def reconstruct (cid : String) (sealedDoc : Value) : Except String (Value × Nat) := do
- let some i := ((cid.splitOn "-").getLast?.getD "").toNat? | throw "invalid claim suffix"
- let some relation := relations[if i == 0 then relations.length-1 else i-1]? | throw "relation index out of range"
+ let some i := SFT.Host.DecimalText.parse (((SFT.Host.Text.chars cid).reverse.takeWhile (· != '-')).reverse) | throw "invalid claim suffix"
+ let some relation := (relations.drop (if i == 0 then relations.length-1 else i-1)).head? | throw "relation index out of range"
  let (ids,survivor) := surface relation
  let received ← (← rows (← field sealedDoc "census") "candidates").mapM fun r => str r "candidate_id"
  let mut decisions : List (String × Bool) := []

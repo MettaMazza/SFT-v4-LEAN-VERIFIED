@@ -174,11 +174,27 @@ theorem rescaleRows (d factor : Nat) (parts : List PositiveFraction) (coordinate
         _ = part.numerator*(factor*d) := by rw [mulSwap,mulAssoc]
     · exact ih
 
+set_option genInjectivity false in
 structure Scale (parts : List PositiveFraction) where
   denominator : Nat
   positive : 0 < denominator
   coordinates : List Nat
   rows : ScaledRows denominator parts coordinates
+
+theorem Scale.mk.inj {parts : List SFT.Foundation.ExactOperations.PositiveFraction} {denominator : Nat} {positive : 0 < denominator} {coordinates : List Nat} {rows : ScaledRows denominator parts coordinates} {denominator_1 : Nat} {positive_1 : 0 < denominator_1} {coordinates_1 : List Nat} {rows_1 : ScaledRows denominator_1 parts coordinates_1} (h : Scale.mk denominator positive coordinates rows = Scale.mk denominator_1 positive_1 coordinates_1 rows_1) :
+    denominator = denominator_1 ∧ coordinates = coordinates_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Scale.mk.inj_iff {parts : List SFT.Foundation.ExactOperations.PositiveFraction} {denominator : Nat} {positive : 0 < denominator} {coordinates : List Nat} {rows : ScaledRows denominator parts coordinates} {denominator_1 : Nat} {positive_1 : 0 < denominator_1} {coordinates_1 : List Nat} {rows_1 : ScaledRows denominator_1 parts coordinates_1} :
+    Scale.mk denominator positive coordinates rows = Scale.mk denominator_1 positive_1 coordinates_1 rows_1 ↔ denominator = denominator_1 ∧ coordinates = coordinates_1 := by
+  constructor
+  · exact Scale.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 def generateScale : (parts : List PositiveFraction) → Scale parts
   | [] => ⟨1,Nat.zero_lt_succ _,[],.base⟩

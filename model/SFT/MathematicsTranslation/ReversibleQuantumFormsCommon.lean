@@ -1,6 +1,11 @@
 import SFT.MathematicsTranslation.ReversibleKernel
 import SFT.MathematicsTranslation.ReversibleObservations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.ReversibleQuantumForms
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 def dimensions (relation : String) : List Dimension := [
   binaryDimension "carrier" "Which carrier coordinate preserves the quantum obligation?" "partial-or-aliased-configuration" "partial-or-aliased-configuration removes the required exact carrier structure." "complete-canonical-configuration" "complete-canonical-configuration retains the required exact carrier structure.",
   binaryDimension "transition" "Which transition coordinate preserves the quantum obligation?" "many-to-one-or-partial-transition" "many-to-one-or-partial-transition removes the required exact transition structure." "source-complete-one-to-one-transition" "source-complete-one-to-one-transition retains the required exact transition structure.",

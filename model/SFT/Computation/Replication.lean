@@ -192,6 +192,7 @@ theorem parallelConsistency (a b : List Replica) (value : String)
 
 -- A lost-order witness retains both histories; equal terminal copies do not
 -- license replacing either history with the other.
+set_option genInjectivity false in
 structure OrderLoss where
   first : List Update
   second : List Update
@@ -199,6 +200,23 @@ structure OrderLoss where
   secondObservation : List Replica
   differentOrder : first ≠ second
   sameObservation : firstObservation = secondObservation
+
+theorem OrderLoss.mk.inj {first second : List Update} {firstObservation secondObservation : List Replica} {differentOrder : first ≠ second} {sameObservation : firstObservation = secondObservation} {first_1 second_1 : List Update} {firstObservation_1 secondObservation_1 : List Replica} {differentOrder_1 : first_1 ≠ second_1} {sameObservation_1 : firstObservation_1 = secondObservation_1} (h : OrderLoss.mk first second firstObservation secondObservation differentOrder sameObservation = OrderLoss.mk first_1 second_1 firstObservation_1 secondObservation_1 differentOrder_1 sameObservation_1) :
+    first = first_1 ∧ second = second_1 ∧ firstObservation = firstObservation_1 ∧ secondObservation = secondObservation_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem OrderLoss.mk.inj_iff {first second : List Update} {firstObservation secondObservation : List Replica} {differentOrder : first ≠ second} {sameObservation : firstObservation = secondObservation} {first_1 second_1 : List Update} {firstObservation_1 secondObservation_1 : List Replica} {differentOrder_1 : first_1 ≠ second_1} {sameObservation_1 : firstObservation_1 = secondObservation_1} :
+    OrderLoss.mk first second firstObservation secondObservation differentOrder sameObservation = OrderLoss.mk first_1 second_1 firstObservation_1 secondObservation_1 differentOrder_1 sameObservation_1 ↔ first = first_1 ∧ second = second_1 ∧ firstObservation = firstObservation_1 ∧ secondObservation = secondObservation_1 := by
+  constructor
+  · exact OrderLoss.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 theorem lostOrderCannotRecover (loss : OrderLoss) (recover : List Replica → List Update) :
     ¬ (recover loss.firstObservation = loss.first ∧ recover loss.secondObservation = loss.second) := by

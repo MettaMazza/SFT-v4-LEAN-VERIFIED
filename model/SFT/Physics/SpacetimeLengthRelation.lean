@@ -5,6 +5,7 @@ open SFT.Mathematics.ExactRatioRelations
 
 -- LENGTH_RELATION: retain every spatial support observation in the chosen
 -- simultaneous clock slice. The clock labels are held reference identities.
+set_option genInjectivity false in
 structure Slice (Support Tick : Type) (clockPartition : Support → Tick) where
  tick : Tick
  wholeSupport : List Support
@@ -13,6 +14,22 @@ structure Slice (Support Tick : Type) (clockPartition : Support → Tick) where
  complete : ∀ s, s ∈ wholeSupport → clockPartition s = tick → s ∈ supports
  simultaneous : ∀ s, s ∈ supports → clockPartition s = tick
  present : 0 < supports.length
+
+theorem Slice.mk.inj {Support Tick : Type} {clockPartition : Support → Tick} {tick : Tick} {wholeSupport supports : List Support} {retained : ∀ (s : Support), s ∈ supports → s ∈ wholeSupport} {complete : ∀ (s : Support), s ∈ wholeSupport → clockPartition s = tick → s ∈ supports} {simultaneous : ∀ (s : Support), s ∈ supports → clockPartition s = tick} {present : 0 < List.length supports} {tick_1 : Tick} {wholeSupport_1 supports_1 : List Support} {retained_1 : ∀ (s : Support), s ∈ supports_1 → s ∈ wholeSupport_1} {complete_1 : ∀ (s : Support), s ∈ wholeSupport_1 → clockPartition s = tick_1 → s ∈ supports_1} {simultaneous_1 : ∀ (s : Support), s ∈ supports_1 → clockPartition s = tick_1} {present_1 : 0 < List.length supports_1} (h : Slice.mk tick wholeSupport supports retained complete simultaneous present = Slice.mk tick_1 wholeSupport_1 supports_1 retained_1 complete_1 simultaneous_1 present_1) :
+    tick = tick_1 ∧ wholeSupport = wholeSupport_1 ∧ supports = supports_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Slice.mk.inj_iff {Support Tick : Type} {clockPartition : Support → Tick} {tick : Tick} {wholeSupport supports : List Support} {retained : ∀ (s : Support), s ∈ supports → s ∈ wholeSupport} {complete : ∀ (s : Support), s ∈ wholeSupport → clockPartition s = tick → s ∈ supports} {simultaneous : ∀ (s : Support), s ∈ supports → clockPartition s = tick} {present : 0 < List.length supports} {tick_1 : Tick} {wholeSupport_1 supports_1 : List Support} {retained_1 : ∀ (s : Support), s ∈ supports_1 → s ∈ wholeSupport_1} {complete_1 : ∀ (s : Support), s ∈ wholeSupport_1 → clockPartition s = tick_1 → s ∈ supports_1} {simultaneous_1 : ∀ (s : Support), s ∈ supports_1 → clockPartition s = tick_1} {present_1 : 0 < List.length supports_1} :
+    Slice.mk tick wholeSupport supports retained complete simultaneous present = Slice.mk tick_1 wholeSupport_1 supports_1 retained_1 complete_1 simultaneous_1 present_1 ↔ tick = tick_1 ∧ wholeSupport = wholeSupport_1 ∧ supports = supports_1 := by
+  constructor
+  · exact Slice.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 variable {Support Tick : Type} {partition : Support → Tick}
 

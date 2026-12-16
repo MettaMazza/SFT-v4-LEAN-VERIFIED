@@ -2,14 +2,46 @@ import SFT.Chemistry.FormulaComposition
 namespace SFT.Chemistry.NomenclatureWord
 
 -- measurement_identity_batch_2.py NOMENCLATURE_BOUNDARY/DIMENSIONS/SPECS[2].
+set_option genInjectivity false in
 structure Part where
  syllable : String
  «prefix» : Option Nat
  deriving DecidableEq
 
+theorem Part.mk.inj {syllable : String} {«prefix» : Option Nat} {syllable_1 : String} {prefix_1 : Option Nat} (h : Part.mk syllable «prefix» = Part.mk syllable_1 prefix_1) :
+    syllable = syllable_1 ∧ «prefix» = prefix_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Part.mk.inj_iff {syllable : String} {«prefix» : Option Nat} {syllable_1 : String} {prefix_1 : Option Nat} :
+    Part.mk syllable «prefix» = Part.mk syllable_1 prefix_1 ↔ syllable = syllable_1 ∧ «prefix» = prefix_1 := by
+  constructor
+  · exact Part.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+
+set_option genInjectivity false in
 structure Name (Structure : Type) where
  parts : List Part
  formula : FormulaComposition.Formula Structure
+
+theorem Name.mk.inj {Structure : Type} {parts : List Part} {formula : SFT.Chemistry.FormulaComposition.Formula Structure} {parts_1 : List Part} {formula_1 : SFT.Chemistry.FormulaComposition.Formula Structure} (h : Name.mk parts formula = Name.mk parts_1 formula_1) :
+    parts = parts_1 ∧ formula = formula_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Name.mk.inj_iff {Structure : Type} {parts : List Part} {formula : SFT.Chemistry.FormulaComposition.Formula Structure} {parts_1 : List Part} {formula_1 : SFT.Chemistry.FormulaComposition.Formula Structure} :
+    Name.mk parts formula = Name.mk parts_1 formula_1 ↔ parts = parts_1 ∧ formula = formula_1 := by
+  constructor
+  · exact Name.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {S : Type}
 def partAdmitted (registry : List String) (part : Part) : Prop :=

@@ -56,12 +56,28 @@ theorem emptyTraceExcluded (p : QuantumPhysicalState.Prepared) (generated : List
   rw [emptyPhaseTraceRejected] at impossible
   cases impossible
 
+set_option genInjectivity false in
 structure Transition (p : QuantumPhysicalState.Prepared) (generated : List (List String)) where
   initial : List String
   terminal : List String
   initialHeld : initial ∈ spectrum p generated
   terminalHeld : terminal ∈ spectrum p generated
   distinction : initial ≠ terminal
+
+theorem Transition.mk.inj {p : SFT.Physics.QuantumPhysicalState.Prepared} {generated : List (List String)} {initial terminal : List String} {initialHeld : initial ∈ spectrum p generated} {terminalHeld : terminal ∈ spectrum p generated} {distinction : initial ≠ terminal} {initial_1 terminal_1 : List String} {initialHeld_1 : initial_1 ∈ spectrum p generated} {terminalHeld_1 : terminal_1 ∈ spectrum p generated} {distinction_1 : initial_1 ≠ terminal_1} (h : Transition.mk initial terminal initialHeld terminalHeld distinction = Transition.mk initial_1 terminal_1 initialHeld_1 terminalHeld_1 distinction_1) :
+    initial = initial_1 ∧ terminal = terminal_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Transition.mk.inj_iff {p : SFT.Physics.QuantumPhysicalState.Prepared} {generated : List (List String)} {initial terminal : List String} {initialHeld : initial ∈ spectrum p generated} {terminalHeld : terminal ∈ spectrum p generated} {distinction : initial ≠ terminal} {initial_1 terminal_1 : List String} {initialHeld_1 : initial_1 ∈ spectrum p generated} {terminalHeld_1 : terminal_1 ∈ spectrum p generated} {distinction_1 : initial_1 ≠ terminal_1} :
+    Transition.mk initial terminal initialHeld terminalHeld distinction = Transition.mk initial_1 terminal_1 initialHeld_1 terminalHeld_1 distinction_1 ↔ initial = initial_1 ∧ terminal = terminal_1 := by
+  constructor
+  · exact Transition.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 theorem transitionBetweenClosedClasses {p : QuantumPhysicalState.Prepared}
     {generated : List (List String)} (t : Transition p generated) :

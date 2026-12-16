@@ -1,14 +1,47 @@
 import SFT.Chemistry.SubstanceIdentity
 namespace SFT.Chemistry.AmountCount
 
+set_option genInjectivity false in
 structure Member (Carrier Kind : Type) where
  carrier : Carrier
  kind : Kind
 
+theorem Member.mk.inj {Carrier Kind : Type} {carrier : Carrier} {kind : Kind} {carrier_1 : Carrier} {kind_1 : Kind} (h : Member.mk carrier kind = Member.mk carrier_1 kind_1) :
+    carrier = carrier_1 ∧ kind = kind_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Member.mk.inj_iff {Carrier Kind : Type} {carrier : Carrier} {kind : Kind} {carrier_1 : Carrier} {kind_1 : Kind} :
+    Member.mk carrier kind = Member.mk carrier_1 kind_1 ↔ carrier = carrier_1 ∧ kind = kind_1 := by
+  constructor
+  · exact Member.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+
+set_option genInjectivity false in
 structure Amount (Carrier Kind Unit : Type) where
  reference : Kind
  members : List (Member Carrier Kind)
  unitComparison : Unit
+
+theorem Amount.mk.inj {Carrier Kind Unit : Type} {reference : Kind} {members : List (Member Carrier Kind)} {unitComparison : Unit} {reference_1 : Kind} {members_1 : List (Member Carrier Kind)} {unitComparison_1 : Unit} (h : Amount.mk reference members unitComparison = Amount.mk reference_1 members_1 unitComparison_1) :
+    reference = reference_1 ∧ members = members_1 ∧ unitComparison = unitComparison_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Amount.mk.inj_iff {Carrier Kind Unit : Type} {reference : Kind} {members : List (Member Carrier Kind)} {unitComparison : Unit} {reference_1 : Kind} {members_1 : List (Member Carrier Kind)} {unitComparison_1 : Unit} :
+    Amount.mk reference members unitComparison = Amount.mk reference_1 members_1 unitComparison_1 ↔ reference = reference_1 ∧ members = members_1 ∧ unitComparison = unitComparison_1 := by
+  constructor
+  · exact Amount.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 variable {C K U : Type}
 def admitted (a : Amount C K U) : Prop :=

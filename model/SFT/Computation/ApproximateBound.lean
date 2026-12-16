@@ -62,6 +62,7 @@ theorem rejectsNegativeOptimum (candidate : Int) (n : Nat) :
 
 -- A bound is attached to held objective rows, not to an imported objective.
 abbrev ObjectiveRows := List (String × Nat)
+set_option genInjectivity false in
 structure BoundRecord (rows : ObjectiveRows) where
   candidate : String
   optimum : String
@@ -71,6 +72,24 @@ structure BoundRecord (rows : ObjectiveRows) where
   optimumRow : (optimum,optimumCells) ∈ rows
   part : Part
   accepted : exactApproximation (.ofNat candidateCells) (.ofNat optimumCells) = .ok part
+
+theorem BoundRecord.mk.inj {rows : ObjectiveRows} {candidate optimum : String} {candidateCells optimumCells : Nat} {candidateRow : (candidate, candidateCells) ∈ rows} {optimumRow : (optimum, optimumCells) ∈ rows} {part : SFT.Foundation.ExactPartCarrier.Part} {accepted : SFT.Mathematics.OptimizationBounds.exactApproximation (Int.ofNat candidateCells) (Int.ofNat optimumCells) = Except.ok part} {candidate_1 optimum_1 : String} {candidateCells_1 optimumCells_1 : Nat} {candidateRow_1 : (candidate_1, candidateCells_1) ∈ rows} {optimumRow_1 : (optimum_1, optimumCells_1) ∈ rows} {part_1 : SFT.Foundation.ExactPartCarrier.Part} {accepted_1 : SFT.Mathematics.OptimizationBounds.exactApproximation (Int.ofNat candidateCells_1) (Int.ofNat optimumCells_1) = Except.ok part_1} (h : BoundRecord.mk candidate optimum candidateCells optimumCells candidateRow optimumRow part accepted = BoundRecord.mk candidate_1 optimum_1 candidateCells_1 optimumCells_1 candidateRow_1 optimumRow_1 part_1 accepted_1) :
+    candidate = candidate_1 ∧ optimum = optimum_1 ∧ candidateCells = candidateCells_1 ∧ optimumCells = optimumCells_1 ∧ part = part_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem BoundRecord.mk.inj_iff {rows : ObjectiveRows} {candidate optimum : String} {candidateCells optimumCells : Nat} {candidateRow : (candidate, candidateCells) ∈ rows} {optimumRow : (optimum, optimumCells) ∈ rows} {part : SFT.Foundation.ExactPartCarrier.Part} {accepted : SFT.Mathematics.OptimizationBounds.exactApproximation (Int.ofNat candidateCells) (Int.ofNat optimumCells) = Except.ok part} {candidate_1 optimum_1 : String} {candidateCells_1 optimumCells_1 : Nat} {candidateRow_1 : (candidate_1, candidateCells_1) ∈ rows} {optimumRow_1 : (optimum_1, optimumCells_1) ∈ rows} {part_1 : SFT.Foundation.ExactPartCarrier.Part} {accepted_1 : SFT.Mathematics.OptimizationBounds.exactApproximation (Int.ofNat candidateCells_1) (Int.ofNat optimumCells_1) = Except.ok part_1} :
+    BoundRecord.mk candidate optimum candidateCells optimumCells candidateRow optimumRow part accepted = BoundRecord.mk candidate_1 optimum_1 candidateCells_1 optimumCells_1 candidateRow_1 optimumRow_1 part_1 accepted_1 ↔ candidate = candidate_1 ∧ optimum = optimum_1 ∧ candidateCells = candidateCells_1 ∧ optimumCells = optimumCells_1 ∧ part = part_1 := by
+  constructor
+  · exact BoundRecord.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 theorem sourceRows (rows : ObjectiveRows) (record : BoundRecord rows) :
     (record.candidate,record.candidateCells) ∈ rows ∧

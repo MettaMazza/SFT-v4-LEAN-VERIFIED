@@ -2,9 +2,37 @@ import SFT.Chemistry.OrganometallicBondDerivation
 namespace SFT.Chemistry.OrganometallicElectronAccount
 open SFT.Host SFT.Physics.CapabilityValues
 open InorganicColour (sameLabel distinctLabels)
+set_option genInjectivity false in
 inductive PairSupport where
  | empty (identity : String := "empty-One")
  | rows (values : List (List HeldLabel))
+
+theorem PairSupport.empty.inj {identity identity_1 : String} (h : PairSupport.empty identity = PairSupport.empty identity_1) :
+    identity = identity_1 := by
+  cases h
+  exact rfl
+
+theorem PairSupport.empty.inj_iff {identity identity_1 : String} :
+    PairSupport.empty identity = PairSupport.empty identity_1 ↔ identity = identity_1 := by
+  constructor
+  · exact PairSupport.empty.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem PairSupport.rows.inj {values values_1 : List (List SFT.Physics.CapabilityValues.HeldLabel)} (h : PairSupport.rows values = PairSupport.rows values_1) :
+    values = values_1 := by
+  cases h
+  exact rfl
+
+theorem PairSupport.rows.inj_iff {values values_1 : List (List SFT.Physics.CapabilityValues.HeldLabel)} :
+    PairSupport.rows values = PairSupport.rows values_1 ↔ values = values_1 := by
+  constructor
+  · exact PairSupport.rows.inj
+  · rintro h0
+    cases h0
+    rfl
+
 def supportRows : PairSupport → List (List HeldLabel)
  | .empty _ => []
  | .rows xs => xs
@@ -78,9 +106,37 @@ def forcePositive (entity : String) (nonbonded bond : PairSupport) : Except Stri
  let r ← heldLabel "capacity-relation" (if n.value==forcedCapacity.value then "capacity-complete" else "capacity-incomplete")
  let m ← heldLabel "magnetic-class" "diamagnetic"
  account e nonbonded bond n forcedCapacity r m
+set_option genInjectivity false in
 inductive Result where
  | empty (identity : String := "empty-One")
  | positive (value : Account)
+
+theorem Result.empty.inj {identity identity_1 : String} (h : Result.empty identity = Result.empty identity_1) :
+    identity = identity_1 := by
+  cases h
+  exact rfl
+
+theorem Result.empty.inj_iff {identity identity_1 : String} :
+    Result.empty identity = Result.empty identity_1 ↔ identity = identity_1 := by
+  constructor
+  · exact Result.empty.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Result.positive.inj {value value_1 : Account} (h : Result.positive value = Result.positive value_1) :
+    value = value_1 := by
+  cases h
+  exact rfl
+
+theorem Result.positive.inj_iff {value value_1 : Account} :
+    Result.positive value = Result.positive value_1 ↔ value = value_1 := by
+  constructor
+  · exact Result.positive.inj
+  · rintro h0
+    cases h0
+    rfl
+
 def forced (entity : String) (nonbonded bond : PairSupport) : Except String Result :=
  match nonbonded,bond with
  | .empty _,.empty _ => .ok (.empty "empty-One")

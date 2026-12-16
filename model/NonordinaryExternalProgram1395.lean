@@ -1,3 +1,4 @@
+import SFT.Host.Text
 import SFT.Host.Utf8Read
 import SFT.Consciousness.NonordinaryExternalValidation
 import Lean
@@ -44,7 +45,7 @@ def main : IO Unit := do
  let files ← (← IO.ofExcept (items input "files")).mapM fun row => do
   let path ← IO.ofExcept row.getStr?
   let bytes ← readBytes path
-  let document ← if path.endsWith ".json" then readDocument path else pure (SFT.Host.Canonical.Value.null)
+  let document ← if SFT.Host.Text.isPrefix ".json".toUTF8.data.toList.reverse path.toUTF8.data.toList.reverse then readDocument path else pure (SFT.Host.Canonical.Value.null)
   return (⟨path,bytes,document⟩ : NonordinaryExternalSource.File)
  let result ← IO.ofExcept (NonordinaryExternalValidation.validate files derivationSeal host implementation before after)
  SFT.Host.EntryIO.println (SFT.Host.Canonical.render result)

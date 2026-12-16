@@ -3,15 +3,48 @@ namespace SFT.Materials.Specimen
 open MaterialCarrier SFT.Chemistry
 
 -- MATERIALS_OBLIGATIONS[1]: an explicit source map for every sampled row.
+set_option genInjectivity false in
 structure Row (C : Type) (material : MaterialCarrier.Record C) where
  constituent : MaterialCarrier.Constituent C
  origin : constituent ∈ material.constituents
 
+theorem Row.mk.inj {C : Type} {material : SFT.Materials.MaterialCarrier.Record C} {constituent : SFT.Materials.MaterialCarrier.Constituent C} {origin : constituent ∈ SFT.Materials.MaterialCarrier.Record.constituents material} {constituent_1 : SFT.Materials.MaterialCarrier.Constituent C} {origin_1 : constituent_1 ∈ SFT.Materials.MaterialCarrier.Record.constituents material} (h : Row.mk constituent origin = Row.mk constituent_1 origin_1) :
+    constituent = constituent_1 := by
+  cases h
+  exact rfl
+
+theorem Row.mk.inj_iff {C : Type} {material : SFT.Materials.MaterialCarrier.Record C} {constituent : SFT.Materials.MaterialCarrier.Constituent C} {origin : constituent ∈ SFT.Materials.MaterialCarrier.Record.constituents material} {constituent_1 : SFT.Materials.MaterialCarrier.Constituent C} {origin_1 : constituent_1 ∈ SFT.Materials.MaterialCarrier.Record.constituents material} :
+    Row.mk constituent origin = Row.mk constituent_1 origin_1 ↔ constituent = constituent_1 := by
+  constructor
+  · exact Row.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
+
+set_option genInjectivity false in
 structure Record (C : Type) where
  material : MaterialCarrier.Record C
  sampled : List (Row C material)
  preparation : List (String × String)
  representativeness : String
+
+theorem Record.mk.inj {C : Type} {material : SFT.Materials.MaterialCarrier.Record C} {sampled : List (Row C material)} {preparation : List (String × String)} {representativeness : String} {material_1 : SFT.Materials.MaterialCarrier.Record C} {sampled_1 : List (Row C material_1)} {preparation_1 : List (String × String)} {representativeness_1 : String} (h : Record.mk material sampled preparation representativeness = Record.mk material_1 sampled_1 preparation_1 representativeness_1) :
+    material = material_1 ∧ sampled ≍ sampled_1 ∧ preparation = preparation_1 ∧ representativeness = representativeness_1 := by
+  cases h
+  exact ⟨rfl, HEq.rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {C : Type} {material : SFT.Materials.MaterialCarrier.Record C} {sampled : List (Row C material)} {preparation : List (String × String)} {representativeness : String} {material_1 : SFT.Materials.MaterialCarrier.Record C} {sampled_1 : List (Row C material_1)} {preparation_1 : List (String × String)} {representativeness_1 : String} :
+    Record.mk material sampled preparation representativeness = Record.mk material_1 sampled_1 preparation_1 representativeness_1 ↔ material = material_1 ∧ sampled ≍ sampled_1 ∧ preparation = preparation_1 ∧ representativeness = representativeness_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 variable {C : Type}
 

@@ -30,6 +30,15 @@ def checks (env : Environment) : Expr → Bool
  | .join left right => checks env left && checks env right
  | .outside _ => false
 
+private theorem nameCheck (env : Environment) (label : String) :
+    checks env (.name label) = (
+ match lookupFirst env label with
+   | none => false
+   | some number => match number with
+     | .positive _ => true
+     | .zero => false
+     | .negative _ => false) := rfl
+
 theorem formation (env : Environment) (e : Expr) (typed : Typed env e) : Generated e := by
   induction typed with
   | value part => exact .value part
@@ -45,7 +54,7 @@ theorem checkSound (env : Environment) (e : Expr) (accepted : checks env e = tru
                  | negative p => cases accepted
                  | positive p => exact .value p
   | name label =>
-    unfold checks at accepted
+    rw [nameCheck] at accepted
     cases h : lookupFirst env label with
     | none => rw [h] at accepted; cases accepted
     | some n =>
@@ -62,7 +71,7 @@ theorem checkSound (env : Environment) (e : Expr) (accepted : checks env e = tru
 theorem checkComplete (env : Environment) (e : Expr) (typed : Typed env e) : checks env e = true := by
   induction typed with
   | value p => rfl
-  | name label p bound => unfold checks; rw [bound]
+  | name label p bound => rw [nameCheck]; rw [bound]
   | join l r hl hr il ir => change (checks env l && checks env r) = true; rw [il,ir]; rfl
 
 theorem checkMeaning (env : Environment) (e : Expr) : checks env e = true ↔ Typed env e :=
@@ -127,9 +136,9 @@ theorem mismatchRejects (env : Environment) (e : Expr) (bad : Mismatch env e) : 
   | absentLiteral => rfl
   | zeroLiteral => rfl
   | negativeLiteral => rfl
-  | missingName label h => unfold checks; rw [h]
-  | zeroName label h => unfold checks; rw [h]
-  | negativeName label p h => unfold checks; rw [h]
+  | missingName label h => rw [nameCheck]; rw [h]
+  | zeroName label h => rw [nameCheck]; rw [h]
+  | negativeName label p h => rw [nameCheck]; rw [h]
   | outside => rfl
   | left l r h ih => change (checks env l && checks env r) = false; rw [ih]; rfl
   | right l r h ih => change (checks env l && checks env r) = false; rw [ih]; cases checks env l <;> rfl
@@ -143,7 +152,7 @@ theorem rejectedMismatch (env : Environment) (e : Expr) (rejected : checks env e
                  | negative p => exact .negativeLiteral p
                  | positive p => cases rejected
   | name label =>
-    unfold checks at rejected
+    rw [nameCheck] at rejected
     cases h : lookupFirst env label with
     | none => exact .missingName label h
     | some n => cases n with

@@ -10,6 +10,7 @@ open SFT.Chemistry
 -- MATERIALS_OBLIGATIONS[69]: complete composition/condition observations.
 -- The recurrence class is the existing source-bound composition class;
 -- no fitted stability potential or extrapolation rule is introduced.
+set_option genInjectivity false in
 structure Observation where
  recurrence : ChemicalEquilibrium.Recurrence
  phase : ChemicalPhase.Record
@@ -17,6 +18,23 @@ structure Observation where
  region : SFT.Physics.CollectivePhaseOrder.OrderedRegion
  phaseBinding : ChemicalPhase.phaseView phase = SFT.Physics.CollectivePhaseOrder.fibreView region
  provenance : SFT.Host.Canonical.Value
+
+theorem Observation.mk.inj {recurrence : SFT.Chemistry.ChemicalEquilibrium.Recurrence} {phase : SFT.Chemistry.ChemicalPhase.Record} {compositionBinding : SFT.Chemistry.ChemicalPhase.Boundary.composition (SFT.Chemistry.ChemicalPhase.Record.boundary phase) = SFT.Chemistry.ChemicalEquilibrium.Raw.composition (SFT.Chemistry.ChemicalEquilibrium.Recurrence.raw recurrence)} {region : SFT.Physics.CollectivePhaseOrder.OrderedRegion} {phaseBinding : SFT.Chemistry.ChemicalPhase.phaseView phase = SFT.Physics.CollectivePhaseOrder.fibreView region} {provenance : SFT.Host.Canonical.Value} {recurrence_1 : SFT.Chemistry.ChemicalEquilibrium.Recurrence} {phase_1 : SFT.Chemistry.ChemicalPhase.Record} {compositionBinding_1 : SFT.Chemistry.ChemicalPhase.Boundary.composition (SFT.Chemistry.ChemicalPhase.Record.boundary phase_1) = SFT.Chemistry.ChemicalEquilibrium.Raw.composition (SFT.Chemistry.ChemicalEquilibrium.Recurrence.raw recurrence_1)} {region_1 : SFT.Physics.CollectivePhaseOrder.OrderedRegion} {phaseBinding_1 : SFT.Chemistry.ChemicalPhase.phaseView phase_1 = SFT.Physics.CollectivePhaseOrder.fibreView region_1} {provenance_1 : SFT.Host.Canonical.Value} (h : Observation.mk recurrence phase compositionBinding region phaseBinding provenance = Observation.mk recurrence_1 phase_1 compositionBinding_1 region_1 phaseBinding_1 provenance_1) :
+    recurrence = recurrence_1 ∧ phase = phase_1 ∧ region = region_1 ∧ provenance = provenance_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Observation.mk.inj_iff {recurrence : SFT.Chemistry.ChemicalEquilibrium.Recurrence} {phase : SFT.Chemistry.ChemicalPhase.Record} {compositionBinding : SFT.Chemistry.ChemicalPhase.Boundary.composition (SFT.Chemistry.ChemicalPhase.Record.boundary phase) = SFT.Chemistry.ChemicalEquilibrium.Raw.composition (SFT.Chemistry.ChemicalEquilibrium.Recurrence.raw recurrence)} {region : SFT.Physics.CollectivePhaseOrder.OrderedRegion} {phaseBinding : SFT.Chemistry.ChemicalPhase.phaseView phase = SFT.Physics.CollectivePhaseOrder.fibreView region} {provenance : SFT.Host.Canonical.Value} {recurrence_1 : SFT.Chemistry.ChemicalEquilibrium.Recurrence} {phase_1 : SFT.Chemistry.ChemicalPhase.Record} {compositionBinding_1 : SFT.Chemistry.ChemicalPhase.Boundary.composition (SFT.Chemistry.ChemicalPhase.Record.boundary phase_1) = SFT.Chemistry.ChemicalEquilibrium.Raw.composition (SFT.Chemistry.ChemicalEquilibrium.Recurrence.raw recurrence_1)} {region_1 : SFT.Physics.CollectivePhaseOrder.OrderedRegion} {phaseBinding_1 : SFT.Chemistry.ChemicalPhase.phaseView phase_1 = SFT.Physics.CollectivePhaseOrder.fibreView region_1} {provenance_1 : SFT.Host.Canonical.Value} :
+    Observation.mk recurrence phase compositionBinding region phaseBinding provenance = Observation.mk recurrence_1 phase_1 compositionBinding_1 region_1 phaseBinding_1 provenance_1 ↔ recurrence = recurrence_1 ∧ phase = phase_1 ∧ region = region_1 ∧ provenance = provenance_1 := by
+  constructor
+  · exact Observation.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def stableClass (o : Observation) :=
  (o.recurrence.raw.composition,ChemicalPhase.intensiveIdentity o.phase)
@@ -181,11 +199,28 @@ theorem base (o : Observation) (boundary : SFT.Host.Canonical.Value) :
  (record (initial o boundary)).2 = [row o] := rfl
 -- The complete map retains coexistence interfaces, exact fractions and
 -- provenance-bearing transitions together with its generated observation rows.
+set_option genInjectivity false in
 structure Diagram (reference : SFT.Physics.ThermoTemperature.Transition Part Support State ClockState Clock)
  (Carrier : Type) where
  observations : Record
  coexistences : List (ChemicalPhase.Coexistence reference)
  transitions : List (SFT.Materials.PhaseHistory.Record Carrier)
+
+theorem Diagram.mk.inj {Part Support State ClockState Clock : Type} {reference : SFT.Physics.ThermoTemperature.Transition Part Support State ClockState Clock} {Carrier : Type} {observations : Record} {coexistences : List (SFT.Chemistry.ChemicalPhase.Coexistence reference)} {transitions : List (SFT.Materials.PhaseHistory.Record Carrier)} {observations_1 : Record} {coexistences_1 : List (SFT.Chemistry.ChemicalPhase.Coexistence reference)} {transitions_1 : List (SFT.Materials.PhaseHistory.Record Carrier)} (h : Diagram.mk observations coexistences transitions = Diagram.mk observations_1 coexistences_1 transitions_1) :
+    observations = observations_1 ∧ coexistences = coexistences_1 ∧ transitions = transitions_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Diagram.mk.inj_iff {Part Support State ClockState Clock : Type} {reference : SFT.Physics.ThermoTemperature.Transition Part Support State ClockState Clock} {Carrier : Type} {observations : Record} {coexistences : List (SFT.Chemistry.ChemicalPhase.Coexistence reference)} {transitions : List (SFT.Materials.PhaseHistory.Record Carrier)} {observations_1 : Record} {coexistences_1 : List (SFT.Chemistry.ChemicalPhase.Coexistence reference)} {transitions_1 : List (SFT.Materials.PhaseHistory.Record Carrier)} :
+    Diagram.mk observations coexistences transitions = Diagram.mk observations_1 coexistences_1 transitions_1 ↔ observations = observations_1 ∧ coexistences = coexistences_1 ∧ transitions = transitions_1 := by
+  constructor
+  · exact Diagram.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 variable {Carrier : Type}
 

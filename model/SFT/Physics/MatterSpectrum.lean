@@ -4,6 +4,7 @@ namespace SFT.Physics.MatterSpectrum
 -- A row retains the source's complete recurrent constituent and its registered
 -- observable transition signature. Decompositions are the generated proper
 -- recurrent constituent decompositions, not external particle names.
+set_option genInjectivity false in
 structure Description (Trace : Type) where
   constituent : MatterAntiparticle.Constituent
   returnTrace : List String
@@ -11,6 +12,24 @@ structure Description (Trace : Type) where
   name : String
   observableTrace : Trace
   properDecompositions : List (List MatterAntiparticle.Constituent)
+
+theorem Description.mk.inj {Trace : Type} {constituent : SFT.Physics.MatterAntiparticle.Constituent} {returnTrace : List String} {fullPeriod : List.length returnTrace = List.length (SFT.QuantumComputation.ReversibleModel.State.phaseCycle (SFT.Physics.QuantumPhysicalState.Prepared.state (SFT.Physics.MatterAntiparticle.Constituent.word constituent)))} {name : String} {observableTrace : Trace} {properDecompositions : List (List SFT.Physics.MatterAntiparticle.Constituent)} {constituent_1 : SFT.Physics.MatterAntiparticle.Constituent} {returnTrace_1 : List String} {fullPeriod_1 : List.length returnTrace_1 = List.length (SFT.QuantumComputation.ReversibleModel.State.phaseCycle (SFT.Physics.QuantumPhysicalState.Prepared.state (SFT.Physics.MatterAntiparticle.Constituent.word constituent_1)))} {name_1 : String} {observableTrace_1 : Trace} {properDecompositions_1 : List (List SFT.Physics.MatterAntiparticle.Constituent)} (h : Description.mk constituent returnTrace fullPeriod name observableTrace properDecompositions = Description.mk constituent_1 returnTrace_1 fullPeriod_1 name_1 observableTrace_1 properDecompositions_1) :
+    constituent = constituent_1 ∧ returnTrace = returnTrace_1 ∧ name = name_1 ∧ observableTrace = observableTrace_1 ∧ properDecompositions = properDecompositions_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Description.mk.inj_iff {Trace : Type} {constituent : SFT.Physics.MatterAntiparticle.Constituent} {returnTrace : List String} {fullPeriod : List.length returnTrace = List.length (SFT.QuantumComputation.ReversibleModel.State.phaseCycle (SFT.Physics.QuantumPhysicalState.Prepared.state (SFT.Physics.MatterAntiparticle.Constituent.word constituent)))} {name : String} {observableTrace : Trace} {properDecompositions : List (List SFT.Physics.MatterAntiparticle.Constituent)} {constituent_1 : SFT.Physics.MatterAntiparticle.Constituent} {returnTrace_1 : List String} {fullPeriod_1 : List.length returnTrace_1 = List.length (SFT.QuantumComputation.ReversibleModel.State.phaseCycle (SFT.Physics.QuantumPhysicalState.Prepared.state (SFT.Physics.MatterAntiparticle.Constituent.word constituent_1)))} {name_1 : String} {observableTrace_1 : Trace} {properDecompositions_1 : List (List SFT.Physics.MatterAntiparticle.Constituent)} :
+    Description.mk constituent returnTrace fullPeriod name observableTrace properDecompositions = Description.mk constituent_1 returnTrace_1 fullPeriod_1 name_1 observableTrace_1 properDecompositions_1 ↔ constituent = constituent_1 ∧ returnTrace = returnTrace_1 ∧ name = name_1 ∧ observableTrace = observableTrace_1 ∧ properDecompositions = properDecompositions_1 := by
+  constructor
+  · exact Description.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 def minimal {Trace : Type} (d : Description Trace) : Bool := d.properDecompositions.isEmpty
 

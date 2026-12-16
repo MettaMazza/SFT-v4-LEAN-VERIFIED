@@ -24,12 +24,30 @@ theorem Raw.mk.inj_iff {x0 x1 y0 y1} : Raw.mk x0 x1 = Raw.mk y0 y1 ↔ x0 = y0 �
 def admit (r : Raw) : Except String Raw :=
  if r.species.isEmpty || r.reactions.isEmpty then .error "network requires species and reaction support" else .ok r
 
+set_option genInjectivity false in
 structure Event where
  product : String
  pathway : CatalyticPathway.Selected
  sourceRecord : SFT.Host.Canonical.Value
  productBinding : pathway.comparison.alternative.activation.mechanism.finalState=product
 
+theorem Event.mk.inj {product : String} {pathway : SFT.Chemistry.CatalyticPathway.Selected} {sourceRecord : SFT.Host.Canonical.Value} {productBinding : SFT.Chemistry.ReactionMechanism.BoundMechanism.finalState (SFT.Chemistry.ReactionActivation.Path.mechanism (SFT.Chemistry.CatalyticPathway.Path.activation (SFT.Chemistry.CatalyticPathway.Comparison.alternative (SFT.Chemistry.CatalyticPathway.Selected.comparison pathway)))) = product} {product_1 : String} {pathway_1 : SFT.Chemistry.CatalyticPathway.Selected} {sourceRecord_1 : SFT.Host.Canonical.Value} {productBinding_1 : SFT.Chemistry.ReactionMechanism.BoundMechanism.finalState (SFT.Chemistry.ReactionActivation.Path.mechanism (SFT.Chemistry.CatalyticPathway.Path.activation (SFT.Chemistry.CatalyticPathway.Comparison.alternative (SFT.Chemistry.CatalyticPathway.Selected.comparison pathway_1)))) = product_1} (h : Event.mk product pathway sourceRecord productBinding = Event.mk product_1 pathway_1 sourceRecord_1 productBinding_1) :
+    product = product_1 ∧ pathway = pathway_1 ∧ sourceRecord = sourceRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Event.mk.inj_iff {product : String} {pathway : SFT.Chemistry.CatalyticPathway.Selected} {sourceRecord : SFT.Host.Canonical.Value} {productBinding : SFT.Chemistry.ReactionMechanism.BoundMechanism.finalState (SFT.Chemistry.ReactionActivation.Path.mechanism (SFT.Chemistry.CatalyticPathway.Path.activation (SFT.Chemistry.CatalyticPathway.Comparison.alternative (SFT.Chemistry.CatalyticPathway.Selected.comparison pathway)))) = product} {product_1 : String} {pathway_1 : SFT.Chemistry.CatalyticPathway.Selected} {sourceRecord_1 : SFT.Host.Canonical.Value} {productBinding_1 : SFT.Chemistry.ReactionMechanism.BoundMechanism.finalState (SFT.Chemistry.ReactionActivation.Path.mechanism (SFT.Chemistry.CatalyticPathway.Path.activation (SFT.Chemistry.CatalyticPathway.Comparison.alternative (SFT.Chemistry.CatalyticPathway.Selected.comparison pathway_1)))) = product_1} :
+    Event.mk product pathway sourceRecord productBinding = Event.mk product_1 pathway_1 sourceRecord_1 productBinding_1 ↔ product = product_1 ∧ pathway = pathway_1 ∧ sourceRecord = sourceRecord_1 := by
+  constructor
+  · exact Event.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
+
+set_option genInjectivity false in
 structure Observation where
  first : Event
  rest : List Event
@@ -47,6 +65,29 @@ structure Observation where
   event.pathway.comparison.alternative.activation.mechanism.overall.trace.raw.reactants=reactants
  sharedCatalyst : ∀ event∈first::rest, event.pathway.comparison.cycle.raw.entering=catalyst
  sharedConditions : ∀ event∈first::rest, event.pathway.comparison.alternative.conditions=conditions
+
+theorem Observation.mk.inj {first : Event} {rest : List Event} {reactants : List String} {catalyst conditions method boundary : HeldLabel} {consumed : List HeldLabel} {consumedCount : PositiveCount} {completeConsumption : List.length consumed = SFT.Physics.CapabilityValues.PositiveCount.value consumedCount} {completeProducts : List String} {completeCensus : ∀ (label : String), label ∈ completeProducts ↔ label ∈ List.map Event.product (first :: rest)} {sharedInput : ∀ (event : Event), event ∈ first :: rest → SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundMechanism.overall (SFT.Chemistry.ReactionActivation.Path.mechanism (SFT.Chemistry.CatalyticPathway.Path.activation (SFT.Chemistry.CatalyticPathway.Comparison.alternative (SFT.Chemistry.CatalyticPathway.Selected.comparison (Event.pathway event)))))))) = reactants} {sharedCatalyst : ∀ (event : Event), event ∈ first :: rest → SFT.Chemistry.CatalystCycle.Raw.entering (SFT.Chemistry.CatalystCycle.Cycle.raw (SFT.Chemistry.CatalyticPathway.Comparison.cycle (SFT.Chemistry.CatalyticPathway.Selected.comparison (Event.pathway event)))) = catalyst} {sharedConditions : ∀ (event : Event), event ∈ first :: rest → SFT.Chemistry.CatalyticPathway.Path.conditions (SFT.Chemistry.CatalyticPathway.Comparison.alternative (SFT.Chemistry.CatalyticPathway.Selected.comparison (Event.pathway event))) = conditions} {first_1 : Event} {rest_1 : List Event} {reactants_1 : List String} {catalyst_1 conditions_1 method_1 boundary_1 : HeldLabel} {consumed_1 : List HeldLabel} {consumedCount_1 : PositiveCount} {completeConsumption_1 : List.length consumed_1 = SFT.Physics.CapabilityValues.PositiveCount.value consumedCount_1} {completeProducts_1 : List String} {completeCensus_1 : ∀ (label : String), label ∈ completeProducts_1 ↔ label ∈ List.map Event.product (first_1 :: rest_1)} {sharedInput_1 : ∀ (event : Event), event ∈ first_1 :: rest_1 → SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundMechanism.overall (SFT.Chemistry.ReactionActivation.Path.mechanism (SFT.Chemistry.CatalyticPathway.Path.activation (SFT.Chemistry.CatalyticPathway.Comparison.alternative (SFT.Chemistry.CatalyticPathway.Selected.comparison (Event.pathway event)))))))) = reactants_1} {sharedCatalyst_1 : ∀ (event : Event), event ∈ first_1 :: rest_1 → SFT.Chemistry.CatalystCycle.Raw.entering (SFT.Chemistry.CatalystCycle.Cycle.raw (SFT.Chemistry.CatalyticPathway.Comparison.cycle (SFT.Chemistry.CatalyticPathway.Selected.comparison (Event.pathway event)))) = catalyst_1} {sharedConditions_1 : ∀ (event : Event), event ∈ first_1 :: rest_1 → SFT.Chemistry.CatalyticPathway.Path.conditions (SFT.Chemistry.CatalyticPathway.Comparison.alternative (SFT.Chemistry.CatalyticPathway.Selected.comparison (Event.pathway event))) = conditions_1} (h : Observation.mk first rest reactants catalyst conditions method boundary consumed consumedCount completeConsumption completeProducts completeCensus sharedInput sharedCatalyst sharedConditions = Observation.mk first_1 rest_1 reactants_1 catalyst_1 conditions_1 method_1 boundary_1 consumed_1 consumedCount_1 completeConsumption_1 completeProducts_1 completeCensus_1 sharedInput_1 sharedCatalyst_1 sharedConditions_1) :
+    first = first_1 ∧ rest = rest_1 ∧ reactants = reactants_1 ∧ catalyst = catalyst_1 ∧ conditions = conditions_1 ∧ method = method_1 ∧ boundary = boundary_1 ∧ consumed = consumed_1 ∧ consumedCount = consumedCount_1 ∧ completeProducts = completeProducts_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Observation.mk.inj_iff {first : Event} {rest : List Event} {reactants : List String} {catalyst conditions method boundary : HeldLabel} {consumed : List HeldLabel} {consumedCount : PositiveCount} {completeConsumption : List.length consumed = SFT.Physics.CapabilityValues.PositiveCount.value consumedCount} {completeProducts : List String} {completeCensus : ∀ (label : String), label ∈ completeProducts ↔ label ∈ List.map Event.product (first :: rest)} {sharedInput : ∀ (event : Event), event ∈ first :: rest → SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundMechanism.overall (SFT.Chemistry.ReactionActivation.Path.mechanism (SFT.Chemistry.CatalyticPathway.Path.activation (SFT.Chemistry.CatalyticPathway.Comparison.alternative (SFT.Chemistry.CatalyticPathway.Selected.comparison (Event.pathway event)))))))) = reactants} {sharedCatalyst : ∀ (event : Event), event ∈ first :: rest → SFT.Chemistry.CatalystCycle.Raw.entering (SFT.Chemistry.CatalystCycle.Cycle.raw (SFT.Chemistry.CatalyticPathway.Comparison.cycle (SFT.Chemistry.CatalyticPathway.Selected.comparison (Event.pathway event)))) = catalyst} {sharedConditions : ∀ (event : Event), event ∈ first :: rest → SFT.Chemistry.CatalyticPathway.Path.conditions (SFT.Chemistry.CatalyticPathway.Comparison.alternative (SFT.Chemistry.CatalyticPathway.Selected.comparison (Event.pathway event))) = conditions} {first_1 : Event} {rest_1 : List Event} {reactants_1 : List String} {catalyst_1 conditions_1 method_1 boundary_1 : HeldLabel} {consumed_1 : List HeldLabel} {consumedCount_1 : PositiveCount} {completeConsumption_1 : List.length consumed_1 = SFT.Physics.CapabilityValues.PositiveCount.value consumedCount_1} {completeProducts_1 : List String} {completeCensus_1 : ∀ (label : String), label ∈ completeProducts_1 ↔ label ∈ List.map Event.product (first_1 :: rest_1)} {sharedInput_1 : ∀ (event : Event), event ∈ first_1 :: rest_1 → SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundMechanism.overall (SFT.Chemistry.ReactionActivation.Path.mechanism (SFT.Chemistry.CatalyticPathway.Path.activation (SFT.Chemistry.CatalyticPathway.Comparison.alternative (SFT.Chemistry.CatalyticPathway.Selected.comparison (Event.pathway event)))))))) = reactants_1} {sharedCatalyst_1 : ∀ (event : Event), event ∈ first_1 :: rest_1 → SFT.Chemistry.CatalystCycle.Raw.entering (SFT.Chemistry.CatalystCycle.Cycle.raw (SFT.Chemistry.CatalyticPathway.Comparison.cycle (SFT.Chemistry.CatalyticPathway.Selected.comparison (Event.pathway event)))) = catalyst_1} {sharedConditions_1 : ∀ (event : Event), event ∈ first_1 :: rest_1 → SFT.Chemistry.CatalyticPathway.Path.conditions (SFT.Chemistry.CatalyticPathway.Comparison.alternative (SFT.Chemistry.CatalyticPathway.Selected.comparison (Event.pathway event))) = conditions_1} :
+    Observation.mk first rest reactants catalyst conditions method boundary consumed consumedCount completeConsumption completeProducts completeCensus sharedInput sharedCatalyst sharedConditions = Observation.mk first_1 rest_1 reactants_1 catalyst_1 conditions_1 method_1 boundary_1 consumed_1 consumedCount_1 completeConsumption_1 completeProducts_1 completeCensus_1 sharedInput_1 sharedCatalyst_1 sharedConditions_1 ↔ first = first_1 ∧ rest = rest_1 ∧ reactants = reactants_1 ∧ catalyst = catalyst_1 ∧ conditions = conditions_1 ∧ method = method_1 ∧ boundary = boundary_1 ∧ consumed = consumed_1 ∧ consumedCount = consumedCount_1 ∧ completeProducts = completeProducts_1 := by
+  constructor
+  · exact Observation.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    cases h7
+    cases h8
+    cases h9
+    rfl
+
 
 def trace (o : Observation) := (o.first::o.rest).map Event.product
 def selected (o : Observation) := modeLabels (trace o)
@@ -154,6 +195,7 @@ theorem extendedTieRetained (o : Observation) (freshEvents : List Event) (a b : 
  (held : b∈trace o++freshEvents.map Event.product)
  (tie : occurrences (trace o++freshEvents.map Event.product) b=occurrences (trace o++freshEvents.map Event.product) a) :
  b∈modeLabels (trace o++freshEvents.map Event.product) := modeRetainsEveryTie _ _ _ chosen held tie
+set_option genInjectivity false in
 structure Extension where
  prior : Observation
  following : Observation
@@ -165,6 +207,22 @@ structure Extension where
  sameMethod : following.method=prior.method
  sameBoundary : following.boundary=prior.boundary
  sameConsumption : following.consumed=prior.consumed
+
+theorem Extension.mk.inj {prior following : Observation} {fresh : List Event} {completeEvents : Observation.first following :: Observation.rest following = Observation.first prior :: Observation.rest prior ++ fresh} {sameReactants : Observation.reactants following = Observation.reactants prior} {sameCatalyst : Observation.catalyst following = Observation.catalyst prior} {sameConditions : Observation.conditions following = Observation.conditions prior} {sameMethod : Observation.method following = Observation.method prior} {sameBoundary : Observation.boundary following = Observation.boundary prior} {sameConsumption : Observation.consumed following = Observation.consumed prior} {prior_1 following_1 : Observation} {fresh_1 : List Event} {completeEvents_1 : Observation.first following_1 :: Observation.rest following_1 = Observation.first prior_1 :: Observation.rest prior_1 ++ fresh_1} {sameReactants_1 : Observation.reactants following_1 = Observation.reactants prior_1} {sameCatalyst_1 : Observation.catalyst following_1 = Observation.catalyst prior_1} {sameConditions_1 : Observation.conditions following_1 = Observation.conditions prior_1} {sameMethod_1 : Observation.method following_1 = Observation.method prior_1} {sameBoundary_1 : Observation.boundary following_1 = Observation.boundary prior_1} {sameConsumption_1 : Observation.consumed following_1 = Observation.consumed prior_1} (h : Extension.mk prior following fresh completeEvents sameReactants sameCatalyst sameConditions sameMethod sameBoundary sameConsumption = Extension.mk prior_1 following_1 fresh_1 completeEvents_1 sameReactants_1 sameCatalyst_1 sameConditions_1 sameMethod_1 sameBoundary_1 sameConsumption_1) :
+    prior = prior_1 ∧ following = following_1 ∧ fresh = fresh_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Extension.mk.inj_iff {prior following : Observation} {fresh : List Event} {completeEvents : Observation.first following :: Observation.rest following = Observation.first prior :: Observation.rest prior ++ fresh} {sameReactants : Observation.reactants following = Observation.reactants prior} {sameCatalyst : Observation.catalyst following = Observation.catalyst prior} {sameConditions : Observation.conditions following = Observation.conditions prior} {sameMethod : Observation.method following = Observation.method prior} {sameBoundary : Observation.boundary following = Observation.boundary prior} {sameConsumption : Observation.consumed following = Observation.consumed prior} {prior_1 following_1 : Observation} {fresh_1 : List Event} {completeEvents_1 : Observation.first following_1 :: Observation.rest following_1 = Observation.first prior_1 :: Observation.rest prior_1 ++ fresh_1} {sameReactants_1 : Observation.reactants following_1 = Observation.reactants prior_1} {sameCatalyst_1 : Observation.catalyst following_1 = Observation.catalyst prior_1} {sameConditions_1 : Observation.conditions following_1 = Observation.conditions prior_1} {sameMethod_1 : Observation.method following_1 = Observation.method prior_1} {sameBoundary_1 : Observation.boundary following_1 = Observation.boundary prior_1} {sameConsumption_1 : Observation.consumed following_1 = Observation.consumed prior_1} :
+    Extension.mk prior following fresh completeEvents sameReactants sameCatalyst sameConditions sameMethod sameBoundary sameConsumption = Extension.mk prior_1 following_1 fresh_1 completeEvents_1 sameReactants_1 sameCatalyst_1 sameConditions_1 sameMethod_1 sameBoundary_1 sameConsumption_1 ↔ prior = prior_1 ∧ following = following_1 ∧ fresh = fresh_1 := by
+  constructor
+  · exact Extension.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 theorem actualExtendedTrace (e : Extension) : trace e.following=trace e.prior++e.fresh.map Event.product := by
  unfold trace

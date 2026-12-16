@@ -224,20 +224,212 @@ theorem candidatesComplete (c : Candidate) : c ∈ candidates := by
     apply CommonRefinement.memFlatMap _ _ provenance _ hprovenance
     exact Count.TraceDerivation.memMap _ extension _ hextension
 
-set_option maxHeartbeats 100000000 in
+section
+set_option maxHeartbeats 100000000
+-- The sixteen fixed prefixes each retain the full 256 remaining cases.
+private theorem sourceDecisionMatchesCriteriaPart0 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .rejected .rejected ledger binding flavour electromagnetic ordering target provenance extension) = criteriaDecision (Candidate.mk .rejected .rejected .rejected .rejected ledger binding flavour electromagnetic ordering target provenance extension) := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart1 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .rejected .admitted ledger binding flavour electromagnetic ordering target provenance extension) = criteriaDecision (Candidate.mk .rejected .rejected .rejected .admitted ledger binding flavour electromagnetic ordering target provenance extension) := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart2 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .admitted .rejected ledger binding flavour electromagnetic ordering target provenance extension) = criteriaDecision (Candidate.mk .rejected .rejected .admitted .rejected ledger binding flavour electromagnetic ordering target provenance extension) := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart3 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .admitted .admitted ledger binding flavour electromagnetic ordering target provenance extension) = criteriaDecision (Candidate.mk .rejected .rejected .admitted .admitted ledger binding flavour electromagnetic ordering target provenance extension) := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart4 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .rejected .rejected ledger binding flavour electromagnetic ordering target provenance extension) = criteriaDecision (Candidate.mk .rejected .admitted .rejected .rejected ledger binding flavour electromagnetic ordering target provenance extension) := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart5 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .rejected .admitted ledger binding flavour electromagnetic ordering target provenance extension) = criteriaDecision (Candidate.mk .rejected .admitted .rejected .admitted ledger binding flavour electromagnetic ordering target provenance extension) := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart6 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .admitted .rejected ledger binding flavour electromagnetic ordering target provenance extension) = criteriaDecision (Candidate.mk .rejected .admitted .admitted .rejected ledger binding flavour electromagnetic ordering target provenance extension) := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart7 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .admitted .admitted ledger binding flavour electromagnetic ordering target provenance extension) = criteriaDecision (Candidate.mk .rejected .admitted .admitted .admitted ledger binding flavour electromagnetic ordering target provenance extension) := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart8 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .rejected .rejected ledger binding flavour electromagnetic ordering target provenance extension) = criteriaDecision (Candidate.mk .admitted .rejected .rejected .rejected ledger binding flavour electromagnetic ordering target provenance extension) := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart9 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .rejected .admitted ledger binding flavour electromagnetic ordering target provenance extension) = criteriaDecision (Candidate.mk .admitted .rejected .rejected .admitted ledger binding flavour electromagnetic ordering target provenance extension) := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart10 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .admitted .rejected ledger binding flavour electromagnetic ordering target provenance extension) = criteriaDecision (Candidate.mk .admitted .rejected .admitted .rejected ledger binding flavour electromagnetic ordering target provenance extension) := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart11 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .admitted .admitted ledger binding flavour electromagnetic ordering target provenance extension) = criteriaDecision (Candidate.mk .admitted .rejected .admitted .admitted ledger binding flavour electromagnetic ordering target provenance extension) := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart12 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .rejected .rejected ledger binding flavour electromagnetic ordering target provenance extension) = criteriaDecision (Candidate.mk .admitted .admitted .rejected .rejected ledger binding flavour electromagnetic ordering target provenance extension) := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart13 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .rejected .admitted ledger binding flavour electromagnetic ordering target provenance extension) = criteriaDecision (Candidate.mk .admitted .admitted .rejected .admitted ledger binding flavour electromagnetic ordering target provenance extension) := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart14 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .admitted .rejected ledger binding flavour electromagnetic ordering target provenance extension) = criteriaDecision (Candidate.mk .admitted .admitted .admitted .rejected ledger binding flavour electromagnetic ordering target provenance extension) := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart15 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .admitted .admitted ledger binding flavour electromagnetic ordering target provenance extension) = criteriaDecision (Candidate.mk .admitted .admitted .admitted .admitted ledger binding flavour electromagnetic ordering target provenance extension) := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
 theorem sourceDecisionMatchesCriteria (c : Candidate) : survives c = criteriaDecision c := by
   cases c with
   | mk predecessor colour composition depth ledger binding flavour electromagnetic ordering target provenance extension =>
-    cases predecessor <;> cases colour <;> cases composition <;> cases depth <;> cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
-    all_goals rfl
+    cases predecessor <;> cases colour <;> cases composition <;> cases depth
+    · exact sourceDecisionMatchesCriteriaPart0 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart1 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart2 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart3 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart4 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart5 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart6 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart7 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart8 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart9 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart10 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart11 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart12 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart13 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart14 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart15 ledger binding flavour electromagnetic ordering target provenance extension
 
-set_option maxHeartbeats 100000000 in
+private theorem uniqueCriteriaSurvivorPart0 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .rejected .rejected ledger binding flavour electromagnetic ordering target provenance extension) = true ↔ (Candidate.mk .rejected .rejected .rejected .rejected ledger binding flavour electromagnetic ordering target provenance extension) = survivor := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart1 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .rejected .admitted ledger binding flavour electromagnetic ordering target provenance extension) = true ↔ (Candidate.mk .rejected .rejected .rejected .admitted ledger binding flavour electromagnetic ordering target provenance extension) = survivor := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart2 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .admitted .rejected ledger binding flavour electromagnetic ordering target provenance extension) = true ↔ (Candidate.mk .rejected .rejected .admitted .rejected ledger binding flavour electromagnetic ordering target provenance extension) = survivor := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart3 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .admitted .admitted ledger binding flavour electromagnetic ordering target provenance extension) = true ↔ (Candidate.mk .rejected .rejected .admitted .admitted ledger binding flavour electromagnetic ordering target provenance extension) = survivor := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart4 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .rejected .rejected ledger binding flavour electromagnetic ordering target provenance extension) = true ↔ (Candidate.mk .rejected .admitted .rejected .rejected ledger binding flavour electromagnetic ordering target provenance extension) = survivor := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart5 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .rejected .admitted ledger binding flavour electromagnetic ordering target provenance extension) = true ↔ (Candidate.mk .rejected .admitted .rejected .admitted ledger binding flavour electromagnetic ordering target provenance extension) = survivor := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart6 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .admitted .rejected ledger binding flavour electromagnetic ordering target provenance extension) = true ↔ (Candidate.mk .rejected .admitted .admitted .rejected ledger binding flavour electromagnetic ordering target provenance extension) = survivor := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart7 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .admitted .admitted ledger binding flavour electromagnetic ordering target provenance extension) = true ↔ (Candidate.mk .rejected .admitted .admitted .admitted ledger binding flavour electromagnetic ordering target provenance extension) = survivor := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart8 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .rejected .rejected ledger binding flavour electromagnetic ordering target provenance extension) = true ↔ (Candidate.mk .admitted .rejected .rejected .rejected ledger binding flavour electromagnetic ordering target provenance extension) = survivor := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart9 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .rejected .admitted ledger binding flavour electromagnetic ordering target provenance extension) = true ↔ (Candidate.mk .admitted .rejected .rejected .admitted ledger binding flavour electromagnetic ordering target provenance extension) = survivor := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart10 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .admitted .rejected ledger binding flavour electromagnetic ordering target provenance extension) = true ↔ (Candidate.mk .admitted .rejected .admitted .rejected ledger binding flavour electromagnetic ordering target provenance extension) = survivor := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart11 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .admitted .admitted ledger binding flavour electromagnetic ordering target provenance extension) = true ↔ (Candidate.mk .admitted .rejected .admitted .admitted ledger binding flavour electromagnetic ordering target provenance extension) = survivor := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart12 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .rejected .rejected ledger binding flavour electromagnetic ordering target provenance extension) = true ↔ (Candidate.mk .admitted .admitted .rejected .rejected ledger binding flavour electromagnetic ordering target provenance extension) = survivor := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart13 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .rejected .admitted ledger binding flavour electromagnetic ordering target provenance extension) = true ↔ (Candidate.mk .admitted .admitted .rejected .admitted ledger binding flavour electromagnetic ordering target provenance extension) = survivor := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart14 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .admitted .rejected ledger binding flavour electromagnetic ordering target provenance extension) = true ↔ (Candidate.mk .admitted .admitted .admitted .rejected ledger binding flavour electromagnetic ordering target provenance extension) = survivor := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart15 (ledger : Ledger) (binding : Binding) (flavour : Flavour) (electromagnetic : Electromagnetic) (ordering : Ordering) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .admitted .admitted ledger binding flavour electromagnetic ordering target provenance extension) = true ↔ (Candidate.mk .admitted .admitted .admitted .admitted ledger binding flavour electromagnetic ordering target provenance extension) = survivor := by
+  cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
 theorem uniqueCriteriaSurvivor (c : Candidate) : criteriaDecision c = true ↔ c = survivor := by
   cases c with
   | mk predecessor colour composition depth ledger binding flavour electromagnetic ordering target provenance extension =>
-    cases predecessor <;> cases colour <;> cases composition <;> cases depth <;> cases ledger <;> cases binding <;> cases flavour <;> cases electromagnetic <;> cases ordering <;> cases target <;> cases provenance <;> cases extension
-    all_goals constructor <;> intro h <;> first | rfl | cases h
+    cases predecessor <;> cases colour <;> cases composition <;> cases depth
+    · exact uniqueCriteriaSurvivorPart0 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact uniqueCriteriaSurvivorPart1 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact uniqueCriteriaSurvivorPart2 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact uniqueCriteriaSurvivorPart3 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact uniqueCriteriaSurvivorPart4 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact uniqueCriteriaSurvivorPart5 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact uniqueCriteriaSurvivorPart6 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact uniqueCriteriaSurvivorPart7 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact uniqueCriteriaSurvivorPart8 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact uniqueCriteriaSurvivorPart9 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact uniqueCriteriaSurvivorPart10 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact uniqueCriteriaSurvivorPart11 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact uniqueCriteriaSurvivorPart12 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact uniqueCriteriaSurvivorPart13 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact uniqueCriteriaSurvivorPart14 ledger binding flavour electromagnetic ordering target provenance extension
+    · exact uniqueCriteriaSurvivorPart15 ledger binding flavour electromagnetic ordering target provenance extension
 
+end
 theorem uniqueSurvivor (c : Candidate) : survives c = true ↔ c = survivor := by
   rw [sourceDecisionMatchesCriteria]
   exact uniqueCriteriaSurvivor c

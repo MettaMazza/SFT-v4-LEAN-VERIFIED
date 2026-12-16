@@ -24,11 +24,28 @@ theorem State.mk.inj_iff {x0 x1 x2 y0 y1 y2} : State.mk x0 x1 x2 = State.mk y0 y
     rfl
 
 
+set_option genInjectivity false in
 structure Chemical where
  molecule : Chirality.OrientedMolecule
  admitted : MolecularCarrier.admit molecule.carrier=.ok molecule.carrier
  state : State
  source : SFT.Host.Canonical.Value
+
+theorem Chemical.mk.inj {molecule : SFT.Chemistry.Chirality.OrientedMolecule} {admitted : SFT.Chemistry.MolecularCarrier.admit (SFT.Chemistry.Chirality.OrientedMolecule.carrier molecule) = Except.ok (SFT.Chemistry.Chirality.OrientedMolecule.carrier molecule)} {state : State} {source : SFT.Host.Canonical.Value} {molecule_1 : SFT.Chemistry.Chirality.OrientedMolecule} {admitted_1 : SFT.Chemistry.MolecularCarrier.admit (SFT.Chemistry.Chirality.OrientedMolecule.carrier molecule_1) = Except.ok (SFT.Chemistry.Chirality.OrientedMolecule.carrier molecule_1)} {state_1 : State} {source_1 : SFT.Host.Canonical.Value} (h : Chemical.mk molecule admitted state source = Chemical.mk molecule_1 admitted_1 state_1 source_1) :
+    molecule = molecule_1 ∧ state = state_1 ∧ source = source_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Chemical.mk.inj_iff {molecule : SFT.Chemistry.Chirality.OrientedMolecule} {admitted : SFT.Chemistry.MolecularCarrier.admit (SFT.Chemistry.Chirality.OrientedMolecule.carrier molecule) = Except.ok (SFT.Chemistry.Chirality.OrientedMolecule.carrier molecule)} {state : State} {source : SFT.Host.Canonical.Value} {molecule_1 : SFT.Chemistry.Chirality.OrientedMolecule} {admitted_1 : SFT.Chemistry.MolecularCarrier.admit (SFT.Chemistry.Chirality.OrientedMolecule.carrier molecule_1) = Except.ok (SFT.Chemistry.Chirality.OrientedMolecule.carrier molecule_1)} {state_1 : State} {source_1 : SFT.Host.Canonical.Value} :
+    Chemical.mk molecule admitted state source = Chemical.mk molecule_1 admitted_1 state_1 source_1 ↔ molecule = molecule_1 ∧ state = state_1 ∧ source = source_1 := by
+  constructor
+  · exact Chemical.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def composition (chemical : Chemical) := MolecularCarrier.compositionSignature chemical.molecule.carrier
 

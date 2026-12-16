@@ -46,6 +46,7 @@ theorem Context.mk.inj_iff {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 y0 y1 y2 y
     rfl
 
 
+set_option genInjectivity false in
 structure Particle (context : Context) where
  region : ChemicalPhase.Record
  sameGeometry : region.boundary=context.geometry
@@ -59,6 +60,24 @@ structure Particle (context : Context) where
  lowerBound : context.lowerSize.value≤size.value
  upperBound : size.value≤context.upperSize.value
  sourceRecord : SFT.Host.Canonical.Value
+
+theorem Particle.mk.inj {context : Context} {region : SFT.Chemistry.ChemicalPhase.Record} {sameGeometry : SFT.Chemistry.ChemicalPhase.Record.boundary region = Context.geometry context} {phaseIdentity : SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw region) = SFT.Physics.CapabilityValues.HeldLabel.label (SFT.Chemistry.SurfaceAdsorption.Raw.firstPhase (Context.raw context))} {sameTrace : SFT.Chemistry.ChemicalPhase.Boundary.trace (Context.geometry context) (SFT.Chemistry.ChemicalPhase.Record.root region) = Context.dispersedTrace context} {interface : SFT.Chemistry.ChemicalPhase.Interface (Context.geometry context) (SFT.Chemistry.ChemicalPhase.Record.root region)} {outsideInMedium : SFT.Chemistry.ChemicalPhase.InPhase (Context.geometry context) (SFT.Chemistry.ChemicalPhase.Record.root (Context.continuous context)) (SFT.Chemistry.ChemicalPhase.Interface.outside interface)} {position : HeldLabel} {size : PositiveCount} {completeSize : List.length (SFT.Chemistry.ChemicalPhase.Record.members region) = SFT.Physics.CapabilityValues.PositiveCount.value size} {lowerBound : SFT.Physics.CapabilityValues.PositiveCount.value (Context.lowerSize context) ≤ SFT.Physics.CapabilityValues.PositiveCount.value size} {upperBound : SFT.Physics.CapabilityValues.PositiveCount.value size ≤ SFT.Physics.CapabilityValues.PositiveCount.value (Context.upperSize context)} {sourceRecord : SFT.Host.Canonical.Value} {region_1 : SFT.Chemistry.ChemicalPhase.Record} {sameGeometry_1 : SFT.Chemistry.ChemicalPhase.Record.boundary region_1 = Context.geometry context} {phaseIdentity_1 : SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw region_1) = SFT.Physics.CapabilityValues.HeldLabel.label (SFT.Chemistry.SurfaceAdsorption.Raw.firstPhase (Context.raw context))} {sameTrace_1 : SFT.Chemistry.ChemicalPhase.Boundary.trace (Context.geometry context) (SFT.Chemistry.ChemicalPhase.Record.root region_1) = Context.dispersedTrace context} {interface_1 : SFT.Chemistry.ChemicalPhase.Interface (Context.geometry context) (SFT.Chemistry.ChemicalPhase.Record.root region_1)} {outsideInMedium_1 : SFT.Chemistry.ChemicalPhase.InPhase (Context.geometry context) (SFT.Chemistry.ChemicalPhase.Record.root (Context.continuous context)) (SFT.Chemistry.ChemicalPhase.Interface.outside interface_1)} {position_1 : HeldLabel} {size_1 : PositiveCount} {completeSize_1 : List.length (SFT.Chemistry.ChemicalPhase.Record.members region_1) = SFT.Physics.CapabilityValues.PositiveCount.value size_1} {lowerBound_1 : SFT.Physics.CapabilityValues.PositiveCount.value (Context.lowerSize context) ≤ SFT.Physics.CapabilityValues.PositiveCount.value size_1} {upperBound_1 : SFT.Physics.CapabilityValues.PositiveCount.value size_1 ≤ SFT.Physics.CapabilityValues.PositiveCount.value (Context.upperSize context)} {sourceRecord_1 : SFT.Host.Canonical.Value} (h : Particle.mk region sameGeometry phaseIdentity sameTrace interface outsideInMedium position size completeSize lowerBound upperBound sourceRecord = Particle.mk region_1 sameGeometry_1 phaseIdentity_1 sameTrace_1 interface_1 outsideInMedium_1 position_1 size_1 completeSize_1 lowerBound_1 upperBound_1 sourceRecord_1) :
+    region = region_1 ∧ interface ≍ interface_1 ∧ position = position_1 ∧ size = size_1 ∧ sourceRecord = sourceRecord_1 := by
+  cases h
+  exact ⟨rfl, HEq.rfl, rfl, rfl, rfl⟩
+
+theorem Particle.mk.inj_iff {context : Context} {region : SFT.Chemistry.ChemicalPhase.Record} {sameGeometry : SFT.Chemistry.ChemicalPhase.Record.boundary region = Context.geometry context} {phaseIdentity : SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw region) = SFT.Physics.CapabilityValues.HeldLabel.label (SFT.Chemistry.SurfaceAdsorption.Raw.firstPhase (Context.raw context))} {sameTrace : SFT.Chemistry.ChemicalPhase.Boundary.trace (Context.geometry context) (SFT.Chemistry.ChemicalPhase.Record.root region) = Context.dispersedTrace context} {interface : SFT.Chemistry.ChemicalPhase.Interface (Context.geometry context) (SFT.Chemistry.ChemicalPhase.Record.root region)} {outsideInMedium : SFT.Chemistry.ChemicalPhase.InPhase (Context.geometry context) (SFT.Chemistry.ChemicalPhase.Record.root (Context.continuous context)) (SFT.Chemistry.ChemicalPhase.Interface.outside interface)} {position : HeldLabel} {size : PositiveCount} {completeSize : List.length (SFT.Chemistry.ChemicalPhase.Record.members region) = SFT.Physics.CapabilityValues.PositiveCount.value size} {lowerBound : SFT.Physics.CapabilityValues.PositiveCount.value (Context.lowerSize context) ≤ SFT.Physics.CapabilityValues.PositiveCount.value size} {upperBound : SFT.Physics.CapabilityValues.PositiveCount.value size ≤ SFT.Physics.CapabilityValues.PositiveCount.value (Context.upperSize context)} {sourceRecord : SFT.Host.Canonical.Value} {region_1 : SFT.Chemistry.ChemicalPhase.Record} {sameGeometry_1 : SFT.Chemistry.ChemicalPhase.Record.boundary region_1 = Context.geometry context} {phaseIdentity_1 : SFT.Chemistry.ChemicalPhase.Raw.identity (SFT.Chemistry.ChemicalPhase.Record.raw region_1) = SFT.Physics.CapabilityValues.HeldLabel.label (SFT.Chemistry.SurfaceAdsorption.Raw.firstPhase (Context.raw context))} {sameTrace_1 : SFT.Chemistry.ChemicalPhase.Boundary.trace (Context.geometry context) (SFT.Chemistry.ChemicalPhase.Record.root region_1) = Context.dispersedTrace context} {interface_1 : SFT.Chemistry.ChemicalPhase.Interface (Context.geometry context) (SFT.Chemistry.ChemicalPhase.Record.root region_1)} {outsideInMedium_1 : SFT.Chemistry.ChemicalPhase.InPhase (Context.geometry context) (SFT.Chemistry.ChemicalPhase.Record.root (Context.continuous context)) (SFT.Chemistry.ChemicalPhase.Interface.outside interface_1)} {position_1 : HeldLabel} {size_1 : PositiveCount} {completeSize_1 : List.length (SFT.Chemistry.ChemicalPhase.Record.members region_1) = SFT.Physics.CapabilityValues.PositiveCount.value size_1} {lowerBound_1 : SFT.Physics.CapabilityValues.PositiveCount.value (Context.lowerSize context) ≤ SFT.Physics.CapabilityValues.PositiveCount.value size_1} {upperBound_1 : SFT.Physics.CapabilityValues.PositiveCount.value size_1 ≤ SFT.Physics.CapabilityValues.PositiveCount.value (Context.upperSize context)} {sourceRecord_1 : SFT.Host.Canonical.Value} :
+    Particle.mk region sameGeometry phaseIdentity sameTrace interface outsideInMedium position size completeSize lowerBound upperBound sourceRecord = Particle.mk region_1 sameGeometry_1 phaseIdentity_1 sameTrace_1 interface_1 outsideInMedium_1 position_1 size_1 completeSize_1 lowerBound_1 upperBound_1 sourceRecord_1 ↔ region = region_1 ∧ interface ≍ interface_1 ∧ position = position_1 ∧ size = size_1 ∧ sourceRecord = sourceRecord_1 := by
+  constructor
+  · exact Particle.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 theorem everyRegionCellSamePhase {c : Context} (p : Particle c) (cell : String) (held : cell∈p.region.members) :
  c.geometry.trace cell=c.dispersedTrace := by
@@ -158,9 +177,24 @@ theorem separatedAppend {c : Context} (ps : List (Particle c)) (fresh : Particle
 
 -- The fixed observation context is retained; the population count is read
 -- from the complete occurrence word after extension.
+set_option genInjectivity false in
 structure Extension (p : Population) where
  fresh : Particle p.context
  apart : ∀ old∈particles p, disjoint old fresh
+
+theorem Extension.mk.inj {p : Population} {fresh : Particle (Population.context p)} {apart : ∀ (old : Particle (Population.context p)), old ∈ particles p → disjoint old fresh} {fresh_1 : Particle (Population.context p)} {apart_1 : ∀ (old : Particle (Population.context p)), old ∈ particles p → disjoint old fresh_1} (h : Extension.mk fresh apart = Extension.mk fresh_1 apart_1) :
+    fresh = fresh_1 := by
+  cases h
+  exact rfl
+
+theorem Extension.mk.inj_iff {p : Population} {fresh : Particle (Population.context p)} {apart : ∀ (old : Particle (Population.context p)), old ∈ particles p → disjoint old fresh} {fresh_1 : Particle (Population.context p)} {apart_1 : ∀ (old : Particle (Population.context p)), old ∈ particles p → disjoint old fresh_1} :
+    Extension.mk fresh apart = Extension.mk fresh_1 apart_1 ↔ fresh = fresh_1 := by
+  constructor
+  · exact Extension.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def extendedParticles {p : Population} (e : Extension p) := particles p++[e.fresh]
 

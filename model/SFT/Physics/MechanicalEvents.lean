@@ -6,22 +6,73 @@ open SFT.Physics.QuantityCarrier SFT.Host.Canonical
 -- construction is uniform in it and never replaces its contents with a scalar.
 abbrev Event (State : Type) := Observation State
 
+set_option genInjectivity false in
 structure Change {State : Type} (before after : Event State) where
   sourceIdentity : String
   actionRecord : Value
 
+theorem Change.mk.inj {State : Type} {before after : Event State} {sourceIdentity : String} {actionRecord : SFT.Host.Canonical.Value} {sourceIdentity_1 : String} {actionRecord_1 : SFT.Host.Canonical.Value} (h : @Change.mk State before after sourceIdentity actionRecord = @Change.mk State before after sourceIdentity_1 actionRecord_1) :
+    sourceIdentity = sourceIdentity_1 ∧ actionRecord = actionRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Change.mk.inj_iff {State : Type} {before after : Event State} {sourceIdentity : String} {actionRecord : SFT.Host.Canonical.Value} {sourceIdentity_1 : String} {actionRecord_1 : SFT.Host.Canonical.Value} :
+    @Change.mk State before after sourceIdentity actionRecord = @Change.mk State before after sourceIdentity_1 actionRecord_1 ↔ sourceIdentity = sourceIdentity_1 ∧ actionRecord = actionRecord_1 := by
+  constructor
+  · exact Change.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+
+set_option genInjectivity false in
 structure Row (State : Type) where
   before : Event State
   after : Event State
   sourceIdentity : String
   actionRecord : Value
 
+theorem Row.mk.inj {State : Type} {before after : Event State} {sourceIdentity : String} {actionRecord : SFT.Host.Canonical.Value} {before_1 after_1 : Event State} {sourceIdentity_1 : String} {actionRecord_1 : SFT.Host.Canonical.Value} (h : Row.mk before after sourceIdentity actionRecord = Row.mk before_1 after_1 sourceIdentity_1 actionRecord_1) :
+    before = before_1 ∧ after = after_1 ∧ sourceIdentity = sourceIdentity_1 ∧ actionRecord = actionRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Row.mk.inj_iff {State : Type} {before after : Event State} {sourceIdentity : String} {actionRecord : SFT.Host.Canonical.Value} {before_1 after_1 : Event State} {sourceIdentity_1 : String} {actionRecord_1 : SFT.Host.Canonical.Value} :
+    Row.mk before after sourceIdentity actionRecord = Row.mk before_1 after_1 sourceIdentity_1 actionRecord_1 ↔ before = before_1 ∧ after = after_1 ∧ sourceIdentity = sourceIdentity_1 ∧ actionRecord = actionRecord_1 := by
+  constructor
+  · exact Row.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
+
 def row {State : Type} {a b : Event State} (c : Change a b) : Row State :=
   ⟨a,b,c.sourceIdentity,c.actionRecord⟩
 
+set_option genInjectivity false in
 inductive Path {State : Type} : Event State → Event State → Type where
   | one (a : Event State) : Path a a
   | append {a b c : Event State} : Path a b → Change b c → Path a c
+
+theorem Path.append.inj {State : Type} {a b c : Event State} {a_1 : Path a b} {a_2 : Change b c} {b_1 : Event State} {a_3 : Path a b_1} {a_4 : Change b_1 c} (h : Path.append a_1 a_2 = Path.append a_3 a_4) :
+    b = b_1 ∧ a_1 ≍ a_3 ∧ a_2 ≍ a_4 := by
+  cases h
+  exact ⟨rfl, HEq.rfl, HEq.rfl⟩
+
+theorem Path.append.inj_iff {State : Type} {a b c : Event State} {a_1 : Path a b} {a_2 : Change b c} {b_1 : Event State} {a_3 : Path a b_1} {a_4 : Change b_1 c} :
+    Path.append a_1 a_2 = Path.append a_3 a_4 ↔ b = b_1 ∧ a_1 ≍ a_3 ∧ a_2 ≍ a_4 := by
+  constructor
+  · exact Path.append.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def events {State : Type} {a b : Event State} : Path a b → List (Event State)
   | .one _ => [a]

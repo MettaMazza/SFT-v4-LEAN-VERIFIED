@@ -128,6 +128,7 @@ theorem leakageMeaning (m : Model) (coalition : List String) (a b : Row) : (a,b)
   · intro h; exact (filterMemberIff _ _ _).mpr ⟨(pairMeaning _ _ _).mpr ⟨h.1,h.2.1⟩,
       (andTrue _ _).mpr ⟨(andTrue _ _).mpr ⟨decide_eq_true h.2.2.1,decide_eq_true h.2.2.2.1⟩,decide_eq_true h.2.2.2.2⟩⟩
 
+set_option genInjectivity false in
 structure Execution (m : Model) where
   row : Row
   source : row ∈ rows m
@@ -137,6 +138,24 @@ structure Execution (m : Model) where
   actions : List String
   trace : List String
   communicationRun : StateTransition.run m.communication initial actions = .ok trace
+
+theorem Execution.mk.inj {m : Model} {row : Row} {source : row ∈ rows m} {coalition : List String} {boundary : coalition ∈ Model.corruptions m} {initial : String} {actions trace : List String} {communicationRun : SFT.Computation.StateTransition.run (Model.communication m) initial actions = Except.ok trace} {row_1 : Row} {source_1 : row_1 ∈ rows m} {coalition_1 : List String} {boundary_1 : coalition_1 ∈ Model.corruptions m} {initial_1 : String} {actions_1 trace_1 : List String} {communicationRun_1 : SFT.Computation.StateTransition.run (Model.communication m) initial_1 actions_1 = Except.ok trace_1} (h : Execution.mk row source coalition boundary initial actions trace communicationRun = Execution.mk row_1 source_1 coalition_1 boundary_1 initial_1 actions_1 trace_1 communicationRun_1) :
+    row = row_1 ∧ coalition = coalition_1 ∧ initial = initial_1 ∧ actions = actions_1 ∧ trace = trace_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Execution.mk.inj_iff {m : Model} {row : Row} {source : row ∈ rows m} {coalition : List String} {boundary : coalition ∈ Model.corruptions m} {initial : String} {actions trace : List String} {communicationRun : SFT.Computation.StateTransition.run (Model.communication m) initial actions = Except.ok trace} {row_1 : Row} {source_1 : row_1 ∈ rows m} {coalition_1 : List String} {boundary_1 : coalition_1 ∈ Model.corruptions m} {initial_1 : String} {actions_1 trace_1 : List String} {communicationRun_1 : SFT.Computation.StateTransition.run (Model.communication m) initial_1 actions_1 = Except.ok trace_1} :
+    Execution.mk row source coalition boundary initial actions trace communicationRun = Execution.mk row_1 source_1 coalition_1 boundary_1 initial_1 actions_1 trace_1 communicationRun_1 ↔ row = row_1 ∧ coalition = coalition_1 ∧ initial = initial_1 ∧ actions = actions_1 ∧ trace = trace_1 := by
+  constructor
+  · exact Execution.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 theorem executionTrace (m : Model) (e : Execution m) :
     StateTransition.Execution m.communication e.initial e.actions e.trace :=

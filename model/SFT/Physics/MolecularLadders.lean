@@ -3,9 +3,24 @@ import SFT.Physics.CommonScaleAxisAlgebra
 namespace SFT.Physics.MolecularLadders
 open LeptonIntervals VacuumLedgerProofs GeneratorOperations
 set_option maxRecDepth 20000
+set_option genInjectivity false in
 inductive OrdinalInput where
  | count (value : CountInput)
  | nonInteger
+
+theorem OrdinalInput.count.inj {value value_1 : SFT.Physics.GeneratorOperations.CountInput} (h : OrdinalInput.count value = OrdinalInput.count value_1) :
+    value = value_1 := by
+  cases h
+  exact rfl
+
+theorem OrdinalInput.count.inj_iff {value value_1 : SFT.Physics.GeneratorOperations.CountInput} :
+    OrdinalInput.count value = OrdinalInput.count value_1 ↔ value = value_1 := by
+  constructor
+  · exact OrdinalInput.count.inj
+  · rintro h0
+    cases h0
+    rfl
+
 def emptyRotationalGround : List Unit := []
 def rotationalLevel : OrdinalInput → Except String Int
  | .nonInteger => .error "rotational ordinal must be a positive count"

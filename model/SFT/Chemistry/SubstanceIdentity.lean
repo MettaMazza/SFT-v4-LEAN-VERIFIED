@@ -3,16 +3,51 @@ namespace SFT.Chemistry.SubstanceIdentity
 
 -- Composition and property values are the retained source records. The
 -- structural result is uniform in their exact generated representation.
+set_option genInjectivity false in
 structure Constituent (Composition : Type) where
  entity : EntityIdentity.Entity
  composition : Composition
 
+theorem Constituent.mk.inj {Composition : Type} {entity : SFT.Chemistry.EntityIdentity.Entity} {composition : Composition} {entity_1 : SFT.Chemistry.EntityIdentity.Entity} {composition_1 : Composition} (h : Constituent.mk entity composition = Constituent.mk entity_1 composition_1) :
+    entity = entity_1 ∧ composition = composition_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Constituent.mk.inj_iff {Composition : Type} {entity : SFT.Chemistry.EntityIdentity.Entity} {composition : Composition} {entity_1 : SFT.Chemistry.EntityIdentity.Entity} {composition_1 : Composition} :
+    Constituent.mk entity composition = Constituent.mk entity_1 composition_1 ↔ entity = entity_1 ∧ composition = composition_1 := by
+  constructor
+  · exact Constituent.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+
+set_option genInjectivity false in
 structure Record (Composition Property Source Phase : Type) where
  composition : Composition
  constituents : List (Constituent Composition)
  properties : List Property
  source : Source
  phase : Option Phase
+
+theorem Record.mk.inj {Composition Property Source Phase : Type} {composition : Composition} {constituents : List (Constituent Composition)} {properties : List Property} {source : Source} {phase : Option Phase} {composition_1 : Composition} {constituents_1 : List (Constituent Composition)} {properties_1 : List Property} {source_1 : Source} {phase_1 : Option Phase} (h : Record.mk composition constituents properties source phase = Record.mk composition_1 constituents_1 properties_1 source_1 phase_1) :
+    composition = composition_1 ∧ constituents = constituents_1 ∧ properties = properties_1 ∧ source = source_1 ∧ phase = phase_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {Composition Property Source Phase : Type} {composition : Composition} {constituents : List (Constituent Composition)} {properties : List Property} {source : Source} {phase : Option Phase} {composition_1 : Composition} {constituents_1 : List (Constituent Composition)} {properties_1 : List Property} {source_1 : Source} {phase_1 : Option Phase} :
+    Record.mk composition constituents properties source phase = Record.mk composition_1 constituents_1 properties_1 source_1 phase_1 ↔ composition = composition_1 ∧ constituents = constituents_1 ∧ properties = properties_1 ∧ source = source_1 ∧ phase = phase_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 variable {C P S H : Type}
 

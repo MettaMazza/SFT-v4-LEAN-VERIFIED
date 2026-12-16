@@ -43,15 +43,16 @@ theorem freshAppendDistinct {α : Type} [DecidableEq α] (xs : List α) (fresh :
       have yes := (hasIff (fresh::xs) fresh).mpr (List.Mem.head _)
       rw [hf] at yes; cases yes
     have tailFresh : has xs fresh = false := by
-      rw [has, ite_eq_right neq] at hf
+      change (if x = fresh then true else has xs fresh) = false at hf
+      rw [ite_eq_right neq] at hf
       exact hf
     apply (distinctCons x (xs ++ [fresh])).mpr
     constructor
     · rw [hasAppend, parts.1]
       have rev : fresh ≠ x := fun h => neq h.symm
       change has [fresh] x = false
-      rw [has, ite_eq_right rev]
-      rfl
+      change (if fresh = x then true else false) = false
+      rw [ite_eq_right rev]
     · exact ih parts.2 tailFresh
 
 theorem successorPreservesDistinct (collection : Collection) (fresh : Form)

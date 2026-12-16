@@ -2,16 +2,50 @@ import SFT.Physics.WaveSuperposition
 namespace SFT.Physics.WaveInterference
 open SFT.Mathematics.FoldScalar SFT.Foundation.ExactOperations
 
+set_option genInjectivity false in
 structure Predecessor (Cell Trace : Type) where
   cell : Cell
   fullTrace : Trace
   held : Orientation
   support : PositiveFraction
 
+theorem Predecessor.mk.inj {Cell Trace : Type} {cell : Cell} {fullTrace : Trace} {held : SFT.Mathematics.FoldScalar.Orientation} {support : SFT.Foundation.ExactOperations.PositiveFraction} {cell_1 : Cell} {fullTrace_1 : Trace} {held_1 : SFT.Mathematics.FoldScalar.Orientation} {support_1 : SFT.Foundation.ExactOperations.PositiveFraction} (h : Predecessor.mk cell fullTrace held support = Predecessor.mk cell_1 fullTrace_1 held_1 support_1) :
+    cell = cell_1 ∧ fullTrace = fullTrace_1 ∧ held = held_1 ∧ support = support_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Predecessor.mk.inj_iff {Cell Trace : Type} {cell : Cell} {fullTrace : Trace} {held : SFT.Mathematics.FoldScalar.Orientation} {support : SFT.Foundation.ExactOperations.PositiveFraction} {cell_1 : Cell} {fullTrace_1 : Trace} {held_1 : SFT.Mathematics.FoldScalar.Orientation} {support_1 : SFT.Foundation.ExactOperations.PositiveFraction} :
+    Predecessor.mk cell fullTrace held support = Predecessor.mk cell_1 fullTrace_1 held_1 support_1 ↔ cell = cell_1 ∧ fullTrace = fullTrace_1 ∧ held = held_1 ∧ support = support_1 := by
+  constructor
+  · exact Predecessor.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
+
+set_option genInjectivity false in
 structure Merge (Cell Trace : Type) where
   left : Predecessor Cell Trace
   right : Predecessor Cell Trace
   sameCell : left.cell = right.cell
+
+theorem Merge.mk.inj {Cell Trace : Type} {left right : Predecessor Cell Trace} {sameCell : Predecessor.cell left = Predecessor.cell right} {left_1 right_1 : Predecessor Cell Trace} {sameCell_1 : Predecessor.cell left_1 = Predecessor.cell right_1} (h : Merge.mk left right sameCell = Merge.mk left_1 right_1 sameCell_1) :
+    left = left_1 ∧ right = right_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Merge.mk.inj_iff {Cell Trace : Type} {left right : Predecessor Cell Trace} {sameCell : Predecessor.cell left = Predecessor.cell right} {left_1 right_1 : Predecessor Cell Trace} {sameCell_1 : Predecessor.cell left_1 = Predecessor.cell right_1} :
+    Merge.mk left right sameCell = Merge.mk left_1 right_1 sameCell_1 ↔ left = left_1 ∧ right = right_1 := by
+  constructor
+  · exact Merge.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {Cell Trace : Type}
 

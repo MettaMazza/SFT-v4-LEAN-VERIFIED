@@ -23,6 +23,7 @@ theorem Channel.mk.inj_iff {x0 x1 y0 y1} : Channel.mk x0 x1 = Channel.mk y0 y1 �
 
 def positiveShare (channel : Channel) : PositivePart := ExactComposition.positivePart channel.share
 
+set_option genInjectivity false in
 structure Record where
  bond : BondClosure.Record
  first : Channel
@@ -30,6 +31,24 @@ structure Record where
  completeChannels : (first::rest).map Channel.source=bond.support.raw.channels
  partition : SFT.Host.Canonical.Value
  referenceTrace : SFT.Host.Canonical.Value
+
+theorem Record.mk.inj {bond : SFT.Chemistry.BondClosure.Record} {first : Channel} {rest : List Channel} {completeChannels : List.map Channel.source (first :: rest) = SFT.Chemistry.BondClosure.Raw.channels (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support bond))} {partition referenceTrace : SFT.Host.Canonical.Value} {bond_1 : SFT.Chemistry.BondClosure.Record} {first_1 : Channel} {rest_1 : List Channel} {completeChannels_1 : List.map Channel.source (first_1 :: rest_1) = SFT.Chemistry.BondClosure.Raw.channels (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support bond_1))} {partition_1 referenceTrace_1 : SFT.Host.Canonical.Value} (h : Record.mk bond first rest completeChannels partition referenceTrace = Record.mk bond_1 first_1 rest_1 completeChannels_1 partition_1 referenceTrace_1) :
+    bond = bond_1 ∧ first = first_1 ∧ rest = rest_1 ∧ partition = partition_1 ∧ referenceTrace = referenceTrace_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {bond : SFT.Chemistry.BondClosure.Record} {first : Channel} {rest : List Channel} {completeChannels : List.map Channel.source (first :: rest) = SFT.Chemistry.BondClosure.Raw.channels (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support bond))} {partition referenceTrace : SFT.Host.Canonical.Value} {bond_1 : SFT.Chemistry.BondClosure.Record} {first_1 : Channel} {rest_1 : List Channel} {completeChannels_1 : List.map Channel.source (first_1 :: rest_1) = SFT.Chemistry.BondClosure.Raw.channels (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support bond_1))} {partition_1 referenceTrace_1 : SFT.Host.Canonical.Value} :
+    Record.mk bond first rest completeChannels partition referenceTrace = Record.mk bond_1 first_1 rest_1 completeChannels_1 partition_1 referenceTrace_1 ↔ bond = bond_1 ∧ first = first_1 ∧ rest = rest_1 ∧ partition = partition_1 ∧ referenceTrace = referenceTrace_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 def channels (record : Record) := record.first::record.rest
 
@@ -130,6 +149,7 @@ theorem appendRetainsEveryChannel (record : Record) (next prior : Channel) (bond
  prior ∈ channels (append record next bond support sameIdentity) :=
  SFT.Foundation.Count.TraceDerivation.memAppendLeft _ _ _ held
 
+set_option genInjectivity false in
 structure Sharing (record : Record) where
  parent : Channel
  retained : parent ∈ channels record
@@ -137,6 +157,22 @@ structure Sharing (record : Record) where
  right : SFT.Foundation.ExactPartCarrier.Part
  exactSplit : (left.numerator*right.denominator+right.numerator*left.denominator)*parent.share.denominator =
  parent.share.numerator*(left.denominator*right.denominator)
+
+theorem Sharing.mk.inj {record : Record} {parent : Channel} {retained : parent ∈ channels record} {left right : SFT.Foundation.ExactPartCarrier.Part} {exactSplit : (SFT.Foundation.ExactPartCarrier.Part.numerator left * SFT.Foundation.ExactPartCarrier.Part.denominator right + SFT.Foundation.ExactPartCarrier.Part.numerator right * SFT.Foundation.ExactPartCarrier.Part.denominator left) * SFT.Foundation.ExactPartCarrier.Part.denominator (Channel.share parent) = SFT.Foundation.ExactPartCarrier.Part.numerator (Channel.share parent) * (SFT.Foundation.ExactPartCarrier.Part.denominator left * SFT.Foundation.ExactPartCarrier.Part.denominator right)} {parent_1 : Channel} {retained_1 : parent_1 ∈ channels record} {left_1 right_1 : SFT.Foundation.ExactPartCarrier.Part} {exactSplit_1 : (SFT.Foundation.ExactPartCarrier.Part.numerator left_1 * SFT.Foundation.ExactPartCarrier.Part.denominator right_1 + SFT.Foundation.ExactPartCarrier.Part.numerator right_1 * SFT.Foundation.ExactPartCarrier.Part.denominator left_1) * SFT.Foundation.ExactPartCarrier.Part.denominator (Channel.share parent_1) = SFT.Foundation.ExactPartCarrier.Part.numerator (Channel.share parent_1) * (SFT.Foundation.ExactPartCarrier.Part.denominator left_1 * SFT.Foundation.ExactPartCarrier.Part.denominator right_1)} (h : Sharing.mk parent retained left right exactSplit = Sharing.mk parent_1 retained_1 left_1 right_1 exactSplit_1) :
+    parent = parent_1 ∧ left = left_1 ∧ right = right_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Sharing.mk.inj_iff {record : Record} {parent : Channel} {retained : parent ∈ channels record} {left right : SFT.Foundation.ExactPartCarrier.Part} {exactSplit : (SFT.Foundation.ExactPartCarrier.Part.numerator left * SFT.Foundation.ExactPartCarrier.Part.denominator right + SFT.Foundation.ExactPartCarrier.Part.numerator right * SFT.Foundation.ExactPartCarrier.Part.denominator left) * SFT.Foundation.ExactPartCarrier.Part.denominator (Channel.share parent) = SFT.Foundation.ExactPartCarrier.Part.numerator (Channel.share parent) * (SFT.Foundation.ExactPartCarrier.Part.denominator left * SFT.Foundation.ExactPartCarrier.Part.denominator right)} {parent_1 : Channel} {retained_1 : parent_1 ∈ channels record} {left_1 right_1 : SFT.Foundation.ExactPartCarrier.Part} {exactSplit_1 : (SFT.Foundation.ExactPartCarrier.Part.numerator left_1 * SFT.Foundation.ExactPartCarrier.Part.denominator right_1 + SFT.Foundation.ExactPartCarrier.Part.numerator right_1 * SFT.Foundation.ExactPartCarrier.Part.denominator left_1) * SFT.Foundation.ExactPartCarrier.Part.denominator (Channel.share parent_1) = SFT.Foundation.ExactPartCarrier.Part.numerator (Channel.share parent_1) * (SFT.Foundation.ExactPartCarrier.Part.denominator left_1 * SFT.Foundation.ExactPartCarrier.Part.denominator right_1)} :
+    Sharing.mk parent retained left right exactSplit = Sharing.mk parent_1 retained_1 left_1 right_1 exactSplit_1 ↔ parent = parent_1 ∧ left = left_1 ∧ right = right_1 := by
+  constructor
+  · exact Sharing.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def sharingTrace {record : Record} (sharing : Sharing record) :=
  (record.bond.entity,record.partition,sharing.parent,sharing.left,sharing.right)

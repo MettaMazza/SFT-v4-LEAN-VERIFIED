@@ -210,19 +210,212 @@ theorem candidatesComplete (c : Candidate) : c ∈ candidates := by
     apply CommonRefinement.memFlatMap _ _ provenance _ hprovenance
     exact Count.TraceDerivation.memMap _ extension _ hextension
 
-set_option maxHeartbeats 100000000 in
+section
+set_option maxHeartbeats 100000000
+-- The sixteen fixed prefixes each retain the full 128 remaining cases.
+private theorem sourceDecisionMatchesCriteriaPart0 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .rejected .rejected support terminal transport orientation target provenance extension) = criteriaDecision (Candidate.mk .rejected .rejected .rejected .rejected support terminal transport orientation target provenance extension) := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart1 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .rejected .admitted support terminal transport orientation target provenance extension) = criteriaDecision (Candidate.mk .rejected .rejected .rejected .admitted support terminal transport orientation target provenance extension) := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart2 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .admitted .rejected support terminal transport orientation target provenance extension) = criteriaDecision (Candidate.mk .rejected .rejected .admitted .rejected support terminal transport orientation target provenance extension) := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart3 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .admitted .admitted support terminal transport orientation target provenance extension) = criteriaDecision (Candidate.mk .rejected .rejected .admitted .admitted support terminal transport orientation target provenance extension) := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart4 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .rejected .rejected support terminal transport orientation target provenance extension) = criteriaDecision (Candidate.mk .rejected .admitted .rejected .rejected support terminal transport orientation target provenance extension) := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart5 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .rejected .admitted support terminal transport orientation target provenance extension) = criteriaDecision (Candidate.mk .rejected .admitted .rejected .admitted support terminal transport orientation target provenance extension) := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart6 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .admitted .rejected support terminal transport orientation target provenance extension) = criteriaDecision (Candidate.mk .rejected .admitted .admitted .rejected support terminal transport orientation target provenance extension) := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart7 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .admitted .admitted support terminal transport orientation target provenance extension) = criteriaDecision (Candidate.mk .rejected .admitted .admitted .admitted support terminal transport orientation target provenance extension) := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart8 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .rejected .rejected support terminal transport orientation target provenance extension) = criteriaDecision (Candidate.mk .admitted .rejected .rejected .rejected support terminal transport orientation target provenance extension) := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart9 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .rejected .admitted support terminal transport orientation target provenance extension) = criteriaDecision (Candidate.mk .admitted .rejected .rejected .admitted support terminal transport orientation target provenance extension) := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart10 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .admitted .rejected support terminal transport orientation target provenance extension) = criteriaDecision (Candidate.mk .admitted .rejected .admitted .rejected support terminal transport orientation target provenance extension) := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart11 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .admitted .admitted support terminal transport orientation target provenance extension) = criteriaDecision (Candidate.mk .admitted .rejected .admitted .admitted support terminal transport orientation target provenance extension) := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart12 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .rejected .rejected support terminal transport orientation target provenance extension) = criteriaDecision (Candidate.mk .admitted .admitted .rejected .rejected support terminal transport orientation target provenance extension) := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart13 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .rejected .admitted support terminal transport orientation target provenance extension) = criteriaDecision (Candidate.mk .admitted .admitted .rejected .admitted support terminal transport orientation target provenance extension) := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart14 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .admitted .rejected support terminal transport orientation target provenance extension) = criteriaDecision (Candidate.mk .admitted .admitted .admitted .rejected support terminal transport orientation target provenance extension) := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart15 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .admitted .admitted support terminal transport orientation target provenance extension) = criteriaDecision (Candidate.mk .admitted .admitted .admitted .admitted support terminal transport orientation target provenance extension) := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
 theorem sourceDecisionMatchesCriteria (c : Candidate) : survives c = criteriaDecision c := by
   cases c with
   | mk base depth complement order support terminal transport orientation target provenance extension =>
-    cases base <;> cases depth <;> cases complement <;> cases order <;> cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
-    all_goals rfl
+    cases base <;> cases depth <;> cases complement <;> cases order
+    · exact sourceDecisionMatchesCriteriaPart0 support terminal transport orientation target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart1 support terminal transport orientation target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart2 support terminal transport orientation target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart3 support terminal transport orientation target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart4 support terminal transport orientation target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart5 support terminal transport orientation target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart6 support terminal transport orientation target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart7 support terminal transport orientation target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart8 support terminal transport orientation target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart9 support terminal transport orientation target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart10 support terminal transport orientation target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart11 support terminal transport orientation target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart12 support terminal transport orientation target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart13 support terminal transport orientation target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart14 support terminal transport orientation target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart15 support terminal transport orientation target provenance extension
 
-set_option maxHeartbeats 100000000 in
+private theorem uniqueCriteriaSurvivorPart0 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .rejected .rejected support terminal transport orientation target provenance extension) = true ↔ (Candidate.mk .rejected .rejected .rejected .rejected support terminal transport orientation target provenance extension) = survivor := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart1 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .rejected .admitted support terminal transport orientation target provenance extension) = true ↔ (Candidate.mk .rejected .rejected .rejected .admitted support terminal transport orientation target provenance extension) = survivor := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart2 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .admitted .rejected support terminal transport orientation target provenance extension) = true ↔ (Candidate.mk .rejected .rejected .admitted .rejected support terminal transport orientation target provenance extension) = survivor := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart3 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .admitted .admitted support terminal transport orientation target provenance extension) = true ↔ (Candidate.mk .rejected .rejected .admitted .admitted support terminal transport orientation target provenance extension) = survivor := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart4 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .rejected .rejected support terminal transport orientation target provenance extension) = true ↔ (Candidate.mk .rejected .admitted .rejected .rejected support terminal transport orientation target provenance extension) = survivor := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart5 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .rejected .admitted support terminal transport orientation target provenance extension) = true ↔ (Candidate.mk .rejected .admitted .rejected .admitted support terminal transport orientation target provenance extension) = survivor := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart6 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .admitted .rejected support terminal transport orientation target provenance extension) = true ↔ (Candidate.mk .rejected .admitted .admitted .rejected support terminal transport orientation target provenance extension) = survivor := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart7 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .admitted .admitted support terminal transport orientation target provenance extension) = true ↔ (Candidate.mk .rejected .admitted .admitted .admitted support terminal transport orientation target provenance extension) = survivor := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart8 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .rejected .rejected support terminal transport orientation target provenance extension) = true ↔ (Candidate.mk .admitted .rejected .rejected .rejected support terminal transport orientation target provenance extension) = survivor := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart9 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .rejected .admitted support terminal transport orientation target provenance extension) = true ↔ (Candidate.mk .admitted .rejected .rejected .admitted support terminal transport orientation target provenance extension) = survivor := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart10 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .admitted .rejected support terminal transport orientation target provenance extension) = true ↔ (Candidate.mk .admitted .rejected .admitted .rejected support terminal transport orientation target provenance extension) = survivor := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart11 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .admitted .admitted support terminal transport orientation target provenance extension) = true ↔ (Candidate.mk .admitted .rejected .admitted .admitted support terminal transport orientation target provenance extension) = survivor := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart12 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .rejected .rejected support terminal transport orientation target provenance extension) = true ↔ (Candidate.mk .admitted .admitted .rejected .rejected support terminal transport orientation target provenance extension) = survivor := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart13 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .rejected .admitted support terminal transport orientation target provenance extension) = true ↔ (Candidate.mk .admitted .admitted .rejected .admitted support terminal transport orientation target provenance extension) = survivor := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart14 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .admitted .rejected support terminal transport orientation target provenance extension) = true ↔ (Candidate.mk .admitted .admitted .admitted .rejected support terminal transport orientation target provenance extension) = survivor := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart15 (support : Support) (terminal : Terminal) (transport : Transport) (orientation : Orientation) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .admitted .admitted support terminal transport orientation target provenance extension) = true ↔ (Candidate.mk .admitted .admitted .admitted .admitted support terminal transport orientation target provenance extension) = survivor := by
+  cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
 theorem uniqueCriteriaSurvivor (c : Candidate) : criteriaDecision c = true ↔ c = survivor := by
   cases c with
   | mk base depth complement order support terminal transport orientation target provenance extension =>
-    cases base <;> cases depth <;> cases complement <;> cases order <;> cases support <;> cases terminal <;> cases transport <;> cases orientation <;> cases target <;> cases provenance <;> cases extension
-    all_goals constructor <;> intro h <;> first | rfl | cases h
+    cases base <;> cases depth <;> cases complement <;> cases order
+    · exact uniqueCriteriaSurvivorPart0 support terminal transport orientation target provenance extension
+    · exact uniqueCriteriaSurvivorPart1 support terminal transport orientation target provenance extension
+    · exact uniqueCriteriaSurvivorPart2 support terminal transport orientation target provenance extension
+    · exact uniqueCriteriaSurvivorPart3 support terminal transport orientation target provenance extension
+    · exact uniqueCriteriaSurvivorPart4 support terminal transport orientation target provenance extension
+    · exact uniqueCriteriaSurvivorPart5 support terminal transport orientation target provenance extension
+    · exact uniqueCriteriaSurvivorPart6 support terminal transport orientation target provenance extension
+    · exact uniqueCriteriaSurvivorPart7 support terminal transport orientation target provenance extension
+    · exact uniqueCriteriaSurvivorPart8 support terminal transport orientation target provenance extension
+    · exact uniqueCriteriaSurvivorPart9 support terminal transport orientation target provenance extension
+    · exact uniqueCriteriaSurvivorPart10 support terminal transport orientation target provenance extension
+    · exact uniqueCriteriaSurvivorPart11 support terminal transport orientation target provenance extension
+    · exact uniqueCriteriaSurvivorPart12 support terminal transport orientation target provenance extension
+    · exact uniqueCriteriaSurvivorPart13 support terminal transport orientation target provenance extension
+    · exact uniqueCriteriaSurvivorPart14 support terminal transport orientation target provenance extension
+    · exact uniqueCriteriaSurvivorPart15 support terminal transport orientation target provenance extension
+
+end
 
 theorem uniqueSurvivor (c : Candidate) : survives c = true ↔ c = survivor := by
   rw [sourceDecisionMatchesCriteria]

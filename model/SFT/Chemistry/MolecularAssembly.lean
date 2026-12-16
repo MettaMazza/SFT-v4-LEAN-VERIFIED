@@ -62,9 +62,24 @@ def admit (raw : Raw) : Except String Raw :=
    .error "an assembly must be connected at its declared boundary"
   else .ok raw
 
+set_option genInjectivity false in
 structure Assembly where
  raw : Raw
  accepted : admit raw=.ok raw
+
+theorem Assembly.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} (h : Assembly.mk raw accepted = Assembly.mk raw_1 accepted_1) :
+    raw = raw_1 := by
+  cases h
+  exact rfl
+
+theorem Assembly.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} :
+    Assembly.mk raw accepted = Assembly.mk raw_1 accepted_1 ↔ raw = raw_1 := by
+  constructor
+  · exact Assembly.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def interactionCount (raw : Raw) := raw.interactions.length
 
@@ -101,9 +116,10 @@ theorem acceptedConditions (raw output : Raw) (success : admit raw=.ok output) :
  checkInteractions raw.carriers raw.interactions=.ok () ∧
  (edges raw).isEmpty=false ∧ MolecularCarrier.connected raw.carriers (edges raw)=true ∧ output=raw := by
  unfold admit at success
- split at success
- · cases success
- · cases checks : checkInteractions raw.carriers raw.interactions with
+ by_cases bad : (decide (raw.carriers.length < 2) || !distinct raw.carriers) = true
+ · rw [ite_eq_left bad] at success; cases success
+ · rw [ite_eq_right bad] at success
+   cases checks : checkInteractions raw.carriers raw.interactions with
    | error message => rw [checks] at success; cases success
    | ok result =>
      cases result
@@ -126,6 +142,7 @@ theorem interactionCountPositive (assembly : Assembly) : 0<interactionCount asse
  | nil => change (assembly.raw.interactions.map edge).isEmpty=false at nonempty; rw [rows] at nonempty; cases nonempty
  | cons first rest => change 0<assembly.raw.interactions.length; rw [rows]; exact Nat.zero_lt_succ _
 
+set_option genInjectivity false in
 structure Collective where
  assembly : Assembly
  constituents : List EntityIdentity.Entity
@@ -135,6 +152,24 @@ structure Collective where
  recurrence : BondClosure.Recurrence
  completeActions : actions.flatMap Prod.snd=recurrence.steps
  observationBoundary : SFT.Host.Canonical.Value
+
+theorem Collective.mk.inj {assembly : Assembly} {constituents : List SFT.Chemistry.EntityIdentity.Entity} {completeIdentities : List.map SFT.Chemistry.EntityIdentity.Entity.carrier constituents = Raw.carriers (Assembly.raw assembly)} {actions : List (Interaction × List String)} {completeChannels : List.map Prod.fst actions = Raw.interactions (Assembly.raw assembly)} {recurrence : SFT.Chemistry.BondClosure.Recurrence} {completeActions : List.flatMap Prod.snd actions = SFT.Chemistry.BondClosure.Recurrence.steps recurrence} {observationBoundary : SFT.Host.Canonical.Value} {assembly_1 : Assembly} {constituents_1 : List SFT.Chemistry.EntityIdentity.Entity} {completeIdentities_1 : List.map SFT.Chemistry.EntityIdentity.Entity.carrier constituents_1 = Raw.carriers (Assembly.raw assembly_1)} {actions_1 : List (Interaction × List String)} {completeChannels_1 : List.map Prod.fst actions_1 = Raw.interactions (Assembly.raw assembly_1)} {recurrence_1 : SFT.Chemistry.BondClosure.Recurrence} {completeActions_1 : List.flatMap Prod.snd actions_1 = SFT.Chemistry.BondClosure.Recurrence.steps recurrence_1} {observationBoundary_1 : SFT.Host.Canonical.Value} (h : Collective.mk assembly constituents completeIdentities actions completeChannels recurrence completeActions observationBoundary = Collective.mk assembly_1 constituents_1 completeIdentities_1 actions_1 completeChannels_1 recurrence_1 completeActions_1 observationBoundary_1) :
+    assembly = assembly_1 ∧ constituents = constituents_1 ∧ actions = actions_1 ∧ recurrence = recurrence_1 ∧ observationBoundary = observationBoundary_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Collective.mk.inj_iff {assembly : Assembly} {constituents : List SFT.Chemistry.EntityIdentity.Entity} {completeIdentities : List.map SFT.Chemistry.EntityIdentity.Entity.carrier constituents = Raw.carriers (Assembly.raw assembly)} {actions : List (Interaction × List String)} {completeChannels : List.map Prod.fst actions = Raw.interactions (Assembly.raw assembly)} {recurrence : SFT.Chemistry.BondClosure.Recurrence} {completeActions : List.flatMap Prod.snd actions = SFT.Chemistry.BondClosure.Recurrence.steps recurrence} {observationBoundary : SFT.Host.Canonical.Value} {assembly_1 : Assembly} {constituents_1 : List SFT.Chemistry.EntityIdentity.Entity} {completeIdentities_1 : List.map SFT.Chemistry.EntityIdentity.Entity.carrier constituents_1 = Raw.carriers (Assembly.raw assembly_1)} {actions_1 : List (Interaction × List String)} {completeChannels_1 : List.map Prod.fst actions_1 = Raw.interactions (Assembly.raw assembly_1)} {recurrence_1 : SFT.Chemistry.BondClosure.Recurrence} {completeActions_1 : List.flatMap Prod.snd actions_1 = SFT.Chemistry.BondClosure.Recurrence.steps recurrence_1} {observationBoundary_1 : SFT.Host.Canonical.Value} :
+    Collective.mk assembly constituents completeIdentities actions completeChannels recurrence completeActions observationBoundary = Collective.mk assembly_1 constituents_1 completeIdentities_1 actions_1 completeChannels_1 recurrence_1 completeActions_1 observationBoundary_1 ↔ assembly = assembly_1 ∧ constituents = constituents_1 ∧ actions = actions_1 ∧ recurrence = recurrence_1 ∧ observationBoundary = observationBoundary_1 := by
+  constructor
+  · exact Collective.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 theorem collectiveRecurrence (record : Collective) :
  SFT.QuantumComputation.ReversibleModel.phaseAction record.recurrence.prepared.state

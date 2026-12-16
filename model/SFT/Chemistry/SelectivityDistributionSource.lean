@@ -52,7 +52,7 @@ structure TargetReference where
  description : String
  path : String
  hash : String
- deriving Repr
+
 
 theorem TargetReference.mk.inj {x0 x1 x2 x3 x4 y0 y1 y2 y3 y4} (h : TargetReference.mk x0 x1 x2 x3 x4 = TargetReference.mk y0 y1 y2 y3 y4) : x0 = y0 ∧ x1 = y1 ∧ x2 = y2 ∧ x3 = y3 ∧ x4 = y4 := by
   cases h

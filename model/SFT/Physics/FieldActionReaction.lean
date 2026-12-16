@@ -2,12 +2,31 @@ import SFT.Physics.FieldSourceContinuity
 namespace SFT.Physics.FieldActionReaction
 open MechanicalConservation
 
+set_option genInjectivity false in
 structure HeldTransfer (Node Carrier : Type) where
   location : Node
   carrier : Carrier
   held : MechanicalLocation.Held
   sourceIdentity : String
   actionRecord : SFT.Host.Canonical.Value
+
+theorem HeldTransfer.mk.inj {Node Carrier : Type} {location : Node} {carrier : Carrier} {held : SFT.Physics.MechanicalLocation.Held} {sourceIdentity : String} {actionRecord : SFT.Host.Canonical.Value} {location_1 : Node} {carrier_1 : Carrier} {held_1 : SFT.Physics.MechanicalLocation.Held} {sourceIdentity_1 : String} {actionRecord_1 : SFT.Host.Canonical.Value} (h : HeldTransfer.mk location carrier held sourceIdentity actionRecord = HeldTransfer.mk location_1 carrier_1 held_1 sourceIdentity_1 actionRecord_1) :
+    location = location_1 ∧ carrier = carrier_1 ∧ held = held_1 ∧ sourceIdentity = sourceIdentity_1 ∧ actionRecord = actionRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem HeldTransfer.mk.inj_iff {Node Carrier : Type} {location : Node} {carrier : Carrier} {held : SFT.Physics.MechanicalLocation.Held} {sourceIdentity : String} {actionRecord : SFT.Host.Canonical.Value} {location_1 : Node} {carrier_1 : Carrier} {held_1 : SFT.Physics.MechanicalLocation.Held} {sourceIdentity_1 : String} {actionRecord_1 : SFT.Host.Canonical.Value} :
+    HeldTransfer.mk location carrier held sourceIdentity actionRecord = HeldTransfer.mk location_1 carrier_1 held_1 sourceIdentity_1 actionRecord_1 ↔ location = location_1 ∧ carrier = carrier_1 ∧ held = held_1 ∧ sourceIdentity = sourceIdentity_1 ∧ actionRecord = actionRecord_1 := by
+  constructor
+  · exact HeldTransfer.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 variable {Node Carrier : Type}
 

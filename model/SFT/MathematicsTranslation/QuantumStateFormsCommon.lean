@@ -1,6 +1,11 @@
 import SFT.MathematicsTranslation.ReversibleKernel
 import SFT.MathematicsTranslation.QuantumStateOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.QuantumStateForms
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 def dimensions (relation : String) : List Dimension := [
   binaryDimension "support" "Which support coordinate preserves the quantum obligation?" "sampled-or-aliased-support" "sampled-or-aliased-support removes the required exact support structure." "complete-canonical-word-support" "complete-canonical-word-support retains the required exact support structure.",
   binaryDimension "composition" "Which composition coordinate preserves the quantum obligation?" "imported-vector-composition" "imported-vector-composition removes the required exact composition structure." relation (relation ++ " retains the required exact composition structure."),

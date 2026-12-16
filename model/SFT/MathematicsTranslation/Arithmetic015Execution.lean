@@ -1,8 +1,10 @@
+import SFT.Foundation.FractionReduction
 import SFT.MathematicsTranslation.Arithmetic015
 import SFT.MathematicsTranslation.Binding1705
 import SFT.MathematicsTranslation.ArithmeticExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Arithmetic015Execution
 open Arithmetic.Entry015
 
@@ -50,43 +52,106 @@ theorem oneAdmitted : ∃ cs, Admitted spec.dimensions cs ∧ ∀ ys, Admitted s
 end SFT.MathematicsTranslation.Arithmetic015Execution
 
 namespace SFT.MathematicsTranslation.Arithmetic
+private theorem rangeMembers (n x : Nat) (tail : List Nat) :
+    x ∈ List.range.loop n tail ↔ x < n ∨ x ∈ tail := by
+  induction n generalizing tail with
+  | zero =>
+    exact ⟨Or.inr, fun h => h.elim (fun hn => (Nat.not_lt_zero _ hn).elim) id⟩
+  | succ n ih =>
+    constructor
+    · intro h
+      cases (ih (n :: tail)).mp h with
+      | inl k => exact .inl (Nat.lt_succ_of_lt k)
+      | inr k =>
+        cases k with
+        | head => exact .inl (Nat.lt_succ_self _)
+        | tail _ hm => exact .inr hm
+    · intro h
+      apply (ih (n :: tail)).mpr
+      cases h with
+      | inr k => exact .inr (.tail _ k)
+      | inl k =>
+        cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ k) with
+        | inl lt => exact .inl lt
+        | inr eq => cases eq; exact .inr (.head _)
+
+private theorem filterAppend {α : Type} (p : α → Bool) (xs ys : List α) :
+    (xs ++ ys).filter p = xs.filter p ++ ys.filter p := by
+  induction xs with
+  | nil => rfl
+  | cons a as ih =>
+    rw [List.cons_append,List.filter.eq_2,List.filter.eq_2,ih]
+    cases p a <;> rfl
+private theorem filterPairs (a n : Nat) (xs : List Nat) :
+    (xs.map (fun b => (a,b))).filter (fun p => p.1+p.2 == n) =
+    (xs.filter (fun b => a+b == n)).map (fun b => (a,b)) := by
+  induction xs with
+  | nil => rfl
+  | cons b bs ih =>
+    rw [List.map_cons,List.filter.eq_2,List.filter.eq_2,ih]
+    cases (a+b == n) <;> rfl
+
+private theorem rangeStep (m : Nat) : List.range (m+1) = List.range m ++ [m] := by
+  have aux (k : Nat) (acc : List Nat) :
+      List.range.loop k (acc ++ [m]) = List.range.loop k acc ++ [m] := by
+    induction k generalizing acc with
+    | zero => rfl
+    | succ k ih => exact ih (k::acc)
+  exact aux m []
 
 theorem uniqueComplement (a n m : Nat) (ha : a ≤ n) (hm : n-a < m) :
     (List.range m).filter (fun b => a+b == n) = [n-a] := by
+  have sum : a+(n-a) = n := (Nat.add_comm _ _).trans (SFT.Foundation.FractionReduction.subtractAdd n a ha)
+  let f := fun b => a+b == n
+  have no (i : Nat) (ne : a+i ≠ n) : f i ≠ true := fun h => ne (Nat.eq_of_beq_eq_true h)
   induction m with
-  | zero => omega
+  | zero => exact False.elim (Nat.not_lt_zero _ hm)
   | succ m ih =>
-    rw [List.range_succ, List.filter_append]
-    by_cases h : a+m = n
-    · have empty : (List.range m).filter (fun b => a+b == n) = [] := by
-        apply List.filter_eq_nil_iff.mpr
-        intro b hb
-        have lt := List.mem_range.mp hb
-        simp only [beq_iff_eq]
-        omega
-      rw [empty, show n-a = m by omega]
-      simp [h]
-    · have miss : (a+m == n) = false := by simp [h]
-      rw [ih (by omega)]
-      simp [miss]
-
+    rw [rangeStep,filterAppend]
+    cases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hm) with
+    | inl lt =>
+      have ne : a+m ≠ n := Nat.ne_of_gt (sum ▸ Nat.add_lt_add_left lt a)
+      rw [ih lt,List.filter_cons_of_neg (no m ne)]; rfl
+    | inr e =>
+      have empty (xs : List Nat) (bound : ∀ i ∈ xs, i < m) : xs.filter f = [] := by
+        induction xs with
+        | nil => rfl
+        | cons x xs recStep =>
+          have lt := Nat.add_lt_add_left (bound x (.head _)) a
+          rw [← e,sum] at lt
+          rw [List.filter_cons_of_neg (no x (Nat.ne_of_lt lt))]
+          exact recStep (fun i h => bound i (.tail _ h))
+      have r (k : Nat) : (k == k) = true := by induction k with | zero => rfl | succ _ ih => exact ih
+      have h : f m = true := by unfold f; rw [← e,sum]; exact r n
+      rw [empty (List.range m) (fun i hi => ((rangeMembers m i []).mp hi).elim id (fun e => nomatch e)),
+          List.filter_cons_of_pos h,e]
+      rfl
 theorem diagonalRows (n : Nat) (xs : List Nat) (bound : ∀ a ∈ xs, a ≤ n) :
     (xs.flatMap (fun a => (List.range (n+1)).map (fun b => (a,b)))).filter
       (fun p => p.1+p.2 == n) = xs.map (fun a => (a,n-a)) := by
   induction xs with
   | nil => rfl
   | cons a xs ih =>
-    have ha := bound a (by simp)
-    have rest := ih (fun b hb => bound b (by simp [hb]))
-    rw [List.flatMap_cons, List.filter_append, rest, List.filter_map]
-    change (((List.range (n+1)).filter (fun b => a+b == n)).map (fun b => (a,b))) ++
-      xs.map (fun b => (b,n-b)) = (a :: xs).map (fun b => (b,n-b))
-    rw [uniqueComplement a n (n+1) ha (by omega)]
+    have ha := bound a (.head _)
+    have rest := ih (fun b hb => bound b (.tail _ hb))
+    unfold List.flatMap at rest
+    rw [List.flatMap,List.map_cons,List.flatten_cons,filterAppend,rest,filterPairs,
+        uniqueComplement a n (n+1) ha (Nat.lt_succ_of_le (Nat.sub_le n a))]
     rfl
 
 theorem diagonalCount (n : Nat) :
     ((pairs (n+1) (n+1)).filter (fun p => p.1+p.2 == n)).length = n+1 := by
   unfold pairs
-  rw [diagonalRows n _ (by intro a ha; have := List.mem_range.mp ha; omega)]
-  simp
+  rw [diagonalRows n (List.range (n+1)) (fun i h => Nat.le_of_lt_succ (((rangeMembers (n+1) i []).mp h).elim id (fun e => nomatch e)))]
+  have len (xs : List Nat) : (xs.map (fun a => (a,n-a))).length = xs.length := by
+    induction xs with
+    | nil => rfl
+    | cons _ _ ih => exact congrArg Nat.succ ih
+  have size (k : Nat) : (List.range k).length = k := by
+    have aux (m : Nat) (acc : List Nat) : (List.range.loop m acc).length = acc.length + m := by
+      induction m generalizing acc with
+      | zero => rfl
+      | succ m ih => exact (ih (m::acc)).trans (Nat.succ_add _ _)
+    exact (aux _ []).trans (Nat.zero_add _)
+  rw [len,size]
 end SFT.MathematicsTranslation.Arithmetic

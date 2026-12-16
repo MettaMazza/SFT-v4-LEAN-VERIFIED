@@ -3,10 +3,26 @@ import SFT.Chemistry.SourceText
 import SFT.Physics.CosmoSpatialFlatnessProofs
 namespace SFT.Chemistry.ExactComposition
 open SFT.Foundation SFT.Physics.CosmoSpatialFlatness
+set_option genInjectivity false in
 structure Component where
  identity : String
  part : ExactPartCarrier.Part
  nonblank : SourceText.nonblank identity = true
+
+theorem Component.mk.inj {identity : String} {part : SFT.Foundation.ExactPartCarrier.Part} {nonblank : SFT.Chemistry.SourceText.nonblank identity = Bool.true} {identity_1 : String} {part_1 : SFT.Foundation.ExactPartCarrier.Part} {nonblank_1 : SFT.Chemistry.SourceText.nonblank identity_1 = Bool.true} (h : Component.mk identity part nonblank = Component.mk identity_1 part_1 nonblank_1) :
+    identity = identity_1 ∧ part = part_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Component.mk.inj_iff {identity : String} {part : SFT.Foundation.ExactPartCarrier.Part} {nonblank : SFT.Chemistry.SourceText.nonblank identity = Bool.true} {identity_1 : String} {part_1 : SFT.Foundation.ExactPartCarrier.Part} {nonblank_1 : SFT.Chemistry.SourceText.nonblank identity_1 = Bool.true} :
+    Component.mk identity part nonblank = Component.mk identity_1 part_1 nonblank_1 ↔ identity = identity_1 ∧ part = part_1 := by
+  constructor
+  · exact Component.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 def makeComponent (identity : String) (part : ExactPartCarrier.Part) : Except String Component :=
  if h : SourceText.nonblank identity = true then .ok ⟨identity,part,h⟩

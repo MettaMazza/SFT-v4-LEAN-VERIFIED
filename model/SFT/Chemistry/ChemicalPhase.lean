@@ -125,6 +125,7 @@ theorem differentTraceExcluded (b : Boundary) (root cell : String)
  (different : b.trace cell≠b.trace root) : ¬ InPhase b root cell :=
  fun h => different (homogeneousMember b root cell h).2
 
+set_option genInjectivity false in
 structure Interface (b : Boundary) (root : String) where
  inside : String
  outside : String
@@ -132,6 +133,21 @@ structure Interface (b : Boundary) (root : String) where
  heldOutside : outside∈b.graph.nodes
  adjacent : (inside,outside)∈b.graph.edges
  different : b.trace outside≠b.trace root
+
+theorem Interface.mk.inj {b : Boundary} {root inside outside : String} {heldInside : InPhase b root inside} {heldOutside : outside ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Boundary.graph b)} {adjacent : (inside, outside) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (Boundary.graph b)} {different : Boundary.trace b outside ≠ Boundary.trace b root} {inside_1 outside_1 : String} {heldInside_1 : InPhase b root inside_1} {heldOutside_1 : outside_1 ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Boundary.graph b)} {adjacent_1 : (inside_1, outside_1) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (Boundary.graph b)} {different_1 : Boundary.trace b outside_1 ≠ Boundary.trace b root} (h : Interface.mk inside outside heldInside heldOutside adjacent different = Interface.mk inside_1 outside_1 heldInside_1 heldOutside_1 adjacent_1 different_1) :
+    inside = inside_1 ∧ outside = outside_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Interface.mk.inj_iff {b : Boundary} {root inside outside : String} {heldInside : InPhase b root inside} {heldOutside : outside ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Boundary.graph b)} {adjacent : (inside, outside) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (Boundary.graph b)} {different : Boundary.trace b outside ≠ Boundary.trace b root} {inside_1 outside_1 : String} {heldInside_1 : InPhase b root inside_1} {heldOutside_1 : outside_1 ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Boundary.graph b)} {adjacent_1 : (inside_1, outside_1) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (Boundary.graph b)} {different_1 : Boundary.trace b outside_1 ≠ Boundary.trace b root} :
+    Interface.mk inside outside heldInside heldOutside adjacent different = Interface.mk inside_1 outside_1 heldInside_1 heldOutside_1 adjacent_1 different_1 ↔ inside = inside_1 ∧ outside = outside_1 := by
+  constructor
+  · exact Interface.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 theorem interfaceSeparates (b : Boundary) (root : String) (i : Interface b root) :
  InPhase b root i.inside ∧ ¬InPhase b root i.outside :=
@@ -184,6 +200,7 @@ theorem distinctSuccessor (b : Boundary) (root fresh anchor : String) (value : L
  rw [ite_eq_left rfl,oldTraceRetained _ _ _ _ _ new rootHeld]
  exact different
 
+set_option genInjectivity false in
 structure Record where
  raw : Raw
  accepted : admit raw=.ok raw
@@ -194,6 +211,24 @@ structure Record where
  complete : ∀ cell, cell∈members ↔ InPhase boundary root cell
  labels : String → HeldLabel
  completeTrace : members.map labels=raw.homogeneousTrace
+
+theorem Record.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {boundary : Boundary} {root : String} {rootHeld : root ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Boundary.graph boundary)} {members : List String} {complete : ∀ (cell : String), cell ∈ members ↔ InPhase boundary root cell} {labels : String → HeldLabel} {completeTrace : List.map labels members = Raw.homogeneousTrace raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} {boundary_1 : Boundary} {root_1 : String} {rootHeld_1 : root_1 ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Boundary.graph boundary_1)} {members_1 : List String} {complete_1 : ∀ (cell : String), cell ∈ members_1 ↔ InPhase boundary_1 root_1 cell} {labels_1 : String → HeldLabel} {completeTrace_1 : List.map labels_1 members_1 = Raw.homogeneousTrace raw_1} (h : Record.mk raw accepted boundary root rootHeld members complete labels completeTrace = Record.mk raw_1 accepted_1 boundary_1 root_1 rootHeld_1 members_1 complete_1 labels_1 completeTrace_1) :
+    raw = raw_1 ∧ boundary = boundary_1 ∧ root = root_1 ∧ members = members_1 ∧ labels = labels_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {boundary : Boundary} {root : String} {rootHeld : root ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Boundary.graph boundary)} {members : List String} {complete : ∀ (cell : String), cell ∈ members ↔ InPhase boundary root cell} {labels : String → HeldLabel} {completeTrace : List.map labels members = Raw.homogeneousTrace raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} {boundary_1 : Boundary} {root_1 : String} {rootHeld_1 : root_1 ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (Boundary.graph boundary_1)} {members_1 : List String} {complete_1 : ∀ (cell : String), cell ∈ members_1 ↔ InPhase boundary_1 root_1 cell} {labels_1 : String → HeldLabel} {completeTrace_1 : List.map labels_1 members_1 = Raw.homogeneousTrace raw_1} :
+    Record.mk raw accepted boundary root rootHeld members complete labels completeTrace = Record.mk raw_1 accepted_1 boundary_1 root_1 rootHeld_1 members_1 complete_1 labels_1 completeTrace_1 ↔ raw = raw_1 ∧ boundary = boundary_1 ∧ root = root_1 ∧ members = members_1 ∧ labels = labels_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 def intensiveIdentity (r : Record) := r.boundary.trace r.root
 
@@ -211,6 +246,7 @@ theorem extentIndependent (r : Record) (copies : List String)
 def phaseView (r : Record) := (r.raw.identity,r.members)
 def conditions (r : Record) := (r.boundary.resolution,r.boundary.temperature,r.boundary.pressure,r.boundary.composition)
 
+set_option genInjectivity false in
 structure Coexistence {Part Support State ClockState Clock : Type}
  (reference : SFT.Physics.ThermoTemperature.Transition Part Support State ClockState Clock) where
  leftBefore : Record
@@ -231,6 +267,25 @@ structure Coexistence {Part Support State ClockState Clock : Type}
  fixedLeft : conditions leftBefore=conditions leftAfter
  fixedRight : conditions rightBefore=conditions rightAfter
  commonConditions : conditions leftBefore=conditions rightBefore
+
+theorem Coexistence.mk.inj {Part Support State ClockState Clock : Type} {reference : SFT.Physics.ThermoTemperature.Transition Part Support State ClockState Clock} {leftBefore rightBefore leftAfter rightAfter : Record} {exchange : SFT.Physics.ThermoEquilibriumExchange.Exchange reference String HeldLabel} {recurring : SFT.Physics.ThermoPhaseEquilibrium.coexists exchange} {leftSource : phaseView leftBefore = SFT.Physics.ThermoEquilibrium.classView (SFT.Physics.ThermoTemperature.Transition.after (SFT.Physics.ThermoEquilibrium.CoupledState.left (SFT.Physics.ThermoEquilibriumExchange.Exchange.before exchange)))} {rightSource : phaseView rightBefore = SFT.Physics.ThermoEquilibrium.classView (SFT.Physics.ThermoTemperature.Transition.after (SFT.Physics.ThermoEquilibrium.CoupledState.right (SFT.Physics.ThermoEquilibriumExchange.Exchange.before exchange)))} {leftResult : phaseView leftAfter = SFT.Physics.ThermoEquilibrium.classView (SFT.Physics.ThermoTemperature.Transition.after (SFT.Physics.ThermoEquilibrium.CoupledState.left (SFT.Physics.ThermoEquilibriumExchange.Exchange.after exchange)))} {rightResult : phaseView rightAfter = SFT.Physics.ThermoEquilibrium.classView (SFT.Physics.ThermoTemperature.Transition.after (SFT.Physics.ThermoEquilibrium.CoupledState.right (SFT.Physics.ThermoEquilibriumExchange.Exchange.after exchange)))} {interface : Interface (Record.boundary leftBefore) (Record.root leftBefore)} {rightAtInterface : Interface.outside interface = Record.root rightBefore} {sameBoundary : Record.boundary rightBefore = Record.boundary leftBefore} {transferSource : SFT.Physics.MechanicalConservation.Transfer.source (SFT.Physics.ThermoEquilibriumExchange.Exchange.transfer exchange) = Raw.identity (Record.raw leftBefore)} {transferDestination : SFT.Physics.MechanicalConservation.Transfer.destination (SFT.Physics.ThermoEquilibriumExchange.Exchange.transfer exchange) = Raw.identity (Record.raw rightBefore)} {fixedLeft : conditions leftBefore = conditions leftAfter} {fixedRight : conditions rightBefore = conditions rightAfter} {commonConditions : conditions leftBefore = conditions rightBefore} {leftBefore_1 rightBefore_1 leftAfter_1 rightAfter_1 : Record} {exchange_1 : SFT.Physics.ThermoEquilibriumExchange.Exchange reference String HeldLabel} {recurring_1 : SFT.Physics.ThermoPhaseEquilibrium.coexists exchange_1} {leftSource_1 : phaseView leftBefore_1 = SFT.Physics.ThermoEquilibrium.classView (SFT.Physics.ThermoTemperature.Transition.after (SFT.Physics.ThermoEquilibrium.CoupledState.left (SFT.Physics.ThermoEquilibriumExchange.Exchange.before exchange_1)))} {rightSource_1 : phaseView rightBefore_1 = SFT.Physics.ThermoEquilibrium.classView (SFT.Physics.ThermoTemperature.Transition.after (SFT.Physics.ThermoEquilibrium.CoupledState.right (SFT.Physics.ThermoEquilibriumExchange.Exchange.before exchange_1)))} {leftResult_1 : phaseView leftAfter_1 = SFT.Physics.ThermoEquilibrium.classView (SFT.Physics.ThermoTemperature.Transition.after (SFT.Physics.ThermoEquilibrium.CoupledState.left (SFT.Physics.ThermoEquilibriumExchange.Exchange.after exchange_1)))} {rightResult_1 : phaseView rightAfter_1 = SFT.Physics.ThermoEquilibrium.classView (SFT.Physics.ThermoTemperature.Transition.after (SFT.Physics.ThermoEquilibrium.CoupledState.right (SFT.Physics.ThermoEquilibriumExchange.Exchange.after exchange_1)))} {interface_1 : Interface (Record.boundary leftBefore_1) (Record.root leftBefore_1)} {rightAtInterface_1 : Interface.outside interface_1 = Record.root rightBefore_1} {sameBoundary_1 : Record.boundary rightBefore_1 = Record.boundary leftBefore_1} {transferSource_1 : SFT.Physics.MechanicalConservation.Transfer.source (SFT.Physics.ThermoEquilibriumExchange.Exchange.transfer exchange_1) = Raw.identity (Record.raw leftBefore_1)} {transferDestination_1 : SFT.Physics.MechanicalConservation.Transfer.destination (SFT.Physics.ThermoEquilibriumExchange.Exchange.transfer exchange_1) = Raw.identity (Record.raw rightBefore_1)} {fixedLeft_1 : conditions leftBefore_1 = conditions leftAfter_1} {fixedRight_1 : conditions rightBefore_1 = conditions rightAfter_1} {commonConditions_1 : conditions leftBefore_1 = conditions rightBefore_1} (h : Coexistence.mk leftBefore rightBefore leftAfter rightAfter exchange recurring leftSource rightSource leftResult rightResult interface rightAtInterface sameBoundary transferSource transferDestination fixedLeft fixedRight commonConditions = Coexistence.mk leftBefore_1 rightBefore_1 leftAfter_1 rightAfter_1 exchange_1 recurring_1 leftSource_1 rightSource_1 leftResult_1 rightResult_1 interface_1 rightAtInterface_1 sameBoundary_1 transferSource_1 transferDestination_1 fixedLeft_1 fixedRight_1 commonConditions_1) :
+    leftBefore = leftBefore_1 ∧ rightBefore = rightBefore_1 ∧ leftAfter = leftAfter_1 ∧ rightAfter = rightAfter_1 ∧ exchange = exchange_1 ∧ interface ≍ interface_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, HEq.rfl⟩
+
+theorem Coexistence.mk.inj_iff {Part Support State ClockState Clock : Type} {reference : SFT.Physics.ThermoTemperature.Transition Part Support State ClockState Clock} {leftBefore rightBefore leftAfter rightAfter : Record} {exchange : SFT.Physics.ThermoEquilibriumExchange.Exchange reference String HeldLabel} {recurring : SFT.Physics.ThermoPhaseEquilibrium.coexists exchange} {leftSource : phaseView leftBefore = SFT.Physics.ThermoEquilibrium.classView (SFT.Physics.ThermoTemperature.Transition.after (SFT.Physics.ThermoEquilibrium.CoupledState.left (SFT.Physics.ThermoEquilibriumExchange.Exchange.before exchange)))} {rightSource : phaseView rightBefore = SFT.Physics.ThermoEquilibrium.classView (SFT.Physics.ThermoTemperature.Transition.after (SFT.Physics.ThermoEquilibrium.CoupledState.right (SFT.Physics.ThermoEquilibriumExchange.Exchange.before exchange)))} {leftResult : phaseView leftAfter = SFT.Physics.ThermoEquilibrium.classView (SFT.Physics.ThermoTemperature.Transition.after (SFT.Physics.ThermoEquilibrium.CoupledState.left (SFT.Physics.ThermoEquilibriumExchange.Exchange.after exchange)))} {rightResult : phaseView rightAfter = SFT.Physics.ThermoEquilibrium.classView (SFT.Physics.ThermoTemperature.Transition.after (SFT.Physics.ThermoEquilibrium.CoupledState.right (SFT.Physics.ThermoEquilibriumExchange.Exchange.after exchange)))} {interface : Interface (Record.boundary leftBefore) (Record.root leftBefore)} {rightAtInterface : Interface.outside interface = Record.root rightBefore} {sameBoundary : Record.boundary rightBefore = Record.boundary leftBefore} {transferSource : SFT.Physics.MechanicalConservation.Transfer.source (SFT.Physics.ThermoEquilibriumExchange.Exchange.transfer exchange) = Raw.identity (Record.raw leftBefore)} {transferDestination : SFT.Physics.MechanicalConservation.Transfer.destination (SFT.Physics.ThermoEquilibriumExchange.Exchange.transfer exchange) = Raw.identity (Record.raw rightBefore)} {fixedLeft : conditions leftBefore = conditions leftAfter} {fixedRight : conditions rightBefore = conditions rightAfter} {commonConditions : conditions leftBefore = conditions rightBefore} {leftBefore_1 rightBefore_1 leftAfter_1 rightAfter_1 : Record} {exchange_1 : SFT.Physics.ThermoEquilibriumExchange.Exchange reference String HeldLabel} {recurring_1 : SFT.Physics.ThermoPhaseEquilibrium.coexists exchange_1} {leftSource_1 : phaseView leftBefore_1 = SFT.Physics.ThermoEquilibrium.classView (SFT.Physics.ThermoTemperature.Transition.after (SFT.Physics.ThermoEquilibrium.CoupledState.left (SFT.Physics.ThermoEquilibriumExchange.Exchange.before exchange_1)))} {rightSource_1 : phaseView rightBefore_1 = SFT.Physics.ThermoEquilibrium.classView (SFT.Physics.ThermoTemperature.Transition.after (SFT.Physics.ThermoEquilibrium.CoupledState.right (SFT.Physics.ThermoEquilibriumExchange.Exchange.before exchange_1)))} {leftResult_1 : phaseView leftAfter_1 = SFT.Physics.ThermoEquilibrium.classView (SFT.Physics.ThermoTemperature.Transition.after (SFT.Physics.ThermoEquilibrium.CoupledState.left (SFT.Physics.ThermoEquilibriumExchange.Exchange.after exchange_1)))} {rightResult_1 : phaseView rightAfter_1 = SFT.Physics.ThermoEquilibrium.classView (SFT.Physics.ThermoTemperature.Transition.after (SFT.Physics.ThermoEquilibrium.CoupledState.right (SFT.Physics.ThermoEquilibriumExchange.Exchange.after exchange_1)))} {interface_1 : Interface (Record.boundary leftBefore_1) (Record.root leftBefore_1)} {rightAtInterface_1 : Interface.outside interface_1 = Record.root rightBefore_1} {sameBoundary_1 : Record.boundary rightBefore_1 = Record.boundary leftBefore_1} {transferSource_1 : SFT.Physics.MechanicalConservation.Transfer.source (SFT.Physics.ThermoEquilibriumExchange.Exchange.transfer exchange_1) = Raw.identity (Record.raw leftBefore_1)} {transferDestination_1 : SFT.Physics.MechanicalConservation.Transfer.destination (SFT.Physics.ThermoEquilibriumExchange.Exchange.transfer exchange_1) = Raw.identity (Record.raw rightBefore_1)} {fixedLeft_1 : conditions leftBefore_1 = conditions leftAfter_1} {fixedRight_1 : conditions rightBefore_1 = conditions rightAfter_1} {commonConditions_1 : conditions leftBefore_1 = conditions rightBefore_1} :
+    Coexistence.mk leftBefore rightBefore leftAfter rightAfter exchange recurring leftSource rightSource leftResult rightResult interface rightAtInterface sameBoundary transferSource transferDestination fixedLeft fixedRight commonConditions = Coexistence.mk leftBefore_1 rightBefore_1 leftAfter_1 rightAfter_1 exchange_1 recurring_1 leftSource_1 rightSource_1 leftResult_1 rightResult_1 interface_1 rightAtInterface_1 sameBoundary_1 transferSource_1 transferDestination_1 fixedLeft_1 fixedRight_1 commonConditions_1 ↔ leftBefore = leftBefore_1 ∧ rightBefore = rightBefore_1 ∧ leftAfter = leftAfter_1 ∧ rightAfter = rightAfter_1 ∧ exchange = exchange_1 ∧ interface ≍ interface_1 := by
+  constructor
+  · exact Coexistence.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    rfl
+
 
 variable {Part Support State ClockState Clock : Type}
 variable {reference : SFT.Physics.ThermoTemperature.Transition Part Support State ClockState Clock}

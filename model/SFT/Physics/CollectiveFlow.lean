@@ -4,15 +4,72 @@ namespace SFT.Physics.CollectiveFlow
 open MechanicalConservation FieldSourceContinuity
 open SFT.Mathematics.DiscreteObjects
 
+set_option genInjectivity false in
 inductive Content (Material Momentum Energy : Type) where
  | material (value : Material)
  | momentum (value : Momentum)
  | energy (value : Energy)
 
+theorem Content.energy.inj {Material Momentum Energy : Type} {value value_1 : Energy} (h : @Content.energy Material Momentum Energy value = @Content.energy Material Momentum Energy value_1) :
+    value = value_1 := by
+  cases h
+  exact rfl
+
+theorem Content.energy.inj_iff {Material Momentum Energy : Type} {value value_1 : Energy} :
+    @Content.energy Material Momentum Energy value = @Content.energy Material Momentum Energy value_1 ↔ value = value_1 := by
+  constructor
+  · exact Content.energy.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Content.material.inj {Material Momentum Energy : Type} {value value_1 : Material} (h : @Content.material Material Momentum Energy value = @Content.material Material Momentum Energy value_1) :
+    value = value_1 := by
+  cases h
+  exact rfl
+
+theorem Content.material.inj_iff {Material Momentum Energy : Type} {value value_1 : Material} :
+    @Content.material Material Momentum Energy value = @Content.material Material Momentum Energy value_1 ↔ value = value_1 := by
+  constructor
+  · exact Content.material.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Content.momentum.inj {Material Momentum Energy : Type} {value value_1 : Momentum} (h : @Content.momentum Material Momentum Energy value = @Content.momentum Material Momentum Energy value_1) :
+    value = value_1 := by
+  cases h
+  exact rfl
+
+theorem Content.momentum.inj_iff {Material Momentum Energy : Type} {value value_1 : Momentum} :
+    @Content.momentum Material Momentum Energy value = @Content.momentum Material Momentum Energy value_1 ↔ value = value_1 := by
+  constructor
+  · exact Content.momentum.inj
+  · rintro h0
+    cases h0
+    rfl
+
+
+set_option genInjectivity false in
 structure Flow (Carrier : Type) where
  cells : CollectiveCoarseGrain.NetworkObservation
  transfers : Network String Carrier
  adjacent : ∀ t, t ∈ transfers → (t.source,t.destination) ∈ cells.graph.edges
+
+theorem Flow.mk.inj {Carrier : Type} {cells : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {transfers : SFT.Physics.MechanicalConservation.Network String Carrier} {adjacent : ∀ (t : SFT.Physics.MechanicalConservation.Transfer String Carrier), t ∈ transfers → (SFT.Physics.MechanicalConservation.Transfer.source t, SFT.Physics.MechanicalConservation.Transfer.destination t) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph cells)} {cells_1 : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {transfers_1 : SFT.Physics.MechanicalConservation.Network String Carrier} {adjacent_1 : ∀ (t : SFT.Physics.MechanicalConservation.Transfer String Carrier), t ∈ transfers_1 → (SFT.Physics.MechanicalConservation.Transfer.source t, SFT.Physics.MechanicalConservation.Transfer.destination t) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph cells_1)} (h : Flow.mk cells transfers adjacent = Flow.mk cells_1 transfers_1 adjacent_1) :
+    cells = cells_1 ∧ transfers = transfers_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Flow.mk.inj_iff {Carrier : Type} {cells : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {transfers : SFT.Physics.MechanicalConservation.Network String Carrier} {adjacent : ∀ (t : SFT.Physics.MechanicalConservation.Transfer String Carrier), t ∈ transfers → (SFT.Physics.MechanicalConservation.Transfer.source t, SFT.Physics.MechanicalConservation.Transfer.destination t) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph cells)} {cells_1 : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {transfers_1 : SFT.Physics.MechanicalConservation.Network String Carrier} {adjacent_1 : ∀ (t : SFT.Physics.MechanicalConservation.Transfer String Carrier), t ∈ transfers_1 → (SFT.Physics.MechanicalConservation.Transfer.source t, SFT.Physics.MechanicalConservation.Transfer.destination t) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph cells_1)} :
+    Flow.mk cells transfers adjacent = Flow.mk cells_1 transfers_1 adjacent_1 ↔ cells = cells_1 ∧ transfers = transfers_1 := by
+  constructor
+  · exact Flow.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {Carrier : Type}
 

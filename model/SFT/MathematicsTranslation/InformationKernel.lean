@@ -1,8 +1,13 @@
 import SFT.MathematicsTranslation.ExtendedAssembly
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.InformationKernel
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Foundation SFT.Chemistry ValidationVectorV2Source HandoffSource
 def validate (s : LawSpec) : Except String Unit := do
-  unless s.claimId.startsWith "SFT-INFO-" do throw "information-science claim identity is invalid"
+  unless SFT.Host.Text.isPrefix "SFT-INFO-".toUTF8.data.toList s.claimId.toUTF8.data.toList do throw "information-science claim identity is invalid"
   if s.dependencies.isEmpty || s.dimensions.isEmpty || s.witnesses.isEmpty then
     throw "information-science law lacks dependencies, dimensions or witnesses"
   let keys := s.dimensions.map Dimension.key
@@ -12,7 +17,7 @@ def validate (s : LawSpec) : Except String Unit := do
     let _ ← d.admittedChoice
   let failed := s.witnesses.filter fun w => !w.passed
   unless failed.isEmpty do
-    throw ("information-science operational witness failed: " ++ String.intercalate ", " (failed.map Witness.name))
+    throw ("information-science operational witness failed: " ++ SFT.Host.Text.intercalate ", " (failed.map Witness.name))
 
 def candidateRecords (s : LawSpec) : Except String (List Candidate) := do
   InformationKernel.validate s
@@ -77,7 +82,7 @@ def controls (s : LawSpec) (hash : String) : Except String (List FoldControls.Co
       observed := "the generated product contains exactly one registered survivor" },
     { kind := .boundary, passed := boundaryPass s,
       expected := "halt any attempt to import an excluded object or answer-producing model",
-      observed := String.intercalate "; " s.boundaryExclusions }]
+      observed := SFT.Host.Text.intercalate "; " s.boundaryExclusions }]
 
 
 

@@ -1,6 +1,11 @@
 import SFT.MathematicsTranslation.ReversibleKernel
 import SFT.MathematicsTranslation.QuantumAlgorithmOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.QuantumAlgorithmForms
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 def dimensions (relation : String) : List Dimension := [
   binaryDimension "problem" "Which problem coordinate preserves the quantum obligation?" "imported-or-underspecified-problem" "imported-or-underspecified-problem removes the required exact problem structure." "complete-registered-input-and-promise-grammar" "complete-registered-input-and-promise-grammar retains the required exact problem structure.",
   binaryDimension "algorithm" "Which algorithm coordinate preserves the quantum obligation?" "imported-quantum-answer" "imported-quantum-answer removes the required exact algorithm structure." relation (relation ++ " retains the required exact algorithm structure."),

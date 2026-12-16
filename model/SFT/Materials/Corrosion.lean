@@ -6,6 +6,7 @@ open SFT.Physics.MatterConservedLabels SFT.Physics.MechanicalConservation
 abbrev Edge := SFT.Mathematics.GraphOperations.Edge
 
 -- MATERIALS_OBLIGATIONS[73]: complete material/environment interface rows.
+set_option genInjectivity false in
 structure Record where
  carrier : MaterialInterface.Carrier
  reaction : Edge → ReactionIdentity.Reaction
@@ -19,6 +20,25 @@ structure Record where
   ∀ t ∈ transport edge, MaterialInterface.onBoundary edge t
  environmentTime : SFT.Host.Canonical.Value
  provenance : SFT.Host.Canonical.Value
+
+theorem Record.mk.inj {carrier : SFT.Materials.MaterialInterface.Carrier} {reaction : Edge → SFT.Chemistry.ReactionIdentity.Reaction} {electrons : Edge → List SFT.Chemistry.RedoxTransfer.Transfer} {transport : Edge → SFT.Physics.MechanicalConservation.Network String SFT.Chemistry.ReactionIdentity.HeldLabel} {electronBoundary : ∀ (edge : SFT.Mathematics.GraphOperations.Edge), edge ∈ SFT.Materials.MaterialInterface.boundary carrier → ∀ (t : SFT.Chemistry.RedoxTransfer.Transfer), t ∈ electrons edge → SFT.Chemistry.RedoxTransfer.Raw.donor (SFT.Chemistry.RedoxTransfer.Transfer.raw t) = Prod.fst edge ∧ SFT.Chemistry.RedoxTransfer.Raw.acceptor (SFT.Chemistry.RedoxTransfer.Transfer.raw t) = Prod.snd edge ∨ SFT.Chemistry.RedoxTransfer.Raw.donor (SFT.Chemistry.RedoxTransfer.Transfer.raw t) = Prod.snd edge ∧ SFT.Chemistry.RedoxTransfer.Raw.acceptor (SFT.Chemistry.RedoxTransfer.Transfer.raw t) = Prod.fst edge} {transportBoundary : ∀ (edge : SFT.Mathematics.GraphOperations.Edge), edge ∈ SFT.Materials.MaterialInterface.boundary carrier → ∀ (t : SFT.Physics.MechanicalConservation.Transfer String SFT.Chemistry.ReactionIdentity.HeldLabel), t ∈ transport edge → SFT.Materials.MaterialInterface.onBoundary edge t} {environmentTime provenance : SFT.Host.Canonical.Value} {carrier_1 : SFT.Materials.MaterialInterface.Carrier} {reaction_1 : Edge → SFT.Chemistry.ReactionIdentity.Reaction} {electrons_1 : Edge → List SFT.Chemistry.RedoxTransfer.Transfer} {transport_1 : Edge → SFT.Physics.MechanicalConservation.Network String SFT.Chemistry.ReactionIdentity.HeldLabel} {electronBoundary_1 : ∀ (edge : SFT.Mathematics.GraphOperations.Edge), edge ∈ SFT.Materials.MaterialInterface.boundary carrier_1 → ∀ (t : SFT.Chemistry.RedoxTransfer.Transfer), t ∈ electrons_1 edge → SFT.Chemistry.RedoxTransfer.Raw.donor (SFT.Chemistry.RedoxTransfer.Transfer.raw t) = Prod.fst edge ∧ SFT.Chemistry.RedoxTransfer.Raw.acceptor (SFT.Chemistry.RedoxTransfer.Transfer.raw t) = Prod.snd edge ∨ SFT.Chemistry.RedoxTransfer.Raw.donor (SFT.Chemistry.RedoxTransfer.Transfer.raw t) = Prod.snd edge ∧ SFT.Chemistry.RedoxTransfer.Raw.acceptor (SFT.Chemistry.RedoxTransfer.Transfer.raw t) = Prod.fst edge} {transportBoundary_1 : ∀ (edge : SFT.Mathematics.GraphOperations.Edge), edge ∈ SFT.Materials.MaterialInterface.boundary carrier_1 → ∀ (t : SFT.Physics.MechanicalConservation.Transfer String SFT.Chemistry.ReactionIdentity.HeldLabel), t ∈ transport_1 edge → SFT.Materials.MaterialInterface.onBoundary edge t} {environmentTime_1 provenance_1 : SFT.Host.Canonical.Value} (h : Record.mk carrier reaction electrons transport electronBoundary transportBoundary environmentTime provenance = Record.mk carrier_1 reaction_1 electrons_1 transport_1 electronBoundary_1 transportBoundary_1 environmentTime_1 provenance_1) :
+    carrier = carrier_1 ∧ reaction = reaction_1 ∧ electrons = electrons_1 ∧ transport = transport_1 ∧ environmentTime = environmentTime_1 ∧ provenance = provenance_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {carrier : SFT.Materials.MaterialInterface.Carrier} {reaction : Edge → SFT.Chemistry.ReactionIdentity.Reaction} {electrons : Edge → List SFT.Chemistry.RedoxTransfer.Transfer} {transport : Edge → SFT.Physics.MechanicalConservation.Network String SFT.Chemistry.ReactionIdentity.HeldLabel} {electronBoundary : ∀ (edge : SFT.Mathematics.GraphOperations.Edge), edge ∈ SFT.Materials.MaterialInterface.boundary carrier → ∀ (t : SFT.Chemistry.RedoxTransfer.Transfer), t ∈ electrons edge → SFT.Chemistry.RedoxTransfer.Raw.donor (SFT.Chemistry.RedoxTransfer.Transfer.raw t) = Prod.fst edge ∧ SFT.Chemistry.RedoxTransfer.Raw.acceptor (SFT.Chemistry.RedoxTransfer.Transfer.raw t) = Prod.snd edge ∨ SFT.Chemistry.RedoxTransfer.Raw.donor (SFT.Chemistry.RedoxTransfer.Transfer.raw t) = Prod.snd edge ∧ SFT.Chemistry.RedoxTransfer.Raw.acceptor (SFT.Chemistry.RedoxTransfer.Transfer.raw t) = Prod.fst edge} {transportBoundary : ∀ (edge : SFT.Mathematics.GraphOperations.Edge), edge ∈ SFT.Materials.MaterialInterface.boundary carrier → ∀ (t : SFT.Physics.MechanicalConservation.Transfer String SFT.Chemistry.ReactionIdentity.HeldLabel), t ∈ transport edge → SFT.Materials.MaterialInterface.onBoundary edge t} {environmentTime provenance : SFT.Host.Canonical.Value} {carrier_1 : SFT.Materials.MaterialInterface.Carrier} {reaction_1 : Edge → SFT.Chemistry.ReactionIdentity.Reaction} {electrons_1 : Edge → List SFT.Chemistry.RedoxTransfer.Transfer} {transport_1 : Edge → SFT.Physics.MechanicalConservation.Network String SFT.Chemistry.ReactionIdentity.HeldLabel} {electronBoundary_1 : ∀ (edge : SFT.Mathematics.GraphOperations.Edge), edge ∈ SFT.Materials.MaterialInterface.boundary carrier_1 → ∀ (t : SFT.Chemistry.RedoxTransfer.Transfer), t ∈ electrons_1 edge → SFT.Chemistry.RedoxTransfer.Raw.donor (SFT.Chemistry.RedoxTransfer.Transfer.raw t) = Prod.fst edge ∧ SFT.Chemistry.RedoxTransfer.Raw.acceptor (SFT.Chemistry.RedoxTransfer.Transfer.raw t) = Prod.snd edge ∨ SFT.Chemistry.RedoxTransfer.Raw.donor (SFT.Chemistry.RedoxTransfer.Transfer.raw t) = Prod.snd edge ∧ SFT.Chemistry.RedoxTransfer.Raw.acceptor (SFT.Chemistry.RedoxTransfer.Transfer.raw t) = Prod.fst edge} {transportBoundary_1 : ∀ (edge : SFT.Mathematics.GraphOperations.Edge), edge ∈ SFT.Materials.MaterialInterface.boundary carrier_1 → ∀ (t : SFT.Physics.MechanicalConservation.Transfer String SFT.Chemistry.ReactionIdentity.HeldLabel), t ∈ transport_1 edge → SFT.Materials.MaterialInterface.onBoundary edge t} {environmentTime_1 provenance_1 : SFT.Host.Canonical.Value} :
+    Record.mk carrier reaction electrons transport electronBoundary transportBoundary environmentTime provenance = Record.mk carrier_1 reaction_1 electrons_1 transport_1 electronBoundary_1 transportBoundary_1 environmentTime_1 provenance_1 ↔ carrier = carrier_1 ∧ reaction = reaction_1 ∧ electrons = electrons_1 ∧ transport = transport_1 ∧ environmentTime = environmentTime_1 ∧ provenance = provenance_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    rfl
+
 
 def row (r : Record) (e : Edge) :=
  (e,r.carrier.material e.1,r.carrier.material e.2,r.reaction e,

@@ -10,12 +10,30 @@ inductive Centre where
  | left | right
 
 -- Both access records refer to the same retained carrier occurrence.
+set_option genInjectivity false in
 structure Shared (Carrier : Type) where
  carrier : Carrier
  leftNucleus : String
  rightNucleus : String
  distinctNuclei : leftNucleus ≠ rightNucleus
  channel : BondClosure.Channel
+
+theorem Shared.mk.inj {Carrier : Type} {carrier : Carrier} {leftNucleus rightNucleus : String} {distinctNuclei : leftNucleus ≠ rightNucleus} {channel : SFT.Chemistry.BondClosure.Channel} {carrier_1 : Carrier} {leftNucleus_1 rightNucleus_1 : String} {distinctNuclei_1 : leftNucleus_1 ≠ rightNucleus_1} {channel_1 : SFT.Chemistry.BondClosure.Channel} (h : Shared.mk carrier leftNucleus rightNucleus distinctNuclei channel = Shared.mk carrier_1 leftNucleus_1 rightNucleus_1 distinctNuclei_1 channel_1) :
+    carrier = carrier_1 ∧ leftNucleus = leftNucleus_1 ∧ rightNucleus = rightNucleus_1 ∧ channel = channel_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Shared.mk.inj_iff {Carrier : Type} {carrier : Carrier} {leftNucleus rightNucleus : String} {distinctNuclei : leftNucleus ≠ rightNucleus} {channel : SFT.Chemistry.BondClosure.Channel} {carrier_1 : Carrier} {leftNucleus_1 rightNucleus_1 : String} {distinctNuclei_1 : leftNucleus_1 ≠ rightNucleus_1} {channel_1 : SFT.Chemistry.BondClosure.Channel} :
+    Shared.mk carrier leftNucleus rightNucleus distinctNuclei channel = Shared.mk carrier_1 leftNucleus_1 rightNucleus_1 distinctNuclei_1 channel_1 ↔ carrier = carrier_1 ∧ leftNucleus = leftNucleus_1 ∧ rightNucleus = rightNucleus_1 ∧ channel = channel_1 := by
+  constructor
+  · exact Shared.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def nucleus {Carrier : Type} (shared : Shared Carrier) : Centre → String
  | .left => shared.leftNucleus
@@ -54,11 +72,28 @@ theorem appendedCarrierLedger {Carrier : Type} (channels : List (Shared Carrier)
  ledger (appendShared channels next) = ledger channels ++ [(next.carrier,next.leftNucleus,next.rightNucleus)] :=
  SFT.Mathematics.ExactTraceArithmetic.mapAppend _ _ _
 
+set_option genInjectivity false in
 structure ExchangeTrace (Word Cell : Type) where
  first : QuantumPhysicalExclusion.Occupant Word Cell
  second : QuantumPhysicalExclusion.Occupant Word Cell
  orientation : QuantumPhysicalIdentity.Pair (QuantumPhysicalExclusion.Occupant Word Cell) → MechanicalLocation.Held
  accepted : QuantumPhysicalExclusion.alternating orientation ⟨first,second⟩
+
+theorem ExchangeTrace.mk.inj {Word Cell : Type} {first second : SFT.Physics.QuantumPhysicalExclusion.Occupant Word Cell} {orientation : SFT.Physics.QuantumPhysicalIdentity.Pair (SFT.Physics.QuantumPhysicalExclusion.Occupant Word Cell) → SFT.Physics.MechanicalLocation.Held} {accepted : SFT.Physics.QuantumPhysicalExclusion.alternating orientation (SFT.Physics.QuantumPhysicalIdentity.Pair.mk first second)} {first_1 second_1 : SFT.Physics.QuantumPhysicalExclusion.Occupant Word Cell} {orientation_1 : SFT.Physics.QuantumPhysicalIdentity.Pair (SFT.Physics.QuantumPhysicalExclusion.Occupant Word Cell) → SFT.Physics.MechanicalLocation.Held} {accepted_1 : SFT.Physics.QuantumPhysicalExclusion.alternating orientation_1 (SFT.Physics.QuantumPhysicalIdentity.Pair.mk first_1 second_1)} (h : ExchangeTrace.mk first second orientation accepted = ExchangeTrace.mk first_1 second_1 orientation_1 accepted_1) :
+    first = first_1 ∧ second = second_1 ∧ orientation = orientation_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem ExchangeTrace.mk.inj_iff {Word Cell : Type} {first second : SFT.Physics.QuantumPhysicalExclusion.Occupant Word Cell} {orientation : SFT.Physics.QuantumPhysicalIdentity.Pair (SFT.Physics.QuantumPhysicalExclusion.Occupant Word Cell) → SFT.Physics.MechanicalLocation.Held} {accepted : SFT.Physics.QuantumPhysicalExclusion.alternating orientation (SFT.Physics.QuantumPhysicalIdentity.Pair.mk first second)} {first_1 second_1 : SFT.Physics.QuantumPhysicalExclusion.Occupant Word Cell} {orientation_1 : SFT.Physics.QuantumPhysicalIdentity.Pair (SFT.Physics.QuantumPhysicalExclusion.Occupant Word Cell) → SFT.Physics.MechanicalLocation.Held} {accepted_1 : SFT.Physics.QuantumPhysicalExclusion.alternating orientation_1 (SFT.Physics.QuantumPhysicalIdentity.Pair.mk first_1 second_1)} :
+    ExchangeTrace.mk first second orientation accepted = ExchangeTrace.mk first_1 second_1 orientation_1 accepted_1 ↔ first = first_1 ∧ second = second_1 ∧ orientation = orientation_1 := by
+  constructor
+  · exact ExchangeTrace.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 theorem sameWordDistinctCell {Word Cell : Type} (trace : ExchangeTrace Word Cell)
  (sameWord : trace.first.word=trace.second.word) : trace.first.cell ≠ trace.second.cell :=
@@ -71,9 +106,25 @@ theorem duplicateOccupationRejected {Word Cell : Type}
  ¬ QuantumPhysicalExclusion.alternating orientation ⟨first,second⟩ :=
  QuantumPhysicalExclusion.identicalSameCellExcluded _ _ _ sameWord sameCell
 
+set_option genInjectivity false in
 structure Channel (Word Cell : Type) where
  shared : Shared (QuantumPhysicalExclusion.Occupant Word Cell)
  exchanges : List (ExchangeTrace Word Cell)
+
+theorem Channel.mk.inj {Word Cell : Type} {shared : Shared (SFT.Physics.QuantumPhysicalExclusion.Occupant Word Cell)} {exchanges : List (ExchangeTrace Word Cell)} {shared_1 : Shared (SFT.Physics.QuantumPhysicalExclusion.Occupant Word Cell)} {exchanges_1 : List (ExchangeTrace Word Cell)} (h : Channel.mk shared exchanges = Channel.mk shared_1 exchanges_1) :
+    shared = shared_1 ∧ exchanges = exchanges_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Channel.mk.inj_iff {Word Cell : Type} {shared : Shared (SFT.Physics.QuantumPhysicalExclusion.Occupant Word Cell)} {exchanges : List (ExchangeTrace Word Cell)} {shared_1 : Shared (SFT.Physics.QuantumPhysicalExclusion.Occupant Word Cell)} {exchanges_1 : List (ExchangeTrace Word Cell)} :
+    Channel.mk shared exchanges = Channel.mk shared_1 exchanges_1 ↔ shared = shared_1 ∧ exchanges = exchanges_1 := by
+  constructor
+  · exact Channel.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 -- Complete original source observations remain attached to each channel.
 def sharedRows {Word Cell : Type} (channels : List (Channel Word Cell)) := channels.map Channel.shared
@@ -104,6 +155,7 @@ theorem duplicateHeadRejected {Word Cell : Type} (first second : Channel Word Ce
 theorem singletonExclusion {Word Cell : Type} (channel : Channel Word Cell) : AllExchanges [channel] :=
  .step channel [] (fun _ held => nomatch held) .empty
 
+set_option genInjectivity false in
 structure BoundChannels (Word Cell : Type) where
  bond : BondClosure.Record
  channels : List (Channel Word Cell)
@@ -112,6 +164,21 @@ structure BoundChannels (Word Cell : Type) where
  sourceChannels : channels.map (fun c => c.shared.channel) = bond.support.raw.channels
  leftBinding : ∀ row ∈ channels, row.shared.leftNucleus=bond.support.raw.left
  rightBinding : ∀ row ∈ channels, row.shared.rightNucleus=bond.support.raw.right
+
+theorem BoundChannels.mk.inj {Word Cell : Type} {bond : SFT.Chemistry.BondClosure.Record} {channels : List (Channel Word Cell)} {nonempty : channels ≠ []} {occupation : AllExchanges channels} {sourceChannels : List.map (fun c => Shared.channel (Channel.shared c)) channels = SFT.Chemistry.BondClosure.Raw.channels (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support bond))} {leftBinding : ∀ (row : Channel Word Cell), row ∈ channels → Shared.leftNucleus (Channel.shared row) = SFT.Chemistry.BondClosure.Raw.left (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support bond))} {rightBinding : ∀ (row : Channel Word Cell), row ∈ channels → Shared.rightNucleus (Channel.shared row) = SFT.Chemistry.BondClosure.Raw.right (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support bond))} {bond_1 : SFT.Chemistry.BondClosure.Record} {channels_1 : List (Channel Word Cell)} {nonempty_1 : channels_1 ≠ []} {occupation_1 : AllExchanges channels_1} {sourceChannels_1 : List.map (fun c => Shared.channel (Channel.shared c)) channels_1 = SFT.Chemistry.BondClosure.Raw.channels (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support bond_1))} {leftBinding_1 : ∀ (row : Channel Word Cell), row ∈ channels_1 → Shared.leftNucleus (Channel.shared row) = SFT.Chemistry.BondClosure.Raw.left (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support bond_1))} {rightBinding_1 : ∀ (row : Channel Word Cell), row ∈ channels_1 → Shared.rightNucleus (Channel.shared row) = SFT.Chemistry.BondClosure.Raw.right (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support bond_1))} (h : BoundChannels.mk bond channels nonempty occupation sourceChannels leftBinding rightBinding = BoundChannels.mk bond_1 channels_1 nonempty_1 occupation_1 sourceChannels_1 leftBinding_1 rightBinding_1) :
+    bond = bond_1 ∧ channels = channels_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem BoundChannels.mk.inj_iff {Word Cell : Type} {bond : SFT.Chemistry.BondClosure.Record} {channels : List (Channel Word Cell)} {nonempty : channels ≠ []} {occupation : AllExchanges channels} {sourceChannels : List.map (fun c => Shared.channel (Channel.shared c)) channels = SFT.Chemistry.BondClosure.Raw.channels (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support bond))} {leftBinding : ∀ (row : Channel Word Cell), row ∈ channels → Shared.leftNucleus (Channel.shared row) = SFT.Chemistry.BondClosure.Raw.left (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support bond))} {rightBinding : ∀ (row : Channel Word Cell), row ∈ channels → Shared.rightNucleus (Channel.shared row) = SFT.Chemistry.BondClosure.Raw.right (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support bond))} {bond_1 : SFT.Chemistry.BondClosure.Record} {channels_1 : List (Channel Word Cell)} {nonempty_1 : channels_1 ≠ []} {occupation_1 : AllExchanges channels_1} {sourceChannels_1 : List.map (fun c => Shared.channel (Channel.shared c)) channels_1 = SFT.Chemistry.BondClosure.Raw.channels (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support bond_1))} {leftBinding_1 : ∀ (row : Channel Word Cell), row ∈ channels_1 → Shared.leftNucleus (Channel.shared row) = SFT.Chemistry.BondClosure.Raw.left (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support bond_1))} {rightBinding_1 : ∀ (row : Channel Word Cell), row ∈ channels_1 → Shared.rightNucleus (Channel.shared row) = SFT.Chemistry.BondClosure.Raw.right (SFT.Chemistry.BondClosure.Support.raw (SFT.Chemistry.BondClosure.Record.support bond_1))} :
+    BoundChannels.mk bond channels nonempty occupation sourceChannels leftBinding rightBinding = BoundChannels.mk bond_1 channels_1 nonempty_1 occupation_1 sourceChannels_1 leftBinding_1 rightBinding_1 ↔ bond = bond_1 ∧ channels = channels_1 := by
+  constructor
+  · exact BoundChannels.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 theorem allNucleiBound {Word Cell : Type} (record : BoundChannels Word Cell) (row : Channel Word Cell) (held : row ∈ record.channels) :
  row.shared.leftNucleus=record.bond.support.raw.left ∧ row.shared.rightNucleus=record.bond.support.raw.right :=
@@ -234,9 +301,24 @@ theorem boundPositiveMultiplicity {Word Cell : Type} (record : BoundChannels Wor
 
 -- Instantiate the general exchange proof with the original retained electron labels.
 -- The equality binds each occupant to the actual source joining channel label.
+set_option genInjectivity false in
 structure ElectronSupport (Cell : Type) where
  record : BoundChannels String Cell
  labelBinding : ∀ row ∈ record.channels, row.shared.carrier.word=row.shared.channel.label
+
+theorem ElectronSupport.mk.inj {Cell : Type} {record : BoundChannels String Cell} {labelBinding : ∀ (row : Channel String Cell), row ∈ BoundChannels.channels record → SFT.Physics.QuantumPhysicalExclusion.Occupant.word (Shared.carrier (Channel.shared row)) = SFT.Chemistry.BondClosure.Channel.label (Shared.channel (Channel.shared row))} {record_1 : BoundChannels String Cell} {labelBinding_1 : ∀ (row : Channel String Cell), row ∈ BoundChannels.channels record_1 → SFT.Physics.QuantumPhysicalExclusion.Occupant.word (Shared.carrier (Channel.shared row)) = SFT.Chemistry.BondClosure.Channel.label (Shared.channel (Channel.shared row))} (h : ElectronSupport.mk record labelBinding = ElectronSupport.mk record_1 labelBinding_1) :
+    record = record_1 := by
+  cases h
+  exact rfl
+
+theorem ElectronSupport.mk.inj_iff {Cell : Type} {record : BoundChannels String Cell} {labelBinding : ∀ (row : Channel String Cell), row ∈ BoundChannels.channels record → SFT.Physics.QuantumPhysicalExclusion.Occupant.word (Shared.carrier (Channel.shared row)) = SFT.Chemistry.BondClosure.Channel.label (Shared.channel (Channel.shared row))} {record_1 : BoundChannels String Cell} {labelBinding_1 : ∀ (row : Channel String Cell), row ∈ BoundChannels.channels record_1 → SFT.Physics.QuantumPhysicalExclusion.Occupant.word (Shared.carrier (Channel.shared row)) = SFT.Chemistry.BondClosure.Channel.label (Shared.channel (Channel.shared row))} :
+    ElectronSupport.mk record labelBinding = ElectronSupport.mk record_1 labelBinding_1 ↔ record = record_1 := by
+  constructor
+  · exact ElectronSupport.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 theorem sourceElectronLabelRetained {Cell : Type} (support : ElectronSupport Cell)
  (row : Channel String Cell) (held : row ∈ support.record.channels) :

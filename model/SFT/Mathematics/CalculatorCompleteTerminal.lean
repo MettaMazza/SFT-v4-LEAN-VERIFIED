@@ -108,10 +108,53 @@ theorem Arguments.mk.inj_iff {x0 x1 x2 x3 x4 x5 x6 x7 x8 y0 y1 y2 y3 y4 y5 y6 y7
     cases h8
     rfl
 
+set_option genInjectivity false in
 inductive Action where
  | finished (result : Result)
  | gui (places limit : Int)
  | interactive (session : CalculatorCompleteSession.Session) (proof : Bool)
+
+theorem Action.finished.inj {result result_1 : Result} (h : Action.finished result = Action.finished result_1) :
+    result = result_1 := by
+  cases h
+  exact rfl
+
+theorem Action.finished.inj_iff {result result_1 : Result} :
+    Action.finished result = Action.finished result_1 ↔ result = result_1 := by
+  constructor
+  · exact Action.finished.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Action.gui.inj {places limit places_1 limit_1 : Int} (h : Action.gui places limit = Action.gui places_1 limit_1) :
+    places = places_1 ∧ limit = limit_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Action.gui.inj_iff {places limit places_1 limit_1 : Int} :
+    Action.gui places limit = Action.gui places_1 limit_1 ↔ places = places_1 ∧ limit = limit_1 := by
+  constructor
+  · exact Action.gui.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+theorem Action.interactive.inj {session : SFT.Mathematics.CalculatorCompleteSession.Session} {proof : Bool} {session_1 : SFT.Mathematics.CalculatorCompleteSession.Session} {proof_1 : Bool} (h : Action.interactive session proof = Action.interactive session_1 proof_1) :
+    session = session_1 ∧ proof = proof_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Action.interactive.inj_iff {session : SFT.Mathematics.CalculatorCompleteSession.Session} {proof : Bool} {session_1 : SFT.Mathematics.CalculatorCompleteSession.Session} {proof_1 : Bool} :
+    Action.interactive session proof = Action.interactive session_1 proof_1 ↔ session = session_1 ∧ proof = proof_1 := by
+  constructor
+  · exact Action.interactive.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 def mainAction (args : Arguments) (explorer : CalculatorCompleteExplorer.Explorer)
  (rows : Option (List CalculatorCompleteEvidence.CensusRow) := none) : Action :=
  let law := args.law.filter (fun s => !(Text.chars s).isEmpty)

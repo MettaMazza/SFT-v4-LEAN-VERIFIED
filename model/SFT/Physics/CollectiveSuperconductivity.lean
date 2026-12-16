@@ -8,6 +8,7 @@ open SuperconductivityLabelClosure
 
 -- Each complete path retains its original transfer/observation record. The
 -- two-way census binding includes every admitted path and excludes outsiders.
+set_option genInjectivity false in
 structure Transport where
  boundary : CollectiveBand.Boundary
  order : CollectivePhaseOrder.OrderedRegion
@@ -18,6 +19,22 @@ structure Transport where
  localTransfers : ∀ row, row ∈ records → ∀ transfer,
    transfer ∈ row.2.transfers.network →
    (transfer.source,transfer.destination) ∈ adjacentPairs row.1
+
+theorem Transport.mk.inj {boundary : SFT.Physics.CollectiveBand.Boundary} {order : SFT.Physics.CollectivePhaseOrder.OrderedRegion} {sameGraph : SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectivePhaseOrder.OrderedRegion.cells order) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells (SFT.Physics.CollectiveBand.Boundary.lattice boundary))} {records : List (List String × SFT.Physics.SuperconductivityLabelClosure.MotionRecord String)} {complete : ∀ (path : List String), path ∈ SFT.Physics.CollectiveBand.support boundary ↔ ∃ record, (path, record) ∈ records} {localTransfers : ∀ (row : List String × SFT.Physics.SuperconductivityLabelClosure.MotionRecord String), row ∈ records → ∀ (transfer : SFT.Physics.MechanicalConservation.Transfer String (String × String)), transfer ∈ SFT.Physics.ThermoHeatWork.ObservedTransfers.network (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.transfers (Prod.snd row)) → (SFT.Physics.MechanicalConservation.Transfer.source transfer, SFT.Physics.MechanicalConservation.Transfer.destination transfer) ∈ SFT.Mathematics.GraphOperations.adjacentPairs (Prod.fst row)} {boundary_1 : SFT.Physics.CollectiveBand.Boundary} {order_1 : SFT.Physics.CollectivePhaseOrder.OrderedRegion} {sameGraph_1 : SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectivePhaseOrder.OrderedRegion.cells order_1) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells (SFT.Physics.CollectiveBand.Boundary.lattice boundary_1))} {records_1 : List (List String × SFT.Physics.SuperconductivityLabelClosure.MotionRecord String)} {complete_1 : ∀ (path : List String), path ∈ SFT.Physics.CollectiveBand.support boundary_1 ↔ ∃ record, (path, record) ∈ records_1} {localTransfers_1 : ∀ (row : List String × SFT.Physics.SuperconductivityLabelClosure.MotionRecord String), row ∈ records_1 → ∀ (transfer : SFT.Physics.MechanicalConservation.Transfer String (String × String)), transfer ∈ SFT.Physics.ThermoHeatWork.ObservedTransfers.network (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.transfers (Prod.snd row)) → (SFT.Physics.MechanicalConservation.Transfer.source transfer, SFT.Physics.MechanicalConservation.Transfer.destination transfer) ∈ SFT.Mathematics.GraphOperations.adjacentPairs (Prod.fst row)} (h : Transport.mk boundary order sameGraph records complete localTransfers = Transport.mk boundary_1 order_1 sameGraph_1 records_1 complete_1 localTransfers_1) :
+    boundary = boundary_1 ∧ order = order_1 ∧ records = records_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Transport.mk.inj_iff {boundary : SFT.Physics.CollectiveBand.Boundary} {order : SFT.Physics.CollectivePhaseOrder.OrderedRegion} {sameGraph : SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectivePhaseOrder.OrderedRegion.cells order) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells (SFT.Physics.CollectiveBand.Boundary.lattice boundary))} {records : List (List String × SFT.Physics.SuperconductivityLabelClosure.MotionRecord String)} {complete : ∀ (path : List String), path ∈ SFT.Physics.CollectiveBand.support boundary ↔ ∃ record, (path, record) ∈ records} {localTransfers : ∀ (row : List String × SFT.Physics.SuperconductivityLabelClosure.MotionRecord String), row ∈ records → ∀ (transfer : SFT.Physics.MechanicalConservation.Transfer String (String × String)), transfer ∈ SFT.Physics.ThermoHeatWork.ObservedTransfers.network (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.transfers (Prod.snd row)) → (SFT.Physics.MechanicalConservation.Transfer.source transfer, SFT.Physics.MechanicalConservation.Transfer.destination transfer) ∈ SFT.Mathematics.GraphOperations.adjacentPairs (Prod.fst row)} {boundary_1 : SFT.Physics.CollectiveBand.Boundary} {order_1 : SFT.Physics.CollectivePhaseOrder.OrderedRegion} {sameGraph_1 : SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectivePhaseOrder.OrderedRegion.cells order_1) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells (SFT.Physics.CollectiveBand.Boundary.lattice boundary_1))} {records_1 : List (List String × SFT.Physics.SuperconductivityLabelClosure.MotionRecord String)} {complete_1 : ∀ (path : List String), path ∈ SFT.Physics.CollectiveBand.support boundary_1 ↔ ∃ record, (path, record) ∈ records_1} {localTransfers_1 : ∀ (row : List String × SFT.Physics.SuperconductivityLabelClosure.MotionRecord String), row ∈ records_1 → ∀ (transfer : SFT.Physics.MechanicalConservation.Transfer String (String × String)), transfer ∈ SFT.Physics.ThermoHeatWork.ObservedTransfers.network (SFT.Physics.SuperconductivityLabelClosure.MotionRecord.transfers (Prod.snd row)) → (SFT.Physics.MechanicalConservation.Transfer.source transfer, SFT.Physics.MechanicalConservation.Transfer.destination transfer) ∈ SFT.Mathematics.GraphOperations.adjacentPairs (Prod.fst row)} :
+    Transport.mk boundary order sameGraph records complete localTransfers = Transport.mk boundary_1 order_1 sameGraph_1 records_1 complete_1 localTransfers_1 ↔ boundary = boundary_1 ∧ order = order_1 ∧ records = records_1 := by
+  constructor
+  · exact Transport.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def closed (t : Transport) : Prop :=
  ∀ row, row ∈ t.records → closedMotionDistinctions row.2 = []

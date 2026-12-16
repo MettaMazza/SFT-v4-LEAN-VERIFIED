@@ -31,9 +31,24 @@ def admit (r : Raw) : Except String Raw :=
  !(r.changedRelations.all fun row => SFT.Host.Text.equal row.family "chemical-relation-change") then
  .error "reaction trace requires endpoints, conserved carriers and changed relations"
  else .ok r
+set_option genInjectivity false in
 structure Trace where
  raw : Raw
  accepted : admit raw=.ok raw
+
+theorem Trace.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} (h : Trace.mk raw accepted = Trace.mk raw_1 accepted_1) :
+    raw = raw_1 := by
+  cases h
+  exact rfl
+
+theorem Trace.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} :
+    Trace.mk raw accepted = Trace.mk raw_1 accepted_1 ↔ raw = raw_1 := by
+  constructor
+  · exact Trace.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 set_option genInjectivity false in
 structure Placement where
@@ -58,14 +73,32 @@ theorem Placement.mk.inj_iff {x0 x1 x2 y0 y1 y2} : Placement.mk x0 x1 x2 = Place
 def flow (p : Placement) : Flow HeldLabel String := ⟨p.carrier,p.reactant,.output p.product⟩
 def flows (rows : List Placement) := rows.map flow
 
+set_option genInjectivity false in
 structure RelationChange where
  label : HeldLabel
  before : String
  after : String
  changed : before ≠ after
 
+theorem RelationChange.mk.inj {label : HeldLabel} {before after : String} {changed : before ≠ after} {label_1 : HeldLabel} {before_1 after_1 : String} {changed_1 : before_1 ≠ after_1} (h : RelationChange.mk label before after changed = RelationChange.mk label_1 before_1 after_1 changed_1) :
+    label = label_1 ∧ before = before_1 ∧ after = after_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem RelationChange.mk.inj_iff {label : HeldLabel} {before after : String} {changed : before ≠ after} {label_1 : HeldLabel} {before_1 after_1 : String} {changed_1 : before_1 ≠ after_1} :
+    RelationChange.mk label before after changed = RelationChange.mk label_1 before_1 after_1 changed_1 ↔ label = label_1 ∧ before = before_1 ∧ after = after_1 := by
+  constructor
+  · exact RelationChange.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
+
 -- Source correspondence binds the complete occurrence and relation ledgers
 -- to the original four fields; it does not strengthen the raw constructor.
+set_option genInjectivity false in
 structure Reaction where
  trace : Trace
  placements : List Placement
@@ -75,6 +108,23 @@ structure Reaction where
  firstChange : RelationChange
  furtherChanges : List RelationChange
  allChanges : (firstChange::furtherChanges).map RelationChange.label=trace.raw.changedRelations
+
+theorem Reaction.mk.inj {trace : Trace} {placements : List Placement} {allCarriers : List.map Placement.carrier placements = Raw.conservedCarriers (Trace.raw trace)} {inputBound : ∀ (row : Placement), row ∈ placements → Placement.reactant row ∈ Raw.reactants (Trace.raw trace)} {outputBound : ∀ (row : Placement), row ∈ placements → Placement.product row ∈ Raw.products (Trace.raw trace)} {firstChange : RelationChange} {furtherChanges : List RelationChange} {allChanges : List.map RelationChange.label (firstChange :: furtherChanges) = Raw.changedRelations (Trace.raw trace)} {trace_1 : Trace} {placements_1 : List Placement} {allCarriers_1 : List.map Placement.carrier placements_1 = Raw.conservedCarriers (Trace.raw trace_1)} {inputBound_1 : ∀ (row : Placement), row ∈ placements_1 → Placement.reactant row ∈ Raw.reactants (Trace.raw trace_1)} {outputBound_1 : ∀ (row : Placement), row ∈ placements_1 → Placement.product row ∈ Raw.products (Trace.raw trace_1)} {firstChange_1 : RelationChange} {furtherChanges_1 : List RelationChange} {allChanges_1 : List.map RelationChange.label (firstChange_1 :: furtherChanges_1) = Raw.changedRelations (Trace.raw trace_1)} (h : Reaction.mk trace placements allCarriers inputBound outputBound firstChange furtherChanges allChanges = Reaction.mk trace_1 placements_1 allCarriers_1 inputBound_1 outputBound_1 firstChange_1 furtherChanges_1 allChanges_1) :
+    trace = trace_1 ∧ placements = placements_1 ∧ firstChange = firstChange_1 ∧ furtherChanges = furtherChanges_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Reaction.mk.inj_iff {trace : Trace} {placements : List Placement} {allCarriers : List.map Placement.carrier placements = Raw.conservedCarriers (Trace.raw trace)} {inputBound : ∀ (row : Placement), row ∈ placements → Placement.reactant row ∈ Raw.reactants (Trace.raw trace)} {outputBound : ∀ (row : Placement), row ∈ placements → Placement.product row ∈ Raw.products (Trace.raw trace)} {firstChange : RelationChange} {furtherChanges : List RelationChange} {allChanges : List.map RelationChange.label (firstChange :: furtherChanges) = Raw.changedRelations (Trace.raw trace)} {trace_1 : Trace} {placements_1 : List Placement} {allCarriers_1 : List.map Placement.carrier placements_1 = Raw.conservedCarriers (Trace.raw trace_1)} {inputBound_1 : ∀ (row : Placement), row ∈ placements_1 → Placement.reactant row ∈ Raw.reactants (Trace.raw trace_1)} {outputBound_1 : ∀ (row : Placement), row ∈ placements_1 → Placement.product row ∈ Raw.products (Trace.raw trace_1)} {firstChange_1 : RelationChange} {furtherChanges_1 : List RelationChange} {allChanges_1 : List.map RelationChange.label (firstChange_1 :: furtherChanges_1) = Raw.changedRelations (Trace.raw trace_1)} :
+    Reaction.mk trace placements allCarriers inputBound outputBound firstChange furtherChanges allChanges = Reaction.mk trace_1 placements_1 allCarriers_1 inputBound_1 outputBound_1 firstChange_1 furtherChanges_1 allChanges_1 ↔ trace = trace_1 ∧ placements = placements_1 ∧ firstChange = firstChange_1 ∧ furtherChanges = furtherChanges_1 := by
+  constructor
+  · exact Reaction.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 theorem sourceCarrierSequence (r : Reaction) :
  (inputs (flows r.placements)).map Prod.fst=r.trace.raw.conservedCarriers := by

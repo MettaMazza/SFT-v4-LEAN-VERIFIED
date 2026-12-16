@@ -11,6 +11,7 @@ def supported (lattice : Lattice.Record) (state : State Label) : Prop :=
  ∀ row, row ∈ state → row.1 ∈ lattice.cells.graph.nodes
 
 -- One retained occurrence moves along an actual generated adjacency.
+set_option genInjectivity false in
 structure Move (lattice : Lattice.Record) (Label : Type) where
  beforeRows : State Label
  afterRows : State Label
@@ -20,6 +21,25 @@ structure Move (lattice : Lattice.Record) (Label : Type) where
  adjacent : (source,destination) ∈ lattice.cells.graph.edges
  destinationHeld : destination ∈ lattice.cells.graph.nodes
  provenance : SFT.Host.Canonical.Value
+
+theorem Move.mk.inj {lattice : SFT.Materials.Lattice.Record} {Label : Type} {beforeRows afterRows : State Label} {source destination : String} {label : Label} {adjacent : (source, destination) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells lattice))} {destinationHeld : destination ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells lattice))} {provenance : SFT.Host.Canonical.Value} {beforeRows_1 afterRows_1 : State Label} {source_1 destination_1 : String} {label_1 : Label} {adjacent_1 : (source_1, destination_1) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells lattice))} {destinationHeld_1 : destination_1 ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells lattice))} {provenance_1 : SFT.Host.Canonical.Value} (h : Move.mk beforeRows afterRows source destination label adjacent destinationHeld provenance = Move.mk beforeRows_1 afterRows_1 source_1 destination_1 label_1 adjacent_1 destinationHeld_1 provenance_1) :
+    beforeRows = beforeRows_1 ∧ afterRows = afterRows_1 ∧ source = source_1 ∧ destination = destination_1 ∧ label = label_1 ∧ provenance = provenance_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Move.mk.inj_iff {lattice : SFT.Materials.Lattice.Record} {Label : Type} {beforeRows afterRows : State Label} {source destination : String} {label : Label} {adjacent : (source, destination) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells lattice))} {destinationHeld : destination ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells lattice))} {provenance : SFT.Host.Canonical.Value} {beforeRows_1 afterRows_1 : State Label} {source_1 destination_1 : String} {label_1 : Label} {adjacent_1 : (source_1, destination_1) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells lattice))} {destinationHeld_1 : destination_1 ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells lattice))} {provenance_1 : SFT.Host.Canonical.Value} :
+    Move.mk beforeRows afterRows source destination label adjacent destinationHeld provenance = Move.mk beforeRows_1 afterRows_1 source_1 destination_1 label_1 adjacent_1 destinationHeld_1 provenance_1 ↔ beforeRows = beforeRows_1 ∧ afterRows = afterRows_1 ∧ source = source_1 ∧ destination = destination_1 ∧ label = label_1 ∧ provenance = provenance_1 := by
+  constructor
+  · exact Move.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    rfl
+
 
 def before {lattice : Lattice.Record} (move : Move lattice Label) : State Label :=
  move.beforeRows ++ (move.source,move.label)::move.afterRows
@@ -87,6 +107,7 @@ theorem successorCount {lattice : Lattice.Record} (history : List (Move lattice 
  rw [exactTransitionCount,appendLength]
  rfl
 
+set_option genInjectivity false in
 structure Observation (Label : Type) where
  lattice : Lattice.Record
  start : State Label
@@ -99,6 +120,27 @@ structure Observation (Label : Type) where
  clockPresent : 0 < clock.length
  boundary : String
  provenance : SFT.Host.Canonical.Value
+
+theorem Observation.mk.inj {Label : Type} {lattice : SFT.Materials.Lattice.Record} {start finish : State Label} {first : Move lattice Label} {rest : List (Move lattice Label)} {run : Run lattice start finish (first :: rest)} {initialSupport : supported lattice start} {clock : List String} {clockPresent : 0 < List.length clock} {boundary : String} {provenance : SFT.Host.Canonical.Value} {lattice_1 : SFT.Materials.Lattice.Record} {start_1 finish_1 : State Label} {first_1 : Move lattice_1 Label} {rest_1 : List (Move lattice_1 Label)} {run_1 : Run lattice_1 start_1 finish_1 (first_1 :: rest_1)} {initialSupport_1 : supported lattice_1 start_1} {clock_1 : List String} {clockPresent_1 : 0 < List.length clock_1} {boundary_1 : String} {provenance_1 : SFT.Host.Canonical.Value} (h : Observation.mk lattice start finish first rest run initialSupport clock clockPresent boundary provenance = Observation.mk lattice_1 start_1 finish_1 first_1 rest_1 run_1 initialSupport_1 clock_1 clockPresent_1 boundary_1 provenance_1) :
+    lattice = lattice_1 ∧ start = start_1 ∧ finish = finish_1 ∧ first ≍ first_1 ∧ rest ≍ rest_1 ∧ clock = clock_1 ∧ boundary = boundary_1 ∧ provenance = provenance_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, HEq.rfl, HEq.rfl, rfl, rfl, rfl⟩
+
+theorem Observation.mk.inj_iff {Label : Type} {lattice : SFT.Materials.Lattice.Record} {start finish : State Label} {first : Move lattice Label} {rest : List (Move lattice Label)} {run : Run lattice start finish (first :: rest)} {initialSupport : supported lattice start} {clock : List String} {clockPresent : 0 < List.length clock} {boundary : String} {provenance : SFT.Host.Canonical.Value} {lattice_1 : SFT.Materials.Lattice.Record} {start_1 finish_1 : State Label} {first_1 : Move lattice_1 Label} {rest_1 : List (Move lattice_1 Label)} {run_1 : Run lattice_1 start_1 finish_1 (first_1 :: rest_1)} {initialSupport_1 : supported lattice_1 start_1} {clock_1 : List String} {clockPresent_1 : 0 < List.length clock_1} {boundary_1 : String} {provenance_1 : SFT.Host.Canonical.Value} :
+    Observation.mk lattice start finish first rest run initialSupport clock clockPresent boundary provenance = Observation.mk lattice_1 start_1 finish_1 first_1 rest_1 run_1 initialSupport_1 clock_1 clockPresent_1 boundary_1 provenance_1 ↔ lattice = lattice_1 ∧ start = start_1 ∧ finish = finish_1 ∧ first ≍ first_1 ∧ rest ≍ rest_1 ∧ clock = clock_1 ∧ boundary = boundary_1 ∧ provenance = provenance_1 := by
+  constructor
+  · exact Observation.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    cases h7
+    rfl
+
 
 def recurrence (o : Observation Label) :=
  SFT.Mathematics.ExactRatioRelations.ratio (o.first::o.rest).length o.clock.length

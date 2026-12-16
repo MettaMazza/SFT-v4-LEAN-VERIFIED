@@ -12,10 +12,26 @@ def nested (previous next : Report) : Bool :=
 def strictClassDescent (previous next : Report) : Bool :=
   nested previous next && decide ((errorClasses next).length < (errorClasses previous).length)
 
+set_option genInjectivity false in
 structure State (reference : List Number) where
   output : List Number
   report : Report
   admitted : compare reference output = .ok report
+
+theorem State.mk.inj {reference output : List SFT.Computation.NumericalError.Number} {report : SFT.Computation.ExactApproximate.Report} {admitted : SFT.Computation.ExactApproximate.compare reference output = Except.ok report} {output_1 : List SFT.Computation.NumericalError.Number} {report_1 : SFT.Computation.ExactApproximate.Report} {admitted_1 : SFT.Computation.ExactApproximate.compare reference output_1 = Except.ok report_1} (h : State.mk output report admitted = State.mk output_1 report_1 admitted_1) :
+    output = output_1 ∧ report = report_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem State.mk.inj_iff {reference output : List SFT.Computation.NumericalError.Number} {report : SFT.Computation.ExactApproximate.Report} {admitted : SFT.Computation.ExactApproximate.compare reference output = Except.ok report} {output_1 : List SFT.Computation.NumericalError.Number} {report_1 : SFT.Computation.ExactApproximate.Report} {admitted_1 : SFT.Computation.ExactApproximate.compare reference output_1 = Except.ok report_1} :
+    State.mk output report admitted = State.mk output_1 report_1 admitted_1 ↔ output = output_1 ∧ report = report_1 := by
+  constructor
+  · exact State.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 theorem referenceRetained (reference : List Number) (state : State reference) :
     state.report.reference = reference := (reportReconstruction _ _ _ state.admitted).1

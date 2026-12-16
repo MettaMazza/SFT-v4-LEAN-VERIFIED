@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1744
 import SFT.MathematicsTranslation.GraphExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Graph014Execution
 open Graph.Entry014
 
@@ -50,55 +51,127 @@ theorem oneAdmitted : ∃ cs, Admitted spec.dimensions cs ∧ ∀ ys, Admitted s
 end SFT.MathematicsTranslation.Graph014Execution
 
 namespace SFT.MathematicsTranslation.Graph
+private theorem listSound {α : Type} [BEq α] (ok : ∀ x y : α, (x == y) = true → x = y)
+    (xs ys : List α) (h : (xs == ys) = true) : xs = ys := by
+  induction xs generalizing ys with
+  | nil => cases ys with
+    | nil => rfl
+    | cons => cases h
+  | cons x xs ih =>
+    cases ys with
+    | nil => cases h
+    | cons y ys =>
+      change ((x == y) && (xs == ys)) = true at h
+      have p : (x == y) = true ∧ (xs == ys) = true := by
+        revert h; cases x == y <;> cases xs == ys <;> decide
+      rw [ok _ _ p.1,ih _ p.2]
+
+private theorem stateSound (s t : State) (h : (s == t) = true) : s = t := by
+  obtain ⟨a,b,c⟩ := s
+  obtain ⟨x,y,z⟩ := t
+  change ((a == x) && ((b == y) && (c == z))) = true at h
+  have p : (a == x) = true ∧ (b == y) = true ∧ (c == z) = true := by
+    revert h; cases a == x <;> cases b == y <;> cases c == z <;> decide
+  rw [Nat.eq_of_beq_eq_true p.1,Nat.eq_of_beq_eq_true p.2.1,
+    listSound (fun _ _ => Nat.eq_of_beq_eq_true) _ _ p.2.2]
 theorem successfulClosure (es : List Timed) (fuel : Nat) (initial result : List State)
     (h : fixed es initial fuel = some result) :
     expand es result = result ∧ ∀ extra, fixed es initial (fuel+extra) = some result := by
   induction fuel generalizing initial with
-  | zero => simp [fixed] at h
+  | zero => cases h
   | succ n ih =>
-    by_cases stable : expand es initial = initial
-    · have eq : initial = result := by simpa [fixed,stable] using h
+    rw [fixed] at h
+    cases test : expand es initial == initial with
+    | true =>
+      rw [test] at h
+      have e : initial = result := Option.some.inj h
       subst result
-      refine ⟨stable,?_⟩
+      refine ⟨listSound stateSound _ _ test,?_⟩
       intro extra
-      rw [Nat.succ_add]
-      simp [fixed,stable]
-    · have next : fixed es (expand es initial) n = some result := by
-        simpa [fixed,stable] using h
-      obtain ⟨closed,more⟩ := ih _ next
+      rw [Nat.succ_add,fixed,test]; rfl
+    | false =>
+      rw [test] at h
+      obtain ⟨closed,more⟩ := ih _ h
       refine ⟨closed,?_⟩
       intro extra
-      rw [Nat.succ_add]
-      simpa [fixed,stable] using more extra
-end SFT.MathematicsTranslation.Graph
+      rw [Nat.succ_add,fixed,test]; exact more extra
 
-namespace SFT.MathematicsTranslation.Graph
+-- The unbounded loop is an inductive graph. Each finite return consists of
+-- exactly the unsuccessful expansions followed by the first stable expansion.
+inductive ClosureReturn (es : List Timed) : List State → Option (List State) → Prop where
+  | stop (s) (test : (expand es s == s) = true) : ClosureReturn es s (some s)
+  | step (s r) (test : (expand es s == s) = false)
+      (tail : ClosureReturn es (expand es s) r) : ClosureReturn es s r
 
--- Keep the unbounded source loop as well as the terminating certificate evaluator.
-def untilClosed (es : List Timed) (states : List State) : Option (List State) :=
+theorem boundedAgrees (es : List Timed) (fuel : Nat) (initial result : List State)
+    (h : fixed es initial fuel = some result) : ClosureReturn es initial (some result) := by
+  induction fuel generalizing initial with
+  | zero => cases h
+  | succ n ih =>
+    rw [fixed] at h
+    cases test : expand es initial == initial with
+    | true =>
+      rw [test] at h
+      have e := Option.some.inj h
+      subst result
+      exact .stop _ test
+    | false =>
+      rw [test] at h
+      exact .step _ _ test (ih _ h)
+
+-- A return fixes the value of every solution of the original recursion.
+theorem loopValue (es : List Timed) (loop : List State → Option (List State))
+    (eqn : ∀ s, loop s = if expand es s == s then some s else loop (expand es s))
+    (s : List State) (r : Option (List State)) (h : ClosureReturn es s r) : loop s = r := by
+  induction h with
+  | stop a test => rw [eqn a,if_pos test]
+  | step a b test _ ih => rw [eqn a,test]; exact ih
+
+theorem returnedExactly (es : List Timed) (s : List State) (r : Option (List State)) :
+    ClosureReturn es s r ↔ ∃ result fuel, r = some result ∧ fixed es s fuel = some result := by
+  constructor
+  · intro h
+    induction h with
+    | stop a test => exact ⟨a,1,rfl,by rw [fixed,test]; rfl⟩
+    | step a b test _ ih =>
+      obtain ⟨result,fuel,hr,hf⟩ := ih
+      exact ⟨result,fuel+1,hr,by rw [fixed,test]; exact hf⟩
+  · rintro ⟨result,fuel,rfl,hf⟩
+    exact boundedAgrees _ _ _ _ hf
+
+theorem uniqueReturn (es : List Timed) (s : List State) (a b : Option (List State))
+    (ha : ClosureReturn es s a) (hb : ClosureReturn es s b) : a = b := by
+  obtain ⟨x,n,rfl,hx⟩ := (returnedExactly _ _ _).mp ha
+  obtain ⟨y,m,rfl,hy⟩ := (returnedExactly _ _ _).mp hb
+  have h := (successfulClosure _ _ _ _ hx).2 m
+  rw [Nat.add_comm] at h
+  exact h.symm.trans ((successfulClosure _ _ _ _ hy).2 n)
+
+def arrivals (states : List State) (target : Nat) :=
+  FiniteSort.sort ((states.filter fun s => s.1 == target).map Prod.snd) (fun a b => decide (a.1 < b.1 ∨ (a.1 = b.1 ∧ a.2 ≤ b.2)))
+
+-- Executable source loop. The kernel reasons with the graph above, without
+-- reducing an opaque partial definition or postulating its equation.
+partial def untilClosed (es : List Timed) (states : List State) : Option (List State) :=
   let next := expand es states
   if next == states then some states else untilClosed es next
-partial_fixpoint
 
 def temporalPathUnbounded (es : List Timed) (start target : Nat) : Option (List (Nat × List Nat)) := do
   let states ← untilClosed es [(start,0,[start])]
-  return FiniteSort.sort ((states.filter fun s => s.1 == target).map Prod.snd) (fun a b => decide (a.1 < b.1 ∨ (a.1 = b.1 ∧ a.2 ≤ b.2)))
+  return arrivals states target
 
-theorem boundedAgrees (es : List Timed) (fuel : Nat) (initial result : List State)
-    (h : fixed es initial fuel = some result) : untilClosed es initial = some result := by
-  induction fuel generalizing initial with
-  | zero => simp [fixed] at h
-  | succ n ih =>
-    rw [untilClosed.eq_def]
-    by_cases stable : expand es initial = initial
-    · simpa [stable] using (show some initial = some result by simpa [fixed,stable] using h)
-    · simpa [stable] using ih (expand es initial) (by simpa [fixed,stable] using h)
+def TemporalReturn (es : List Timed) (start target : Nat) (r : Option (List (Nat × List Nat))) : Prop :=
+  ∃ states, ClosureReturn es [(start,0,[start])] (some states) ∧ r = some (arrivals states target)
 
-theorem unboundedArrivals : temporalPathUnbounded timed 1 4 = some [(3,[1,2,3,4]),(3,[1,4])] := by
+theorem unboundedArrivals (r : Option (List (Nat × List Nat))) :
+    TemporalReturn timed 1 4 r ↔ r = some [(3,[1,2,3,4]),(3,[1,4])] := by
   let states := (fixed timed [(1,0,[1])] 6).getD []
   have finished : fixed timed [(1,0,[1])] 6 = some states := by decide +kernel
-  unfold temporalPathUnbounded
-  rw [boundedAgrees _ 6 _ _ finished]
-  decide +kernel
+  have run := boundedAgrees _ 6 _ _ finished
+  have h : arrivals states 4 = [(3,[1,2,3,4]),(3,[1,4])] := by decide +kernel
+  constructor
+  · rintro ⟨s,hs,rfl⟩
+    rw [Option.some.inj (uniqueReturn _ _ _ _ hs run),h]
+  · intro hr; exact ⟨states,run,hr.trans (congrArg some h.symm)⟩
 
 end SFT.MathematicsTranslation.Graph

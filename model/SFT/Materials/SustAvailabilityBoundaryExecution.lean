@@ -24,9 +24,13 @@ open SustLedgerLaws
 
 theorem shortfallExactly (a r : Nat) :
     supplyRelation a r = "shortfall" ↔ a < r := by
+  unfold supplyRelation
   by_cases h : a ≥ r
-  · simp [supplyRelation,h, show ¬ a < r by omega]
-  · simp [supplyRelation,h, show a < r by omega]
+  · rw [ite_eq_left h]
+    exact ⟨fun e => False.elim ((by decide : "sufficient" ≠ "shortfall") e),
+      fun l => False.elim (Nat.not_lt_of_ge h l)⟩
+  · rw [ite_eq_right h]
+    exact ⟨fun _ => Nat.lt_of_not_ge h,fun _ => rfl⟩
 
 theorem equalityAndShortfall :
     availability "m" 3 3 "period" "source" =

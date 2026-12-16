@@ -10,7 +10,7 @@ theorem recordAppend (mapping : Classification) (left right : List (Word × Stri
   induction left generalizing one with
   | nil => cases Option.some.inj first; exact second
   | cons branch rest ih =>
-    unfold recordBranches at first
+    rw [recordBranchesCons] at first
     cases lookup : SFT.InformationScience.EncodingMaps.lookupFirst mapping branch.1 with
     | none => rw [lookup] at first; cases first
     | some label =>
@@ -21,7 +21,7 @@ theorem recordAppend (mapping : Classification) (left right : List (Word × Stri
         rw [tail] at first
         cases Option.some.inj first
         change recordBranches mapping (branch :: (rest ++ right)) = _
-        rw [recordBranches,lookup]
+        rw [recordBranchesCons,lookup]
         change (match recordBranches mapping (rest ++ right) with
           | none => none
           | some rs => some ((branch,label)::rs)) = _
@@ -34,7 +34,7 @@ theorem recordSuccessor (mapping : Classification) (before : List (Word × Strin
     (held : SFT.InformationScience.EncodingMaps.lookupFirst mapping branch.1 = some label) :
     recordBranches mapping (before ++ [branch]) = some (record ++ [(branch,label)]) := by
   apply recordAppend mapping before [branch] record [(branch,label)] prior
-  rw [recordBranches,held]
+  rw [recordBranchesCons,held]
   rfl
 
 theorem earlierRecordRetained (mapping : Classification) (before : List (Word × String))

@@ -1,5 +1,13 @@
+import SFT.Host.RationalArithmetic
+import SFT.MathematicsTranslation.FiniteSort
 import SFT.MathematicsTranslation.AlgorithmOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.AlgorithmObservations
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open FormalComputation ComputabilityOperations AlgorithmOperations
 abbrev frac := ComplexityOperations.ratio
 def graph : Graph := [("a",["b","c"]),("b",["d"]),("c",["d"])]

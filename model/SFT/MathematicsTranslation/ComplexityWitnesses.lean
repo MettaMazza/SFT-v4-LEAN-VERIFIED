@@ -1,5 +1,11 @@
+import SFT.Host.RationalArithmetic
 import SFT.MathematicsTranslation.ComplexityOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.ComplexityWitnesses
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open FormalComputation ComputabilityOperations
 def words (d : Nat) := products ["a","b"] d
 def trace (w : Word) := (List.range (w.length+1)).reverse.map (fun i => w.take i)

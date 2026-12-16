@@ -26,11 +26,27 @@ def admit (r : Raw) : Except String Raw :=
  !SourceText.nonblank r.consumedBy || decide (r.producedBy=r.consumedBy) then
  .error "intermediate requires distinct producing and consuming steps"
  else .ok r
+set_option genInjectivity false in
 structure Witness where
  raw : Raw
  accepted : admit raw=.ok raw
 
+theorem Witness.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} (h : Witness.mk raw accepted = Witness.mk raw_1 accepted_1) :
+    raw = raw_1 := by
+  cases h
+  exact rfl
+
+theorem Witness.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} :
+    Witness.mk raw accepted = Witness.mk raw_1 accepted_1 ↔ raw = raw_1 := by
+  constructor
+  · exact Witness.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
+
 -- The ordered decomposition records actual positions, including repeated step names.
+set_option genInjectivity false in
 structure Occurrence where
  witness : Witness
  before : List ReactionMechanism.BoundStep
@@ -42,6 +58,25 @@ structure Occurrence where
  consumerName : consuming.step.raw.identity=witness.raw.consumedBy
  produced : witness.raw.species∈producing.reaction.trace.raw.products
  consumed : witness.raw.species∈consuming.reaction.trace.raw.reactants
+
+theorem Occurrence.mk.inj {witness : Witness} {before : List SFT.Chemistry.ReactionMechanism.BoundStep} {producing : SFT.Chemistry.ReactionMechanism.BoundStep} {between : List SFT.Chemistry.ReactionMechanism.BoundStep} {consuming : SFT.Chemistry.ReactionMechanism.BoundStep} {after : List SFT.Chemistry.ReactionMechanism.BoundStep} {producerName : SFT.Chemistry.ReactionMechanism.RawStep.identity (SFT.Chemistry.ReactionMechanism.Step.raw (SFT.Chemistry.ReactionMechanism.BoundStep.step producing)) = Raw.producedBy (Witness.raw witness)} {consumerName : SFT.Chemistry.ReactionMechanism.RawStep.identity (SFT.Chemistry.ReactionMechanism.Step.raw (SFT.Chemistry.ReactionMechanism.BoundStep.step consuming)) = Raw.consumedBy (Witness.raw witness)} {produced : Raw.species (Witness.raw witness) ∈ SFT.Chemistry.ReactionIdentity.Raw.products (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundStep.reaction producing)))} {consumed : Raw.species (Witness.raw witness) ∈ SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundStep.reaction consuming)))} {witness_1 : Witness} {before_1 : List SFT.Chemistry.ReactionMechanism.BoundStep} {producing_1 : SFT.Chemistry.ReactionMechanism.BoundStep} {between_1 : List SFT.Chemistry.ReactionMechanism.BoundStep} {consuming_1 : SFT.Chemistry.ReactionMechanism.BoundStep} {after_1 : List SFT.Chemistry.ReactionMechanism.BoundStep} {producerName_1 : SFT.Chemistry.ReactionMechanism.RawStep.identity (SFT.Chemistry.ReactionMechanism.Step.raw (SFT.Chemistry.ReactionMechanism.BoundStep.step producing_1)) = Raw.producedBy (Witness.raw witness_1)} {consumerName_1 : SFT.Chemistry.ReactionMechanism.RawStep.identity (SFT.Chemistry.ReactionMechanism.Step.raw (SFT.Chemistry.ReactionMechanism.BoundStep.step consuming_1)) = Raw.consumedBy (Witness.raw witness_1)} {produced_1 : Raw.species (Witness.raw witness_1) ∈ SFT.Chemistry.ReactionIdentity.Raw.products (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundStep.reaction producing_1)))} {consumed_1 : Raw.species (Witness.raw witness_1) ∈ SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundStep.reaction consuming_1)))} (h : Occurrence.mk witness before producing between consuming after producerName consumerName produced consumed = Occurrence.mk witness_1 before_1 producing_1 between_1 consuming_1 after_1 producerName_1 consumerName_1 produced_1 consumed_1) :
+    witness = witness_1 ∧ before = before_1 ∧ producing = producing_1 ∧ between = between_1 ∧ consuming = consuming_1 ∧ after = after_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Occurrence.mk.inj_iff {witness : Witness} {before : List SFT.Chemistry.ReactionMechanism.BoundStep} {producing : SFT.Chemistry.ReactionMechanism.BoundStep} {between : List SFT.Chemistry.ReactionMechanism.BoundStep} {consuming : SFT.Chemistry.ReactionMechanism.BoundStep} {after : List SFT.Chemistry.ReactionMechanism.BoundStep} {producerName : SFT.Chemistry.ReactionMechanism.RawStep.identity (SFT.Chemistry.ReactionMechanism.Step.raw (SFT.Chemistry.ReactionMechanism.BoundStep.step producing)) = Raw.producedBy (Witness.raw witness)} {consumerName : SFT.Chemistry.ReactionMechanism.RawStep.identity (SFT.Chemistry.ReactionMechanism.Step.raw (SFT.Chemistry.ReactionMechanism.BoundStep.step consuming)) = Raw.consumedBy (Witness.raw witness)} {produced : Raw.species (Witness.raw witness) ∈ SFT.Chemistry.ReactionIdentity.Raw.products (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundStep.reaction producing)))} {consumed : Raw.species (Witness.raw witness) ∈ SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundStep.reaction consuming)))} {witness_1 : Witness} {before_1 : List SFT.Chemistry.ReactionMechanism.BoundStep} {producing_1 : SFT.Chemistry.ReactionMechanism.BoundStep} {between_1 : List SFT.Chemistry.ReactionMechanism.BoundStep} {consuming_1 : SFT.Chemistry.ReactionMechanism.BoundStep} {after_1 : List SFT.Chemistry.ReactionMechanism.BoundStep} {producerName_1 : SFT.Chemistry.ReactionMechanism.RawStep.identity (SFT.Chemistry.ReactionMechanism.Step.raw (SFT.Chemistry.ReactionMechanism.BoundStep.step producing_1)) = Raw.producedBy (Witness.raw witness_1)} {consumerName_1 : SFT.Chemistry.ReactionMechanism.RawStep.identity (SFT.Chemistry.ReactionMechanism.Step.raw (SFT.Chemistry.ReactionMechanism.BoundStep.step consuming_1)) = Raw.consumedBy (Witness.raw witness_1)} {produced_1 : Raw.species (Witness.raw witness_1) ∈ SFT.Chemistry.ReactionIdentity.Raw.products (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundStep.reaction producing_1)))} {consumed_1 : Raw.species (Witness.raw witness_1) ∈ SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundStep.reaction consuming_1)))} :
+    Occurrence.mk witness before producing between consuming after producerName consumerName produced consumed = Occurrence.mk witness_1 before_1 producing_1 between_1 consuming_1 after_1 producerName_1 consumerName_1 produced_1 consumed_1 ↔ witness = witness_1 ∧ before = before_1 ∧ producing = producing_1 ∧ between = between_1 ∧ consuming = consuming_1 ∧ after = after_1 := by
+  constructor
+  · exact Occurrence.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    rfl
+
 
 def word (o : Occurrence) := o.before++(o.producing::(o.between++(o.consuming::o.after)))
 
@@ -76,12 +111,28 @@ theorem cancellingPairPreservesResidual (o : Occurrence) (remainingProducts rema
 def occurrences (species : String) (rows : List String) :=
  (rows.filter fun row => SFT.Host.Text.equal species row).length
 
+set_option genInjectivity false in
 structure Bound where
  occurrence : Occurrence
  mechanism : ReactionMechanism.BoundMechanism
  fullWord : word occurrence=mechanism.steps
  netBalance : occurrences occurrence.witness.raw.species mechanism.overall.trace.raw.reactants=
   occurrences occurrence.witness.raw.species mechanism.overall.trace.raw.products
+
+theorem Bound.mk.inj {occurrence : Occurrence} {mechanism : SFT.Chemistry.ReactionMechanism.BoundMechanism} {fullWord : word occurrence = SFT.Chemistry.ReactionMechanism.BoundMechanism.steps mechanism} {netBalance : occurrences (Raw.species (Witness.raw (Occurrence.witness occurrence))) (SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundMechanism.overall mechanism)))) = occurrences (Raw.species (Witness.raw (Occurrence.witness occurrence))) (SFT.Chemistry.ReactionIdentity.Raw.products (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundMechanism.overall mechanism))))} {occurrence_1 : Occurrence} {mechanism_1 : SFT.Chemistry.ReactionMechanism.BoundMechanism} {fullWord_1 : word occurrence_1 = SFT.Chemistry.ReactionMechanism.BoundMechanism.steps mechanism_1} {netBalance_1 : occurrences (Raw.species (Witness.raw (Occurrence.witness occurrence_1))) (SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundMechanism.overall mechanism_1)))) = occurrences (Raw.species (Witness.raw (Occurrence.witness occurrence_1))) (SFT.Chemistry.ReactionIdentity.Raw.products (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundMechanism.overall mechanism_1))))} (h : Bound.mk occurrence mechanism fullWord netBalance = Bound.mk occurrence_1 mechanism_1 fullWord_1 netBalance_1) :
+    occurrence = occurrence_1 ∧ mechanism = mechanism_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Bound.mk.inj_iff {occurrence : Occurrence} {mechanism : SFT.Chemistry.ReactionMechanism.BoundMechanism} {fullWord : word occurrence = SFT.Chemistry.ReactionMechanism.BoundMechanism.steps mechanism} {netBalance : occurrences (Raw.species (Witness.raw (Occurrence.witness occurrence))) (SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundMechanism.overall mechanism)))) = occurrences (Raw.species (Witness.raw (Occurrence.witness occurrence))) (SFT.Chemistry.ReactionIdentity.Raw.products (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundMechanism.overall mechanism))))} {occurrence_1 : Occurrence} {mechanism_1 : SFT.Chemistry.ReactionMechanism.BoundMechanism} {fullWord_1 : word occurrence_1 = SFT.Chemistry.ReactionMechanism.BoundMechanism.steps mechanism_1} {netBalance_1 : occurrences (Raw.species (Witness.raw (Occurrence.witness occurrence_1))) (SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundMechanism.overall mechanism_1)))) = occurrences (Raw.species (Witness.raw (Occurrence.witness occurrence_1))) (SFT.Chemistry.ReactionIdentity.Raw.products (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionMechanism.BoundMechanism.overall mechanism_1))))} :
+    Bound.mk occurrence mechanism fullWord netBalance = Bound.mk occurrence_1 mechanism_1 fullWord_1 netBalance_1 ↔ occurrence = occurrence_1 ∧ mechanism = mechanism_1 := by
+  constructor
+  · exact Bound.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 theorem allInternalStatesRetained (b : Bound) :
  b.mechanism.firstState::ReactionMechanism.outputs b.mechanism.mechanism.raw.steps =

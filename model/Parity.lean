@@ -4,7 +4,8 @@ import SFT.Host.ListIteration
 local instance : Append String := ⟨SFT.Host.Utf8Append.append⟩
 open scoped SFT.Host.ListIteration
 set_option backward.match.sparseCases false
-def main : IO Unit := do
+
+private def parityPart0 : IO Unit := do
   for c in SFT.Foundation.Root.candidates do
     SFT.Host.EntryIO.println ("Root\t" ++ SFT.Foundation.Root.candidateId c ++ "\t" ++ (if SFT.Foundation.Root.survives c then "true" else "false") ++ "\t" ++ SFT.Foundation.Root.exactForm c ++ "\t" ++ SFT.Foundation.Root.decisionReason c)
   for c in SFT.Foundation.One.candidates do
@@ -62,6 +63,8 @@ def main : IO Unit := do
   for c in SFT.Mathematics.OptimizationGrammar.candidates do
     SFT.Host.EntryIO.println ("OptimizationGrammar\t" ++ SFT.Mathematics.OptimizationGrammar.candidateId c ++ "\t" ++ (if SFT.Mathematics.OptimizationGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Mathematics.OptimizationGrammar.exactForm c ++ "\t" ++ SFT.Mathematics.OptimizationGrammar.decisionReason c)
 
+
+private def parityPart1 : IO Unit := do
   for c in SFT.Mathematics.DynamicsGrammar.candidates do
     SFT.Host.EntryIO.println ("DynamicsGrammar\t" ++ SFT.Mathematics.DynamicsGrammar.candidateId c ++ "\t" ++ (if SFT.Mathematics.DynamicsGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Mathematics.DynamicsGrammar.exactForm c ++ "\t" ++ SFT.Mathematics.DynamicsGrammar.decisionReason c)
 
@@ -147,6 +150,8 @@ def main : IO Unit := do
     SFT.Host.EntryIO.println ("ProcessGrammar\t" ++ SFT.Computation.ProcessGrammar.candidateId c ++ "\t" ++ (if SFT.Computation.ProcessGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Computation.ProcessGrammar.exactForm c ++ "\t" ++ SFT.Computation.ProcessGrammar.decisionReason c)
 
 
+
+private def parityPart2 : IO Unit := do
   for c in SFT.Computation.AssemblyGrammar.candidates do
     SFT.Host.EntryIO.println ("AssemblyGrammar\t" ++ SFT.Computation.AssemblyGrammar.candidateId c ++ "\t" ++ (if SFT.Computation.AssemblyGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Computation.AssemblyGrammar.exactForm c ++ "\t" ++ SFT.Computation.AssemblyGrammar.decisionReason c)
 
@@ -243,6 +248,8 @@ def main : IO Unit := do
     SFT.Host.EntryIO.println ("ApproximationGrammar\t" ++ SFT.Computation.ApproximationGrammar.candidateId c ++ "\t" ++ (if SFT.Computation.ApproximationGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Computation.ApproximationGrammar.exactForm c ++ "\t" ++ SFT.Computation.ApproximationGrammar.decisionReason c)
 
 
+
+private def parityPart3 : IO Unit := do
   for c in SFT.Computation.ParameterizedGrammar.candidates do
     SFT.Host.EntryIO.println ("ParameterizedGrammar\t" ++ SFT.Computation.ParameterizedGrammar.candidateId c ++ "\t" ++ (if SFT.Computation.ParameterizedGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Computation.ParameterizedGrammar.exactForm c ++ "\t" ++ SFT.Computation.ParameterizedGrammar.decisionReason c)
 
@@ -339,6 +346,8 @@ def main : IO Unit := do
     SFT.Host.EntryIO.println ("CorrectnessGrammar\t" ++ SFT.Computation.CorrectnessGrammar.candidateId c ++ "\t" ++ (if SFT.Computation.CorrectnessGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Computation.CorrectnessGrammar.exactForm c ++ "\t" ++ SFT.Computation.CorrectnessGrammar.decisionReason c)
 
 
+
+private def parityPart4 : IO Unit := do
   for c in SFT.Computation.SpecificationGrammar.candidates do
     SFT.Host.EntryIO.println ("SpecificationGrammar\t" ++ SFT.Computation.SpecificationGrammar.candidateId c ++ "\t" ++ (if SFT.Computation.SpecificationGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Computation.SpecificationGrammar.exactForm c ++ "\t" ++ SFT.Computation.SpecificationGrammar.decisionReason c)
 
@@ -435,6 +444,8 @@ def main : IO Unit := do
     SFT.Host.EntryIO.println ("OneWaynessGrammar\t" ++ SFT.Computation.OneWaynessGrammar.candidateId c ++ "\t" ++ (if SFT.Computation.OneWaynessGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Computation.OneWaynessGrammar.exactForm c ++ "\t" ++ SFT.Computation.OneWaynessGrammar.decisionReason c)
 
 
+
+private def parityPart5 : IO Unit := do
   for c in SFT.Computation.SecrecyGrammar.candidates do
     SFT.Host.EntryIO.println ("SecrecyGrammar\t" ++ SFT.Computation.SecrecyGrammar.candidateId c ++ "\t" ++ (if SFT.Computation.SecrecyGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Computation.SecrecyGrammar.exactForm c ++ "\t" ++ SFT.Computation.SecrecyGrammar.decisionReason c)
 
@@ -531,6 +542,8 @@ def main : IO Unit := do
     SFT.Host.EntryIO.println ("LearningLimitsGrammar\t" ++ SFT.Computation.LearningLimitsGrammar.candidateId c ++ "\t" ++ (if SFT.Computation.LearningLimitsGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Computation.LearningLimitsGrammar.exactForm c ++ "\t" ++ SFT.Computation.LearningLimitsGrammar.decisionReason c)
 
 
+
+private def parityPart6 : IO Unit := do
   for c in SFT.Computation.InterpretabilityGrammar.candidates do
     SFT.Host.EntryIO.println ("InterpretabilityGrammar\t" ++ SFT.Computation.InterpretabilityGrammar.candidateId c ++ "\t" ++ (if SFT.Computation.InterpretabilityGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Computation.InterpretabilityGrammar.exactForm c ++ "\t" ++ SFT.Computation.InterpretabilityGrammar.decisionReason c)
 
@@ -605,6 +618,8 @@ def main : IO Unit := do
   for c in SFT.QuantumComputation.GateLawGrammar.candidates do
     SFT.Host.EntryIO.println ("GateLawGrammar\t" ++ SFT.QuantumComputation.GateLawGrammar.candidateId c ++ "\t" ++ (if SFT.QuantumComputation.GateLawGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.QuantumComputation.GateLawGrammar.exactForm c ++ "\t" ++ SFT.QuantumComputation.GateLawGrammar.decisionReason c)
 
+
+private def parityPart7 : IO Unit := do
   for c in SFT.QuantumComputation.CircuitGrammar.candidates do
     SFT.Host.EntryIO.println ("CircuitGrammar\t" ++ SFT.QuantumComputation.CircuitGrammar.candidateId c ++ "\t" ++ (if SFT.QuantumComputation.CircuitGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.QuantumComputation.CircuitGrammar.exactForm c ++ "\t" ++ SFT.QuantumComputation.CircuitGrammar.decisionReason c)
 
@@ -682,6 +697,8 @@ def main : IO Unit := do
     SFT.Host.EntryIO.println ("LimitContinuumGrammar\t" ++ SFT.Mathematics.LimitContinuumGrammar.candidateId c ++ "\t" ++ (if SFT.Mathematics.LimitContinuumGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Mathematics.LimitContinuumGrammar.exactForm c ++ "\t" ++ SFT.Mathematics.LimitContinuumGrammar.decisionReason c)
 
 
+
+private def parityPart8 : IO Unit := do
   for c in SFT.Physics.VacuumOddGrammar.candidates do
     SFT.Host.EntryIO.println ("VacuumOddGrammar\t" ++ SFT.Physics.VacuumOddGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.VacuumOddGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.VacuumOddGrammar.exactForm c ++ "\t" ++ SFT.Physics.VacuumOddGrammar.decisionReason c)
 
@@ -754,6 +771,8 @@ def main : IO Unit := do
   for c in SFT.Physics.ConservationGrammar.candidates do
     SFT.Host.EntryIO.println ("ConservationGrammar\t" ++ SFT.Physics.ConservationGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.ConservationGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.ConservationGrammar.exactForm c ++ "\t" ++ SFT.Physics.ConservationGrammar.decisionReason c)
 
+
+private def parityPart9 : IO Unit := do
   for c in SFT.Physics.ConstraintOscillationGrammar.candidates do
     SFT.Host.EntryIO.println ("ConstraintOscillationGrammar\t" ++ SFT.Physics.ConstraintOscillationGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.ConstraintOscillationGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.ConstraintOscillationGrammar.exactForm c ++ "\t" ++ SFT.Physics.ConstraintOscillationGrammar.decisionReason c)
 
@@ -826,6 +845,8 @@ def main : IO Unit := do
   for c in SFT.Physics.PolarizationGrammar.candidates do
     SFT.Host.EntryIO.println ("PolarizationGrammar\t" ++ SFT.Physics.PolarizationGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.PolarizationGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.PolarizationGrammar.exactForm c ++ "\t" ++ SFT.Physics.PolarizationGrammar.decisionReason c)
 
+
+private def parityPart10 : IO Unit := do
   for c in SFT.Physics.DispersionGrammar.candidates do
     SFT.Host.EntryIO.println ("DispersionGrammar\t" ++ SFT.Physics.DispersionGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.DispersionGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.DispersionGrammar.exactForm c ++ "\t" ++ SFT.Physics.DispersionGrammar.decisionReason c)
 
@@ -898,6 +919,8 @@ def main : IO Unit := do
   for c in SFT.Physics.ParticleSpectrumGrammar.candidates do
     SFT.Host.EntryIO.println ("ParticleSpectrumGrammar\t" ++ SFT.Physics.ParticleSpectrumGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.ParticleSpectrumGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.ParticleSpectrumGrammar.exactForm c ++ "\t" ++ SFT.Physics.ParticleSpectrumGrammar.decisionReason c)
 
+
+private def parityPart11 : IO Unit := do
   for c in SFT.Physics.CompositeHadronsGrammar.candidates do
     SFT.Host.EntryIO.println ("CompositeHadronsGrammar\t" ++ SFT.Physics.CompositeHadronsGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.CompositeHadronsGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.CompositeHadronsGrammar.exactForm c ++ "\t" ++ SFT.Physics.CompositeHadronsGrammar.decisionReason c)
 
@@ -970,6 +993,8 @@ def main : IO Unit := do
   for c in SFT.Physics.SpacetimeClockRateGrammar.candidates do
     SFT.Host.EntryIO.println ("SpacetimeClockRateGrammar\t" ++ SFT.Physics.SpacetimeClockRateGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.SpacetimeClockRateGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.SpacetimeClockRateGrammar.exactForm c ++ "\t" ++ SFT.Physics.SpacetimeClockRateGrammar.decisionReason c)
 
+
+private def parityPart12 : IO Unit := do
   for c in SFT.Physics.SpacetimeLengthRelationGrammar.candidates do
     SFT.Host.EntryIO.println ("SpacetimeLengthRelationGrammar\t" ++ SFT.Physics.SpacetimeLengthRelationGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.SpacetimeLengthRelationGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.SpacetimeLengthRelationGrammar.exactForm c ++ "\t" ++ SFT.Physics.SpacetimeLengthRelationGrammar.decisionReason c)
 
@@ -1042,6 +1067,8 @@ def main : IO Unit := do
   for c in SFT.Physics.HeatWorkGrammar.candidates do
     SFT.Host.EntryIO.println ("HeatWorkGrammar\t" ++ SFT.Physics.HeatWorkGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.HeatWorkGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.HeatWorkGrammar.exactForm c ++ "\t" ++ SFT.Physics.HeatWorkGrammar.decisionReason c)
 
+
+private def parityPart13 : IO Unit := do
   for c in SFT.Physics.FirstLawGrammar.candidates do
     SFT.Host.EntryIO.println ("FirstLawGrammar\t" ++ SFT.Physics.FirstLawGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.FirstLawGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.FirstLawGrammar.exactForm c ++ "\t" ++ SFT.Physics.FirstLawGrammar.decisionReason c)
 
@@ -1114,6 +1141,8 @@ def main : IO Unit := do
   for c in SFT.Physics.InviscidGrammar.candidates do
     SFT.Host.EntryIO.println ("InviscidGrammar\t" ++ SFT.Physics.InviscidGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.InviscidGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.InviscidGrammar.exactForm c ++ "\t" ++ SFT.Physics.InviscidGrammar.decisionReason c)
 
+
+private def parityPart14 : IO Unit := do
   for c in SFT.Physics.ViscosityGrammar.candidates do
     SFT.Host.EntryIO.println ("ViscosityGrammar\t" ++ SFT.Physics.ViscosityGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.ViscosityGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.ViscosityGrammar.exactForm c ++ "\t" ++ SFT.Physics.ViscosityGrammar.decisionReason c)
 
@@ -1186,6 +1215,8 @@ def main : IO Unit := do
   for c in SFT.Chemistry.PeriodicRecurrenceGrammar.candidates do
     SFT.Host.EntryIO.println ("PeriodicRecurrenceGrammar\t" ++ SFT.Chemistry.PeriodicRecurrenceGrammar.candidateId c ++ "\t" ++ (if SFT.Chemistry.PeriodicRecurrenceGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Chemistry.PeriodicRecurrenceGrammar.exactForm c ++ "\t" ++ SFT.Chemistry.PeriodicRecurrenceGrammar.decisionReason c)
 
+
+private def parityPart15 : IO Unit := do
   for c in SFT.Chemistry.GroupPeriodGrammar.candidates do
     SFT.Host.EntryIO.println ("GroupPeriodGrammar\t" ++ SFT.Chemistry.GroupPeriodGrammar.candidateId c ++ "\t" ++ (if SFT.Chemistry.GroupPeriodGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Chemistry.GroupPeriodGrammar.exactForm c ++ "\t" ++ SFT.Chemistry.GroupPeriodGrammar.decisionReason c)
 
@@ -1258,6 +1289,8 @@ def main : IO Unit := do
   for c in SFT.Chemistry.AcidbaseGrammar.candidates do
     SFT.Host.EntryIO.println ("AcidbaseGrammar\t" ++ SFT.Chemistry.AcidbaseGrammar.candidateId c ++ "\t" ++ (if SFT.Chemistry.AcidbaseGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Chemistry.AcidbaseGrammar.exactForm c ++ "\t" ++ SFT.Chemistry.AcidbaseGrammar.decisionReason c)
 
+
+private def parityPart16 : IO Unit := do
   for c in SFT.Chemistry.ProtonGrammar.candidates do
     SFT.Host.EntryIO.println ("ProtonGrammar\t" ++ SFT.Chemistry.ProtonGrammar.candidateId c ++ "\t" ++ (if SFT.Chemistry.ProtonGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Chemistry.ProtonGrammar.exactForm c ++ "\t" ++ SFT.Chemistry.ProtonGrammar.decisionReason c)
 
@@ -1330,6 +1363,8 @@ def main : IO Unit := do
   for c in SFT.Chemistry.SelectivityGrammar.candidates do
     SFT.Host.EntryIO.println ("SelectivityGrammar\t" ++ SFT.Chemistry.SelectivityGrammar.candidateId c ++ "\t" ++ (if SFT.Chemistry.SelectivityGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Chemistry.SelectivityGrammar.exactForm c ++ "\t" ++ SFT.Chemistry.SelectivityGrammar.decisionReason c)
 
+
+private def parityPart17 : IO Unit := do
   for c in SFT.Chemistry.ReactionNetGrammar.candidates do
     SFT.Host.EntryIO.println ("ReactionNetGrammar\t" ++ SFT.Chemistry.ReactionNetGrammar.candidateId c ++ "\t" ++ (if SFT.Chemistry.ReactionNetGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Chemistry.ReactionNetGrammar.exactForm c ++ "\t" ++ SFT.Chemistry.ReactionNetGrammar.decisionReason c)
 
@@ -1402,6 +1437,8 @@ def main : IO Unit := do
   for c in SFT.Physics.AtomicBoundaryGrammar.candidates do
     SFT.Host.EntryIO.println ("AtomicBoundaryGrammar\t" ++ SFT.Physics.AtomicBoundaryGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.AtomicBoundaryGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.AtomicBoundaryGrammar.exactForm c ++ "\t" ++ SFT.Physics.AtomicBoundaryGrammar.decisionReason c)
 
+
+private def parityPart18 : IO Unit := do
   for c in SFT.Physics.AlphaIntervalGrammar.candidates do
     SFT.Host.EntryIO.println ("AlphaIntervalGrammar\t" ++ SFT.Physics.AlphaIntervalGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.AlphaIntervalGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.AlphaIntervalGrammar.exactForm c ++ "\t" ++ SFT.Physics.AlphaIntervalGrammar.decisionReason c)
 
@@ -1474,6 +1511,8 @@ def main : IO Unit := do
   for c in SFT.Materials.PhononGrammar.candidates do
     SFT.Host.EntryIO.println ("PhononGrammar\t" ++ SFT.Materials.PhononGrammar.candidateId c ++ "\t" ++ (if SFT.Materials.PhononGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Materials.PhononGrammar.exactForm c ++ "\t" ++ SFT.Materials.PhononGrammar.decisionReason c)
 
+
+private def parityPart19 : IO Unit := do
   for c in SFT.Materials.PointDefectGrammar.candidates do
     SFT.Host.EntryIO.println ("PointDefectGrammar\t" ++ SFT.Materials.PointDefectGrammar.candidateId c ++ "\t" ++ (if SFT.Materials.PointDefectGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Materials.PointDefectGrammar.exactForm c ++ "\t" ++ SFT.Materials.PointDefectGrammar.decisionReason c)
 
@@ -1546,6 +1585,8 @@ def main : IO Unit := do
   for c in SFT.Materials.MaterialInvariantGrammar.candidates do
     SFT.Host.EntryIO.println ("MaterialInvariantGrammar\t" ++ SFT.Materials.MaterialInvariantGrammar.candidateId c ++ "\t" ++ (if SFT.Materials.MaterialInvariantGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Materials.MaterialInvariantGrammar.exactForm c ++ "\t" ++ SFT.Materials.MaterialInvariantGrammar.decisionReason c)
 
+
+private def parityPart20 : IO Unit := do
   for c in SFT.Materials.BulkBoundaryGrammar.candidates do
     SFT.Host.EntryIO.println ("BulkBoundaryGrammar\t" ++ SFT.Materials.BulkBoundaryGrammar.candidateId c ++ "\t" ++ (if SFT.Materials.BulkBoundaryGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Materials.BulkBoundaryGrammar.exactForm c ++ "\t" ++ SFT.Materials.BulkBoundaryGrammar.decisionReason c)
 
@@ -1618,6 +1659,8 @@ def main : IO Unit := do
   for c in SFT.Materials.BulkMaterialGrammar.candidates do
     SFT.Host.EntryIO.println ("BulkMaterialGrammar\t" ++ SFT.Materials.BulkMaterialGrammar.candidateId c ++ "\t" ++ (if SFT.Materials.BulkMaterialGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Materials.BulkMaterialGrammar.exactForm c ++ "\t" ++ SFT.Materials.BulkMaterialGrammar.decisionReason c)
 
+
+private def parityPart21 : IO Unit := do
   for c in SFT.Materials.AnisotropyMaterialGrammar.candidates do
     SFT.Host.EntryIO.println ("AnisotropyMaterialGrammar\t" ++ SFT.Materials.AnisotropyMaterialGrammar.candidateId c ++ "\t" ++ (if SFT.Materials.AnisotropyMaterialGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Materials.AnisotropyMaterialGrammar.exactForm c ++ "\t" ++ SFT.Materials.AnisotropyMaterialGrammar.decisionReason c)
 
@@ -1690,6 +1733,8 @@ def main : IO Unit := do
   for c in SFT.Mathematics.PrimePairGrammar.candidates do
     SFT.Host.EntryIO.println ("PrimePairGrammar\t" ++ SFT.Mathematics.PrimePairGrammar.candidateId c ++ "\t" ++ (if SFT.Mathematics.PrimePairGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Mathematics.PrimePairGrammar.exactForm c ++ "\t" ++ SFT.Mathematics.PrimePairGrammar.decisionReason c)
 
+
+private def parityPart22 : IO Unit := do
   for c in SFT.Mathematics.RiemannMirrorGrammar.candidates do
     SFT.Host.EntryIO.println ("RiemannMirrorGrammar\t" ++ SFT.Mathematics.RiemannMirrorGrammar.candidateId c ++ "\t" ++ (if SFT.Mathematics.RiemannMirrorGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Mathematics.RiemannMirrorGrammar.exactForm c ++ "\t" ++ SFT.Mathematics.RiemannMirrorGrammar.decisionReason c)
 
@@ -1762,6 +1807,8 @@ def main : IO Unit := do
   for c in SFT.Physics.StationaryGrammar.candidates do
     SFT.Host.EntryIO.println ("StationaryGrammar\t" ++ SFT.Physics.StationaryGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.StationaryGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.StationaryGrammar.exactForm c ++ "\t" ++ SFT.Physics.StationaryGrammar.decisionReason c)
 
+
+private def parityPart23 : IO Unit := do
   for c in SFT.Physics.TwoHandGrammar.candidates do
     SFT.Host.EntryIO.println ("TwoHandGrammar\t" ++ SFT.Physics.TwoHandGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.TwoHandGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.TwoHandGrammar.exactForm c ++ "\t" ++ SFT.Physics.TwoHandGrammar.decisionReason c)
 
@@ -1834,6 +1881,8 @@ def main : IO Unit := do
   for c in SFT.Physics.WormholeEntryGrammar.candidates do
     SFT.Host.EntryIO.println ("WormholeEntryGrammar\t" ++ SFT.Physics.WormholeEntryGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.WormholeEntryGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.WormholeEntryGrammar.exactForm c ++ "\t" ++ SFT.Physics.WormholeEntryGrammar.decisionReason c)
 
+
+private def parityPart24 : IO Unit := do
   for c in SFT.Physics.WarpEntryGrammar.candidates do
     SFT.Host.EntryIO.println ("WarpEntryGrammar\t" ++ SFT.Physics.WarpEntryGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.WarpEntryGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.WarpEntryGrammar.exactForm c ++ "\t" ++ SFT.Physics.WarpEntryGrammar.decisionReason c)
 
@@ -1906,6 +1955,8 @@ def main : IO Unit := do
   for c in SFT.Physics.MassRatioFamilyEntryGrammar.candidates do
     SFT.Host.EntryIO.println ("MassRatioFamilyEntryGrammar\t" ++ SFT.Physics.MassRatioFamilyEntryGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.MassRatioFamilyEntryGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.MassRatioFamilyEntryGrammar.exactForm c ++ "\t" ++ SFT.Physics.MassRatioFamilyEntryGrammar.decisionReason c)
 
+
+private def parityPart25 : IO Unit := do
   for c in SFT.Physics.MirrorMassClosureEntryGrammar.candidates do
     SFT.Host.EntryIO.println ("MirrorMassClosureEntryGrammar\t" ++ SFT.Physics.MirrorMassClosureEntryGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.MirrorMassClosureEntryGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.MirrorMassClosureEntryGrammar.exactForm c ++ "\t" ++ SFT.Physics.MirrorMassClosureEntryGrammar.decisionReason c)
 
@@ -1978,6 +2029,8 @@ def main : IO Unit := do
   for c in SFT.Physics.AtomicTransitionRateEntryGrammar.candidates do
     SFT.Host.EntryIO.println ("AtomicTransitionRateEntryGrammar\t" ++ SFT.Physics.AtomicTransitionRateEntryGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.AtomicTransitionRateEntryGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.AtomicTransitionRateEntryGrammar.exactForm c ++ "\t" ++ SFT.Physics.AtomicTransitionRateEntryGrammar.decisionReason c)
 
+
+private def parityPart26 : IO Unit := do
   for c in SFT.Physics.AtomicFieldSplittingEntryGrammar.candidates do
     SFT.Host.EntryIO.println ("AtomicFieldSplittingEntryGrammar\t" ++ SFT.Physics.AtomicFieldSplittingEntryGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.AtomicFieldSplittingEntryGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.AtomicFieldSplittingEntryGrammar.exactForm c ++ "\t" ++ SFT.Physics.AtomicFieldSplittingEntryGrammar.decisionReason c)
 
@@ -2050,6 +2103,8 @@ def main : IO Unit := do
   for c in SFT.Physics.SymmetryActionGrammar.candidates do
     SFT.Host.EntryIO.println ("SymmetryActionGrammar\t" ++ SFT.Physics.SymmetryActionGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.SymmetryActionGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.SymmetryActionGrammar.exactForm c ++ "\t" ++ SFT.Physics.SymmetryActionGrammar.decisionReason c)
 
+
+private def parityPart27 : IO Unit := do
   for c in SFT.Physics.ScatteringPartitionPathGrammar.candidates do
     SFT.Host.EntryIO.println ("ScatteringPartitionPathGrammar\t" ++ SFT.Physics.ScatteringPartitionPathGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.ScatteringPartitionPathGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.ScatteringPartitionPathGrammar.exactForm c ++ "\t" ++ SFT.Physics.ScatteringPartitionPathGrammar.decisionReason c)
 
@@ -2088,3 +2143,33 @@ def main : IO Unit := do
 
   for c in SFT.Physics.ProtonRadiusGrammar.candidates do
     SFT.Host.EntryIO.println ("ProtonRadiusGrammar\t" ++ SFT.Physics.ProtonRadiusGrammar.candidateId c ++ "\t" ++ (if SFT.Physics.ProtonRadiusGrammar.survives c then "true" else "false") ++ "\t" ++ SFT.Physics.ProtonRadiusGrammar.exactForm c ++ "\t" ++ SFT.Physics.ProtonRadiusGrammar.decisionReason c)
+
+def main : IO Unit := do
+  parityPart0
+  parityPart1
+  parityPart2
+  parityPart3
+  parityPart4
+  parityPart5
+  parityPart6
+  parityPart7
+  parityPart8
+  parityPart9
+  parityPart10
+  parityPart11
+  parityPart12
+  parityPart13
+  parityPart14
+  parityPart15
+  parityPart16
+  parityPart17
+  parityPart18
+  parityPart19
+  parityPart20
+  parityPart21
+  parityPart22
+  parityPart23
+  parityPart24
+  parityPart25
+  parityPart26
+  parityPart27

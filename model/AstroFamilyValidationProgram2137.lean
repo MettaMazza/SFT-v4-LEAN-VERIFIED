@@ -16,8 +16,8 @@ def convert : Nat → SFT.Host.EntryIO.Json → Except String CJ
   | .bool b => .ok (.boolean b)
   | .num _ => do return .integer (← j.getInt?)
   | .str s => .ok (.text s)
-  | .arr xs => do return .array (← xs.toList.mapM (convert n))
-  | .obj fs => do return .object (← fs.toList.mapM fun (k,v) => do return (k,← convert n v))
+  | .arr xs => do return .array (← xs.mapM (convert n))
+  | .obj fs => do return .object (← fs.mapM fun (k,v) => do return (k,← convert n v))
 def field (j : SFT.Host.EntryIO.Json) (name : String) := j.getObjVal? name
 def text (j : SFT.Host.EntryIO.Json) (name : String) := j.getObjValAs? String name
 def items (j : SFT.Host.EntryIO.Json) (name : String) : Except String (List SFT.Host.EntryIO.Json) := do

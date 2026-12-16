@@ -2,11 +2,30 @@ import SFT.Chemistry.InorganicNetwork
 namespace SFT.Chemistry.InorganicNetworkBoundary
 open SFT.Host SFT.Physics.CapabilityValues InorganicNetwork
 open InorganicColour (distinctLabels)
+set_option genInjectivity false in
 inductive StepValue where
  | lewis : Lewis → StepValue
  | redox : Redox → StepValue
  | other : Value → StepValue
 
+theorem StepValue.lewis.inj {a0 b0 : Lewis} (h : StepValue.lewis a0 = StepValue.lewis b0) : a0 = b0 := by cases h; exact rfl
+theorem StepValue.lewis.inj_iff {a0 b0 : Lewis} : StepValue.lewis a0 = StepValue.lewis b0 ↔ a0 = b0 := by
+  refine ⟨StepValue.lewis.inj,?_⟩
+  rintro h0
+  cases h0
+  rfl
+theorem StepValue.redox.inj {a0 b0 : Redox} (h : StepValue.redox a0 = StepValue.redox b0) : a0 = b0 := by cases h; exact rfl
+theorem StepValue.redox.inj_iff {a0 b0 : Redox} : StepValue.redox a0 = StepValue.redox b0 ↔ a0 = b0 := by
+  refine ⟨StepValue.redox.inj,?_⟩
+  rintro h0
+  cases h0
+  rfl
+theorem StepValue.other.inj {a0 b0 : Value} (h : StepValue.other a0 = StepValue.other b0) : a0 = b0 := by cases h; exact rfl
+theorem StepValue.other.inj_iff {a0 b0 : Value} : StepValue.other a0 = StepValue.other b0 ↔ a0 = b0 := by
+  refine ⟨StepValue.other.inj,?_⟩
+  rintro h0
+  cases h0
+  rfl
 def acidRow : StepValue → Except String Lewis
  | .lewis s => .ok s
  | .redox _ | .other _ => .error "acid/base transition support is invalid"

@@ -10,6 +10,7 @@ def carrierAtoms : IonTransfer.Carrier → List ElementIdentity.Atom
  | .molecular first rest _ => first::rest
 
 -- Mass remains a source-bound exact reading; it is not replaced by mass number.
+set_option genInjectivity false in
 structure Ion where
  state : IonTransfer.State
  orientation : IonTransfer.Held
@@ -19,6 +20,25 @@ structure Ion where
  completeIsotopes : isotopes.map IsotopeFamily.Nuclide.atom=carrierAtoms state.carrier
  mass : PositiveFraction
  massSource : SFT.Host.Canonical.Value
+
+theorem Ion.mk.inj {state : SFT.Chemistry.IonTransfer.State} {orientation : SFT.Chemistry.IonTransfer.Held} {magnitude : SFT.Physics.CapabilityValues.PositiveCount} {chargeBound : SFT.Chemistry.IonTransfer.charge state = SFT.Chemistry.IonTransfer.Net.charged orientation (SFT.Physics.CapabilityValues.PositiveCount.value magnitude) magnitude.positive} {isotopes : List SFT.Chemistry.IsotopeFamily.Nuclide} {completeIsotopes : List.map SFT.Chemistry.IsotopeFamily.Nuclide.atom isotopes = carrierAtoms (SFT.Chemistry.IonTransfer.State.carrier state)} {mass : SFT.Foundation.ExactOperations.PositiveFraction} {massSource : SFT.Host.Canonical.Value} {state_1 : SFT.Chemistry.IonTransfer.State} {orientation_1 : SFT.Chemistry.IonTransfer.Held} {magnitude_1 : SFT.Physics.CapabilityValues.PositiveCount} {chargeBound_1 : SFT.Chemistry.IonTransfer.charge state_1 = SFT.Chemistry.IonTransfer.Net.charged orientation_1 (SFT.Physics.CapabilityValues.PositiveCount.value magnitude_1) magnitude_1.positive} {isotopes_1 : List SFT.Chemistry.IsotopeFamily.Nuclide} {completeIsotopes_1 : List.map SFT.Chemistry.IsotopeFamily.Nuclide.atom isotopes_1 = carrierAtoms (SFT.Chemistry.IonTransfer.State.carrier state_1)} {mass_1 : SFT.Foundation.ExactOperations.PositiveFraction} {massSource_1 : SFT.Host.Canonical.Value} (h : Ion.mk state orientation magnitude chargeBound isotopes completeIsotopes mass massSource = Ion.mk state_1 orientation_1 magnitude_1 chargeBound_1 isotopes_1 completeIsotopes_1 mass_1 massSource_1) :
+    state = state_1 ∧ orientation = orientation_1 ∧ magnitude = magnitude_1 ∧ isotopes = isotopes_1 ∧ mass = mass_1 ∧ massSource = massSource_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Ion.mk.inj_iff {state : SFT.Chemistry.IonTransfer.State} {orientation : SFT.Chemistry.IonTransfer.Held} {magnitude : SFT.Physics.CapabilityValues.PositiveCount} {chargeBound : SFT.Chemistry.IonTransfer.charge state = SFT.Chemistry.IonTransfer.Net.charged orientation (SFT.Physics.CapabilityValues.PositiveCount.value magnitude) magnitude.positive} {isotopes : List SFT.Chemistry.IsotopeFamily.Nuclide} {completeIsotopes : List.map SFT.Chemistry.IsotopeFamily.Nuclide.atom isotopes = carrierAtoms (SFT.Chemistry.IonTransfer.State.carrier state)} {mass : SFT.Foundation.ExactOperations.PositiveFraction} {massSource : SFT.Host.Canonical.Value} {state_1 : SFT.Chemistry.IonTransfer.State} {orientation_1 : SFT.Chemistry.IonTransfer.Held} {magnitude_1 : SFT.Physics.CapabilityValues.PositiveCount} {chargeBound_1 : SFT.Chemistry.IonTransfer.charge state_1 = SFT.Chemistry.IonTransfer.Net.charged orientation_1 (SFT.Physics.CapabilityValues.PositiveCount.value magnitude_1) magnitude_1.positive} {isotopes_1 : List SFT.Chemistry.IsotopeFamily.Nuclide} {completeIsotopes_1 : List.map SFT.Chemistry.IsotopeFamily.Nuclide.atom isotopes_1 = carrierAtoms (SFT.Chemistry.IonTransfer.State.carrier state_1)} {mass_1 : SFT.Foundation.ExactOperations.PositiveFraction} {massSource_1 : SFT.Host.Canonical.Value} :
+    Ion.mk state orientation magnitude chargeBound isotopes completeIsotopes mass massSource = Ion.mk state_1 orientation_1 magnitude_1 chargeBound_1 isotopes_1 completeIsotopes_1 mass_1 massSource_1 ↔ state = state_1 ∧ orientation = orientation_1 ∧ magnitude = magnitude_1 ∧ isotopes = isotopes_1 ∧ mass = mass_1 ∧ massSource = massSource_1 := by
+  constructor
+  · exact Ion.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    rfl
+
 
 def chargeMagnitude (ion : Ion) : PositiveFraction :=
  normalizePositive ion.magnitude.value 1 ion.magnitude.positive (by decide)
@@ -175,6 +195,7 @@ theorem Origin.mk.inj_iff {x0 x1 x2 y0 y1 y2} : Origin.mk x0 x1 x2 = Origin.mk y
     rfl
 
 
+set_option genInjectivity false in
 structure Spectrum where
  carriers : List NamedRow
  origins : List Origin
@@ -182,6 +203,24 @@ structure Spectrum where
  ionizationMethod : SFT.Physics.CapabilityValues.HeldLabel
  conditions : SFT.Host.Canonical.Value
  instrument : SFT.Host.Canonical.Value
+
+theorem Spectrum.mk.inj {carriers : List NamedRow} {origins : List Origin} {completeOrigins : ∀ (origin : Origin), origin ∈ origins → Origin.precursor origin ∈ carriers ∧ Origin.fragment origin ∈ carriers} {ionizationMethod : SFT.Physics.CapabilityValues.HeldLabel} {conditions instrument : SFT.Host.Canonical.Value} {carriers_1 : List NamedRow} {origins_1 : List Origin} {completeOrigins_1 : ∀ (origin : Origin), origin ∈ origins_1 → Origin.precursor origin ∈ carriers_1 ∧ Origin.fragment origin ∈ carriers_1} {ionizationMethod_1 : SFT.Physics.CapabilityValues.HeldLabel} {conditions_1 instrument_1 : SFT.Host.Canonical.Value} (h : Spectrum.mk carriers origins completeOrigins ionizationMethod conditions instrument = Spectrum.mk carriers_1 origins_1 completeOrigins_1 ionizationMethod_1 conditions_1 instrument_1) :
+    carriers = carriers_1 ∧ origins = origins_1 ∧ ionizationMethod = ionizationMethod_1 ∧ conditions = conditions_1 ∧ instrument = instrument_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Spectrum.mk.inj_iff {carriers : List NamedRow} {origins : List Origin} {completeOrigins : ∀ (origin : Origin), origin ∈ origins → Origin.precursor origin ∈ carriers ∧ Origin.fragment origin ∈ carriers} {ionizationMethod : SFT.Physics.CapabilityValues.HeldLabel} {conditions instrument : SFT.Host.Canonical.Value} {carriers_1 : List NamedRow} {origins_1 : List Origin} {completeOrigins_1 : ∀ (origin : Origin), origin ∈ origins_1 → Origin.precursor origin ∈ carriers_1 ∧ Origin.fragment origin ∈ carriers_1} {ionizationMethod_1 : SFT.Physics.CapabilityValues.HeldLabel} {conditions_1 instrument_1 : SFT.Host.Canonical.Value} :
+    Spectrum.mk carriers origins completeOrigins ionizationMethod conditions instrument = Spectrum.mk carriers_1 origins_1 completeOrigins_1 ionizationMethod_1 conditions_1 instrument_1 ↔ carriers = carriers_1 ∧ origins = origins_1 ∧ ionizationMethod = ionizationMethod_1 ∧ conditions = conditions_1 ∧ instrument = instrument_1 := by
+  constructor
+  · exact Spectrum.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 def rows (spectrum : Spectrum) := spectrum.carriers.map NamedRow.row
 def trace (spectrum : Spectrum) := responseTrace (rows spectrum)
@@ -217,11 +256,27 @@ def appendFragment (spectrum : Spectrum) (origin : Origin) (held : origin.precur
 
 -- Decomposition paths retain full source-bound endpoint records, not merely
 -- equal display names; every step belongs to the declared origin ledger.
+set_option genInjectivity false in
 inductive DecompositionPath (origins : List Origin) : NamedRow → NamedRow → Type where
  | first (origin : Origin) (held : origin∈origins) : DecompositionPath origins origin.precursor origin.fragment
  | next {first middle : NamedRow} (history : DecompositionPath origins first middle)
    (origin : Origin) (held : origin∈origins) (bound : origin.precursor=middle) :
    DecompositionPath origins first origin.fragment
+
+theorem DecompositionPath.next.inj {origins : List Origin} {first middle : NamedRow} {history : DecompositionPath origins first middle} {origin : Origin} {held : origin ∈ origins} {bound : Origin.precursor origin = middle} {middle_1 : NamedRow} {history_1 : DecompositionPath origins first middle_1} {held_1 : origin ∈ origins} {bound_1 : Origin.precursor origin = middle_1} (h : DecompositionPath.next history origin held bound = DecompositionPath.next history_1 origin held_1 bound_1) :
+    middle = middle_1 ∧ history ≍ history_1 := by
+  cases h
+  exact ⟨rfl, HEq.rfl⟩
+
+theorem DecompositionPath.next.inj_iff {origins : List Origin} {first middle : NamedRow} {history : DecompositionPath origins first middle} {origin : Origin} {held : origin ∈ origins} {bound : Origin.precursor origin = middle} {middle_1 : NamedRow} {history_1 : DecompositionPath origins first middle_1} {held_1 : origin ∈ origins} {bound_1 : Origin.precursor origin = middle_1} :
+    DecompositionPath.next history origin held bound = DecompositionPath.next history_1 origin held_1 bound_1 ↔ middle = middle_1 ∧ history ≍ history_1 := by
+  constructor
+  · exact DecompositionPath.next.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 def pathRecords {origins : List Origin} {first last : NamedRow} :
  DecompositionPath origins first last → List Origin

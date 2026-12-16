@@ -3,9 +3,25 @@ namespace SFT.Physics.WavePeriodFrequency
 open MechanicalEvents SFT.Foundation.ExactOperations SFT.Mathematics.ExactRatioRelations
 open SFT.Foundation.FractionReduction
 
+set_option genInjectivity false in
 structure Wave (State Clock : Type) where
   cycle : MechanicalAngularMotion.Cycle State
   reference : MechanicalDuration.Recurrence Clock
+
+theorem Wave.mk.inj {State Clock : Type} {cycle : SFT.Physics.MechanicalAngularMotion.Cycle State} {reference : SFT.Physics.MechanicalDuration.Recurrence Clock} {cycle_1 : SFT.Physics.MechanicalAngularMotion.Cycle State} {reference_1 : SFT.Physics.MechanicalDuration.Recurrence Clock} (h : Wave.mk cycle reference = Wave.mk cycle_1 reference_1) :
+    cycle = cycle_1 ∧ reference = reference_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Wave.mk.inj_iff {State Clock : Type} {cycle : SFT.Physics.MechanicalAngularMotion.Cycle State} {reference : SFT.Physics.MechanicalDuration.Recurrence Clock} {cycle_1 : SFT.Physics.MechanicalAngularMotion.Cycle State} {reference_1 : SFT.Physics.MechanicalDuration.Recurrence Clock} :
+    Wave.mk cycle reference = Wave.mk cycle_1 reference_1 ↔ cycle = cycle_1 ∧ reference = reference_1 := by
+  constructor
+  · exact Wave.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {State Clock : Type}
 

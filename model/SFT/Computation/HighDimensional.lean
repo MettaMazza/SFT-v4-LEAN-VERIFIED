@@ -182,14 +182,14 @@ theorem replayExactly (relation trace : Relation) (initial terminal : List Strin
         else none) = some terminal ↔ _
       constructor
       · intro accepted
-        split at accepted
-        · rename_i same
-          cases same
-          split at accepted
-          · rename_i held
+        by_cases same : source = initial
+        · cases same
+          rw [ite_eq_left rfl] at accepted
+          by_cases held : has relation (initial,target) = true
+          · rw [ite_eq_left held] at accepted
             exact .step ((hasIff _ _).mp held) ((ih target).mp accepted)
-          · cases accepted
-        · cases accepted
+          · rw [ite_eq_right held] at accepted; cases accepted
+        · rw [ite_eq_right same] at accepted; cases accepted
       · intro trace
         cases trace with
         | step held tail =>
@@ -327,17 +327,17 @@ theorem runSource (model : Model) (rows trace : Relation) (initial terminal : Li
     (accepted : run model rows initial trace = some terminal) :
     ∃ relation, sparseRelation model rows = .ok relation ∧
       CoordinateTrace model.axes initial ∧ Execution relation initial trace terminal := by
-  unfold run at accepted
+  rw [run.eq_def] at accepted
   cases relationResult : sparseRelation model rows with
   | error e => rw [relationResult] at accepted; cases accepted
   | ok relation =>
     rw [relationResult] at accepted
-    dsimp only at accepted
-    split at accepted
-    · rename_i initialHeld
+    change (if has (productSupport model.axes) initial then replay relation initial trace else none) = some terminal at accepted
+    by_cases initialHeld : has (productSupport model.axes) initial = true
+    · rw [ite_eq_left initialHeld] at accepted
       exact ⟨relation,rfl,(completeProduct _ _).mp ((hasIff _ _).mp initialHeld),
         (replayExactly relation trace initial terminal).mp accepted⟩
-    · cases accepted
+    · rw [ite_eq_right initialHeld] at accepted; cases accepted
 
 theorem executionTerminal (model : Model) (rows relation trace : Relation)
     (admitted : sparseRelation model rows = .ok relation) (initial terminal : List String)

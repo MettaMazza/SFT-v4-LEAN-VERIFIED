@@ -64,8 +64,16 @@ def graph (atoms : List HeldLabel) (bonds : List Bond) : Except String Graph := 
   throw "conformer generation requires one connected molecular graph"
  return ⟨atoms,sortBonds normalized⟩
 
+set_option genInjectivity false in
 structure Rotor where
  orderedSites : List PositiveCount
+
+theorem Rotor.mk.inj {x y} (h : Rotor.mk x = Rotor.mk y) : x = y := by
+  cases h
+  rfl
+
+theorem Rotor.mk.inj_iff {x y} : Rotor.mk x = Rotor.mk y ↔ x = y :=
+  ⟨Rotor.mk.inj, congrArg Rotor.mk⟩
 
 def validateRotor (rotor : Rotor) (g : Graph) : Except String Unit := do
  if (uniquePositions rotor.orderedSites).length != 4 ||
@@ -119,8 +127,16 @@ def reverseState (a : Alphabet) (state : HeldLabel) : Except String HeldLabel :=
  | none => .error "torsion state is outside the registered alphabet"
  | some result => .ok result
 
+set_option genInjectivity false in
 structure Action where
  image : List PositiveCount
+
+theorem Action.mk.inj {x y} (h : Action.mk x = Action.mk y) : x = y := by
+  cases h
+  rfl
+
+theorem Action.mk.inj_iff {x y} : Action.mk x = Action.mk y ↔ x = y :=
+  ⟨Action.mk.inj, congrArg Action.mk⟩
 
 def action (image : List PositiveCount) : Except String Action :=
  if (uniquePositions image).length != image.length ||

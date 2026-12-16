@@ -32,7 +32,7 @@ theorem nativeDiagonal (prediction : String) (request : Request)
   obtain ⟨opposite,complement,eq⟩ := constructionTrace _ _ constructed
   cases eq
   refine ⟨opposite,complement,?_,?_,?_⟩
-  · simp only [create]; rfl
+  · simp -congrConsts only [create]; rfl
   · refine ⟨.head [],.identity opposite,.head [],?_⟩
     intro action target impossible
     cases impossible

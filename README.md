@@ -2,9 +2,9 @@
 
 This edition presents the complete formalisation of Smithian Fold Theory in Lean 4. It brings together the V1 and V2 derivations and all 2,781 entries in the V3 register.
 
-**[Paper and complete release on Zenodo](https://doi.org/10.5281/zenodo.25120662)** · [Review package](https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/releases/tag/v0.12)
+**[Paper and complete release on Zenodo](https://doi.org/10.5281/zenodo.25265019)** · [Review package](https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/releases/tag/v1.0)
 
-**[Read the paper (PDF)](model/publication/editions/0.12/SFT_PAPER.pdf)** · [Read the manuscript as text](model/publication/editions/0.12/ZENODO_PAPER_DRAFT.txt) · [Review an individual claim](model/milestone2781/review/Guide.md)
+**[Read the paper (PDF)](model/publication/editions/1.0/SFT_PAPER.pdf)** · [Read the manuscript as text](model/publication/editions/1.0/ZENODO_PAPER_DRAFT.txt) · [Review an individual claim](model/milestone2781/review/Guide.md)
 
 **[SFT Absolute Shtuki — Read the paper (PDF)](peer-review/sft-absolute-shtuki-provenance/SFT-Absolute-Shtuki.pdf)** · [Zenodo](https://doi.org/10.5281/zenodo.25240656) · [Lean proofs and evidence](peer-review/sft-absolute-shtuki-provenance/)
 

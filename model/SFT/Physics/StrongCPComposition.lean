@@ -23,10 +23,27 @@ theorem generatedPreserves (s t cell : Nat) (member : (s,t,cell)∈signatures) :
    | tail _ member => exact ih pair.2 member
  exact extract signatures allGeneratedPreserve member
 -- V3 SPEC.induction_base/induction_step: finite paths composed only of generated actions.
+set_option genInjectivity false in
 inductive Path : Nat → Nat → Type where
  | base (sector : Nat) : Path sector sector
  | successor {start current next : Nat} (prior : Path start current) (cell : Nat)
    (generated : (current,next,cell)∈signatures) : Path start next
+
+theorem Path.successor.inj {start current next : Nat} {prior : Path start current} {cell : Nat} {generated : (current, next, cell) ∈ signatures} {current_1 : Nat} {prior_1 : Path start current_1} {cell_1 : Nat} {generated_1 : (current_1, next, cell_1) ∈ signatures} (h : Path.successor prior cell generated = Path.successor prior_1 cell_1 generated_1) :
+    current = current_1 ∧ prior ≍ prior_1 ∧ cell = cell_1 := by
+  cases h
+  exact ⟨rfl, HEq.rfl, rfl⟩
+
+theorem Path.successor.inj_iff {start current next : Nat} {prior : Path start current} {cell : Nat} {generated : (current, next, cell) ∈ signatures} {current_1 : Nat} {prior_1 : Path start current_1} {cell_1 : Nat} {generated_1 : (current_1, next, cell_1) ∈ signatures} :
+    Path.successor prior cell generated = Path.successor prior_1 cell_1 generated_1 ↔ current = current_1 ∧ prior ≍ prior_1 ∧ cell = cell_1 := by
+  constructor
+  · exact Path.successor.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 theorem everyFiniteComposition {start finish : Nat} (path : Path start finish) : start=finish := by
  induction path with
  | base => rfl

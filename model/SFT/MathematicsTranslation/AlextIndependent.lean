@@ -1,14 +1,31 @@
+import SFT.MathematicsTranslation.ArithmeticOperations
+import SFT.Host.RationalArithmetic
+import SFT.Host.DecimalText
 import SFT.Chemistry.HandoffSource
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.AlextIndependent
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
-def val (n p : Nat) (hn : n > 0) (hp : p > 1) : Nat :=
- if h : n%p = 0 then
-  val (n/p) p (Nat.div_pos (Nat.le_of_dvd hn (Nat.dvd_of_mod_eq_zero h)) (by omega)) hp + 1
- else 0
-termination_by n
-decreasing_by exact Nat.div_lt_self hn hp
+private def divisionDepth (p : Nat) (hp : 1 < p) : (bound n : Nat) → n ≤ bound → 0 < n → Nat
+  | 0, _, le, pos => False.elim (Nat.not_le_of_gt pos le)
+  | k+1, n, le, pos =>
+    if h : n % p = 0 then
+      divisionDepth p hp k (n/p)
+        (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le (Arithmetic.exactQuotientSmaller pos hp h) le))
+        (Arithmetic.quotientPositive pos hp h) + 1
+    else 0
 
+def val (n p : Nat) (hn : n > 0) (hp : p > 1) : Nat :=
+  divisionDepth p hp n n (Nat.le_refl _) hn
+
+private def power : Rat → Nat → Rat
+ | _, 0 => 1
+ | x, k+1 => power x k * x
+local instance : Pow Rat Nat := ⟨power⟩
 def witness : Nat → Bool
  | 1 => decide (((7:Rat)/5)^2 < 2 ∧ (2:Rat) < ((3:Rat)/2)^2)
  | 2 => decide (((5:Rat)/4)^3 < 2 ∧ (2:Rat) < ((4:Rat)/3)^3)
@@ -28,15 +45,15 @@ def axes (relation : String) : List (String × String) := [("imported-scalar-fie
 def surface (relation : String) : List String × String :=
  let ds := axes relation
  let forms := ds.foldl (fun acc p => acc.flatMap fun xs => [xs ++ [p.1],xs ++ [p.2]]) ([[]] : List (List String))
- (forms.map (String.intercalate "__"),String.intercalate "__" (ds.map Prod.snd))
+ (forms.map (SFT.Host.Text.intercalate "__"),SFT.Host.Text.intercalate "__" (ds.map Prod.snd))
 
 -- Python dictionary construction retains the last decision for each key.
 def put (ds : List (String × Bool)) (k : String) (b : Bool) :=
  (k,b) :: ds.filter (fun p => p.1 != k)
 
 def reconstruct (cid : String) (sealedDoc : Value) : Except String (Value × Nat) := do
- let some i := ((cid.splitOn "-").getLast?.getD "").toNat? | throw "invalid claim suffix"
- let some relation := relations[if i == 0 then relations.length-1 else i-1]? | throw "relation index out of range"
+ let some i := SFT.Host.DecimalText.parse (((SFT.Host.Text.chars cid).reverse.takeWhile (· != '-')).reverse) | throw "invalid claim suffix"
+ let some relation := (relations.drop (if i == 0 then relations.length-1 else i-1)).head? | throw "relation index out of range"
  let (ids,survivor) := surface relation
  let received ← (← rows (← field sealedDoc "census") "candidates").mapM fun r => str r "candidate_id"
  let mut decisions : List (String × Bool) := []

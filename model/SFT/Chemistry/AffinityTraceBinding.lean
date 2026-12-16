@@ -110,6 +110,7 @@ theorem appendRetainsExactTie (traces : List EndpointTrace) (before : List Affin
  AffinityClosure.Tied (edges traces (before++[fresh])) a b :=
  ⟨appendRetainsEveryComparisonPath _ _ _ _ _ prior.1,appendRetainsEveryComparisonPath _ _ _ _ _ prior.2⟩
 
+set_option genInjectivity false in
 structure BoundComparison where
  comparison : AffinityComparison.Comparison
  first : EndpointTrace
@@ -118,6 +119,22 @@ structure BoundComparison where
  secondIdentity : second.atom=comparison.raw.secondAtom
  firstSupport : first.support=comparison.raw.sharedSupport
  secondSupport : second.support=comparison.raw.sharedSupport
+
+theorem BoundComparison.mk.inj {comparison : SFT.Chemistry.AffinityComparison.Comparison} {first second : EndpointTrace} {firstIdentity : EndpointTrace.atom first = SFT.Chemistry.AffinityComparison.Raw.firstAtom (SFT.Chemistry.AffinityComparison.Comparison.raw comparison)} {secondIdentity : EndpointTrace.atom second = SFT.Chemistry.AffinityComparison.Raw.secondAtom (SFT.Chemistry.AffinityComparison.Comparison.raw comparison)} {firstSupport : EndpointTrace.support first = SFT.Chemistry.AffinityComparison.Raw.sharedSupport (SFT.Chemistry.AffinityComparison.Comparison.raw comparison)} {secondSupport : EndpointTrace.support second = SFT.Chemistry.AffinityComparison.Raw.sharedSupport (SFT.Chemistry.AffinityComparison.Comparison.raw comparison)} {comparison_1 : SFT.Chemistry.AffinityComparison.Comparison} {first_1 second_1 : EndpointTrace} {firstIdentity_1 : EndpointTrace.atom first_1 = SFT.Chemistry.AffinityComparison.Raw.firstAtom (SFT.Chemistry.AffinityComparison.Comparison.raw comparison_1)} {secondIdentity_1 : EndpointTrace.atom second_1 = SFT.Chemistry.AffinityComparison.Raw.secondAtom (SFT.Chemistry.AffinityComparison.Comparison.raw comparison_1)} {firstSupport_1 : EndpointTrace.support first_1 = SFT.Chemistry.AffinityComparison.Raw.sharedSupport (SFT.Chemistry.AffinityComparison.Comparison.raw comparison_1)} {secondSupport_1 : EndpointTrace.support second_1 = SFT.Chemistry.AffinityComparison.Raw.sharedSupport (SFT.Chemistry.AffinityComparison.Comparison.raw comparison_1)} (h : BoundComparison.mk comparison first second firstIdentity secondIdentity firstSupport secondSupport = BoundComparison.mk comparison_1 first_1 second_1 firstIdentity_1 secondIdentity_1 firstSupport_1 secondSupport_1) :
+    comparison = comparison_1 ∧ first = first_1 ∧ second = second_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem BoundComparison.mk.inj_iff {comparison : SFT.Chemistry.AffinityComparison.Comparison} {first second : EndpointTrace} {firstIdentity : EndpointTrace.atom first = SFT.Chemistry.AffinityComparison.Raw.firstAtom (SFT.Chemistry.AffinityComparison.Comparison.raw comparison)} {secondIdentity : EndpointTrace.atom second = SFT.Chemistry.AffinityComparison.Raw.secondAtom (SFT.Chemistry.AffinityComparison.Comparison.raw comparison)} {firstSupport : EndpointTrace.support first = SFT.Chemistry.AffinityComparison.Raw.sharedSupport (SFT.Chemistry.AffinityComparison.Comparison.raw comparison)} {secondSupport : EndpointTrace.support second = SFT.Chemistry.AffinityComparison.Raw.sharedSupport (SFT.Chemistry.AffinityComparison.Comparison.raw comparison)} {comparison_1 : SFT.Chemistry.AffinityComparison.Comparison} {first_1 second_1 : EndpointTrace} {firstIdentity_1 : EndpointTrace.atom first_1 = SFT.Chemistry.AffinityComparison.Raw.firstAtom (SFT.Chemistry.AffinityComparison.Comparison.raw comparison_1)} {secondIdentity_1 : EndpointTrace.atom second_1 = SFT.Chemistry.AffinityComparison.Raw.secondAtom (SFT.Chemistry.AffinityComparison.Comparison.raw comparison_1)} {firstSupport_1 : EndpointTrace.support first_1 = SFT.Chemistry.AffinityComparison.Raw.sharedSupport (SFT.Chemistry.AffinityComparison.Comparison.raw comparison_1)} {secondSupport_1 : EndpointTrace.support second_1 = SFT.Chemistry.AffinityComparison.Raw.sharedSupport (SFT.Chemistry.AffinityComparison.Comparison.raw comparison_1)} :
+    BoundComparison.mk comparison first second firstIdentity secondIdentity firstSupport secondSupport = BoundComparison.mk comparison_1 first_1 second_1 firstIdentity_1 secondIdentity_1 firstSupport_1 secondSupport_1 ↔ comparison = comparison_1 ∧ first = first_1 ∧ second = second_1 := by
+  constructor
+  · exact BoundComparison.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 theorem identicalSharedSupport (record : BoundComparison) : record.first.support=record.second.support :=
  record.firstSupport.trans record.secondSupport.symm

@@ -1,8 +1,23 @@
 import SFT.Physics.WaveDiffraction
 namespace SFT.Physics.WavePolarization
 
+set_option genInjectivity false in
 structure Polarized (Part Support State ClockState Clock : Type) where
   carrier : FieldRadiation.Carrier Part Support State ClockState Clock
+
+theorem Polarized.mk.inj {Part Support State ClockState Clock : Type} {carrier carrier_1 : SFT.Physics.FieldRadiation.Carrier Part Support State ClockState Clock} (h : Polarized.mk carrier = Polarized.mk carrier_1) :
+    carrier = carrier_1 := by
+  cases h
+  exact rfl
+
+theorem Polarized.mk.inj_iff {Part Support State ClockState Clock : Type} {carrier carrier_1 : SFT.Physics.FieldRadiation.Carrier Part Support State ClockState Clock} :
+    Polarized.mk carrier = Polarized.mk carrier_1 ↔ carrier = carrier_1 := by
+  constructor
+  · exact Polarized.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 variable {Part Support State ClockState Clock : Type}
 

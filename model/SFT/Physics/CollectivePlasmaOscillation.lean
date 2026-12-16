@@ -6,10 +6,26 @@ open SFT.Mathematics.FoldScalar
 
 -- Source-bound charge displacement, field response and restoring path are
 -- retained together; the source's observation closure supplies screening.
+set_option genInjectivity false in
 structure RestoringResponse (Part Support State ClockState Clock : Type) where
  coupling : CollectivePlasma.Coupling Part Support State ClockState Clock
  motion : Oscillation Support
  sameDisplacement : coupling.field.electric.work.displacement = motion.first.carrier
+
+theorem RestoringResponse.mk.inj {Part Support State ClockState Clock : Type} {coupling : SFT.Physics.CollectivePlasma.Coupling Part Support State ClockState Clock} {motion : SFT.Physics.MechanicalConstraintOscillation.Oscillation Support} {sameDisplacement : SFT.Physics.MechanicalWorkEnergy.Work.displacement (SFT.Physics.FieldElectricPotential.ElectricInteraction.work (SFT.Physics.FieldElectromagnetic.Carrier.electric (SFT.Physics.CollectivePlasma.Coupling.field coupling))) = SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.MechanicalConstraintOscillation.Oscillation.first motion)} {coupling_1 : SFT.Physics.CollectivePlasma.Coupling Part Support State ClockState Clock} {motion_1 : SFT.Physics.MechanicalConstraintOscillation.Oscillation Support} {sameDisplacement_1 : SFT.Physics.MechanicalWorkEnergy.Work.displacement (SFT.Physics.FieldElectricPotential.ElectricInteraction.work (SFT.Physics.FieldElectromagnetic.Carrier.electric (SFT.Physics.CollectivePlasma.Coupling.field coupling_1))) = SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.MechanicalConstraintOscillation.Oscillation.first motion_1)} (h : RestoringResponse.mk coupling motion sameDisplacement = RestoringResponse.mk coupling_1 motion_1 sameDisplacement_1) :
+    coupling = coupling_1 ∧ motion = motion_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem RestoringResponse.mk.inj_iff {Part Support State ClockState Clock : Type} {coupling : SFT.Physics.CollectivePlasma.Coupling Part Support State ClockState Clock} {motion : SFT.Physics.MechanicalConstraintOscillation.Oscillation Support} {sameDisplacement : SFT.Physics.MechanicalWorkEnergy.Work.displacement (SFT.Physics.FieldElectricPotential.ElectricInteraction.work (SFT.Physics.FieldElectromagnetic.Carrier.electric (SFT.Physics.CollectivePlasma.Coupling.field coupling))) = SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.MechanicalConstraintOscillation.Oscillation.first motion)} {coupling_1 : SFT.Physics.CollectivePlasma.Coupling Part Support State ClockState Clock} {motion_1 : SFT.Physics.MechanicalConstraintOscillation.Oscillation Support} {sameDisplacement_1 : SFT.Physics.MechanicalWorkEnergy.Work.displacement (SFT.Physics.FieldElectricPotential.ElectricInteraction.work (SFT.Physics.FieldElectromagnetic.Carrier.electric (SFT.Physics.CollectivePlasma.Coupling.field coupling_1))) = SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.MechanicalConstraintOscillation.Oscillation.first motion_1)} :
+    RestoringResponse.mk coupling motion sameDisplacement = RestoringResponse.mk coupling_1 motion_1 sameDisplacement_1 ↔ coupling = coupling_1 ∧ motion = motion_1 := by
+  constructor
+  · exact RestoringResponse.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {Part Support State ClockState Clock : Type}
 

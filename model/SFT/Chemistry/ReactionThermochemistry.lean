@@ -84,6 +84,7 @@ def network (l : Ledger) :=
  l.absorbed.map (transfer .surroundings .system) ++
  l.released.map (transfer .system .surroundings)
 
+set_option genInjectivity false in
 structure Record where
  raw : Raw
  accepted : admit raw=.ok raw
@@ -93,6 +94,24 @@ structure Record where
  completeOutput : raw.outputSupport.value=(output ledger).length
  phase : HeldLabel
  reference : HeldLabel
+
+theorem Record.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {reaction : SFT.Chemistry.ReactionIdentity.Reaction} {ledger : Ledger} {completeInput : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.inputSupport raw) = List.length (input ledger)} {completeOutput : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.outputSupport raw) = List.length (output ledger)} {phase reference : HeldLabel} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} {reaction_1 : SFT.Chemistry.ReactionIdentity.Reaction} {ledger_1 : Ledger} {completeInput_1 : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.inputSupport raw_1) = List.length (input ledger_1)} {completeOutput_1 : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.outputSupport raw_1) = List.length (output ledger_1)} {phase_1 reference_1 : HeldLabel} (h : Record.mk raw accepted reaction ledger completeInput completeOutput phase reference = Record.mk raw_1 accepted_1 reaction_1 ledger_1 completeInput_1 completeOutput_1 phase_1 reference_1) :
+    raw = raw_1 ∧ reaction = reaction_1 ∧ ledger = ledger_1 ∧ phase = phase_1 ∧ reference = reference_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {reaction : SFT.Chemistry.ReactionIdentity.Reaction} {ledger : Ledger} {completeInput : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.inputSupport raw) = List.length (input ledger)} {completeOutput : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.outputSupport raw) = List.length (output ledger)} {phase reference : HeldLabel} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} {reaction_1 : SFT.Chemistry.ReactionIdentity.Reaction} {ledger_1 : Ledger} {completeInput_1 : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.inputSupport raw_1) = List.length (input ledger_1)} {completeOutput_1 : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.outputSupport raw_1) = List.length (output ledger_1)} {phase_1 reference_1 : HeldLabel} :
+    Record.mk raw accepted reaction ledger completeInput completeOutput phase reference = Record.mk raw_1 accepted_1 reaction_1 ledger_1 completeInput_1 completeOutput_1 phase_1 reference_1 ↔ raw = raw_1 ∧ reaction = reaction_1 ∧ ledger = ledger_1 ∧ phase = phase_1 ∧ reference = reference_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 theorem completeEnergyProvenance (l : Ledger) :
  SFT.Physics.MechanicalConservation.outgoingSupport (network l)=

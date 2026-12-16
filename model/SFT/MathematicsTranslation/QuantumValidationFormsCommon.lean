@@ -1,6 +1,11 @@
 import SFT.MathematicsTranslation.ReversibleKernel
 import SFT.MathematicsTranslation.QuantumValidationOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.QuantumValidationForms
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 def dimensions (relation : String) : List Dimension := [
   binaryDimension "coverage" "Which coverage coordinate preserves the quantum obligation?" "partial-or-selected-family-coverage" "partial-or-selected-family-coverage removes the required exact coverage structure." "complete-frozen-family-coverage" "complete-frozen-family-coverage retains the required exact coverage structure.",
   binaryDimension "validation" "Which validation coordinate preserves the quantum obligation?" "handwritten-or-self-asserted-validation" "handwritten-or-self-asserted-validation removes the required exact validation structure." relation (relation ++ " retains the required exact validation structure."),

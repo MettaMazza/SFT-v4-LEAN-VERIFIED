@@ -1,7 +1,9 @@
+import SFT.Host.RationalArithmetic
 import SFT.Materials.SurfWettingEntryEvidence
 import SFT.Materials.SurfLedgerExperiment
 import SFT.Materials.SurfIndependent
 namespace SFT.Materials.SurfWettingExecution
+open scoped SFT.Host.RationalArithmetic
 open SFT.Host.Canonical
 def specification : SurfLedgerExperiment.Spec :=
  let registration := SurfWettingEntryEvidence.registrationData ""
@@ -20,13 +22,16 @@ def derivationSeal (sourceHash : String) := SFT.Chemistry.CanonicalExecutionChun
 end SFT.Materials.SurfWettingExecution
 
 namespace SFT.Materials.SurfWettingExecution
+open scoped SFT.Host.RationalArithmetic
 open SurfLedgerLaws
 
 theorem angleIndependentContact (a : Rat) (ha : 0 < a) :
     wetting 3 2 a "water" "solid" "goniometry" =
       .ok (3,2,a,"water","solid","goniometry",MechanicalLedgerLaws.ratio 3 5,true) := by
-  have hn : ¬ a ≤ 0 := Rat.not_le.mpr ha
-  simp [wetting, wettingWith, MechanicalLedgerLaws.pos, Bind.bind, Except.bind, hn] <;> with_unfolding_all rfl
+  have hn : ¬ a ≤ 0 := fun h => Bool.noConfusion (ha.symm.trans h)
+  have guard : decide (a ≤ 0) = false := decide_eq_false hn
+  change (if (decide (a ≤ 0) || false) = true then Except.error "wetting record incomplete" else Except.ok (3,2,a,"water","solid","goniometry",MechanicalLedgerLaws.ratio 3 5,true)) = _
+  rw [guard]; rfl
 
 theorem conversionOrder (e : String) :
     wettingWith (fun (_ : Unit) => .error e) 0 2 () "" "" "" =

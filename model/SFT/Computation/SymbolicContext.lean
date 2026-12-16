@@ -7,10 +7,40 @@ inductive Generated : Expr → Prop where
  | name (label : String) : Generated (.name label)
  | join (left right : Expr) (a : Generated left) (b : Generated right) : Generated (.join left right)
 
+set_option genInjectivity false in
 inductive Context where
  | hole
  | left : Context → Expr → Context
  | right : Expr → Context → Context
+
+theorem Context.left.inj {a : Context} {a_1 : SFT.Computation.SymbolicEvaluation.Expr} {a_2 : Context} {a_3 : SFT.Computation.SymbolicEvaluation.Expr} (h : Context.left a a_1 = Context.left a_2 a_3) :
+    a = a_2 ∧ a_1 = a_3 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Context.left.inj_iff {a : Context} {a_1 : SFT.Computation.SymbolicEvaluation.Expr} {a_2 : Context} {a_3 : SFT.Computation.SymbolicEvaluation.Expr} :
+    Context.left a a_1 = Context.left a_2 a_3 ↔ a = a_2 ∧ a_1 = a_3 := by
+  constructor
+  · exact Context.left.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+theorem Context.right.inj {a : SFT.Computation.SymbolicEvaluation.Expr} {a_1 : Context} {a_2 : SFT.Computation.SymbolicEvaluation.Expr} {a_3 : Context} (h : Context.right a a_1 = Context.right a_2 a_3) :
+    a = a_2 ∧ a_1 = a_3 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Context.right.inj_iff {a : SFT.Computation.SymbolicEvaluation.Expr} {a_1 : Context} {a_2 : SFT.Computation.SymbolicEvaluation.Expr} {a_3 : Context} :
+    Context.right a a_1 = Context.right a_2 a_3 ↔ a = a_2 ∧ a_1 = a_3 := by
+  constructor
+  · exact Context.right.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 def plug : Context → Expr → Expr
  | .hole, expression => expression

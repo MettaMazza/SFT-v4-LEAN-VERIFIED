@@ -1,6 +1,11 @@
 import SFT.MathematicsTranslation.ObligationProgram
 import SFT.MathematicsTranslation.ObligationIndependent
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.ObligationExecution
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 open SFT.Translation1500Sources DerivationSteps
 
@@ -41,8 +46,8 @@ def execute (b : Binding) (decode : ByteArray → Except String Value) (files : 
   let deps ← RegisteredDerivation.names spec "dependencies"
   let mut certs : List Certificate := []
   for f in files do
-    if deps.any (fun cid => f.path.startsWith ("claims/" ++ cid ++ "/certificate") &&
-        f.path.endsWith ".json" && (f.path.splitOn "/").length == 3) then
+    if deps.any (fun cid => SFT.Host.Text.isPrefix ("claims/" ++ cid ++ "/certificate").toUTF8.data.toList f.path.toUTF8.data.toList &&
+        SFT.Host.Text.isPrefix ".json".toUTF8.data.toList.reverse f.path.toUTF8.data.toList.reverse && ((SFT.Host.Text.chars f.path).filter (· == '/')).length == 2) then
       certs := ⟨f.path,← decode f.bytes⟩ :: certs
   let linked ← if validity then do
     let sb ← load (dir ++ "source_binding_v2.json")

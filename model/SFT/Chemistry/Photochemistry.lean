@@ -30,6 +30,7 @@ def admit (r : Raw) : Except String Raw :=
  !([r.ground,r.excited,r.channel].all SourceText.nonblank) || decide (r.ground=r.excited) then
  .error "photochemical witness is invalid" else .ok r
 
+set_option genInjectivity false in
 structure Channel where
  identity : String
  named : SourceText.nonblank identity=true
@@ -40,6 +41,25 @@ structure Channel where
  energy : ReactionThermochemistry.Record
  reactionBinding : energy.reaction.trace=path.raw.overall
 
+theorem Channel.mk.inj {identity : String} {named : SFT.Chemistry.SourceText.nonblank identity = Bool.true} {endpoint : String} {path : SFT.Chemistry.ReactionMechanism.Mechanism} {starts : String} {chain : SFT.Chemistry.ReactionMechanism.Chain starts endpoint (SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw path))} {energy : SFT.Chemistry.ReactionThermochemistry.Record} {reactionBinding : SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionThermochemistry.Record.reaction energy) = SFT.Chemistry.ReactionMechanism.Raw.overall (SFT.Chemistry.ReactionMechanism.Mechanism.raw path)} {identity_1 : String} {named_1 : SFT.Chemistry.SourceText.nonblank identity_1 = Bool.true} {endpoint_1 : String} {path_1 : SFT.Chemistry.ReactionMechanism.Mechanism} {starts_1 : String} {chain_1 : SFT.Chemistry.ReactionMechanism.Chain starts_1 endpoint_1 (SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw path_1))} {energy_1 : SFT.Chemistry.ReactionThermochemistry.Record} {reactionBinding_1 : SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionThermochemistry.Record.reaction energy_1) = SFT.Chemistry.ReactionMechanism.Raw.overall (SFT.Chemistry.ReactionMechanism.Mechanism.raw path_1)} (h : Channel.mk identity named endpoint path starts chain energy reactionBinding = Channel.mk identity_1 named_1 endpoint_1 path_1 starts_1 chain_1 energy_1 reactionBinding_1) :
+    identity = identity_1 ∧ endpoint = endpoint_1 ∧ path = path_1 ∧ starts = starts_1 ∧ energy = energy_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Channel.mk.inj_iff {identity : String} {named : SFT.Chemistry.SourceText.nonblank identity = Bool.true} {endpoint : String} {path : SFT.Chemistry.ReactionMechanism.Mechanism} {starts : String} {chain : SFT.Chemistry.ReactionMechanism.Chain starts endpoint (SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw path))} {energy : SFT.Chemistry.ReactionThermochemistry.Record} {reactionBinding : SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionThermochemistry.Record.reaction energy) = SFT.Chemistry.ReactionMechanism.Raw.overall (SFT.Chemistry.ReactionMechanism.Mechanism.raw path)} {identity_1 : String} {named_1 : SFT.Chemistry.SourceText.nonblank identity_1 = Bool.true} {endpoint_1 : String} {path_1 : SFT.Chemistry.ReactionMechanism.Mechanism} {starts_1 : String} {chain_1 : SFT.Chemistry.ReactionMechanism.Chain starts_1 endpoint_1 (SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw path_1))} {energy_1 : SFT.Chemistry.ReactionThermochemistry.Record} {reactionBinding_1 : SFT.Chemistry.ReactionIdentity.Reaction.trace (SFT.Chemistry.ReactionThermochemistry.Record.reaction energy_1) = SFT.Chemistry.ReactionMechanism.Raw.overall (SFT.Chemistry.ReactionMechanism.Mechanism.raw path_1)} :
+    Channel.mk identity named endpoint path starts chain energy reactionBinding = Channel.mk identity_1 named_1 endpoint_1 path_1 starts_1 chain_1 energy_1 reactionBinding_1 ↔ identity = identity_1 ∧ endpoint = endpoint_1 ∧ path = path_1 ∧ starts = starts_1 ∧ energy = energy_1 := by
+  constructor
+  · exact Channel.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
+
+set_option genInjectivity false in
 structure Event where
  raw : Raw
  accepted : admit raw=.ok raw
@@ -60,6 +80,27 @@ structure Event where
  accessible : ∀ c∈generated, c.starts=raw.excited
  energyContinuity : ∀ c∈generated, ReactionThermochemistry.input c.energy.ledger=
   ReactionThermochemistry.output excitationLedger
+
+theorem Event.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {molecule : SFT.Chemistry.MolecularCarrier.Carrier} {moleculeIdentity : String} {namedMolecule : SFT.Chemistry.SourceText.nonblank moleculeIdentity = Bool.true} {photonEnergy : SFT.Chemistry.ReactionThermochemistry.Carrier} {photonBinding : SFT.Chemistry.ReactionThermochemistry.Carrier.identity photonEnergy = Raw.photon raw} {excitationStep : SFT.Chemistry.ReactionMechanism.Step} {groundBinding : SFT.Chemistry.ReactionMechanism.RawStep.inputState (SFT.Chemistry.ReactionMechanism.Step.raw excitationStep) = Raw.ground raw} {excitedBinding : SFT.Chemistry.ReactionMechanism.RawStep.outputState (SFT.Chemistry.ReactionMechanism.Step.raw excitationStep) = Raw.excited raw} {excitationLedger : SFT.Chemistry.ReactionThermochemistry.Ledger} {oneAbsorbed : SFT.Chemistry.ReactionThermochemistry.Ledger.absorbed excitationLedger = [photonEnergy]} {generated : List Channel} {selected : Channel} {selectedHeld : selected ∈ generated} {selectedIdentity : Channel.identity selected = Raw.channel raw} {accessible : ∀ (c : Channel), c ∈ generated → Channel.starts c = Raw.excited raw} {energyContinuity : ∀ (c : Channel), c ∈ generated → SFT.Chemistry.ReactionThermochemistry.input (SFT.Chemistry.ReactionThermochemistry.Record.ledger (Channel.energy c)) = SFT.Chemistry.ReactionThermochemistry.output excitationLedger} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} {molecule_1 : SFT.Chemistry.MolecularCarrier.Carrier} {moleculeIdentity_1 : String} {namedMolecule_1 : SFT.Chemistry.SourceText.nonblank moleculeIdentity_1 = Bool.true} {photonEnergy_1 : SFT.Chemistry.ReactionThermochemistry.Carrier} {photonBinding_1 : SFT.Chemistry.ReactionThermochemistry.Carrier.identity photonEnergy_1 = Raw.photon raw_1} {excitationStep_1 : SFT.Chemistry.ReactionMechanism.Step} {groundBinding_1 : SFT.Chemistry.ReactionMechanism.RawStep.inputState (SFT.Chemistry.ReactionMechanism.Step.raw excitationStep_1) = Raw.ground raw_1} {excitedBinding_1 : SFT.Chemistry.ReactionMechanism.RawStep.outputState (SFT.Chemistry.ReactionMechanism.Step.raw excitationStep_1) = Raw.excited raw_1} {excitationLedger_1 : SFT.Chemistry.ReactionThermochemistry.Ledger} {oneAbsorbed_1 : SFT.Chemistry.ReactionThermochemistry.Ledger.absorbed excitationLedger_1 = [photonEnergy_1]} {generated_1 : List Channel} {selected_1 : Channel} {selectedHeld_1 : selected_1 ∈ generated_1} {selectedIdentity_1 : Channel.identity selected_1 = Raw.channel raw_1} {accessible_1 : ∀ (c : Channel), c ∈ generated_1 → Channel.starts c = Raw.excited raw_1} {energyContinuity_1 : ∀ (c : Channel), c ∈ generated_1 → SFT.Chemistry.ReactionThermochemistry.input (SFT.Chemistry.ReactionThermochemistry.Record.ledger (Channel.energy c)) = SFT.Chemistry.ReactionThermochemistry.output excitationLedger_1} (h : Event.mk raw accepted molecule moleculeIdentity namedMolecule photonEnergy photonBinding excitationStep groundBinding excitedBinding excitationLedger oneAbsorbed generated selected selectedHeld selectedIdentity accessible energyContinuity = Event.mk raw_1 accepted_1 molecule_1 moleculeIdentity_1 namedMolecule_1 photonEnergy_1 photonBinding_1 excitationStep_1 groundBinding_1 excitedBinding_1 excitationLedger_1 oneAbsorbed_1 generated_1 selected_1 selectedHeld_1 selectedIdentity_1 accessible_1 energyContinuity_1) :
+    raw = raw_1 ∧ molecule = molecule_1 ∧ moleculeIdentity = moleculeIdentity_1 ∧ photonEnergy = photonEnergy_1 ∧ excitationStep = excitationStep_1 ∧ excitationLedger = excitationLedger_1 ∧ generated = generated_1 ∧ selected = selected_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Event.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {molecule : SFT.Chemistry.MolecularCarrier.Carrier} {moleculeIdentity : String} {namedMolecule : SFT.Chemistry.SourceText.nonblank moleculeIdentity = Bool.true} {photonEnergy : SFT.Chemistry.ReactionThermochemistry.Carrier} {photonBinding : SFT.Chemistry.ReactionThermochemistry.Carrier.identity photonEnergy = Raw.photon raw} {excitationStep : SFT.Chemistry.ReactionMechanism.Step} {groundBinding : SFT.Chemistry.ReactionMechanism.RawStep.inputState (SFT.Chemistry.ReactionMechanism.Step.raw excitationStep) = Raw.ground raw} {excitedBinding : SFT.Chemistry.ReactionMechanism.RawStep.outputState (SFT.Chemistry.ReactionMechanism.Step.raw excitationStep) = Raw.excited raw} {excitationLedger : SFT.Chemistry.ReactionThermochemistry.Ledger} {oneAbsorbed : SFT.Chemistry.ReactionThermochemistry.Ledger.absorbed excitationLedger = [photonEnergy]} {generated : List Channel} {selected : Channel} {selectedHeld : selected ∈ generated} {selectedIdentity : Channel.identity selected = Raw.channel raw} {accessible : ∀ (c : Channel), c ∈ generated → Channel.starts c = Raw.excited raw} {energyContinuity : ∀ (c : Channel), c ∈ generated → SFT.Chemistry.ReactionThermochemistry.input (SFT.Chemistry.ReactionThermochemistry.Record.ledger (Channel.energy c)) = SFT.Chemistry.ReactionThermochemistry.output excitationLedger} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} {molecule_1 : SFT.Chemistry.MolecularCarrier.Carrier} {moleculeIdentity_1 : String} {namedMolecule_1 : SFT.Chemistry.SourceText.nonblank moleculeIdentity_1 = Bool.true} {photonEnergy_1 : SFT.Chemistry.ReactionThermochemistry.Carrier} {photonBinding_1 : SFT.Chemistry.ReactionThermochemistry.Carrier.identity photonEnergy_1 = Raw.photon raw_1} {excitationStep_1 : SFT.Chemistry.ReactionMechanism.Step} {groundBinding_1 : SFT.Chemistry.ReactionMechanism.RawStep.inputState (SFT.Chemistry.ReactionMechanism.Step.raw excitationStep_1) = Raw.ground raw_1} {excitedBinding_1 : SFT.Chemistry.ReactionMechanism.RawStep.outputState (SFT.Chemistry.ReactionMechanism.Step.raw excitationStep_1) = Raw.excited raw_1} {excitationLedger_1 : SFT.Chemistry.ReactionThermochemistry.Ledger} {oneAbsorbed_1 : SFT.Chemistry.ReactionThermochemistry.Ledger.absorbed excitationLedger_1 = [photonEnergy_1]} {generated_1 : List Channel} {selected_1 : Channel} {selectedHeld_1 : selected_1 ∈ generated_1} {selectedIdentity_1 : Channel.identity selected_1 = Raw.channel raw_1} {accessible_1 : ∀ (c : Channel), c ∈ generated_1 → Channel.starts c = Raw.excited raw_1} {energyContinuity_1 : ∀ (c : Channel), c ∈ generated_1 → SFT.Chemistry.ReactionThermochemistry.input (SFT.Chemistry.ReactionThermochemistry.Record.ledger (Channel.energy c)) = SFT.Chemistry.ReactionThermochemistry.output excitationLedger_1} :
+    Event.mk raw accepted molecule moleculeIdentity namedMolecule photonEnergy photonBinding excitationStep groundBinding excitedBinding excitationLedger oneAbsorbed generated selected selectedHeld selectedIdentity accessible energyContinuity = Event.mk raw_1 accepted_1 molecule_1 moleculeIdentity_1 namedMolecule_1 photonEnergy_1 photonBinding_1 excitationStep_1 groundBinding_1 excitedBinding_1 excitationLedger_1 oneAbsorbed_1 generated_1 selected_1 selectedHeld_1 selectedIdentity_1 accessible_1 energyContinuity_1 ↔ raw = raw_1 ∧ molecule = molecule_1 ∧ moleculeIdentity = moleculeIdentity_1 ∧ photonEnergy = photonEnergy_1 ∧ excitationStep = excitationStep_1 ∧ excitationLedger = excitationLedger_1 ∧ generated = generated_1 ∧ selected = selected_1 := by
+  constructor
+  · exact Event.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    cases h7
+    rfl
+
 
 -- A single occurrence has exactly one molecular destination; its input label
 -- and provenance remain in the absorption transfer.

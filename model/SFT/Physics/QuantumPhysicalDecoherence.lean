@@ -3,11 +3,28 @@ namespace SFT.Physics.QuantumPhysicalDecoherence
 open SFT.QuantumComputation.ReversibleModel QuantumPhysicalEvolution
 
 -- Environmental words retain the original held phase labels after reversible evolution.
+set_option genInjectivity false in
 structure Distribution (p : QuantumPhysicalState.Prepared) where
   evolution : Evolution p
   environment : Word × String → Word
   readPhase : Word → String
   phaseRetained : ∀ branch ∈ evolution.terminal.branches, readPhase (environment branch) = branch.2
+
+theorem Distribution.mk.inj {p : SFT.Physics.QuantumPhysicalState.Prepared} {evolution : SFT.Physics.QuantumPhysicalEvolution.Evolution p} {environment : SFT.QuantumComputation.ReversibleModel.Word × String → SFT.QuantumComputation.ReversibleModel.Word} {readPhase : SFT.QuantumComputation.ReversibleModel.Word → String} {phaseRetained : ∀ (branch : SFT.QuantumComputation.ReversibleModel.Word × String), branch ∈ SFT.QuantumComputation.ReversibleModel.State.branches (SFT.Physics.QuantumPhysicalEvolution.Evolution.terminal evolution) → readPhase (environment branch) = Prod.snd branch} {evolution_1 : SFT.Physics.QuantumPhysicalEvolution.Evolution p} {environment_1 : SFT.QuantumComputation.ReversibleModel.Word × String → SFT.QuantumComputation.ReversibleModel.Word} {readPhase_1 : SFT.QuantumComputation.ReversibleModel.Word → String} {phaseRetained_1 : ∀ (branch : SFT.QuantumComputation.ReversibleModel.Word × String), branch ∈ SFT.QuantumComputation.ReversibleModel.State.branches (SFT.Physics.QuantumPhysicalEvolution.Evolution.terminal evolution_1) → readPhase_1 (environment_1 branch) = Prod.snd branch} (h : Distribution.mk evolution environment readPhase phaseRetained = Distribution.mk evolution_1 environment_1 readPhase_1 phaseRetained_1) :
+    evolution = evolution_1 ∧ environment = environment_1 ∧ readPhase = readPhase_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Distribution.mk.inj_iff {p : SFT.Physics.QuantumPhysicalState.Prepared} {evolution : SFT.Physics.QuantumPhysicalEvolution.Evolution p} {environment : SFT.QuantumComputation.ReversibleModel.Word × String → SFT.QuantumComputation.ReversibleModel.Word} {readPhase : SFT.QuantumComputation.ReversibleModel.Word → String} {phaseRetained : ∀ (branch : SFT.QuantumComputation.ReversibleModel.Word × String), branch ∈ SFT.QuantumComputation.ReversibleModel.State.branches (SFT.Physics.QuantumPhysicalEvolution.Evolution.terminal evolution) → readPhase (environment branch) = Prod.snd branch} {evolution_1 : SFT.Physics.QuantumPhysicalEvolution.Evolution p} {environment_1 : SFT.QuantumComputation.ReversibleModel.Word × String → SFT.QuantumComputation.ReversibleModel.Word} {readPhase_1 : SFT.QuantumComputation.ReversibleModel.Word → String} {phaseRetained_1 : ∀ (branch : SFT.QuantumComputation.ReversibleModel.Word × String), branch ∈ SFT.QuantumComputation.ReversibleModel.State.branches (SFT.Physics.QuantumPhysicalEvolution.Evolution.terminal evolution_1) → readPhase_1 (environment_1 branch) = Prod.snd branch} :
+    Distribution.mk evolution environment readPhase phaseRetained = Distribution.mk evolution_1 environment_1 readPhase_1 phaseRetained_1 ↔ evolution = evolution_1 ∧ environment = environment_1 ∧ readPhase = readPhase_1 := by
+  constructor
+  · exact Distribution.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def globalRow {p : QuantumPhysicalState.Prepared} (d : Distribution p) (branch : Word × String) :=
   (branch.1,d.environment branch)

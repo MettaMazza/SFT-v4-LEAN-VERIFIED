@@ -30,6 +30,7 @@ theorem Reading.mk.inj_iff {x0 x1 x2 x3 x4 y0 y1 y2 y3 y4} : Reading.mk x0 x1 x2
     rfl
 
 
+set_option genInjectivity false in
 structure Record where
  first : Reading
  rest : List Reading
@@ -40,6 +41,26 @@ structure Record where
  completeNetworks : ∀ r ∈ rest, r.network.graph = first.network.graph
  representativeBoundary : SFT.Host.Canonical.Value
  provenance : SFT.Host.Canonical.Value
+
+theorem Record.mk.inj {first : Reading} {rest : List Reading} {preparationFirst preparationLast : SFT.Physics.MechanicalEvents.Event SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {history : SFT.Physics.MechanicalEvents.Path preparationFirst preparationLast} {preparedNetwork : SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.QuantityCarrier.Observation.carrier preparationLast) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Reading.network first)} {completeNetworks : ∀ (r : Reading), r ∈ rest → SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Reading.network r) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Reading.network first)} {representativeBoundary provenance : SFT.Host.Canonical.Value} {first_1 : Reading} {rest_1 : List Reading} {preparationFirst_1 preparationLast_1 : SFT.Physics.MechanicalEvents.Event SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {history_1 : SFT.Physics.MechanicalEvents.Path preparationFirst_1 preparationLast_1} {preparedNetwork_1 : SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.QuantityCarrier.Observation.carrier preparationLast_1) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Reading.network first_1)} {completeNetworks_1 : ∀ (r : Reading), r ∈ rest_1 → SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Reading.network r) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Reading.network first_1)} {representativeBoundary_1 provenance_1 : SFT.Host.Canonical.Value} (h : Record.mk first rest preparationFirst preparationLast history preparedNetwork completeNetworks representativeBoundary provenance = Record.mk first_1 rest_1 preparationFirst_1 preparationLast_1 history_1 preparedNetwork_1 completeNetworks_1 representativeBoundary_1 provenance_1) :
+    first = first_1 ∧ rest = rest_1 ∧ preparationFirst = preparationFirst_1 ∧ preparationLast = preparationLast_1 ∧ history ≍ history_1 ∧ representativeBoundary = representativeBoundary_1 ∧ provenance = provenance_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, HEq.rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {first : Reading} {rest : List Reading} {preparationFirst preparationLast : SFT.Physics.MechanicalEvents.Event SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {history : SFT.Physics.MechanicalEvents.Path preparationFirst preparationLast} {preparedNetwork : SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.QuantityCarrier.Observation.carrier preparationLast) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Reading.network first)} {completeNetworks : ∀ (r : Reading), r ∈ rest → SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Reading.network r) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Reading.network first)} {representativeBoundary provenance : SFT.Host.Canonical.Value} {first_1 : Reading} {rest_1 : List Reading} {preparationFirst_1 preparationLast_1 : SFT.Physics.MechanicalEvents.Event SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {history_1 : SFT.Physics.MechanicalEvents.Path preparationFirst_1 preparationLast_1} {preparedNetwork_1 : SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.QuantityCarrier.Observation.carrier preparationLast_1) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Reading.network first_1)} {completeNetworks_1 : ∀ (r : Reading), r ∈ rest_1 → SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Reading.network r) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (Reading.network first_1)} {representativeBoundary_1 provenance_1 : SFT.Host.Canonical.Value} :
+    Record.mk first rest preparationFirst preparationLast history preparedNetwork completeNetworks representativeBoundary provenance = Record.mk first_1 rest_1 preparationFirst_1 preparationLast_1 history_1 preparedNetwork_1 completeNetworks_1 representativeBoundary_1 provenance_1 ↔ first = first_1 ∧ rest = rest_1 ∧ preparationFirst = preparationFirst_1 ∧ preparationLast = preparationLast_1 ∧ history ≍ history_1 ∧ representativeBoundary = representativeBoundary_1 ∧ provenance = provenance_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    rfl
+
 
 def readings (r : Record) := r.first::r.rest
 

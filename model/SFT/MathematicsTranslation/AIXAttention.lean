@@ -1,6 +1,11 @@
 import SFT.MathematicsTranslation.CausalAttentionParts
 import SFT.MathematicsTranslation.FormalKernel
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.AIXAttention
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 def group := "AIX"
 def slug := "causal-attention-transformer"
 def dimensions : List Dimension := [

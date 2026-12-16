@@ -1,6 +1,12 @@
 import SFT.Materials.ExtLedgerSource
 import Std
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.ExtIndependent
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def relation : String → Except String String
@@ -20,7 +26,7 @@ def reconstruct (cid : String) : Bool :=
   [1,2].length == ["mag-a","mag-b"].length,["load","impact"].length == 2,["d1","d2"].eraseDups.length == 2,
   ["heat","force"].eraseDups.length == 2 && [[1,1],[2,2]].all (fun row => row.length == 2)]
  let ids := ["SFT-MAT-EXT-HIGH-PRESSURE-STATE-001", "SFT-MAT-EXT-HIGH-TEMPERATURE-STATE-002", "SFT-MAT-EXT-CRYOGENIC-RESPONSE-003", "SFT-MAT-EXT-ELECTRIC-FIELD-RESPONSE-004", "SFT-MAT-EXT-MAGNETIC-FIELD-RESPONSE-005", "SFT-MAT-EXT-SHOCK-RESPONSE-006", "SFT-MAT-EXT-RADIATION-RESPONSE-007", "SFT-MAT-EXT-COMBINED-PATH-CUSTODY-008"]
- tests[ids.idxOf cid]?.getD false
+ (tests.drop (ids.idxOf cid)).head?.getD false
 
 def surface (cid : String) : Except String (List String × String) := do
  let axes := [("terminal-label-only","complete-positive-extreme-material-carrier"),

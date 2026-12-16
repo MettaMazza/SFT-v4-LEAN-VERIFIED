@@ -4,8 +4,16 @@ namespace SFT.Chemistry.MultimodalMolecularIdentityEvidence
 open SFT.Host.Canonical MultimodalMolecularIdentityGrammar
 set_option maxRecDepth 20000
 
+set_option genInjectivity false in
 structure IdentitySet where
  members : List String
+
+theorem IdentitySet.mk.inj {x y} (h : IdentitySet.mk x = IdentitySet.mk y) : x = y := by
+  cases h
+  rfl
+
+theorem IdentitySet.mk.inj_iff {x y} : IdentitySet.mk x = IdentitySet.mk y ↔ x = y :=
+  ⟨IdentitySet.mk.inj, congrArg IdentitySet.mk⟩
 
 def contains (s : IdentitySet) (x : String) : Bool := s.members.any (SFT.Host.Text.equal x)
 def common (a b : IdentitySet) : IdentitySet := ⟨a.members.filter (contains b)⟩

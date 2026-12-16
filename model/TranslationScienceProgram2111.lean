@@ -1,6 +1,7 @@
 import SFT.Computation.ConventionalTranslation
 import SFT.Host.EntryIO
 import SFT.Host.ListIteration
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open scoped SFT.Host.ListIteration
 set_option backward.match.sparseCases false
 open SFT.Computation.ConventionalTranslation SFT.InformationScience.QuantitySupport

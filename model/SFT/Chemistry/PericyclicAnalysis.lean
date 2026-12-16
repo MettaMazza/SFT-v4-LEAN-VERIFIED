@@ -6,11 +6,19 @@ open JointCorrelationTargets (field text)
 open ConformerPrediction (get equal)
 open ConformerAnalysis (array)
 abbrev J := Canonical.Value
+set_option genInjectivity false in
 /-- Text is the original ElementTree itertext content after its whitespace normalization;
     image records the original inline-graphic xlink attribute, including absence. -/
 structure Cell where
  cleanText : String
  image : Option String
+theorem Cell.mk.inj {a0 b0 : String} {a1 b1 : Option String} (h : Cell.mk a0 a1 = Cell.mk b0 b1) : a0 = b0 ∧ a1 = b1 := by cases h; exact ⟨rfl,rfl⟩
+theorem Cell.mk.inj_iff {a0 b0 : String} {a1 b1 : Option String} : Cell.mk a0 a1 = Cell.mk b0 b1 ↔ a0 = b0 ∧ a1 = b1 := by
+  refine ⟨Cell.mk.inj,?_⟩
+  rintro ⟨h0,h1⟩
+  cases h0
+  cases h1
+  rfl
 set_option genInjectivity false in
 structure Input where
  source : PericyclicSource.Input

@@ -8,12 +8,30 @@ open SFT.Mathematics.ProbabilityObservations SFT.Foundation.Count.TraceDerivatio
 -- FUNC-NANOMATERIAL: compare the bulk image with the retained finite census.
 -- The boundary/interior and accessible-state memberships are actual source
 -- records; no numerical size threshold is introduced.
+set_option genInjectivity false in
 structure Record (Transfer Mechanical : Type) where
  material : SizeSurface.Record Transfer Mechanical
  bulk : Observation
- bulkClasses : Partition
+ bulkClasses : SFT.InformationScience.EntropyPartition.Partition
  bulkComputed : SFT.InformationScience.EntropyPartition.exactPartition material.network.graph.nodes bulk = .ok bulkClasses
  resolution : SFT.Host.Canonical.Value
+
+theorem Record.mk.inj {Transfer Mechanical : Type} {material : SFT.Materials.SizeSurface.Record Transfer Mechanical} {bulk : SFT.Mathematics.ProbabilityObservations.Observation} {bulkClasses : SFT.InformationScience.EntropyPartition.Partition} {bulkComputed : SFT.InformationScience.EntropyPartition.exactPartition (SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Materials.SizeSurface.Record.network material))) bulk = Except.ok bulkClasses} {resolution : SFT.Host.Canonical.Value} {material_1 : SFT.Materials.SizeSurface.Record Transfer Mechanical} {bulk_1 : SFT.Mathematics.ProbabilityObservations.Observation} {bulkClasses_1 : SFT.InformationScience.EntropyPartition.Partition} {bulkComputed_1 : SFT.InformationScience.EntropyPartition.exactPartition (SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Materials.SizeSurface.Record.network material_1))) bulk_1 = Except.ok bulkClasses_1} {resolution_1 : SFT.Host.Canonical.Value} (h : Record.mk material bulk bulkClasses bulkComputed resolution = Record.mk material_1 bulk_1 bulkClasses_1 bulkComputed_1 resolution_1) :
+    material = material_1 ∧ bulk = bulk_1 ∧ bulkClasses = bulkClasses_1 ∧ resolution = resolution_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {Transfer Mechanical : Type} {material : SFT.Materials.SizeSurface.Record Transfer Mechanical} {bulk : SFT.Mathematics.ProbabilityObservations.Observation} {bulkClasses : SFT.InformationScience.EntropyPartition.Partition} {bulkComputed : SFT.InformationScience.EntropyPartition.exactPartition (SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Materials.SizeSurface.Record.network material))) bulk = Except.ok bulkClasses} {resolution : SFT.Host.Canonical.Value} {material_1 : SFT.Materials.SizeSurface.Record Transfer Mechanical} {bulk_1 : SFT.Mathematics.ProbabilityObservations.Observation} {bulkClasses_1 : SFT.InformationScience.EntropyPartition.Partition} {bulkComputed_1 : SFT.InformationScience.EntropyPartition.exactPartition (SFT.Mathematics.GraphOperations.GeneratedGraph.nodes (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Materials.SizeSurface.Record.network material_1))) bulk_1 = Except.ok bulkClasses_1} {resolution_1 : SFT.Host.Canonical.Value} :
+    Record.mk material bulk bulkClasses bulkComputed resolution = Record.mk material_1 bulk_1 bulkClasses_1 bulkComputed_1 resolution_1 ↔ material = material_1 ∧ bulk = bulk_1 ∧ bulkClasses = bulkClasses_1 ∧ resolution = resolution_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 variable {Transfer Mechanical : Type}
 

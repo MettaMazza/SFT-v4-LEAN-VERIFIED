@@ -1,6 +1,13 @@
+import SFT.Host.RationalArithmetic
 import SFT.Materials.SoftLedgerSource
 import Std
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.SoftIndependent
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def relation : String → Except String String
@@ -22,7 +29,7 @@ def reconstruct (cid : String) : Bool :=
   3+2 == 5 && (3:Rat)/5 == 3/5,([2/5,3/5] : List Rat).sum == 1,"flow" != "jammed" && decide ((4:Rat)/5 < 1),
   (3:Rat)/2 == 3/2,3+2 == 5 && (3:Rat)/5 == 3/5]
  let ids := ["SFT-MAT-SOFT-COLLOID-AGGREGATION-001", "SFT-MAT-SOFT-GEL-PERCOLATION-002", "SFT-MAT-SOFT-FOAM-DRAINAGE-003", "SFT-MAT-SOFT-LIQUID-CRYSTAL-ORDER-004", "SFT-MAT-SOFT-EMULSION-DROPLET-005", "SFT-MAT-SOFT-MEMBRANE-THIN-FILM-006", "SFT-MAT-SOFT-GRANULAR-FORCE-CHAIN-007", "SFT-MAT-SOFT-JAMMING-BOUNDARY-008", "SFT-MAT-SOFT-STIMULI-RESPONSIVE-009", "SFT-MAT-SOFT-ACTIVE-NONEQUILIBRIUM-010"]
- tests[ids.idxOf cid]?.getD false
+ (tests.drop (ids.idxOf cid)).head?.getD false
 
 def surface (cid : String) : Except String (List String × String) := do
  let axes := [("name-only","complete-positive-soft-carrier"),

@@ -4,18 +4,32 @@ namespace SFT.Materials.HeatTreatment
 open SFT.Physics.MechanicalEvents SFT.Foundation.Count.TraceDerivation
 
 -- MATERIALS_OBLIGATIONS[72]: thermal/time records over the complete process.
+set_option genInjectivity false in
 structure ThermalState (Property : Type) where
  microstructure : Microstructure.Record
  temperature : SFT.Host.Canonical.Value
  time : SFT.Host.Canonical.Value
  property : Property
 
+set_option genInjectivity false in
 structure Record (Composition Property : Type) where
  process : ProcessPath.Record Composition (ThermalState Property)
  coolingBoundary : SFT.Host.Canonical.Value
  specimenBoundary : SFT.Host.Canonical.Value
 
 variable {Composition Property : Type}
+
+theorem ThermalState.mk.inj {a1 a2 a3 a4 b1 b2 b3 b4} (h : @ThermalState.mk Property a1 a2 a3 a4 = ThermalState.mk b1 b2 b3 b4) : a1 = b1 ∧ a2 = b2 ∧ a3 = b3 ∧ a4 = b4 := by cases h; exact ⟨rfl,rfl,rfl,rfl⟩
+theorem ThermalState.mk.inj_iff {a1 a2 a3 a4 b1 b2 b3 b4} : @ThermalState.mk Property a1 a2 a3 a4 = ThermalState.mk b1 b2 b3 b4 ↔ a1 = b1 ∧ a2 = b2 ∧ a3 = b3 ∧ a4 = b4 := by
+ constructor
+ · exact ThermalState.mk.inj
+ · rintro ⟨rfl,rfl,rfl,rfl⟩; rfl
+
+theorem Record.mk.inj {a1 a2 a3 b1 b2 b3} (h : @Record.mk Composition Property a1 a2 a3 = Record.mk b1 b2 b3) : a1 = b1 ∧ a2 = b2 ∧ a3 = b3 := by cases h; exact ⟨rfl,rfl,rfl⟩
+theorem Record.mk.inj_iff {a1 a2 a3 b1 b2 b3} : @Record.mk Composition Property a1 a2 a3 = Record.mk b1 b2 b3 ↔ a1 = b1 ∧ a2 = b2 ∧ a3 = b3 := by
+ constructor
+ · exact Record.mk.inj
+ · rintro ⟨rfl,rfl,rfl⟩; rfl
 
 def observation (e : Event (ProcessPath.State Composition (ThermalState Property))) :=
  (e,e.carrier.propertyRelations.time,e.carrier.propertyRelations.temperature,

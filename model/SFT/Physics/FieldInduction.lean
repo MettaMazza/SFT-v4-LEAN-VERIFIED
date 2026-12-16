@@ -4,16 +4,51 @@ open MechanicalEvents SFT.Mathematics.FoldScalar
 
 -- The linked support change and the observed cyclic work are retained together;
 -- no differential field equation or fitted proportionality is introduced.
+set_option genInjectivity false in
 structure LinkedChange (Support State ClockState : Type) where
   before : FieldMagnetic.Response Support State ClockState
   after : FieldMagnetic.Response Support State ClockState
   sourceIdentity : String
   changeRecord : SFT.Host.Canonical.Value
 
+theorem LinkedChange.mk.inj {Support State ClockState : Type} {before after : SFT.Physics.FieldMagnetic.Response Support State ClockState} {sourceIdentity : String} {changeRecord : SFT.Host.Canonical.Value} {before_1 after_1 : SFT.Physics.FieldMagnetic.Response Support State ClockState} {sourceIdentity_1 : String} {changeRecord_1 : SFT.Host.Canonical.Value} (h : LinkedChange.mk before after sourceIdentity changeRecord = LinkedChange.mk before_1 after_1 sourceIdentity_1 changeRecord_1) :
+    before = before_1 ∧ after = after_1 ∧ sourceIdentity = sourceIdentity_1 ∧ changeRecord = changeRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem LinkedChange.mk.inj_iff {Support State ClockState : Type} {before after : SFT.Physics.FieldMagnetic.Response Support State ClockState} {sourceIdentity : String} {changeRecord : SFT.Host.Canonical.Value} {before_1 after_1 : SFT.Physics.FieldMagnetic.Response Support State ClockState} {sourceIdentity_1 : String} {changeRecord_1 : SFT.Host.Canonical.Value} :
+    LinkedChange.mk before after sourceIdentity changeRecord = LinkedChange.mk before_1 after_1 sourceIdentity_1 changeRecord_1 ↔ before = before_1 ∧ after = after_1 ∧ sourceIdentity = sourceIdentity_1 ∧ changeRecord = changeRecord_1 := by
+  constructor
+  · exact LinkedChange.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
+
+set_option genInjectivity false in
 structure BoundaryWork (Part Support State ClockState Clock : Type) where
   linked : LinkedChange Support State ClockState
   boundary : MechanicalAngularMotion.Cycle State
   workAt : (row : Row State) → MechanicalWorkEnergy.EnergyTransfer Part Support State ClockState Clock
+
+theorem BoundaryWork.mk.inj {Part Support State ClockState Clock : Type} {linked : LinkedChange Support State ClockState} {boundary : SFT.Physics.MechanicalAngularMotion.Cycle State} {workAt : SFT.Physics.MechanicalEvents.Row State → SFT.Physics.MechanicalWorkEnergy.EnergyTransfer Part Support State ClockState Clock} {linked_1 : LinkedChange Support State ClockState} {boundary_1 : SFT.Physics.MechanicalAngularMotion.Cycle State} {workAt_1 : SFT.Physics.MechanicalEvents.Row State → SFT.Physics.MechanicalWorkEnergy.EnergyTransfer Part Support State ClockState Clock} (h : BoundaryWork.mk linked boundary workAt = BoundaryWork.mk linked_1 boundary_1 workAt_1) :
+    linked = linked_1 ∧ boundary = boundary_1 ∧ workAt = workAt_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem BoundaryWork.mk.inj_iff {Part Support State ClockState Clock : Type} {linked : LinkedChange Support State ClockState} {boundary : SFT.Physics.MechanicalAngularMotion.Cycle State} {workAt : SFT.Physics.MechanicalEvents.Row State → SFT.Physics.MechanicalWorkEnergy.EnergyTransfer Part Support State ClockState Clock} {linked_1 : LinkedChange Support State ClockState} {boundary_1 : SFT.Physics.MechanicalAngularMotion.Cycle State} {workAt_1 : SFT.Physics.MechanicalEvents.Row State → SFT.Physics.MechanicalWorkEnergy.EnergyTransfer Part Support State ClockState Clock} :
+    BoundaryWork.mk linked boundary workAt = BoundaryWork.mk linked_1 boundary_1 workAt_1 ↔ linked = linked_1 ∧ boundary = boundary_1 ∧ workAt = workAt_1 := by
+  constructor
+  · exact BoundaryWork.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 variable {Part Support State ClockState Clock : Type}
 

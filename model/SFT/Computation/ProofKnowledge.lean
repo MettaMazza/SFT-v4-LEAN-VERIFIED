@@ -135,6 +135,7 @@ theorem exactKnowledge (m : Model) : knowledge m = true ↔
     | false => rfl
     | true => exact (exactExtraction _ _).mpr (h t held accepted)
 
+set_option genInjectivity false in
 structure Interaction (m : Model) where
   transcript : Transcript
   source : transcript ∈ m.transcripts
@@ -143,8 +144,37 @@ structure Interaction (m : Model) where
   interfaceHeld : transcript.proverTrace.getLast? = some transcript.interfaceState
   verifierRun : StateTransition.run m.verifier transcript.interfaceState transcript.verifierActions = .ok transcript.verifierTrace
 
+theorem Interaction.mk.inj {m : Model} {transcript : Transcript} {source : transcript ∈ Model.transcripts m} {statementHeld : Transcript.statement transcript ∈ Model.statements m} {proverRun : SFT.Computation.StateTransition.run (Model.prover m) (Transcript.initial transcript) (Transcript.proverActions transcript) = Except.ok (Transcript.proverTrace transcript)} {interfaceHeld : List.getLast? (Transcript.proverTrace transcript) = Option.some (Transcript.interfaceState transcript)} {verifierRun : SFT.Computation.StateTransition.run (Model.verifier m) (Transcript.interfaceState transcript) (Transcript.verifierActions transcript) = Except.ok (Transcript.verifierTrace transcript)} {transcript_1 : Transcript} {source_1 : transcript_1 ∈ Model.transcripts m} {statementHeld_1 : Transcript.statement transcript_1 ∈ Model.statements m} {proverRun_1 : SFT.Computation.StateTransition.run (Model.prover m) (Transcript.initial transcript_1) (Transcript.proverActions transcript_1) = Except.ok (Transcript.proverTrace transcript_1)} {interfaceHeld_1 : List.getLast? (Transcript.proverTrace transcript_1) = Option.some (Transcript.interfaceState transcript_1)} {verifierRun_1 : SFT.Computation.StateTransition.run (Model.verifier m) (Transcript.interfaceState transcript_1) (Transcript.verifierActions transcript_1) = Except.ok (Transcript.verifierTrace transcript_1)} (h : Interaction.mk transcript source statementHeld proverRun interfaceHeld verifierRun = Interaction.mk transcript_1 source_1 statementHeld_1 proverRun_1 interfaceHeld_1 verifierRun_1) :
+    transcript = transcript_1 := by
+  cases h
+  exact rfl
+
+theorem Interaction.mk.inj_iff {m : Model} {transcript : Transcript} {source : transcript ∈ Model.transcripts m} {statementHeld : Transcript.statement transcript ∈ Model.statements m} {proverRun : SFT.Computation.StateTransition.run (Model.prover m) (Transcript.initial transcript) (Transcript.proverActions transcript) = Except.ok (Transcript.proverTrace transcript)} {interfaceHeld : List.getLast? (Transcript.proverTrace transcript) = Option.some (Transcript.interfaceState transcript)} {verifierRun : SFT.Computation.StateTransition.run (Model.verifier m) (Transcript.interfaceState transcript) (Transcript.verifierActions transcript) = Except.ok (Transcript.verifierTrace transcript)} {transcript_1 : Transcript} {source_1 : transcript_1 ∈ Model.transcripts m} {statementHeld_1 : Transcript.statement transcript_1 ∈ Model.statements m} {proverRun_1 : SFT.Computation.StateTransition.run (Model.prover m) (Transcript.initial transcript_1) (Transcript.proverActions transcript_1) = Except.ok (Transcript.proverTrace transcript_1)} {interfaceHeld_1 : List.getLast? (Transcript.proverTrace transcript_1) = Option.some (Transcript.interfaceState transcript_1)} {verifierRun_1 : SFT.Computation.StateTransition.run (Model.verifier m) (Transcript.interfaceState transcript_1) (Transcript.verifierActions transcript_1) = Except.ok (Transcript.verifierTrace transcript_1)} :
+    Interaction.mk transcript source statementHeld proverRun interfaceHeld verifierRun = Interaction.mk transcript_1 source_1 statementHeld_1 proverRun_1 interfaceHeld_1 verifierRun_1 ↔ transcript = transcript_1 := by
+  constructor
+  · exact Interaction.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
+
+set_option genInjectivity false in
 structure AcceptedInteraction (m : Model) extends Interaction m where
   accepted : accepts m transcript = true
+
+theorem AcceptedInteraction.mk.inj {m : Model} {toInteraction : Interaction m} {accepted : accepts m (Interaction.transcript toInteraction) = Bool.true} {toInteraction_1 : Interaction m} {accepted_1 : accepts m (Interaction.transcript toInteraction_1) = Bool.true} (h : AcceptedInteraction.mk toInteraction accepted = AcceptedInteraction.mk toInteraction_1 accepted_1) :
+    toInteraction = toInteraction_1 := by
+  cases h
+  exact rfl
+
+theorem AcceptedInteraction.mk.inj_iff {m : Model} {toInteraction : Interaction m} {accepted : accepts m (Interaction.transcript toInteraction) = Bool.true} {toInteraction_1 : Interaction m} {accepted_1 : accepts m (Interaction.transcript toInteraction_1) = Bool.true} :
+    AcceptedInteraction.mk toInteraction accepted = AcceptedInteraction.mk toInteraction_1 accepted_1 ↔ toInteraction = toInteraction_1 := by
+  constructor
+  · exact AcceptedInteraction.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 theorem interactionRuns (m : Model) (i : Interaction m) :
     StateTransition.Execution m.prover i.transcript.initial i.transcript.proverActions i.transcript.proverTrace ∧

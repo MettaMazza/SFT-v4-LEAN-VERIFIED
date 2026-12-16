@@ -38,7 +38,35 @@ def meanFreePath (density cross : FoldFirstReturn.Input) : Except String Rat := 
  let s ← (SymmetryActionPaths.positiveCoordinate cross).mapError (fun _ => "mean free path requires exact positive density and section")
  LeptonRatios.divide one (multiply n s)
 -- The original ordering test precedes the exact-Fraction admission test.
+set_option genInjectivity false in
 inductive OrderedInput where | fraction (value : Rat) | nonFractionNumber (value : Rat)
+
+theorem OrderedInput.fraction.inj {value value_1 : Rat} (h : OrderedInput.fraction value = OrderedInput.fraction value_1) :
+    value = value_1 := by
+  cases h
+  exact rfl
+
+theorem OrderedInput.fraction.inj_iff {value value_1 : Rat} :
+    OrderedInput.fraction value = OrderedInput.fraction value_1 ↔ value = value_1 := by
+  constructor
+  · exact OrderedInput.fraction.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem OrderedInput.nonFractionNumber.inj {value value_1 : Rat} (h : OrderedInput.nonFractionNumber value = OrderedInput.nonFractionNumber value_1) :
+    value = value_1 := by
+  cases h
+  exact rfl
+
+theorem OrderedInput.nonFractionNumber.inj_iff {value value_1 : Rat} :
+    OrderedInput.nonFractionNumber value = OrderedInput.nonFractionNumber value_1 ↔ value = value_1 := by
+  constructor
+  · exact OrderedInput.nonFractionNumber.inj
+  · rintro h0
+    cases h0
+    rfl
+
 def orderedValue : OrderedInput → Rat | .fraction x => x | .nonFractionNumber x => x
 def exactInput : OrderedInput → FoldFirstReturn.Input | .fraction x => .fraction x | .nonFractionNumber _ => .nonFraction
 def largerSectionShortensPath (density : FoldFirstReturn.Input) (smaller larger : OrderedInput) : Except String Bool :=

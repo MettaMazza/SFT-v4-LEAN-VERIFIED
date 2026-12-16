@@ -22,7 +22,7 @@ def runRow (j : SFT.Host.EntryIO.Json) : Except String SFT.Host.EntryIO.Json := 
  let a ← j.getArr?
  let total ← scalarInput a[0]!
  let unitMass ← scalarInput a[1]!
- let terminal ← if a[2]! == SFT.Host.EntryIO.Json.null then pure none else do pure (some (← scalarInput a[2]!))
+ let terminal ← if let .null := a[2]! then pure none else do pure (some (← scalarInput a[2]!))
  return match degree total unitMass terminal with
  | .error e => SFT.Host.EntryIO.Json.mkObj [("error",SFT.Host.EntryIO.toJson e)]
  | .ok p => SFT.Host.EntryIO.Json.mkObj [("ok",SFT.Host.EntryIO.toJson [p.numerator,p.denominator])]

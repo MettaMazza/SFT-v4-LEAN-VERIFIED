@@ -28,9 +28,37 @@ def validPopulation (row : NuclearPopulation) : Except String NuclearPopulation 
   .error "nuclear population requires a retained element symbol"
  else .ok row
 
+set_option genInjectivity false in
 inductive CountOrEmpty where
  | count : PositiveCount → CountOrEmpty
  | emptyOne : String → CountOrEmpty
+
+theorem CountOrEmpty.count.inj {a a_1 : SFT.Physics.CapabilityValues.PositiveCount} (h : CountOrEmpty.count a = CountOrEmpty.count a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem CountOrEmpty.count.inj_iff {a a_1 : SFT.Physics.CapabilityValues.PositiveCount} :
+    CountOrEmpty.count a = CountOrEmpty.count a_1 ↔ a = a_1 := by
+  constructor
+  · exact CountOrEmpty.count.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem CountOrEmpty.emptyOne.inj {a a_1 : String} (h : CountOrEmpty.emptyOne a = CountOrEmpty.emptyOne a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem CountOrEmpty.emptyOne.inj_iff {a a_1 : String} :
+    CountOrEmpty.emptyOne a = CountOrEmpty.emptyOne a_1 ↔ a = a_1 := by
+  constructor
+  · exact CountOrEmpty.emptyOne.inj
+  · rintro h0
+    cases h0
+    rfl
+
 def structuralEmpty : CountOrEmpty := .emptyOne "empty-One"
 def multiplicity : CountOrEmpty → Nat
  | .count n => n.value

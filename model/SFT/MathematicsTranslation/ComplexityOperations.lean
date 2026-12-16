@@ -1,5 +1,11 @@
+import SFT.Host.RationalArithmetic
 import SFT.MathematicsTranslation.ComputabilityOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.ComplexityOperations
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open FormalComputation ComputabilityOperations
 def words (d : Nat) := products ["a","b"] d
 def close (w : Word) := (List.range (w.length+1)).map (fun n => w.take (w.length-n))
@@ -9,15 +15,31 @@ def translate (ws : Language) :=
   let f := (ws.eraseDups.map fun w => (w,w.map fun c => if c=="a" then "left" else "right"))
   let inv := f.foldl (fun (m : List (Word × Word)) (x,y) => (y,x)::m.filter (fun p => p.1 != y)) []
   (f,inv)
+set_option genInjectivity false in
 inductive Tree where
   | terminal (verdict : String)
   | branch (kind : String) (children : List Tree)
-def evalTree : Tree → Bool
-  | .terminal v => v=="accept"
-  | .branch k cs => let vals := cs.attach.map (fun ⟨c,h⟩ => evalTree c)
-    if k=="exists" then vals.any id else vals.all id
-termination_by t => sizeOf t
-decreasing_by have := List.sizeOf_lt_of_mem h; simp_wf; omega
+theorem Tree.terminal.inj {a0 b0 : String} (h : Tree.terminal a0 = Tree.terminal b0) : a0 = b0 := by cases h; exact rfl
+theorem Tree.terminal.inj_iff {a0 b0 : String} : Tree.terminal a0 = Tree.terminal b0 ↔ a0 = b0 := by
+  refine ⟨Tree.terminal.inj,?_⟩
+  rintro h0
+  cases h0
+  rfl
+theorem Tree.branch.inj {a0 b0 : String} {a1 b1 : List Tree} (h : Tree.branch a0 a1 = Tree.branch b0 b1) : a0 = b0 ∧ a1 = b1 := by cases h; exact ⟨rfl,rfl⟩
+theorem Tree.branch.inj_iff {a0 b0 : String} {a1 b1 : List Tree} : Tree.branch a0 a1 = Tree.branch b0 b1 ↔ a0 = b0 ∧ a1 = b1 := by
+  refine ⟨Tree.branch.inj,?_⟩
+  rintro ⟨h0,h1⟩
+  cases h0
+  cases h1
+  rfl
+mutual
+ def evalTree : Tree → Bool
+   | .terminal v => v=="accept"
+   | .branch k cs => if k=="exists" then (evalChildren cs).any id else (evalChildren cs).all id
+ private def evalChildren : List Tree → List Bool
+   | [] => []
+   | c::cs => evalTree c :: evalChildren cs
+end
 def profile (d : Nat) (b : Nat := 2) :=
   let widths := (List.range (d+1)).map (b^·)
   let es := (List.range' 1 d).map (b^·)
@@ -53,7 +75,7 @@ def amortized (costs : List Nat) :=
   let (t,ps) := costs.foldl (fun (n,acc) k => (n+k,acc++[n+k])) (0,[])
   (t,ps,ratio t costs.length)
 def reversible (w : Word) :=
-  let record := (List.range w.length).map (fun i => w[w.length-1-i]!)
+  let record := (List.range w.length).map (fun i => (w.drop (w.length-1-i)).head!)
   (record,record.reverse)
 def six := List.range' 1 6
 def ts := [("aa","same"),("ab","different"),("ba","different"),("bb","same")]

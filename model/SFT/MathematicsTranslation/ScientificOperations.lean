@@ -1,5 +1,13 @@
+import SFT.Host.RationalArithmetic
+import SFT.MathematicsTranslation.FiniteSort
 import SFT.MathematicsTranslation.ComplexityOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.ScientificOperations
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open FormalComputation ComputabilityOperations
 abbrev Q := Rat
 abbrev frac := ComplexityOperations.ratio
@@ -30,19 +38,22 @@ def solve (a b : Q × Q × Q) := do
   let (p,q,c):=a; let (r,s,d):=b; let det:=p*s-q*r
   return (← divide (c*s-q*d) det,← divide (p*d-c*r) det)
 def modes (m : List (List Q)) := m.zipIdx.mapM (m:=Option) fun (row,i) => do
-  return (← row[i]?,(List.range m.length).map fun j => if i==j then (1:Q) else 0)
+  return (← (row.drop i).head?,(List.range m.length).map fun j => if i==j then (1:Q) else 0)
 def euler (v h : Q) (f : Q → Q) := v+h*f v
-def smooth (xs : List Q) := (List.range' 1 (xs.length-2)).map (fun i => (xs[i-1]!+xs[i]!+xs[i+1]!)/3)
+def smooth (xs : List Q) := (List.range' 1 (xs.length-2)).map (fun i => ((xs.drop (i-1)).head!+(xs.drop (i)).head!+(xs.drop (i+1)).head!)/3)
 def average (xs : List Q) := divide xs.sum xs.length
 def inverseFibres (ps : Word) (f : String → String) := ps.foldl (fun (m : List (String × Word)) p =>
   let k:=f p; (k,(m.lookup k).getD []++[p])::m.filter (·.1 != k)) []
 def stats (xs : List Q) := do
-  let vs:=xs.mergeSort
-  return (← average xs,← vs[vs.length/2]?,vs)
+  let vs:=FiniteSort.sort xs (fun a b => decide (a ≤ b))
+  return (← average xs,← (vs.drop (vs.length/2)).head?,vs)
 def sparse (es : List (Nat × Nat × Q)) (vs : List Q) (width : Nat) :=
   es.foldlM (m:=Option) (fun out (i,j,c) => do
-    let old ← out[i]?
-    let v ← vs[j]?
+    let old ← (out.drop i).head?
+    let v ← (vs.drop j).head?
     return out.set i (old+c*v)) (List.replicate width (0:Q))
-def polynomial (cs : List (Nat × Q)) (v : Q) := (cs.map (fun (d,c) => c*v^d)).sum
+private def ratPower (x : Q) : Nat → Q
+ | 0 => 1
+ | n+1 => ratPower x n * x
+def polynomial (cs : List (Nat × Q)) (v : Q) := (cs.map (fun (d,c) => c * ratPower v d)).sum
 end SFT.MathematicsTranslation.ScientificOperations

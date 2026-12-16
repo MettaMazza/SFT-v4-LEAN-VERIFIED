@@ -30,9 +30,24 @@ def admit (raw : Raw) : Except String Raw :=
  !(SFT.Host.Text.equal raw.sharedSupport.family "shared-electron-support") then
  .error "affinity comparison requires two endpoints and one retained shared support"
  else .ok raw
+set_option genInjectivity false in
 structure Comparison where
  raw : Raw
  accepted : admit raw=.ok raw
+
+theorem Comparison.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} (h : Comparison.mk raw accepted = Comparison.mk raw_1 accepted_1) :
+    raw = raw_1 := by
+  cases h
+  exact rfl
+
+theorem Comparison.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} :
+    Comparison.mk raw accepted = Comparison.mk raw_1 accepted_1 ↔ raw = raw_1 := by
+  constructor
+  · exact Comparison.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 theorem preferredIsEndpoint (comparison : Comparison) :
  comparison.raw.preferredEndpoint=comparison.raw.firstAtom ∨

@@ -6,15 +6,61 @@ open SFT.Foundation.CommonRefinement SFT.Foundation.Count.TraceDerivation SFT.Ma
 abbrev Value := SFT.Host.Canonical.Value
 abbrev PositiveFraction := SFT.Foundation.ExactOperations.PositiveFraction
 
+set_option genInjectivity false in
 inductive Carrier where
  | molecular : MolecularCarrier.Carrier → Carrier
  | ionic (state : IonTransfer.State) (charged : IonTransfer.isIon state) : Carrier
 
+theorem Carrier.ionic.inj {state : SFT.Chemistry.IonTransfer.State} {charged : SFT.Chemistry.IonTransfer.isIon state} {state_1 : SFT.Chemistry.IonTransfer.State} {charged_1 : SFT.Chemistry.IonTransfer.isIon state_1} (h : Carrier.ionic state charged = Carrier.ionic state_1 charged_1) :
+    state = state_1 := by
+  cases h
+  exact rfl
+
+theorem Carrier.ionic.inj_iff {state : SFT.Chemistry.IonTransfer.State} {charged : SFT.Chemistry.IonTransfer.isIon state} {state_1 : SFT.Chemistry.IonTransfer.State} {charged_1 : SFT.Chemistry.IonTransfer.isIon state_1} :
+    Carrier.ionic state charged = Carrier.ionic state_1 charged_1 ↔ state = state_1 := by
+  constructor
+  · exact Carrier.ionic.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Carrier.molecular.inj {a a_1 : SFT.Chemistry.MolecularCarrier.Carrier} (h : Carrier.molecular a = Carrier.molecular a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Carrier.molecular.inj_iff {a a_1 : SFT.Chemistry.MolecularCarrier.Carrier} :
+    Carrier.molecular a = Carrier.molecular a_1 ↔ a = a_1 := by
+  constructor
+  · exact Carrier.molecular.inj
+  · rintro h0
+    cases h0
+    rfl
+
+
+set_option genInjectivity false in
 structure State (carrier : Carrier) where
  identity : SFT.Physics.CapabilityValues.HeldLabel
  energy : PositiveFraction
  electronicRecord : Value
  sourceRecord : Value
+
+theorem State.mk.inj {carrier : Carrier} {identity : SFT.Physics.CapabilityValues.HeldLabel} {energy : PositiveFraction} {electronicRecord sourceRecord : Value} {identity_1 : SFT.Physics.CapabilityValues.HeldLabel} {energy_1 : PositiveFraction} {electronicRecord_1 sourceRecord_1 : Value} (h : @State.mk carrier identity energy electronicRecord sourceRecord = @State.mk carrier identity_1 energy_1 electronicRecord_1 sourceRecord_1) :
+    identity = identity_1 ∧ energy = energy_1 ∧ electronicRecord = electronicRecord_1 ∧ sourceRecord = sourceRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem State.mk.inj_iff {carrier : Carrier} {identity : SFT.Physics.CapabilityValues.HeldLabel} {energy : PositiveFraction} {electronicRecord sourceRecord : Value} {identity_1 : SFT.Physics.CapabilityValues.HeldLabel} {energy_1 : PositiveFraction} {electronicRecord_1 sourceRecord_1 : Value} :
+    @State.mk carrier identity energy electronicRecord sourceRecord = @State.mk carrier identity_1 energy_1 electronicRecord_1 sourceRecord_1 ↔ identity = identity_1 ∧ energy = energy_1 ∧ electronicRecord = electronicRecord_1 ∧ sourceRecord = sourceRecord_1 := by
+  constructor
+  · exact State.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def higher {c : Carrier} (before after : State c) : Bool :=
  decide (before.energy.numerator*after.energy.denominator <
@@ -81,11 +127,29 @@ theorem Response.mk.inj_iff {x0 x1 x2 x3 y0 y1 y2 y3} : Response.mk x0 x1 x2 x3 
     rfl
 
 
+set_option genInjectivity false in
 structure Spectrum (carrier : Carrier) where
  states : List (State carrier)
  response : State carrier → State carrier → Response
  method : SFT.Physics.CapabilityValues.HeldLabel
  conditions : Value
+
+theorem Spectrum.mk.inj {carrier : Carrier} {states : List (State carrier)} {response : State carrier → State carrier → Response} {method : SFT.Physics.CapabilityValues.HeldLabel} {conditions : Value} {states_1 : List (State carrier)} {response_1 : State carrier → State carrier → Response} {method_1 : SFT.Physics.CapabilityValues.HeldLabel} {conditions_1 : Value} (h : Spectrum.mk states response method conditions = Spectrum.mk states_1 response_1 method_1 conditions_1) :
+    states = states_1 ∧ response = response_1 ∧ method = method_1 ∧ conditions = conditions_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Spectrum.mk.inj_iff {carrier : Carrier} {states : List (State carrier)} {response : State carrier → State carrier → Response} {method : SFT.Physics.CapabilityValues.HeldLabel} {conditions : Value} {states_1 : List (State carrier)} {response_1 : State carrier → State carrier → Response} {method_1 : SFT.Physics.CapabilityValues.HeldLabel} {conditions_1 : Value} :
+    Spectrum.mk states response method conditions = Spectrum.mk states_1 response_1 method_1 conditions_1 ↔ states = states_1 ∧ response = response_1 ∧ method = method_1 ∧ conditions = conditions_1 := by
+  constructor
+  · exact Spectrum.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def pattern {c : Carrier} (spectrum : Spectrum c) :=
  (transitions spectrum.states).map (fun p => (p,spectrum.response p.1 p.2))

@@ -3,11 +3,27 @@ import SFT.Chemistry.EntityIdentity
 import SFT.Physics.QuantumPhysicalSpin
 namespace SFT.Chemistry.BondClosure
 open SFT.Mathematics.GeometryTopology
+set_option genInjectivity false in
 structure Channel where
  family : String
  label : String
  familyHeld : SourceText.nonblank family = true
  labelHeld : SourceText.nonblank label = true
+
+theorem Channel.mk.inj {family label : String} {familyHeld : SFT.Chemistry.SourceText.nonblank family = Bool.true} {labelHeld : SFT.Chemistry.SourceText.nonblank label = Bool.true} {family_1 label_1 : String} {familyHeld_1 : SFT.Chemistry.SourceText.nonblank family_1 = Bool.true} {labelHeld_1 : SFT.Chemistry.SourceText.nonblank label_1 = Bool.true} (h : Channel.mk family label familyHeld labelHeld = Channel.mk family_1 label_1 familyHeld_1 labelHeld_1) :
+    family = family_1 ∧ label = label_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Channel.mk.inj_iff {family label : String} {familyHeld : SFT.Chemistry.SourceText.nonblank family = Bool.true} {labelHeld : SFT.Chemistry.SourceText.nonblank label = Bool.true} {family_1 label_1 : String} {familyHeld_1 : SFT.Chemistry.SourceText.nonblank family_1 = Bool.true} {labelHeld_1 : SFT.Chemistry.SourceText.nonblank label_1 = Bool.true} :
+    Channel.mk family label familyHeld labelHeld = Channel.mk family_1 label_1 familyHeld_1 labelHeld_1 ↔ family = family_1 ∧ label = label_1 := by
+  constructor
+  · exact Channel.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 set_option genInjectivity false in
 structure Raw where
  left : String
@@ -33,9 +49,24 @@ theorem Raw.mk.inj_iff {x0 x1 x2 x3 y0 y1 y2 y3} : Raw.mk x0 x1 x2 x3 = Raw.mk y
 def admitted (raw : Raw) : Bool :=
  SourceText.nonblank raw.left && SourceText.nonblank raw.right && decide (raw.left ≠ raw.right) &&
  !raw.channels.isEmpty && raw.stable
+set_option genInjectivity false in
 structure Support where
  raw : Raw
  valid : admitted raw = true
+
+theorem Support.mk.inj {raw : Raw} {valid : admitted raw = Bool.true} {raw_1 : Raw} {valid_1 : admitted raw_1 = Bool.true} (h : Support.mk raw valid = Support.mk raw_1 valid_1) :
+    raw = raw_1 := by
+  cases h
+  exact rfl
+
+theorem Support.mk.inj_iff {raw : Raw} {valid : admitted raw = Bool.true} {raw_1 : Raw} {valid_1 : admitted raw_1 = Bool.true} :
+    Support.mk raw valid = Support.mk raw_1 valid_1 ↔ raw = raw_1 := by
+  constructor
+  · exact Support.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def makeSupport (raw : Raw) : Except String Support :=
  if valid : admitted raw=true then .ok ⟨raw,valid⟩
@@ -119,15 +150,32 @@ theorem closingAfterOpening (support : Support) :
 
 -- The retained physical phase action supplies the actual recurrence witness;
 -- the Boolean in the original source remains its constructor admission field.
+set_option genInjectivity false in
 structure Recurrence where
  prepared : SFT.Physics.QuantumPhysicalState.Prepared
  steps : List String
  completePeriod : steps.length=prepared.state.phaseCycle.length
 
+theorem Recurrence.mk.inj {prepared : SFT.Physics.QuantumPhysicalState.Prepared} {steps : List String} {completePeriod : List.length steps = List.length (SFT.QuantumComputation.ReversibleModel.State.phaseCycle (SFT.Physics.QuantumPhysicalState.Prepared.state prepared))} {prepared_1 : SFT.Physics.QuantumPhysicalState.Prepared} {steps_1 : List String} {completePeriod_1 : List.length steps_1 = List.length (SFT.QuantumComputation.ReversibleModel.State.phaseCycle (SFT.Physics.QuantumPhysicalState.Prepared.state prepared_1))} (h : Recurrence.mk prepared steps completePeriod = Recurrence.mk prepared_1 steps_1 completePeriod_1) :
+    prepared = prepared_1 ∧ steps = steps_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Recurrence.mk.inj_iff {prepared : SFT.Physics.QuantumPhysicalState.Prepared} {steps : List String} {completePeriod : List.length steps = List.length (SFT.QuantumComputation.ReversibleModel.State.phaseCycle (SFT.Physics.QuantumPhysicalState.Prepared.state prepared))} {prepared_1 : SFT.Physics.QuantumPhysicalState.Prepared} {steps_1 : List String} {completePeriod_1 : List.length steps_1 = List.length (SFT.QuantumComputation.ReversibleModel.State.phaseCycle (SFT.Physics.QuantumPhysicalState.Prepared.state prepared_1))} :
+    Recurrence.mk prepared steps completePeriod = Recurrence.mk prepared_1 steps_1 completePeriod_1 ↔ prepared = prepared_1 ∧ steps = steps_1 := by
+  constructor
+  · exact Recurrence.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+
 theorem jointReturn (recurrence : Recurrence) :
  SFT.QuantumComputation.ReversibleModel.phaseAction recurrence.prepared.state recurrence.steps = .ok recurrence.prepared.state :=
  SFT.Physics.QuantumPhysicalSpin.fullOrientationRecurrenceReturns _ _ recurrence.completePeriod
 
+set_option genInjectivity false in
 structure Record where
  support : Support
  recurrence : Recurrence
@@ -143,6 +191,28 @@ structure Record where
  observationBoundary : SFT.Host.Canonical.Value
  measuredStability : SFT.Host.Canonical.Value
  transfers : List SFT.Host.Canonical.Value
+
+theorem Record.mk.inj {support : Support} {recurrence : Recurrence} {entity leftCarrier rightCarrier : SFT.Chemistry.EntityIdentity.Entity} {leftOccurrence : SFT.Chemistry.EntityIdentity.Entity.carrier leftCarrier = Raw.left (Support.raw support)} {rightOccurrence : SFT.Chemistry.EntityIdentity.Entity.carrier rightCarrier = Raw.right (Support.raw support)} {independent : ¬SFT.Chemistry.EntityIdentity.sameIdentity entity leftCarrier ∧ ¬SFT.Chemistry.EntityIdentity.sameIdentity entity rightCarrier} {interactionTrace : List (Channel × List String)} {completeChannels : List.map Prod.fst interactionTrace = Raw.channels (Support.raw support)} {completeAction : List.flatMap Prod.snd interactionTrace = Recurrence.steps recurrence} {observationBoundary measuredStability : SFT.Host.Canonical.Value} {transfers : List SFT.Host.Canonical.Value} {support_1 : Support} {recurrence_1 : Recurrence} {entity_1 leftCarrier_1 rightCarrier_1 : SFT.Chemistry.EntityIdentity.Entity} {leftOccurrence_1 : SFT.Chemistry.EntityIdentity.Entity.carrier leftCarrier_1 = Raw.left (Support.raw support_1)} {rightOccurrence_1 : SFT.Chemistry.EntityIdentity.Entity.carrier rightCarrier_1 = Raw.right (Support.raw support_1)} {independent_1 : ¬SFT.Chemistry.EntityIdentity.sameIdentity entity_1 leftCarrier_1 ∧ ¬SFT.Chemistry.EntityIdentity.sameIdentity entity_1 rightCarrier_1} {interactionTrace_1 : List (Channel × List String)} {completeChannels_1 : List.map Prod.fst interactionTrace_1 = Raw.channels (Support.raw support_1)} {completeAction_1 : List.flatMap Prod.snd interactionTrace_1 = Recurrence.steps recurrence_1} {observationBoundary_1 measuredStability_1 : SFT.Host.Canonical.Value} {transfers_1 : List SFT.Host.Canonical.Value} (h : Record.mk support recurrence entity leftCarrier rightCarrier leftOccurrence rightOccurrence independent interactionTrace completeChannels completeAction observationBoundary measuredStability transfers = Record.mk support_1 recurrence_1 entity_1 leftCarrier_1 rightCarrier_1 leftOccurrence_1 rightOccurrence_1 independent_1 interactionTrace_1 completeChannels_1 completeAction_1 observationBoundary_1 measuredStability_1 transfers_1) :
+    support = support_1 ∧ recurrence = recurrence_1 ∧ entity = entity_1 ∧ leftCarrier = leftCarrier_1 ∧ rightCarrier = rightCarrier_1 ∧ interactionTrace = interactionTrace_1 ∧ observationBoundary = observationBoundary_1 ∧ measuredStability = measuredStability_1 ∧ transfers = transfers_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {support : Support} {recurrence : Recurrence} {entity leftCarrier rightCarrier : SFT.Chemistry.EntityIdentity.Entity} {leftOccurrence : SFT.Chemistry.EntityIdentity.Entity.carrier leftCarrier = Raw.left (Support.raw support)} {rightOccurrence : SFT.Chemistry.EntityIdentity.Entity.carrier rightCarrier = Raw.right (Support.raw support)} {independent : ¬SFT.Chemistry.EntityIdentity.sameIdentity entity leftCarrier ∧ ¬SFT.Chemistry.EntityIdentity.sameIdentity entity rightCarrier} {interactionTrace : List (Channel × List String)} {completeChannels : List.map Prod.fst interactionTrace = Raw.channels (Support.raw support)} {completeAction : List.flatMap Prod.snd interactionTrace = Recurrence.steps recurrence} {observationBoundary measuredStability : SFT.Host.Canonical.Value} {transfers : List SFT.Host.Canonical.Value} {support_1 : Support} {recurrence_1 : Recurrence} {entity_1 leftCarrier_1 rightCarrier_1 : SFT.Chemistry.EntityIdentity.Entity} {leftOccurrence_1 : SFT.Chemistry.EntityIdentity.Entity.carrier leftCarrier_1 = Raw.left (Support.raw support_1)} {rightOccurrence_1 : SFT.Chemistry.EntityIdentity.Entity.carrier rightCarrier_1 = Raw.right (Support.raw support_1)} {independent_1 : ¬SFT.Chemistry.EntityIdentity.sameIdentity entity_1 leftCarrier_1 ∧ ¬SFT.Chemistry.EntityIdentity.sameIdentity entity_1 rightCarrier_1} {interactionTrace_1 : List (Channel × List String)} {completeChannels_1 : List.map Prod.fst interactionTrace_1 = Raw.channels (Support.raw support_1)} {completeAction_1 : List.flatMap Prod.snd interactionTrace_1 = Recurrence.steps recurrence_1} {observationBoundary_1 measuredStability_1 : SFT.Host.Canonical.Value} {transfers_1 : List SFT.Host.Canonical.Value} :
+    Record.mk support recurrence entity leftCarrier rightCarrier leftOccurrence rightOccurrence independent interactionTrace completeChannels completeAction observationBoundary measuredStability transfers = Record.mk support_1 recurrence_1 entity_1 leftCarrier_1 rightCarrier_1 leftOccurrence_1 rightOccurrence_1 independent_1 interactionTrace_1 completeChannels_1 completeAction_1 observationBoundary_1 measuredStability_1 transfers_1 ↔ support = support_1 ∧ recurrence = recurrence_1 ∧ entity = entity_1 ∧ leftCarrier = leftCarrier_1 ∧ rightCarrier = rightCarrier_1 ∧ interactionTrace = interactionTrace_1 ∧ observationBoundary = observationBoundary_1 ∧ measuredStability = measuredStability_1 ∧ transfers = transfers_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    cases h7
+    cases h8
+    rfl
+
 
 def structuralClass (record : Record) : Bool := admitted record.support.raw
 

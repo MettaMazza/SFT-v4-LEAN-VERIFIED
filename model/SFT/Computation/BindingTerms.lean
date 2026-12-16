@@ -1,11 +1,54 @@
 import SFT.Computation.RecursionDerivation
 namespace SFT.Computation.BindingTerms
 -- The generated var/app/abs tuples of formx_001_022_laws_v1.py.
+set_option genInjectivity false in
 inductive Term where
  | var (name : String)
  | app (left right : Term)
  | abs (binder : String) (body : Term)
  deriving DecidableEq
+
+theorem Term.abs.inj {binder : String} {body : Term} {binder_1 : String} {body_1 : Term} (h : Term.abs binder body = Term.abs binder_1 body_1) :
+    binder = binder_1 ∧ body = body_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Term.abs.inj_iff {binder : String} {body : Term} {binder_1 : String} {body_1 : Term} :
+    Term.abs binder body = Term.abs binder_1 body_1 ↔ binder = binder_1 ∧ body = body_1 := by
+  constructor
+  · exact Term.abs.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+theorem Term.app.inj {left right left_1 right_1 : Term} (h : Term.app left right = Term.app left_1 right_1) :
+    left = left_1 ∧ right = right_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Term.app.inj_iff {left right left_1 right_1 : Term} :
+    Term.app left right = Term.app left_1 right_1 ↔ left = left_1 ∧ right = right_1 := by
+  constructor
+  · exact Term.app.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+theorem Term.var.inj {name name_1 : String} (h : Term.var name = Term.var name_1) :
+    name = name_1 := by
+  cases h
+  exact rfl
+
+theorem Term.var.inj_iff {name name_1 : String} :
+    Term.var name = Term.var name_1 ↔ name = name_1 := by
+  constructor
+  · exact Term.var.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 -- Membership representation of the source finite set; no set order is added.
 def free (term : Term) (name : String) : Bool :=

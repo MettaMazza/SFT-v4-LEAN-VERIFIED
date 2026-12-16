@@ -1,9 +1,25 @@
 import SFT.Physics.QuantumPhysicalSpin
 namespace SFT.Physics.QuantumPhysicalIdentity
 
+set_option genInjectivity false in
 structure Pair (Constituent : Type) where
   left : Constituent
   right : Constituent
+
+theorem Pair.mk.inj {Constituent : Type} {left right left_1 right_1 : Constituent} (h : Pair.mk left right = Pair.mk left_1 right_1) :
+    left = left_1 ∧ right = right_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Pair.mk.inj_iff {Constituent : Type} {left right left_1 right_1 : Constituent} :
+    Pair.mk left right = Pair.mk left_1 right_1 ↔ left = left_1 ∧ right = right_1 := by
+  constructor
+  · exact Pair.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 def exchange {Constituent : Type} (p : Pair Constituent) : Pair Constituent := ⟨p.right,p.left⟩
 

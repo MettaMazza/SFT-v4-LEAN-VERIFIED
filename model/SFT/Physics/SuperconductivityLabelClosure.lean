@@ -14,6 +14,7 @@ def motionMap (carriers : List (String × (String × String))) :=
 def collectiveMap (carriers : List (String × (String × String))) :=
  carriers.map (fun row => (row.1,row.2.2))
 
+set_option genInjectivity false in
 structure MotionRecord (Node : Type) where
  transfers : ThermoHeatWork.ObservedTransfers Node (String × String)
  carriers : List (String × (String × String))
@@ -21,6 +22,21 @@ structure MotionRecord (Node : Type) where
  collectiveComplete : ConservationLedger.validateTransformation transfers.sourceSupport (collectiveMap carriers) = .ok (collectiveMap carriers)
  transferCarriersBound : ∀ transfer, transfer ∈ transfers.network →
    (transfer.sourceIdentity,transfer.carrier) ∈ carriers
+
+theorem MotionRecord.mk.inj {Node : Type} {transfers : SFT.Physics.ThermoHeatWork.ObservedTransfers Node (String × String)} {carriers : List (String × String × String)} {motionComplete : SFT.InformationScience.ConservationLedger.validateTransformation (SFT.Physics.ThermoHeatWork.ObservedTransfers.sourceSupport transfers) (motionMap carriers) = Except.ok (motionMap carriers)} {collectiveComplete : SFT.InformationScience.ConservationLedger.validateTransformation (SFT.Physics.ThermoHeatWork.ObservedTransfers.sourceSupport transfers) (collectiveMap carriers) = Except.ok (collectiveMap carriers)} {transferCarriersBound : ∀ (transfer : SFT.Physics.MechanicalConservation.Transfer Node (String × String)), transfer ∈ SFT.Physics.ThermoHeatWork.ObservedTransfers.network transfers → (SFT.Physics.MechanicalConservation.Transfer.sourceIdentity transfer, SFT.Physics.MechanicalConservation.Transfer.carrier transfer) ∈ carriers} {transfers_1 : SFT.Physics.ThermoHeatWork.ObservedTransfers Node (String × String)} {carriers_1 : List (String × String × String)} {motionComplete_1 : SFT.InformationScience.ConservationLedger.validateTransformation (SFT.Physics.ThermoHeatWork.ObservedTransfers.sourceSupport transfers_1) (motionMap carriers_1) = Except.ok (motionMap carriers_1)} {collectiveComplete_1 : SFT.InformationScience.ConservationLedger.validateTransformation (SFT.Physics.ThermoHeatWork.ObservedTransfers.sourceSupport transfers_1) (collectiveMap carriers_1) = Except.ok (collectiveMap carriers_1)} {transferCarriersBound_1 : ∀ (transfer : SFT.Physics.MechanicalConservation.Transfer Node (String × String)), transfer ∈ SFT.Physics.ThermoHeatWork.ObservedTransfers.network transfers_1 → (SFT.Physics.MechanicalConservation.Transfer.sourceIdentity transfer, SFT.Physics.MechanicalConservation.Transfer.carrier transfer) ∈ carriers_1} (h : MotionRecord.mk transfers carriers motionComplete collectiveComplete transferCarriersBound = MotionRecord.mk transfers_1 carriers_1 motionComplete_1 collectiveComplete_1 transferCarriersBound_1) :
+    transfers = transfers_1 ∧ carriers = carriers_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem MotionRecord.mk.inj_iff {Node : Type} {transfers : SFT.Physics.ThermoHeatWork.ObservedTransfers Node (String × String)} {carriers : List (String × String × String)} {motionComplete : SFT.InformationScience.ConservationLedger.validateTransformation (SFT.Physics.ThermoHeatWork.ObservedTransfers.sourceSupport transfers) (motionMap carriers) = Except.ok (motionMap carriers)} {collectiveComplete : SFT.InformationScience.ConservationLedger.validateTransformation (SFT.Physics.ThermoHeatWork.ObservedTransfers.sourceSupport transfers) (collectiveMap carriers) = Except.ok (collectiveMap carriers)} {transferCarriersBound : ∀ (transfer : SFT.Physics.MechanicalConservation.Transfer Node (String × String)), transfer ∈ SFT.Physics.ThermoHeatWork.ObservedTransfers.network transfers → (SFT.Physics.MechanicalConservation.Transfer.sourceIdentity transfer, SFT.Physics.MechanicalConservation.Transfer.carrier transfer) ∈ carriers} {transfers_1 : SFT.Physics.ThermoHeatWork.ObservedTransfers Node (String × String)} {carriers_1 : List (String × String × String)} {motionComplete_1 : SFT.InformationScience.ConservationLedger.validateTransformation (SFT.Physics.ThermoHeatWork.ObservedTransfers.sourceSupport transfers_1) (motionMap carriers_1) = Except.ok (motionMap carriers_1)} {collectiveComplete_1 : SFT.InformationScience.ConservationLedger.validateTransformation (SFT.Physics.ThermoHeatWork.ObservedTransfers.sourceSupport transfers_1) (collectiveMap carriers_1) = Except.ok (collectiveMap carriers_1)} {transferCarriersBound_1 : ∀ (transfer : SFT.Physics.MechanicalConservation.Transfer Node (String × String)), transfer ∈ SFT.Physics.ThermoHeatWork.ObservedTransfers.network transfers_1 → (SFT.Physics.MechanicalConservation.Transfer.sourceIdentity transfer, SFT.Physics.MechanicalConservation.Transfer.carrier transfer) ∈ carriers_1} :
+    MotionRecord.mk transfers carriers motionComplete collectiveComplete transferCarriersBound = MotionRecord.mk transfers_1 carriers_1 motionComplete_1 collectiveComplete_1 transferCarriersBound_1 ↔ transfers = transfers_1 ∧ carriers = carriers_1 := by
+  constructor
+  · exact MotionRecord.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {Node : Type}
 

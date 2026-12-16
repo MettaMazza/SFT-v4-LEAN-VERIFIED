@@ -1,0 +1,15 @@
+import Lean
+#print Nat.bitwise._unary
+#print Nat.bitwise
+#print Nat.shiftLeft
+#print Nat.div
+#print Nat.or_lt_two_pow
+#print BitVec.shiftLeftZeroExtend
+#print WellFounded.Nat.fix
+#check Nat.div_eq
+#check Nat.div_eq_sub_div
+#check Nat.div_add_mod
+#check Nat.div_le_self
+#check Nat.le_of_succ_le_succ
+#check Nat.mul_lt_mul_of_pos_right
+#check Nat.lt_of_mul_lt_mul_left

@@ -30,9 +30,24 @@ def admit (raw : Raw) : Except String Raw :=
  .error "polar bond requires a named bond and held partition orientation"
  else .ok raw
 
+set_option genInjectivity false in
 structure Record where
  raw : Raw
  accepted : admit raw = .ok raw
+
+theorem Record.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} (h : Record.mk raw accepted = Record.mk raw_1 accepted_1) :
+    raw = raw_1 := by
+  cases h
+  exact rfl
+
+theorem Record.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} :
+    Record.mk raw accepted = Record.mk raw_1 accepted_1 ↔ raw = raw_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def originalRaw : Raw :=
  ⟨"bond-a-b",AffinityComparison.original,⟨"bond-polarity","toward-atom-b",rfl,rfl⟩⟩
@@ -42,6 +57,7 @@ theorem originalBondHeld : original.raw.bondIdentity = "bond-a-b" := rfl
 theorem originalOrientationHeld : original.raw.orientedPartition.family = "bond-polarity" := rfl
 
 -- This binds the original finite covalent support to both complete traces.
+set_option genInjectivity false in
 structure Bond where
  record : Record
  comparison : AffinityTraceBinding.BoundComparison
@@ -50,6 +66,22 @@ structure Bond where
  supportBinding : shared.carrier = record.raw.affinity.raw.sharedSupport
  firstBinding : shared.leftNucleus = record.raw.affinity.raw.firstAtom
  secondBinding : shared.rightNucleus = record.raw.affinity.raw.secondAtom
+
+theorem Bond.mk.inj {record : Record} {comparison : SFT.Chemistry.AffinityTraceBinding.BoundComparison} {affinityBinding : SFT.Chemistry.AffinityTraceBinding.BoundComparison.comparison comparison = Raw.affinity (Record.raw record)} {shared : SFT.Chemistry.CovalentSharing.Shared HeldLabel} {supportBinding : SFT.Chemistry.CovalentSharing.Shared.carrier shared = SFT.Chemistry.AffinityComparison.Raw.sharedSupport (SFT.Chemistry.AffinityComparison.Comparison.raw (Raw.affinity (Record.raw record)))} {firstBinding : SFT.Chemistry.CovalentSharing.Shared.leftNucleus shared = SFT.Chemistry.AffinityComparison.Raw.firstAtom (SFT.Chemistry.AffinityComparison.Comparison.raw (Raw.affinity (Record.raw record)))} {secondBinding : SFT.Chemistry.CovalentSharing.Shared.rightNucleus shared = SFT.Chemistry.AffinityComparison.Raw.secondAtom (SFT.Chemistry.AffinityComparison.Comparison.raw (Raw.affinity (Record.raw record)))} {record_1 : Record} {comparison_1 : SFT.Chemistry.AffinityTraceBinding.BoundComparison} {affinityBinding_1 : SFT.Chemistry.AffinityTraceBinding.BoundComparison.comparison comparison_1 = Raw.affinity (Record.raw record_1)} {shared_1 : SFT.Chemistry.CovalentSharing.Shared HeldLabel} {supportBinding_1 : SFT.Chemistry.CovalentSharing.Shared.carrier shared_1 = SFT.Chemistry.AffinityComparison.Raw.sharedSupport (SFT.Chemistry.AffinityComparison.Comparison.raw (Raw.affinity (Record.raw record_1)))} {firstBinding_1 : SFT.Chemistry.CovalentSharing.Shared.leftNucleus shared_1 = SFT.Chemistry.AffinityComparison.Raw.firstAtom (SFT.Chemistry.AffinityComparison.Comparison.raw (Raw.affinity (Record.raw record_1)))} {secondBinding_1 : SFT.Chemistry.CovalentSharing.Shared.rightNucleus shared_1 = SFT.Chemistry.AffinityComparison.Raw.secondAtom (SFT.Chemistry.AffinityComparison.Comparison.raw (Raw.affinity (Record.raw record_1)))} (h : Bond.mk record comparison affinityBinding shared supportBinding firstBinding secondBinding = Bond.mk record_1 comparison_1 affinityBinding_1 shared_1 supportBinding_1 firstBinding_1 secondBinding_1) :
+    record = record_1 ∧ comparison = comparison_1 ∧ shared = shared_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Bond.mk.inj_iff {record : Record} {comparison : SFT.Chemistry.AffinityTraceBinding.BoundComparison} {affinityBinding : SFT.Chemistry.AffinityTraceBinding.BoundComparison.comparison comparison = Raw.affinity (Record.raw record)} {shared : SFT.Chemistry.CovalentSharing.Shared HeldLabel} {supportBinding : SFT.Chemistry.CovalentSharing.Shared.carrier shared = SFT.Chemistry.AffinityComparison.Raw.sharedSupport (SFT.Chemistry.AffinityComparison.Comparison.raw (Raw.affinity (Record.raw record)))} {firstBinding : SFT.Chemistry.CovalentSharing.Shared.leftNucleus shared = SFT.Chemistry.AffinityComparison.Raw.firstAtom (SFT.Chemistry.AffinityComparison.Comparison.raw (Raw.affinity (Record.raw record)))} {secondBinding : SFT.Chemistry.CovalentSharing.Shared.rightNucleus shared = SFT.Chemistry.AffinityComparison.Raw.secondAtom (SFT.Chemistry.AffinityComparison.Comparison.raw (Raw.affinity (Record.raw record)))} {record_1 : Record} {comparison_1 : SFT.Chemistry.AffinityTraceBinding.BoundComparison} {affinityBinding_1 : SFT.Chemistry.AffinityTraceBinding.BoundComparison.comparison comparison_1 = Raw.affinity (Record.raw record_1)} {shared_1 : SFT.Chemistry.CovalentSharing.Shared HeldLabel} {supportBinding_1 : SFT.Chemistry.CovalentSharing.Shared.carrier shared_1 = SFT.Chemistry.AffinityComparison.Raw.sharedSupport (SFT.Chemistry.AffinityComparison.Comparison.raw (Raw.affinity (Record.raw record_1)))} {firstBinding_1 : SFT.Chemistry.CovalentSharing.Shared.leftNucleus shared_1 = SFT.Chemistry.AffinityComparison.Raw.firstAtom (SFT.Chemistry.AffinityComparison.Comparison.raw (Raw.affinity (Record.raw record_1)))} {secondBinding_1 : SFT.Chemistry.CovalentSharing.Shared.rightNucleus shared_1 = SFT.Chemistry.AffinityComparison.Raw.secondAtom (SFT.Chemistry.AffinityComparison.Comparison.raw (Raw.affinity (Record.raw record_1)))} :
+    Bond.mk record comparison affinityBinding shared supportBinding firstBinding secondBinding = Bond.mk record_1 comparison_1 affinityBinding_1 shared_1 supportBinding_1 firstBinding_1 secondBinding_1 ↔ record = record_1 ∧ comparison = comparison_1 ∧ shared = shared_1 := by
+  constructor
+  · exact Bond.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 inductive PartialOrientation where
  | toward | away

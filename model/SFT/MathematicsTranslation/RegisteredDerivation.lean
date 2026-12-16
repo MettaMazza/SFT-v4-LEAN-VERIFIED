@@ -1,7 +1,12 @@
 import SFT.MathematicsTranslation.DerivationSteps
 import SFT.Chemistry.HandoffSource
 
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.RegisteredDerivation
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 open DerivationSteps
 
@@ -31,10 +36,10 @@ def validate (kind : Kind) (v : Value) (routeKeys allowedRules : List String)
   unless falseAt v "outcome_axis_present" && falseAt v transferKey do throw "forbidden verdict or transfer premise"
   if routeKeys.any (fun k => k == "outcome" || k == "verdict") then throw "verdict coordinate in route grammar"
   let formula ← str v formulaKey
-  if formula.trimAscii.isEmpty then throw "registered proposition missing"
+  if (SFT.Host.Text.chars formula).all Char.isWhitespace then throw "registered proposition missing"
   if kind == .sourceValidity then
     let negation ← str v "registered_negation"
-    if negation.trimAscii.isEmpty || !negation.contains formula then throw "registered statement is not the named validity negation"
+    if (SFT.Host.Text.chars negation).all Char.isWhitespace || !SFT.Host.Text.contains negation formula then throw "registered statement is not the named validity negation"
   let quantifiers ← rows v "source_quantifier_and_conjunct_order"
   unless !quantifiers.isEmpty && sameValue (.array quantifiers) (← field v quoteKey) do throw "logical shape changed"
   if kind == .sourceValidity then
@@ -62,7 +67,7 @@ def validate (kind : Kind) (v : Value) (routeKeys allowedRules : List String)
   | .reconstruction =>
     let grammar ← names v "witness_grammar"
     if grammar.isEmpty || grammar.eraseDups.length != grammar.length then throw "witness grammar missing or duplicated"
-    if (← str v "arbitrary_input_certificate").trimAscii.isEmpty then throw "arbitrary-input or exhaustive-witness certificate missing"
+    if (SFT.Host.Text.chars (← str v "arbitrary_input_certificate")).all Char.isWhitespace then throw "arbitrary-input or exhaustive-witness certificate missing"
     return .object (base ++ [("native_formula_hash",formulaHash),("translation_hash",← field v "translation_hash"),
       ("all_checks_passed",.boolean true),("all_steps_reach_terminal",.boolean true),("upstream_proof_used_as_premise",.boolean false)])
   | .sourceValidity =>

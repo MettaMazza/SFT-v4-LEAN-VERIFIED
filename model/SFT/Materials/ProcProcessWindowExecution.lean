@@ -21,8 +21,14 @@ end SFT.Materials.ProcProcessWindowExecution
 
 namespace SFT.Materials.ProcProcessWindowExecution
 open ProcLedgerLaws
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 set_option maxRecDepth 8000
 set_option maxHeartbeats 2000000
+
+private theorem reverseTwo {α : Type} (a b : α) (le : α → α → Bool) (h : le a b = false) :
+    SFT.MathematicsTranslation.FiniteSort.sort [a,b] le = [b,a] := by
+  with_unfolding_all change SFT.MathematicsTranslation.FiniteSort.combine le 2 [a] [b] = [b,a]
+  rw [SFT.MathematicsTranslation.FiniteSort.combine,h]; rfl
 
 theorem processWindowContrasts :
     window [("a",["x"],"fail","p"),("b",["x"],"fail","q")] =
@@ -38,22 +44,19 @@ theorem processWindowContrasts :
   let fail : Names × String := (["x"],"fail")
   let key := classKey NanoLedgerLaws.printable
   have qx : NanoLedgerLaws.quote NanoLedgerLaws.printable "x" = "'x'" := by
-    simp [NanoLedgerLaws.quote] <;> with_unfolding_all rfl
+    with_unfolding_all rfl
   have qp : NanoLedgerLaws.quote NanoLedgerLaws.printable "pass" = "'pass'" := by
-    simp [NanoLedgerLaws.quote] <;> with_unfolding_all rfl
+    with_unfolding_all rfl
   have qf : NanoLedgerLaws.quote NanoLedgerLaws.printable "fail" = "'fail'" := by
-    simp [NanoLedgerLaws.quote] <;> with_unfolding_all rfl
-  have kp : key pass = "(('x',), 'pass')" := by simp [key, pass, classKey, qx, qp]
-  have kf : key fail = "(('x',), 'fail')" := by simp [key, fail, classKey, qx, qf]
-  have cmp : decide (key pass ≤ key fail) = false := by rw [kp, kf]; decide +kernel
+    with_unfolding_all rfl
+  have kp : key pass = "(('x',), 'pass')" := by with_unfolding_all rfl
+  have kf : key fail = "(('x',), 'fail')" := by with_unfolding_all rfl
+  have cmp : SFT.Host.CollectionOperations.textLE (key pass) (key fail) = false := by rw [kp, kf]; decide +kernel
   have hs : SFT.MathematicsTranslation.FiniteSort.sort [pass,fail]
-      (fun a b => decide (key a ≤ key b)) = [fail,pass] := by
-    with_unfolding_all change SFT.MathematicsTranslation.FiniteSort.combine _ 2 [pass] [fail] = [fail,pass]
-    unfold SFT.MathematicsTranslation.FiniteSort.combine
-    rw [cmp]
-    rfl
+      (fun a b => SFT.Host.CollectionOperations.textLE (key a) (key b)) = [fail,pass] := by
+    exact reverseTwo pass fail (fun a b => SFT.Host.CollectionOperations.textLE (key a) (key b)) cmp
   let trials : List Trial := [("a",["x"],"pass","p"),("b",["x"],"fail","q")]
-  let classes := SFT.MathematicsTranslation.FiniteSort.sort [pass,fail] (fun a b => decide (key a ≤ key b))
+  let classes := SFT.MathematicsTranslation.FiniteSort.sort [pass,fail] (fun a b => SFT.Host.CollectionOperations.textLE (key a) (key b))
   change Except.ok (trials,classes,true,classes.any (fun x => decide ([pass,fail].count x > 1))) = _
   dsimp only [classes]
   rw [hs]

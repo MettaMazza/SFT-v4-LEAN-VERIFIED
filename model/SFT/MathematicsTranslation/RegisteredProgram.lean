@@ -1,5 +1,10 @@
 import SFT.MathematicsTranslation.SourceAssembly
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.RegisteredProgram
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source
 
 def run (reg : SFT.Engine.ClaimRegistration) (executed : String) (authority : List String)

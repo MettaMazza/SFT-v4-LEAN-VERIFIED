@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1718
 import SFT.MathematicsTranslation.AlextExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Alext010Execution
 open Alext.Entry010
 

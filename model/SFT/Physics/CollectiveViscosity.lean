@@ -4,6 +4,7 @@ open SFT.Mathematics.FoldScalar
 open SFT.Foundation.ExactOperations
 open MechanicalConservation MechanicalDuration
 
+set_option genInjectivity false in
 structure Exchange (Support State ClockState : Type) where
  boundary : CollectivePressure.BoundaryRecurrence State
  leftCell : String
@@ -17,6 +18,26 @@ structure Exchange (Support State ClockState : Type) where
  sourceHeld : transfer.source = leftCell
  destinationHeld : transfer.destination = rightCell
  tangential : transfer.carrier = .tangential momentum
+
+theorem Exchange.mk.inj {Support State ClockState : Type} {boundary : SFT.Physics.CollectivePressure.BoundaryRecurrence State} {leftCell rightCell : String} {adjacent : (leftCell, rightCell) ∈ SFT.Physics.CollectivePressure.BoundaryRecurrence.boundary boundary} {leftVelocity rightVelocity : SFT.Physics.MechanicalVelocity.Velocity Support State ClockState} {commonClock : SFT.Physics.MechanicalVelocity.Velocity.clock leftVelocity = SFT.Physics.MechanicalVelocity.Velocity.clock rightVelocity} {momentum : SFT.Mathematics.FoldScalar.Scalar} {transfer : SFT.Physics.MechanicalConservation.Transfer String SFT.Physics.CollectiveInviscid.Channel} {sourceHeld : SFT.Physics.MechanicalConservation.Transfer.source transfer = leftCell} {destinationHeld : SFT.Physics.MechanicalConservation.Transfer.destination transfer = rightCell} {tangential : SFT.Physics.MechanicalConservation.Transfer.carrier transfer = SFT.Physics.CollectiveInviscid.Channel.tangential momentum} {boundary_1 : SFT.Physics.CollectivePressure.BoundaryRecurrence State} {leftCell_1 rightCell_1 : String} {adjacent_1 : (leftCell_1, rightCell_1) ∈ SFT.Physics.CollectivePressure.BoundaryRecurrence.boundary boundary_1} {leftVelocity_1 rightVelocity_1 : SFT.Physics.MechanicalVelocity.Velocity Support State ClockState} {commonClock_1 : SFT.Physics.MechanicalVelocity.Velocity.clock leftVelocity_1 = SFT.Physics.MechanicalVelocity.Velocity.clock rightVelocity_1} {momentum_1 : SFT.Mathematics.FoldScalar.Scalar} {transfer_1 : SFT.Physics.MechanicalConservation.Transfer String SFT.Physics.CollectiveInviscid.Channel} {sourceHeld_1 : SFT.Physics.MechanicalConservation.Transfer.source transfer_1 = leftCell_1} {destinationHeld_1 : SFT.Physics.MechanicalConservation.Transfer.destination transfer_1 = rightCell_1} {tangential_1 : SFT.Physics.MechanicalConservation.Transfer.carrier transfer_1 = SFT.Physics.CollectiveInviscid.Channel.tangential momentum_1} (h : Exchange.mk boundary leftCell rightCell adjacent leftVelocity rightVelocity commonClock momentum transfer sourceHeld destinationHeld tangential = Exchange.mk boundary_1 leftCell_1 rightCell_1 adjacent_1 leftVelocity_1 rightVelocity_1 commonClock_1 momentum_1 transfer_1 sourceHeld_1 destinationHeld_1 tangential_1) :
+    boundary = boundary_1 ∧ leftCell = leftCell_1 ∧ rightCell = rightCell_1 ∧ leftVelocity = leftVelocity_1 ∧ rightVelocity = rightVelocity_1 ∧ momentum = momentum_1 ∧ transfer = transfer_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Exchange.mk.inj_iff {Support State ClockState : Type} {boundary : SFT.Physics.CollectivePressure.BoundaryRecurrence State} {leftCell rightCell : String} {adjacent : (leftCell, rightCell) ∈ SFT.Physics.CollectivePressure.BoundaryRecurrence.boundary boundary} {leftVelocity rightVelocity : SFT.Physics.MechanicalVelocity.Velocity Support State ClockState} {commonClock : SFT.Physics.MechanicalVelocity.Velocity.clock leftVelocity = SFT.Physics.MechanicalVelocity.Velocity.clock rightVelocity} {momentum : SFT.Mathematics.FoldScalar.Scalar} {transfer : SFT.Physics.MechanicalConservation.Transfer String SFT.Physics.CollectiveInviscid.Channel} {sourceHeld : SFT.Physics.MechanicalConservation.Transfer.source transfer = leftCell} {destinationHeld : SFT.Physics.MechanicalConservation.Transfer.destination transfer = rightCell} {tangential : SFT.Physics.MechanicalConservation.Transfer.carrier transfer = SFT.Physics.CollectiveInviscid.Channel.tangential momentum} {boundary_1 : SFT.Physics.CollectivePressure.BoundaryRecurrence State} {leftCell_1 rightCell_1 : String} {adjacent_1 : (leftCell_1, rightCell_1) ∈ SFT.Physics.CollectivePressure.BoundaryRecurrence.boundary boundary_1} {leftVelocity_1 rightVelocity_1 : SFT.Physics.MechanicalVelocity.Velocity Support State ClockState} {commonClock_1 : SFT.Physics.MechanicalVelocity.Velocity.clock leftVelocity_1 = SFT.Physics.MechanicalVelocity.Velocity.clock rightVelocity_1} {momentum_1 : SFT.Mathematics.FoldScalar.Scalar} {transfer_1 : SFT.Physics.MechanicalConservation.Transfer String SFT.Physics.CollectiveInviscid.Channel} {sourceHeld_1 : SFT.Physics.MechanicalConservation.Transfer.source transfer_1 = leftCell_1} {destinationHeld_1 : SFT.Physics.MechanicalConservation.Transfer.destination transfer_1 = rightCell_1} {tangential_1 : SFT.Physics.MechanicalConservation.Transfer.carrier transfer_1 = SFT.Physics.CollectiveInviscid.Channel.tangential momentum_1} :
+    Exchange.mk boundary leftCell rightCell adjacent leftVelocity rightVelocity commonClock momentum transfer sourceHeld destinationHeld tangential = Exchange.mk boundary_1 leftCell_1 rightCell_1 adjacent_1 leftVelocity_1 rightVelocity_1 commonClock_1 momentum_1 transfer_1 sourceHeld_1 destinationHeld_1 tangential_1 ↔ boundary = boundary_1 ∧ leftCell = leftCell_1 ∧ rightCell = rightCell_1 ∧ leftVelocity = leftVelocity_1 ∧ rightVelocity = rightVelocity_1 ∧ momentum = momentum_1 ∧ transfer = transfer_1 := by
+  constructor
+  · exact Exchange.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    rfl
+
 
 variable {Support State ClockState : Type}
 

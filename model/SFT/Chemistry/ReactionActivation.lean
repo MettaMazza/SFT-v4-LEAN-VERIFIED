@@ -31,12 +31,30 @@ def admit (r : Raw) : Except String Raw :=
     (fun required => families.any fun actual => SFT.Host.Text.equal required actual) then .ok r
  else .error "activation witness requires all three held boundaries"
 
+set_option genInjectivity false in
 structure State where
  boundary : HeldLabel
  reference : HeldLabel
  support : PositiveCount
  sourceOccurrences : List HeldLabel
  completeSupport : sourceOccurrences.length=support.value
+
+theorem State.mk.inj {boundary reference : HeldLabel} {support : PositiveCount} {sourceOccurrences : List HeldLabel} {completeSupport : List.length sourceOccurrences = SFT.Physics.CapabilityValues.PositiveCount.value support} {boundary_1 reference_1 : HeldLabel} {support_1 : PositiveCount} {sourceOccurrences_1 : List HeldLabel} {completeSupport_1 : List.length sourceOccurrences_1 = SFT.Physics.CapabilityValues.PositiveCount.value support_1} (h : State.mk boundary reference support sourceOccurrences completeSupport = State.mk boundary_1 reference_1 support_1 sourceOccurrences_1 completeSupport_1) :
+    boundary = boundary_1 ∧ reference = reference_1 ∧ support = support_1 ∧ sourceOccurrences = sourceOccurrences_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem State.mk.inj_iff {boundary reference : HeldLabel} {support : PositiveCount} {sourceOccurrences : List HeldLabel} {completeSupport : List.length sourceOccurrences = SFT.Physics.CapabilityValues.PositiveCount.value support} {boundary_1 reference_1 : HeldLabel} {support_1 : PositiveCount} {sourceOccurrences_1 : List HeldLabel} {completeSupport_1 : List.length sourceOccurrences_1 = SFT.Physics.CapabilityValues.PositiveCount.value support_1} :
+    State.mk boundary reference support sourceOccurrences completeSupport = State.mk boundary_1 reference_1 support_1 sourceOccurrences_1 completeSupport_1 ↔ boundary = boundary_1 ∧ reference = reference_1 ∧ support = support_1 ∧ sourceOccurrences = sourceOccurrences_1 := by
+  constructor
+  · exact State.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def count (state : State) := state.support.value
 def select (prior fresh : State) : State :=
@@ -108,6 +126,7 @@ theorem maximumUniqueCount (first : State) (rest : List (State))
  Nat.le_antisymm (maximumBounds _ _ _ held) (upper _ (maximumHeld _ _))
 
 
+set_option genInjectivity false in
 structure Path where
  mechanism : ReactionMechanism.BoundMechanism
  first : State
@@ -116,6 +135,23 @@ structure Path where
  sameReference : ∀ state∈first::rest, state.reference=reference
  endpointWord : (first::rest).map (fun s => s.boundary.label)=
   mechanism.firstState::ReactionMechanism.outputs mechanism.mechanism.raw.steps
+
+theorem Path.mk.inj {mechanism : SFT.Chemistry.ReactionMechanism.BoundMechanism} {first : State} {rest : List State} {reference : HeldLabel} {sameReference : ∀ (state : State), state ∈ first :: rest → State.reference state = reference} {endpointWord : List.map (fun s => SFT.Physics.CapabilityValues.HeldLabel.label (State.boundary s)) (first :: rest) = SFT.Chemistry.ReactionMechanism.BoundMechanism.firstState mechanism :: SFT.Chemistry.ReactionMechanism.outputs (SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw (SFT.Chemistry.ReactionMechanism.BoundMechanism.mechanism mechanism)))} {mechanism_1 : SFT.Chemistry.ReactionMechanism.BoundMechanism} {first_1 : State} {rest_1 : List State} {reference_1 : HeldLabel} {sameReference_1 : ∀ (state : State), state ∈ first_1 :: rest_1 → State.reference state = reference_1} {endpointWord_1 : List.map (fun s => SFT.Physics.CapabilityValues.HeldLabel.label (State.boundary s)) (first_1 :: rest_1) = SFT.Chemistry.ReactionMechanism.BoundMechanism.firstState mechanism_1 :: SFT.Chemistry.ReactionMechanism.outputs (SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw (SFT.Chemistry.ReactionMechanism.BoundMechanism.mechanism mechanism_1)))} (h : Path.mk mechanism first rest reference sameReference endpointWord = Path.mk mechanism_1 first_1 rest_1 reference_1 sameReference_1 endpointWord_1) :
+    mechanism = mechanism_1 ∧ first = first_1 ∧ rest = rest_1 ∧ reference = reference_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Path.mk.inj_iff {mechanism : SFT.Chemistry.ReactionMechanism.BoundMechanism} {first : State} {rest : List State} {reference : HeldLabel} {sameReference : ∀ (state : State), state ∈ first :: rest → State.reference state = reference} {endpointWord : List.map (fun s => SFT.Physics.CapabilityValues.HeldLabel.label (State.boundary s)) (first :: rest) = SFT.Chemistry.ReactionMechanism.BoundMechanism.firstState mechanism :: SFT.Chemistry.ReactionMechanism.outputs (SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw (SFT.Chemistry.ReactionMechanism.BoundMechanism.mechanism mechanism)))} {mechanism_1 : SFT.Chemistry.ReactionMechanism.BoundMechanism} {first_1 : State} {rest_1 : List State} {reference_1 : HeldLabel} {sameReference_1 : ∀ (state : State), state ∈ first_1 :: rest_1 → State.reference state = reference_1} {endpointWord_1 : List.map (fun s => SFT.Physics.CapabilityValues.HeldLabel.label (State.boundary s)) (first_1 :: rest_1) = SFT.Chemistry.ReactionMechanism.BoundMechanism.firstState mechanism_1 :: SFT.Chemistry.ReactionMechanism.outputs (SFT.Chemistry.ReactionMechanism.Raw.steps (SFT.Chemistry.ReactionMechanism.Mechanism.raw (SFT.Chemistry.ReactionMechanism.BoundMechanism.mechanism mechanism_1)))} :
+    Path.mk mechanism first rest reference sameReference endpointWord = Path.mk mechanism_1 first_1 rest_1 reference_1 sameReference_1 endpointWord_1 ↔ mechanism = mechanism_1 ∧ first = first_1 ∧ rest = rest_1 ∧ reference = reference_1 := by
+  constructor
+  · exact Path.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def peak (p : Path) := maximum p.first p.rest
 def increment (p : Path) := count (peak p)-count p.first
@@ -152,6 +188,7 @@ theorem successorRetainsPrior (p : Path) (fresh old : State) (held : old∈p.fir
  | head => exact .head _
  | tail _ h => exact .tail _ (SFT.Foundation.Count.TraceDerivation.memAppendLeft _ _ _ h)
 
+set_option genInjectivity false in
 structure Barrier where
  raw : Raw
  accepted : admit raw=.ok raw
@@ -164,6 +201,22 @@ structure Barrier where
  productTerminal : (path.first::path.rest).getLast?=some product
  uniqueHighest : ∀ state∈path.first::path.rest, count state=count (peak path) → state.boundary=(peak path).boundary
  productBinding : raw.productBoundary=product.boundary
+
+theorem Barrier.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {path : Path} {positiveIncrement : 0 < increment path} {supportBinding : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.sourceSupport raw) = increment path} {reactantBinding : Raw.reactantBoundary raw = State.boundary (Path.first path)} {transitionBinding : Raw.transitionBoundary raw = State.boundary (peak path)} {product : State} {productTerminal : List.getLast? (Path.first path :: Path.rest path) = Option.some product} {uniqueHighest : ∀ (state : State), state ∈ Path.first path :: Path.rest path → count state = count (peak path) → State.boundary state = State.boundary (peak path)} {productBinding : Raw.productBoundary raw = State.boundary product} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} {path_1 : Path} {positiveIncrement_1 : 0 < increment path_1} {supportBinding_1 : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.sourceSupport raw_1) = increment path_1} {reactantBinding_1 : Raw.reactantBoundary raw_1 = State.boundary (Path.first path_1)} {transitionBinding_1 : Raw.transitionBoundary raw_1 = State.boundary (peak path_1)} {product_1 : State} {productTerminal_1 : List.getLast? (Path.first path_1 :: Path.rest path_1) = Option.some product_1} {uniqueHighest_1 : ∀ (state : State), state ∈ Path.first path_1 :: Path.rest path_1 → count state = count (peak path_1) → State.boundary state = State.boundary (peak path_1)} {productBinding_1 : Raw.productBoundary raw_1 = State.boundary product_1} (h : Barrier.mk raw accepted path positiveIncrement supportBinding reactantBinding transitionBinding product productTerminal uniqueHighest productBinding = Barrier.mk raw_1 accepted_1 path_1 positiveIncrement_1 supportBinding_1 reactantBinding_1 transitionBinding_1 product_1 productTerminal_1 uniqueHighest_1 productBinding_1) :
+    raw = raw_1 ∧ path = path_1 ∧ product = product_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Barrier.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {path : Path} {positiveIncrement : 0 < increment path} {supportBinding : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.sourceSupport raw) = increment path} {reactantBinding : Raw.reactantBoundary raw = State.boundary (Path.first path)} {transitionBinding : Raw.transitionBoundary raw = State.boundary (peak path)} {product : State} {productTerminal : List.getLast? (Path.first path :: Path.rest path) = Option.some product} {uniqueHighest : ∀ (state : State), state ∈ Path.first path :: Path.rest path → count state = count (peak path) → State.boundary state = State.boundary (peak path)} {productBinding : Raw.productBoundary raw = State.boundary product} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} {path_1 : Path} {positiveIncrement_1 : 0 < increment path_1} {supportBinding_1 : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.sourceSupport raw_1) = increment path_1} {reactantBinding_1 : Raw.reactantBoundary raw_1 = State.boundary (Path.first path_1)} {transitionBinding_1 : Raw.transitionBoundary raw_1 = State.boundary (peak path_1)} {product_1 : State} {productTerminal_1 : List.getLast? (Path.first path_1 :: Path.rest path_1) = Option.some product_1} {uniqueHighest_1 : ∀ (state : State), state ∈ Path.first path_1 :: Path.rest path_1 → count state = count (peak path_1) → State.boundary state = State.boundary (peak path_1)} {productBinding_1 : Raw.productBoundary raw_1 = State.boundary product_1} :
+    Barrier.mk raw accepted path positiveIncrement supportBinding reactantBinding transitionBinding product productTerminal uniqueHighest productBinding = Barrier.mk raw_1 accepted_1 path_1 positiveIncrement_1 supportBinding_1 reactantBinding_1 transitionBinding_1 product_1 productTerminal_1 uniqueHighest_1 productBinding_1 ↔ raw = raw_1 ∧ path = path_1 ∧ product = product_1 := by
+  constructor
+  · exact Barrier.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 theorem noAlternativeHighestBoundary (b : Barrier) (state : State)
  (held : state∈b.path.first::b.path.rest) (same : count state=count (peak b.path)) :

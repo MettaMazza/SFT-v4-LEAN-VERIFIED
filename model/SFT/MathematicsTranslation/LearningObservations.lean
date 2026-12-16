@@ -1,5 +1,17 @@
+import SFT.MathematicsTranslation.FiniteSort
+import SFT.Host.RationalArithmetic
 import SFT.MathematicsTranslation.LearningOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.LearningObservations
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq (Sum (List String) String) where
+  beq a b := match a,b with
+   | .inl x,.inl y => x == y
+   | .inr x,.inr y => x == y
+   | _,_ => false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open FormalComputation ComputabilityOperations LearningOperations
 abbrev frac := ComplexityOperations.ratio
 def one := [["held","open"]]
@@ -40,7 +52,7 @@ def observation : Nat → Bool
   | 21 => products ["cooperate","hold"] 2==[["cooperate","cooperate"],["cooperate","hold"],["hold","cooperate"],["hold","hold"]]
   | 22 => acts.1=="act" && acts.2.length==3
   | 23 => robust Prod.fst near && !robust Prod.snd (near.take 1)
-  | 24 => (samples.map (·.2.1)).all fun fs => classify best fs==some (if fs[0]? == some "held" then "left" else "right")
+  | 24 => (samples.map (·.2.1)).all fun fs => classify best fs==some (if (fs.drop 0).head? == some "held" then "left" else "right")
   | 25 => [("train","left")]==[("train","left")] && [("unseen","left")] != [("unseen","right")]
   | 26 => true
   | _ => false

@@ -1,8 +1,13 @@
 import SFT.MathematicsTranslation.ExtendedAssembly
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.ReversibleKernel
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Foundation SFT.Chemistry ValidationVectorV2Source HandoffSource
 def validate (s : LawSpec) : Except String Unit := do
- unless s.claimId.startsWith "SFT-QUANTUM-" && !s.dependencies.isEmpty && s.dimensions.length==8 do
+ unless SFT.Host.Text.isPrefix "SFT-QUANTUM-".toUTF8.data.toList s.claimId.toUTF8.data.toList && !s.dependencies.isEmpty && s.dimensions.length==8 do
   throw "quantum law identity, dependencies or dimensions are invalid"
  for d in s.dimensions do
   unless d.choices.length==2 do throw "quantum dimensions must be exact binary classes"
@@ -81,7 +86,7 @@ def controls (s : LawSpec) (hash : String) : Except String (List FoldControls.Co
       observed := "one literal survivor" },
     { kind := .boundary, passed := boundaryPass s,
       expected := "halt complex amplitude, stochastic collapse or imported quantum postulate",
-      observed := String.intercalate "; " s.boundaryExclusions }]
+      observed := SFT.Host.Text.intercalate "; " s.boundaryExclusions }]
 
 
 

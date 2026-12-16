@@ -90,17 +90,30 @@ theorem wordsDistinct (labels : List String) (unique : distinct labels = true) (
 
 theorem supportResult (labels positions : List String) (result : List Word)
     (h : completeWordSupport labels positions = .ok result) : result = words labels positions.length := by
-  unfold completeWordSupport at h
-  split at h
-  · cases h
-  · split at h
-    · cases h
-    · exact (Except.ok.inj h).symm
+  change (
+  if labels.length < 2 || !distinct labels then
+    Except.error "ValueError: information support requires at least one generated distinction"
+  else if positions.isEmpty || !distinct positions then
+    Except.error "ValueError: information depth requires a nonempty canonical position trace"
+  else Except.ok (words labels positions.length)) = Except.ok result at h
+  cases a : decide (labels.length < 2) || !distinct labels with
+  | true => rw [a] at h; cases h
+  | false =>
+    rw [a] at h
+    cases b : positions.isEmpty || !distinct positions with
+    | true => rw [b] at h; cases h
+    | false => rw [b] at h; exact (Except.ok.inj h).symm
 
 theorem supportAdmission (labels positions : List String) :
     (∃ result, completeWordSupport labels positions = .ok result) ↔
       ¬ labels.length < 2 ∧ distinct labels = true ∧ positions.isEmpty = false ∧ distinct positions = true := by
-  unfold completeWordSupport
+  change (∃ result, (
+  if labels.length < 2 || !distinct labels then
+    Except.error "ValueError: information support requires at least one generated distinction"
+  else if positions.isEmpty || !distinct positions then
+    Except.error "ValueError: information depth requires a nonempty canonical position trace"
+  else Except.ok (words labels positions.length)) = Except.ok result) ↔
+    ¬ labels.length < 2 ∧ distinct labels = true ∧ positions.isEmpty = false ∧ distinct positions = true
   cases small : decide (labels.length < 2) <;> cases unique : distinct labels <;>
     cases empty : positions.isEmpty <;> cases canonical : distinct positions
   all_goals constructor

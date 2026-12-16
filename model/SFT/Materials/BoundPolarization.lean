@@ -60,12 +60,29 @@ theorem everyChargeRetained {l : Lattice.Record} {a b : DiffusionHistory.State L
  (run : BoundRun l a b h) : DiffusionHistory.content a = DiffusionHistory.content b :=
  DiffusionHistory.completeContentConserved (originalRun run)
 
+set_option genInjectivity false in
 structure OrientationRow where
  label : Label
  displacement : MechanicalLocation.Displacement String
  firstBound : displacement.first.support ∈ label.boundSites
  secondBound : displacement.second.support ∈ label.boundSites
  source : SFT.Host.Canonical.Value
+
+theorem OrientationRow.mk.inj {label : Label} {displacement : SFT.Physics.MechanicalLocation.Displacement String} {firstBound : SFT.Physics.MechanicalLocation.Location.support (SFT.Physics.MechanicalLocation.Displacement.first displacement) ∈ Label.boundSites label} {secondBound : SFT.Physics.MechanicalLocation.Location.support (SFT.Physics.MechanicalLocation.Displacement.second displacement) ∈ Label.boundSites label} {source : SFT.Host.Canonical.Value} {label_1 : Label} {displacement_1 : SFT.Physics.MechanicalLocation.Displacement String} {firstBound_1 : SFT.Physics.MechanicalLocation.Location.support (SFT.Physics.MechanicalLocation.Displacement.first displacement_1) ∈ Label.boundSites label_1} {secondBound_1 : SFT.Physics.MechanicalLocation.Location.support (SFT.Physics.MechanicalLocation.Displacement.second displacement_1) ∈ Label.boundSites label_1} {source_1 : SFT.Host.Canonical.Value} (h : OrientationRow.mk label displacement firstBound secondBound source = OrientationRow.mk label_1 displacement_1 firstBound_1 secondBound_1 source_1) :
+    label = label_1 ∧ displacement = displacement_1 ∧ source = source_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem OrientationRow.mk.inj_iff {label : Label} {displacement : SFT.Physics.MechanicalLocation.Displacement String} {firstBound : SFT.Physics.MechanicalLocation.Location.support (SFT.Physics.MechanicalLocation.Displacement.first displacement) ∈ Label.boundSites label} {secondBound : SFT.Physics.MechanicalLocation.Location.support (SFT.Physics.MechanicalLocation.Displacement.second displacement) ∈ Label.boundSites label} {source : SFT.Host.Canonical.Value} {label_1 : Label} {displacement_1 : SFT.Physics.MechanicalLocation.Displacement String} {firstBound_1 : SFT.Physics.MechanicalLocation.Location.support (SFT.Physics.MechanicalLocation.Displacement.first displacement_1) ∈ Label.boundSites label_1} {secondBound_1 : SFT.Physics.MechanicalLocation.Location.support (SFT.Physics.MechanicalLocation.Displacement.second displacement_1) ∈ Label.boundSites label_1} {source_1 : SFT.Host.Canonical.Value} :
+    OrientationRow.mk label displacement firstBound secondBound source = OrientationRow.mk label_1 displacement_1 firstBound_1 secondBound_1 source_1 ↔ label = label_1 ∧ displacement = displacement_1 ∧ source = source_1 := by
+  constructor
+  · exact OrientationRow.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def reorient (o : OrientationRow) : OrientationRow :=
  ⟨o.label,MechanicalLocation.reverse o.displacement,o.firstBound,o.secondBound,o.source⟩
@@ -79,6 +96,7 @@ theorem reorientationRetainsPair (o : OrientationRow) :
  (reorient o).displacement.first = o.displacement.first ∧
  (reorient o).displacement.second = o.displacement.second := ⟨rfl,rfl⟩
 
+set_option genInjectivity false in
 structure Record (Part Support State ClockState Clock : Type) where
  lattice : Lattice.Record
  initial : DiffusionHistory.State Label
@@ -95,6 +113,29 @@ structure Record (Part Support State ClockState Clock : Type) where
  frequencyConditions : SFT.Host.Canonical.Value
  orientationRecords : List OrientationRow
  orientationsHeld : ∀ o, o ∈ orientationRecords → o.label ∈ DiffusionHistory.content initial
+
+theorem Record.mk.inj {Part Support State ClockState Clock : Type} {lattice : SFT.Materials.Lattice.Record} {initial loaded relaxed : SFT.Materials.DiffusionHistory.State Label} {loadingRows relaxationRows : List (SFT.Materials.DiffusionHistory.Move lattice Label)} {loading : BoundRun lattice initial loaded loadingRows} {relaxation : BoundRun lattice loaded relaxed relaxationRows} {interaction : SFT.Physics.FieldElectricPotential.ElectricInteraction Part Support State ClockState Clock} {probeLabel : Label} {labelHeld : probeLabel ∈ SFT.Materials.DiffusionHistory.content initial} {fieldCharge : SFT.Physics.FieldElectricPotential.ElectricInteraction.charge interaction = Label.charge probeLabel} {frequencyConditions : SFT.Host.Canonical.Value} {orientationRecords : List OrientationRow} {orientationsHeld : ∀ (o : OrientationRow), o ∈ orientationRecords → OrientationRow.label o ∈ SFT.Materials.DiffusionHistory.content initial} {lattice_1 : SFT.Materials.Lattice.Record} {initial_1 loaded_1 relaxed_1 : SFT.Materials.DiffusionHistory.State Label} {loadingRows_1 relaxationRows_1 : List (SFT.Materials.DiffusionHistory.Move lattice_1 Label)} {loading_1 : BoundRun lattice_1 initial_1 loaded_1 loadingRows_1} {relaxation_1 : BoundRun lattice_1 loaded_1 relaxed_1 relaxationRows_1} {interaction_1 : SFT.Physics.FieldElectricPotential.ElectricInteraction Part Support State ClockState Clock} {probeLabel_1 : Label} {labelHeld_1 : probeLabel_1 ∈ SFT.Materials.DiffusionHistory.content initial_1} {fieldCharge_1 : SFT.Physics.FieldElectricPotential.ElectricInteraction.charge interaction_1 = Label.charge probeLabel_1} {frequencyConditions_1 : SFT.Host.Canonical.Value} {orientationRecords_1 : List OrientationRow} {orientationsHeld_1 : ∀ (o : OrientationRow), o ∈ orientationRecords_1 → OrientationRow.label o ∈ SFT.Materials.DiffusionHistory.content initial_1} (h : Record.mk lattice initial loaded relaxed loadingRows relaxationRows loading relaxation interaction probeLabel labelHeld fieldCharge frequencyConditions orientationRecords orientationsHeld = Record.mk lattice_1 initial_1 loaded_1 relaxed_1 loadingRows_1 relaxationRows_1 loading_1 relaxation_1 interaction_1 probeLabel_1 labelHeld_1 fieldCharge_1 frequencyConditions_1 orientationRecords_1 orientationsHeld_1) :
+    lattice = lattice_1 ∧ initial = initial_1 ∧ loaded = loaded_1 ∧ relaxed = relaxed_1 ∧ loadingRows ≍ loadingRows_1 ∧ relaxationRows ≍ relaxationRows_1 ∧ interaction = interaction_1 ∧ probeLabel = probeLabel_1 ∧ frequencyConditions = frequencyConditions_1 ∧ orientationRecords = orientationRecords_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, HEq.rfl, HEq.rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {Part Support State ClockState Clock : Type} {lattice : SFT.Materials.Lattice.Record} {initial loaded relaxed : SFT.Materials.DiffusionHistory.State Label} {loadingRows relaxationRows : List (SFT.Materials.DiffusionHistory.Move lattice Label)} {loading : BoundRun lattice initial loaded loadingRows} {relaxation : BoundRun lattice loaded relaxed relaxationRows} {interaction : SFT.Physics.FieldElectricPotential.ElectricInteraction Part Support State ClockState Clock} {probeLabel : Label} {labelHeld : probeLabel ∈ SFT.Materials.DiffusionHistory.content initial} {fieldCharge : SFT.Physics.FieldElectricPotential.ElectricInteraction.charge interaction = Label.charge probeLabel} {frequencyConditions : SFT.Host.Canonical.Value} {orientationRecords : List OrientationRow} {orientationsHeld : ∀ (o : OrientationRow), o ∈ orientationRecords → OrientationRow.label o ∈ SFT.Materials.DiffusionHistory.content initial} {lattice_1 : SFT.Materials.Lattice.Record} {initial_1 loaded_1 relaxed_1 : SFT.Materials.DiffusionHistory.State Label} {loadingRows_1 relaxationRows_1 : List (SFT.Materials.DiffusionHistory.Move lattice_1 Label)} {loading_1 : BoundRun lattice_1 initial_1 loaded_1 loadingRows_1} {relaxation_1 : BoundRun lattice_1 loaded_1 relaxed_1 relaxationRows_1} {interaction_1 : SFT.Physics.FieldElectricPotential.ElectricInteraction Part Support State ClockState Clock} {probeLabel_1 : Label} {labelHeld_1 : probeLabel_1 ∈ SFT.Materials.DiffusionHistory.content initial_1} {fieldCharge_1 : SFT.Physics.FieldElectricPotential.ElectricInteraction.charge interaction_1 = Label.charge probeLabel_1} {frequencyConditions_1 : SFT.Host.Canonical.Value} {orientationRecords_1 : List OrientationRow} {orientationsHeld_1 : ∀ (o : OrientationRow), o ∈ orientationRecords_1 → OrientationRow.label o ∈ SFT.Materials.DiffusionHistory.content initial_1} :
+    Record.mk lattice initial loaded relaxed loadingRows relaxationRows loading relaxation interaction probeLabel labelHeld fieldCharge frequencyConditions orientationRecords orientationsHeld = Record.mk lattice_1 initial_1 loaded_1 relaxed_1 loadingRows_1 relaxationRows_1 loading_1 relaxation_1 interaction_1 probeLabel_1 labelHeld_1 fieldCharge_1 frequencyConditions_1 orientationRecords_1 orientationsHeld_1 ↔ lattice = lattice_1 ∧ initial = initial_1 ∧ loaded = loaded_1 ∧ relaxed = relaxed_1 ∧ loadingRows ≍ loadingRows_1 ∧ relaxationRows ≍ relaxationRows_1 ∧ interaction = interaction_1 ∧ probeLabel = probeLabel_1 ∧ frequencyConditions = frequencyConditions_1 ∧ orientationRecords = orientationRecords_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    cases h7
+    cases h8
+    cases h9
+    rfl
+
 
 variable {Part Support State ClockState Clock : Type}
 

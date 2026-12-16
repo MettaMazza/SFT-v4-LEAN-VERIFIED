@@ -1,5 +1,10 @@
 import SFT.Chemistry.HandoffSource
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.SustLedgerSource
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def snapshotMatches (files : List File) (row : Value) (key : String) : Except String Bool := do

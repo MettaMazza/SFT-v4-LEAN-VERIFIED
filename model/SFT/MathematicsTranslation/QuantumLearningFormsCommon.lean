@@ -1,6 +1,11 @@
 import SFT.MathematicsTranslation.ReversibleKernel
 import SFT.MathematicsTranslation.QuantumLearningOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.QuantumLearningForms
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 def dimensions (relation : String) : List Dimension := [
   binaryDimension "problem" "Which problem coordinate preserves the quantum obligation?" "imported-or-target-shaped-learning-problem" "imported-or-target-shaped-learning-problem removes the required exact problem structure." "registered-source-target-resource-problem" "registered-source-target-resource-problem retains the required exact problem structure.",
   binaryDimension "learning" "Which learning coordinate preserves the quantum obligation?" "pretrained-or-selected-learner" "pretrained-or-selected-learner removes the required exact learning structure." relation (relation ++ " retains the required exact learning structure."),

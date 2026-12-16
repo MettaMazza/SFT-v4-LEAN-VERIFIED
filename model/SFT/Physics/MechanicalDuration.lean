@@ -4,6 +4,7 @@ namespace SFT.Physics.MechanicalDuration
 open SFT.Physics.MechanicalEvents SFT.Mathematics.ExactRatioRelations
 open SFT.Foundation.ExactOperations
 
+set_option genInjectivity false in
 structure Recurrence (State : Type) where
   first : Event State
   last : Event State
@@ -11,9 +12,40 @@ structure Recurrence (State : Type) where
   returnsToCarrier : last.carrier = first.carrier
   hasTransition : 0 < count path
 
+theorem Recurrence.mk.inj {State : Type} {first last : SFT.Physics.MechanicalEvents.Event State} {path : SFT.Physics.MechanicalEvents.Path first last} {returnsToCarrier : SFT.Physics.QuantityCarrier.Observation.carrier last = SFT.Physics.QuantityCarrier.Observation.carrier first} {hasTransition : 0 < SFT.Physics.MechanicalEvents.count path} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event State} {path_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {returnsToCarrier_1 : SFT.Physics.QuantityCarrier.Observation.carrier last_1 = SFT.Physics.QuantityCarrier.Observation.carrier first_1} {hasTransition_1 : 0 < SFT.Physics.MechanicalEvents.count path_1} (h : Recurrence.mk first last path returnsToCarrier hasTransition = Recurrence.mk first_1 last_1 path_1 returnsToCarrier_1 hasTransition_1) :
+    first = first_1 ∧ last = last_1 ∧ path ≍ path_1 := by
+  cases h
+  exact ⟨rfl, rfl, HEq.rfl⟩
+
+theorem Recurrence.mk.inj_iff {State : Type} {first last : SFT.Physics.MechanicalEvents.Event State} {path : SFT.Physics.MechanicalEvents.Path first last} {returnsToCarrier : SFT.Physics.QuantityCarrier.Observation.carrier last = SFT.Physics.QuantityCarrier.Observation.carrier first} {hasTransition : 0 < SFT.Physics.MechanicalEvents.count path} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event State} {path_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {returnsToCarrier_1 : SFT.Physics.QuantityCarrier.Observation.carrier last_1 = SFT.Physics.QuantityCarrier.Observation.carrier first_1} {hasTransition_1 : 0 < SFT.Physics.MechanicalEvents.count path_1} :
+    Recurrence.mk first last path returnsToCarrier hasTransition = Recurrence.mk first_1 last_1 path_1 returnsToCarrier_1 hasTransition_1 ↔ first = first_1 ∧ last = last_1 ∧ path ≍ path_1 := by
+  constructor
+  · exact Recurrence.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
+
+set_option genInjectivity false in
 inductive Duration where
   | emptyOne
   | positive : PositiveFraction → Duration
+
+theorem Duration.positive.inj {a a_1 : SFT.Foundation.ExactOperations.PositiveFraction} (h : Duration.positive a = Duration.positive a_1) :
+    a = a_1 := by
+  cases h
+  exact rfl
+
+theorem Duration.positive.inj_iff {a a_1 : SFT.Foundation.ExactOperations.PositiveFraction} :
+    Duration.positive a = Duration.positive a_1 ↔ a = a_1 := by
+  constructor
+  · exact Duration.positive.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def positiveRatio {State ClockState : Type} {a b : Event State}
     (p : Path a b) (clock : Recurrence ClockState) (h : 0 < count p) : PositiveFraction :=

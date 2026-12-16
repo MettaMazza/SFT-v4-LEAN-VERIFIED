@@ -7,24 +7,23 @@ open Lean Elab Command
 
 -- Abstract one exact subexpression of the retained definition. Its unfolding hint is
 -- preserved so conversion can compare the two bodies before evaluating the search.
-private def abstractOccurrence (src target : Name) (term : Expr) (ty : Expr) : CommandElabM Unit := do
-  let .defnInfo decl ← getConstInfo src | throwError "expected a definition: {src}"
-  let placeholder := mkFVar (← liftCoreM mkFreshFVarId)
-  let marked := decl.value.replace fun e => if e == term then some placeholder else none
-  let abstracted := marked.abstract #[placeholder]
-  unless abstracted.hasLooseBVars do throwError "missing source subexpression in {src}"
-  let body := Expr.lam `observation ty abstracted .default
-  let signature := Expr.forallE `observation ty decl.type .default
-  liftCoreM <| addDecl <| .defnDecl {
-    name := target
-    levelParams := decl.levelParams
-    type := signature
-    value := body
-    hints := decl.hints
-    safety := .safe
-  }
-
 run_cmd do
+  let abstractOccurrence (src target : Name) (term : Expr) (ty : Expr) : CommandElabM Unit := do
+    let .defnInfo decl ← getConstInfo src | throwError "expected a definition: {src}"
+    let placeholder := mkFVar (← liftCoreM mkFreshFVarId)
+    let marked := decl.value.replace fun e => if e == term then some placeholder else none
+    let abstracted := marked.abstract #[placeholder]
+    unless abstracted.hasLooseBVars do throwError "missing source subexpression in {src}"
+    let body := Expr.lam `observation ty abstracted .default
+    let signature := Expr.forallE `observation ty decl.type .default
+    liftCoreM <| addDecl <| .defnDecl {
+      name := target
+      levelParams := decl.levelParams
+      type := signature
+      value := body
+      hints := decl.hints
+      safety := .safe
+    }
   let .defnInfo obs ← getConstInfo ``Comb.observation007 | throwError "expected the primary observation"
   let value := obs.value.appFn!.appArg!
   unless value.getAppFn.isConstOf ``Comb.antichainMax do throwError "expected the primary maximum"

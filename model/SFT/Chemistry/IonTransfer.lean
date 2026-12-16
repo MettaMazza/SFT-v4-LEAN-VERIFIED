@@ -3,9 +3,39 @@ import SFT.Physics.FieldElectricDistinction
 namespace SFT.Chemistry.IonTransfer
 open SFT.Physics
 abbrev Held := MechanicalLocation.Held
+set_option genInjectivity false in
 inductive Carrier where
  | atomic (atom : ElementIdentity.Atom)
  | molecular (first : ElementIdentity.Atom) (rest : List ElementIdentity.Atom) (identity : EntityIdentity.Record)
+
+theorem Carrier.atomic.inj {atom atom_1 : SFT.Chemistry.ElementIdentity.Atom} (h : Carrier.atomic atom = Carrier.atomic atom_1) :
+    atom = atom_1 := by
+  cases h
+  exact rfl
+
+theorem Carrier.atomic.inj_iff {atom atom_1 : SFT.Chemistry.ElementIdentity.Atom} :
+    Carrier.atomic atom = Carrier.atomic atom_1 ↔ atom = atom_1 := by
+  constructor
+  · exact Carrier.atomic.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Carrier.molecular.inj {first : SFT.Chemistry.ElementIdentity.Atom} {rest : List SFT.Chemistry.ElementIdentity.Atom} {identity : SFT.Chemistry.EntityIdentity.Record} {first_1 : SFT.Chemistry.ElementIdentity.Atom} {rest_1 : List SFT.Chemistry.ElementIdentity.Atom} {identity_1 : SFT.Chemistry.EntityIdentity.Record} (h : Carrier.molecular first rest identity = Carrier.molecular first_1 rest_1 identity_1) :
+    first = first_1 ∧ rest = rest_1 ∧ identity = identity_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Carrier.molecular.inj_iff {first : SFT.Chemistry.ElementIdentity.Atom} {rest : List SFT.Chemistry.ElementIdentity.Atom} {identity : SFT.Chemistry.EntityIdentity.Record} {first_1 : SFT.Chemistry.ElementIdentity.Atom} {rest_1 : List SFT.Chemistry.ElementIdentity.Atom} {identity_1 : SFT.Chemistry.EntityIdentity.Record} :
+    Carrier.molecular first rest identity = Carrier.molecular first_1 rest_1 identity_1 ↔ first = first_1 ∧ rest = rest_1 ∧ identity = identity_1 := by
+  constructor
+  · exact Carrier.molecular.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 inductive Side where
  | particle | boundary
 inductive Direction where
@@ -69,9 +99,25 @@ def account : Counts → List Transfer → Counts
  | counts, [] => counts
  | counts, t :: rest => account (add counts (contribution t)) rest
 
+set_option genInjectivity false in
 inductive Net where
  | neutral
  | charged (held : Held) (count : Nat) (positive : 0 < count)
+
+theorem Net.charged.inj {held : Held} {count : Nat} {positive : 0 < count} {held_1 : Held} {count_1 : Nat} {positive_1 : 0 < count_1} (h : Net.charged held count positive = Net.charged held_1 count_1 positive_1) :
+    held = held_1 ∧ count = count_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Net.charged.inj_iff {held : Held} {count : Nat} {positive : 0 < count} {held_1 : Held} {count_1 : Nat} {positive_1 : 0 < count_1} :
+    Net.charged held count positive = Net.charged held_1 count_1 positive_1 ↔ held = held_1 ∧ count = count_1 := by
+  constructor
+  · exact Net.charged.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 def net (counts : Counts) : Net :=
  if h : counts.second < counts.first then

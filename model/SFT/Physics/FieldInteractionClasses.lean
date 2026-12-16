@@ -1,14 +1,47 @@
 import SFT.Physics.FieldRadiation
 namespace SFT.Physics.FieldInteractionClasses
 
+set_option genInjectivity false in
 structure Signature (Source Propagation Response : Type) where
   conservedSources : List Source
   propagationCarriers : List Propagation
   responseTraces : List Response
 
+theorem Signature.mk.inj {Source Propagation Response : Type} {conservedSources : List Source} {propagationCarriers : List Propagation} {responseTraces : List Response} {conservedSources_1 : List Source} {propagationCarriers_1 : List Propagation} {responseTraces_1 : List Response} (h : Signature.mk conservedSources propagationCarriers responseTraces = Signature.mk conservedSources_1 propagationCarriers_1 responseTraces_1) :
+    conservedSources = conservedSources_1 ∧ propagationCarriers = propagationCarriers_1 ∧ responseTraces = responseTraces_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Signature.mk.inj_iff {Source Propagation Response : Type} {conservedSources : List Source} {propagationCarriers : List Propagation} {responseTraces : List Response} {conservedSources_1 : List Source} {propagationCarriers_1 : List Propagation} {responseTraces_1 : List Response} :
+    Signature.mk conservedSources propagationCarriers responseTraces = Signature.mk conservedSources_1 propagationCarriers_1 responseTraces_1 ↔ conservedSources = conservedSources_1 ∧ propagationCarriers = propagationCarriers_1 ∧ responseTraces = responseTraces_1 := by
+  constructor
+  · exact Signature.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
+
+set_option genInjectivity false in
 structure Description (Source Propagation Response Name : Type) where
   signature : Signature Source Propagation Response
   name : Name
+
+theorem Description.mk.inj {Source Propagation Response Name : Type} {signature : Signature Source Propagation Response} {name : Name} {signature_1 : Signature Source Propagation Response} {name_1 : Name} (h : Description.mk signature name = Description.mk signature_1 name_1) :
+    signature = signature_1 ∧ name = name_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Description.mk.inj_iff {Source Propagation Response Name : Type} {signature : Signature Source Propagation Response} {name : Name} {signature_1 : Signature Source Propagation Response} {name_1 : Name} :
+    Description.mk signature name = Description.mk signature_1 name_1 ↔ signature = signature_1 ∧ name = name_1 := by
+  constructor
+  · exact Description.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {Source Propagation Response Name : Type}
 

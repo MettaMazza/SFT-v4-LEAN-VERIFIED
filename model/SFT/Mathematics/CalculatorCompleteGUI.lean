@@ -97,9 +97,38 @@ def showLaw (s : State) (explorer : CalculatorCompleteExplorer.Explorer) : Excep
 def replayLaw (s : State) (explorer : CalculatorCompleteExplorer.Explorer) : Except String State  :=  do
  let text ← CalculatorCompleteExplorer.replayJSON explorer s.lawChoice
  pure {s with lawText := text}
+set_option genInjectivity false in
 inductive Launch where
  | run (places operationLimit : Int)
  | halt (error : String)
+
+theorem Launch.halt.inj {error error_1 : String} (h : Launch.halt error = Launch.halt error_1) :
+    error = error_1 := by
+  cases h
+  exact rfl
+
+theorem Launch.halt.inj_iff {error error_1 : String} :
+    Launch.halt error = Launch.halt error_1 ↔ error = error_1 := by
+  constructor
+  · exact Launch.halt.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem Launch.run.inj {places operationLimit places_1 operationLimit_1 : Int} (h : Launch.run places operationLimit = Launch.run places_1 operationLimit_1) :
+    places = places_1 ∧ operationLimit = operationLimit_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Launch.run.inj_iff {places operationLimit places_1 operationLimit_1 : Int} :
+    Launch.run places operationLimit = Launch.run places_1 operationLimit_1 ↔ places = places_1 ∧ operationLimit = operationLimit_1 := by
+  constructor
+  · exact Launch.run.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 def launch (tkAvailable : Bool) (places : Int  :=  18) (operationLimit : Int  :=  10000) : Launch  := 
  if tkAvailable then .run places operationLimit else .halt "This Python installation does not include the standard graphical library. The terminal calculator remains available."
 def guideText : String := "Use it like the calculator you already know\n\nType an expression or press the number and operation keys, then press = or Enter.\n\nTry these\n  1 + 1 =\n  0.1 + 0.2 =\n  sqrt(2)\n  sin(30) in DEG mode\n  mean(1, 2, 3, 4)\n\nWhat is different about a Smithian Fold result?\n\n• The screen can display 0, but the proof stores the structural empty-One form rather than a numerical zero.\n• A minus sign is represented by a held direction and a positive size; the proof never stores a negative magnitude.\n• A decimal you type is translated into an exact fraction before calculation.\n• Values such as pi, square roots and trigonometric answers remain exact rational lower-and-upper certificates. The large decimal is a friendly view of that proof.\n• A conventional complex value is represented by a real Fold fibre and an orthogonal Fold fibre, not an imaginary proof number.\n• If an expression cannot obey the laws or close inside its counted resources, the calculator stops and explains why. It never hides the problem as NaN or infinity.\n\nNothing advanced is required for ordinary use. Select “Show SFT proof” only when you want the exact value, trace, history, complete function list, or Mathematics law explorer.\n\nMemory\n  MS stores the answer. MR recalls it. M+ and M− change the retained memory. MC clears memory. Ans means the previous answer.\n\nAngle modes\n  RAD uses radians, DEG uses degrees, and GRAD uses gradians.\n"

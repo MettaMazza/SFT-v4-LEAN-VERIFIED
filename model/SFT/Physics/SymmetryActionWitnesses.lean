@@ -7,7 +7,35 @@ open SFT.Physics.LeptonIntervals
 open SFT.Mathematics.LimitComputations (equalRat)
 set_option maxRecDepth 100000
 set_option maxHeartbeats 100000000
+set_option genInjectivity false in
 inductive ControlInput where | integer (value : Int) | boolean (value : Bool)
+
+theorem ControlInput.boolean.inj {value value_1 : Bool} (h : ControlInput.boolean value = ControlInput.boolean value_1) :
+    value = value_1 := by
+  cases h
+  exact rfl
+
+theorem ControlInput.boolean.inj_iff {value value_1 : Bool} :
+    ControlInput.boolean value = ControlInput.boolean value_1 ↔ value = value_1 := by
+  constructor
+  · exact ControlInput.boolean.inj
+  · rintro h0
+    cases h0
+    rfl
+
+theorem ControlInput.integer.inj {value value_1 : Int} (h : ControlInput.integer value = ControlInput.integer value_1) :
+    value = value_1 := by
+  cases h
+  exact rfl
+
+theorem ControlInput.integer.inj_iff {value value_1 : Int} :
+    ControlInput.integer value = ControlInput.integer value_1 ↔ value = value_1 := by
+  constructor
+  · exact ControlInput.integer.inj
+  · rintro h0
+    cases h0
+    rfl
+
 def allChecks {α : Type} (check : α → Except String Bool) : List α → Except String Bool
  | [] => .ok true
  | x::xs => do

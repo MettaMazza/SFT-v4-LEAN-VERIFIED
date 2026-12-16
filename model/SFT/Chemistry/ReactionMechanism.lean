@@ -25,9 +25,24 @@ def admitStep (s : RawStep) : Except String RawStep :=
  decide (s.inputState=s.outputState) then
  .error "elementary step requires a named non-identity transition"
  else .ok s
+set_option genInjectivity false in
 structure Step where
  raw : RawStep
  accepted : admitStep raw=.ok raw
+
+theorem Step.mk.inj {raw : RawStep} {accepted : admitStep raw = Except.ok raw} {raw_1 : RawStep} {accepted_1 : admitStep raw_1 = Except.ok raw_1} (h : Step.mk raw accepted = Step.mk raw_1 accepted_1) :
+    raw = raw_1 := by
+  cases h
+  exact rfl
+
+theorem Step.mk.inj_iff {raw : RawStep} {accepted : admitStep raw = Except.ok raw} {raw_1 : RawStep} {accepted_1 : admitStep raw_1 = Except.ok raw_1} :
+    Step.mk raw accepted = Step.mk raw_1 accepted_1 ↔ raw = raw_1 := by
+  constructor
+  · exact Step.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def composable : List Step → Bool
  | [] => true
@@ -57,9 +72,24 @@ def admit (r : Raw) : Except String Raw :=
  else if !composable r.steps then .error "mechanism steps do not compose"
  else .ok r
 
+set_option genInjectivity false in
 structure Mechanism where
  raw : Raw
  accepted : admit raw=.ok raw
+
+theorem Mechanism.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} (h : Mechanism.mk raw accepted = Mechanism.mk raw_1 accepted_1) :
+    raw = raw_1 := by
+  cases h
+  exact rfl
+
+theorem Mechanism.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} :
+    Mechanism.mk raw accepted = Mechanism.mk raw_1 accepted_1 ↔ raw = raw_1 := by
+  constructor
+  · exact Mechanism.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 inductive Chain : String → String → List Step → Prop where
  | one (s : Step) : Chain s.raw.inputState s.raw.outputState [s]
@@ -165,6 +195,7 @@ theorem boundCarrierSteps (steps : List BoundStep) (carriers : String → List R
    | head => exact (binding row (.head _)).1.symm.trans (binding row (.head _)).2
    | tail _ later => exact ih (fun r h => binding r (.tail row h)) later
 
+set_option genInjectivity false in
 structure BoundMechanism where
  mechanism : Mechanism
  steps : List BoundStep
@@ -183,6 +214,26 @@ structure BoundMechanism where
  carrierBinding : ∀ row ∈ steps, row.reaction.trace.raw.conservedCarriers=carriers row.step.raw.inputState ∧
   row.reaction.trace.raw.conservedCarriers=carriers row.step.raw.outputState
  overallCarriers : overall.trace.raw.conservedCarriers=carriers firstState
+
+theorem BoundMechanism.mk.inj {mechanism : Mechanism} {steps : List BoundStep} {stepBinding : List.map BoundStep.step steps = Raw.steps (Mechanism.raw mechanism)} {firstState finalState : String} {chain : Chain firstState finalState (Raw.steps (Mechanism.raw mechanism))} {overall : SFT.Chemistry.ReactionIdentity.Reaction} {overallBinding : SFT.Chemistry.ReactionIdentity.Reaction.trace overall = Raw.overall (Mechanism.raw mechanism)} {organization : String → List String} {inputBinding : ∀ (row : BoundStep), row ∈ steps → SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (BoundStep.reaction row))) = organization (RawStep.inputState (Step.raw (BoundStep.step row)))} {outputBinding : ∀ (row : BoundStep), row ∈ steps → SFT.Chemistry.ReactionIdentity.Raw.products (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (BoundStep.reaction row))) = organization (RawStep.outputState (Step.raw (BoundStep.step row)))} {overallInput : SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace overall)) = organization firstState} {overallOutput : SFT.Chemistry.ReactionIdentity.Raw.products (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace overall)) = organization finalState} {carriers : String → List SFT.Chemistry.ReactionIdentity.HeldLabel} {carrierBinding : ∀ (row : BoundStep), row ∈ steps → SFT.Chemistry.ReactionIdentity.Raw.conservedCarriers (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (BoundStep.reaction row))) = carriers (RawStep.inputState (Step.raw (BoundStep.step row))) ∧ SFT.Chemistry.ReactionIdentity.Raw.conservedCarriers (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (BoundStep.reaction row))) = carriers (RawStep.outputState (Step.raw (BoundStep.step row)))} {overallCarriers : SFT.Chemistry.ReactionIdentity.Raw.conservedCarriers (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace overall)) = carriers firstState} {mechanism_1 : Mechanism} {steps_1 : List BoundStep} {stepBinding_1 : List.map BoundStep.step steps_1 = Raw.steps (Mechanism.raw mechanism_1)} {firstState_1 finalState_1 : String} {chain_1 : Chain firstState_1 finalState_1 (Raw.steps (Mechanism.raw mechanism_1))} {overall_1 : SFT.Chemistry.ReactionIdentity.Reaction} {overallBinding_1 : SFT.Chemistry.ReactionIdentity.Reaction.trace overall_1 = Raw.overall (Mechanism.raw mechanism_1)} {organization_1 : String → List String} {inputBinding_1 : ∀ (row : BoundStep), row ∈ steps_1 → SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (BoundStep.reaction row))) = organization_1 (RawStep.inputState (Step.raw (BoundStep.step row)))} {outputBinding_1 : ∀ (row : BoundStep), row ∈ steps_1 → SFT.Chemistry.ReactionIdentity.Raw.products (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (BoundStep.reaction row))) = organization_1 (RawStep.outputState (Step.raw (BoundStep.step row)))} {overallInput_1 : SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace overall_1)) = organization_1 firstState_1} {overallOutput_1 : SFT.Chemistry.ReactionIdentity.Raw.products (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace overall_1)) = organization_1 finalState_1} {carriers_1 : String → List SFT.Chemistry.ReactionIdentity.HeldLabel} {carrierBinding_1 : ∀ (row : BoundStep), row ∈ steps_1 → SFT.Chemistry.ReactionIdentity.Raw.conservedCarriers (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (BoundStep.reaction row))) = carriers_1 (RawStep.inputState (Step.raw (BoundStep.step row))) ∧ SFT.Chemistry.ReactionIdentity.Raw.conservedCarriers (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (BoundStep.reaction row))) = carriers_1 (RawStep.outputState (Step.raw (BoundStep.step row)))} {overallCarriers_1 : SFT.Chemistry.ReactionIdentity.Raw.conservedCarriers (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace overall_1)) = carriers_1 firstState_1} (h : BoundMechanism.mk mechanism steps stepBinding firstState finalState chain overall overallBinding organization inputBinding outputBinding overallInput overallOutput carriers carrierBinding overallCarriers = BoundMechanism.mk mechanism_1 steps_1 stepBinding_1 firstState_1 finalState_1 chain_1 overall_1 overallBinding_1 organization_1 inputBinding_1 outputBinding_1 overallInput_1 overallOutput_1 carriers_1 carrierBinding_1 overallCarriers_1) :
+    mechanism = mechanism_1 ∧ steps = steps_1 ∧ firstState = firstState_1 ∧ finalState = finalState_1 ∧ overall = overall_1 ∧ organization = organization_1 ∧ carriers = carriers_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem BoundMechanism.mk.inj_iff {mechanism : Mechanism} {steps : List BoundStep} {stepBinding : List.map BoundStep.step steps = Raw.steps (Mechanism.raw mechanism)} {firstState finalState : String} {chain : Chain firstState finalState (Raw.steps (Mechanism.raw mechanism))} {overall : SFT.Chemistry.ReactionIdentity.Reaction} {overallBinding : SFT.Chemistry.ReactionIdentity.Reaction.trace overall = Raw.overall (Mechanism.raw mechanism)} {organization : String → List String} {inputBinding : ∀ (row : BoundStep), row ∈ steps → SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (BoundStep.reaction row))) = organization (RawStep.inputState (Step.raw (BoundStep.step row)))} {outputBinding : ∀ (row : BoundStep), row ∈ steps → SFT.Chemistry.ReactionIdentity.Raw.products (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (BoundStep.reaction row))) = organization (RawStep.outputState (Step.raw (BoundStep.step row)))} {overallInput : SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace overall)) = organization firstState} {overallOutput : SFT.Chemistry.ReactionIdentity.Raw.products (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace overall)) = organization finalState} {carriers : String → List SFT.Chemistry.ReactionIdentity.HeldLabel} {carrierBinding : ∀ (row : BoundStep), row ∈ steps → SFT.Chemistry.ReactionIdentity.Raw.conservedCarriers (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (BoundStep.reaction row))) = carriers (RawStep.inputState (Step.raw (BoundStep.step row))) ∧ SFT.Chemistry.ReactionIdentity.Raw.conservedCarriers (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (BoundStep.reaction row))) = carriers (RawStep.outputState (Step.raw (BoundStep.step row)))} {overallCarriers : SFT.Chemistry.ReactionIdentity.Raw.conservedCarriers (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace overall)) = carriers firstState} {mechanism_1 : Mechanism} {steps_1 : List BoundStep} {stepBinding_1 : List.map BoundStep.step steps_1 = Raw.steps (Mechanism.raw mechanism_1)} {firstState_1 finalState_1 : String} {chain_1 : Chain firstState_1 finalState_1 (Raw.steps (Mechanism.raw mechanism_1))} {overall_1 : SFT.Chemistry.ReactionIdentity.Reaction} {overallBinding_1 : SFT.Chemistry.ReactionIdentity.Reaction.trace overall_1 = Raw.overall (Mechanism.raw mechanism_1)} {organization_1 : String → List String} {inputBinding_1 : ∀ (row : BoundStep), row ∈ steps_1 → SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (BoundStep.reaction row))) = organization_1 (RawStep.inputState (Step.raw (BoundStep.step row)))} {outputBinding_1 : ∀ (row : BoundStep), row ∈ steps_1 → SFT.Chemistry.ReactionIdentity.Raw.products (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (BoundStep.reaction row))) = organization_1 (RawStep.outputState (Step.raw (BoundStep.step row)))} {overallInput_1 : SFT.Chemistry.ReactionIdentity.Raw.reactants (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace overall_1)) = organization_1 firstState_1} {overallOutput_1 : SFT.Chemistry.ReactionIdentity.Raw.products (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace overall_1)) = organization_1 finalState_1} {carriers_1 : String → List SFT.Chemistry.ReactionIdentity.HeldLabel} {carrierBinding_1 : ∀ (row : BoundStep), row ∈ steps_1 → SFT.Chemistry.ReactionIdentity.Raw.conservedCarriers (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (BoundStep.reaction row))) = carriers_1 (RawStep.inputState (Step.raw (BoundStep.step row))) ∧ SFT.Chemistry.ReactionIdentity.Raw.conservedCarriers (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace (BoundStep.reaction row))) = carriers_1 (RawStep.outputState (Step.raw (BoundStep.step row)))} {overallCarriers_1 : SFT.Chemistry.ReactionIdentity.Raw.conservedCarriers (SFT.Chemistry.ReactionIdentity.Trace.raw (SFT.Chemistry.ReactionIdentity.Reaction.trace overall_1)) = carriers_1 firstState_1} :
+    BoundMechanism.mk mechanism steps stepBinding firstState finalState chain overall overallBinding organization inputBinding outputBinding overallInput overallOutput carriers carrierBinding overallCarriers = BoundMechanism.mk mechanism_1 steps_1 stepBinding_1 firstState_1 finalState_1 chain_1 overall_1 overallBinding_1 organization_1 inputBinding_1 outputBinding_1 overallInput_1 overallOutput_1 carriers_1 carrierBinding_1 overallCarriers_1 ↔ mechanism = mechanism_1 ∧ steps = steps_1 ∧ firstState = firstState_1 ∧ finalState = finalState_1 ∧ overall = overall_1 ∧ organization = organization_1 ∧ carriers = carriers_1 := by
+  constructor
+  · exact BoundMechanism.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    rfl
+
 
 theorem completeOverallRetained (m : BoundMechanism) : m.overall.trace=m.mechanism.raw.overall := m.overallBinding
 

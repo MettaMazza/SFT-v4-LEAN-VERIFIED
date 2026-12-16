@@ -61,6 +61,7 @@ def extensionName : Extension → String
   | .rejected => "free-formula-exception"
   | .admitted => "no-extra-rule"
 
+set_option genInjectivity false in
 structure Candidate where
   domain : Domain
   carrier : Carrier
@@ -70,6 +71,27 @@ structure Candidate where
   «structure» : Structure
   decode : Decode
   extension : Extension
+
+theorem Candidate.mk.inj {domain : Domain} {carrier : Carrier} {constituents : Constituents} {multiplicity : Multiplicity} {mass : Mass} {«structure» : Structure} {decode : Decode} {extension : Extension} {domain_1 : Domain} {carrier_1 : Carrier} {constituents_1 : Constituents} {multiplicity_1 : Multiplicity} {mass_1 : Mass} {structure_1 : Structure} {decode_1 : Decode} {extension_1 : Extension} (h : Candidate.mk domain carrier constituents multiplicity mass «structure» decode extension = Candidate.mk domain_1 carrier_1 constituents_1 multiplicity_1 mass_1 structure_1 decode_1 extension_1) :
+    domain = domain_1 ∧ carrier = carrier_1 ∧ constituents = constituents_1 ∧ multiplicity = multiplicity_1 ∧ mass = mass_1 ∧ «structure» = structure_1 ∧ decode = decode_1 ∧ extension = extension_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Candidate.mk.inj_iff {domain : Domain} {carrier : Carrier} {constituents : Constituents} {multiplicity : Multiplicity} {mass : Mass} {«structure» : Structure} {decode : Decode} {extension : Extension} {domain_1 : Domain} {carrier_1 : Carrier} {constituents_1 : Constituents} {multiplicity_1 : Multiplicity} {mass_1 : Mass} {structure_1 : Structure} {decode_1 : Decode} {extension_1 : Extension} :
+    Candidate.mk domain carrier constituents multiplicity mass «structure» decode extension = Candidate.mk domain_1 carrier_1 constituents_1 multiplicity_1 mass_1 structure_1 decode_1 extension_1 ↔ domain = domain_1 ∧ carrier = carrier_1 ∧ constituents = constituents_1 ∧ multiplicity = multiplicity_1 ∧ mass = mass_1 ∧ «structure» = structure_1 ∧ decode = decode_1 ∧ extension = extension_1 := by
+  constructor
+  · exact Candidate.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    cases h7
+    rfl
+
 
 def sourceFields (c : Candidate) : List String := [domainName c.domain, carrierName c.carrier, constituentsName c.constituents, multiplicityName c.multiplicity, massName c.mass, structureName c.«structure», decodeName c.decode, extensionName c.extension]
 

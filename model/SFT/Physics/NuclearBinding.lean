@@ -2,6 +2,7 @@ import SFT.Physics.MatterMixing
 namespace SFT.Physics.NuclearBinding
 open SFT.Foundation.ExactOperations SFT.Mathematics.FoldScalar
 
+set_option genInjectivity false in
 structure Composition (Support State Clock : Type) where
   bound : MatterHadrons.Joint
   separated : PositiveFraction
@@ -9,6 +10,24 @@ structure Composition (Support State Clock : Type) where
   limit : WaveSpeedRelation.SpatialRepeat Support State Clock
   destination : String
   sourceTrace : List SFT.Host.Canonical.Value
+
+theorem Composition.mk.inj {Support State Clock : Type} {bound : SFT.Physics.MatterHadrons.Joint} {separated : SFT.Foundation.ExactOperations.PositiveFraction} {releasedPositive : SFT.Mathematics.FoldScalar.rightCross separated (SFT.Physics.MatterAntiparticle.Constituent.inertial (SFT.Physics.MatterHadrons.Joint.whole bound)) < SFT.Mathematics.FoldScalar.leftCross separated (SFT.Physics.MatterAntiparticle.Constituent.inertial (SFT.Physics.MatterHadrons.Joint.whole bound))} {limit : SFT.Physics.WaveSpeedRelation.SpatialRepeat Support State Clock} {destination : String} {sourceTrace : List SFT.Host.Canonical.Value} {bound_1 : SFT.Physics.MatterHadrons.Joint} {separated_1 : SFT.Foundation.ExactOperations.PositiveFraction} {releasedPositive_1 : SFT.Mathematics.FoldScalar.rightCross separated_1 (SFT.Physics.MatterAntiparticle.Constituent.inertial (SFT.Physics.MatterHadrons.Joint.whole bound_1)) < SFT.Mathematics.FoldScalar.leftCross separated_1 (SFT.Physics.MatterAntiparticle.Constituent.inertial (SFT.Physics.MatterHadrons.Joint.whole bound_1))} {limit_1 : SFT.Physics.WaveSpeedRelation.SpatialRepeat Support State Clock} {destination_1 : String} {sourceTrace_1 : List SFT.Host.Canonical.Value} (h : Composition.mk bound separated releasedPositive limit destination sourceTrace = Composition.mk bound_1 separated_1 releasedPositive_1 limit_1 destination_1 sourceTrace_1) :
+    bound = bound_1 ∧ separated = separated_1 ∧ limit = limit_1 ∧ destination = destination_1 ∧ sourceTrace = sourceTrace_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Composition.mk.inj_iff {Support State Clock : Type} {bound : SFT.Physics.MatterHadrons.Joint} {separated : SFT.Foundation.ExactOperations.PositiveFraction} {releasedPositive : SFT.Mathematics.FoldScalar.rightCross separated (SFT.Physics.MatterAntiparticle.Constituent.inertial (SFT.Physics.MatterHadrons.Joint.whole bound)) < SFT.Mathematics.FoldScalar.leftCross separated (SFT.Physics.MatterAntiparticle.Constituent.inertial (SFT.Physics.MatterHadrons.Joint.whole bound))} {limit : SFT.Physics.WaveSpeedRelation.SpatialRepeat Support State Clock} {destination : String} {sourceTrace : List SFT.Host.Canonical.Value} {bound_1 : SFT.Physics.MatterHadrons.Joint} {separated_1 : SFT.Foundation.ExactOperations.PositiveFraction} {releasedPositive_1 : SFT.Mathematics.FoldScalar.rightCross separated_1 (SFT.Physics.MatterAntiparticle.Constituent.inertial (SFT.Physics.MatterHadrons.Joint.whole bound_1)) < SFT.Mathematics.FoldScalar.leftCross separated_1 (SFT.Physics.MatterAntiparticle.Constituent.inertial (SFT.Physics.MatterHadrons.Joint.whole bound_1))} {limit_1 : SFT.Physics.WaveSpeedRelation.SpatialRepeat Support State Clock} {destination_1 : String} {sourceTrace_1 : List SFT.Host.Canonical.Value} :
+    Composition.mk bound separated releasedPositive limit destination sourceTrace = Composition.mk bound_1 separated_1 releasedPositive_1 limit_1 destination_1 sourceTrace_1 ↔ bound = bound_1 ∧ separated = separated_1 ∧ limit = limit_1 ∧ destination = destination_1 ∧ sourceTrace = sourceTrace_1 := by
+  constructor
+  · exact Composition.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 variable {Support State Clock : Type}
 

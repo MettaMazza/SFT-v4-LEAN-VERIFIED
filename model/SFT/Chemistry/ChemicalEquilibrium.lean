@@ -32,12 +32,30 @@ def admit (r : Raw) : Except String Raw :=
 
 def reversePlacement (p : ReactionIdentity.Placement) : ReactionIdentity.Placement :=
  ⟨p.carrier,p.product,p.reactant⟩
+set_option genInjectivity false in
 structure Pair where
  forward : ReactionIdentity.Reaction
  backward : ReactionIdentity.Reaction
  completeReverse : backward.placements=forward.placements.map reversePlacement
  sourceIdentity : String
  actionRecord : SFT.Host.Canonical.Value
+
+theorem Pair.mk.inj {forward backward : SFT.Chemistry.ReactionIdentity.Reaction} {completeReverse : SFT.Chemistry.ReactionIdentity.Reaction.placements backward = List.map reversePlacement (SFT.Chemistry.ReactionIdentity.Reaction.placements forward)} {sourceIdentity : String} {actionRecord : SFT.Host.Canonical.Value} {forward_1 backward_1 : SFT.Chemistry.ReactionIdentity.Reaction} {completeReverse_1 : SFT.Chemistry.ReactionIdentity.Reaction.placements backward_1 = List.map reversePlacement (SFT.Chemistry.ReactionIdentity.Reaction.placements forward_1)} {sourceIdentity_1 : String} {actionRecord_1 : SFT.Host.Canonical.Value} (h : Pair.mk forward backward completeReverse sourceIdentity actionRecord = Pair.mk forward_1 backward_1 completeReverse_1 sourceIdentity_1 actionRecord_1) :
+    forward = forward_1 ∧ backward = backward_1 ∧ sourceIdentity = sourceIdentity_1 ∧ actionRecord = actionRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Pair.mk.inj_iff {forward backward : SFT.Chemistry.ReactionIdentity.Reaction} {completeReverse : SFT.Chemistry.ReactionIdentity.Reaction.placements backward = List.map reversePlacement (SFT.Chemistry.ReactionIdentity.Reaction.placements forward)} {sourceIdentity : String} {actionRecord : SFT.Host.Canonical.Value} {forward_1 backward_1 : SFT.Chemistry.ReactionIdentity.Reaction} {completeReverse_1 : SFT.Chemistry.ReactionIdentity.Reaction.placements backward_1 = List.map reversePlacement (SFT.Chemistry.ReactionIdentity.Reaction.placements forward_1)} {sourceIdentity_1 : String} {actionRecord_1 : SFT.Host.Canonical.Value} :
+    Pair.mk forward backward completeReverse sourceIdentity actionRecord = Pair.mk forward_1 backward_1 completeReverse_1 sourceIdentity_1 actionRecord_1 ↔ forward = forward_1 ∧ backward = backward_1 ∧ sourceIdentity = sourceIdentity_1 ∧ actionRecord = actionRecord_1 := by
+  constructor
+  · exact Pair.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def transfer (p : Pair) (row : ReactionIdentity.Placement) : Transfer :=
  ⟨row.reactant,row.product,row.carrier,p.sourceIdentity,p.actionRecord⟩
@@ -134,6 +152,7 @@ theorem compositionStateRecurs (pairs : List Pair) (before after : List (String 
   rw [closedStateRecurs pairs before after accounting test]
   exact congrArg (List.cons _) ih
 
+set_option genInjectivity false in
 structure Recurrence where
  raw : Raw
  accepted : admit raw=.ok raw
@@ -150,6 +169,28 @@ structure Recurrence where
  closedAccounting : ∀ test, stateCount test beforeState+arriving test (completeTransfers (first::rest))=
   stateCount test afterState+departing test (completeTransfers (first::rest))
  classBinding : raw.composition=compositionClass (compositionSignature tests beforeState)
+
+theorem Recurrence.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {first : Pair} {rest : List Pair} {forwardCount : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.forwardEvents raw) = List.length (first :: rest)} {reverseCount : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.reverseEvents raw) = List.length (first :: rest)} {boundary : HeldLabel} {conditions : SFT.Host.Canonical.Value} {tests : List (String → HeldLabel → Bool)} {compositionClass : List Nat → HeldLabel} {beforeState afterState : List (String × HeldLabel)} {closedAccounting : ∀ (test : String → HeldLabel → Bool), stateCount test beforeState + arriving test (completeTransfers (first :: rest)) = stateCount test afterState + departing test (completeTransfers (first :: rest))} {classBinding : Raw.composition raw = compositionClass (compositionSignature tests beforeState)} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} {first_1 : Pair} {rest_1 : List Pair} {forwardCount_1 : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.forwardEvents raw_1) = List.length (first_1 :: rest_1)} {reverseCount_1 : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.reverseEvents raw_1) = List.length (first_1 :: rest_1)} {boundary_1 : HeldLabel} {conditions_1 : SFT.Host.Canonical.Value} {tests_1 : List (String → HeldLabel → Bool)} {compositionClass_1 : List Nat → HeldLabel} {beforeState_1 afterState_1 : List (String × HeldLabel)} {closedAccounting_1 : ∀ (test : String → HeldLabel → Bool), stateCount test beforeState_1 + arriving test (completeTransfers (first_1 :: rest_1)) = stateCount test afterState_1 + departing test (completeTransfers (first_1 :: rest_1))} {classBinding_1 : Raw.composition raw_1 = compositionClass_1 (compositionSignature tests_1 beforeState_1)} (h : Recurrence.mk raw accepted first rest forwardCount reverseCount boundary conditions tests compositionClass beforeState afterState closedAccounting classBinding = Recurrence.mk raw_1 accepted_1 first_1 rest_1 forwardCount_1 reverseCount_1 boundary_1 conditions_1 tests_1 compositionClass_1 beforeState_1 afterState_1 closedAccounting_1 classBinding_1) :
+    raw = raw_1 ∧ first = first_1 ∧ rest = rest_1 ∧ boundary = boundary_1 ∧ conditions = conditions_1 ∧ tests = tests_1 ∧ compositionClass = compositionClass_1 ∧ beforeState = beforeState_1 ∧ afterState = afterState_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Recurrence.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {first : Pair} {rest : List Pair} {forwardCount : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.forwardEvents raw) = List.length (first :: rest)} {reverseCount : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.reverseEvents raw) = List.length (first :: rest)} {boundary : HeldLabel} {conditions : SFT.Host.Canonical.Value} {tests : List (String → HeldLabel → Bool)} {compositionClass : List Nat → HeldLabel} {beforeState afterState : List (String × HeldLabel)} {closedAccounting : ∀ (test : String → HeldLabel → Bool), stateCount test beforeState + arriving test (completeTransfers (first :: rest)) = stateCount test afterState + departing test (completeTransfers (first :: rest))} {classBinding : Raw.composition raw = compositionClass (compositionSignature tests beforeState)} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} {first_1 : Pair} {rest_1 : List Pair} {forwardCount_1 : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.forwardEvents raw_1) = List.length (first_1 :: rest_1)} {reverseCount_1 : SFT.Physics.CapabilityValues.PositiveCount.value (Raw.reverseEvents raw_1) = List.length (first_1 :: rest_1)} {boundary_1 : HeldLabel} {conditions_1 : SFT.Host.Canonical.Value} {tests_1 : List (String → HeldLabel → Bool)} {compositionClass_1 : List Nat → HeldLabel} {beforeState_1 afterState_1 : List (String × HeldLabel)} {closedAccounting_1 : ∀ (test : String → HeldLabel → Bool), stateCount test beforeState_1 + arriving test (completeTransfers (first_1 :: rest_1)) = stateCount test afterState_1 + departing test (completeTransfers (first_1 :: rest_1))} {classBinding_1 : Raw.composition raw_1 = compositionClass_1 (compositionSignature tests_1 beforeState_1)} :
+    Recurrence.mk raw accepted first rest forwardCount reverseCount boundary conditions tests compositionClass beforeState afterState closedAccounting classBinding = Recurrence.mk raw_1 accepted_1 first_1 rest_1 forwardCount_1 reverseCount_1 boundary_1 conditions_1 tests_1 compositionClass_1 beforeState_1 afterState_1 closedAccounting_1 classBinding_1 ↔ raw = raw_1 ∧ first = first_1 ∧ rest = rest_1 ∧ boundary = boundary_1 ∧ conditions = conditions_1 ∧ tests = tests_1 ∧ compositionClass = compositionClass_1 ∧ beforeState = beforeState_1 ∧ afterState = afterState_1 := by
+  constructor
+  · exact Recurrence.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    cases h7
+    cases h8
+    rfl
+
 
 theorem bothDirectionsPersist (r : Recurrence) : 0<r.raw.forwardEvents.value ∧ 0<r.raw.reverseEvents.value :=
  ⟨r.raw.forwardEvents.positive,r.raw.reverseEvents.positive⟩

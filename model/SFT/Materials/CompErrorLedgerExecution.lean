@@ -1,6 +1,8 @@
+import SFT.Host.RationalArithmetic
 import SFT.Materials.CompErrorLedgerEntryEvidence
 import SFT.Materials.CompLedgerExperiment
 import SFT.Materials.CompIndependent
+open scoped SFT.Host.RationalArithmetic
 namespace SFT.Materials.CompErrorLedgerExecution
 open SFT.Host.Canonical
 def specification : CompLedgerExperiment.Spec :=

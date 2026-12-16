@@ -1,6 +1,13 @@
+import SFT.Host.RationalArithmetic
 import SFT.Materials.MicroSource
 import Std
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.Materials.MicroIndependent
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def relation : String → Except String String
@@ -16,37 +23,37 @@ def relation : String → Except String String
  | _ => throw "unknown microstructure claim"
 
 def reconstruct (cid : String) : Bool := Id.run do
- if cid.endsWith "POPULATION-001" then
+ if SFT.Host.Text.isPrefix "POPULATION-001".toUTF8.data.toList.reverse cid.toUTF8.data.toList.reverse then
   let defects := [2,7].eraseDups.length
   return (defects : Rat)/8 == 1/4 && ((8-defects : Nat) : Rat)/8 == 3/4
- if cid.endsWith "MIGRATION-002" then
+ if SFT.Host.Text.isPrefix "MIGRATION-002".toUTF8.data.toList.reverse cid.toUTF8.data.toList.reverse then
   let path := [[1,1,1],[2,1,1],[2,2,1]]
   let changes := (path.zip (path.drop 1)).map fun p => ((p.1.zip p.2).filter (fun x => x.1 != x.2)).length
   return changes == [1,1] && path.getLast? == some [2,2,1]
- if cid.endsWith "REACTION-003" then
+ if SFT.Host.Text.isPrefix "REACTION-003".toUTF8.data.toList.reverse cid.toUTF8.data.toList.reverse then
   let modes := [("glide","plane-one"),("climb","adjacent-plane"),("cross-slip","plane-two")]
   return decide (3 > 1) && 3-1 == 2 && modes.length == 3
- if cid.endsWith "GROWTH-004" then
+ if SFT.Host.Text.isPrefix "GROWTH-004".toUTF8.data.toList.reverse cid.toUTF8.data.toList.reverse then
   let areas := [4,8]
   let ratios := (areas.zip [4,4]).map fun p => (p.2 : Rat)/(p.1 : Rat)
   let i := ratios.idxOf (ratios.max?.getD 0)
   let j := ratios.idxOf (ratios.min?.getD 0)
   let after := areas.zipIdx.map fun (a,k) => (if i == k then a-1 else a) + (if j == k then 1 else 0)
   return after == [3,9] && after.sum == areas.sum
- if cid.endsWith "SEGREGATION-005" then
+ if SFT.Host.Text.isPrefix "SEGREGATION-005".toUTF8.data.toList.reverse cid.toUTF8.data.toList.reverse then
   let frac := fun (xs : List String) => (xs.count "x" : Rat)/(xs.length : Rat)
   return decide (frac ["x","x","x","y"] > frac ["x","y","y","y"])
- if cid.endsWith "INCLUSION-006" then
+ if SFT.Host.Text.isPrefix "INCLUSION-006".toUTF8.data.toList.reverse cid.toUTF8.data.toList.reverse then
   let common := fun (a b : Nat) => ((List.range b).map (fun k => a*(k+1))).find? (fun x => x%b == 0)
   return common 3 3 == some 3 && common 2 3 == some 6
- if cid.endsWith "TRANSFER-007" then
+ if SFT.Host.Text.isPrefix "TRANSFER-007".toUTF8.data.toList.reverse cid.toUTF8.data.toList.reverse then
   let after := [none,some 5].filterMap id
   return [2,3].sum == after.sum && after.length == 1
- if cid.endsWith "MOBILITY-008" then
+ if SFT.Host.Text.isPrefix "MOBILITY-008".toUTF8.data.toList.reverse cid.toUTF8.data.toList.reverse then
   let path := [2,4,5]
   let dist : Nat := path.getLast?.getD 0 - path.headD 0
   return (dist : Rat)/((path.length-1 : Nat) : Rat) == 3/2 && (dist : Rat)/6 == 1/2
- if cid.endsWith "CORRESPONDENCE-009" then
+ if SFT.Host.Text.isPrefix "CORRESPONDENCE-009".toUTF8.data.toList.reverse cid.toUTF8.data.toList.reverse then
   let data : List (Nat × Rat) := [(2,1/2),(1,1)]
   let weighted := data.foldl (fun (a : Rat) x => a+(x.1 : Rat)*x.2) 0
   return weighted / ((data.map Prod.fst).sum : Rat) == 2/3

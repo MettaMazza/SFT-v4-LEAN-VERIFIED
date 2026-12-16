@@ -7,6 +7,7 @@ open SFT.Physics SFT.Foundation.Count.TraceDerivation
 
 -- MATERIALS_OBLIGATIONS[75]: bind the actual probe interaction to its
 -- local change and retain the complete subsequent migration/recovery path.
+set_option genInjectivity false in
 structure Record (P S T CS C : Type) where
  lattice : Lattice.Record
  channel : MatterScattering.Channel
@@ -23,6 +24,30 @@ structure Record (P S T CS C : Type) where
  transmutations : List (NuclearReactions.Reaction P S T CS C)
  doseRateSpectrum : SFT.Host.Canonical.Value
  provenance : SFT.Host.Canonical.Value
+
+theorem Record.mk.inj {P S T CS C : Type} {lattice : SFT.Materials.Lattice.Record} {channel : SFT.Physics.MatterScattering.Channel} {energy : SFT.Physics.MechanicalWorkEnergy.EnergyTransfer P S T CS C} {defect : SFT.Materials.PointDefect.Record lattice} {sourceBinding : SFT.Physics.CollectiveLattice.Excitation.sourceIdentity defect = SFT.Physics.MatterScattering.Channel.sourceIdentity channel} {interactionBinding : ∃ q, q ∈ SFT.Physics.MechanicalEvents.changes (SFT.Physics.MechanicalForce.Force.interval (SFT.Physics.MechanicalWorkEnergy.Work.force energy)) ∧ SFT.Physics.MechanicalEvents.Row.sourceIdentity q = SFT.Physics.CollectiveLattice.Excitation.sourceIdentity defect ∧ SFT.Physics.MechanicalEvents.Row.actionRecord q = SFT.Physics.CollectiveLattice.Excitation.actionRecord defect} {first last : SFT.Physics.MechanicalEvents.Event (String → List String)} {recovery : SFT.Physics.MechanicalEvents.Path first last} {initialDefect : ∀ (site : String), SFT.Physics.QuantityCarrier.Observation.carrier first site = SFT.Materials.PointDefect.actualWord defect site} {migration : List (SFT.Materials.DiffusionHistory.Observation (List String))} {transmutations : List (SFT.Physics.NuclearReactions.Reaction P S T CS C)} {doseRateSpectrum provenance : SFT.Host.Canonical.Value} {lattice_1 : SFT.Materials.Lattice.Record} {channel_1 : SFT.Physics.MatterScattering.Channel} {energy_1 : SFT.Physics.MechanicalWorkEnergy.EnergyTransfer P S T CS C} {defect_1 : SFT.Materials.PointDefect.Record lattice_1} {sourceBinding_1 : SFT.Physics.CollectiveLattice.Excitation.sourceIdentity defect_1 = SFT.Physics.MatterScattering.Channel.sourceIdentity channel_1} {interactionBinding_1 : ∃ q, q ∈ SFT.Physics.MechanicalEvents.changes (SFT.Physics.MechanicalForce.Force.interval (SFT.Physics.MechanicalWorkEnergy.Work.force energy_1)) ∧ SFT.Physics.MechanicalEvents.Row.sourceIdentity q = SFT.Physics.CollectiveLattice.Excitation.sourceIdentity defect_1 ∧ SFT.Physics.MechanicalEvents.Row.actionRecord q = SFT.Physics.CollectiveLattice.Excitation.actionRecord defect_1} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event (String → List String)} {recovery_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {initialDefect_1 : ∀ (site : String), SFT.Physics.QuantityCarrier.Observation.carrier first_1 site = SFT.Materials.PointDefect.actualWord defect_1 site} {migration_1 : List (SFT.Materials.DiffusionHistory.Observation (List String))} {transmutations_1 : List (SFT.Physics.NuclearReactions.Reaction P S T CS C)} {doseRateSpectrum_1 provenance_1 : SFT.Host.Canonical.Value} (h : Record.mk lattice channel energy defect sourceBinding interactionBinding first last recovery initialDefect migration transmutations doseRateSpectrum provenance = Record.mk lattice_1 channel_1 energy_1 defect_1 sourceBinding_1 interactionBinding_1 first_1 last_1 recovery_1 initialDefect_1 migration_1 transmutations_1 doseRateSpectrum_1 provenance_1) :
+    lattice = lattice_1 ∧ channel = channel_1 ∧ energy = energy_1 ∧ defect ≍ defect_1 ∧ first = first_1 ∧ last = last_1 ∧ recovery ≍ recovery_1 ∧ migration = migration_1 ∧ transmutations = transmutations_1 ∧ doseRateSpectrum = doseRateSpectrum_1 ∧ provenance = provenance_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, HEq.rfl, rfl, rfl, HEq.rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {P S T CS C : Type} {lattice : SFT.Materials.Lattice.Record} {channel : SFT.Physics.MatterScattering.Channel} {energy : SFT.Physics.MechanicalWorkEnergy.EnergyTransfer P S T CS C} {defect : SFT.Materials.PointDefect.Record lattice} {sourceBinding : SFT.Physics.CollectiveLattice.Excitation.sourceIdentity defect = SFT.Physics.MatterScattering.Channel.sourceIdentity channel} {interactionBinding : ∃ q, q ∈ SFT.Physics.MechanicalEvents.changes (SFT.Physics.MechanicalForce.Force.interval (SFT.Physics.MechanicalWorkEnergy.Work.force energy)) ∧ SFT.Physics.MechanicalEvents.Row.sourceIdentity q = SFT.Physics.CollectiveLattice.Excitation.sourceIdentity defect ∧ SFT.Physics.MechanicalEvents.Row.actionRecord q = SFT.Physics.CollectiveLattice.Excitation.actionRecord defect} {first last : SFT.Physics.MechanicalEvents.Event (String → List String)} {recovery : SFT.Physics.MechanicalEvents.Path first last} {initialDefect : ∀ (site : String), SFT.Physics.QuantityCarrier.Observation.carrier first site = SFT.Materials.PointDefect.actualWord defect site} {migration : List (SFT.Materials.DiffusionHistory.Observation (List String))} {transmutations : List (SFT.Physics.NuclearReactions.Reaction P S T CS C)} {doseRateSpectrum provenance : SFT.Host.Canonical.Value} {lattice_1 : SFT.Materials.Lattice.Record} {channel_1 : SFT.Physics.MatterScattering.Channel} {energy_1 : SFT.Physics.MechanicalWorkEnergy.EnergyTransfer P S T CS C} {defect_1 : SFT.Materials.PointDefect.Record lattice_1} {sourceBinding_1 : SFT.Physics.CollectiveLattice.Excitation.sourceIdentity defect_1 = SFT.Physics.MatterScattering.Channel.sourceIdentity channel_1} {interactionBinding_1 : ∃ q, q ∈ SFT.Physics.MechanicalEvents.changes (SFT.Physics.MechanicalForce.Force.interval (SFT.Physics.MechanicalWorkEnergy.Work.force energy_1)) ∧ SFT.Physics.MechanicalEvents.Row.sourceIdentity q = SFT.Physics.CollectiveLattice.Excitation.sourceIdentity defect_1 ∧ SFT.Physics.MechanicalEvents.Row.actionRecord q = SFT.Physics.CollectiveLattice.Excitation.actionRecord defect_1} {first_1 last_1 : SFT.Physics.MechanicalEvents.Event (String → List String)} {recovery_1 : SFT.Physics.MechanicalEvents.Path first_1 last_1} {initialDefect_1 : ∀ (site : String), SFT.Physics.QuantityCarrier.Observation.carrier first_1 site = SFT.Materials.PointDefect.actualWord defect_1 site} {migration_1 : List (SFT.Materials.DiffusionHistory.Observation (List String))} {transmutations_1 : List (SFT.Physics.NuclearReactions.Reaction P S T CS C)} {doseRateSpectrum_1 provenance_1 : SFT.Host.Canonical.Value} :
+    Record.mk lattice channel energy defect sourceBinding interactionBinding first last recovery initialDefect migration transmutations doseRateSpectrum provenance = Record.mk lattice_1 channel_1 energy_1 defect_1 sourceBinding_1 interactionBinding_1 first_1 last_1 recovery_1 initialDefect_1 migration_1 transmutations_1 doseRateSpectrum_1 provenance_1 ↔ lattice = lattice_1 ∧ channel = channel_1 ∧ energy = energy_1 ∧ defect ≍ defect_1 ∧ first = first_1 ∧ last = last_1 ∧ recovery ≍ recovery_1 ∧ migration = migration_1 ∧ transmutations = transmutations_1 ∧ doseRateSpectrum = doseRateSpectrum_1 ∧ provenance = provenance_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    cases h7
+    cases h8
+    cases h9
+    cases h10
+    rfl
+
 
 variable {P S T CS C : Type}
 
@@ -86,10 +111,27 @@ theorem everyTransmutationConserves (r : Record P S T CS C)
  (NuclearReactions.sourceLedger n).map Prod.snd = (NuclearReactions.targetLedger n).map Prod.snd :=
  NuclearReactions.completeCarrierClosure _
 
+set_option genInjectivity false in
 structure TransmutationRecord (P S T CS C : Type) where
  reaction : NuclearReactions.Reaction P S T CS C
  source : List (NuclearReactions.Endpoint (reaction.moreInputs.length+1) × NuclearReactions.Carrier P S T CS C × SFT.Host.Canonical.Value)
  target : List (NuclearReactions.Endpoint (reaction.moreOutputs.length+1) × NuclearReactions.Carrier P S T CS C × SFT.Host.Canonical.Value)
+
+theorem TransmutationRecord.mk.inj {P S T CS C : Type} {reaction : SFT.Physics.NuclearReactions.Reaction P S T CS C} {source : List (SFT.Physics.NuclearReactions.Endpoint (List.length (SFT.Physics.NuclearReactions.Reaction.moreInputs reaction) + 1) × SFT.Physics.NuclearReactions.Carrier P S T CS C × SFT.Host.Canonical.Value)} {target : List (SFT.Physics.NuclearReactions.Endpoint (List.length (SFT.Physics.NuclearReactions.Reaction.moreOutputs reaction) + 1) × SFT.Physics.NuclearReactions.Carrier P S T CS C × SFT.Host.Canonical.Value)} {reaction_1 : SFT.Physics.NuclearReactions.Reaction P S T CS C} {source_1 : List (SFT.Physics.NuclearReactions.Endpoint (List.length (SFT.Physics.NuclearReactions.Reaction.moreInputs reaction_1) + 1) × SFT.Physics.NuclearReactions.Carrier P S T CS C × SFT.Host.Canonical.Value)} {target_1 : List (SFT.Physics.NuclearReactions.Endpoint (List.length (SFT.Physics.NuclearReactions.Reaction.moreOutputs reaction_1) + 1) × SFT.Physics.NuclearReactions.Carrier P S T CS C × SFT.Host.Canonical.Value)} (h : TransmutationRecord.mk reaction source target = TransmutationRecord.mk reaction_1 source_1 target_1) :
+    reaction = reaction_1 ∧ source ≍ source_1 ∧ target ≍ target_1 := by
+  cases h
+  exact ⟨rfl, HEq.rfl, HEq.rfl⟩
+
+theorem TransmutationRecord.mk.inj_iff {P S T CS C : Type} {reaction : SFT.Physics.NuclearReactions.Reaction P S T CS C} {source : List (SFT.Physics.NuclearReactions.Endpoint (List.length (SFT.Physics.NuclearReactions.Reaction.moreInputs reaction) + 1) × SFT.Physics.NuclearReactions.Carrier P S T CS C × SFT.Host.Canonical.Value)} {target : List (SFT.Physics.NuclearReactions.Endpoint (List.length (SFT.Physics.NuclearReactions.Reaction.moreOutputs reaction) + 1) × SFT.Physics.NuclearReactions.Carrier P S T CS C × SFT.Host.Canonical.Value)} {reaction_1 : SFT.Physics.NuclearReactions.Reaction P S T CS C} {source_1 : List (SFT.Physics.NuclearReactions.Endpoint (List.length (SFT.Physics.NuclearReactions.Reaction.moreInputs reaction_1) + 1) × SFT.Physics.NuclearReactions.Carrier P S T CS C × SFT.Host.Canonical.Value)} {target_1 : List (SFT.Physics.NuclearReactions.Endpoint (List.length (SFT.Physics.NuclearReactions.Reaction.moreOutputs reaction_1) + 1) × SFT.Physics.NuclearReactions.Carrier P S T CS C × SFT.Host.Canonical.Value)} :
+    TransmutationRecord.mk reaction source target = TransmutationRecord.mk reaction_1 source_1 target_1 ↔ reaction = reaction_1 ∧ source ≍ source_1 ∧ target ≍ target_1 := by
+  constructor
+  · exact TransmutationRecord.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 def transmutationRecord (n : NuclearReactions.Reaction P S T CS C) : TransmutationRecord P S T CS C :=
  ⟨n,NuclearReactions.sourceLedger n,NuclearReactions.targetLedger n⟩

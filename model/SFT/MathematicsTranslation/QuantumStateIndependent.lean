@@ -1,7 +1,14 @@
+import SFT.Host.DecimalText
 import SFT.MathematicsTranslation.ReversibleObservations
 import SFT.MathematicsTranslation.QuantumStateWitnesses
 import SFT.Chemistry.HandoffSource
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.QuantumStateIndependent
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource FormalComputation
 
 
@@ -11,15 +18,15 @@ def witness := QuantumStateWitnesses.component relations
 def surface (relation : String) : List String × String :=
  let ds := axes relation
  let forms := ds.foldl (fun acc p => acc.flatMap fun xs => [xs ++ [p.1],xs ++ [p.2]]) ([[]] : List (List String))
- (forms.map (String.intercalate "__"),String.intercalate "__" (ds.map Prod.snd))
+ (forms.map (SFT.Host.Text.intercalate "__"),SFT.Host.Text.intercalate "__" (ds.map Prod.snd))
 
 -- Python dictionary construction retains the last decision for each key.
 def put (ds : List (String × Bool)) (k : String) (b : Bool) :=
  (k,b) :: ds.filter (fun p => p.1 != k)
 
 def reconstruct (cid : String) (sealedDoc : Value) : Except String (Value × Nat) := do
- let some i := ((cid.splitOn "-").getLast?.getD "").toNat? | throw "invalid claim suffix"
- let some relation := relations[if i == 0 then relations.length-1 else i-1]? | throw "relation index out of range"
+ let some i := SFT.Host.DecimalText.parse (((SFT.Host.Text.chars cid).reverse.takeWhile (· != '-')).reverse) | throw "invalid claim suffix"
+ let some relation := (relations.drop (if i == 0 then relations.length-1 else i-1)).head? | throw "relation index out of range"
  let (ids,survivor) := surface relation
  let received ← (← rows (← field sealedDoc "census") "candidates").mapM fun r => str r "candidate_id"
  let mut decisions : List (String × Bool) := []

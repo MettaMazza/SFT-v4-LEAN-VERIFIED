@@ -1,5 +1,10 @@
 import SFT.Chemistry.HandoffSource
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.OnePresentationForms
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical
 
 def coverage := ["none","proper","complete"]
@@ -36,10 +41,10 @@ def stateProduct : Nat → List (List String)
 
 def makeRecord (c : String) (ss : List String) : Record :=
   let coords := axes.zip ss
-  let identifier := String.intercalate "__" ((c ++ "-presented-occurrence") ::
+  let identifier := SFT.Host.Text.intercalate "__" ((c ++ "-presented-occurrence") ::
     coords.map fun (axis,s) => axis ++ "-" ++ s)
   let exact := "presentation=" ++ c ++ "; " ++
-    String.intercalate "; " (coords.map fun (axis,s) => axis ++ "=" ++ s)
+    SFT.Host.Text.intercalate "; " (coords.map fun (axis,s) => axis ++ "=" ++ s)
   ⟨identifier,c,coords,exact⟩
 
 def records := coverage.flatMap fun c => (stateProduct axes.length).map (makeRecord c)
@@ -52,7 +57,7 @@ def reason (r : Record) : String :=
   else if r.presentationCoverage == "proper" then "A proper fragment does not retain the complete presented occurrence held by the One."
   else
     let additions := (r.differentiations.filter (fun p => p.2 == "added")).map Prod.fst
-    if !additions.isEmpty then "The form adds differentiation not supplied before the Fold: " ++ String.intercalate ", " additions ++ "."
+    if !additions.isEmpty then "The form adds differentiation not supplied before the Fold: " ++ SFT.Host.Text.intercalate ", " additions ++ "."
     else "The form retains the complete presented occurrence without adding observer, observed, content, succession, report or substrate; this is undivided pure consciousness."
 
 def exactResult := "complete-presented-occurrence__observer-undifferentiated__observed-undifferentiated__content-undifferentiated__succession-undifferentiated__report-undifferentiated__substrate-undifferentiated"

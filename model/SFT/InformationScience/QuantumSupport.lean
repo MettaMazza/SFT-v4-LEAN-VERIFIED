@@ -14,11 +14,12 @@ def completeFoldSupport (labels positions : List String) : Except String (List W
 theorem quantityCorrespondence (labels positions : List String) (support : List Word) :
     completeFoldSupport labels positions = .ok support ↔ completeWordSupport labels positions = .ok support := by
   unfold completeFoldSupport completeWordSupport
-  split
-  · constructor <;> intro h <;> cases h
-  · split
-    · constructor <;> intro h <;> cases h
-    · exact ⟨fun h => h,fun h => h⟩
+  cases h : decide (labels.length < 2) || !distinct labels with
+  | true => constructor <;> intro h <;> cases h
+  | false =>
+    cases k : positions.isEmpty || !distinct positions with
+    | true => constructor <;> intro h <;> cases h
+    | false => exact ⟨fun h => h,fun h => h⟩
 
 theorem supportResult (labels positions : List String) (support : List Word)
     (h : completeFoldSupport labels positions = .ok support) : support = words labels positions.length :=

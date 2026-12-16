@@ -26,12 +26,30 @@ theorem ChargeLabel.mk.inj_iff {x0 x1 x2 y0 y1 y2} : ChargeLabel.mk x0 x1 x2 = C
 -- Original FUNC-THERMOELECTRIC: both complete transport ledgers share the
 -- actual material lattice. Temperature gradient and direction are retained
 -- observation conditions, not coefficients selecting the relation.
+set_option genInjectivity false in
 structure Record where
  energy : EnergyConduction.Record
  charge : DiffusionHistory.Observation ChargeLabel
  sameNetwork : charge.lattice = energy.transport.lattice
  directionConditions : SFT.Host.Canonical.Value
  provenance : SFT.Host.Canonical.Value
+
+theorem Record.mk.inj {energy : SFT.Materials.EnergyConduction.Record} {charge : SFT.Materials.DiffusionHistory.Observation ChargeLabel} {sameNetwork : SFT.Materials.DiffusionHistory.Observation.lattice charge = SFT.Materials.DiffusionHistory.Observation.lattice (SFT.Materials.EnergyConduction.Record.transport energy)} {directionConditions provenance : SFT.Host.Canonical.Value} {energy_1 : SFT.Materials.EnergyConduction.Record} {charge_1 : SFT.Materials.DiffusionHistory.Observation ChargeLabel} {sameNetwork_1 : SFT.Materials.DiffusionHistory.Observation.lattice charge_1 = SFT.Materials.DiffusionHistory.Observation.lattice (SFT.Materials.EnergyConduction.Record.transport energy_1)} {directionConditions_1 provenance_1 : SFT.Host.Canonical.Value} (h : Record.mk energy charge sameNetwork directionConditions provenance = Record.mk energy_1 charge_1 sameNetwork_1 directionConditions_1 provenance_1) :
+    energy = energy_1 ∧ charge = charge_1 ∧ directionConditions = directionConditions_1 ∧ provenance = provenance_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {energy : SFT.Materials.EnergyConduction.Record} {charge : SFT.Materials.DiffusionHistory.Observation ChargeLabel} {sameNetwork : SFT.Materials.DiffusionHistory.Observation.lattice charge = SFT.Materials.DiffusionHistory.Observation.lattice (SFT.Materials.EnergyConduction.Record.transport energy)} {directionConditions provenance : SFT.Host.Canonical.Value} {energy_1 : SFT.Materials.EnergyConduction.Record} {charge_1 : SFT.Materials.DiffusionHistory.Observation ChargeLabel} {sameNetwork_1 : SFT.Materials.DiffusionHistory.Observation.lattice charge_1 = SFT.Materials.DiffusionHistory.Observation.lattice (SFT.Materials.EnergyConduction.Record.transport energy_1)} {directionConditions_1 provenance_1 : SFT.Host.Canonical.Value} :
+    Record.mk energy charge sameNetwork directionConditions provenance = Record.mk energy_1 charge_1 sameNetwork_1 directionConditions_1 provenance_1 ↔ energy = energy_1 ∧ charge = charge_1 ∧ directionConditions = directionConditions_1 ∧ provenance = provenance_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 def chargeLedger (r : Record) := DiffusionHistory.records (r.charge.first::r.charge.rest)
 

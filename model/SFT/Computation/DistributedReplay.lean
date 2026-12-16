@@ -47,6 +47,18 @@ def replayEvent (registry : Registry) (store : Store) (event : Event) : Option S
         | .ok next => if next = event.after then some (update store event.process next) else none
       else none
 
+theorem replayEventEq (registry : Registry) (store : Store) (event : Event) :
+    replayEvent registry store event = (
+  match lookupFirst registry event.process with
+  | none => none
+  | some machine => match lookupFirst store event.process with
+    | none => none
+    | some current => if current = event.before then
+        match step machine current event.action with
+        | .error _ => none
+        | .ok next => if next = event.after then some (update store event.process next) else none
+      else none) := rfl
+
 def replay (registry : Registry) (store : Store) : List Event → Option Store
  | [] => some store
  | event :: rest => match replayEvent registry store event with
@@ -64,13 +76,13 @@ theorem localReplay (registry : Registry) (store : Store) (event : Event)
     replayEvent registry store event = some (update store event.process event.after) := by
   cases certificate with
   | witnessed machine registered current transition =>
-    unfold replayEvent; rw [registered]; dsimp only; rw [current]; dsimp only
+    rw [replayEventEq]; rw [registered]; dsimp only; rw [current]; dsimp only
     rw [ite_eq_left rfl,transition]; dsimp only; rw [ite_eq_left rfl]
 
 theorem replayLocal (registry : Registry) (store next : Store) (event : Event)
     (accepted : replayEvent registry store event = some next) :
     LocalStep registry store event ∧ next = update store event.process event.after := by
-  unfold replayEvent at accepted
+  rw [replayEventEq] at accepted
   cases registered : lookupFirst registry event.process with
   | none => rw [registered] at accepted; contradiction
   | some machine =>
@@ -114,6 +126,10 @@ theorem updateOther (store : Store) (process value other : String) (different : 
         · rw [ite_eq_left named,ite_eq_left named]
         · rw [ite_eq_right named,ite_eq_right named]; exact ih
 
+theorem lookupStoreCons (name prior process : String) (rest : Store) :
+    lookupFirst ((name,prior)::rest) process =
+    (if name = process then some prior else lookupFirst rest process) := rfl
+
 theorem updateSelected (store : Store) (process old value : String)
     (held : lookupFirst store process = some old) :
     lookupFirst (update store process value) process = some value := by
@@ -124,9 +140,9 @@ theorem updateSelected (store : Store) (process old value : String)
     | mk name prior =>
       change lookupFirst ((if name = process then (name,value) else (name,prior)) :: update rest process value) process = some value
       by_cases same : name = process
-      · rw [ite_eq_left same]; unfold lookupFirst; rw [ite_eq_left same]
-      · unfold lookupFirst at held; rw [ite_eq_right same] at held
-        rw [ite_eq_right same]; unfold lookupFirst; rw [ite_eq_right same]; exact ih held
+      · rw [ite_eq_left same]; rw [lookupStoreCons]; rw [ite_eq_left same]
+      · rw [lookupStoreCons] at held; rw [ite_eq_right same] at held
+        rw [ite_eq_right same]; rw [lookupStoreCons]; rw [ite_eq_right same]; exact ih held
 
 theorem retainedIdentities (store : Store) (process value : String) :
     (update store process value).map Prod.fst = store.map Prod.fst := by

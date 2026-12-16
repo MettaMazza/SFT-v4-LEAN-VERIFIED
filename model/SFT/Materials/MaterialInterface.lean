@@ -49,11 +49,29 @@ theorem boundaryEndpointsHeld (carrier : Carrier) (edge : Edge) (held : edge ∈
 
 variable {Content Traction : Type}
 
+set_option genInjectivity false in
 structure Payload (Content Traction : Type) where
  content : Network String Content
  traction : Network String Traction
  compatibilityRecord : SFT.Host.Canonical.Value
 
+theorem Payload.mk.inj {Content Traction : Type} {content : SFT.Physics.MechanicalConservation.Network String Content} {traction : SFT.Physics.MechanicalConservation.Network String Traction} {compatibilityRecord : SFT.Host.Canonical.Value} {content_1 : SFT.Physics.MechanicalConservation.Network String Content} {traction_1 : SFT.Physics.MechanicalConservation.Network String Traction} {compatibilityRecord_1 : SFT.Host.Canonical.Value} (h : Payload.mk content traction compatibilityRecord = Payload.mk content_1 traction_1 compatibilityRecord_1) :
+    content = content_1 ∧ traction = traction_1 ∧ compatibilityRecord = compatibilityRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Payload.mk.inj_iff {Content Traction : Type} {content : SFT.Physics.MechanicalConservation.Network String Content} {traction : SFT.Physics.MechanicalConservation.Network String Traction} {compatibilityRecord : SFT.Host.Canonical.Value} {content_1 : SFT.Physics.MechanicalConservation.Network String Content} {traction_1 : SFT.Physics.MechanicalConservation.Network String Traction} {compatibilityRecord_1 : SFT.Host.Canonical.Value} :
+    Payload.mk content traction compatibilityRecord = Payload.mk content_1 traction_1 compatibilityRecord_1 ↔ content = content_1 ∧ traction = traction_1 ∧ compatibilityRecord = compatibilityRecord_1 := by
+  constructor
+  · exact Payload.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
+
+set_option genInjectivity false in
 structure Row (Content Traction : Type) where
  edge : Edge
  firstMaterial : String
@@ -61,6 +79,25 @@ structure Row (Content Traction : Type) where
  firstStructure : List String
  secondStructure : List String
  payload : Payload Content Traction
+
+theorem Row.mk.inj {Content Traction : Type} {edge : SFT.Mathematics.GraphOperations.Edge} {firstMaterial secondMaterial : String} {firstStructure secondStructure : List String} {payload : Payload Content Traction} {edge_1 : SFT.Mathematics.GraphOperations.Edge} {firstMaterial_1 secondMaterial_1 : String} {firstStructure_1 secondStructure_1 : List String} {payload_1 : Payload Content Traction} (h : Row.mk edge firstMaterial secondMaterial firstStructure secondStructure payload = Row.mk edge_1 firstMaterial_1 secondMaterial_1 firstStructure_1 secondStructure_1 payload_1) :
+    edge = edge_1 ∧ firstMaterial = firstMaterial_1 ∧ secondMaterial = secondMaterial_1 ∧ firstStructure = firstStructure_1 ∧ secondStructure = secondStructure_1 ∧ payload = payload_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Row.mk.inj_iff {Content Traction : Type} {edge : SFT.Mathematics.GraphOperations.Edge} {firstMaterial secondMaterial : String} {firstStructure secondStructure : List String} {payload : Payload Content Traction} {edge_1 : SFT.Mathematics.GraphOperations.Edge} {firstMaterial_1 secondMaterial_1 : String} {firstStructure_1 secondStructure_1 : List String} {payload_1 : Payload Content Traction} :
+    Row.mk edge firstMaterial secondMaterial firstStructure secondStructure payload = Row.mk edge_1 firstMaterial_1 secondMaterial_1 firstStructure_1 secondStructure_1 payload_1 ↔ edge = edge_1 ∧ firstMaterial = firstMaterial_1 ∧ secondMaterial = secondMaterial_1 ∧ firstStructure = firstStructure_1 ∧ secondStructure = secondStructure_1 ∧ payload = payload_1 := by
+  constructor
+  · exact Row.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    rfl
+
 
 def row (carrier : Carrier) (data : Edge → Payload Content Traction) (edge : Edge) : Row Content Traction :=
  ⟨edge,carrier.material edge.1,carrier.material edge.2,

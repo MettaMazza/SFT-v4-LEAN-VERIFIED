@@ -4,6 +4,7 @@ open GravityCurvature
 
 -- GEODESIC keeps the whole source-curved path. Local free propagation
 -- preserves the held inertial recurrence and has no added force record.
+set_option genInjectivity false in
 structure LocalStep (Event Source Word Force : Type) (recurrence : Word → Word)
  (first last : Event) where
  relation : Edge Event Source first last
@@ -13,6 +14,24 @@ structure LocalStep (Event Source Word Force : Type) (recurrence : Word → Word
  extraForces : List Force
  unforced : extraForces=[]
 
+theorem LocalStep.mk.inj {Event Source Word Force : Type} {recurrence : Word → Word} {first last : Event} {relation : SFT.Physics.GravityCurvature.Edge Event Source first last} {before after : Word} {followsRecurrence : after = recurrence before} {extraForces : List Force} {unforced : extraForces = []} {relation_1 : SFT.Physics.GravityCurvature.Edge Event Source first last} {before_1 after_1 : Word} {followsRecurrence_1 : after_1 = recurrence before_1} {extraForces_1 : List Force} {unforced_1 : extraForces_1 = []} (h : LocalStep.mk relation before after followsRecurrence extraForces unforced = LocalStep.mk relation_1 before_1 after_1 followsRecurrence_1 extraForces_1 unforced_1) :
+    relation = relation_1 ∧ before = before_1 ∧ after = after_1 ∧ extraForces = extraForces_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem LocalStep.mk.inj_iff {Event Source Word Force : Type} {recurrence : Word → Word} {first last : Event} {relation : SFT.Physics.GravityCurvature.Edge Event Source first last} {before after : Word} {followsRecurrence : after = recurrence before} {extraForces : List Force} {unforced : extraForces = []} {relation_1 : SFT.Physics.GravityCurvature.Edge Event Source first last} {before_1 after_1 : Word} {followsRecurrence_1 : after_1 = recurrence before_1} {extraForces_1 : List Force} {unforced_1 : extraForces_1 = []} :
+    LocalStep.mk relation before after followsRecurrence extraForces unforced = LocalStep.mk relation_1 before_1 after_1 followsRecurrence_1 extraForces_1 unforced_1 ↔ relation = relation_1 ∧ before = before_1 ∧ after = after_1 ∧ extraForces = extraForces_1 := by
+  constructor
+  · exact LocalStep.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
+
+set_option genInjectivity false in
 inductive FreePath (Event Source Word Force : Type) (recurrence : Word → Word) :
  Event → Word → Event → Word → Type where
  | empty (event : Event) (word : Word) : FreePath Event Source Word Force recurrence event word event word
@@ -20,6 +39,21 @@ inductive FreePath (Event Source Word Force : Type) (recurrence : Word → Word)
    (path : FreePath Event Source Word Force recurrence a initial b held)
    (step : LocalStep Event Source Word Force recurrence b c) (joins : step.before=held) :
    FreePath Event Source Word Force recurrence a initial c step.after
+
+theorem FreePath.append.inj {Event Source Word Force : Type} {recurrence : Word → Word} {a b c : Event} {initial held : Word} {path : FreePath Event Source Word Force recurrence a initial b held} {step : LocalStep Event Source Word Force recurrence b c} {joins : LocalStep.before step = held} {held_1 : Word} {path_1 : FreePath Event Source Word Force recurrence a initial b held_1} {joins_1 : LocalStep.before step = held_1} (h : FreePath.append path step joins = FreePath.append path_1 step joins_1) :
+    held = held_1 ∧ path ≍ path_1 := by
+  cases h
+  exact ⟨rfl, HEq.rfl⟩
+
+theorem FreePath.append.inj_iff {Event Source Word Force : Type} {recurrence : Word → Word} {a b c : Event} {initial held : Word} {path : FreePath Event Source Word Force recurrence a initial b held} {step : LocalStep Event Source Word Force recurrence b c} {joins : LocalStep.before step = held} {held_1 : Word} {path_1 : FreePath Event Source Word Force recurrence a initial b held_1} {joins_1 : LocalStep.before step = held_1} :
+    FreePath.append path step joins = FreePath.append path_1 step joins_1 ↔ held = held_1 ∧ path ≍ path_1 := by
+  constructor
+  · exact FreePath.append.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {Event Source Word Force : Type} {recurrence : Word → Word}
 

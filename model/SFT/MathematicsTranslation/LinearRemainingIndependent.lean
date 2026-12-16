@@ -1,5 +1,13 @@
+import SFT.Host.RationalArithmetic
+import SFT.Host.DecimalText
 import SFT.MathematicsTranslation.LinearIndependent
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.LinearRemainingIndependent
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 open LinearIndependent
 
@@ -17,11 +25,11 @@ def witness : Nat → Bool
  | 10 =>
    let a : Rat := 8/5
    let b : Rat := 13/8
-   decide (a^2 < a+1 ∧ b^2 > b+1)
+   decide (a*a < a+1 ∧ b*b > b+1)
  | 11 => (([1,2] : List Nat).map fun x => ([3,4,5] : List Nat).map fun y => x*y) == [[3,4,5],[6,8,10]]
  | 12 =>
    let t : List (List (List Nat)) := [[[3,3],[4,4]],[[5,5],[6,6]]]
-   ((List.range 2).map fun i => (List.range 2).map fun j => t[i]![j]!.sum) == [[6,8],[10,12]]
+   ((List.range 2).map fun i => (List.range 2).map fun j => (((t.drop (i)).head!).drop (j)).head!.sum) == [[6,8],[10,12]]
  | 13 =>
    let xs := [1,2]
    (xs.flatMap fun x => xs.map fun y => (x,y)).length == 4 &&
@@ -30,12 +38,12 @@ def witness : Nat → Bool
    let p := [[1,0],[0,0]]
    let q := [[0,0],[0,1]]
    (matmul p p).toOption == some p && (matmul q q).toOption == some q &&
-     ((List.range 2).map fun i => (List.range 2).map fun j => 2*p[i]![j]!+q[i]![j]!) == [[2,0],[0,1]]
+     ((List.range 2).map fun i => (List.range 2).map fun j => 2*(((p.drop (i)).head!).drop (j)).head!+(((q.drop (i)).head!).drop (j)).head!) == [[2,0],[0,1]]
  | i => LinearIndependent.witness i
 
 def reconstruct (cid : String) (sealedDoc : Value) : Except String (Value × Nat) := do
- let some i := ((cid.splitOn "-").getLast?.getD "").toNat? | throw "invalid claim suffix"
- let some relation := relations[if i == 0 then relations.length-1 else i-1]? | throw "relation index out of range"
+ let some i := SFT.Host.DecimalText.parse (((SFT.Host.Text.chars cid).reverse.takeWhile (· != '-')).reverse) | throw "invalid claim suffix"
+ let some relation := (relations.drop (if i == 0 then relations.length-1 else i-1)).head? | throw "relation index out of range"
  let (ids,survivor) := surface relation
  let received ← (← rows (← field sealedDoc "census") "candidates").mapM fun r => str r "candidate_id"
  let mut decisions : List (String × Bool) := []

@@ -4,9 +4,18 @@ namespace SFT.Chemistry.MolecularMagneticResponse
 open SFT.Host SFT.Physics SFT.Physics.CapabilityValues DihedralTorsion
 set_option maxRecDepth 20000
 set_option maxHeartbeats 100000000
+set_option genInjectivity false in
 inductive LabelInput where
  | held (value : HeldLabel)
  | other
+
+theorem LabelInput.held.inj {x y} (h : LabelInput.held x = LabelInput.held y) : x = y := by
+  cases h
+  rfl
+
+theorem LabelInput.held.inj_iff {x y} : LabelInput.held x = LabelInput.held y ↔ x = y :=
+  ⟨LabelInput.held.inj, congrArg LabelInput.held⟩
+
 def inFamily (input : LabelInput) (family : String) : Bool := match input with
  | .held value => Text.equal value.family family
  | .other => false

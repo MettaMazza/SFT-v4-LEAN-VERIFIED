@@ -49,10 +49,27 @@ def divideScalar (left right : Scalar) : Except String Scalar :=
   | .error e => .error e
   | .ok reciprocal => .ok (multiply left reciprocal)
 
+set_option genInjectivity false in
 structure Transition (Part Support State ClockState Clock : Type) where
   before : Macrostate
   after : Macrostate
   energy : MechanicalWorkEnergy.EnergyTransfer Part Support State ClockState Clock
+
+theorem Transition.mk.inj {Part Support State ClockState Clock : Type} {before after : Macrostate} {energy : SFT.Physics.MechanicalWorkEnergy.EnergyTransfer Part Support State ClockState Clock} {before_1 after_1 : Macrostate} {energy_1 : SFT.Physics.MechanicalWorkEnergy.EnergyTransfer Part Support State ClockState Clock} (h : Transition.mk before after energy = Transition.mk before_1 after_1 energy_1) :
+    before = before_1 ∧ after = after_1 ∧ energy = energy_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem Transition.mk.inj_iff {Part Support State ClockState Clock : Type} {before after : Macrostate} {energy : SFT.Physics.MechanicalWorkEnergy.EnergyTransfer Part Support State ClockState Clock} {before_1 after_1 : Macrostate} {energy_1 : SFT.Physics.MechanicalWorkEnergy.EnergyTransfer Part Support State ClockState Clock} :
+    Transition.mk before after energy = Transition.mk before_1 after_1 energy_1 ↔ before = before_1 ∧ after = after_1 ∧ energy = energy_1 := by
+  constructor
+  · exact Transition.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 variable {Part Support State ClockState Clock : Type}
 

@@ -20,6 +20,14 @@ def recordBranches (mapping : Classification) : List (Word × String) → Option
       | none => none
       | some tail => some ((branch,label)::tail)
 
+theorem recordBranchesCons (mapping : Classification) (branch : Word × String) (rest : List (Word × String)) :
+    recordBranches mapping (branch::rest) =
+    (match lookupFirst mapping branch.1 with
+     | none => none
+     | some label => match recordBranches mapping rest with
+       | none => none
+       | some tail => some ((branch,label)::tail)) := rfl
+
 def retainedRows (record : List Record) (label : String) : List (Word × String) :=
   (record.filter (fun row => decide (row.2 = label))).map Prod.fst
 
@@ -53,7 +61,7 @@ theorem completeRecord (mapping : Classification) (branches : List (Word × Stri
   induction branches generalizing record with
   | nil => cases accepted; rfl
   | cons branch rest ih =>
-    unfold recordBranches at accepted
+    rw [recordBranchesCons] at accepted
     cases l : lookupFirst mapping branch.1 with
     | none => rw [l] at accepted; cases accepted
     | some label =>
@@ -104,7 +112,7 @@ theorem recordMembership (mapping : Classification) (branches : List (Word × St
     · intro member; cases member
     · intro parts; cases parts.1
   | cons first rest ih =>
-    unfold recordBranches at accepted
+    rw [recordBranchesCons] at accepted
     cases l : lookupFirst mapping first.1 with
     | none => rw [l] at accepted; cases accepted
     | some observed =>
@@ -135,7 +143,7 @@ theorem recordExists (mapping : Classification) (branches : List (Word × String
     obtain ⟨label,lookup⟩ := (lookupDefined mapping first.1).mpr (covered _ (.head _))
     obtain ⟨tail,t⟩ := ih (fun branch member => covered branch (.tail _ member))
     refine ⟨(first,label)::tail,?_⟩
-    unfold recordBranches
+    rw [recordBranchesCons]
     rw [lookup,t]
 
 theorem admittedRecordExists (state : State) (mapping : Classification)
@@ -300,7 +308,7 @@ theorem retainedOrder (mapping : Classification) (branches : List (Word × Strin
   induction branches generalizing record with
   | nil => cases accepted; rfl
   | cons first rest ih =>
-    unfold recordBranches at accepted
+    rw [recordBranchesCons] at accepted
     cases l : lookupFirst mapping first.1 with
     | none => rw [l] at accepted; cases accepted
     | some observed =>
@@ -312,13 +320,13 @@ theorem retainedOrder (mapping : Classification) (branches : List (Word × Strin
         cases accepted
         by_cases same : observed = label
         · have matching : matchesLabel mapping label first = true := by
-            unfold matchesLabel; rw [l]; exact decide_eq_true same
+            rw [matchesLabel.eq_def]; rw [l]; exact decide_eq_true same
           unfold retainedRows
           rw [List.filter_cons_of_pos (p := fun row : Record => decide (row.2 = label)) (decide_eq_true same),
             List.filter_cons_of_pos matching]
           exact congrArg (List.cons first) (ih tail t)
         · have matching : matchesLabel mapping label first ≠ true := by
-            unfold matchesLabel; rw [l]; exact fun h => same (of_decide_eq_true h)
+            rw [matchesLabel.eq_def]; rw [l]; exact fun h => same (of_decide_eq_true h)
           unfold retainedRows
           rw [List.filter_cons_of_neg (p := fun row : Record => decide (row.2 = label))
               (fun h => same (of_decide_eq_true h)),List.filter_cons_of_neg matching]

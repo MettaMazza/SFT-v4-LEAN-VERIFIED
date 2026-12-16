@@ -66,9 +66,24 @@ def admit (raw : Raw) : Except String Raw :=
    .error "a molecular carrier has no open net-charge fibre"
   else .ok raw
 
+set_option genInjectivity false in
 structure Carrier where
  raw : Raw
  accepted : admit raw = .ok raw
+
+theorem Carrier.mk.inj {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} (h : Carrier.mk raw accepted = Carrier.mk raw_1 accepted_1) :
+    raw = raw_1 := by
+  cases h
+  exact rfl
+
+theorem Carrier.mk.inj_iff {raw : Raw} {accepted : admit raw = Except.ok raw} {raw_1 : Raw} {accepted_1 : admit raw_1 = Except.ok raw_1} :
+    Carrier.mk raw accepted = Carrier.mk raw_1 accepted_1 ↔ raw = raw_1 := by
+  constructor
+  · exact Carrier.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 def labelCount (label : String) : List String → Nat
  | [] => 0

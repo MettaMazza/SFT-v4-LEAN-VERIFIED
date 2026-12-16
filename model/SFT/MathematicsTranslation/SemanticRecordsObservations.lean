@@ -1,5 +1,10 @@
 import SFT.MathematicsTranslation.InformationKernel
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.SemanticRecords
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 abbrev Words := List String
 def glyphs := ["fibre-a","fibre-b"]
 def bases := ["A","C","G","T"]

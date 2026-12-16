@@ -138,20 +138,34 @@ theorem emptyNetworkRejected (transitions : List Transition) : makeNetwork [] tr
 theorem transitionRetainsFields (source destination operation : String) (delta : List Delta) (row : Transition)
  (accepted : makeTransition source destination operation delta = .ok row) :
  row=⟨source,destination,operation,delta⟩ := by
- unfold makeTransition at accepted
- split at accepted
- · cases accepted
- · split at accepted
-   · cases accepted
-   · exact (Except.ok.inj accepted).symm
+ change (
+ if source.isEmpty || destination.isEmpty || operation.isEmpty then
+ Except.error "polymer transition requires held source, destination and operation"
+ else if delta.any (fun row=>!(has ["retained","joined","released","transferred"] row.hand)) then
+ Except.error "polymer carrier change requires a held orientation"
+ else Except.ok (Transition.mk source destination operation delta)) = Except.ok row at accepted
+ by_cases first : (source.isEmpty || destination.isEmpty || operation.isEmpty) = true
+ · rw [ite_eq_left first] at accepted; cases accepted
+ rw [ite_eq_right first] at accepted
+ by_cases second : (delta.any (fun row=>!(has ["retained","joined","released","transferred"] row.hand))) = true
+ · rw [ite_eq_left second] at accepted; cases accepted
+ rw [ite_eq_right second] at accepted
+ exact (Except.ok.inj accepted).symm
 theorem networkRetainsFields (states : List String) (transitions : List Transition) (network : Network)
  (accepted : makeNetwork states transitions = .ok network) : network=⟨states,transitions⟩ := by
- unfold makeNetwork at accepted
- split at accepted
- · cases accepted
- · split at accepted
-   · cases accepted
-   · exact (Except.ok.inj accepted).symm
+ change (
+ if states.isEmpty || !distinct states then
+ Except.error "polymer network requires distinct held states"
+ else if transitions.any (fun row=>!(has states row.source) || !(has states row.destination)) then
+ Except.error "polymer transition leaves the declared state support"
+ else Except.ok (Network.mk states transitions)) = Except.ok network at accepted
+ by_cases first : (states.isEmpty || !distinct states) = true
+ · rw [ite_eq_left first] at accepted; cases accepted
+ rw [ite_eq_right first] at accepted
+ by_cases second : (transitions.any (fun row=>!(has states row.source) || !(has states row.destination))) = true
+ · rw [ite_eq_left second] at accepted; cases accepted
+ rw [ite_eq_right second] at accepted
+ exact (Except.ok.inj accepted).symm
 theorem terminalTrace (edges : List Transition) (terminal : String) (unseen : List String) :
  walk edges terminal ⟨terminal,unseen⟩ = [[]] := by
  rw [walkEquation]

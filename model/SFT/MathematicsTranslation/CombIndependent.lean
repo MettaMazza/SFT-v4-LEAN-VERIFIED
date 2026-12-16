@@ -1,6 +1,13 @@
+import SFT.Host.RationalArithmetic
+import SFT.Host.DecimalText
 import SFT.MathematicsTranslation.FiniteSort
 import SFT.Chemistry.HandoffSource
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.CombIndependent
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 -- This implementation builds selections by index and words by extending prefixes.
@@ -42,12 +49,13 @@ def monochrome (colors : List (List Nat × Nat)) (t : List Nat) :=
 def sortedBlock (xs : List Nat) := FiniteSort.sort xs (· ≤ ·)
 def sortedPartition (xs : List (List Nat)) := FiniteSort.sort xs (fun a b => decide (a ≤ b))
 
-def partitions (n m : Nat) : Nat :=
- if hn : n = 0 then 1
- else ((List.range' m (n+1-m)).attach.map fun k =>
-   if hk : 0 < k.val then partitions (n-k.val) k.val else 0).sum
-termination_by n
-decreasing_by omega
+private def partitionCount : Nat → Nat → Nat → Nat
+ | 0, n, _ => if n = 0 then 1 else 0
+ | fuel+1, n, m =>
+   if n = 0 then 1
+   else ((List.range' m (n+1-m)).map fun k =>
+     if 0 < k then partitionCount fuel (n-k) k else 0).sum
+def partitions (n m : Nat) : Nat := partitionCount n n m
 
 def antichain : Nat :=
  let s := (List.range 5).flatMap fun k => choose k (List.range 4)
@@ -101,15 +109,15 @@ def axes (relation : String) : List (String × String) := [("untracked-objects",
 def surface (relation : String) : List String × String :=
  let ds := axes relation
  let forms := ds.foldl (fun acc p => acc.flatMap fun xs => [xs ++ [p.1],xs ++ [p.2]]) ([[]] : List (List String))
- (forms.map (String.intercalate "__"),String.intercalate "__" (ds.map Prod.snd))
+ (forms.map (SFT.Host.Text.intercalate "__"),SFT.Host.Text.intercalate "__" (ds.map Prod.snd))
 
 -- Python dictionary construction retains the last decision for each key.
 def put (ds : List (String × Bool)) (k : String) (b : Bool) :=
  (k,b) :: ds.filter (fun p => p.1 != k)
 
 def reconstruct (cid : String) (sealedDoc : Value) : Except String (Value × Nat) := do
- let some i := ((cid.splitOn "-").getLast?.getD "").toNat? | throw "invalid claim suffix"
- let some relation := relations[if i == 0 then relations.length-1 else i-1]? | throw "relation index out of range"
+ let some i := SFT.Host.DecimalText.parse (((SFT.Host.Text.chars cid).reverse.takeWhile (· != '-')).reverse) | throw "invalid claim suffix"
+ let some relation := (relations.drop (if i == 0 then relations.length-1 else i-1)).head? | throw "relation index out of range"
  let (ids,survivor) := surface relation
  let received ← (← rows (← field sealedDoc "census") "candidates").mapM fun r => str r "candidate_id"
  let mut decisions : List (String × Bool) := []

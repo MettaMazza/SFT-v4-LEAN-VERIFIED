@@ -3,12 +3,31 @@ namespace SFT.Physics.WaveDispersion
 open SFT.Foundation.Count.TraceDerivation
 
 -- A registered response retains each recurrence, spatial repeat and causal path.
+set_option genInjectivity false in
 structure Response (Support State Clock Cell : Type) where
   spatial : WaveSpeedRelation.SpatialRepeat Support State Clock
   start : MechanicalEvents.Event Cell
   adjacent : MechanicalEvents.Event Cell → MechanicalEvents.Event Cell → Prop
   arrival : FieldLocality.Arrival adjacent start
   phase : MechanicalAngularMotion.Position spatial.wave.cycle
+
+theorem Response.mk.inj {Support State Clock Cell : Type} {spatial : SFT.Physics.WaveSpeedRelation.SpatialRepeat Support State Clock} {start : SFT.Physics.MechanicalEvents.Event Cell} {adjacent : SFT.Physics.MechanicalEvents.Event Cell → SFT.Physics.MechanicalEvents.Event Cell → Prop} {arrival : SFT.Physics.FieldLocality.Arrival adjacent start} {phase : SFT.Physics.MechanicalAngularMotion.Position (SFT.Physics.WavePeriodFrequency.Wave.cycle (SFT.Physics.WaveSpeedRelation.SpatialRepeat.wave spatial))} {spatial_1 : SFT.Physics.WaveSpeedRelation.SpatialRepeat Support State Clock} {start_1 : SFT.Physics.MechanicalEvents.Event Cell} {adjacent_1 : SFT.Physics.MechanicalEvents.Event Cell → SFT.Physics.MechanicalEvents.Event Cell → Prop} {arrival_1 : SFT.Physics.FieldLocality.Arrival adjacent_1 start_1} {phase_1 : SFT.Physics.MechanicalAngularMotion.Position (SFT.Physics.WavePeriodFrequency.Wave.cycle (SFT.Physics.WaveSpeedRelation.SpatialRepeat.wave spatial_1))} (h : Response.mk spatial start adjacent arrival phase = Response.mk spatial_1 start_1 adjacent_1 arrival_1 phase_1) :
+    spatial = spatial_1 ∧ start = start_1 ∧ adjacent = adjacent_1 ∧ arrival ≍ arrival_1 ∧ phase ≍ phase_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, HEq.rfl, HEq.rfl⟩
+
+theorem Response.mk.inj_iff {Support State Clock Cell : Type} {spatial : SFT.Physics.WaveSpeedRelation.SpatialRepeat Support State Clock} {start : SFT.Physics.MechanicalEvents.Event Cell} {adjacent : SFT.Physics.MechanicalEvents.Event Cell → SFT.Physics.MechanicalEvents.Event Cell → Prop} {arrival : SFT.Physics.FieldLocality.Arrival adjacent start} {phase : SFT.Physics.MechanicalAngularMotion.Position (SFT.Physics.WavePeriodFrequency.Wave.cycle (SFT.Physics.WaveSpeedRelation.SpatialRepeat.wave spatial))} {spatial_1 : SFT.Physics.WaveSpeedRelation.SpatialRepeat Support State Clock} {start_1 : SFT.Physics.MechanicalEvents.Event Cell} {adjacent_1 : SFT.Physics.MechanicalEvents.Event Cell → SFT.Physics.MechanicalEvents.Event Cell → Prop} {arrival_1 : SFT.Physics.FieldLocality.Arrival adjacent_1 start_1} {phase_1 : SFT.Physics.MechanicalAngularMotion.Position (SFT.Physics.WavePeriodFrequency.Wave.cycle (SFT.Physics.WaveSpeedRelation.SpatialRepeat.wave spatial_1))} :
+    Response.mk spatial start adjacent arrival phase = Response.mk spatial_1 start_1 adjacent_1 arrival_1 phase_1 ↔ spatial = spatial_1 ∧ start = start_1 ∧ adjacent = adjacent_1 ∧ arrival ≍ arrival_1 ∧ phase ≍ phase_1 := by
+  constructor
+  · exact Response.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 variable {Label Support State Clock Cell : Type}
 

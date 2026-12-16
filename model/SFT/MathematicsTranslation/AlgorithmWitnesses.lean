@@ -1,20 +1,28 @@
+import SFT.MathematicsTranslation.FiniteSort
+import SFT.Host.RationalArithmetic
 import SFT.MathematicsTranslation.AlgorithmObservations
 import SFT.MathematicsTranslation.ComplexityWitnesses
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.AlgorithmWitnesses
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open FormalComputation ComputabilityOperations AlgorithmOperations AlgorithmObservations
 def edit (xs ys : Word) := Id.run do
   let mut row := List.range (ys.length+1)
   for (a,i) in xs.zipIdx do
     let mut next := [i+1]
     for (b,j) in ys.zipIdx do
-      next := next++[min (min (row[j+1]!+1) (next.getLast!+1)) (row[j]!+(if a==b then 0 else 1))]
+      next := next++[min (min ((row.drop (j+1)).head!+1) (next.getLast!+1)) ((row.drop (j)).head!+(if a==b then 0 else 1))]
     row:=next
   return row.getLast!
+local instance : BEq Int := ⟨fun a b => decide (a = b)⟩
 def component : Nat → Bool
   | 1 => let w:=["a","b","c"]; let t:=(List.range' 1 3).map (fun k => w.take k)
          t.getLast? == some w && t.length==3
   | 2 => let w:=["a","b","c","d"]; (w.zipIdx.find? (·.1=="d")).map Prod.snd==some 3 && w.idxOf "c"==2
-  | 3 => let s:=[3,1,2,1]; s.mergeSort==[1,1,2,3] && s.mergeSort==[1,1,2,3].mergeSort
+  | 3 => let s:=[3,1,2,1]; (FiniteSort.sort s (fun a b => decide (a ≤ b)))==[1,1,2,3] && (FiniteSort.sort s (fun a b => decide (a ≤ b)))==(FiniteSort.sort [1,1,2,3] (fun a b => decide (a ≤ b)))
   | 4 => (["a","b","c"].flatMap fun k => ["c","a","b","a"].filter (·==k))==["a","a","b","c"]
   | 5 => ((List.replicate 2 "u")++["u"]).length==3 && ((List.replicate 2 "u").flatMap fun x => (List.replicate 3 "v").map (x,·)).length==6 && (7/3,7%3)==(2,1)
   | 6 => Nat.gcd 18 12==6 && 2^5%7==4

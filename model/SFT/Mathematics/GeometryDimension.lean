@@ -105,7 +105,7 @@ theorem depthRejectsCycle (boundary : Boundary) (state : DepthState boundary)
     (seen : state.held ∈ state.visiting) :
     boundaryDepth boundary state = .error "boundary descent cannot contain a return cycle" := by
   rw [boundaryDepthEquation]
-  unfold depthBody
+  rw [depthBody.eq_def]
   rw [dite_eq_left ((hasIff _ _).mpr seen)]
 
 theorem attachedMapEmpty {α β : Type} (xs : List α) (f : {x // x ∈ xs} → β)
@@ -117,24 +117,25 @@ theorem depthLeaf (boundary : Boundary) (state : DepthState boundary)
     (fresh : ¬ state.held ∈ state.visiting) (leaf : faces boundary state.held = []) :
     boundaryDepth boundary state = .ok 1 := by
   rw [boundaryDepthEquation]
-  unfold depthBody
+  rw [depthBody.eq_def]
   rw [dite_eq_right (fun h => fresh ((hasIff _ _).mp h)), attachedMapEmpty _ _ leaf]
   rfl
 
 theorem dimensionRejectsInvalid (cells : List String) (boundary : Boundary) (cell : String)
     (invalid : (incidenceWellFormed cells boundary && has cells cell) = false) :
     cellDimension cells boundary cell = .error "dimension requires a registered finite incidence complex" := by
-  unfold cellDimension
+  rw [cellDimension.eq_def]
   rw [invalid]
   rfl
 
 theorem depthSuccessfulPositive (boundary : Boundary) (state : DepthState boundary) (height : Nat)
     (success : boundaryDepth boundary state = .ok height) : 0 < height := by
   rw [boundaryDepthEquation] at success
-  unfold depthBody at success
-  split at success
-  · cases success
-  · split at success
+  rw [depthBody.eq_def] at success
+  by_cases fresh : has state.visiting state.held = true
+  · rw [dite_eq_left fresh] at success; cases success
+  · rw [dite_eq_right fresh] at success
+    split at success
     · cases success
     · cases success
       exact Nat.zero_lt_succ _
@@ -194,10 +195,10 @@ theorem boundaryDepthDerivation (boundary : Boundary) (state : DepthState bounda
   apply (depthOrder boundary).wf.induction state
   intro current ih height success
   rw [boundaryDepthEquation] at success
-  unfold depthBody at success
-  split at success
-  · cases success
-  · rename_i fresh
+  rw [depthBody.eq_def] at success
+  by_cases fresh : has current.visiting current.held = true
+  · rw [dite_eq_left fresh] at success; cases success
+  · rw [dite_eq_right fresh] at success
     split at success
     · cases success
     · rename_i n result
@@ -248,7 +249,7 @@ theorem derivationComputesDepth (boundary : Boundary) (state : DepthState bounda
         (childDepthDecreases boundary current notSeen face.val face.property) value h)
       (faces boundary current.held).attach heights attachedChildren
     rw [boundaryDepthEquation]
-    unfold depthBody
+    rw [depthBody.eq_def]
     rw [dite_eq_right notSeen,result]
 
 theorem boundaryDepthIffDerivation (boundary : Boundary) (state : DepthState boundary) (height : Nat) :
@@ -258,7 +259,7 @@ theorem boundaryDepthIffDerivation (boundary : Boundary) (state : DepthState bou
 theorem dimensionIffDerivation (cells : List String) (boundary : Boundary) (cell : String) (height : Nat)
     (admitted : (incidenceWellFormed cells boundary && has cells cell) = true) :
     cellDimension cells boundary cell = .ok height ↔ DepthDerivation boundary [] cell height := by
-  unfold cellDimension
+  rw [cellDimension.eq_def]
   rw [admitted]
   exact boundaryDepthIffDerivation boundary (initialDepthState boundary cell) height
 

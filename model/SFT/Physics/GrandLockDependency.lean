@@ -43,8 +43,24 @@ def member (name : String) : List String → Bool :=
  List.rec false (fun a _ rest => @decide (name=a) (instDecidableEqString name a) || rest)
 -- Native finite dictionary for the source's dict/set/memo operations.
 -- UTF-8 byte paths retain exact strings; insertion replaces only the same key.
+set_option genInjectivity false in
 inductive Dictionary (α : Type) where
  | node : Option α → List (Nat × Dictionary α) → Dictionary α
+
+theorem Dictionary.node.inj {α : Type} {a : Option α} {a_1 : List (Nat × Dictionary α)} {a_2 : Option α} {a_3 : List (Nat × Dictionary α)} (h : Dictionary.node a a_1 = Dictionary.node a_2 a_3) :
+    a = a_2 ∧ a_1 = a_3 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Dictionary.node.inj_iff {α : Type} {a : Option α} {a_1 : List (Nat × Dictionary α)} {a_2 : Option α} {a_3 : List (Nat × Dictionary α)} :
+    Dictionary.node a a_1 = Dictionary.node a_2 a_3 ↔ a = a_2 ∧ a_1 = a_3 := by
+  constructor
+  · exact Dictionary.node.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 def emptyDictionary {α : Type} : Dictionary α := .node none []
 def child {α : Type} (children : List (Nat × Dictionary α)) (key : Nat) : Dictionary α :=
  match children.find? (fun (k,_)=>k==key) with

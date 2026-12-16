@@ -4,10 +4,26 @@ namespace SFT.Chemistry.RotVib
 open SFT.Foundation.CommonRefinement SFT.Foundation.Count.TraceDerivation
 abbrev Value := SFT.Host.Canonical.Value
 
+set_option genInjectivity false in
 structure Rotation (molecule : Infrared.Molecule) where
  recurrence : SFT.Physics.MechanicalDuration.Recurrence (List MolecularGeometry.Relation)
  startsAtGeometry : recurrence.first.carrier=molecule.orientations
  sourceRecord : Value
+
+theorem Rotation.mk.inj {molecule : SFT.Chemistry.Infrared.Molecule} {recurrence : SFT.Physics.MechanicalDuration.Recurrence (List SFT.Chemistry.MolecularGeometry.Relation)} {startsAtGeometry : SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.MechanicalDuration.Recurrence.first recurrence) = SFT.Chemistry.Infrared.Molecule.orientations molecule} {sourceRecord : Value} {recurrence_1 : SFT.Physics.MechanicalDuration.Recurrence (List SFT.Chemistry.MolecularGeometry.Relation)} {startsAtGeometry_1 : SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.MechanicalDuration.Recurrence.first recurrence_1) = SFT.Chemistry.Infrared.Molecule.orientations molecule} {sourceRecord_1 : Value} (h : Rotation.mk recurrence startsAtGeometry sourceRecord = Rotation.mk recurrence_1 startsAtGeometry_1 sourceRecord_1) :
+    recurrence = recurrence_1 ∧ sourceRecord = sourceRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Rotation.mk.inj_iff {molecule : SFT.Chemistry.Infrared.Molecule} {recurrence : SFT.Physics.MechanicalDuration.Recurrence (List SFT.Chemistry.MolecularGeometry.Relation)} {startsAtGeometry : SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.MechanicalDuration.Recurrence.first recurrence) = SFT.Chemistry.Infrared.Molecule.orientations molecule} {sourceRecord : Value} {recurrence_1 : SFT.Physics.MechanicalDuration.Recurrence (List SFT.Chemistry.MolecularGeometry.Relation)} {startsAtGeometry_1 : SFT.Physics.QuantityCarrier.Observation.carrier (SFT.Physics.MechanicalDuration.Recurrence.first recurrence_1) = SFT.Chemistry.Infrared.Molecule.orientations molecule} {sourceRecord_1 : Value} :
+    Rotation.mk recurrence startsAtGeometry sourceRecord = Rotation.mk recurrence_1 startsAtGeometry_1 sourceRecord_1 ↔ recurrence = recurrence_1 ∧ sourceRecord = sourceRecord_1 := by
+  constructor
+  · exact Rotation.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 abbrev Vibration (molecule : Infrared.Molecule) := Infrared.State molecule
 abbrev Joint (molecule : Infrared.Molecule) := Rotation molecule × Vibration molecule
@@ -59,6 +75,7 @@ theorem appendVibrationComplete {m : Infrared.Molecule} (rotations : List (Rotat
    | inl old => exact memAppendLeft _ _ _ old
    | inr equal => cases equal; exact memAppendRight _ _ _ (.head [])
 
+set_option genInjectivity false in
 structure Transition (molecule : Infrared.Molecule) where
  before : Joint molecule
  after : Joint molecule
@@ -67,6 +84,26 @@ structure Transition (molecule : Infrared.Molecule) where
  allowedRecord : Value
  sourceRecord : Value
 
+theorem Transition.mk.inj {molecule : SFT.Chemistry.Infrared.Molecule} {before after : Joint molecule} {recurrence : SFT.Physics.MechanicalDuration.Recurrence Value} {response : SFT.Physics.CapabilityValues.PositiveCount} {allowedRecord sourceRecord : Value} {before_1 after_1 : Joint molecule} {recurrence_1 : SFT.Physics.MechanicalDuration.Recurrence Value} {response_1 : SFT.Physics.CapabilityValues.PositiveCount} {allowedRecord_1 sourceRecord_1 : Value} (h : Transition.mk before after recurrence response allowedRecord sourceRecord = Transition.mk before_1 after_1 recurrence_1 response_1 allowedRecord_1 sourceRecord_1) :
+    before = before_1 ∧ after = after_1 ∧ recurrence = recurrence_1 ∧ response = response_1 ∧ allowedRecord = allowedRecord_1 ∧ sourceRecord = sourceRecord_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Transition.mk.inj_iff {molecule : SFT.Chemistry.Infrared.Molecule} {before after : Joint molecule} {recurrence : SFT.Physics.MechanicalDuration.Recurrence Value} {response : SFT.Physics.CapabilityValues.PositiveCount} {allowedRecord sourceRecord : Value} {before_1 after_1 : Joint molecule} {recurrence_1 : SFT.Physics.MechanicalDuration.Recurrence Value} {response_1 : SFT.Physics.CapabilityValues.PositiveCount} {allowedRecord_1 sourceRecord_1 : Value} :
+    Transition.mk before after recurrence response allowedRecord sourceRecord = Transition.mk before_1 after_1 recurrence_1 response_1 allowedRecord_1 sourceRecord_1 ↔ before = before_1 ∧ after = after_1 ∧ recurrence = recurrence_1 ∧ response = response_1 ∧ allowedRecord = allowedRecord_1 ∧ sourceRecord = sourceRecord_1 := by
+  constructor
+  · exact Transition.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    rfl
+
+
+set_option genInjectivity false in
 structure Spectrum (molecule : Infrared.Molecule) where
  rotations : List (Rotation molecule)
  vibrations : List (Vibration molecule)
@@ -77,6 +114,26 @@ structure Spectrum (molecule : Infrared.Molecule) where
  conditions : Value
  population : Value
  resolution : Value
+
+theorem Spectrum.mk.inj {molecule : SFT.Chemistry.Infrared.Molecule} {rotations : List (Rotation molecule)} {vibrations : List (Vibration molecule)} {transitions : List (Transition molecule)} {endpoints : ∀ (row : Transition molecule), row ∈ transitions → Transition.before row ∈ compose rotations vibrations ∧ Transition.after row ∈ compose rotations vibrations} {method : SFT.Physics.CapabilityValues.HeldLabel} {conditions population resolution : Value} {rotations_1 : List (Rotation molecule)} {vibrations_1 : List (Vibration molecule)} {transitions_1 : List (Transition molecule)} {endpoints_1 : ∀ (row : Transition molecule), row ∈ transitions_1 → Transition.before row ∈ compose rotations_1 vibrations_1 ∧ Transition.after row ∈ compose rotations_1 vibrations_1} {method_1 : SFT.Physics.CapabilityValues.HeldLabel} {conditions_1 population_1 resolution_1 : Value} (h : Spectrum.mk rotations vibrations transitions endpoints method conditions population resolution = Spectrum.mk rotations_1 vibrations_1 transitions_1 endpoints_1 method_1 conditions_1 population_1 resolution_1) :
+    rotations = rotations_1 ∧ vibrations = vibrations_1 ∧ transitions = transitions_1 ∧ method = method_1 ∧ conditions = conditions_1 ∧ population = population_1 ∧ resolution = resolution_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Spectrum.mk.inj_iff {molecule : SFT.Chemistry.Infrared.Molecule} {rotations : List (Rotation molecule)} {vibrations : List (Vibration molecule)} {transitions : List (Transition molecule)} {endpoints : ∀ (row : Transition molecule), row ∈ transitions → Transition.before row ∈ compose rotations vibrations ∧ Transition.after row ∈ compose rotations vibrations} {method : SFT.Physics.CapabilityValues.HeldLabel} {conditions population resolution : Value} {rotations_1 : List (Rotation molecule)} {vibrations_1 : List (Vibration molecule)} {transitions_1 : List (Transition molecule)} {endpoints_1 : ∀ (row : Transition molecule), row ∈ transitions_1 → Transition.before row ∈ compose rotations_1 vibrations_1 ∧ Transition.after row ∈ compose rotations_1 vibrations_1} {method_1 : SFT.Physics.CapabilityValues.HeldLabel} {conditions_1 population_1 resolution_1 : Value} :
+    Spectrum.mk rotations vibrations transitions endpoints method conditions population resolution = Spectrum.mk rotations_1 vibrations_1 transitions_1 endpoints_1 method_1 conditions_1 population_1 resolution_1 ↔ rotations = rotations_1 ∧ vibrations = vibrations_1 ∧ transitions = transitions_1 ∧ method = method_1 ∧ conditions = conditions_1 ∧ population = population_1 ∧ resolution = resolution_1 := by
+  constructor
+  · exact Spectrum.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4, h5, h6⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    cases h5
+    cases h6
+    rfl
+
 
 def frequency {m : Infrared.Molecule} (row : Transition m)
  (reference : SFT.Physics.MechanicalDuration.Recurrence Value) :=

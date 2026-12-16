@@ -7,17 +7,53 @@ open SFT.Foundation.Count.TraceDerivation
 -- MATERIALS_OBLIGATIONS[61]: each observed population member retains its
 -- repeat identity, actual ordered covalent carrier and organization record.
 -- No measured mass or constitutive response is required by this entry.
+set_option genInjectivity false in
 structure Member (Word Cell : Type) where
  unit : Functional.Group
  chain : PolymerChain.Chain unit Word Cell
  branching : SFT.Host.Canonical.Value
 
+theorem Member.mk.inj {Word Cell : Type} {unit : SFT.Chemistry.Functional.Group} {chain : SFT.Chemistry.PolymerChain.Chain unit Word Cell} {branching : SFT.Host.Canonical.Value} {unit_1 : SFT.Chemistry.Functional.Group} {chain_1 : SFT.Chemistry.PolymerChain.Chain unit_1 Word Cell} {branching_1 : SFT.Host.Canonical.Value} (h : Member.mk unit chain branching = Member.mk unit_1 chain_1 branching_1) :
+    unit = unit_1 ∧ chain ≍ chain_1 ∧ branching = branching_1 := by
+  cases h
+  exact ⟨rfl, HEq.rfl, rfl⟩
+
+theorem Member.mk.inj_iff {Word Cell : Type} {unit : SFT.Chemistry.Functional.Group} {chain : SFT.Chemistry.PolymerChain.Chain unit Word Cell} {branching : SFT.Host.Canonical.Value} {unit_1 : SFT.Chemistry.Functional.Group} {chain_1 : SFT.Chemistry.PolymerChain.Chain unit_1 Word Cell} {branching_1 : SFT.Host.Canonical.Value} :
+    Member.mk unit chain branching = Member.mk unit_1 chain_1 branching_1 ↔ unit = unit_1 ∧ chain ≍ chain_1 ∧ branching = branching_1 := by
+  constructor
+  · exact Member.mk.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
+
+set_option genInjectivity false in
 structure Record (Word Cell : Type) where
  first : Member Word Cell
  rest : List (Member Word Cell)
  interchainOrganization : SFT.Host.Canonical.Value
  distributionBoundary : SFT.Host.Canonical.Value
  provenance : SFT.Host.Canonical.Value
+
+theorem Record.mk.inj {Word Cell : Type} {first : Member Word Cell} {rest : List (Member Word Cell)} {interchainOrganization distributionBoundary provenance : SFT.Host.Canonical.Value} {first_1 : Member Word Cell} {rest_1 : List (Member Word Cell)} {interchainOrganization_1 distributionBoundary_1 provenance_1 : SFT.Host.Canonical.Value} (h : Record.mk first rest interchainOrganization distributionBoundary provenance = Record.mk first_1 rest_1 interchainOrganization_1 distributionBoundary_1 provenance_1) :
+    first = first_1 ∧ rest = rest_1 ∧ interchainOrganization = interchainOrganization_1 ∧ distributionBoundary = distributionBoundary_1 ∧ provenance = provenance_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+theorem Record.mk.inj_iff {Word Cell : Type} {first : Member Word Cell} {rest : List (Member Word Cell)} {interchainOrganization distributionBoundary provenance : SFT.Host.Canonical.Value} {first_1 : Member Word Cell} {rest_1 : List (Member Word Cell)} {interchainOrganization_1 distributionBoundary_1 provenance_1 : SFT.Host.Canonical.Value} :
+    Record.mk first rest interchainOrganization distributionBoundary provenance = Record.mk first_1 rest_1 interchainOrganization_1 distributionBoundary_1 provenance_1 ↔ first = first_1 ∧ rest = rest_1 ∧ interchainOrganization = interchainOrganization_1 ∧ distributionBoundary = distributionBoundary_1 ∧ provenance = provenance_1 := by
+  constructor
+  · exact Record.mk.inj
+  · rintro ⟨h0, h1, h2, h3, h4⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    cases h4
+    rfl
+
 
 variable {Word Cell : Type}
 

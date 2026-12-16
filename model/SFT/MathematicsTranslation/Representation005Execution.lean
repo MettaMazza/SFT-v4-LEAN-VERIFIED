@@ -3,6 +3,7 @@ import SFT.MathematicsTranslation.Binding1991
 import SFT.MathematicsTranslation.RepresentationExecution
 import SFT.MathematicsTranslation.ProductLaws
 
+set_option backward.match.sparseCases false
 namespace SFT.MathematicsTranslation.Representation005Execution
 open Representation.Entry005
 

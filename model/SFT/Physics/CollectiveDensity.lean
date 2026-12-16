@@ -6,12 +6,30 @@ open SFT.InformationScience.EntropyLedger
 
 -- The declared region is the complete generated observation fibre, not a
 -- separately chosen denominator. Content is its retained positive carrier.
+set_option genInjectivity false in
 structure RegionContent (network : NetworkObservation) where
  label : String
  members : List String
  present : (label,members) ∈ network.classes
  content : PositiveFraction
  contentSource : String
+
+theorem RegionContent.mk.inj {network : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {label : String} {members : List String} {present : (label, members) ∈ SFT.Physics.CollectiveCoarseGrain.NetworkObservation.classes network} {content : SFT.Foundation.ExactOperations.PositiveFraction} {contentSource label_1 : String} {members_1 : List String} {present_1 : (label_1, members_1) ∈ SFT.Physics.CollectiveCoarseGrain.NetworkObservation.classes network} {content_1 : SFT.Foundation.ExactOperations.PositiveFraction} {contentSource_1 : String} (h : RegionContent.mk label members present content contentSource = RegionContent.mk label_1 members_1 present_1 content_1 contentSource_1) :
+    label = label_1 ∧ members = members_1 ∧ content = content_1 ∧ contentSource = contentSource_1 := by
+  cases h
+  exact ⟨rfl, rfl, rfl, rfl⟩
+
+theorem RegionContent.mk.inj_iff {network : SFT.Physics.CollectiveCoarseGrain.NetworkObservation} {label : String} {members : List String} {present : (label, members) ∈ SFT.Physics.CollectiveCoarseGrain.NetworkObservation.classes network} {content : SFT.Foundation.ExactOperations.PositiveFraction} {contentSource label_1 : String} {members_1 : List String} {present_1 : (label_1, members_1) ∈ SFT.Physics.CollectiveCoarseGrain.NetworkObservation.classes network} {content_1 : SFT.Foundation.ExactOperations.PositiveFraction} {contentSource_1 : String} :
+    RegionContent.mk label members present content contentSource = RegionContent.mk label_1 members_1 present_1 content_1 contentSource_1 ↔ label = label_1 ∧ members = members_1 ∧ content = content_1 ∧ contentSource = contentSource_1 := by
+  constructor
+  · exact RegionContent.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 variable {network : NetworkObservation}
 

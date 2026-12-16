@@ -194,19 +194,212 @@ theorem candidatesComplete (c : Candidate) : c ∈ candidates := by
     apply CommonRefinement.memFlatMap _ _ provenance _ hprovenance
     exact Count.TraceDerivation.memMap _ extension _ hextension
 
-set_option maxHeartbeats 100000000 in
+section
+set_option maxHeartbeats 100000000
+-- The sixteen fixed prefixes each retain the full 64 remaining cases.
+private theorem sourceDecisionMatchesCriteriaPart0 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .rejected .rejected depthThree terminal composition target provenance extension) = criteriaDecision (Candidate.mk .rejected .rejected .rejected .rejected depthThree terminal composition target provenance extension) := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart1 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .rejected .admitted depthThree terminal composition target provenance extension) = criteriaDecision (Candidate.mk .rejected .rejected .rejected .admitted depthThree terminal composition target provenance extension) := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart2 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .admitted .rejected depthThree terminal composition target provenance extension) = criteriaDecision (Candidate.mk .rejected .rejected .admitted .rejected depthThree terminal composition target provenance extension) := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart3 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .rejected .admitted .admitted depthThree terminal composition target provenance extension) = criteriaDecision (Candidate.mk .rejected .rejected .admitted .admitted depthThree terminal composition target provenance extension) := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart4 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .rejected .rejected depthThree terminal composition target provenance extension) = criteriaDecision (Candidate.mk .rejected .admitted .rejected .rejected depthThree terminal composition target provenance extension) := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart5 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .rejected .admitted depthThree terminal composition target provenance extension) = criteriaDecision (Candidate.mk .rejected .admitted .rejected .admitted depthThree terminal composition target provenance extension) := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart6 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .admitted .rejected depthThree terminal composition target provenance extension) = criteriaDecision (Candidate.mk .rejected .admitted .admitted .rejected depthThree terminal composition target provenance extension) := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart7 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .rejected .admitted .admitted .admitted depthThree terminal composition target provenance extension) = criteriaDecision (Candidate.mk .rejected .admitted .admitted .admitted depthThree terminal composition target provenance extension) := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart8 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .rejected .rejected depthThree terminal composition target provenance extension) = criteriaDecision (Candidate.mk .admitted .rejected .rejected .rejected depthThree terminal composition target provenance extension) := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart9 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .rejected .admitted depthThree terminal composition target provenance extension) = criteriaDecision (Candidate.mk .admitted .rejected .rejected .admitted depthThree terminal composition target provenance extension) := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart10 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .admitted .rejected depthThree terminal composition target provenance extension) = criteriaDecision (Candidate.mk .admitted .rejected .admitted .rejected depthThree terminal composition target provenance extension) := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart11 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .rejected .admitted .admitted depthThree terminal composition target provenance extension) = criteriaDecision (Candidate.mk .admitted .rejected .admitted .admitted depthThree terminal composition target provenance extension) := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart12 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .rejected .rejected depthThree terminal composition target provenance extension) = criteriaDecision (Candidate.mk .admitted .admitted .rejected .rejected depthThree terminal composition target provenance extension) := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart13 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .rejected .admitted depthThree terminal composition target provenance extension) = criteriaDecision (Candidate.mk .admitted .admitted .rejected .admitted depthThree terminal composition target provenance extension) := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart14 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .admitted .rejected depthThree terminal composition target provenance extension) = criteriaDecision (Candidate.mk .admitted .admitted .admitted .rejected depthThree terminal composition target provenance extension) := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
+private theorem sourceDecisionMatchesCriteriaPart15 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    survives (Candidate.mk .admitted .admitted .admitted .admitted depthThree terminal composition target provenance extension) = criteriaDecision (Candidate.mk .admitted .admitted .admitted .admitted depthThree terminal composition target provenance extension) := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals rfl
+
 theorem sourceDecisionMatchesCriteria (c : Candidate) : survives c = criteriaDecision c := by
   cases c with
   | mk base generation order depthTwo depthThree terminal composition target provenance extension =>
-    cases base <;> cases generation <;> cases order <;> cases depthTwo <;> cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
-    all_goals rfl
+    cases base <;> cases generation <;> cases order <;> cases depthTwo
+    · exact sourceDecisionMatchesCriteriaPart0 depthThree terminal composition target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart1 depthThree terminal composition target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart2 depthThree terminal composition target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart3 depthThree terminal composition target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart4 depthThree terminal composition target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart5 depthThree terminal composition target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart6 depthThree terminal composition target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart7 depthThree terminal composition target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart8 depthThree terminal composition target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart9 depthThree terminal composition target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart10 depthThree terminal composition target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart11 depthThree terminal composition target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart12 depthThree terminal composition target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart13 depthThree terminal composition target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart14 depthThree terminal composition target provenance extension
+    · exact sourceDecisionMatchesCriteriaPart15 depthThree terminal composition target provenance extension
 
-set_option maxHeartbeats 100000000 in
+private theorem uniqueCriteriaSurvivorPart0 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .rejected .rejected depthThree terminal composition target provenance extension) = true ↔ (Candidate.mk .rejected .rejected .rejected .rejected depthThree terminal composition target provenance extension) = survivor := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart1 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .rejected .admitted depthThree terminal composition target provenance extension) = true ↔ (Candidate.mk .rejected .rejected .rejected .admitted depthThree terminal composition target provenance extension) = survivor := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart2 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .admitted .rejected depthThree terminal composition target provenance extension) = true ↔ (Candidate.mk .rejected .rejected .admitted .rejected depthThree terminal composition target provenance extension) = survivor := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart3 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .rejected .admitted .admitted depthThree terminal composition target provenance extension) = true ↔ (Candidate.mk .rejected .rejected .admitted .admitted depthThree terminal composition target provenance extension) = survivor := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart4 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .rejected .rejected depthThree terminal composition target provenance extension) = true ↔ (Candidate.mk .rejected .admitted .rejected .rejected depthThree terminal composition target provenance extension) = survivor := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart5 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .rejected .admitted depthThree terminal composition target provenance extension) = true ↔ (Candidate.mk .rejected .admitted .rejected .admitted depthThree terminal composition target provenance extension) = survivor := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart6 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .admitted .rejected depthThree terminal composition target provenance extension) = true ↔ (Candidate.mk .rejected .admitted .admitted .rejected depthThree terminal composition target provenance extension) = survivor := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart7 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .rejected .admitted .admitted .admitted depthThree terminal composition target provenance extension) = true ↔ (Candidate.mk .rejected .admitted .admitted .admitted depthThree terminal composition target provenance extension) = survivor := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart8 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .rejected .rejected depthThree terminal composition target provenance extension) = true ↔ (Candidate.mk .admitted .rejected .rejected .rejected depthThree terminal composition target provenance extension) = survivor := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart9 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .rejected .admitted depthThree terminal composition target provenance extension) = true ↔ (Candidate.mk .admitted .rejected .rejected .admitted depthThree terminal composition target provenance extension) = survivor := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart10 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .admitted .rejected depthThree terminal composition target provenance extension) = true ↔ (Candidate.mk .admitted .rejected .admitted .rejected depthThree terminal composition target provenance extension) = survivor := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart11 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .rejected .admitted .admitted depthThree terminal composition target provenance extension) = true ↔ (Candidate.mk .admitted .rejected .admitted .admitted depthThree terminal composition target provenance extension) = survivor := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart12 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .rejected .rejected depthThree terminal composition target provenance extension) = true ↔ (Candidate.mk .admitted .admitted .rejected .rejected depthThree terminal composition target provenance extension) = survivor := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart13 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .rejected .admitted depthThree terminal composition target provenance extension) = true ↔ (Candidate.mk .admitted .admitted .rejected .admitted depthThree terminal composition target provenance extension) = survivor := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart14 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .admitted .rejected depthThree terminal composition target provenance extension) = true ↔ (Candidate.mk .admitted .admitted .admitted .rejected depthThree terminal composition target provenance extension) = survivor := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
+private theorem uniqueCriteriaSurvivorPart15 (depthThree : DepthThree) (terminal : Terminal) (composition : Composition) (target : Target) (provenance : Provenance) (extension : Extension) :
+    criteriaDecision (Candidate.mk .admitted .admitted .admitted .admitted depthThree terminal composition target provenance extension) = true ↔ (Candidate.mk .admitted .admitted .admitted .admitted depthThree terminal composition target provenance extension) = survivor := by
+  cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
+  all_goals constructor <;> intro h <;> first | rfl | cases h
+
 theorem uniqueCriteriaSurvivor (c : Candidate) : criteriaDecision c = true ↔ c = survivor := by
   cases c with
   | mk base generation order depthTwo depthThree terminal composition target provenance extension =>
-    cases base <;> cases generation <;> cases order <;> cases depthTwo <;> cases depthThree <;> cases terminal <;> cases composition <;> cases target <;> cases provenance <;> cases extension
-    all_goals constructor <;> intro h <;> first | rfl | cases h
+    cases base <;> cases generation <;> cases order <;> cases depthTwo
+    · exact uniqueCriteriaSurvivorPart0 depthThree terminal composition target provenance extension
+    · exact uniqueCriteriaSurvivorPart1 depthThree terminal composition target provenance extension
+    · exact uniqueCriteriaSurvivorPart2 depthThree terminal composition target provenance extension
+    · exact uniqueCriteriaSurvivorPart3 depthThree terminal composition target provenance extension
+    · exact uniqueCriteriaSurvivorPart4 depthThree terminal composition target provenance extension
+    · exact uniqueCriteriaSurvivorPart5 depthThree terminal composition target provenance extension
+    · exact uniqueCriteriaSurvivorPart6 depthThree terminal composition target provenance extension
+    · exact uniqueCriteriaSurvivorPart7 depthThree terminal composition target provenance extension
+    · exact uniqueCriteriaSurvivorPart8 depthThree terminal composition target provenance extension
+    · exact uniqueCriteriaSurvivorPart9 depthThree terminal composition target provenance extension
+    · exact uniqueCriteriaSurvivorPart10 depthThree terminal composition target provenance extension
+    · exact uniqueCriteriaSurvivorPart11 depthThree terminal composition target provenance extension
+    · exact uniqueCriteriaSurvivorPart12 depthThree terminal composition target provenance extension
+    · exact uniqueCriteriaSurvivorPart13 depthThree terminal composition target provenance extension
+    · exact uniqueCriteriaSurvivorPart14 depthThree terminal composition target provenance extension
+    · exact uniqueCriteriaSurvivorPart15 depthThree terminal composition target provenance extension
+
+end
 
 theorem uniqueSurvivor (c : Candidate) : survives c = true ↔ c = survivor := by
   rw [sourceDecisionMatchesCriteria]

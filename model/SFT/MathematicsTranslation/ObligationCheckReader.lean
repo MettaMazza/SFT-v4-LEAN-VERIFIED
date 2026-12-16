@@ -2,7 +2,13 @@ import SFT.MathematicsTranslation.ReconstructionChecks
 import SFT.MathematicsTranslation.ValidityChecks
 import SFT.Chemistry.HandoffSource
 
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.ObligationCheckReader
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open SFT.Host.Canonical SFT.Chemistry ValidationVectorV2Source HandoffSource
 
 def integer : Value → Option Int
@@ -21,7 +27,7 @@ def rationalPair (v : Value) : Except String (Int × Int) := do
 -- For the registered field and identity checks the labels are strings or integers.
 def pythonLabel : Value → String
   | .text s => s
-  | .integer n => toString n
+  | .integer n => SFT.Host.Canonical.render (.integer n)
   | .boolean b => if b then "True" else "False"
   | .null => "None"
   | v => render v
@@ -46,7 +52,7 @@ def reconstruct (check : Value) : Except String Bool := do
     if xs.length < 2 then return false
     for (a,b) in xs.zip xs.tail do
       match a,b with
-      | .text s,.text t => if !(s < t) then return false
+      | .text s,.text t => if SFT.Host.Text.le t s then return false
       | _,_ =>
         let some x := integerOrBool a | throw "unsupported comparison in strict_chain"
         let some y := integerOrBool b | throw "unsupported comparison in strict_chain"

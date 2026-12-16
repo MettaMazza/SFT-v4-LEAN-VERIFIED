@@ -1,5 +1,10 @@
 import SFT.MathematicsTranslation.FormalLambdaSubstitution
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.FormalMachineOperations
+open scoped SFT.Host.ListIteration
+set_option backward.match.sparseCases false
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open FormalComputation
 
 def recursiveReverse : Word → Word
@@ -18,12 +23,12 @@ def circuit (inputs : Values) (gates : List Gate) : Except String Values :=
       | _ => throw "unregistered gate"
     return (out,v) :: m.filter (fun p => p.1 != out)) inputs
 
+private def weave (x : String) (xs : Word) (prev : Word → Language) : Word → Language
+  | [] => [x::xs]
+  | y::ys => union ((prev (y::ys)).map (x::·)) ((weave x xs prev ys).map (y::·))
 def interleavings : Word → Word → Language
-  | [], ys => [ys]
-  | x::xs, [] => [x::xs]
-  | x::xs, y::ys => union ((interleavings xs (y::ys)).map (x::·))
-                           ((interleavings (x::xs) ys).map (y::·))
-termination_by xs ys => xs.length + ys.length
+  | [] => fun ys => [ys]
+  | x::xs => weave x xs (interleavings xs)
 
 abbrev Instruction := String × String
 
@@ -38,7 +43,7 @@ def interpret (program : List Instruction) (source : Word := []) :
     return (next, trace ++ [(i,next)])) (source,[])
 
 def appends : List Instruction := [("append","a"),("append","b")]
-def projection (w : Word) := w.filter (fun s => s.startsWith "a")
+def projection (w : Word) := w.filter (fun s => SFT.Host.Text.isPrefix "a".toUTF8.data.toList s.toUTF8.data.toList)
 
 def observe : Nat → Bool
   | 15 => FormalLambdaSubstitution.observation

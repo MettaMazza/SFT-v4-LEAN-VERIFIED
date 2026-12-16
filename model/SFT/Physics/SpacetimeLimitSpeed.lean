@@ -3,9 +3,24 @@ import SFT.Physics.MechanicalVelocity
 namespace SFT.Physics.SpacetimeLimitSpeed
 open SFT.Foundation.ExactOperations MechanicalEvents MechanicalDuration MechanicalVelocity
 
+set_option genInjectivity false in
 structure Elementary (State Clock Support : Type) (adjacent : Event State → Event State → Prop) where
  relation : SpacetimeEvent.Relation State Clock Support adjacent
  noPriorTransition : count (FieldLocality.trace relation.predecessors) = 0
+
+theorem Elementary.mk.inj {State Clock Support : Type} {adjacent : SFT.Physics.MechanicalEvents.Event State → SFT.Physics.MechanicalEvents.Event State → Prop} {relation : SFT.Physics.SpacetimeEvent.Relation State Clock Support adjacent} {noPriorTransition : SFT.Physics.MechanicalEvents.count (SFT.Physics.FieldLocality.trace (SFT.Physics.SpacetimeEvent.Relation.predecessors relation)) = 0} {relation_1 : SFT.Physics.SpacetimeEvent.Relation State Clock Support adjacent} {noPriorTransition_1 : SFT.Physics.MechanicalEvents.count (SFT.Physics.FieldLocality.trace (SFT.Physics.SpacetimeEvent.Relation.predecessors relation_1)) = 0} (h : Elementary.mk relation noPriorTransition = Elementary.mk relation_1 noPriorTransition_1) :
+    relation = relation_1 := by
+  cases h
+  exact rfl
+
+theorem Elementary.mk.inj_iff {State Clock Support : Type} {adjacent : SFT.Physics.MechanicalEvents.Event State → SFT.Physics.MechanicalEvents.Event State → Prop} {relation : SFT.Physics.SpacetimeEvent.Relation State Clock Support adjacent} {noPriorTransition : SFT.Physics.MechanicalEvents.count (SFT.Physics.FieldLocality.trace (SFT.Physics.SpacetimeEvent.Relation.predecessors relation)) = 0} {relation_1 : SFT.Physics.SpacetimeEvent.Relation State Clock Support adjacent} {noPriorTransition_1 : SFT.Physics.MechanicalEvents.count (SFT.Physics.FieldLocality.trace (SFT.Physics.SpacetimeEvent.Relation.predecessors relation_1)) = 0} :
+    Elementary.mk relation noPriorTransition = Elementary.mk relation_1 noPriorTransition_1 ↔ relation = relation_1 := by
+  constructor
+  · exact Elementary.mk.inj
+  · rintro h0
+    cases h0
+    rfl
+
 
 variable {State Clock Support : Type} {adjacent : Event State → Event State → Prop}
 

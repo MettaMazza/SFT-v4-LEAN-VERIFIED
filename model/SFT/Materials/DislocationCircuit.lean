@@ -6,16 +6,49 @@ open SFT.Foundation.CommonRefinement
 
 -- Obligation20: retain the complete circuit and each held lattice translation.
 -- Edge/site labels, provenance and boundary are observation records.
+set_option genInjectivity false in
 structure Move (reference : Lattice.Record) where
  translation : Lattice.Record
  sameGraph : translation.cells.graph = reference.cells.graph
  sameWord : ∀ site, translation.word site = reference.word site
  provenance : SFT.Host.Canonical.Value
 
+theorem Move.mk.inj {reference translation : SFT.Materials.Lattice.Record} {sameGraph : SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells translation) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells reference)} {sameWord : ∀ (site : String), SFT.Physics.CollectiveLattice.Translation.word translation site = SFT.Physics.CollectiveLattice.Translation.word reference site} {provenance : SFT.Host.Canonical.Value} {translation_1 : SFT.Materials.Lattice.Record} {sameGraph_1 : SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells translation_1) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells reference)} {sameWord_1 : ∀ (site : String), SFT.Physics.CollectiveLattice.Translation.word translation_1 site = SFT.Physics.CollectiveLattice.Translation.word reference site} {provenance_1 : SFT.Host.Canonical.Value} (h : Move.mk translation sameGraph sameWord provenance = Move.mk translation_1 sameGraph_1 sameWord_1 provenance_1) :
+    translation = translation_1 ∧ provenance = provenance_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem Move.mk.inj_iff {reference translation : SFT.Materials.Lattice.Record} {sameGraph : SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells translation) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells reference)} {sameWord : ∀ (site : String), SFT.Physics.CollectiveLattice.Translation.word translation site = SFT.Physics.CollectiveLattice.Translation.word reference site} {provenance : SFT.Host.Canonical.Value} {translation_1 : SFT.Materials.Lattice.Record} {sameGraph_1 : SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells translation_1) = SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells reference)} {sameWord_1 : ∀ (site : String), SFT.Physics.CollectiveLattice.Translation.word translation_1 site = SFT.Physics.CollectiveLattice.Translation.word reference site} {provenance_1 : SFT.Host.Canonical.Value} :
+    Move.mk translation sameGraph sameWord provenance = Move.mk translation_1 sameGraph_1 sameWord_1 provenance_1 ↔ translation = translation_1 ∧ provenance = provenance_1 := by
+  constructor
+  · exact Move.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
+
+set_option genInjectivity false in
 inductive Trace (reference : Lattice.Record) : String → String → Type where
  | initial (site : String) : Trace reference site site
  | append {a b c : String} (prior : Trace reference a b)
      (edge : (b,c) ∈ reference.cells.graph.edges) (move : Move reference) : Trace reference a c
+
+theorem Trace.append.inj {reference : SFT.Materials.Lattice.Record} {a b c : String} {prior : Trace reference a b} {edge : (b, c) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells reference))} {move : Move reference} {b_1 : String} {prior_1 : Trace reference a b_1} {edge_1 : (b_1, c) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells reference))} {move_1 : Move reference} (h : Trace.append prior edge move = Trace.append prior_1 edge_1 move_1) :
+    b = b_1 ∧ prior ≍ prior_1 ∧ move = move_1 := by
+  cases h
+  exact ⟨rfl, HEq.rfl, rfl⟩
+
+theorem Trace.append.inj_iff {reference : SFT.Materials.Lattice.Record} {a b c : String} {prior : Trace reference a b} {edge : (b, c) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells reference))} {move : Move reference} {b_1 : String} {prior_1 : Trace reference a b_1} {edge_1 : (b_1, c) ∈ SFT.Mathematics.GraphOperations.GeneratedGraph.edges (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells reference))} {move_1 : Move reference} :
+    Trace.append prior edge move = Trace.append prior_1 edge_1 move_1 ↔ b = b_1 ∧ prior ≍ prior_1 ∧ move = move_1 := by
+  constructor
+  · exact Trace.append.inj
+  · rintro ⟨h0, h1, h2⟩
+    cases h0
+    cases h1
+    cases h2
+    rfl
+
 
 variable {reference : Lattice.Record} {a b c : String}
 
@@ -144,6 +177,7 @@ theorem compositionTransport (left : Trace reference a b) (right : Trace referen
  | append prior edge move ih => exact congrArg move.translation.shift ih
 
 -- The complete held line, its circuit at each site, and its declared boundary.
+set_option genInjectivity false in
 structure Line (reference : Lattice.Record) where
  support : List String
  validLine : pathIsValid reference.cells.graph support = true
@@ -151,6 +185,23 @@ structure Line (reference : Lattice.Record) where
  mismatch : ∀ site (member : site ∈ support), nonclosing (circuit site member) site
  provenance : SFT.Host.Canonical.Value
  boundary : String
+
+theorem Line.mk.inj {reference : SFT.Materials.Lattice.Record} {support : List String} {validLine : SFT.Mathematics.GraphOperations.pathIsValid (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells reference)) support = Bool.true} {circuit : (site : String) → site ∈ support → Trace reference site site} {mismatch : ∀ (site : String) (member : site ∈ support), nonclosing (circuit site member) site} {provenance : SFT.Host.Canonical.Value} {boundary : String} {support_1 : List String} {validLine_1 : SFT.Mathematics.GraphOperations.pathIsValid (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells reference)) support_1 = Bool.true} {circuit_1 : (site : String) → site ∈ support_1 → Trace reference site site} {mismatch_1 : ∀ (site : String) (member : site ∈ support_1), nonclosing (circuit_1 site member) site} {provenance_1 : SFT.Host.Canonical.Value} {boundary_1 : String} (h : Line.mk support validLine circuit mismatch provenance boundary = Line.mk support_1 validLine_1 circuit_1 mismatch_1 provenance_1 boundary_1) :
+    support = support_1 ∧ circuit ≍ circuit_1 ∧ provenance = provenance_1 ∧ boundary = boundary_1 := by
+  cases h
+  exact ⟨rfl, HEq.rfl, rfl, rfl⟩
+
+theorem Line.mk.inj_iff {reference : SFT.Materials.Lattice.Record} {support : List String} {validLine : SFT.Mathematics.GraphOperations.pathIsValid (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells reference)) support = Bool.true} {circuit : (site : String) → site ∈ support → Trace reference site site} {mismatch : ∀ (site : String) (member : site ∈ support), nonclosing (circuit site member) site} {provenance : SFT.Host.Canonical.Value} {boundary : String} {support_1 : List String} {validLine_1 : SFT.Mathematics.GraphOperations.pathIsValid (SFT.Physics.CollectiveCoarseGrain.NetworkObservation.graph (SFT.Physics.CollectiveLattice.Translation.cells reference)) support_1 = Bool.true} {circuit_1 : (site : String) → site ∈ support_1 → Trace reference site site} {mismatch_1 : ∀ (site : String) (member : site ∈ support_1), nonclosing (circuit_1 site member) site} {provenance_1 : SFT.Host.Canonical.Value} {boundary_1 : String} :
+    Line.mk support validLine circuit mismatch provenance boundary = Line.mk support_1 validLine_1 circuit_1 mismatch_1 provenance_1 boundary_1 ↔ support = support_1 ∧ circuit ≍ circuit_1 ∧ provenance = provenance_1 ∧ boundary = boundary_1 := by
+  constructor
+  · exact Line.mk.inj
+  · rintro ⟨h0, h1, h2, h3⟩
+    cases h0
+    cases h1
+    cases h2
+    cases h3
+    rfl
+
 
 theorem lineSitesHeld (line : Line reference) (site : String) (member : site ∈ line.support) :
  site ∈ reference.cells.graph.nodes := (pathMeaning _ _).mp line.validLine |>.2.1 site member

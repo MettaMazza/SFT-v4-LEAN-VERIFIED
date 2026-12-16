@@ -2,9 +2,25 @@ import SFT.Physics.WavePropagation
 namespace SFT.Physics.WaveSpeedRelation
 open SFT.Foundation.ExactOperations SFT.Mathematics.ExactRatioRelations
 
+set_option genInjectivity false in
 structure SpatialRepeat (Support State Clock : Type) where
   wave : WavePeriodFrequency.Wave State Clock
   displacement : MechanicalLocation.Displacement Support
+
+theorem SpatialRepeat.mk.inj {Support State Clock : Type} {wave : SFT.Physics.WavePeriodFrequency.Wave State Clock} {displacement : SFT.Physics.MechanicalLocation.Displacement Support} {wave_1 : SFT.Physics.WavePeriodFrequency.Wave State Clock} {displacement_1 : SFT.Physics.MechanicalLocation.Displacement Support} (h : SpatialRepeat.mk wave displacement = SpatialRepeat.mk wave_1 displacement_1) :
+    wave = wave_1 ∧ displacement = displacement_1 := by
+  cases h
+  exact ⟨rfl, rfl⟩
+
+theorem SpatialRepeat.mk.inj_iff {Support State Clock : Type} {wave : SFT.Physics.WavePeriodFrequency.Wave State Clock} {displacement : SFT.Physics.MechanicalLocation.Displacement Support} {wave_1 : SFT.Physics.WavePeriodFrequency.Wave State Clock} {displacement_1 : SFT.Physics.MechanicalLocation.Displacement Support} :
+    SpatialRepeat.mk wave displacement = SpatialRepeat.mk wave_1 displacement_1 ↔ wave = wave_1 ∧ displacement = displacement_1 := by
+  constructor
+  · exact SpatialRepeat.mk.inj
+  · rintro ⟨h0, h1⟩
+    cases h0
+    cases h1
+    rfl
+
 
 variable {Support State Clock : Type}
 

@@ -1,5 +1,12 @@
+import SFT.Host.RationalArithmetic
 import SFT.MathematicsTranslation.ScientificOperations
+import SFT.Host.ListIteration
+import SFT.Host.Text
 namespace SFT.MathematicsTranslation.ScientificObservations
+open scoped SFT.Host.ListIteration SFT.Host.RationalArithmetic
+set_option backward.match.sparseCases false
+local instance : BEq Int := ⟨fun x y => decide (x = y)⟩
+local instance : Append String := ⟨SFT.Host.Text.append⟩
 open ScientificOperations ComputabilityOperations
 def observation : Nat → Bool
   | 1 => frac 1 3 != frac 33 100 && enclosed (frac 1 3) (frac 33 100) (frac 34 100)
@@ -12,7 +19,7 @@ def observation : Nat → Bool
   | 8 => mesh 1 2 4==some [1,frac 5 4,frac 3 2,frac 7 4,2]
   | 9 => interp (1,2) (3,6) 2==some 4
   | 10 => trap (fun x => x*x) [1,2,3]==9
-  | 11 => (rootInterval 4 1 3 3).1==Sum.inl 2
+  | 11 => (match (rootInterval 4 1 3 3).1 with | .inl v => v == 2 | .inr _ => false)
   | 12 => solve (1,1,3) (1,2,5)==some (1,2)
   | 13 => modes [[2,0],[0,3]]==some [(2,[1,0]),(3,[0,1])]
   | 14 => euler 1 (frac 1 2) id==frac 3 2

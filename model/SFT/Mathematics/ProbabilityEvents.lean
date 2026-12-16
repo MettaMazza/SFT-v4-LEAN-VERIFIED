@@ -12,19 +12,29 @@ def exactEvent (support held : List String) : Except String (List String) :=
     .error "event must be a duplicate-free held support selection"
   else .ok (if held.isEmpty then emptyOne else held)
 
+theorem exactEventEq (support held : List String) :
+    exactEvent support held = (
+  if support.isEmpty || !distinct support then
+    .error "support must be a complete nonempty canonical trace"
+  else if !distinct held || held.any (fun state => !has support state) then
+    .error "event must be a duplicate-free held support selection"
+  else .ok (if held.isEmpty then emptyOne else held)) := rfl
+
 theorem eventResult (support held event : List String) (success : exactEvent support held = .ok event) :
     event = (if held.isEmpty then emptyOne else held) := by
-  unfold exactEvent at success
-  split at success
-  · cases success
-  · split at success
-    · cases success
-    · exact (Except.ok.inj success).symm
+  rw [exactEventEq] at success
+  cases hs : support.isEmpty || !distinct support with
+  | true => rw [hs] at success; cases success
+  | false =>
+    rw [hs] at success
+    cases hh : !distinct held || held.any (fun state => !has support state) with
+    | true => rw [hh] at success; cases success
+    | false => rw [hh] at success; exact (Except.ok.inj success).symm
 
 theorem eventSupportPositive (support held event : List String) (success : exactEvent support held = .ok event) :
     0 < support.length := by
   cases support with
-  | nil => unfold exactEvent at success; cases success
+  | nil => rw [exactEventEq] at success; cases success
   | cons first rest => exact Nat.zero_lt_succ _
 
 theorem eventHeldPositive (support held event : List String) (success : exactEvent support held = .ok event)
@@ -67,14 +77,14 @@ theorem eventAdmitted (support held : List String)
     (supportGuard : (support.isEmpty || !distinct support) = false)
     (heldGuard : (!distinct held || held.any (fun state => !has support state)) = false) :
     exactEvent support held = .ok (if held.isEmpty then emptyOne else held) := by
-  unfold exactEvent
+  rw [exactEventEq]
   rw [supportGuard,heldGuard]
   rfl
 
 theorem eventRejectsSupport (support held : List String)
     (invalid : (support.isEmpty || !distinct support) = true) :
     exactEvent support held = .error "support must be a complete nonempty canonical trace" := by
-  unfold exactEvent
+  rw [exactEventEq]
   rw [invalid]
   rfl
 
@@ -178,7 +188,7 @@ theorem conditionalExactRatio (support event condition : List String) (fraction 
 theorem eventGuards (support held event : List String) (success : exactEvent support held = .ok event) :
     (support.isEmpty || !distinct support) = false ∧
     (!distinct held || held.any (fun state => !has support state)) = false := by
-  unfold exactEvent at success
+  rw [exactEventEq] at success
   cases hs : support.isEmpty || !distinct support with
   | true => rw [hs] at success; cases success
   | false =>

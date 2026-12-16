@@ -1,14 +1,19 @@
 {
-  "claim_id": "SFT-COMP-FOLDPROSE-001",
+  "claim_ids": [
+    "SFT-COMP-FOLDPROSE-001",
+    "SFT-COMP-FOLDPROSE-TAPE-001"
+  ],
+  "version": "2.0",
   "title": "FoldProse: A Zero-Axiom, Self-Hosting Plain-English Programming Language as a Constructive Computational Proof of Smithian Fold Theory",
   "author": "Maria Smith",
   "orcid": "0009-0006-4259-6932",
+  "website": "https://ErnosLabs.com",
   "toolchain": "leanprover/lean4:v4.35.0",
-  "generated_at": "2026-12-15T18:12:17.320639+00:00",
+  "generated_at": "2026-12-16T01:26:27.627301+00:00",
   "audit_summary": {
-    "pure_modules": 14,
-    "total_pure_lines": 11065,
-    "total_declarations": 2794,
+    "pure_modules": 24,
+    "total_pure_lines": 46035,
+    "total_declarations": 8300,
     "total_axiom_violations": 0
   },
   "lean_modules": [
@@ -42,18 +47,18 @@
     {
       "module": "SFT.Applications.FoldProse.Lexer",
       "path": "SFT/Applications/FoldProse/Lexer.lean",
-      "lines": 201,
-      "bytes": 7284,
-      "sha256": "7e5b25a09be708790e7f3e7fdfb44c4c472c5b004c2966d8ce63641424b8fdf5",
-      "declarations": 82,
+      "lines": 715,
+      "bytes": 30352,
+      "sha256": "f7c0abbf907e569e8da14d94540a85dd678bf0f6c22d890fce4c80c1c8edfe2f",
+      "declarations": 132,
       "axiom_violations": 0
     },
     {
       "module": "SFT.Applications.FoldProse.Parser",
       "path": "SFT/Applications/FoldProse/Parser.lean",
       "lines": 1052,
-      "bytes": 45339,
-      "sha256": "ce5c6a882503087039733d712114ee568c0f1133cbcd0b879a7b629aec2b55da",
+      "bytes": 45435,
+      "sha256": "9f0fba0455eaac46da83b3ead4b2f4296dc1bd05b6faaaa3dcde4153269bac8f",
       "declarations": 147,
       "axiom_violations": 0
     },
@@ -123,10 +128,82 @@
     {
       "module": "SFT.Applications.FoldProse.CodecSoundness",
       "path": "SFT/Applications/FoldProse/CodecSoundness.lean",
-      "lines": 3037,
-      "bytes": 152540,
-      "sha256": "60f5bb588933fdaede65585398ca8cbf9db0f318f2a2cba6b1503f09f6bbbc7b",
-      "declarations": 403,
+      "lines": 4061,
+      "bytes": 206820,
+      "sha256": "a5354099834b8a74e48d6c04c054839384a199a4d4e82149ab9807b2fe47aaa5",
+      "declarations": 493,
+      "axiom_violations": 0
+    },
+    {
+      "module": "SFT.Applications.FoldProse.CheckerSoundness",
+      "path": "SFT/Applications/FoldProse/CheckerSoundness.lean",
+      "lines": 2725,
+      "bytes": 131503,
+      "sha256": "f548637ee2277dc7a04e51eb0abf6c75e8cb479bd1cdb2bd3b7a216b3b57893e",
+      "declarations": 325,
+      "axiom_violations": 0
+    },
+    {
+      "module": "SFT.Applications.FoldProse.ProseSoundness",
+      "path": "SFT/Applications/FoldProse/ProseSoundness.lean",
+      "lines": 5900,
+      "bytes": 333602,
+      "sha256": "754e84608763b80c36ee507f1804805cdd5a9dd2152e1d0a38b91c86e5ebdcb6",
+      "declarations": 960,
+      "axiom_violations": 0
+    },
+    {
+      "module": "SFT.Applications.FoldProse.SelfHostCompiler",
+      "path": "SFT/Applications/FoldProse/SelfHostCompiler.lean",
+      "lines": 10471,
+      "bytes": 594445,
+      "sha256": "0a7cddb16fd673391f0c043d069f66200fc5f05e528ba5d8ffe993d5ee4e5b8d",
+      "declarations": 2537,
+      "axiom_violations": 0
+    },
+    {
+      "module": "SFT.Applications.FoldProse.SelfHostCore",
+      "path": "SFT/Applications/FoldProse/SelfHostCore.lean",
+      "lines": 1522,
+      "bytes": 78836,
+      "sha256": "26496fd80b7bf0c5e19adbb1a9ca99932dd29388a934b6d07f312475fa4ddf75",
+      "declarations": 220,
+      "axiom_violations": 0
+    },
+    {
+      "module": "SFT.Applications.FoldProse.SelfHostBackend",
+      "path": "SFT/Applications/FoldProse/SelfHostBackend.lean",
+      "lines": 1578,
+      "bytes": 105105,
+      "sha256": "6a6c6ac44f6184cded639901ad9f3982f278f34a8449c967c2fbcb4b39281d41",
+      "declarations": 142,
+      "axiom_violations": 0
+    },
+    {
+      "module": "SFT.Applications.FoldProse.SelfHostChecker",
+      "path": "SFT/Applications/FoldProse/SelfHostChecker.lean",
+      "lines": 2762,
+      "bytes": 216613,
+      "sha256": "6b7daa3f4bf6629d254bd6702131ec54117f2a8da026df51ae8fed8dab08ccc4",
+      "declarations": 287,
+      "axiom_violations": 0
+    },
+    {
+      "module": "SFT.Applications.FoldProse.SelfHostParser",
+      "path": "SFT/Applications/FoldProse/SelfHostParser.lean",
+      "lines": 3745,
+      "bytes": 340819,
+      "sha256": "31557a1816cde8195e0cd30d8ac38f2fc6455cf473e2703dad9231423f4c7805",
+      "declarations": 275,
+      "axiom_violations": 0
+    },
+    {
+      "module": "SFT.Applications.FoldProse.SelfHostSoundness",
+      "path": "SFT/Applications/FoldProse/SelfHostSoundness.lean",
+      "lines": 2204,
+      "bytes": 155069,
+      "sha256": "4de18daf608466462afa96a67119be74a3af4018a3a83fbc2285330306f0ff2b",
+      "declarations": 180,
       "axiom_violations": 0
     },
     {
@@ -139,11 +216,29 @@
       "axiom_violations": 0
     },
     {
+      "module": "SFT.Applications.FoldProse.AutonomousTape",
+      "path": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "lines": 1222,
+      "bytes": 54981,
+      "sha256": "9b6264c20883d37e35ec5cef6b9e8250b88450e00893e6454946ec4fd902a11c",
+      "declarations": 336,
+      "axiom_violations": 0
+    },
+    {
+      "module": "SFT.Applications.FoldProse.AutonomousTapeAdmission",
+      "path": "SFT/Applications/FoldProse/AutonomousTapeAdmission.lean",
+      "lines": 1303,
+      "bytes": 202344,
+      "sha256": "6e3a34f13214369f879cdf75bc5ea03a52437b45eea12c3b19f4f9ad8d2c7ab2",
+      "declarations": 104,
+      "axiom_violations": 0
+    },
+    {
       "module": "SFT.Applications.FoldProse.Main",
       "path": "SFT/Applications/FoldProse/Main.lean",
-      "lines": 448,
-      "bytes": 18453,
-      "sha256": "c1968aa806ffed9c5979b219571ed786d02d3aaebad52572ad5bdd96da0fecbd",
+      "lines": 456,
+      "bytes": 19099,
+      "sha256": "4cf7221fad6ff1353c2bf1b64f696b2cc7ec40ce35ab56edf4b3ae9cde9840e1",
       "declarations": null,
       "axiom_violations": null
     }
@@ -211,32 +306,74 @@
     },
     {
       "file": "SFT/Applications/FoldProse/Lexer.lean",
-      "line": 186,
+      "line": 191,
       "theorem": "zeroLiteralRejected",
       "verified": true
     },
     {
       "file": "SFT/Applications/FoldProse/Lexer.lean",
-      "line": 189,
+      "line": 194,
       "theorem": "negativeLiteralRejected",
       "verified": true
     },
     {
       "file": "SFT/Applications/FoldProse/Lexer.lean",
-      "line": 192,
+      "line": 197,
       "theorem": "floatLiteralRejected",
       "verified": true
     },
     {
       "file": "SFT/Applications/FoldProse/Lexer.lean",
-      "line": 195,
+      "line": 200,
       "theorem": "positiveCountAccepted",
       "verified": true
     },
     {
       "file": "SFT/Applications/FoldProse/Lexer.lean",
-      "line": 198,
+      "line": 203,
       "theorem": "possessiveLexed",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/Lexer.lean",
+      "line": 608,
+      "theorem": "lex_ok_no_nul",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/Lexer.lean",
+      "line": 622,
+      "theorem": "lex_rejects_any_nul",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/Lexer.lean",
+      "line": 628,
+      "theorem": "lex_rejects_leading_zero",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/Lexer.lean",
+      "line": 632,
+      "theorem": "lex_rejects_zero_prefix",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/Lexer.lean",
+      "line": 641,
+      "theorem": "lex_rejects_minus_prefix",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/Lexer.lean",
+      "line": 645,
+      "theorem": "lex_rejects_minus_prefix_str",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/Lexer.lean",
+      "line": 688,
+      "theorem": "lex_rejects_float_literal",
       "verified": true
     },
     {
@@ -313,6 +450,12 @@
     },
     {
       "file": "SFT/Applications/FoldProse/Soundness.lean",
+      "line": 600,
+      "theorem": "compileStmts_sound",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/Soundness.lean",
       "line": 655,
       "theorem": "fuel_sound",
       "verified": true
@@ -325,50 +468,398 @@
     },
     {
       "file": "SFT/Applications/FoldProse/CodecSoundness.lean",
-      "line": 224,
+      "line": 189,
+      "theorem": "charOfNat_eq_any",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/CodecSoundness.lean",
+      "line": 326,
       "theorem": "strApp_ofList",
       "verified": true
     },
     {
       "file": "SFT/Applications/FoldProse/CodecSoundness.lean",
-      "line": 517,
+      "line": 532,
+      "theorem": "decode_utf8Encode",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/CodecSoundness.lean",
+      "line": 543,
+      "theorem": "chars_ofList_any",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/CodecSoundness.lean",
+      "line": 551,
+      "theorem": "string_ofList_chars",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/CodecSoundness.lean",
+      "line": 918,
       "theorem": "parsePosCountText_natToText",
       "verified": true
     },
     {
       "file": "SFT/Applications/FoldProse/CodecSoundness.lean",
-      "line": 556,
+      "line": 957,
       "theorem": "partFromCounts_exact",
       "verified": true
     },
     {
       "file": "SFT/Applications/FoldProse/CodecSoundness.lean",
-      "line": 569,
+      "line": 970,
       "theorem": "ratioFromCounts_exact",
       "verified": true
     },
     {
       "file": "SFT/Applications/FoldProse/CodecSoundness.lean",
-      "line": 950,
+      "line": 1351,
       "theorem": "splitSpaces_join",
       "verified": true
     },
     {
       "file": "SFT/Applications/FoldProse/CodecSoundness.lean",
-      "line": 1358,
+      "line": 1800,
       "theorem": "parsePTLine_encodeEscapedText",
       "verified": true
     },
     {
       "file": "SFT/Applications/FoldProse/CodecSoundness.lean",
-      "line": 3013,
+      "line": 3464,
       "theorem": "decodeLines_encodeLines_universal",
       "verified": true
     },
     {
       "file": "SFT/Applications/FoldProse/CodecSoundness.lean",
-      "line": 3029,
+      "line": 3480,
       "theorem": "compile_encode_decode_run_sound",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/CodecSoundness.lean",
+      "line": 4005,
+      "theorem": "splitLines_encodeProgram_universal",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/CodecSoundness.lean",
+      "line": 4043,
+      "theorem": "decodeProgram_encodeProgram_universal",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/CodecSoundness.lean",
+      "line": 4053,
+      "theorem": "compile_encodeProgram_decodeProgram_run_sound",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/CheckerSoundness.lean",
+      "line": 168,
+      "theorem": "strEq_eq",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/CheckerSoundness.lean",
+      "line": 197,
+      "theorem": "ftypeBeq_eq",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/CheckerSoundness.lean",
+      "line": 218,
+      "theorem": "expectTy_ok_eq",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/CheckerSoundness.lean",
+      "line": 1496,
+      "theorem": "checkExpr_sound",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/CheckerSoundness.lean",
+      "line": 1903,
+      "theorem": "checkStmt_sound",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/CheckerSoundness.lean",
+      "line": 2125,
+      "theorem": "checkStmts_sound",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/CheckerSoundness.lean",
+      "line": 2622,
+      "theorem": "checkProgram_sound",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/CheckerSoundness.lean",
+      "line": 2702,
+      "theorem": "checked_compiled_vm_sound",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/ProseSoundness.lean",
+      "line": 2055,
+      "theorem": "lex_emitProgram_eq",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/ProseSoundness.lean",
+      "line": 4803,
+      "theorem": "parseTokens_emitProgramToks",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/ProseSoundness.lean",
+      "line": 4879,
+      "theorem": "parseSource_emitProgram_universal",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/ProseSoundness.lean",
+      "line": 4992,
+      "theorem": "emitProgram_unresolveProgram",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/ProseSoundness.lean",
+      "line": 5775,
+      "theorem": "normalizeProgram_unresolve_idempotent",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/ProseSoundness.lean",
+      "line": 5838,
+      "theorem": "checkProgram_unresolve_idempotent",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/ProseSoundness.lean",
+      "line": 5869,
+      "theorem": "parseSource_checkProgram_emitProgram_universal",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/ProseSoundness.lean",
+      "line": 5881,
+      "theorem": "emitProgram_parse_check_compile_vm_sound",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostCompiler.lean",
+      "line": 10258,
+      "theorem": "selfHostCompiler_wfProse",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostCompiler.lean",
+      "line": 10450,
+      "theorem": "selfHostCompiler_normalize",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostCompiler.lean",
+      "line": 10455,
+      "theorem": "selfHostCompiler_checks",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostCompiler.lean",
+      "line": 10459,
+      "theorem": "selfHostCompiler_wfVM",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostCompiler.lean",
+      "line": 10463,
+      "theorem": "selfHostSource_parse_check",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostCore.lean",
+      "line": 579,
+      "theorem": "evalCallFuel_mono",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostCore.lean",
+      "line": 583,
+      "theorem": "evalWhileFuel_mono",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostCore.lean",
+      "line": 1147,
+      "theorem": "valBeq_encFType",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostCore.lean",
+      "line": 1394,
+      "theorem": "textSliceOneBased_utf8",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostCore.lean",
+      "line": 1462,
+      "theorem": "textJoinList_eq_foldr",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostBackend.lean",
+      "line": 591,
+      "theorem": "ev_escape_text",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostBackend.lean",
+      "line": 709,
+      "theorem": "ev_encode_arity_of_exprs",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostBackend.lean",
+      "line": 849,
+      "theorem": "ev_emit_expr",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostBackend.lean",
+      "line": 1229,
+      "theorem": "ev_emit_stmt",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostBackend.lean",
+      "line": 1399,
+      "theorem": "ev_emit_stmts",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostBackend.lean",
+      "line": 1427,
+      "theorem": "ev_join_lines_nl",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostBackend.lean",
+      "line": 1537,
+      "theorem": "ev_emit_program_bc",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostChecker.lean",
+      "line": 1346,
+      "theorem": "ev_norm_expr",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostChecker.lean",
+      "line": 1604,
+      "theorem": "ev_norm_stmt",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostChecker.lean",
+      "line": 1800,
+      "theorem": "ev_normalize_program",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostChecker.lean",
+      "line": 2118,
+      "theorem": "ev_check_expr",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostChecker.lean",
+      "line": 2526,
+      "theorem": "ev_check_stmt",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostChecker.lean",
+      "line": 2679,
+      "theorem": "ev_check_stmts",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostChecker.lean",
+      "line": 2730,
+      "theorem": "ev_check_program",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostParser.lean",
+      "line": 1192,
+      "theorem": "parseTokens_preserves_noNul",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostParser.lean",
+      "line": 3733,
+      "theorem": "ev_parse_program",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostSoundness.lean",
+      "line": 356,
+      "theorem": "lex_ok_toks_noNul",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostSoundness.lean",
+      "line": 512,
+      "theorem": "checkProgram_preserves_noNul",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostSoundness.lean",
+      "line": 2009,
+      "theorem": "ev_lex_source",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostSoundness.lean",
+      "line": 2026,
+      "theorem": "ev_main",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostSoundness.lean",
+      "line": 2056,
+      "theorem": "selfHost_eval_sound",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostSoundness.lean",
+      "line": 2077,
+      "theorem": "stage1BC_decode",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostSoundness.lean",
+      "line": 2092,
+      "theorem": "selfHost_stage1_vm_sound",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostSoundness.lean",
+      "line": 2132,
+      "theorem": "selfHost_fixpoint_theorem",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/SelfHostSoundness.lean",
+      "line": 2199,
+      "theorem": "selfHost_fixpoint_iterated",
       "verified": true
     },
     {
@@ -412,56 +903,356 @@
       "line": 1335,
       "theorem": "allFiveGatesPass_true",
       "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 144,
+      "theorem": "foldPart_one",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 169,
+      "theorem": "fold_tapeUndo",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 175,
+      "theorem": "tapeUndo_fold",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 195,
+      "theorem": "tapeBit_tapeUndo",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 211,
+      "theorem": "tapeRecovery",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 233,
+      "theorem": "tapeEncode_exact",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 240,
+      "theorem": "tapeShift_exact",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 244,
+      "theorem": "historicalTape_exact",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 308,
+      "theorem": "stepLeft_stepRight",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 318,
+      "theorem": "stepRight_stepLeft",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 344,
+      "theorem": "tapeReversible_bothDirections",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 351,
+      "theorem": "readHead_writeHead",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 358,
+      "theorem": "writeHead_preserves_rest",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 369,
+      "theorem": "writeHead_readHead",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 518,
+      "theorem": "decomposeTwo_spec",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 528,
+      "theorem": "dyadic_halts_at_one",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 551,
+      "theorem": "nonDyadic_never_halts_at_one",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 575,
+      "theorem": "nonDyadic_exact_periodic_orbit",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 691,
+      "theorem": "decideAutonomousTape_sound_complete",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 735,
+      "theorem": "verdict_5_8",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 738,
+      "theorem": "verdict_111_128",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 741,
+      "theorem": "verdict_1_3",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 744,
+      "theorem": "verdict_3_20",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 747,
+      "theorem": "verdict_13_80",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 750,
+      "theorem": "verdict_5_7",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 917,
+      "theorem": "tm_repeat_never_halts",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 1092,
+      "theorem": "tmRunCertified_sound",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 1139,
+      "theorem": "tmIncrementer_halts_verified",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 1145,
+      "theorem": "tmParity2_accept_verified",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 1150,
+      "theorem": "tmParity2_reject_verified",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 1157,
+      "theorem": "tmOscillator_loop_certified",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 1161,
+      "theorem": "tmOscillator_never_halts",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 1181,
+      "theorem": "sft_halting_reconciliation",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTapeAdmission.lean",
+      "line": 1209,
+      "theorem": "tape_gate1_registration_pass",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTapeAdmission.lean",
+      "line": 1213,
+      "theorem": "tape_gate2_census_pass",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTapeAdmission.lean",
+      "line": 1240,
+      "theorem": "tape_gate3_decision_pass",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTapeAdmission.lean",
+      "line": 1264,
+      "theorem": "tape_gate4_closure_pass",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTapeAdmission.lean",
+      "line": 1268,
+      "theorem": "tape_gate5_controls_pass",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTapeAdmission.lean",
+      "line": 1271,
+      "theorem": "tape_unique_survivor_is_tp00",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTapeAdmission.lean",
+      "line": 1282,
+      "theorem": "tapeAllFiveGatesPass_true",
+      "verified": true
     }
   ],
   "coverage_dependencies": [
     {
       "claim_id": "SFT-ROOT-THERE-IS-NO-NOTHING",
       "receipt_hash": "sha256:711864171e4d3a2f2734f0c2890965bcd81a0228349538751a3c80699c27d669",
-      "model_admitted": true
+      "model_admitted": true,
+      "modules": [
+        "Admission.lean",
+        "AutonomousTapeAdmission.lean"
+      ]
     },
     {
       "claim_id": "SFT-FOUNDATION-ONE-001",
       "receipt_hash": "sha256:68332624c276dc5d0ddfd568a26b95e20d7d5665fcdb7e825ff1b7b19bf1d51c",
-      "model_admitted": true
+      "model_admitted": true,
+      "modules": [
+        "Admission.lean",
+        "AutonomousTapeAdmission.lean"
+      ]
     },
     {
       "claim_id": "SFT-INFO-COMPRESSION-REDUNDANCY-001",
       "receipt_hash": "sha256:4d46ed451a5cd3c3a19fcb9d8b8cc3c32ffc8f92a9cc1d55cfb93f331023ee07",
-      "model_admitted": true
+      "model_admitted": true,
+      "modules": [
+        "Admission.lean"
+      ]
     },
     {
       "claim_id": "SFT-COMP-FORM-LANGUAGE-GRAMMAR-001",
       "receipt_hash": "sha256:9247a863bf580966b3db1091ef6024a0f4562506076136dce33acda2a6039d14",
-      "model_admitted": true
+      "model_admitted": true,
+      "modules": [
+        "Admission.lean"
+      ]
     },
     {
       "claim_id": "SFT-COMP-FORM-ABSTRACT-MACHINE-001",
       "receipt_hash": "sha256:2b2471771a06a549143d109bd88b40339b476c36ab65b278fd86a7b54adbdd1b",
-      "model_admitted": true
+      "model_admitted": true,
+      "modules": [
+        "Admission.lean",
+        "AutonomousTapeAdmission.lean"
+      ]
     },
     {
       "claim_id": "SFT-COMP-SEM-TYPE-001",
       "receipt_hash": "sha256:f62ebd67f072c2e126b16d47d16cf1982426bc5c333be0c79d9148e43a505620",
-      "model_admitted": true
+      "model_admitted": true,
+      "modules": [
+        "Admission.lean"
+      ]
     },
     {
       "claim_id": "SFT-COMP-SEM-COMPILATION-001",
       "receipt_hash": "sha256:1d1314650abf2f20bb952ce22c2d83de00e3bb90fa515fb5f25560c3e3bb96ae",
-      "model_admitted": true
+      "model_admitted": true,
+      "modules": [
+        "Admission.lean"
+      ]
+    },
+    {
+      "claim_id": "SFT-FOUNDATION-FOLD-DYNAMICS-001",
+      "receipt_hash": "sha256:ffaa7c3740dd747aecfc858391cec140dd6c1b3c8ab219ca798fccfc1785b675",
+      "model_admitted": true,
+      "modules": [
+        "AutonomousTapeAdmission.lean"
+      ]
+    },
+    {
+      "claim_id": "SFT-COMP-FORM-UNIVERSALITY-001",
+      "receipt_hash": "sha256:83a401709b86991de5f38a49e7794379ea0c041fb2a406a245f900bf11bcb598",
+      "model_admitted": true,
+      "modules": [
+        "AutonomousTapeAdmission.lean"
+      ]
+    },
+    {
+      "claim_id": "SFT-COMP-CBL-HALTING-001",
+      "receipt_hash": "sha256:a33ae0f08db036bcde17a25eb3d6605dcfbcd3fa0492176faaf553110d2368e2",
+      "model_admitted": true,
+      "modules": [
+        "AutonomousTapeAdmission.lean"
+      ]
+    },
+    {
+      "claim_id": "SFT-QUANTUM-REVX-TAPE-MACHINE-006",
+      "receipt_hash": "sha256:e8e58c21f295a561303c01aef080746002f60b6e468924ed0866027ff08852eb",
+      "model_admitted": true,
+      "modules": [
+        "AutonomousTapeAdmission.lean"
+      ]
     }
   ],
   "fixpoint_artifacts": {
-    "compiler_fp_lines": 3610,
-    "compiler_fp_bytes": 141871,
-    "compiler_fp_sha256": "d534d48c419df38915b2ff4876425c736feef40069046c0e29786388bc811ce5",
-    "stage1_sftbc_sha256": "12ee20bc0b8f503b1c65f9ecd630ee430134caf37c309b709ddb2b01ee790e23",
-    "stage2_sftbc_sha256": "12ee20bc0b8f503b1c65f9ecd630ee430134caf37c309b709ddb2b01ee790e23",
-    "stage3_sftbc_sha256": "12ee20bc0b8f503b1c65f9ecd630ee430134caf37c309b709ddb2b01ee790e23",
-    "stage_bytes": 88026,
-    "stage_lines": 10868,
-    "hello_world_sftbc_sha256": "6a8970aef00d244be9cf232c6fc191b5837d945ad056988c944ee74ef6da687f",
-    "fold_labyrinth_sftbc_sha256": "5e22adc6217af5f9d00c0f6d7c7c7becdb8f98e0f3b73149e84bb2a0eed52e3a",
+    "compiler_fp_lines": 3721,
+    "compiler_fp_bytes": 148383,
+    "compiler_fp_sha256": "95c37d8647d963453082250ae597000dc7e9e781e7c2d4b3845cd8d038bd73ea",
+    "stage1_sftbc_sha256": "9337f65e2c2da2a2b22b8248314b7ccd59618964f7b14a8343854b2726f03761",
+    "stage2_sftbc_sha256": "9337f65e2c2da2a2b22b8248314b7ccd59618964f7b14a8343854b2726f03761",
+    "stage3_sftbc_sha256": "9337f65e2c2da2a2b22b8248314b7ccd59618964f7b14a8343854b2726f03761",
+    "stage_bytes": 91710,
+    "stage_lines": 11215,
+    "hello_world_fp_sha256": "e3382c72b18aa2ebeba98cc2565909c6de3b5e3d702d3375f7520798613b1559",
+    "hello_world_sftbc_sha256": "eee46d019452254f0a29e8e2b098474a57f487164e43717d613aea3d0e3f3a2f",
+    "fold_labyrinth_fp_sha256": "61980708edd02db83c92ad85801c3997536c5b866867efc5242b059ff55fcc6c",
+    "fold_labyrinth_sftbc_sha256": "1c30776350708ed6061397d9e18c9e2cf3a63c874f7426aa6790931ba19a9781",
+    "autonomous_turing_tape_fp_sha256": "907fd064b8b08b95c86720248147839e1f68e7dbd8f2e39e23ea00e6dc040a84",
+    "autonomous_turing_tape_sftbc_sha256": "e6f3349ab7955a107bac0173e524b83b4c187e4565afb2f06c8d29523dc62dd1",
     "pos_sft_physics_sftbc_sha256": "640d9173e77caede6b6ff9f060400df3add90716a94992da2a393f126a4e535a"
   }
 }

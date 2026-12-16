@@ -201,7 +201,7 @@ mutual
       | .ok (lhs, rest) => parseOrTail fuel lhs rest
 
   def parseOrTail : Nat → Expr → List Token → Except String (Expr × List Token)
-    | 0, lhs, rest => .ok (lhs, rest)
+    | 0, _, _ => .error "or tail parser fuel exhausted"
     | fuel + 1, lhs, rest =>
       match rest with
       | .tWord s :: r1 =>
@@ -227,7 +227,7 @@ mutual
       | .ok (lhs, rest) => parseAndTail fuel lhs rest
 
   def parseAndTail : Nat → Expr → List Token → Except String (Expr × List Token)
-    | 0, lhs, rest => .ok (lhs, rest)
+    | 0, _, _ => .error "and tail parser fuel exhausted"
     | fuel + 1, lhs, rest =>
       match rest with
       | .tWord s :: r1 =>
@@ -266,7 +266,7 @@ mutual
       | .ok (lhs, rest) => parseAddTail fuel lhs rest
 
   def parseAddTail : Nat → Expr → List Token → Except String (Expr × List Token)
-    | 0, lhs, rest => .ok (lhs, rest)
+    | 0, _, _ => .error "add tail parser fuel exhausted"
     | fuel + 1, lhs, rest =>
       match parseAddOp? rest with
       | none => .ok (lhs, rest)
@@ -283,7 +283,7 @@ mutual
       | .ok (lhs, rest) => parseMulTail fuel lhs rest
 
   def parseMulTail : Nat → Expr → List Token → Except String (Expr × List Token)
-    | 0, lhs, rest => .ok (lhs, rest)
+    | 0, _, _ => .error "mul tail parser fuel exhausted"
     | fuel + 1, lhs, rest =>
       match parseMulOp? rest with
       | none => .ok (lhs, rest)
@@ -328,7 +328,7 @@ mutual
       | .ok (base, rest) => parsePostfixTail fuel base rest
 
   def parsePostfixTail : Nat → Expr → List Token → Except String (Expr × List Token)
-    | 0, base, rest => .ok (base, rest)
+    | 0, _, _ => .error "postfix tail parser fuel exhausted"
     | fuel + 1, base, rest =>
       match rest with
       | .tAposS :: r1 =>

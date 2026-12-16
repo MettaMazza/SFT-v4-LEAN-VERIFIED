@@ -1,4 +1,4 @@
-# Prefix-Free SFT-VM Bytecode (`.sftbc`) & Virtual Machine Architecture
+# Prefix-Free SFT-VM Bytecode (`.sftbc`) & Virtual Machine Architecture (Version 2.0)
 
 **Formal Source of Truth:** `SFT/Applications/FoldProse/{Bytecode,VM,Compiler,Soundness,CodecSoundness}.lean`
 
@@ -14,7 +14,7 @@ The **SFT-VM** is a structured, fuel-bounded, prefix-free stack machine derived 
    - Zero-argument function/choice arities encode as `EMPTY`; positive arities $k \ge 1$ encode as `N <k>`.
    - Booleans encode as `PB T` and `PB F`.
    - Exact parts and ratios encode as pairs of reduced positive counts (`PP <num> <den>`, `PR <num> <den>`).
-3. **Structured Control Flow**: `IF ... ELSE ... END`, `WH ... DO ... END`, and `CK ... ARM ... DO ... END ... END` are tree-structured bytecode blocks rather than raw numeric jump offsets—eliminating jump-table arithmetic, preventing invalid jump targets, and enabling direct structural induction in both `Soundness.lean` and `CodecSoundness.lean`.
+3. **Structured Control Flow**: `IF ... ELSE ... END`, `WH ... DO ... END`, and `CK ... ARM ... DO ... END ... END` are tree-structured bytecode blocks rather than raw numeric jump offsets—eliminating jump-table arithmetic, preventing invalid jump targets, and enabling direct structural induction in `Soundness.lean`, `CodecSoundness.lean`, and `SelfHostBackend.lean`.
 
 ---
 
@@ -38,8 +38,8 @@ HALT
 
 Every tag is distinct and no tag is a prefix of another under token-word concatenation (`CompressionPrefix.prefixFree opcodeCodebook = true`).
 
-### 2.2 Escaped Text Encoding (`PT "..."`)
-String literals serialize as `PT "<escaped>"` where byte values `10` (LF), `9` (TAB), `13` (CR), `34` (`"`), and `92` (`\`) escape as `\n`, `\t`, `\r`, `\"`, and `\\`. `CodecSoundness.parsePTLine_encodeEscapedText` proves universally that for every ASCII text `s`, `parsePTLine (strApp "PT " (encodeEscapedText s)) = .ok s`.
+### 2.2 Full Multi-Byte UTF-8 Escaped Text Encoding (`PT "..."`)
+String literals serialize as `PT "<escaped>"` where byte values `10` (LF), `9` (TAB), `13` (CR), `34` (`"`), and `92` (`\`) escape as `\n`, `\t`, `\r`, `\"`, and `\\`, while all non-escaped UTF-8 bytes—including full 2-, 3-, and 4-byte Unicode scalar encodings across `[0x0080, 0xD7FF] ∪ [0xE000, 0x10FFFF]`—are preserved verbatim. `CodecSoundness.decode_utf8Encode` and `CodecSoundness.parsePTLine_encodeEscapedText` prove universally with zero axioms that for **every** multi-byte UTF-8 `String` `s` (`∀ s : String`), `parsePTLine (strApp "PT " (encodeEscapedText s)) = .ok s`.
 
 ---
 
@@ -52,11 +52,11 @@ String literals serialize as `PT "<escaped>"` where byte values `10` (LF), `9` (
 | 3 | `iPushRatio r` | `PR <num> <den>` | `S -> S, vRatio r` | Push reduced exact `PositiveFraction` |
 | 4 | `iPushEmptyOne` | `PE` | `S -> S, vScalar emptyOne` | Push exact cancellation scalar `empty_one` |
 | 5 | `iPushBool b` | `PB T` / `PB F` | `S -> S, vBool b` | Push Boolean literal |
-| 6 | `iPushText s` | `PT "<escaped>"` | `S -> S, vText s` | Push escaped `Text` literal |
+| 6 | `iPushText s` | `PT "<escaped>"` | `S -> S, vText s` | Push escaped multi-byte UTF-8 `Text` literal |
 | 7 | `iPushEmptyList` | `PL` | `S -> S, vList []` | Push empty homogeneous list |
 | 8 | `iLoadVar v` | `LV <v>` | `S -> S, env[v]` | Load bound local/parameter variable `v` |
 | 9 | `iUnOp op` | `UO <tag>` | `S, x -> S, applyUnOp op x` | Apply one of 24 unary operators (`NOT`..`TJN`) |
-| 10 | `iBinOp op` | `BO <tag>` | `S, a, b -> S, applyBinOp op a b` | Apply one of 25 binary operators (`ADD`..`LPP`) |
+| 10 | `iBinOp op` | `BO <tag>` | `S, a, b -> S, applyBinOp op a b` | Apply one of 25 binary operators (`ADD`..`LPP`, including `IMU`) |
 | 11 | `iListSet` | `LS` | `S, xs, pos, v -> S, xs'` | Replace 1-based element `pos` in `xs` with `v` |
 | 12 | `iTextSlice` | `TS` | `S, t, st, len -> S, sub` | Extract 1-based slice of positive length `len` |
 | 13 | `iMakeRecord r fs` | `MR <r>` / `F <f>`* / `END` | `S, v1..vn -> S, vRecord r [(f1,v1)..]` | Pop $n$ field values and construct record `r` |
@@ -75,16 +75,16 @@ String literals serialize as `PT "<escaped>"` where byte values `10` (LF), `9` (
 
 ---
 
-## 4. Compilation & Universal Codec Soundness
+## 4. Compilation & Universal Full-UTF-8 Codec Soundness
 
 ### 4.1 Structured Compilation (`Compiler.lean`)
 `compileExpr` emits postfix stack instructions (`compileExpr l ++ compileExpr r ++ [.iBinOp op]`), `compileStmt` emits statement instructions with nested structured blocks, and `compileProgram` maps `compileFn` across all functions. Because `VM.execInstrs` executes the exact same `applyUnOp`/`applyBinOp` semantics and threads the exact same `Env` and `IOState` as `Semantics.evalProgram`, `Soundness.compileProgram_sound` proves:
 
 $$\forall\, p : \mathrm{Program},\; \forall\, \mathrm{fuel} : \mathbb{N},\; \forall\, \mathrm{io} : \mathrm{IOState},\quad \mathrm{runVM}(\mathrm{compileProgram}\;p)\;\mathrm{fuel}\;\mathrm{io} = \mathrm{evalProgram}\;p\;\mathrm{fuel}\;\mathrm{io}.$$
 
-### 4.2 Universal Codec Round-Trip (`CodecSoundness.lean`)
-Every `VMProgram` whose identifiers are non-empty space-free ASCII words (`IsSafeWord`) and whose string literals are ASCII (`IsAsciiText`) satisfies `WellFormedVMProgram p`. Under zero axioms, `CodecSoundness.decodeLines_encodeLines_universal` proves:
+### 4.2 Universal Full Multi-Byte UTF-8 Single-String Codec Round-Trip (`CodecSoundness.lean`)
+Every `VMProgram` whose identifiers are non-empty space-free ASCII words (`IsSafeWord`)—with **unrestricted arbitrary multi-byte UTF-8 `Text` literals** in every `iPushText` instruction—satisfies `WellFormedVMProgram p`. Under zero axioms, `CodecSoundness` proves both line-level (`decodeLines_encodeLines_universal`) and full single-string `.sftbc` wire inversion (`splitLines_encodeProgram_universal`, `decodeProgram_encodeProgram_universal`):
 
-$$\forall\, p : \mathrm{VMProgram},\quad \mathrm{WellFormedVMProgram}\;p \implies \mathrm{decodeLines}(\mathrm{encodeLines}\;p) = \mathrm{Except.ok}\;p.$$
+$$\forall\, p : \mathrm{VMProgram},\quad \mathrm{WellFormedVMProgram}\;p \implies \mathrm{decodeProgram}(\mathrm{encodeProgram}\;p) = \mathrm{Except.ok}\;p.$$
 
-Composing this with `Soundness.compileProgram_sound` gives the end-to-end theorem `CodecSoundness.compile_encode_decode_run_sound`: compiling a FoldProse program, serializing it to `.sftbc` lines, decoding it back into a `VMProgram`, and executing it on the SFT-VM yields the exact reference evaluation outcome `evalProgram p fuel io`—with zero axioms anywhere in the chain.
+Composing this with `Soundness.compileProgram_sound` yields the end-to-end single-string theorem `CodecSoundness.compile_encodeProgram_decodeProgram_run_sound`: compiling any well-formed FoldProse program, serializing it to a single `.sftbc` file string, decoding it back via `decodeProgram`, and executing it on the SFT-VM yields the exact reference evaluation outcome `evalProgram p fuel io`—with zero axioms anywhere in the chain.

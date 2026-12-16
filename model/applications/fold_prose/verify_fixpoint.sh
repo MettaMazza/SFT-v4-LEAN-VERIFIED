@@ -82,12 +82,15 @@ verify_program() {
 }
 
 echo ""
-echo "[5/7] Verifying Demo 1 (hello_world.fp), Demo 2 (fold_labyrinth.fp), and SFT Physics suite..."
-verify_program "hello_world" "$APP/demos/hello_world.fp"
+echo "[5/7] Verifying Demo 1 (hello_world.fp), Demo 2 (fold_labyrinth.fp), Demo 3 (autonomous_turing_tape.fp), and SFT Physics suite..."
+verify_program "hello_world" "$APP/demos/hello_world.fp" "$APP/demos/hello_playthrough.txt"
 cp "$OUT/hello_world_stage2.sftbc" "$APP/.build/demos/hello_world.sftbc"
 
 verify_program "fold_labyrinth" "$APP/demos/fold_labyrinth.fp" "$APP/demos/labyrinth_playthrough.txt"
 cp "$OUT/fold_labyrinth_stage2.sftbc" "$APP/.build/demos/fold_labyrinth.sftbc"
+
+verify_program "autonomous_turing_tape" "$APP/demos/autonomous_turing_tape.fp" "$APP/demos/tape_playthrough.txt"
+cp "$OUT/autonomous_turing_tape_stage2.sftbc" "$APP/.build/demos/autonomous_turing_tape.sftbc"
 
 verify_program "pos_sft_physics" "$APP/tests/pos_sft_physics.fp"
 
@@ -95,7 +98,7 @@ echo ""
 echo "[6/7] Verifying canonical Fluid Prose emit-prose round-trip..."
 "$BIN" emit-prose "$APP/demos/hello_world.fp" > "$OUT/hello_reemit.fp"
 "$BIN" run "$OUT/stage2.sftbc" --source "$OUT/hello_reemit.fp" --fuel 1000000 > "$OUT/hello_reemit.sftbc"
-"$BIN" run "$OUT/hello_reemit.sftbc" > "$OUT/hello_reemit.out"
+"$BIN" run "$OUT/hello_reemit.sftbc" --input "$APP/demos/hello_playthrough.txt" > "$OUT/hello_reemit.out"
 cmp -s "$OUT/hello_world_eval.out" "$OUT/hello_reemit.out"
 echo "[PASS] Fluid Prose emit-prose -> stage2 compile -> SFT-VM output exact match!"
 

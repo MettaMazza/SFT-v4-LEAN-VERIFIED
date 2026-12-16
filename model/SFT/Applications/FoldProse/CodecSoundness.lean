@@ -186,11 +186,10 @@ private theorem nat_ten_mul_gt {q : Nat} (hq : 0 < q) : q < 10 * q := by
   rw [Nat.add_comm]
   exact Nat.lt_add_of_pos_right (Nat.mul_pos hq (by decide : 0 < 9))
 
-private theorem charOfNat_eq (c : Char) (h : c.val.toNat ≤ 127) :
+theorem charOfNat_eq_any (c : Char) :
     Char.ofNat c.val.toNat = c := by
-  have hv : c.val.toNat.isValidChar := Or.inl (Nat.lt_trans (Nat.lt_succ_of_le h) (by decide : 128 < 0xd800))
   unfold Char.ofNat
-  rw [dite_eq_left hv]
+  rw [dite_eq_left c.valid]
   cases c with
   | mk cv hc =>
     cases cv with
@@ -199,6 +198,100 @@ private theorem charOfNat_eq (c : Char) (h : c.val.toNat ≤ 127) :
       | ofFin f =>
         cases f with
         | mk n hn => rfl
+
+private theorem charOfNat_eq (c : Char) (_h : c.val.toNat ≤ 127) :
+    Char.ofNat c.val.toNat = c := charOfNat_eq_any c
+
+private theorem char_val_lt_max (c : Char) : c.val.toNat < 1114112 := by
+  cases c.valid with
+  | inl h => exact Nat.lt_trans h (by decide : 0xd800 < 1114112)
+  | inr h => exact h.2
+
+private theorem nat_add_sub_cancel_right (a b : Nat) : a + b - b = a := by
+  rw [Nat.add_comm]
+  exact nat_add_sub_cancel_left b a
+
+private theorem nat_div_lt_of_lt_mul {n a b : Nat} (hb : 0 < b) (h : n < a * b) : n / b < a := by
+  cases Nat.lt_or_ge (n / b) a with
+  | inl hlt => exact hlt
+  | inr hge =>
+    have h1 : a * b ≤ (n / b) * b := Nat.mul_le_mul_right b hge
+    have h2 : (n / b) * b ≤ n := by
+      rw [Nat.mul_comm]
+      have h3 := Nat.le_add_left (b * (n / b)) (n % b)
+      rw [remainderQuotient n b hb] at h3
+      exact h3
+    exact False.elim (Nat.lt_irrefl n (Nat.lt_of_lt_of_le h (Nat.le_trans h1 h2)))
+
+private theorem nat_mod_eq_of_lt {x d : Nat} (hx : x < d) : x % d = x := by
+  have hd : 0 < d := Nat.lt_of_le_of_lt (Nat.zero_le x) hx
+  have hq : x / d = 0 := by
+    have hlt : x / d < 1 := nat_div_lt_of_lt_mul hd (by rw [Nat.one_mul]; exact hx)
+    cases hqd : x / d with
+    | zero => rfl
+    | succ m =>
+      rw [hqd] at hlt
+      exact False.elim (Nat.not_lt_zero m (Nat.lt_of_succ_lt_succ hlt))
+  have hrq := remainderQuotient x d hd
+  rw [hq, Nat.mul_zero, Nat.add_zero] at hrq
+  exact hrq
+
+private theorem nat_div_unique {n d q r : Nat} (hr : r < d) (heq : r + d * q = n) : n / d = q := by
+  have hd : 0 < d := Nat.lt_of_le_of_lt (Nat.zero_le r) hr
+  have hrq := remainderQuotient n d hd
+  have hmod := Nat.mod_lt n hd
+  cases Nat.lt_or_ge (n / d) q with
+  | inl hlt =>
+    have h1 : d * ((n / d) + 1) ≤ d * q := Nat.mul_le_mul_left d hlt
+    have h2 : n < d * ((n / d) + 1) := by
+      have hlt' : n % d + d * (n / d) < d + d * (n / d) := Nat.add_lt_add_right hmod (d * (n / d))
+      rw [hrq, Nat.add_comm d (d * (n / d))] at hlt'
+      exact hlt'
+    have h3 : d * q ≤ n := by
+      have hle' := Nat.le_add_left (d * q) r
+      rw [heq] at hle'
+      exact hle'
+    exact False.elim (Nat.lt_irrefl n (Nat.lt_of_lt_of_le h2 (Nat.le_trans h1 h3)))
+  | inr hge =>
+    cases Nat.lt_or_ge q (n / d) with
+    | inl hlt2 =>
+      have h1 : d * (q + 1) ≤ d * (n / d) := Nat.mul_le_mul_left d hlt2
+      have h2 : n < d * (q + 1) := by
+        have hlt' : r + d * q < d + d * q := Nat.add_lt_add_right hr (d * q)
+        rw [heq, Nat.add_comm d (d * q)] at hlt'
+        exact hlt'
+      have h3 : d * (n / d) ≤ n := by
+        have hle' := Nat.le_add_left (d * (n / d)) (n % d)
+        rw [hrq] at hle'
+        exact hle'
+      exact False.elim (Nat.lt_irrefl n (Nat.lt_of_lt_of_le h2 (Nat.le_trans h1 h3)))
+    | inr hge2 => exact Nat.le_antisymm hge2 hge
+
+private theorem nat_add_mul (a b c : Nat) : (a + b) * c = a * c + b * c := by
+  rw [Nat.mul_comm, Nat.mul_add, Nat.mul_comm c a, Nat.mul_comm c b]
+
+private theorem nat_mul_assoc (a b c : Nat) : (a * b) * c = a * (b * c) := by
+  induction c with
+  | zero => rfl
+  | succ k ih => rw [Nat.mul_succ, ih, Nat.mul_succ, Nat.mul_add]
+
+private theorem nat_div_div_eq (n a b : Nat) (ha : 0 < a) (hb : 0 < b) :
+    (n / a) / b = n / (a * b) := by
+  have hrm0 := remainderQuotient n a ha
+  have hrm1 := remainderQuotient (n / a) b hb
+  have hr0 : n % a < a := Nat.mod_lt n ha
+  have hr1 : (n / a) % b < b := Nat.mod_lt (n / a) hb
+  have hremLt : n % a + a * ((n / a) % b) < a * b := by
+    have h1 : n % a + a * ((n / a) % b) < a + a * ((n / a) % b) :=
+      Nat.add_lt_add_right hr0 (a * ((n / a) % b))
+    have h2 : a + a * ((n / a) % b) = a * ((n / a) % b + 1) := by
+      rw [Nat.mul_succ, Nat.add_comm]
+    have h3 : a * ((n / a) % b + 1) ≤ a * b := Nat.mul_le_mul_left a hr1
+    rw [h2] at h1
+    exact Nat.lt_of_lt_of_le h1 h3
+  have heq : (n % a + a * ((n / a) % b)) + (a * b) * ((n / a) / b) = n := by
+    rw [Nat.add_assoc, nat_mul_assoc, ← Nat.mul_add, hrm1, hrm0]
+  exact (nat_div_unique hremLt heq).symm
 
 private theorem bytesLoop (bs : List UInt8) (acc : ByteArray) :
     (List.toByteArray.loop bs acc).data.toList = acc.data.toList ++ bs := by
@@ -220,6 +313,15 @@ private theorem stringEqOfByteArray {a b : String} (h : a.toByteArray = b.toByte
   cases b
   cases h
   rfl
+
+theorem string_eq_ofList_exists (s : String) : ∃ cs : List Char, s = String.ofList cs := by
+  cases s with
+  | ofByteArray ba hvalid =>
+    cases hvalid with
+    | intro cs heq =>
+      refine ⟨cs, ?_⟩
+      cases heq
+      rfl
 
 theorem strApp_ofList (a b : List Char) :
     strApp (String.ofList a) (String.ofList b) = String.ofList (a ++ b) := by
@@ -243,6 +345,307 @@ theorem strApp_ofList (a b : List Char) :
             rfl
   exact stringEqOfByteArray hba
 
+/-! ### 1b. Universal Multi-Byte UTF-8 Encode/Decode Round-Trip (Zero Axioms) -/
+
+theorem utf8EncodeChar_len_pos (c : Char) : 1 ≤ (String.utf8EncodeChar c).length := by
+  unfold String.utf8EncodeChar
+  dsimp only
+  cases Nat.decLe c.val.toNat 127 with
+  | isTrue h1 => rw [ite_eq_left h1]; exact Nat.le_refl 1
+  | isFalse h1 =>
+    rw [ite_eq_right h1]
+    cases Nat.decLe c.val.toNat 2047 with
+    | isTrue h2 => rw [ite_eq_left h2]; exact Nat.le_succ_of_le (Nat.le_refl 1)
+    | isFalse h2 =>
+      rw [ite_eq_right h2]
+      cases Nat.decLe c.val.toNat 65535 with
+      | isTrue h3 => rw [ite_eq_left h3]; exact Nat.le_succ_of_le (Nat.le_succ_of_le (Nat.le_refl 1))
+      | isFalse h3 => rw [ite_eq_right h3]; exact Nat.le_succ_of_le (Nat.le_succ_of_le (Nat.le_succ_of_le (Nat.le_refl 1)))
+
+private theorem len_flatMap_utf8_ge (cs : List Char) :
+    cs.length ≤ (cs.flatMap String.utf8EncodeChar).length := by
+  induction cs with
+  | nil => exact Nat.le_refl 0
+  | cons c rest ih =>
+    change rest.length + 1 ≤ (String.utf8EncodeChar c ++ rest.flatMap String.utf8EncodeChar).length
+    rw [lenAppend, Nat.add_comm rest.length 1]
+    exact Nat.add_le_add (utf8EncodeChar_len_pos c) ih
+
+theorem decode_utf8EncodeChar_step (c : Char) (rest : List UInt8) (fuel : Nat) :
+    SFT.Host.Text.decode (fuel + 1) (String.utf8EncodeChar c ++ rest) =
+      c :: SFT.Host.Text.decode fuel rest := by
+  let v := c.val.toNat
+  unfold String.utf8EncodeChar
+  dsimp only
+  cases Nat.decLe v 127 with
+  | isTrue h1 =>
+    rw [ite_eq_left h1]
+    change (if (UInt8.ofNat v).toNat < 128 then
+              Char.ofNat (UInt8.ofNat v).toNat :: SFT.Host.Text.decode fuel rest
+            else _) = c :: SFT.Host.Text.decode fuel rest
+    have ho : (UInt8.ofNat v).toNat = v := octetToNat v (Nat.lt_trans (Nat.lt_succ_of_le h1) (by decide : 128 < 256))
+    have hlt : (UInt8.ofNat v).toNat < 128 := by rw [ho]; exact Nat.lt_succ_of_le h1
+    rw [ite_eq_left hlt, ho, charOfNat_eq_any c]
+  | isFalse h1 =>
+    rw [ite_eq_right h1]
+    cases Nat.decLe v 2047 with
+    | isTrue h2 =>
+      rw [ite_eq_left h2]
+      let b0 := UInt8.ofNat (v / 64 % 32 + 192)
+      let b1 := UInt8.ofNat (v % 64 + 128)
+      change (if b0.toNat < 128 then _
+              else if b0.toNat < 224 then
+                Char.ofNat ((b0.toNat - 192) * 64 + (b1.toNat - 128)) :: SFT.Host.Text.decode fuel rest
+              else _) = c :: SFT.Host.Text.decode fuel rest
+      have hqLt : v / 64 < 32 := nat_div_lt_of_lt_mul (by decide : 0 < 64) (Nat.lt_succ_of_le h2)
+      have hqMod : v / 64 % 32 = v / 64 := nat_mod_eq_of_lt hqLt
+      have hrLt : v % 64 < 64 := Nat.mod_lt v (by decide : 0 < 64)
+      have hb0 : b0.toNat = v / 64 + 192 := by
+        change (UInt8.ofNat (v / 64 % 32 + 192)).toNat = v / 64 + 192
+        rw [hqMod]
+        exact octetToNat _ (Nat.lt_trans (Nat.add_lt_add_right hqLt 192) (by decide : 32 + 192 < 256))
+      have hb1 : b1.toNat = v % 64 + 128 :=
+        octetToNat _ (Nat.lt_trans (Nat.add_lt_add_right hrLt 128) (by decide : 64 + 128 < 256))
+      have hnot128 : ¬ b0.toNat < 128 := by
+        rw [hb0]
+        intro hlt
+        exact Nat.lt_irrefl 128 (Nat.lt_of_le_of_lt (Nat.le_trans (by decide : 128 ≤ 192) (Nat.le_add_left 192 (v / 64))) hlt)
+      have hlt224 : b0.toNat < 224 := by
+        rw [hb0]
+        exact Nat.add_lt_add_right hqLt 192
+      rw [ite_eq_right hnot128, ite_eq_left hlt224, hb0, hb1,
+          nat_add_sub_cancel_right, nat_add_sub_cancel_right]
+      have hrec : (v / 64) * 64 + v % 64 = v := by
+        rw [Nat.mul_comm, Nat.add_comm]
+        exact remainderQuotient v 64 (by decide : 0 < 64)
+      rw [hrec, charOfNat_eq_any c]
+    | isFalse h2 =>
+      rw [ite_eq_right h2]
+      cases Nat.decLe v 65535 with
+      | isTrue h3 =>
+        rw [ite_eq_left h3]
+        let b0 := UInt8.ofNat (v / 4096 % 16 + 224)
+        let b1 := UInt8.ofNat (v / 64 % 64 + 128)
+        let b2 := UInt8.ofNat (v % 64 + 128)
+        change (if b0.toNat < 128 then _
+                else if b0.toNat < 224 then _
+                else if b0.toNat < 240 then
+                  Char.ofNat ((b0.toNat - 224) * 4096 + (b1.toNat - 128) * 64 + (b2.toNat - 128)) ::
+                    SFT.Host.Text.decode fuel rest
+                else _) = c :: SFT.Host.Text.decode fuel rest
+        have hqLt : v / 4096 < 16 := nat_div_lt_of_lt_mul (by decide : 0 < 4096) (Nat.lt_succ_of_le h3)
+        have hqMod : v / 4096 % 16 = v / 4096 := nat_mod_eq_of_lt hqLt
+        have hr1Lt : v / 64 % 64 < 64 := Nat.mod_lt (v / 64) (by decide : 0 < 64)
+        have hr0Lt : v % 64 < 64 := Nat.mod_lt v (by decide : 0 < 64)
+        have hb0 : b0.toNat = v / 4096 + 224 := by
+          change (UInt8.ofNat (v / 4096 % 16 + 224)).toNat = v / 4096 + 224
+          rw [hqMod]
+          exact octetToNat _ (Nat.lt_trans (Nat.add_lt_add_right hqLt 224) (by decide : 16 + 224 < 256))
+        have hb1 : b1.toNat = v / 64 % 64 + 128 :=
+          octetToNat _ (Nat.lt_trans (Nat.add_lt_add_right hr1Lt 128) (by decide : 64 + 128 < 256))
+        have hb2 : b2.toNat = v % 64 + 128 :=
+          octetToNat _ (Nat.lt_trans (Nat.add_lt_add_right hr0Lt 128) (by decide : 64 + 128 < 256))
+        have hnot128 : ¬ b0.toNat < 128 := by
+          rw [hb0]
+          intro hlt
+          exact Nat.lt_irrefl 128 (Nat.lt_of_le_of_lt (Nat.le_trans (by decide : 128 ≤ 224) (Nat.le_add_left 224 _)) hlt)
+        have hnot224 : ¬ b0.toNat < 224 := by
+          rw [hb0]
+          intro hlt
+          exact Nat.lt_irrefl 224 (Nat.lt_of_le_of_lt (Nat.le_add_left 224 _) hlt)
+        have hlt240 : b0.toNat < 240 := by
+          rw [hb0]
+          exact Nat.add_lt_add_right hqLt 224
+        rw [ite_eq_right hnot128, ite_eq_right hnot224, ite_eq_left hlt240,
+            hb0, hb1, hb2, nat_add_sub_cancel_right, nat_add_sub_cancel_right, nat_add_sub_cancel_right]
+        have hdd : (v / 64) / 64 = v / 4096 := nat_div_div_eq v 64 64 (by decide) (by decide)
+        have hrec : (v / 4096) * 4096 + (v / 64 % 64) * 64 + v % 64 = v := by
+          rw [← hdd]
+          have h1 : ((v / 64) / 64) * 4096 + (v / 64 % 64) * 64 = (v / 64) * 64 := by
+            have h4096 : (4096 : Nat) = 64 * 64 := rfl
+            rw [h4096, ← nat_mul_assoc, ← nat_add_mul, Nat.mul_comm ((v / 64) / 64) 64, Nat.add_comm]
+            rw [remainderQuotient (v / 64) 64 (by decide : 0 < 64)]
+          rw [h1, Nat.mul_comm (v / 64) 64, Nat.add_comm]
+          exact remainderQuotient v 64 (by decide : 0 < 64)
+        rw [hrec, charOfNat_eq_any c]
+      | isFalse h3 =>
+        rw [ite_eq_right h3]
+        let b0 := UInt8.ofNat (v / 262144 % 8 + 240)
+        let b1 := UInt8.ofNat (v / 4096 % 64 + 128)
+        let b2 := UInt8.ofNat (v / 64 % 64 + 128)
+        let b3 := UInt8.ofNat (v % 64 + 128)
+        change (if b0.toNat < 128 then _
+                else if b0.toNat < 224 then _
+                else if b0.toNat < 240 then _
+                else
+                  Char.ofNat ((b0.toNat - 240) * 262144 + (b1.toNat - 128) * 4096 +
+                              (b2.toNat - 128) * 64 + (b3.toNat - 128)) ::
+                    SFT.Host.Text.decode fuel rest) = c :: SFT.Host.Text.decode fuel rest
+        have hvMax : v < 8 * 262144 := Nat.lt_trans (char_val_lt_max c) (by decide : 1114112 < 8 * 262144)
+        have hqLt : v / 262144 < 8 := nat_div_lt_of_lt_mul (by decide : 0 < 262144) hvMax
+        have hqMod : v / 262144 % 8 = v / 262144 := nat_mod_eq_of_lt hqLt
+        have hr2Lt : v / 4096 % 64 < 64 := Nat.mod_lt (v / 4096) (by decide : 0 < 64)
+        have hr1Lt : v / 64 % 64 < 64 := Nat.mod_lt (v / 64) (by decide : 0 < 64)
+        have hr0Lt : v % 64 < 64 := Nat.mod_lt v (by decide : 0 < 64)
+        have hb0 : b0.toNat = v / 262144 + 240 := by
+          change (UInt8.ofNat (v / 262144 % 8 + 240)).toNat = v / 262144 + 240
+          rw [hqMod]
+          exact octetToNat _ (Nat.lt_trans (Nat.add_lt_add_right hqLt 240) (by decide : 8 + 240 < 256))
+        have hb1 : b1.toNat = v / 4096 % 64 + 128 :=
+          octetToNat _ (Nat.lt_trans (Nat.add_lt_add_right hr2Lt 128) (by decide : 64 + 128 < 256))
+        have hb2 : b2.toNat = v / 64 % 64 + 128 :=
+          octetToNat _ (Nat.lt_trans (Nat.add_lt_add_right hr1Lt 128) (by decide : 64 + 128 < 256))
+        have hb3 : b3.toNat = v % 64 + 128 :=
+          octetToNat _ (Nat.lt_trans (Nat.add_lt_add_right hr0Lt 128) (by decide : 64 + 128 < 256))
+        have hnot128 : ¬ b0.toNat < 128 := by
+          rw [hb0]
+          intro hlt
+          exact Nat.lt_irrefl 128 (Nat.lt_of_le_of_lt (Nat.le_trans (by decide : 128 ≤ 240) (Nat.le_add_left 240 _)) hlt)
+        have hnot224 : ¬ b0.toNat < 224 := by
+          rw [hb0]
+          intro hlt
+          exact Nat.lt_irrefl 224 (Nat.lt_of_le_of_lt (Nat.le_trans (by decide : 224 ≤ 240) (Nat.le_add_left 240 _)) hlt)
+        have hnot240 : ¬ b0.toNat < 240 := by
+          rw [hb0]
+          intro hlt
+          exact Nat.lt_irrefl 240 (Nat.lt_of_le_of_lt (Nat.le_add_left 240 _) hlt)
+        rw [ite_eq_right hnot128, ite_eq_right hnot224, ite_eq_right hnot240,
+            hb0, hb1, hb2, hb3, nat_add_sub_cancel_right, nat_add_sub_cancel_right,
+            nat_add_sub_cancel_right, nat_add_sub_cancel_right]
+        have hdd1 : (v / 64) / 64 = v / 4096 := nat_div_div_eq v 64 64 (by decide) (by decide)
+        have hdd2 : (v / 4096) / 64 = v / 262144 := nat_div_div_eq v 4096 64 (by decide) (by decide)
+        have hrec : (v / 262144) * 262144 + (v / 4096 % 64) * 4096 + (v / 64 % 64) * 64 + v % 64 = v := by
+          rw [← hdd2]
+          have h1 : ((v / 4096) / 64) * 262144 + (v / 4096 % 64) * 4096 = (v / 4096) * 4096 := by
+            have h262 : (262144 : Nat) = 64 * 4096 := rfl
+            rw [h262, ← nat_mul_assoc, ← nat_add_mul, Nat.mul_comm ((v / 4096) / 64) 64, Nat.add_comm]
+            rw [remainderQuotient (v / 4096) 64 (by decide : 0 < 64)]
+          rw [h1, ← hdd1]
+          have h2 : ((v / 64) / 64) * 4096 + (v / 64 % 64) * 64 = (v / 64) * 64 := by
+            have h4096 : (4096 : Nat) = 64 * 64 := rfl
+            rw [h4096, ← nat_mul_assoc, ← nat_add_mul, Nat.mul_comm ((v / 64) / 64) 64, Nat.add_comm]
+            rw [remainderQuotient (v / 64) 64 (by decide : 0 < 64)]
+          rw [h2, Nat.mul_comm (v / 64) 64, Nat.add_comm]
+          exact remainderQuotient v 64 (by decide : 0 < 64)
+        rw [hrec, charOfNat_eq_any c]
+
+theorem decode_utf8Encode (cs : List Char) (fuel : Nat) (hf : cs.length ≤ fuel) :
+    SFT.Host.Text.decode fuel (cs.flatMap String.utf8EncodeChar) = cs := by
+  induction cs generalizing fuel with
+  | nil => cases fuel <;> rfl
+  | cons c rest ih =>
+    cases fuel with
+    | zero => exact False.elim (Nat.not_succ_le_zero _ hf)
+    | succ k =>
+      change SFT.Host.Text.decode (k + 1) (String.utf8EncodeChar c ++ rest.flatMap String.utf8EncodeChar) = c :: rest
+      rw [decode_utf8EncodeChar_step c _ k, ih k (Nat.le_of_succ_le_succ hf)]
+
+theorem chars_ofList_any (cs : List Char) :
+    SFT.Host.Text.chars (String.ofList cs) = cs := by
+  unfold SFT.Host.Text.chars
+  change SFT.Host.Text.decode (String.ofList cs).toByteArray.size (String.ofList cs).toByteArray.data.toList = cs
+  change SFT.Host.Text.decode (String.ofList cs).toByteArray.data.toList.length (String.ofList cs).toByteArray.data.toList = cs
+  rw [ofList_toByteArray_list cs]
+  exact decode_utf8Encode cs _ (len_flatMap_utf8_ge cs)
+
+theorem string_ofList_chars (s : String) :
+    String.ofList (SFT.Host.Text.chars s) = s := by
+  obtain ⟨cs, rfl⟩ := string_eq_ofList_exists s
+  rw [chars_ofList_any cs]
+
+private def AllBytesGe128 : List UInt8 → Prop
+  | [] => True
+  | b :: bs => 128 ≤ b.toNat ∧ AllBytesGe128 bs
+
+private def AllBytesRaw : List UInt8 → Prop
+  | [] => True
+  | b :: bs => b.toNat ≠ 34 ∧ b.toNat ≠ 92 ∧ AllBytesRaw bs
+
+private def AllBytesNoNL : List UInt8 → Prop
+  | [] => True
+  | b :: bs => b.toNat ≠ 10 ∧ AllBytesNoNL bs
+
+private theorem allBytesRaw_of_ge128 {bs : List UInt8} (h : AllBytesGe128 bs) : AllBytesRaw bs := by
+  induction bs with
+  | nil => trivial
+  | cons b rest ih =>
+    refine ⟨?_, ?_, ih h.2⟩
+    · intro heq; have hge := h.1; rw [heq] at hge; exact absurd hge (by decide)
+    · intro heq; have hge := h.1; rw [heq] at hge; exact absurd hge (by decide)
+
+private theorem allBytesNoNL_of_ge128 {bs : List UInt8} (h : AllBytesGe128 bs) : AllBytesNoNL bs := by
+  induction bs with
+  | nil => trivial
+  | cons b rest ih =>
+    refine ⟨?_, ih h.2⟩
+    intro heq; have hge := h.1; rw [heq] at hge; exact absurd hge (by decide)
+
+private theorem allBytesNoNL_append {a b : List UInt8} (ha : AllBytesNoNL a) (hb : AllBytesNoNL b) :
+    AllBytesNoNL (a ++ b) := by
+  induction a with
+  | nil => exact hb
+  | cons x rest ih => exact ⟨ha.1, ih ha.2⟩
+
+private theorem utf8EncodeChar_ge128 (c : Char) (hgt : ¬ c.val.toNat ≤ 127) :
+    AllBytesGe128 (String.utf8EncodeChar c) := by
+  let v := c.val.toNat
+  unfold String.utf8EncodeChar
+  dsimp only
+  rw [ite_eq_right hgt]
+  cases Nat.decLe v 2047 with
+  | isTrue h2 =>
+    rw [ite_eq_left h2]
+    have hqLt : v / 64 < 32 := nat_div_lt_of_lt_mul (by decide : 0 < 64) (Nat.lt_succ_of_le h2)
+    have hrLt : v % 64 < 64 := Nat.mod_lt v (by decide : 0 < 64)
+    have hb0 : (UInt8.ofNat (v / 64 % 32 + 192)).toNat = v / 64 + 192 := by
+      rw [nat_mod_eq_of_lt hqLt]
+      exact octetToNat _ (Nat.lt_trans (Nat.add_lt_add_right hqLt 192) (by decide : 32 + 192 < 256))
+    have hb1 : (UInt8.ofNat (v % 64 + 128)).toNat = v % 64 + 128 :=
+      octetToNat _ (Nat.lt_trans (Nat.add_lt_add_right hrLt 128) (by decide : 64 + 128 < 256))
+    refine ⟨?_, ?_, trivial⟩
+    · rw [hb0]; exact Nat.le_trans (by decide : 128 ≤ 192) (Nat.le_add_left 192 _)
+    · rw [hb1]; exact Nat.le_add_left 128 _
+  | isFalse h2 =>
+    rw [ite_eq_right h2]
+    cases Nat.decLe v 65535 with
+    | isTrue h3 =>
+      rw [ite_eq_left h3]
+      have hqLt : v / 4096 < 16 := nat_div_lt_of_lt_mul (by decide : 0 < 4096) (Nat.lt_succ_of_le h3)
+      have hr1Lt : v / 64 % 64 < 64 := Nat.mod_lt (v / 64) (by decide : 0 < 64)
+      have hr0Lt : v % 64 < 64 := Nat.mod_lt v (by decide : 0 < 64)
+      have hb0 : (UInt8.ofNat (v / 4096 % 16 + 224)).toNat = v / 4096 + 224 := by
+        rw [nat_mod_eq_of_lt hqLt]
+        exact octetToNat _ (Nat.lt_trans (Nat.add_lt_add_right hqLt 224) (by decide : 16 + 224 < 256))
+      have hb1 : (UInt8.ofNat (v / 64 % 64 + 128)).toNat = v / 64 % 64 + 128 :=
+        octetToNat _ (Nat.lt_trans (Nat.add_lt_add_right hr1Lt 128) (by decide : 64 + 128 < 256))
+      have hb2 : (UInt8.ofNat (v % 64 + 128)).toNat = v % 64 + 128 :=
+        octetToNat _ (Nat.lt_trans (Nat.add_lt_add_right hr0Lt 128) (by decide : 64 + 128 < 256))
+      refine ⟨?_, ?_, ?_, trivial⟩
+      · rw [hb0]; exact Nat.le_trans (by decide : 128 ≤ 224) (Nat.le_add_left 224 _)
+      · rw [hb1]; exact Nat.le_add_left 128 _
+      · rw [hb2]; exact Nat.le_add_left 128 _
+    | isFalse h3 =>
+      rw [ite_eq_right h3]
+      have hvMax : v < 8 * 262144 := Nat.lt_trans (char_val_lt_max c) (by decide : 1114112 < 8 * 262144)
+      have hqLt : v / 262144 < 8 := nat_div_lt_of_lt_mul (by decide : 0 < 262144) hvMax
+      have hr2Lt : v / 4096 % 64 < 64 := Nat.mod_lt (v / 4096) (by decide : 0 < 64)
+      have hr1Lt : v / 64 % 64 < 64 := Nat.mod_lt (v / 64) (by decide : 0 < 64)
+      have hr0Lt : v % 64 < 64 := Nat.mod_lt v (by decide : 0 < 64)
+      have hb0 : (UInt8.ofNat (v / 262144 % 8 + 240)).toNat = v / 262144 + 240 := by
+        rw [nat_mod_eq_of_lt hqLt]
+        exact octetToNat _ (Nat.lt_trans (Nat.add_lt_add_right hqLt 240) (by decide : 8 + 240 < 256))
+      have hb1 : (UInt8.ofNat (v / 4096 % 64 + 128)).toNat = v / 4096 % 64 + 128 :=
+        octetToNat _ (Nat.lt_trans (Nat.add_lt_add_right hr2Lt 128) (by decide : 64 + 128 < 256))
+      have hb2 : (UInt8.ofNat (v / 64 % 64 + 128)).toNat = v / 64 % 64 + 128 :=
+        octetToNat _ (Nat.lt_trans (Nat.add_lt_add_right hr1Lt 128) (by decide : 64 + 128 < 256))
+      have hb3 : (UInt8.ofNat (v % 64 + 128)).toNat = v % 64 + 128 :=
+        octetToNat _ (Nat.lt_trans (Nat.add_lt_add_right hr0Lt 128) (by decide : 64 + 128 < 256))
+      refine ⟨?_, ?_, ?_, ?_, trivial⟩
+      · rw [hb0]; exact Nat.le_trans (by decide : 128 ≤ 240) (Nat.le_add_left 240 _)
+      · rw [hb1]; exact Nat.le_add_left 128 _
+      · rw [hb2]; exact Nat.le_add_left 128 _
+      · rw [hb3]; exact Nat.le_add_left 128 _
+
 /-! ### 2. ASCII Character & Safe Identifier Predicates -/
 
 abbrev IsAsciiChar (c : Char) : Prop := c.val.toNat ≤ 127
@@ -253,7 +656,7 @@ def AllAscii : List Char → Prop
 
 def AllAsciiNoSpace : List Char → Prop
   | [] => True
-  | c :: cs => IsAsciiChar c ∧ c.val.toNat ≠ 32 ∧ AllAsciiNoSpace cs
+  | c :: cs => IsAsciiChar c ∧ (c.val.toNat ≠ 32 ∧ c.val.toNat ≠ 10) ∧ AllAsciiNoSpace cs
 
 def IsAsciiText (s : String) : Prop :=
   ∃ cs : List Char, s = String.ofList cs ∧ AllAscii cs
@@ -389,11 +792,9 @@ private theorem allNoSpace_of_allDigits {cs : List Char} (h : AllDigits cs) : Al
   induction cs with
   | nil => trivial
   | cons c rest ih =>
-    refine ⟨Nat.le_trans h.1.2 (by decide : 57 ≤ 127), ?_, ih h.2⟩
-    intro heq
-    have h48 := h.1.1
-    rw [heq] at h48
-    exact absurd h48 (by decide)
+    refine ⟨Nat.le_trans h.1.2 (by decide : 57 ≤ 127), ⟨?_, ?_⟩, ih h.2⟩
+    · intro heq; have h48 := h.1.1; rw [heq] at h48; exact absurd h48 (by decide)
+    · intro heq; have h48 := h.1.1; rw [heq] at h48; exact absurd h48 (by decide)
 
 private def foldDigits : List Char → Nat → Nat
   | [], acc => acc
@@ -789,7 +1190,7 @@ private theorem splitSpacesAux_scan_word (pref word suf : List Char)
         | nil => exact False.elim (Nat.not_lt_zero j hj)
         | cons _ rest ihn =>
           cases j with
-          | zero => exact hns.2.1
+          | zero => exact hns.2.1.1
           | succ m => exact ihn m (Nat.lt_of_succ_lt_succ hj) hns.2.2
       exact hfn word step hltW hw
     have hbeq : ((word.get ⟨step, hltW⟩).val.toNat == 32) = false := decide_eq_false hne32
@@ -1127,287 +1528,342 @@ private theorem unescapeLoop_succ (ba : ByteArray) (rem idx : Nat) (acc : List U
         else unescapeLoop ba rem (idx + 1) (ba.get idx h :: acc)
       else Except.error "unterminated string literal in PT instruction") := rfl
 
-private theorem unescapeLoop_step (pref cs : List Char) (hp : AllAscii pref) (hcs : AllAscii cs)
-    (acc : List UInt8) (rem : Nat) (hrem : (escapeTextChars cs).length + 1 ≤ rem) :
-    let full := pref ++ escapeTextChars cs ++ ['"']
-    unescapeLoop (String.ofList full).toByteArray rem pref.length acc =
-    .ok (String.ofList (SFT.Host.Text.decode (acc.reverse ++ cs.map (fun c => UInt8.ofNat c.val.toNat)).length
-          (acc.reverse ++ cs.map (fun c => UInt8.ofNat c.val.toNat)))) := by
+private theorem listGet_append_head {α : Type} (u : List α) (x : α) (v : List α)
+    (hj : u.length < (u ++ x :: v).length) :
+    (u ++ x :: v).get ⟨u.length, hj⟩ = x := by
+  induction u with
+  | nil => rfl
+  | cons _ urst ihu => exact ihu (Nat.lt_of_succ_lt_succ hj)
+
+private theorem listGet_append_second {α : Type} (u : List α) (x y : α) (v : List α)
+    (hj : u.length + 1 < (u ++ x :: y :: v).length) :
+    (u ++ x :: y :: v).get ⟨u.length + 1, hj⟩ = y := by
+  induction u with
+  | nil => rfl
+  | cons _ urst ihu => exact ihu (Nat.lt_of_succ_lt_succ hj)
+
+private theorem ba_get_of_list {ba : ByteArray} {u v : List UInt8} {x : UInt8}
+    (hba : ba.data.toList = u ++ x :: v) (hlt : u.length < ba.size) :
+    ba.get u.length hlt = x := by
+  rw [byteArray_get_eq_listGet]
+  have hlt2 : u.length < (u ++ x :: v).length := by rw [← hba]; exact hlt
+  exact (listGet_cast hba u.length hlt hlt2).trans (listGet_append_head u x v hlt2)
+
+private theorem ba_get_at {ba : ByteArray} {u v : List UInt8} {x : UInt8} {i : Nat}
+    (hi : i = u.length) (hba : ba.data.toList = u ++ x :: v) (hlt : i < ba.size) :
+    ba.get i hlt = x := by
+  cases hi
+  exact ba_get_of_list hba hlt
+
+private theorem ba_get2_of_list {ba : ByteArray} {u v : List UInt8} {x y : UInt8}
+    (hba : ba.data.toList = u ++ x :: y :: v) (hlt : u.length + 1 < ba.size) :
+    ba.get (u.length + 1) hlt = y := by
+  rw [byteArray_get_eq_listGet]
+  have hlt2 : u.length + 1 < (u ++ x :: y :: v).length := by rw [← hba]; exact hlt
+  exact (listGet_cast hba (u.length + 1) hlt hlt2).trans (listGet_append_second u x y v hlt2)
+
+private theorem unescapeLoop_raw_bytes (ba : ByteArray) (pref bs suf acc : List UInt8) (rem : Nat)
+    (hba : ba.data.toList = pref ++ bs ++ suf)
+    (hraw : AllBytesRaw bs)
+    (hrem : bs.length ≤ rem) :
+    unescapeLoop ba rem pref.length acc =
+      unescapeLoop ba (rem - bs.length) (pref.length + bs.length) (bs.reverse ++ acc) := by
+  induction bs generalizing pref acc rem with
+  | nil =>
+    change unescapeLoop ba rem pref.length acc = unescapeLoop ba (rem - 0) (pref.length + 0) acc
+    rw [Nat.add_zero, Nat.sub_zero]
+  | cons b rest ih =>
+    cases rem with
+    | zero => exact False.elim (Nat.not_succ_le_zero _ hrem)
+    | succ r =>
+      have hba1 : ba.data.toList = pref ++ b :: (rest ++ suf) := by
+        rw [hba, appendAssoc]
+        rfl
+      have hlt : pref.length < ba.size := by
+        change pref.length < ba.data.toList.length
+        rw [hba1, lenAppend]
+        exact Nat.lt_add_of_pos_right (Nat.zero_lt_succ _)
+      rw [unescapeLoop_succ, dite_eq_left hlt, ba_get_of_list hba1 hlt]
+      have hne34 : (b.toNat == 34) = false := decide_eq_false hraw.1
+      have hne92 : (b.toNat == 92) = false := decide_eq_false hraw.2.1
+      change (if (b.toNat == 34) = true then _ else if (b.toNat == 92) = true then _ else _) = _
+      rw [hne34, ite_false_eq, hne92, ite_false_eq]
+      let pref2 := pref ++ [b]
+      have hba2 : ba.data.toList = pref2 ++ rest ++ suf := by
+        rw [hba1]
+        change pref ++ b :: (rest ++ suf) = ((pref ++ [b]) ++ rest) ++ suf
+        rw [appendAssoc, appendAssoc]
+        rfl
+      have hlen2 : pref2.length = pref.length + 1 := by
+        change (pref ++ [b]).length = pref.length + 1
+        rw [lenAppend]; rfl
+      have hrem2 : rest.length ≤ r := Nat.le_of_succ_le_succ hrem
+      have hrec := ih pref2 (b :: acc) r hba2 hraw.2.2 hrem2
+      rw [hlen2] at hrec
+      rw [hrec]
+      have hsub : r + 1 - (rest.length + 1) = r - rest.length := Nat.succ_sub_succ r rest.length
+      have hidx : pref.length + 1 + rest.length = pref.length + (rest.length + 1) := by
+        rw [Nat.add_assoc, Nat.add_comm 1 rest.length]
+      change unescapeLoop ba (r - rest.length) (pref.length + 1 + rest.length) (rest.reverse ++ b :: acc) =
+             unescapeLoop ba (r + 1 - (rest.length + 1)) (pref.length + (rest.length + 1)) ((b :: rest).reverse ++ acc)
+      rw [hsub, hidx, reverse_cons, appendAssoc]
+      rfl
+
+private theorem unescapeLoop_step_utf8 (ba : ByteArray) (pref : List UInt8) (cs : List Char)
+    (acc : List UInt8) (rem : Nat)
+    (hba : ba.data.toList = pref ++ (escapeTextChars cs).flatMap String.utf8EncodeChar ++ [UInt8.ofNat 34])
+    (hrem : ((escapeTextChars cs).flatMap String.utf8EncodeChar).length + 1 ≤ rem) :
+    unescapeLoop ba rem pref.length acc =
+    .ok (String.ofList (SFT.Host.Text.decode
+          (acc.reverse ++ cs.flatMap String.utf8EncodeChar).length
+          (acc.reverse ++ cs.flatMap String.utf8EncodeChar))) := by
   induction cs generalizing pref acc rem with
   | nil =>
-    intro full
     cases rem with
     | zero => exact False.elim (Nat.not_succ_le_zero 0 hrem)
     | succ r =>
-      have hfullEq : full = pref ++ ['"'] := by
-        change (pref ++ []) ++ ['"'] = pref ++ ['"']
-        rw [appendNil]
-      have hfullAsc : AllAscii full := by
-        rw [hfullEq]
-        exact allAscii_append hp ⟨by decide, trivial⟩
-      have hsz := ascii_size full hfullAsc
-      have hflen : full.length = pref.length + 1 := by
-        rw [hfullEq, lenAppend]
-        rfl
-      have hlt : pref.length < full.length := by rw [hflen]; exact Nat.lt_succ_self _
-      have hltBa : pref.length < (String.ofList full).toByteArray.size := by rw [hsz]; exact hlt
-      rw [unescapeLoop_succ, dite_eq_left hltBa, ascii_get full hfullAsc pref.length hltBa hlt]
-      have hq : full.get ⟨pref.length, hlt⟩ = '"' := by
-        have hgetAt : ∀ (u : List Char) (c : Char) (hj : u.length < (u ++ [c]).length),
-            (u ++ [c]).get ⟨u.length, hj⟩ = c := by
-          intro u c hj
-          induction u with
-          | nil => rfl
-          | cons _ urst ihu => exact ihu (Nat.lt_of_succ_lt_succ hj)
-        have hcast := listGet_cast hfullEq pref.length hlt (by rw [← hfullEq]; exact hlt)
-        rw [hcast]
-        exact hgetAt pref '"' _
-      rw [hq]
-      change (if true = true then _ else _) = _
+      have hba1 : ba.data.toList = pref ++ UInt8.ofNat 34 :: [] := by
+        change ba.data.toList = (pref ++ []) ++ [UInt8.ofNat 34] at hba
+        rw [appendNil] at hba
+        exact hba
+      have hsz : ba.size = pref.length + 1 := by
+        change ba.data.toList.length = pref.length + 1
+        rw [hba1, lenAppend]; rfl
+      have hlt : pref.length < ba.size := by rw [hsz]; exact Nat.lt_succ_self _
+      rw [unescapeLoop_succ, dite_eq_left hlt, ba_get_of_list hba1 hlt]
+      change (if true = true then if (pref.length + 1 == ba.size) = true then _ else _ else _) = _
       rw [ite_true_eq]
-      have hszEq : (pref.length + 1 == (String.ofList full).toByteArray.size) = true := by
-        rw [hsz, hflen]
-        exact decide_eq_true rfl
+      have hszEq : (pref.length + 1 == ba.size) = true := by rw [hsz]; exact decide_eq_true rfl
       rw [hszEq, ite_true_eq]
       change Except.ok (String.ofList (SFT.Host.Text.decode acc.reverse.length acc.reverse)) =
              Except.ok (String.ofList (SFT.Host.Text.decode (acc.reverse ++ []).length (acc.reverse ++ [])))
       rw [appendNil]
   | cons c rest ih =>
-    intro full
-    have hfullAsc : AllAscii full :=
-      allAscii_append (allAscii_append hp (allAscii_escapeTextChars (c :: rest) hcs)) ⟨by decide, trivial⟩
-    have hsz := ascii_size full hfullAsc
-    have hgetPrefix : ∀ (u : List Char) (x : Char) (v : List Char) (hj : u.length < (u ++ x :: v).length),
-        (u ++ x :: v).get ⟨u.length, hj⟩ = x := by
-      intro u x v hj
-      induction u with
-      | nil => rfl
-      | cons _ urst ihu => exact ihu (Nat.lt_of_succ_lt_succ hj)
-    have hgetPrefix2 : ∀ (u : List Char) (x y : Char) (v : List Char) (hj : u.length + 1 < (u ++ x :: y :: v).length),
-        (u ++ x :: y :: v).get ⟨u.length + 1, hj⟩ = y := by
-      intro u x y v hj
-      induction u with
-      | nil => rfl
-      | cons _ urst ihu => exact ihu (Nat.lt_of_succ_lt_succ hj)
-    -- Helper for 2-char escape cases (`\n`, `\t`, `\r`, `\"`, `\\`)
-    have twoCharStep : ∀ (escChar : Char) (outByte : UInt8)
-        (hescAsc : IsAsciiChar escChar)
+    have twoByteStep : ∀ (escChar : Char) (escNat : Nat) (outByte : UInt8)
+        (_hescVal : escChar.val.toNat = escNat)
+        (hescUtf : String.utf8EncodeChar escChar = [UInt8.ofNat escNat])
         (hescEq : escapeTextChars (c :: rest) = Char.ofNat 92 :: escChar :: escapeTextChars rest)
-        (hbyteEq : UInt8.ofNat c.val.toNat = outByte)
-        (houtMatch : (if escChar.val.toNat == 110 then UInt8.ofNat 10
-                      else if escChar.val.toNat == 116 then UInt8.ofNat 9
-                      else if escChar.val.toNat == 114 then UInt8.ofNat 13
-                      else if escChar.val.toNat == 34 then UInt8.ofNat 34
-                      else if escChar.val.toNat == 92 then UInt8.ofNat 92
-                      else UInt8.ofNat escChar.val.toNat) = outByte),
-        unescapeLoop (String.ofList full).toByteArray rem pref.length acc =
+        (hutfC : String.utf8EncodeChar c = [outByte])
+        (houtMatch : (if (UInt8.ofNat escNat).toNat == 110 then UInt8.ofNat 10
+                      else if (UInt8.ofNat escNat).toNat == 116 then UInt8.ofNat 9
+                      else if (UInt8.ofNat escNat).toNat == 114 then UInt8.ofNat 13
+                      else if (UInt8.ofNat escNat).toNat == 34 then UInt8.ofNat 34
+                      else if (UInt8.ofNat escNat).toNat == 92 then UInt8.ofNat 92
+                      else UInt8.ofNat escNat) = outByte),
+        unescapeLoop ba rem pref.length acc =
         .ok (String.ofList (SFT.Host.Text.decode
-              (acc.reverse ++ (c :: rest).map (fun x => UInt8.ofNat x.val.toNat)).length
-              (acc.reverse ++ (c :: rest).map (fun x => UInt8.ofNat x.val.toNat)))) := by
-      intro escChar outByte hescAsc hescEq hbyteEq houtMatch
-      rw [hescEq] at hrem
+              (acc.reverse ++ (c :: rest).flatMap String.utf8EncodeChar).length
+              (acc.reverse ++ (c :: rest).flatMap String.utf8EncodeChar))) := by
+      intro escChar escNat outByte _hescVal hescUtf hescEq hutfC houtMatch
+      rw [hescEq] at hba hrem
+      have hflat : (Char.ofNat 92 :: escChar :: escapeTextChars rest).flatMap String.utf8EncodeChar =
+          UInt8.ofNat 92 :: UInt8.ofNat escNat :: (escapeTextChars rest).flatMap String.utf8EncodeChar := by
+        change String.utf8EncodeChar (Char.ofNat 92) ++ (String.utf8EncodeChar escChar ++ (escapeTextChars rest).flatMap String.utf8EncodeChar) = _
+        rw [hescUtf]
+        rfl
+      rw [hflat] at hba hrem
       cases rem with
       | zero => exact False.elim (Nat.not_succ_le_zero _ hrem)
       | succ r =>
-        have hfullEq : full = pref ++ Char.ofNat 92 :: escChar :: (escapeTextChars rest ++ ['"']) := by
-          change (pref ++ escapeTextChars (c :: rest)) ++ ['"'] = _
-          rw [hescEq, appendAssoc]
+        have hba1 : ba.data.toList = pref ++ UInt8.ofNat 92 :: UInt8.ofNat escNat ::
+            ((escapeTextChars rest).flatMap String.utf8EncodeChar ++ [UInt8.ofNat 34]) := by
+          rw [hba, appendAssoc]
           rfl
-        have hlt1 : pref.length < full.length := by
-          rw [hfullEq, lenAppend]
+        have hlt1 : pref.length < ba.size := by
+          change pref.length < ba.data.toList.length
+          rw [hba1, lenAppend]
           exact Nat.lt_add_of_pos_right (Nat.zero_lt_succ _)
-        have hlt2 : pref.length + 1 < full.length := by
-          rw [hfullEq, lenAppend]
+        have hlt2 : pref.length + 1 < ba.size := by
+          change pref.length + 1 < ba.data.toList.length
+          rw [hba1, lenAppend]
           exact Nat.add_lt_add_left (Nat.succ_lt_succ (Nat.zero_lt_succ _)) pref.length
-        have hltBa1 : pref.length < (String.ofList full).toByteArray.size := by rw [hsz]; exact hlt1
-        have hltBa2 : pref.length + 1 < (String.ofList full).toByteArray.size := by rw [hsz]; exact hlt2
-        rw [unescapeLoop_succ, dite_eq_left hltBa1, ascii_get full hfullAsc pref.length hltBa1 hlt1]
-        have hb1 : full.get ⟨pref.length, hlt1⟩ = Char.ofNat 92 := by
-          have hcast := listGet_cast hfullEq pref.length hlt1 (by rw [← hfullEq]; exact hlt1)
-          rw [hcast]
-          exact hgetPrefix pref (Char.ofNat 92) (escChar :: (escapeTextChars rest ++ ['"'])) _
-        rw [hb1]
+        rw [unescapeLoop_succ, dite_eq_left hlt1, ba_get_of_list hba1 hlt1]
         change (if false = true then _ else if true = true then _ else _) = _
-        rw [ite_false_eq, ite_true_eq]
-        rw [dite_eq_left hltBa2]
-        rw [ascii_get full hfullAsc (pref.length + 1) hltBa2 hlt2]
-        have hb2 : full.get ⟨pref.length + 1, hlt2⟩ = escChar := by
-          have hcast := listGet_cast hfullEq (pref.length + 1) hlt2 (by rw [← hfullEq]; exact hlt2)
-          rw [hcast]
-          exact hgetPrefix2 pref (Char.ofNat 92) escChar (escapeTextChars rest ++ ['"']) _
-        have hbyte2 : (String.ofList full).toByteArray.get (pref.length + 1) hltBa2 = UInt8.ofNat escChar.val.toNat := by
-          have hba := ascii_toByteArray_list full hfullAsc
-          rw [byteArray_get_eq_listGet]
-          have h1 := listGet_cast hba (pref.length + 1) hltBa2 (by rw [← hba]; exact hltBa2)
-          rw [h1, listGet_eq_map (fun ch : Char => UInt8.ofNat ch.val.toNat) full (pref.length + 1) _ hlt2, hb2]
-        rw [hb2, hbyte2]
+        rw [ite_false_eq, ite_true_eq, dite_eq_left hlt2, ba_get2_of_list hba1 hlt2]
         rw [houtMatch]
-        let pref2 := pref ++ [Char.ofNat 92, escChar]
-        have hpref2Asc : AllAscii pref2 := allAscii_append hp ⟨by decide, ⟨hescAsc, trivial⟩⟩
-        have hpref2Len : pref2.length = pref.length + 1 + 1 := by
-          change (pref ++ [Char.ofNat 92, escChar]).length = _
-          rw [lenAppend]
-          rfl
-        have hfull2 : pref2 ++ escapeTextChars rest ++ ['"'] = full := by
-          rw [hfullEq]
-          change ((pref ++ [Char.ofNat 92, escChar]) ++ escapeTextChars rest) ++ ['"'] = _
+        let pref2 := pref ++ [UInt8.ofNat 92, UInt8.ofNat escNat]
+        have hba2 : ba.data.toList = pref2 ++ (escapeTextChars rest).flatMap String.utf8EncodeChar ++ [UInt8.ofNat 34] := by
+          rw [hba1]
+          change pref ++ UInt8.ofNat 92 :: UInt8.ofNat escNat ::
+              ((escapeTextChars rest).flatMap String.utf8EncodeChar ++ [UInt8.ofNat 34]) =
+            ((pref ++ [UInt8.ofNat 92, UInt8.ofNat escNat]) ++ (escapeTextChars rest).flatMap String.utf8EncodeChar) ++ [UInt8.ofNat 34]
           rw [appendAssoc, appendAssoc]
           rfl
-        have hrem2 : (escapeTextChars rest).length + 1 ≤ r := by
-          have h1 : (escapeTextChars rest).length + 1 + 1 + 1 ≤ r + 1 := hrem
+        have hlen2 : pref2.length = pref.length + 1 + 1 := by
+          change (pref ++ [UInt8.ofNat 92, UInt8.ofNat escNat]).length = pref.length + 1 + 1
+          rw [lenAppend]; rfl
+        have hrem2 : ((escapeTextChars rest).flatMap String.utf8EncodeChar).length + 1 ≤ r := by
+          have h1 : ((escapeTextChars rest).flatMap String.utf8EncodeChar).length + 1 + 1 + 1 ≤ r + 1 := hrem
           exact Nat.le_trans (Nat.le_succ _) (Nat.le_of_succ_le_succ h1)
-        have hrec := ih pref2 hpref2Asc hcs.2 (outByte :: acc) r hrem2
-        dsimp only at hrec
-        rw [hfull2, hpref2Len] at hrec
-        rw [hrec, reverse_cons, appendAssoc, ← hbyteEq]
-        rfl
+        have hrec := ih pref2 (outByte :: acc) r hba2 hrem2
+        rw [hlen2] at hrec
+        rw [hrec]
+        change Except.ok (String.ofList (SFT.Host.Text.decode
+                 ((outByte :: acc).reverse ++ rest.flatMap String.utf8EncodeChar).length
+                 ((outByte :: acc).reverse ++ rest.flatMap String.utf8EncodeChar))) =
+               Except.ok (String.ofList (SFT.Host.Text.decode
+                 (acc.reverse ++ (String.utf8EncodeChar c ++ rest.flatMap String.utf8EncodeChar)).length
+                 (acc.reverse ++ (String.utf8EncodeChar c ++ rest.flatMap String.utf8EncodeChar))))
+        rw [hutfC, reverse_cons, appendAssoc]
     cases h10 : (c.toNat == 10) with
     | true =>
       have hc10 : c.val.toNat = 10 := of_decide_eq_true h10
-      exact twoCharStep (Char.ofNat 110) (UInt8.ofNat 10) (by decide)
-        (by
-          change (if (c.toNat == 10) = true then Char.ofNat 92 :: Char.ofNat 110 :: escapeTextChars rest else _) = _
-          rw [h10, ite_true_eq])
-        (by rw [hc10]) rfl
+      have hutf : String.utf8EncodeChar c = [UInt8.ofNat 10] := by
+        unfold String.utf8EncodeChar; dsimp only; rw [hc10]; rfl
+      exact twoByteStep (Char.ofNat 110) 110 (UInt8.ofNat 10) rfl rfl
+        (by change (if (c.toNat == 10) = true then Char.ofNat 92 :: Char.ofNat 110 :: escapeTextChars rest else _) = _; rw [h10, ite_true_eq])
+        hutf rfl
     | false =>
       cases h9 : (c.toNat == 9) with
       | true =>
         have hc9 : c.val.toNat = 9 := of_decide_eq_true h9
-        exact twoCharStep (Char.ofNat 116) (UInt8.ofNat 9) (by decide)
-          (by
-            change (if (c.toNat == 10) = true then _ else if (c.toNat == 9) = true then Char.ofNat 92 :: Char.ofNat 116 :: escapeTextChars rest else _) = _
-            rw [h10, ite_false_eq, h9, ite_true_eq])
-          (by rw [hc9]) rfl
+        have hutf : String.utf8EncodeChar c = [UInt8.ofNat 9] := by
+          unfold String.utf8EncodeChar; dsimp only; rw [hc9]; rfl
+        exact twoByteStep (Char.ofNat 116) 116 (UInt8.ofNat 9) rfl rfl
+          (by change (if (c.toNat == 10) = true then _ else if (c.toNat == 9) = true then Char.ofNat 92 :: Char.ofNat 116 :: escapeTextChars rest else _) = _; rw [h10, ite_false_eq, h9, ite_true_eq])
+          hutf rfl
       | false =>
         cases h13 : (c.toNat == 13) with
         | true =>
           have hc13 : c.val.toNat = 13 := of_decide_eq_true h13
-          exact twoCharStep (Char.ofNat 114) (UInt8.ofNat 13) (by decide)
-            (by
-              change (if (c.toNat == 10) = true then _ else if (c.toNat == 9) = true then _ else if (c.toNat == 13) = true then Char.ofNat 92 :: Char.ofNat 114 :: escapeTextChars rest else _) = _
-              rw [h10, ite_false_eq, h9, ite_false_eq, h13, ite_true_eq])
-            (by rw [hc13]) rfl
+          have hutf : String.utf8EncodeChar c = [UInt8.ofNat 13] := by
+            unfold String.utf8EncodeChar; dsimp only; rw [hc13]; rfl
+          exact twoByteStep (Char.ofNat 114) 114 (UInt8.ofNat 13) rfl rfl
+            (by change (if (c.toNat == 10) = true then _ else if (c.toNat == 9) = true then _ else if (c.toNat == 13) = true then Char.ofNat 92 :: Char.ofNat 114 :: escapeTextChars rest else _) = _; rw [h10, ite_false_eq, h9, ite_false_eq, h13, ite_true_eq])
+            hutf rfl
         | false =>
           cases h34 : (c.toNat == 34) with
           | true =>
             have hc34 : c.val.toNat = 34 := of_decide_eq_true h34
-            exact twoCharStep (Char.ofNat 34) (UInt8.ofNat 34) (by decide)
-              (by
-                change (if (c.toNat == 10) = true then _ else if (c.toNat == 9) = true then _ else if (c.toNat == 13) = true then _ else if (c.toNat == 34) = true then Char.ofNat 92 :: Char.ofNat 34 :: escapeTextChars rest else _) = _
-                rw [h10, ite_false_eq, h9, ite_false_eq, h13, ite_false_eq, h34, ite_true_eq])
-              (by rw [hc34]) rfl
+            have hutf : String.utf8EncodeChar c = [UInt8.ofNat 34] := by
+              unfold String.utf8EncodeChar; dsimp only; rw [hc34]; rfl
+            exact twoByteStep (Char.ofNat 34) 34 (UInt8.ofNat 34) rfl rfl
+              (by change (if (c.toNat == 10) = true then _ else if (c.toNat == 9) = true then _ else if (c.toNat == 13) = true then _ else if (c.toNat == 34) = true then Char.ofNat 92 :: Char.ofNat 34 :: escapeTextChars rest else _) = _; rw [h10, ite_false_eq, h9, ite_false_eq, h13, ite_false_eq, h34, ite_true_eq])
+              hutf rfl
           | false =>
             cases h92 : (c.toNat == 92) with
             | true =>
               have hc92 : c.val.toNat = 92 := of_decide_eq_true h92
-              exact twoCharStep (Char.ofNat 92) (UInt8.ofNat 92) (by decide)
-                (by
-                  change (if (c.toNat == 10) = true then _ else if (c.toNat == 9) = true then _ else if (c.toNat == 13) = true then _ else if (c.toNat == 34) = true then _ else if (c.toNat == 92) = true then Char.ofNat 92 :: Char.ofNat 92 :: escapeTextChars rest else _) = _
-                  rw [h10, ite_false_eq, h9, ite_false_eq, h13, ite_false_eq, h34, ite_false_eq, h92, ite_true_eq])
-                (by rw [hc92]) rfl
+              have hutf : String.utf8EncodeChar c = [UInt8.ofNat 92] := by
+                unfold String.utf8EncodeChar; dsimp only; rw [hc92]; rfl
+              exact twoByteStep (Char.ofNat 92) 92 (UInt8.ofNat 92) rfl rfl
+                (by change (if (c.toNat == 10) = true then _ else if (c.toNat == 9) = true then _ else if (c.toNat == 13) = true then _ else if (c.toNat == 34) = true then _ else if (c.toNat == 92) = true then Char.ofNat 92 :: Char.ofNat 92 :: escapeTextChars rest else _) = _; rw [h10, ite_false_eq, h9, ite_false_eq, h13, ite_false_eq, h34, ite_false_eq, h92, ite_true_eq])
+                hutf rfl
             | false =>
               have hescEq : escapeTextChars (c :: rest) = c :: escapeTextChars rest := by
                 change (if (c.toNat == 10) = true then _ else if (c.toNat == 9) = true then _ else if (c.toNat == 13) = true then _ else if (c.toNat == 34) = true then _ else if (c.toNat == 92) = true then _ else c :: escapeTextChars rest) = _
                 rw [h10, ite_false_eq, h9, ite_false_eq, h13, ite_false_eq, h34, ite_false_eq, h92, ite_false_eq]
-              rw [hescEq] at hrem
-              cases rem with
-              | zero => exact False.elim (Nat.not_succ_le_zero _ hrem)
-              | succ r =>
-                have hfullEq : full = pref ++ c :: (escapeTextChars rest ++ ['"']) := by
-                  change (pref ++ escapeTextChars (c :: rest)) ++ ['"'] = _
-                  rw [hescEq, appendAssoc]
-                  rfl
-                have hlt1 : pref.length < full.length := by
-                  rw [hfullEq, lenAppend]
-                  exact Nat.lt_add_of_pos_right (Nat.zero_lt_succ _)
-                have hltBa1 : pref.length < (String.ofList full).toByteArray.size := by rw [hsz]; exact hlt1
-                rw [unescapeLoop_succ, dite_eq_left hltBa1, ascii_get full hfullAsc pref.length hltBa1 hlt1]
-                have hb1 : full.get ⟨pref.length, hlt1⟩ = c := by
-                  have hcast := listGet_cast hfullEq pref.length hlt1 (by rw [← hfullEq]; exact hlt1)
-                  rw [hcast]
-                  exact hgetPrefix pref c (escapeTextChars rest ++ ['"']) _
-                have hbyte1 : (String.ofList full).toByteArray.get pref.length hltBa1 = UInt8.ofNat c.val.toNat := by
-                  have hba := ascii_toByteArray_list full hfullAsc
-                  rw [byteArray_get_eq_listGet]
-                  have h1 := listGet_cast hba pref.length hltBa1 (by rw [← hba]; exact hltBa1)
-                  rw [h1, listGet_eq_map (fun ch : Char => UInt8.ofNat ch.val.toNat) full pref.length _ hlt1, hb1]
-                rw [hb1, hbyte1]
-                change (if (c.toNat == 34) = true then _ else if (c.toNat == 92) = true then _ else _) = _
-                rw [h34, ite_false_eq, h92, ite_false_eq]
-                let pref2 := pref ++ [c]
-                have hpref2Asc : AllAscii pref2 := allAscii_append hp ⟨hcs.1, trivial⟩
-                have hpref2Len : pref2.length = pref.length + 1 := by
-                  change (pref ++ [c]).length = _
-                  rw [lenAppend]
-                  rfl
-                have hfull2 : pref2 ++ escapeTextChars rest ++ ['"'] = full := by
-                  rw [hfullEq]
-                  change ((pref ++ [c]) ++ escapeTextChars rest) ++ ['"'] = _
-                  rw [appendAssoc, appendAssoc]
-                  rfl
-                have hrem2 : (escapeTextChars rest).length + 1 ≤ r := Nat.le_of_succ_le_succ hrem
-                have hrec := ih pref2 hpref2Asc hcs.2 (UInt8.ofNat c.val.toNat :: acc) r hrem2
-                dsimp only at hrec
-                rw [hfull2, hpref2Len] at hrec
-                rw [hrec, reverse_cons, appendAssoc]
-                rfl
+              rw [hescEq] at hba hrem
+              let cbs := String.utf8EncodeChar c
+              have hrawC : AllBytesRaw cbs := by
+                cases Nat.decLe c.val.toNat 127 with
+                | isTrue hasc =>
+                  change AllBytesRaw (String.utf8EncodeChar c)
+                  rw [utf8Encode_ascii c hasc]
+                  have ho := octetToNat c.val.toNat (Nat.lt_trans (Nat.lt_succ_of_le hasc) (by decide : 128 < 256))
+                  refine ⟨?_, ?_, trivial⟩
+                  · rw [ho]; exact of_decide_eq_false h34
+                  · rw [ho]; exact of_decide_eq_false h92
+                | isFalse hgt => exact allBytesRaw_of_ge128 (utf8EncodeChar_ge128 c hgt)
+              have hbaSplit : ba.data.toList = pref ++ cbs ++
+                  ((escapeTextChars rest).flatMap String.utf8EncodeChar ++ [UInt8.ofNat 34]) := by
+                rw [hba]
+                change (pref ++ (cbs ++ (escapeTextChars rest).flatMap String.utf8EncodeChar)) ++ [UInt8.ofNat 34] = _
+                rw [appendAssoc, appendAssoc, appendAssoc]
+              have hremGeC : cbs.length ≤ rem := by
+                have hlen : (cbs ++ (escapeTextChars rest).flatMap String.utf8EncodeChar).length + 1 ≤ rem := hrem
+                rw [lenAppend] at hlen
+                exact Nat.le_trans (Nat.le_add_right cbs.length _) (Nat.le_trans (Nat.le_succ _) hlen)
+              rw [unescapeLoop_raw_bytes ba pref cbs
+                    ((escapeTextChars rest).flatMap String.utf8EncodeChar ++ [UInt8.ofNat 34]) acc rem
+                    hbaSplit hrawC hremGeC]
+              let pref2 := pref ++ cbs
+              have hba2 : ba.data.toList = pref2 ++ (escapeTextChars rest).flatMap String.utf8EncodeChar ++ [UInt8.ofNat 34] := by
+                rw [hbaSplit, ← appendAssoc]
+              have hlen2 : pref2.length = pref.length + cbs.length := lenAppend pref cbs
+              have hrem2 : ((escapeTextChars rest).flatMap String.utf8EncodeChar).length + 1 ≤ rem - cbs.length := by
+                have hlen : cbs.length + (((escapeTextChars rest).flatMap String.utf8EncodeChar).length + 1) ≤ rem := by
+                  have h1 : (cbs ++ (escapeTextChars rest).flatMap String.utf8EncodeChar).length + 1 ≤ rem := hrem
+                  rw [lenAppend, Nat.add_assoc] at h1
+                  exact h1
+                exact nat_le_sub_of_add_le_left hlen
+              have hrec := ih pref2 (cbs.reverse ++ acc) (rem - cbs.length) hba2 hrem2
+              rw [hlen2] at hrec
+              rw [hrec]
+              rw [reverse_append, reverse_reverse, appendAssoc]
+              rfl
 
-/-- **Universal Escaped Text Codec Round-Trip**:
-    For EVERY ASCII text literal `s` (including arbitrary escapes `\n`, `\t`, `\r`, `\"`, `\\`),
-    encoding `s` as `PT "<escaped>"` and decoding via `parsePTLine` recovers `s` identically. -/
-theorem parsePTLine_encodeEscapedText (s : String) (hs : IsAsciiText s) :
+/-- **Universal Full-Unicode Escaped Text Codec Round-Trip (Zero Axioms)**:
+    For EVERY `s : String` (arbitrary 1-, 2-, 3-, and 4-byte UTF-8 Unicode plus arbitrary
+    escapes `\n`, `\t`, `\r`, `\"`, `\\`), encoding `s` as `PT "<escaped>"` and decoding via
+    `parsePTLine` recovers `s` identically. -/
+theorem parsePTLine_encodeEscapedText (s : String) :
     parsePTLine (strApp "PT " (encodeEscapedText s)) = .ok s := by
-  obtain ⟨cs, rfl, hasc⟩ := hs
+  obtain ⟨cs, rfl⟩ := string_eq_ofList_exists s
   have hline : strApp "PT " (encodeEscapedText (String.ofList cs)) =
       String.ofList (['P', 'T', ' ', '"'] ++ escapeTextChars cs ++ ['"']) := by
     unfold encodeEscapedText
-    rw [chars_ofList_ascii cs hasc, escapeTextCharsRev_eq]
+    rw [chars_ofList_any cs, escapeTextCharsRev_eq]
     change strApp (String.ofList ['P', 'T', ' '])
            (strApp (String.ofList ['"']) (strApp (String.ofList (escapeTextChars cs)) (String.ofList ['"']))) = _
     rw [strApp_ofList, strApp_ofList, strApp_ofList, appendAssoc]
     rfl
   rw [hline]
   let full := ['P', 'T', ' ', '"'] ++ escapeTextChars cs ++ ['"']
-  have hfullAsc : AllAscii full :=
-    allAscii_append (allAscii_append ⟨by decide, ⟨by decide, ⟨by decide, ⟨by decide, trivial⟩⟩⟩⟩
-      (allAscii_escapeTextChars cs hasc)) ⟨by decide, trivial⟩
-  have hsz := ascii_size full hfullAsc
-  have hflen : full.length = 4 + (escapeTextChars cs).length + 1 := by
-    change ((['P', 'T', ' ', '"'] ++ escapeTextChars cs) ++ ['"']).length = _
-    rw [lenAppend, lenAppend]
+  let ba := (String.ofList full).toByteArray
+  have hbaList : ba.data.toList =
+      [UInt8.ofNat 80, UInt8.ofNat 84, UInt8.ofNat 32, UInt8.ofNat 34] ++
+        (escapeTextChars cs).flatMap String.utf8EncodeChar ++ [UInt8.ofNat 34] := by
+    change (String.ofList full).toByteArray.data.toList = _
+    rw [ofList_toByteArray_list full]
+    change ((['P', 'T', ' ', '"'] ++ escapeTextChars cs) ++ ['"']).flatMap String.utf8EncodeChar = _
+    rw [flatMapAppend, flatMapAppend]
     rfl
-  have h3lt : 3 < (String.ofList full).toByteArray.size := by
-    rw [hsz, hflen]
+  have hsz : ba.size = 4 + ((escapeTextChars cs).flatMap String.utf8EncodeChar).length + 1 := by
+    change ba.data.toList.length = _
+    rw [hbaList, lenAppend, lenAppend]
+    rfl
+  have h3lt : 3 < ba.size := by
+    rw [hsz]
     exact Nat.lt_of_lt_of_le (by decide : 3 < 4) (Nat.le_trans (Nat.le_add_right 4 _) (Nat.le_add_right _ 1))
   unfold parsePTLine
+  change (if h0 : 3 < ba.size then _ else _) = _
   rw [dite_eq_left h3lt]
   dsimp only
-  have h0lt : 0 < full.length := by rw [← hsz]; exact Nat.lt_trans (by decide : 0 < 3) h3lt
-  have h1lt : 1 < full.length := by rw [← hsz]; exact Nat.lt_trans (by decide : 1 < 3) h3lt
-  have h2lt : 2 < full.length := by rw [← hsz]; exact Nat.lt_trans (by decide : 2 < 3) h3lt
-  have h3ltF : 3 < full.length := by rw [← hsz]; exact h3lt
-  rw [ascii_get full hfullAsc 0 _ h0lt,
-      ascii_get full hfullAsc 1 _ h1lt,
-      ascii_get full hfullAsc 2 _ h2lt,
-      ascii_get full hfullAsc 3 _ h3ltF]
-  have hg0 : full.get ⟨0, h0lt⟩ = 'P' := rfl
-  have hg1 : full.get ⟨1, h1lt⟩ = 'T' := rfl
-  have hg2 : full.get ⟨2, h2lt⟩ = ' ' := rfl
-  have hg3 : full.get ⟨3, h3ltF⟩ = '"' := rfl
-  rw [hg0, hg1, hg2, hg3]
-  change (if true = true then unescapeLoop (String.ofList full).toByteArray ((String.ofList full).toByteArray.size + 1) 4 [] else _) = _
+  have hba0 : ba.data.toList = [] ++ UInt8.ofNat 80 ::
+      (UInt8.ofNat 84 :: UInt8.ofNat 32 :: UInt8.ofNat 34 ::
+        ((escapeTextChars cs).flatMap String.utf8EncodeChar ++ [UInt8.ofNat 34])) := by
+    rw [hbaList, appendAssoc]; rfl
+  have hba1 : ba.data.toList = [UInt8.ofNat 80] ++ UInt8.ofNat 84 ::
+      (UInt8.ofNat 32 :: UInt8.ofNat 34 ::
+        ((escapeTextChars cs).flatMap String.utf8EncodeChar ++ [UInt8.ofNat 34])) := by
+    rw [hbaList, appendAssoc]; rfl
+  have hba2 : ba.data.toList = [UInt8.ofNat 80, UInt8.ofNat 84] ++ UInt8.ofNat 32 ::
+      (UInt8.ofNat 34 :: ((escapeTextChars cs).flatMap String.utf8EncodeChar ++ [UInt8.ofNat 34])) := by
+    rw [hbaList, appendAssoc]; rfl
+  have hba3 : ba.data.toList = [UInt8.ofNat 80, UInt8.ofNat 84, UInt8.ofNat 32] ++ UInt8.ofNat 34 ::
+      ((escapeTextChars cs).flatMap String.utf8EncodeChar ++ [UInt8.ofNat 34]) := by
+    rw [hbaList, appendAssoc]; rfl
+  have hget0 : ba.get 0 (Nat.lt_trans (by decide : 0 < 3) h3lt) = UInt8.ofNat 80 := ba_get_at rfl hba0 _
+  have hget1 : ba.get 1 (Nat.lt_trans (by decide : 1 < 3) h3lt) = UInt8.ofNat 84 := ba_get_at rfl hba1 _
+  have hget2 : ba.get 2 (Nat.lt_trans (by decide : 2 < 3) h3lt) = UInt8.ofNat 32 := ba_get_at rfl hba2 _
+  have hget3 : ba.get 3 h3lt = UInt8.ofNat 34 := ba_get_at rfl hba3 _
+  change (if ((ba.get 0 _).toNat == 80 && (ba.get 1 _).toNat == 84 && (ba.get 2 _).toNat == 32 && (ba.get 3 h3lt).toNat == 34) = true
+          then unescapeLoop ba (ba.size + 1) 4 [] else _) = _
+  rw [hget0, hget1, hget2, hget3]
+  change (if true = true then unescapeLoop ba (ba.size + 1) 4 [] else _) = _
   rw [ite_true_eq]
-  have hremLe : (escapeTextChars cs).length + 1 ≤ (String.ofList full).toByteArray.size + 1 := by
-    rw [hsz, hflen]
+  have hremLe : ((escapeTextChars cs).flatMap String.utf8EncodeChar).length + 1 ≤ ba.size + 1 := by
+    rw [hsz]
     exact Nat.le_trans (Nat.le_add_left _ 4) (Nat.le_succ _)
-  have hstep := unescapeLoop_step ['P', 'T', ' ', '"'] cs
-    ⟨by decide, ⟨by decide, ⟨by decide, ⟨by decide, trivial⟩⟩⟩⟩ hasc []
-    ((String.ofList full).toByteArray.size + 1) hremLe
-  change unescapeLoop (String.ofList full).toByteArray ((String.ofList full).toByteArray.size + 1) 4 [] = _ at hstep
+  have hstep := unescapeLoop_step_utf8 ba
+    [UInt8.ofNat 80, UInt8.ofNat 84, UInt8.ofNat 32, UInt8.ofNat 34] cs [] (ba.size + 1) hbaList hremLe
+  change unescapeLoop ba (ba.size + 1) 4 [] = _ at hstep
   rw [hstep]
-  change Except.ok (String.ofList (SFT.Host.Text.decode (cs.map (fun c => UInt8.ofNat c.val.toNat)).length
-          (cs.map (fun c => UInt8.ofNat c.val.toNat)))) = Except.ok (String.ofList cs)
-  rw [lenMap, decode_ascii cs hasc cs.length (Nat.le_refl cs.length)]
+  change Except.ok (String.ofList (SFT.Host.Text.decode
+           (cs.flatMap String.utf8EncodeChar).length (cs.flatMap String.utf8EncodeChar))) =
+         Except.ok (String.ofList cs)
+  rw [decode_utf8Encode cs _ (len_flatMap_utf8_ge cs)]
 
 /-! ### 6. Forward-Order Bytecode Encoding & Universal Well-Formedness -/
 
@@ -1606,7 +2062,7 @@ mutual
     | .iPushRatio _ => True
     | .iPushEmptyOne => True
     | .iPushBool _ => True
-    | .iPushText s => IsAsciiText s
+    | .iPushText _ => True
     | .iPushEmptyList => True
     | .iLoadVar v => IsSafeWord v
     | .iUnOp _ => True
@@ -2166,54 +2622,47 @@ private theorem encParams_length (ps : List String) : (encParams ps).length = ps
   | nil => rfl
   | cons _ rest ih => exact congrArg Nat.succ ih
 
-private theorem splitSpaces_PT_head (s : String) (hs : IsAsciiText s) :
+private theorem splitSpaces_PT_head (s : String) :
     ∃ args, splitSpaces (strApp "PT " (encodeEscapedText s)) = "PT" :: args := by
-  obtain ⟨cs, rfl, hasc⟩ := hs
-  have hline : strApp "PT " (encodeEscapedText (String.ofList cs)) =
-      String.ofList (['P', 'T'] ++ (' ' :: (['"'] ++ escapeTextChars cs ++ ['"']))) := by
-    unfold encodeEscapedText
-    rw [chars_ofList_ascii cs hasc, escapeTextCharsRev_eq]
-    change strApp (String.ofList ['P', 'T', ' '])
-           (strApp (String.ofList ['"']) (strApp (String.ofList (escapeTextChars cs)) (String.ofList ['"']))) = _
-    rw [strApp_ofList, strApp_ofList, strApp_ofList, appendAssoc]
+  let line := strApp "PT " (encodeEscapedText s)
+  let ba := line.toByteArray
+  let tailBs := (encodeEscapedText s).toByteArray.data.toList
+  have hbaList : ba.data.toList = [UInt8.ofNat 80, UInt8.ofNat 84, UInt8.ofNat 32] ++ tailBs := rfl
+  have hsz : ba.size = tailBs.length + 3 := by
+    change ba.data.toList.length = tailBs.length + 3
+    rw [hbaList, lenAppend, Nat.add_comm]
     rfl
-  rw [hline]
-  let tail := ['"'] ++ escapeTextChars cs ++ ['"']
-  have htailAsc : AllAscii tail :=
-    allAscii_append ⟨by decide, allAscii_escapeTextChars cs hasc⟩ ⟨by decide, trivial⟩
-  let full := ['P', 'T'] ++ (' ' :: tail)
-  have hfullAsc : AllAscii full :=
-    allAscii_append ⟨by decide, ⟨by decide, trivial⟩⟩ ⟨by decide, htailAsc⟩
-  have hsz := ascii_size full hfullAsc
-  have hflen : full.length = 2 + (tail.length + 1) := by
-    change (['P', 'T'] ++ (' ' :: tail)).length = _
-    rw [lenAppend]
-    rfl
-  change ∃ args, splitSpacesAux (String.ofList full).toByteArray (String.ofList full).toByteArray.size 0 0 [] = "PT" :: args
+  have hba0 : ba.data.toList = [] ++ UInt8.ofNat 80 :: (UInt8.ofNat 84 :: UInt8.ofNat 32 :: tailBs) := hbaList
+  have hba1 : ba.data.toList = [UInt8.ofNat 80] ++ UInt8.ofNat 84 :: (UInt8.ofNat 32 :: tailBs) := hbaList
+  have hba2 : ba.data.toList = [UInt8.ofNat 80, UInt8.ofNat 84] ++ UInt8.ofNat 32 :: tailBs := hbaList
+  have hlt0 : 0 < ba.size := by rw [hsz]; exact Nat.zero_lt_succ _
+  have hlt1 : 1 < ba.size := by rw [hsz]; exact Nat.succ_lt_succ (Nat.zero_lt_succ _)
+  have hlt2 : 2 < ba.size := by rw [hsz]; exact Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ _))
+  have hget0 : ba.get 0 hlt0 = UInt8.ofNat 80 := ba_get_at (i := 0) rfl hba0 hlt0
+  have hget1 : ba.get 1 hlt1 = UInt8.ofNat 84 := ba_get_at (i := 1) rfl hba1 hlt1
+  have hget2 : ba.get 2 hlt2 = UInt8.ofNat 32 := ba_get_at (i := 2) rfl hba2 hlt2
+  change ∃ args, splitSpacesAux ba ba.size 0 0 [] = "PT" :: args
   rw [hsz]
-  have hscan := splitSpacesAux_scan_word [] ['P', 'T'] (' ' :: tail) trivial
-    ⟨by decide, by decide, ⟨by decide, by decide, trivial⟩⟩ ⟨by decide, htailAsc⟩ 0 (by decide) []
-  change splitSpacesAux (String.ofList full).toByteArray (full.length - 0) 0 0 [] =
-         splitSpacesAux (String.ofList full).toByteArray (full.length - 2) 0 2 [] at hscan
-  rw [Nat.sub_zero] at hscan
-  rw [hscan]
-  have hrem2 : full.length - 2 = tail.length + 1 := by rw [hflen, nat_add_sub_cancel_left]
-  rw [hrem2, splitSpacesAux_succ]
-  have h2lt : 2 < full.length := by rw [hflen]; exact Nat.lt_add_of_pos_right (Nat.zero_lt_succ _)
-  have h2ltBa : 2 < (String.ofList full).toByteArray.size := by rw [hsz]; exact h2lt
-  rw [dite_eq_left h2ltBa, ascii_get full hfullAsc 2 h2ltBa h2lt]
-  have hg2 : full.get ⟨2, h2lt⟩ = ' ' := rfl
-  rw [hg2]
+  rw [splitSpacesAux_succ, dite_eq_left hlt0, hget0]
+  change ∃ args, (if false = true then _ else splitSpacesAux ba (tailBs.length + 2) 0 1 []) = "PT" :: args
+  rw [ite_false_eq]
+  rw [splitSpacesAux_succ, dite_eq_left hlt1, hget1]
+  change ∃ args, (if false = true then _ else splitSpacesAux ba (tailBs.length + 1) 0 2 []) = "PT" :: args
+  rw [ite_false_eq]
+  rw [splitSpacesAux_succ, dite_eq_left hlt2, hget2]
   change ∃ args, (if true = true then if false = true then _ else _ else _) = "PT" :: args
   rw [ite_true_eq, ite_false_eq]
-  have hslice : String.ofList (SFT.Host.Text.decode 2 (extractBytesAux (String.ofList full).toByteArray 2 0 [])) = "PT" := by
-    rw [decode_extract_slice full hfullAsc 0 2 (Nat.le_of_lt h2lt)]
+  have hslice : String.ofList (SFT.Host.Text.decode 2 (extractBytesAux ba 2 0 [])) = "PT" := by
+    change String.ofList (SFT.Host.Text.decode 2 (extractBytesAux ba 2 0 [])) = "PT"
+    unfold extractBytesAux
+    rw [dite_eq_left hlt0, hget0]
+    unfold extractBytesAux
+    rw [dite_eq_left hlt1, hget1]
     rfl
   rw [hslice]
-  -- Now show splitSpacesAux ... ["PT"] starts with "PT"!
-  have haccPres : ∀ (ba : ByteArray) (r st cu : Nat) (acc : List String),
-      ∃ tailRes, splitSpacesAux ba r st cu acc = acc.reverse ++ tailRes := by
-    intro ba r
+  have haccPres : ∀ (ba' : ByteArray) (r st cu : Nat) (acc : List String),
+      ∃ tailRes, splitSpacesAux ba' r st cu acc = acc.reverse ++ tailRes := by
+    intro ba' r
     induction r with
     | zero =>
       intro st cu acc
@@ -2222,14 +2671,15 @@ private theorem splitSpaces_PT_head (s : String) (hs : IsAsciiText s) :
       | true => rw [ite_true_eq]; exact ⟨[], (appendNil _).symm⟩
       | false =>
         rw [ite_false_eq]
-        refine ⟨[String.ofList (SFT.Host.Text.decode (cu - st) (extractBytesAux ba (cu - st) st []))], ?_⟩
+        refine ⟨[String.ofList (SFT.Host.Text.decode (cu - st) (extractBytesAux ba' (cu - st) st []))], ?_⟩
         rw [reverse_cons]
     | succ k ih =>
       intro st cu acc
       rw [splitSpacesAux_succ]
-      by_cases hlt : cu < ba.size
-      · rw [dite_eq_left hlt]
-        cases ((ba.get cu hlt).toNat == 32) with
+      cases Nat.decLt cu ba'.size with
+      | isTrue hlt =>
+        rw [dite_eq_left hlt]
+        cases ((ba'.get cu hlt).toNat == 32) with
         | true =>
           rw [ite_true_eq]
           cases (cu - st == 0) with
@@ -2237,18 +2687,19 @@ private theorem splitSpaces_PT_head (s : String) (hs : IsAsciiText s) :
           | false =>
             rw [ite_false_eq]
             obtain ⟨tr, htr⟩ := ih (cu + 1) (cu + 1)
-              (String.ofList (SFT.Host.Text.decode (cu - st) (extractBytesAux ba (cu - st) st [])) :: acc)
+              (String.ofList (SFT.Host.Text.decode (cu - st) (extractBytesAux ba' (cu - st) st [])) :: acc)
             rw [htr, reverse_cons, appendAssoc]
             exact ⟨_ :: tr, rfl⟩
         | false => rw [ite_false_eq]; exact ih st (cu + 1) acc
-      · rw [dite_eq_right hlt]
+      | isFalse hlt =>
+        rw [dite_eq_right hlt]
         cases (cu - st == 0) with
         | true => rw [ite_true_eq]; exact ⟨[], (appendNil _).symm⟩
         | false =>
           rw [ite_false_eq]
-          refine ⟨[String.ofList (SFT.Host.Text.decode (cu - st) (extractBytesAux ba (cu - st) st []))], ?_⟩
+          refine ⟨[String.ofList (SFT.Host.Text.decode (cu - st) (extractBytesAux ba' (cu - st) st []))], ?_⟩
           rw [reverse_cons]
-  obtain ⟨tr, htr⟩ := haccPres (String.ofList full).toByteArray tail.length 3 3 ["PT"]
+  obtain ⟨tr, htr⟩ := haccPres ba tailBs.length 3 3 ["PT"]
   exact ⟨tr, htr⟩
 
 mutual
@@ -2442,12 +2893,12 @@ mutual
             hne.2.1 hne.2.2.1 hne.2.2.2.1 hne.2.2.2.2.1 hne.2.2.2.2.2.1 hne.2.2.2.2.2.2.1
             hne.2.2.2.2.2.2.2.1 hne.2.2.2.2.2.2.2.2.1 hne.2.2.2.2.2.2.2.2.2.1 hne.2.2.2.2.2.2.2.2.2.2.1
             hne.2.2.2.2.2.2.2.2.2.2.2.1 hne.2.2.2.2.2.2.2.2.2.2.2.2.1 hne.2.2.2.2.2.2.2.2.2.2.2.2.2]
-        obtain ⟨args, hsp⟩ := splitSpaces_PT_head s hwf
+        obtain ⟨args, hsp⟩ := splitSpaces_PT_head s
         rw [hsp]
         change (match parsePTLine (strApp "PT " (encodeEscapedText s)) with
                 | Except.error e => Except.error e
                 | Except.ok txt => Except.ok (Instr.iPushText txt, rest)) = _
-        rw [parsePTLine_encodeEscapedText s hwf]
+        rw [parsePTLine_encodeEscapedText s]
     | .iPushEmptyList =>
       cases fuel with
       | zero => exact False.elim (Nat.not_succ_le_zero 0 hfuel)
@@ -3005,9 +3456,9 @@ private theorem decodeVMFns_encVMFns (fns : List VMFn) (acc : List VMFn) (fuel :
 /-! ### 9. Main Universal Bytecode Codec Round-Trip Theorem -/
 
 /--
-**Universal Prefix-Free Bytecode Codec Round-Trip (Zero Axioms)**:
+**Universal Prefix-Free Bytecode Codec Round-Trip (Zero Axioms, Full Unicode)**:
 For EVERY well-formed `VMProgram` `p` (arbitrary functions, parameters, nested `If`/`While`/`Check`,
-positive `Count`s, exact reduced `Part`s and `Ratio`s, and ASCII `Text` literals),
+positive `Count`s, exact reduced `Part`s and `Ratio`s, and ARBITRARY full multi-byte UTF-8 `Text` literals),
 serializing `p` via `encodeLines` and decoding via `decodeLines` recovers `p` identically.
 -/
 theorem decodeLines_encodeLines_universal (p : VMProgram) (hwf : WellFormedVMProgram p) :
@@ -3023,7 +3474,7 @@ theorem decodeLines_encodeLines_universal (p : VMProgram) (hwf : WellFormedVMPro
   cases p
   rfl
 
-/-- Combined End-to-End Universal Execution Theorem:
+/-- Combined End-to-End Universal Execution Theorem (Line-List Codec):
     Encoding any well-formed compiled FoldProse `Program` to prefix-free `.sftbc` lines,
     decoding it back, and running the `SFT-VM` yields the EXACT source semantics `evalProgram`. -/
 theorem compile_encode_decode_run_sound (p : Program) (fuel : Nat) (io : IOState)
@@ -3032,6 +3483,579 @@ theorem compile_encode_decode_run_sound (p : Program) (fuel : Nat) (io : IOState
      | .error e => .error e
      | .ok vmp => runVM vmp fuel io) = evalProgram p fuel io := by
   rw [decodeLines_encodeLines_universal (compileProgram p) hwf]
+  exact Soundness.compileProgram_sound p fuel io
+
+/-! ### 10. Full Single-String `.sftbc` File Round-Trip (`encodeProgram` / `decodeProgram`) -/
+
+private def strBytes (s : String) : List UInt8 := s.toByteArray.data.toList
+
+private theorem strApp_bytes (a b : String) :
+    strBytes (strApp a b) = strBytes a ++ strBytes b := rfl
+
+private theorem joinPairs_bytes (xs : List String) :
+    (joinPairs xs).flatMap strBytes = xs.flatMap strBytes := by
+  match xs with
+  | [] => rfl
+  | [a] => rfl
+  | a :: b :: tail =>
+    change strBytes (strApp a b) ++ (joinPairs tail).flatMap strBytes =
+           strBytes a ++ (strBytes b ++ tail.flatMap strBytes)
+    rw [strApp_bytes, joinPairs_bytes tail, appendAssoc]
+
+private theorem joinPairs_length_le (xs : List String) : (joinPairs xs).length ≤ xs.length := by
+  match xs with
+  | [] => exact Nat.le_refl 0
+  | [_] => exact Nat.le_refl 1
+  | _ :: _ :: tail =>
+    change (joinPairs tail).length + 1 ≤ tail.length + 2
+    exact Nat.le_trans (Nat.succ_le_succ (joinPairs_length_le tail)) (Nat.le_succ _)
+
+private theorem textJoinListAux_bytes (fuel : Nat) (xs : List String) (hf : xs.length ≤ fuel) :
+    strBytes (textJoinListAux fuel xs) = xs.flatMap strBytes := by
+  induction fuel generalizing xs with
+  | zero =>
+    cases xs with
+    | nil => rfl
+    | cons _ _ => exact False.elim (Nat.not_succ_le_zero _ hf)
+  | succ k ih =>
+    cases xs with
+    | nil => rfl
+    | cons a rest =>
+      cases rest with
+      | nil =>
+        change strBytes a = strBytes a ++ []
+        exact (appendNil (strBytes a)).symm
+      | cons b tail =>
+        change strBytes (textJoinListAux k (joinPairs (a :: b :: tail))) = _
+        have hlt : (joinPairs (a :: b :: tail)).length ≤ k := by
+          have h1 : (joinPairs (a :: b :: tail)).length ≤ tail.length + 1 :=
+            Nat.succ_le_succ (joinPairs_length_le tail)
+          have h2 : tail.length + 2 ≤ k + 1 := hf
+          exact Nat.le_trans h1 (Nat.le_of_succ_le_succ h2)
+        rw [ih (joinPairs (a :: b :: tail)) hlt, joinPairs_bytes]
+
+theorem textJoinList_bytes (xs : List String) :
+    (textJoinList xs).toByteArray.data.toList = xs.flatMap (fun s => s.toByteArray.data.toList) :=
+  textJoinListAux_bytes (xs.length + 1) xs (Nat.le_succ xs.length)
+
+private def joinWithNL : List String → List UInt8
+  | [] => []
+  | x :: rest =>
+    match rest with
+    | [] => strBytes x
+    | _ :: _ => strBytes x ++ UInt8.ofNat 10 :: joinWithNL rest
+
+private theorem insertNewlinesRev_cons_bytes (x : String) (rest acc : List String) :
+    (insertNewlinesRev (x :: rest) acc).flatMap strBytes =
+      acc.reverse.flatMap strBytes ++ joinWithNL (x :: rest) := by
+  induction rest generalizing x acc with
+  | nil =>
+    change (x :: acc).reverse.flatMap strBytes = acc.reverse.flatMap strBytes ++ strBytes x
+    rw [reverse_cons, flatMapAppend]
+    change acc.reverse.flatMap strBytes ++ (strBytes x ++ []) = acc.reverse.flatMap strBytes ++ strBytes x
+    rw [appendNil]
+  | cons y tail ih =>
+    change (insertNewlinesRev (y :: tail) ("\n" :: x :: acc)).flatMap strBytes =
+           acc.reverse.flatMap strBytes ++ (strBytes x ++ UInt8.ofNat 10 :: joinWithNL (y :: tail))
+    rw [ih y ("\n" :: x :: acc)]
+    rw [reverse_cons, reverse_cons, flatMapAppend, flatMapAppend, appendAssoc, appendAssoc]
+    change acc.reverse.flatMap strBytes ++ ((strBytes x ++ []) ++ (UInt8.ofNat 10 :: joinWithNL (y :: tail))) = _
+    rw [appendNil]
+
+private theorem encodeProgram_bytes (p : VMProgram) :
+    strBytes (encodeProgram p) = joinWithNL (encodeLines p) := by
+  unfold encodeProgram
+  change (textJoinList (insertNewlinesRev (encodeLines p) [])).toByteArray.data.toList = _
+  rw [textJoinList_bytes]
+  rw [encodeLines_eq]
+  exact insertNewlinesRev_cons_bytes "SFTBC 1" (encVMFns p.functions ++ ["HALT"]) []
+
+private def NonEmptyNoNL (s : String) : Prop :=
+  0 < (strBytes s).length ∧ AllBytesNoNL (strBytes s)
+
+private def AllNonEmptyNoNL : List String → Prop
+  | [] => True
+  | s :: rest => NonEmptyNoNL s ∧ AllNonEmptyNoNL rest
+
+private theorem allNonEmptyNoNL_append {a b : List String}
+    (ha : AllNonEmptyNoNL a) (hb : AllNonEmptyNoNL b) : AllNonEmptyNoNL (a ++ b) := by
+  induction a with
+  | nil => exact hb
+  | cons x rest ih => exact ⟨ha.1, ih ha.2⟩
+
+private theorem nonEmptyNoNL_of_safeWord {s : String} (h : IsSafeWord s) : NonEmptyNoNL s := by
+  obtain ⟨cs, rfl, hne, hns⟩ := h
+  have hba : strBytes (String.ofList cs) = cs.map (fun c => UInt8.ofNat c.val.toNat) :=
+    ascii_toByteArray_list cs (allAscii_of_noSpace hns)
+  refine ⟨?_, ?_⟩
+  · rw [hba, lenMap]
+    cases cs with
+    | nil => exact False.elim (hne rfl)
+    | cons _ _ => exact Nat.zero_lt_succ _
+  · rw [hba]
+    have hloop : ∀ (xs : List Char), AllAsciiNoSpace xs → AllBytesNoNL (xs.map (fun c => UInt8.ofNat c.val.toNat)) := by
+      intro xs hx
+      induction xs with
+      | nil => trivial
+      | cons c rest ih =>
+        have ho := octetToNat c.val.toNat (Nat.lt_trans (Nat.lt_succ_of_le hx.1) (by decide : 128 < 256))
+        refine ⟨?_, ih hx.2.2⟩
+        rw [ho]; exact hx.2.1.2
+    exact hloop cs hns
+
+private theorem allBytesNoNL_of_strApp {a b : String}
+    (ha : AllBytesNoNL (strBytes a)) (hb : AllBytesNoNL (strBytes b)) :
+    AllBytesNoNL (strBytes (strApp a b)) := by
+  rw [strApp_bytes]
+  exact allBytesNoNL_append ha hb
+
+private theorem nonEmptyNoNL_strApp_left {a b : String}
+    (ha : NonEmptyNoNL a) (hb : AllBytesNoNL (strBytes b)) :
+    NonEmptyNoNL (strApp a b) := by
+  refine ⟨?_, allBytesNoNL_of_strApp ha.2 hb⟩
+  rw [strApp_bytes, lenAppend]
+  exact Nat.lt_of_lt_of_le ha.1 (Nat.le_add_right _ _)
+
+private theorem allBytesNoNL_escapeTextChars (cs : List Char) :
+    AllBytesNoNL ((escapeTextChars cs).flatMap String.utf8EncodeChar) := by
+  induction cs with
+  | nil => trivial
+  | cons c rest ih =>
+    unfold escapeTextChars
+    dsimp only
+    cases h10 : (c.toNat == 10) with
+    | true => rw [ite_true_eq]; exact ⟨by decide, ⟨by decide, ih⟩⟩
+    | false =>
+      rw [ite_false_eq]
+      cases h9 : (c.toNat == 9) with
+      | true => rw [ite_true_eq]; exact ⟨by decide, ⟨by decide, ih⟩⟩
+      | false =>
+        rw [ite_false_eq]
+        cases h13 : (c.toNat == 13) with
+        | true => rw [ite_true_eq]; exact ⟨by decide, ⟨by decide, ih⟩⟩
+        | false =>
+          rw [ite_false_eq]
+          cases h34 : (c.toNat == 34) with
+          | true => rw [ite_true_eq]; exact ⟨by decide, ⟨by decide, ih⟩⟩
+          | false =>
+            rw [ite_false_eq]
+            cases h92 : (c.toNat == 92) with
+            | true => rw [ite_true_eq]; exact ⟨by decide, ⟨by decide, ih⟩⟩
+            | false =>
+              rw [ite_false_eq]
+              change AllBytesNoNL (String.utf8EncodeChar c ++ (escapeTextChars rest).flatMap String.utf8EncodeChar)
+              apply allBytesNoNL_append _ ih
+              cases Nat.decLe c.val.toNat 127 with
+              | isTrue hasc =>
+                rw [utf8Encode_ascii c hasc]
+                have ho := octetToNat c.val.toNat (Nat.lt_trans (Nat.lt_succ_of_le hasc) (by decide : 128 < 256))
+                refine ⟨?_, trivial⟩
+                rw [ho]; exact of_decide_eq_false h10
+              | isFalse hgt => exact allBytesNoNL_of_ge128 (utf8EncodeChar_ge128 c hgt)
+
+private theorem nonEmptyNoNL_PT (s : String) :
+    NonEmptyNoNL (strApp "PT " (encodeEscapedText s)) := by
+  obtain ⟨cs, rfl⟩ := string_eq_ofList_exists s
+  have hline : strApp "PT " (encodeEscapedText (String.ofList cs)) =
+      String.ofList (['P', 'T', ' ', '"'] ++ escapeTextChars cs ++ ['"']) := by
+    unfold encodeEscapedText
+    rw [chars_ofList_any cs, escapeTextCharsRev_eq]
+    change strApp (String.ofList ['P', 'T', ' '])
+           (strApp (String.ofList ['"']) (strApp (String.ofList (escapeTextChars cs)) (String.ofList ['"']))) = _
+    rw [strApp_ofList, strApp_ofList, strApp_ofList, appendAssoc]
+    rfl
+  rw [hline]
+  have hba : strBytes (String.ofList (['P', 'T', ' ', '"'] ++ escapeTextChars cs ++ ['"'])) =
+      [UInt8.ofNat 80, UInt8.ofNat 84, UInt8.ofNat 32, UInt8.ofNat 34] ++
+        (escapeTextChars cs).flatMap String.utf8EncodeChar ++ [UInt8.ofNat 34] := by
+    change (String.ofList (['P', 'T', ' ', '"'] ++ escapeTextChars cs ++ ['"'])).toByteArray.data.toList = _
+    rw [ofList_toByteArray_list, flatMapAppend, flatMapAppend]
+    rfl
+  refine ⟨?_, ?_⟩
+  · rw [hba, lenAppend, lenAppend]
+    exact Nat.zero_lt_succ _
+  · rw [hba]
+    exact allBytesNoNL_append
+      (allBytesNoNL_append ⟨by decide, ⟨by decide, ⟨by decide, ⟨by decide, trivial⟩⟩⟩⟩
+        (allBytesNoNL_escapeTextChars cs))
+      ⟨by decide, trivial⟩
+
+private theorem nonEmptyNoNL_lit (s : String) (h1 : 0 < (strBytes s).length) (h2 : AllBytesNoNL (strBytes s)) :
+    NonEmptyNoNL s := ⟨h1, h2⟩
+
+private theorem nonEmptyNoNL_encodeArity (n : Nat) : NonEmptyNoNL (encodeArity n) := by
+  cases n with
+  | zero => exact ⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩
+  | succ m =>
+    exact nonEmptyNoNL_strApp_left
+      ⟨by decide, ⟨by decide, ⟨by decide, trivial⟩⟩⟩
+      (nonEmptyNoNL_of_safeWord (natToText_isSafeWord ⟨m + 1, Nat.zero_lt_succ m⟩)).2
+
+private theorem allNonEmptyNoNL_encFields (fs : List String) (hwf : AllSafeWords fs) :
+    AllNonEmptyNoNL (encFields fs) := by
+  induction fs with
+  | nil => trivial
+  | cons f rest ih =>
+    exact ⟨nonEmptyNoNL_strApp_left ⟨by decide, ⟨by decide, ⟨by decide, trivial⟩⟩⟩
+             (nonEmptyNoNL_of_safeWord hwf.1).2, ih hwf.2⟩
+
+private theorem allNonEmptyNoNL_encBinders (bs : List String) (hwf : AllSafeWords bs) :
+    AllNonEmptyNoNL (encBinders bs) := by
+  induction bs with
+  | nil => trivial
+  | cons b rest ih =>
+    exact ⟨nonEmptyNoNL_strApp_left ⟨by decide, ⟨by decide, ⟨by decide, trivial⟩⟩⟩
+             (nonEmptyNoNL_of_safeWord hwf.1).2, ih hwf.2⟩
+
+private theorem allNonEmptyNoNL_encParams (ps : List String) (hwf : AllSafeWords ps) :
+    AllNonEmptyNoNL (encParams ps) := by
+  induction ps with
+  | nil => trivial
+  | cons p rest ih =>
+    exact ⟨nonEmptyNoNL_strApp_left ⟨by decide, ⟨by decide, ⟨by decide, trivial⟩⟩⟩
+             (nonEmptyNoNL_of_safeWord hwf.1).2, ih hwf.2⟩
+
+mutual
+  private theorem allNonEmptyNoNL_encInstr (ins : Instr) (hwf : WellFormedInstr ins) :
+      AllNonEmptyNoNL (encInstr ins) := by
+    match ins with
+    | .iPushCount c =>
+      exact ⟨nonEmptyNoNL_strApp_left ⟨by decide, ⟨by decide, ⟨by decide, ⟨by decide, trivial⟩⟩⟩⟩
+               (nonEmptyNoNL_of_safeWord (natToText_isSafeWord c)).2, trivial⟩
+    | .iPushPart p =>
+      let cN : Count := ⟨p.numerator, p.positive⟩
+      let cD : Count := ⟨p.denominator, denominatorPositive p⟩
+      exact ⟨nonEmptyNoNL_strApp_left ⟨by decide, ⟨by decide, ⟨by decide, ⟨by decide, trivial⟩⟩⟩⟩
+               (allBytesNoNL_of_strApp (nonEmptyNoNL_of_safeWord (natToText_isSafeWord cN)).2
+                 (allBytesNoNL_of_strApp ⟨by decide, trivial⟩ (nonEmptyNoNL_of_safeWord (natToText_isSafeWord cD)).2)), trivial⟩
+    | .iPushRatio r =>
+      let cN : Count := ⟨r.numerator, r.positive⟩
+      let cD : Count := ⟨r.denominator, Nat.pos_of_ne_zero r.denominatorNonzero⟩
+      exact ⟨nonEmptyNoNL_strApp_left ⟨by decide, ⟨by decide, ⟨by decide, ⟨by decide, trivial⟩⟩⟩⟩
+               (allBytesNoNL_of_strApp (nonEmptyNoNL_of_safeWord (natToText_isSafeWord cN)).2
+                 (allBytesNoNL_of_strApp ⟨by decide, trivial⟩ (nonEmptyNoNL_of_safeWord (natToText_isSafeWord cD)).2)), trivial⟩
+    | .iPushEmptyOne => exact ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩, trivial⟩
+    | .iPushBool true => exact ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩, trivial⟩
+    | .iPushBool false => exact ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩, trivial⟩
+    | .iPushText s => exact ⟨nonEmptyNoNL_PT s, trivial⟩
+    | .iPushEmptyList => exact ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩, trivial⟩
+    | .iLoadVar v =>
+      exact ⟨nonEmptyNoNL_strApp_left ⟨by decide, ⟨by decide, ⟨by decide, ⟨by decide, trivial⟩⟩⟩⟩
+               (nonEmptyNoNL_of_safeWord hwf).2, trivial⟩
+    | .iUnOp op =>
+      exact ⟨nonEmptyNoNL_strApp_left ⟨by decide, ⟨by decide, ⟨by decide, ⟨by decide, trivial⟩⟩⟩⟩
+               (nonEmptyNoNL_of_safeWord (unOpTag_isSafeWord op)).2, trivial⟩
+    | .iBinOp op =>
+      exact ⟨nonEmptyNoNL_strApp_left ⟨by decide, ⟨by decide, ⟨by decide, ⟨by decide, trivial⟩⟩⟩⟩
+               (nonEmptyNoNL_of_safeWord (binOpTag_isSafeWord op)).2, trivial⟩
+    | .iListSet => exact ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩, trivial⟩
+    | .iTextSlice => exact ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩, trivial⟩
+    | .iMakeRecord rname fields =>
+      exact ⟨nonEmptyNoNL_strApp_left ⟨by decide, ⟨by decide, ⟨by decide, ⟨by decide, trivial⟩⟩⟩⟩
+               (nonEmptyNoNL_of_safeWord hwf.1).2,
+             allNonEmptyNoNL_append (allNonEmptyNoNL_encFields fields hwf.2)
+               ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩, trivial⟩⟩
+    | .iGetField fname =>
+      exact ⟨nonEmptyNoNL_strApp_left ⟨by decide, ⟨by decide, ⟨by decide, ⟨by decide, trivial⟩⟩⟩⟩
+               (nonEmptyNoNL_of_safeWord hwf).2, trivial⟩
+    | .iMakeChoice cname vname arity =>
+      exact ⟨nonEmptyNoNL_strApp_left ⟨by decide, ⟨by decide, ⟨by decide, ⟨by decide, trivial⟩⟩⟩⟩
+               (allBytesNoNL_of_strApp (nonEmptyNoNL_of_safeWord hwf.1).2
+                 (allBytesNoNL_of_strApp ⟨by decide, trivial⟩
+                   (allBytesNoNL_of_strApp (nonEmptyNoNL_of_safeWord hwf.2).2
+                     (allBytesNoNL_of_strApp ⟨by decide, trivial⟩ (nonEmptyNoNL_encodeArity arity).2)))), trivial⟩
+    | .iCall fname arity =>
+      exact ⟨nonEmptyNoNL_strApp_left ⟨by decide, ⟨by decide, ⟨by decide, ⟨by decide, trivial⟩⟩⟩⟩
+               (allBytesNoNL_of_strApp (nonEmptyNoNL_of_safeWord hwf).2
+                 (allBytesNoNL_of_strApp ⟨by decide, trivial⟩ (nonEmptyNoNL_encodeArity arity).2)), trivial⟩
+    | .iReadLine => exact ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩, trivial⟩
+    | .iReadSource => exact ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩, trivial⟩
+    | .iLetVar v =>
+      exact ⟨nonEmptyNoNL_strApp_left ⟨by decide, ⟨by decide, ⟨by decide, ⟨by decide, trivial⟩⟩⟩⟩
+               (nonEmptyNoNL_of_safeWord hwf).2, trivial⟩
+    | .iSetVar v =>
+      exact ⟨nonEmptyNoNL_strApp_left ⟨by decide, ⟨by decide, ⟨by decide, ⟨by decide, trivial⟩⟩⟩⟩
+               (nonEmptyNoNL_of_safeWord hwf).2, trivial⟩
+    | .iSay => exact ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩, trivial⟩
+    | .iReturn => exact ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩, trivial⟩
+    | .iIf tb eb =>
+      exact ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩,
+             allNonEmptyNoNL_append (allNonEmptyNoNL_encInstrs tb hwf.1)
+               ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩,
+                allNonEmptyNoNL_append (allNonEmptyNoNL_encInstrs eb hwf.2)
+                  ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩, trivial⟩⟩⟩
+    | .iWhile cb bb =>
+      exact ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩,
+             allNonEmptyNoNL_append (allNonEmptyNoNL_encInstrs cb hwf.1)
+               ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩,
+                allNonEmptyNoNL_append (allNonEmptyNoNL_encInstrs bb hwf.2)
+                  ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩, trivial⟩⟩⟩
+    | .iCheck arms =>
+      exact ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩,
+             allNonEmptyNoNL_append (allNonEmptyNoNL_encArms arms hwf)
+               ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩, trivial⟩⟩
+
+  private theorem allNonEmptyNoNL_encInstrs (is : List Instr) (hwf : WellFormedInstrs is) :
+      AllNonEmptyNoNL (encInstrs is) := by
+    match is with
+    | [] => trivial
+    | ins :: rest => exact allNonEmptyNoNL_append (allNonEmptyNoNL_encInstr ins hwf.1) (allNonEmptyNoNL_encInstrs rest hwf.2)
+
+  private theorem allNonEmptyNoNL_encArms (arms : List (String × List String × List Instr))
+      (hwf : WellFormedArms arms) : AllNonEmptyNoNL (encArms arms) := by
+    match arms with
+    | [] => trivial
+    | (vname, binders, body) :: rest =>
+      unfold encArms
+      exact allNonEmptyNoNL_append
+        ⟨nonEmptyNoNL_strApp_left ⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩
+           (nonEmptyNoNL_of_safeWord hwf.1).2,
+         allNonEmptyNoNL_append (allNonEmptyNoNL_encBinders binders hwf.2.1)
+           ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩,
+            allNonEmptyNoNL_append (allNonEmptyNoNL_encInstrs body hwf.2.2.1)
+              ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩, trivial⟩⟩⟩
+        (allNonEmptyNoNL_encArms rest hwf.2.2.2)
+end
+
+private theorem allNonEmptyNoNL_encVMFns (fns : List VMFn) (hwf : WellFormedVMFns fns) :
+    AllNonEmptyNoNL (encVMFns fns) := by
+  induction fns with
+  | nil => trivial
+  | cons f rest ih =>
+    unfold encVMFns encVMFn
+    exact allNonEmptyNoNL_append
+      ⟨nonEmptyNoNL_strApp_left ⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩
+         (nonEmptyNoNL_of_safeWord hwf.1.1).2,
+       allNonEmptyNoNL_append (allNonEmptyNoNL_encParams f.params hwf.1.2.1)
+         ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩,
+          allNonEmptyNoNL_append (allNonEmptyNoNL_encInstrs f.body hwf.1.2.2)
+            ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩, trivial⟩⟩⟩
+      (ih hwf.2)
+
+private theorem extractBytesAux_slice_bytes (ba : ByteArray) (pref slice suf acc : List UInt8)
+    (hba : ba.data.toList = pref ++ slice ++ suf) :
+    extractBytesAux ba slice.length pref.length acc = acc.reverse ++ slice := by
+  induction slice generalizing pref acc with
+  | nil =>
+    change acc.reverse = acc.reverse ++ []
+    exact (appendNil _).symm
+  | cons b rest ih =>
+    have hba1 : ba.data.toList = pref ++ b :: (rest ++ suf) := by
+      rw [hba, appendAssoc]; rfl
+    have hlt : pref.length < ba.size := by
+      change pref.length < ba.data.toList.length
+      rw [hba1, lenAppend]
+      exact Nat.lt_add_of_pos_right (Nat.zero_lt_succ _)
+    change (if h : pref.length < ba.size then extractBytesAux ba rest.length (pref.length + 1) (ba.get pref.length h :: acc) else acc.reverse) = _
+    rw [dite_eq_left hlt, ba_get_of_list hba1 hlt]
+    let pref2 := pref ++ [b]
+    have hba2 : ba.data.toList = pref2 ++ rest ++ suf := by
+      rw [hba1]
+      change pref ++ b :: (rest ++ suf) = ((pref ++ [b]) ++ rest) ++ suf
+      rw [appendAssoc, appendAssoc]; rfl
+    have hlen2 : pref2.length = pref.length + 1 := by
+      change (pref ++ [b]).length = pref.length + 1; rw [lenAppend]; rfl
+    have hrec := ih pref2 (b :: acc) hba2
+    rw [hlen2] at hrec
+    rw [hrec, reverse_cons, appendAssoc]
+    rfl
+
+private theorem decode_strBytes_eq (s : String) :
+    String.ofList (SFT.Host.Text.decode (strBytes s).length (strBytes s)) = s := by
+  obtain ⟨cs, rfl⟩ := string_eq_ofList_exists s
+  change String.ofList (SFT.Host.Text.decode (String.ofList cs).toByteArray.data.toList.length
+           (String.ofList cs).toByteArray.data.toList) = String.ofList cs
+  rw [ofList_toByteArray_list cs, decode_utf8Encode cs _ (len_flatMap_utf8_ge cs)]
+
+private theorem splitLinesAux_zero (ba : ByteArray) (start cur : Nat) (acc : List String) :
+    splitLinesAux ba 0 start cur acc =
+      (let len := cur - start
+       let line := if len == 0 then "" else String.ofList (SFT.Host.Text.decode len (extractBytesAux ba len start []))
+       (line :: acc).reverse) := rfl
+
+private theorem splitLinesAux_succ (ba : ByteArray) (rem start cur : Nat) (acc : List String) :
+    splitLinesAux ba (rem + 1) start cur acc =
+      (if h : cur < ba.size then
+        if (ba.get cur h).toNat == 10 then
+          let len := cur - start
+          let line := if len == 0 then "" else String.ofList (SFT.Host.Text.decode len (extractBytesAux ba len start []))
+          splitLinesAux ba rem (cur + 1) (cur + 1) (line :: acc)
+        else splitLinesAux ba rem start (cur + 1) acc
+      else
+        let len := cur - start
+        let line := if len == 0 then "" else String.ofList (SFT.Host.Text.decode len (extractBytesAux ba len start []))
+        (line :: acc).reverse) := rfl
+
+private theorem splitLinesAux_scan_bytes (ba : ByteArray) (pref bs suf : List UInt8)
+    (start rem : Nat) (acc : List String)
+    (hba : ba.data.toList = pref ++ bs ++ suf)
+    (hnoNL : AllBytesNoNL bs) :
+    splitLinesAux ba (bs.length + rem) start pref.length acc =
+      splitLinesAux ba rem start (pref.length + bs.length) acc := by
+  induction bs generalizing pref with
+  | nil =>
+    change splitLinesAux ba (0 + rem) start pref.length acc = splitLinesAux ba rem start (pref.length + 0) acc
+    rw [Nat.zero_add, Nat.add_zero]
+  | cons b rest ih =>
+    have hba1 : ba.data.toList = pref ++ b :: (rest ++ suf) := by
+      rw [hba, appendAssoc]; rfl
+    have hlt : pref.length < ba.size := by
+      change pref.length < ba.data.toList.length
+      rw [hba1, lenAppend]
+      exact Nat.lt_add_of_pos_right (Nat.zero_lt_succ _)
+    have hadd : (b :: rest).length + rem = (rest.length + rem) + 1 := by
+      change (rest.length + 1) + rem = (rest.length + rem) + 1
+      rw [Nat.add_right_comm]
+    rw [hadd, splitLinesAux_succ, dite_eq_left hlt, ba_get_of_list hba1 hlt]
+    have hne10 : (b.toNat == 10) = false := decide_eq_false hnoNL.1
+    change (if (b.toNat == 10) = true then _ else _) = _
+    rw [hne10, ite_false_eq]
+    let pref2 := pref ++ [b]
+    have hba2 : ba.data.toList = pref2 ++ rest ++ suf := by
+      rw [hba1]
+      change pref ++ b :: (rest ++ suf) = ((pref ++ [b]) ++ rest) ++ suf
+      rw [appendAssoc, appendAssoc]; rfl
+    have hlen2 : pref2.length = pref.length + 1 := by
+      change (pref ++ [b]).length = pref.length + 1; rw [lenAppend]; rfl
+    have hrec := ih pref2 hba2 hnoNL.2
+    rw [hlen2] at hrec
+    rw [hrec]
+    have hidx : pref.length + 1 + rest.length = pref.length + (b :: rest).length := by
+      change pref.length + 1 + rest.length = pref.length + (rest.length + 1)
+      rw [Nat.add_assoc, Nat.add_comm 1 rest.length]
+    rw [hidx]
+
+private theorem splitLinesAux_joinWithNL (ba : ByteArray) (pref : List UInt8)
+    (x : String) (rest acc : List String)
+    (hba : ba.data.toList = pref ++ joinWithNL (x :: rest))
+    (hne : AllNonEmptyNoNL (x :: rest)) :
+    splitLinesAux ba (joinWithNL (x :: rest)).length pref.length pref.length acc =
+      acc.reverse ++ (x :: rest) := by
+  induction rest generalizing pref x acc with
+  | nil =>
+    have hba1 : ba.data.toList = pref ++ strBytes x ++ [] := by
+      rw [hba]; exact (appendNil _).symm
+    have hscan := splitLinesAux_scan_bytes ba pref (strBytes x) [] pref.length 0 acc hba1 hne.1.2
+    change splitLinesAux ba ((strBytes x).length + 0) pref.length pref.length acc =
+           splitLinesAux ba 0 pref.length (pref.length + (strBytes x).length) acc at hscan
+    rw [Nat.add_zero] at hscan
+    change splitLinesAux ba (strBytes x).length pref.length pref.length acc = acc.reverse ++ [x]
+    rw [hscan, splitLinesAux_zero]
+    dsimp only
+    rw [nat_add_sub_cancel_left]
+    have hnz : ((strBytes x).length == 0) = false := by
+      apply decide_eq_false
+      intro h0
+      have hp := hne.1.1
+      rw [h0] at hp
+      exact Nat.lt_irrefl 0 hp
+    rw [hnz, ite_false_eq]
+    rw [extractBytesAux_slice_bytes ba pref (strBytes x) [] [] hba1]
+    change (String.ofList (SFT.Host.Text.decode (strBytes x).length (strBytes x)) :: acc).reverse = acc.reverse ++ [x]
+    rw [decode_strBytes_eq x, reverse_cons]
+  | cons y tail ih =>
+    have hjEq : joinWithNL (x :: y :: tail) = strBytes x ++ UInt8.ofNat 10 :: joinWithNL (y :: tail) := rfl
+    have hba1 : ba.data.toList = pref ++ strBytes x ++ (UInt8.ofNat 10 :: joinWithNL (y :: tail)) := by
+      rw [hba, hjEq, appendAssoc]
+    have hjLen : (joinWithNL (x :: y :: tail)).length = (strBytes x).length + ((joinWithNL (y :: tail)).length + 1) := by
+      rw [hjEq, lenAppend]; rfl
+    rw [hjLen]
+    rw [splitLinesAux_scan_bytes ba pref (strBytes x) (UInt8.ofNat 10 :: joinWithNL (y :: tail))
+          pref.length ((joinWithNL (y :: tail)).length + 1) acc hba1 hne.1.2]
+    let pref1 := pref ++ strBytes x
+    have hlen1 : pref1.length = pref.length + (strBytes x).length := lenAppend pref (strBytes x)
+    have hbaNL : ba.data.toList = pref1 ++ UInt8.ofNat 10 :: joinWithNL (y :: tail) := hba1
+    have hltNL : pref.length + (strBytes x).length < ba.size := by
+      change pref.length + (strBytes x).length < ba.data.toList.length
+      rw [hbaNL, lenAppend, hlen1]
+      exact Nat.lt_add_of_pos_right (Nat.zero_lt_succ _)
+    rw [splitLinesAux_succ, dite_eq_left hltNL]
+    have hgetNL : ba.get (pref.length + (strBytes x).length) hltNL = UInt8.ofNat 10 :=
+      ba_get_at hlen1.symm hbaNL hltNL
+    rw [hgetNL]
+    change (if true = true then _ else _) = _
+    rw [ite_true_eq]
+    dsimp only
+    rw [nat_add_sub_cancel_left]
+    have hnz : ((strBytes x).length == 0) = false := by
+      apply decide_eq_false
+      intro h0
+      have hp := hne.1.1
+      rw [h0] at hp
+      exact Nat.lt_irrefl 0 hp
+    rw [hnz, ite_false_eq]
+    rw [extractBytesAux_slice_bytes ba pref (strBytes x) (UInt8.ofNat 10 :: joinWithNL (y :: tail)) [] hba1]
+    change splitLinesAux ba (joinWithNL (y :: tail)).length
+             (pref.length + (strBytes x).length + 1) (pref.length + (strBytes x).length + 1)
+             (String.ofList (SFT.Host.Text.decode (strBytes x).length (strBytes x)) :: acc) = _
+    rw [decode_strBytes_eq x]
+    let pref2 := pref1 ++ [UInt8.ofNat 10]
+    have hlen2 : pref2.length = pref.length + (strBytes x).length + 1 := by
+      change (pref1 ++ [UInt8.ofNat 10]).length = _
+      rw [lenAppend, hlen1]; rfl
+    have hba2 : ba.data.toList = pref2 ++ joinWithNL (y :: tail) :=
+      hbaNL.trans (appendAssoc pref1 [UInt8.ofNat 10] (joinWithNL (y :: tail))).symm
+    have hrec := ih pref2 y (x :: acc) hba2 hne.2
+    rw [hlen2] at hrec
+    rw [hrec, reverse_cons, appendAssoc]
+    rfl
+
+/-- **Universal Full Single-String `.sftbc` Line-Splitting Inversion (Zero Axioms, Full Unicode)**:
+    Splitting the serialized `.sftbc` string `encodeProgram p` on newlines recovers `encodeLines p` exactly. -/
+theorem splitLines_encodeProgram_universal (p : VMProgram) (hwf : WellFormedVMProgram p) :
+    splitLines (encodeProgram p) = encodeLines p := by
+  have hlinesNe : AllNonEmptyNoNL (encodeLines p) := by
+    rw [encodeLines_eq]
+    exact ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩,
+           allNonEmptyNoNL_append (allNonEmptyNoNL_encVMFns p.functions hwf)
+             ⟨⟨by decide, by repeat' (first | decide | trivial | apply And.intro)⟩, trivial⟩⟩
+  have hbytes := encodeProgram_bytes p
+  have hba : (encodeProgram p).toByteArray.data.toList = [] ++ joinWithNL (encodeLines p) := hbytes
+  have hsz : (encodeProgram p).toByteArray.size = (joinWithNL (encodeLines p)).length := by
+    change (strBytes (encodeProgram p)).length = _
+    rw [hbytes]
+  have hszPos : 0 < (encodeProgram p).toByteArray.size := by
+    rw [hsz, encodeLines_eq]
+    cases htail : encVMFns p.functions ++ ["HALT"] with
+    | nil =>
+      change 0 < (strBytes "SFTBC 1").length
+      decide
+    | cons _ _ =>
+      change 0 < (strBytes "SFTBC 1" ++ UInt8.ofNat 10 :: _).length
+      rw [lenAppend]
+      exact Nat.lt_of_lt_of_le (by decide : 0 < (strBytes "SFTBC 1").length) (Nat.le_add_right _ _)
+  have hszNe0 : ((encodeProgram p).toByteArray.size == 0) = false := by
+    apply decide_eq_false
+    intro h0
+    rw [h0] at hszPos
+    exact Nat.lt_irrefl 0 hszPos
+  unfold splitLines
+  dsimp only
+  rw [hszNe0, ite_false_eq, hsz]
+  rw [encodeLines_eq] at hba hlinesNe ⊢
+  exact splitLinesAux_joinWithNL (encodeProgram p).toByteArray [] "SFTBC 1"
+    (encVMFns p.functions ++ ["HALT"]) [] hba hlinesNe
+
+/-- **Universal Full Single-String `.sftbc` Codec Round-Trip (Zero Axioms, Full Unicode)**:
+    Serializing ANY well-formed `VMProgram` `p` (with arbitrary multi-byte UTF-8 `Text` literals)
+    to a complete `.sftbc` file string via `encodeProgram` and decoding via `decodeProgram`
+    recovers `p` identically. -/
+theorem decodeProgram_encodeProgram_universal (p : VMProgram) (hwf : WellFormedVMProgram p) :
+    decodeProgram (encodeProgram p) = .ok p := by
+  unfold decodeProgram
+  rw [splitLines_encodeProgram_universal p hwf]
+  exact decodeLines_encodeLines_universal p hwf
+
+/-- **Complete End-to-End Compilation + `.sftbc` File Serialization + Execution Soundness (Zero Axioms, Full Unicode)**:
+    Compiling any well-formed FoldProse `Program` `p`, serializing to a single `.sftbc` string,
+    parsing it back via `decodeProgram`, and executing on `SFT-VM` yields the EXACT source
+    big-step semantics `evalProgram p fuel io`. -/
+theorem compile_encodeProgram_decodeProgram_run_sound (p : Program) (fuel : Nat) (io : IOState)
+    (hwf : WellFormedVMProgram (compileProgram p)) :
+    (match decodeProgram (encodeProgram (compileProgram p)) with
+     | .error e => .error e
+     | .ok vmp => runVM vmp fuel io) = evalProgram p fuel io := by
+  rw [decodeProgram_encodeProgram_universal (compileProgram p) hwf]
   exact Soundness.compileProgram_sound p fuel io
 
 end SFT.Applications.FoldProse.CodecSoundness

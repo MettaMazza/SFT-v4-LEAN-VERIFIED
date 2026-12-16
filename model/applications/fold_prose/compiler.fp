@@ -142,78 +142,73 @@ To lex_source with src as Text returning LexRes.
                 Set pos to pos plus 1.
               Otherwise.
                 If b equals 39.
-                  # Possessive 's
+                  # Possessive 's (exact parity with Lexer.lean)
                   Let p1 be pos plus 1.
                   If text_has src at p1.
                     Let b1 be char_code of src at p1.
                     If b1 equals 115.
-                      Let p2 be pos plus 2.
-                      Let boundary_ok be true.
-                      If text_has src at p2.
-                        Let b2 be char_code of src at p2.
-                        If call is_word_byte with b2.
-                          Set boundary_ok to false.
-                        Done.
-                      Done.
-                      If boundary_ok.
-                        Set acc to list_prepend acc with (choice Tok TAposS).
-                        Set pos to p2.
-                      Otherwise.
-                        Give back choice LexRes LexErr with "only possessive 's is permitted after apostrophe".
-                      Done.
+                      Set acc to list_prepend acc with (choice Tok TAposS).
+                      Set pos to pos plus 2.
                     Otherwise.
-                      Give back choice LexRes LexErr with "only possessive 's is permitted after apostrophe".
+                      Give back choice LexRes LexErr with "expected 's after apostrophe".
                     Done.
                   Otherwise.
-                    Give back choice LexRes LexErr with "only possessive 's is permitted after apostrophe".
+                    Give back choice LexRes LexErr with "expected 's after apostrophe".
                   Done.
                 Otherwise.
                   If b equals 45.
                     Give back choice LexRes LexErr with "SFT forbids negative numeric sign '-'".
                   Otherwise.
                     If b equals 34.
-                      # String literal "..."
+                      # String literal "..." with full UTF-8 byte-slice preservation (exact parity with Lexer.lean)
                       Set pos to pos plus 1.
                       Let parts be empty list of Text.
+                      Let seg_start be pos.
                       Let closed be false.
                       While (not closed) and_also (text_has src at pos).
                         Let sb be char_code of src at pos.
                         If sb equals 34.
+                          If pos is_above seg_start.
+                            Set parts to list_prepend parts with (text_slice of src from seg_start for (pos minus seg_start)).
+                          Done.
                           Set closed to true.
                           Set pos to pos plus 1.
                         Otherwise.
                           If sb equals 92.
+                            If pos is_above seg_start.
+                              Set parts to list_prepend parts with (text_slice of src from seg_start for (pos minus seg_start)).
+                            Done.
                             Let np be pos plus 1.
                             If not (text_has src at np).
-                              Give back choice LexRes LexErr with "unterminated escape in text literal".
+                              Give back choice LexRes LexErr with "unterminated string escape".
                             Done.
                             Let eb be char_code of src at np.
-                            Let esc_ch be char_from_code eb.
                             If eb equals 110.
-                              Set esc_ch to char_from_code 10.
+                              Set parts to list_prepend parts with (char_from_code 10).
+                            Otherwise.
+                              If eb equals 116.
+                                Set parts to list_prepend parts with (char_from_code 9).
+                              Otherwise.
+                                If eb equals 34.
+                                  Set parts to list_prepend parts with (char_from_code 34).
+                                Otherwise.
+                                  If eb equals 92.
+                                    Set parts to list_prepend parts with (char_from_code 92).
+                                  Otherwise.
+                                    Give back choice LexRes LexErr with "unsupported escape sequence in string literal".
+                                  Done.
+                                Done.
+                              Done.
                             Done.
-                            If eb equals 116.
-                              Set esc_ch to char_from_code 9.
-                            Done.
-                            If eb equals 114.
-                              Set esc_ch to char_from_code 13.
-                            Done.
-                            If eb equals 34.
-                              Set esc_ch to char_from_code 34.
-                            Done.
-                            If eb equals 92.
-                              Set esc_ch to char_from_code 92.
-                            Done.
-                            Set parts to list_prepend parts with esc_ch.
                             Set pos to pos plus 2.
+                            Set seg_start to pos.
                           Otherwise.
-                            Set parts to list_prepend parts with (char_from_code sb).
                             Set pos to pos plus 1.
                           Done.
                         Done.
                       Done.
                       If not closed.
-                        Give back choice LexRes LexErr with "unterminated text literal".
+                        Give back choice LexRes LexErr with "unterminated string literal".
                       Done.
                       Let lit_txt be text_join of (list_reverse of parts).
                       Set acc to list_prepend acc with (choice Tok TText with lit_txt).
@@ -894,10 +889,40 @@ To parse_record_args with toks as List of Tok returning FieldExprListRes.
               Let nxt be list_head of r2.
               Check nxt.
                 When TComma.
-                  Set cur to list_tail of r2.
+                  Let r3 be list_tail of r2.
+                  If list_empty of r3.
+                    Give back choice FieldExprListRes FieldExprListErr with "unexpected end after ',' in record constructor".
+                  Done.
+                  Let nxt2 be list_head of r3.
+                  Check nxt2.
+                    When TWord with w2.
+                      If w2 equals "and".
+                        Set cur to list_tail of r3.
+                      Otherwise.
+                        Set cur to r3.
+                      Done.
+                    When TCount with v2.
+                      Set cur to r3.
+                    When TText with s2.
+                      Set cur to r3.
+                    When TDot.
+                      Give back choice FieldExprListRes FieldExprListErr with "unexpected '.' after ','".
+                    When TComma.
+                      Give back choice FieldExprListRes FieldExprListErr with "unexpected ',' after ','".
+                    When TLParen.
+                      Give back choice FieldExprListRes FieldExprListErr with "unexpected '(' after ','".
+                    When TRParen.
+                      Give back choice FieldExprListRes FieldExprListErr with "unexpected ')' after ','".
+                    When TAposS.
+                      Give back choice FieldExprListRes FieldExprListErr with "unexpected possessive after ','".
+                  Done.
                 When TWord with s.
-                  Set cur to r2.
-                  Set keep to false.
+                  If s equals "and".
+                    Set cur to list_tail of r2.
+                  Otherwise.
+                    Set cur to r2.
+                    Set keep to false.
+                  Done.
                 When TCount with v.
                   Set cur to r2.
                   Set keep to false.
@@ -1355,55 +1380,72 @@ To parse_check_arms with toks as List of Tok returning ArmListRes.
   Let keep be true.
   While keep.
     Let w be call peek_word with cur.
-    If w equals "Done".
-      Let rd be call expect_dot with (list_tail of cur).
-      Check rd.
-        When RestErr with em.
-          Give back choice ArmListRes ArmListErr with em.
-        When RestOk with r1.
-          Give back choice ArmListRes ArmListOk with (list_reverse of acc) and r1.
-      Done.
-    Done.
     If w equals "When".
       Let vr be call expect_ident with (list_tail of cur).
       Check vr.
         When IdentErr with em.
           Give back choice ArmListRes ArmListErr with em.
         When IdentOk with vname and r1.
-          Let binders be empty list of Text.
-          Let after_hdr be r1.
-          Let nw be call peek_word with r1.
-          If nw equals "with".
-            Let br be call parse_binders with (list_tail of r1).
-            Check br.
-              When StrListErr with em2.
-                Give back choice ArmListRes ArmListErr with em2.
-              When StrListOk with bs and r2.
-                Set binders to bs.
-                Set after_hdr to r2.
-            Done.
+          If list_empty of r1.
+            Give back choice ArmListRes ArmListErr with "unexpected end in When arm".
           Done.
-          Let rdot be call expect_dot with after_hdr.
-          Check rdot.
-            When RestErr with em3.
-              Give back choice ArmListRes ArmListErr with em3.
-            When RestOk with r3.
-              Let body_r be call parse_stmts with r3.
-              Check body_r.
+          Let h1 be list_head of r1.
+          Check h1.
+            When TWord with w2.
+              If w2 equals "with".
+                Let br be call parse_binders with (list_tail of r1).
+                Check br.
+                  When StrListErr with em2.
+                    Give back choice ArmListRes ArmListErr with em2.
+                  When StrListOk with bs and r2.
+                    Let rdot be call expect_dot with r2.
+                    Check rdot.
+                      When RestErr with em3.
+                        Give back choice ArmListRes ArmListErr with em3.
+                      When RestOk with r3.
+                        Let body_r be call parse_stmts with r3.
+                        Check body_r.
+                          When StmtListErr with em4.
+                            Give back choice ArmListRes ArmListErr with em4.
+                          When StmtListOk with arm_body and r4.
+                            Let arm be a new CheckArm with variant vname, binders bs, body arm_body.
+                            Set acc to list_prepend acc with arm.
+                            Set cur to r4.
+                        Done.
+                    Done.
+                Done.
+              Otherwise.
+                Give back choice ArmListRes ArmListErr with "expected 'with' or '.' after When variant".
+              Done.
+            When TDot.
+              Let body_r2 be call parse_stmts with (list_tail of r1).
+              Check body_r2.
                 When StmtListErr with em4.
                   Give back choice ArmListRes ArmListErr with em4.
-                When StmtListOk with arm_body and r4.
-                  Let arm be a new CheckArm with variant vname, binders binders, body arm_body.
-                  Set acc to list_prepend acc with arm.
+                When StmtListOk with arm_body2 and r4.
+                  Let arm2 be a new CheckArm with variant vname, binders (empty list of Text), body arm_body2.
+                  Set acc to list_prepend acc with arm2.
                   Set cur to r4.
               Done.
+            When TCount with v.
+              Give back choice ArmListRes ArmListErr with "expected 'with' or '.' in When arm".
+            When TText with s.
+              Give back choice ArmListRes ArmListErr with "expected 'with' or '.' in When arm".
+            When TComma.
+              Give back choice ArmListRes ArmListErr with "expected 'with' or '.' in When arm".
+            When TLParen.
+              Give back choice ArmListRes ArmListErr with "expected 'with' or '.' in When arm".
+            When TRParen.
+              Give back choice ArmListRes ArmListErr with "expected 'with' or '.' in When arm".
+            When TAposS.
+              Give back choice ArmListRes ArmListErr with "expected 'with' or '.' in When arm".
           Done.
       Done.
     Otherwise.
-      Give back choice ArmListRes ArmListErr with ("expected When or Done in Check, got " joined_with w).
+      Set keep to false.
     Done.
   Done.
-  Give back choice ArmListRes ArmListErr with "unexpected exit from Check arm parser".
+  Give back choice ArmListRes ArmListOk with (list_reverse of acc) and cur.
 Done.
 
 To parse_stmt with toks as List of Tok returning StmtRes.
@@ -1609,7 +1651,19 @@ To parse_stmt with toks as List of Tok returning StmtRes.
               When ArmListErr with em3.
                 Give back choice StmtRes StmtErr with em3.
               When ArmListOk with arms and r3.
-                Give back choice StmtRes StmtOk with (choice Stmt SCheck with scrut_e and arms) and r3.
+                Let rdone be call expect_word with "Done" and r3.
+                Check rdone.
+                  When RestErr with em4.
+                    Give back choice StmtRes StmtErr with em4.
+                  When RestOk with r4.
+                    Let rd2 be call expect_dot with r4.
+                    Check rd2.
+                      When RestErr with em5.
+                        Give back choice StmtRes StmtErr with em5.
+                      When RestOk with r5.
+                        Give back choice StmtRes StmtOk with (choice Stmt SCheck with scrut_e and arms) and r5.
+                    Done.
+                Done.
             Done.
         Done.
     Done.
@@ -1617,7 +1671,7 @@ To parse_stmt with toks as List of Tok returning StmtRes.
   Give back choice StmtRes StmtErr with ("unexpected token at start of statement: " joined_with w).
 Done.
 
-To parse_typed_list with sep_is_comma as Bool and toks as List of Tok returning FieldDeclListRes.
+To parse_field_decls with toks as List of Tok returning FieldDeclListRes.
   Let acc be empty list of FieldDecl.
   Let cur be toks.
   Let keep be true.
@@ -1639,45 +1693,70 @@ To parse_typed_list with sep_is_comma as Bool and toks as List of Tok returning 
               When TypeOk with fty and r3.
                 Let fd be a new FieldDecl with name fname, ty fty.
                 Set acc to list_prepend acc with fd.
-                If sep_is_comma.
-                  If list_empty of r3.
-                    Set cur to r3.
-                    Set keep to false.
-                  Otherwise.
-                    Let nxt be list_head of r3.
-                    Check nxt.
-                      When TComma.
-                        Set cur to list_tail of r3.
-                      When TWord with s.
-                        Set cur to r3.
-                        Set keep to false.
-                      When TCount with v.
-                        Set cur to r3.
-                        Set keep to false.
-                      When TText with s.
-                        Set cur to r3.
-                        Set keep to false.
-                      When TDot.
-                        Set cur to r3.
-                        Set keep to false.
-                      When TLParen.
-                        Set cur to r3.
-                        Set keep to false.
-                      When TRParen.
-                        Set cur to r3.
-                        Set keep to false.
-                      When TAposS.
-                        Set cur to r3.
-                        Set keep to false.
-                    Done.
-                  Done.
+                If list_empty of r3.
+                  Set cur to r3.
+                  Set keep to false.
                 Otherwise.
-                  Let nw be call peek_word with r3.
-                  If nw equals "and".
-                    Set cur to list_tail of r3.
-                  Otherwise.
-                    Set cur to r3.
-                    Set keep to false.
+                  Let nxt be list_head of r3.
+                  Check nxt.
+                    When TComma.
+                      Let r4 be list_tail of r3.
+                      If list_empty of r4.
+                        Give back choice FieldDeclListRes FieldDeclListErr with "unexpected end after ',' in field list".
+                      Done.
+                      Let nxt2 be list_head of r4.
+                      Check nxt2.
+                        When TWord with w2.
+                          If w2 equals "or".
+                            Set cur to r3.
+                            Set keep to false.
+                          Otherwise.
+                            If w2 equals "and".
+                              Set cur to list_tail of r4.
+                            Otherwise.
+                              Set cur to r4.
+                            Done.
+                          Done.
+                        When TCount with v2.
+                          Give back choice FieldDeclListRes FieldDeclListErr with "expected field name after ','".
+                        When TText with s2.
+                          Give back choice FieldDeclListRes FieldDeclListErr with "expected field name after ','".
+                        When TDot.
+                          Give back choice FieldDeclListRes FieldDeclListErr with "expected field name after ','".
+                        When TComma.
+                          Give back choice FieldDeclListRes FieldDeclListErr with "expected field name after ','".
+                        When TLParen.
+                          Give back choice FieldDeclListRes FieldDeclListErr with "expected field name after ','".
+                        When TRParen.
+                          Give back choice FieldDeclListRes FieldDeclListErr with "expected field name after ','".
+                        When TAposS.
+                          Give back choice FieldDeclListRes FieldDeclListErr with "expected field name after ','".
+                      Done.
+                    When TWord with s.
+                      If s equals "and".
+                        Set cur to list_tail of r3.
+                      Otherwise.
+                        Set cur to r3.
+                        Set keep to false.
+                      Done.
+                    When TCount with v.
+                      Set cur to r3.
+                      Set keep to false.
+                    When TText with s.
+                      Set cur to r3.
+                      Set keep to false.
+                    When TDot.
+                      Set cur to r3.
+                      Set keep to false.
+                    When TLParen.
+                      Set cur to r3.
+                      Set keep to false.
+                    When TRParen.
+                      Set cur to r3.
+                      Set keep to false.
+                    When TAposS.
+                      Set cur to r3.
+                      Set keep to false.
                   Done.
                 Done.
             Done.
@@ -1701,7 +1780,7 @@ To parse_variants with toks as List of Tok returning VariantListRes.
         Let after_v be r1.
         Let nw be call peek_word with r1.
         If nw equals "with".
-          Let plr be call parse_typed_list with false and (list_tail of r1).
+          Let plr be call parse_field_decls with (list_tail of r1).
           Check plr.
             When FieldDeclListErr with em2.
               Give back choice VariantListRes VariantListErr with em2.
@@ -1719,16 +1798,40 @@ To parse_variants with toks as List of Tok returning VariantListRes.
           Let nxt be list_head of after_v.
           Check nxt.
             When TComma.
-              Let ror be call expect_word with "or" and (list_tail of after_v).
-              Check ror.
-                When RestErr with em3.
-                  Give back choice VariantListRes VariantListErr with em3.
-                When RestOk with r3.
-                  Set cur to r3.
+              Let r3 be list_tail of after_v.
+              If list_empty of r3.
+                Give back choice VariantListRes VariantListErr with "unexpected end after ',' in choice".
+              Done.
+              Let nxt2 be list_head of r3.
+              Check nxt2.
+                When TWord with w2.
+                  If w2 equals "or".
+                    Set cur to list_tail of r3.
+                  Otherwise.
+                    Set cur to r3.
+                  Done.
+                When TCount with v2.
+                  Give back choice VariantListRes VariantListErr with "expected variant after ','".
+                When TText with s2.
+                  Give back choice VariantListRes VariantListErr with "expected variant after ','".
+                When TDot.
+                  Give back choice VariantListRes VariantListErr with "expected variant after ','".
+                When TComma.
+                  Give back choice VariantListRes VariantListErr with "expected variant after ','".
+                When TLParen.
+                  Give back choice VariantListRes VariantListErr with "expected variant after ','".
+                When TRParen.
+                  Give back choice VariantListRes VariantListErr with "expected variant after ','".
+                When TAposS.
+                  Give back choice VariantListRes VariantListErr with "expected variant after ','".
               Done.
             When TWord with s.
-              Set cur to after_v.
-              Set keep to false.
+              If s equals "or".
+                Set cur to list_tail of after_v.
+              Otherwise.
+                Set cur to after_v.
+                Set keep to false.
+              Done.
             When TCount with v.
               Set cur to after_v.
               Set keep to false.
@@ -1770,7 +1873,7 @@ To parse_program with toks as List of Tok returning ProgRes.
         When IdentOk with tname and r1.
           Let kw be call peek_word with r1.
           If kw equals "has".
-            Let fdr be call parse_typed_list with true and (list_tail of r1).
+            Let fdr be call parse_field_decls with (list_tail of r1).
             Check fdr.
               When FieldDeclListErr with em2.
                 Give back choice ProgRes ProgErr with em2.
@@ -1824,7 +1927,7 @@ To parse_program with toks as List of Tok returning ProgRes.
             Let after_p be r1.
             Let nw be call peek_word with r1.
             If nw equals "with".
-              Let pr be call parse_typed_list with false and (list_tail of r1).
+              Let pr be call parse_field_decls with (list_tail of r1).
               Check pr.
                 When FieldDeclListErr with em2.
                   Give back choice ProgRes ProgErr with em2.
@@ -3356,30 +3459,38 @@ To escape_text with s as Text returning Text.
   Let parts be empty list of Text.
   Set parts to list_prepend parts with "\"".
   Let pos be 1.
+  Let seg_start be 1.
   While text_has s at pos.
     Let b be char_code of s at pos.
-    If b equals 10.
-      Set parts to list_prepend parts with "\\n".
-    Otherwise.
-      If b equals 9.
-        Set parts to list_prepend parts with "\\t".
+    If (b equals 10) or_else (b equals 9) or_else (b equals 13) or_else (b equals 34) or_else (b equals 92).
+      If pos is_above seg_start.
+        Set parts to list_prepend parts with (text_slice of s from seg_start for (pos minus seg_start)).
+      Done.
+      If b equals 10.
+        Set parts to list_prepend parts with "\\n".
       Otherwise.
-        If b equals 13.
-          Set parts to list_prepend parts with "\\r".
+        If b equals 9.
+          Set parts to list_prepend parts with "\\t".
         Otherwise.
-          If b equals 34.
-            Set parts to list_prepend parts with "\\\"".
+          If b equals 13.
+            Set parts to list_prepend parts with "\\r".
           Otherwise.
-            If b equals 92.
-              Set parts to list_prepend parts with "\\\\".
+            If b equals 34.
+              Set parts to list_prepend parts with "\\\"".
             Otherwise.
-              Set parts to list_prepend parts with (char_from_code b).
+              Set parts to list_prepend parts with "\\\\".
             Done.
           Done.
         Done.
       Done.
+      Set pos to pos plus 1.
+      Set seg_start to pos.
+    Otherwise.
+      Set pos to pos plus 1.
     Done.
-    Set pos to pos plus 1.
+  Done.
+  If pos is_above seg_start.
+    Set parts to list_prepend parts with (text_slice of s from seg_start for (pos minus seg_start)).
   Done.
   Set parts to list_prepend parts with "\"".
   Give back text_join of (list_reverse of parts).

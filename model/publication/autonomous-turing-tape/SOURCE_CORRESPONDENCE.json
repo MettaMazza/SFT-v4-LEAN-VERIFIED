@@ -1,0 +1,422 @@
+{
+  "paper_id": "FP-2",
+  "claim_id": "SFT-COMP-FOLDPROSE-TAPE-001",
+  "version": "1.0",
+  "title": "An Autonomous SFT Turing Tape with Integrated Halting Problem Resolution: Constructive Zero-Axiom Proofs in Lean 4 and Plain-English FoldProse",
+  "author": "Maria Smith",
+  "orcid": "0009-0006-4259-6932",
+  "website": "https://ErnosLabs.com",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "generated_at": "2026-12-16T01:27:08.046808+00:00",
+  "audit_summary": {
+    "tape_modules": 2,
+    "tape_lines": 2525,
+    "tape_declarations": 440,
+    "full_foldprose_pure_modules": 24,
+    "full_foldprose_declarations": 8300,
+    "total_axiom_violations": 0
+  },
+  "lean_modules": [
+    {
+      "module": "SFT.Applications.FoldProse.AutonomousTape",
+      "path": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "lines": 1222,
+      "bytes": 54981,
+      "sha256": "9b6264c20883d37e35ec5cef6b9e8250b88450e00893e6454946ec4fd902a11c",
+      "declarations": 336,
+      "axiom_violations": 0
+    },
+    {
+      "module": "SFT.Applications.FoldProse.AutonomousTapeAdmission",
+      "path": "SFT/Applications/FoldProse/AutonomousTapeAdmission.lean",
+      "lines": 1303,
+      "bytes": 202344,
+      "sha256": "6e3a34f13214369f879cdf75bc5ea03a52437b45eea12c3b19f4f9ad8d2c7ab2",
+      "declarations": 104,
+      "axiom_violations": 0
+    }
+  ],
+  "verified_theorems": [
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 144,
+      "theorem": "foldPart_one",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 163,
+      "theorem": "tapeWalk_one",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 169,
+      "theorem": "fold_tapeUndo",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 175,
+      "theorem": "tapeUndo_fold",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 195,
+      "theorem": "tapeBit_tapeUndo",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 211,
+      "theorem": "tapeRecovery",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 218,
+      "theorem": "tapeEveryHistory",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 233,
+      "theorem": "tapeEncode_exact",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 240,
+      "theorem": "tapeShift_exact",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 244,
+      "theorem": "historicalTape_exact",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 295,
+      "theorem": "topLeft_pushLeft",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 301,
+      "theorem": "pushLeft_fold_topLeft",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 308,
+      "theorem": "stepLeft_stepRight",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 318,
+      "theorem": "stepRight_stepLeft",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 344,
+      "theorem": "tapeReversible_bothDirections",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 351,
+      "theorem": "readHead_writeHead",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 358,
+      "theorem": "writeHead_preserves_rest",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 363,
+      "theorem": "writeHead_idempotent",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 369,
+      "theorem": "writeHead_readHead",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 379,
+      "theorem": "castNumerator_double_eq_foldRank",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 431,
+      "theorem": "foldPart_normalizePart_eq_foldRank",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 445,
+      "theorem": "tapeWalk_eq_normalizePart",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 461,
+      "theorem": "tapeWalk_denominator_eq_executed",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 518,
+      "theorem": "decomposeTwo_spec",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 528,
+      "theorem": "dyadic_halts_at_one",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 551,
+      "theorem": "nonDyadic_never_halts_at_one",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 575,
+      "theorem": "nonDyadic_exact_periodic_orbit",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 691,
+      "theorem": "decideAutonomousTape_sound_complete",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 735,
+      "theorem": "verdict_5_8",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 738,
+      "theorem": "verdict_111_128",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 741,
+      "theorem": "verdict_1_3",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 744,
+      "theorem": "verdict_3_20",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 747,
+      "theorem": "verdict_13_80",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 750,
+      "theorem": "verdict_5_7",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 786,
+      "theorem": "tmConfigBeq_iff",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 860,
+      "theorem": "tmStepN_add",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 890,
+      "theorem": "tm_repeat_multiples",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 901,
+      "theorem": "tm_stepN_prefix_stepped",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 917,
+      "theorem": "tm_repeat_never_halts",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 948,
+      "theorem": "findVisited_sound",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 1092,
+      "theorem": "tmRunCertified_sound",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 1139,
+      "theorem": "tmIncrementer_halts_verified",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 1145,
+      "theorem": "tmParity2_accept_verified",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 1150,
+      "theorem": "tmParity2_reject_verified",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 1157,
+      "theorem": "tmOscillator_loop_certified",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 1161,
+      "theorem": "tmOscillator_never_halts",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTape.lean",
+      "line": 1181,
+      "theorem": "sft_halting_reconciliation",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTapeAdmission.lean",
+      "line": 1209,
+      "theorem": "tape_gate1_registration_pass",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTapeAdmission.lean",
+      "line": 1213,
+      "theorem": "tape_gate2_census_pass",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTapeAdmission.lean",
+      "line": 1240,
+      "theorem": "tape_gate3_decision_pass",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTapeAdmission.lean",
+      "line": 1264,
+      "theorem": "tape_gate4_closure_pass",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTapeAdmission.lean",
+      "line": 1268,
+      "theorem": "tape_gate5_controls_pass",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTapeAdmission.lean",
+      "line": 1271,
+      "theorem": "tape_unique_survivor_is_tp00",
+      "verified": true
+    },
+    {
+      "file": "SFT/Applications/FoldProse/AutonomousTapeAdmission.lean",
+      "line": 1282,
+      "theorem": "tapeAllFiveGatesPass_true",
+      "verified": true
+    }
+  ],
+  "coverage_dependencies": [
+    {
+      "claim_id": "SFT-ROOT-THERE-IS-NO-NOTHING",
+      "receipt_hash": "sha256:711864171e4d3a2f2734f0c2890965bcd81a0228349538751a3c80699c27d669",
+      "model_admitted": true
+    },
+    {
+      "claim_id": "SFT-FOUNDATION-ONE-001",
+      "receipt_hash": "sha256:68332624c276dc5d0ddfd568a26b95e20d7d5665fcdb7e825ff1b7b19bf1d51c",
+      "model_admitted": true
+    },
+    {
+      "claim_id": "SFT-FOUNDATION-FOLD-DYNAMICS-001",
+      "receipt_hash": "sha256:ffaa7c3740dd747aecfc858391cec140dd6c1b3c8ab219ca798fccfc1785b675",
+      "model_admitted": true
+    },
+    {
+      "claim_id": "SFT-COMP-FORM-ABSTRACT-MACHINE-001",
+      "receipt_hash": "sha256:2b2471771a06a549143d109bd88b40339b476c36ab65b278fd86a7b54adbdd1b",
+      "model_admitted": true
+    },
+    {
+      "claim_id": "SFT-COMP-FORM-UNIVERSALITY-001",
+      "receipt_hash": "sha256:83a401709b86991de5f38a49e7794379ea0c041fb2a406a245f900bf11bcb598",
+      "model_admitted": true
+    },
+    {
+      "claim_id": "SFT-COMP-CBL-HALTING-001",
+      "receipt_hash": "sha256:a33ae0f08db036bcde17a25eb3d6605dcfbcd3fa0492176faaf553110d2368e2",
+      "model_admitted": true
+    },
+    {
+      "claim_id": "SFT-QUANTUM-REVX-TAPE-MACHINE-006",
+      "receipt_hash": "sha256:e8e58c21f295a561303c01aef080746002f60b6e468924ed0866027ff08852eb",
+      "model_admitted": true
+    }
+  ],
+  "certificate_hashes": {
+    "tapeSourceHash": "sha256:f93a93a6482e7c581a122b508d54f47fd9d8e3602d7412cfaec2560671137d6a",
+    "tapeClosureHash": "sha256:df0b91a18e5deefba9d26a264ce33da3c13f8faa4b2037869fdccfbc04ad4814",
+    "tapeGeneralityHash": "sha256:8ee927d17ef829c6a618f3643d63a8d631ead5c870da7523b8186d92940b285a",
+    "tapeCensusCertHash": "sha256:934caec61e8b651fde91dee309275ec2f5bf551dda39c2510de63764f44b50aa",
+    "tpControlBoundaryHash": "sha256:2c3f54c92ebf972e11f39cdad52f600cf1114227896d7548de5e4bd5c4d72b5e",
+    "tpControlFalsePremiseHash": "sha256:676400ebe23927cf0e4a2d1c6f4bf26bb57be97b60152ac44db97b929e0c75d4",
+    "tpControlTamperedArtifactHash": "sha256:6d4faecf21a3285306a0d6b59d226d585c18855317f1169c25a4cb6137a91804",
+    "tpControlTamperedSourceHash": "sha256:cae7eed417aec416145fd69a05b9ca404f57c29df6391517a4af89bbfae65aac"
+  },
+  "executable_demo_artifacts": {
+    "source_path": "applications/fold_prose/demos/autonomous_turing_tape.fp",
+    "source_lines": 675,
+    "source_bytes": 28576,
+    "source_sha256": "907fd064b8b08b95c86720248147839e1f68e7dbd8f2e39e23ea00e6dc040a84",
+    "stage2_sftbc_lines": 2136,
+    "stage2_sftbc_bytes": 21307,
+    "stage2_sftbc_sha256": "e6f3349ab7955a107bac0173e524b83b4c187e4565afb2f06c8d29523dc62dd1",
+    "selfhost_compiler_stage2_sha256": "9337f65e2c2da2a2b22b8248314b7ccd59618964f7b14a8343854b2726f03761"
+  }
+}

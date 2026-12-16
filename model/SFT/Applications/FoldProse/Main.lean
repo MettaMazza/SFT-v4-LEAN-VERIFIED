@@ -1,5 +1,6 @@
 import SFT.Host.SHA256Streaming
 import SFT.Applications.FoldProse.Admission
+import SFT.Applications.FoldProse.AutonomousTapeAdmission
 
 /-!
 # FoldProse Layer 14: Native ARM64 Host CLI (`boot0`) & Live Interactive SFT-VM
@@ -321,7 +322,14 @@ def runSelfTest : IO UInt32 := do
   if !verifyAll520CanonicalHashes then
     IO.eprintln "[FAIL] live 520 canonical SHA-256 certificate hash verification failed"
     return 1
-  IO.println "[PASS] SFT.Engine 5-gate admission (7 real COVERAGE.json deps, 256-candidate forcing, 1 survivor FP-CAND-00, ALL 520 SHA-256 digests live-verified)"
+  IO.println "[PASS] SFT.Engine 5-gate admission (SFT-COMP-FOLDPROSE-001: 7 real COVERAGE.json deps, 256-candidate forcing, 1 survivor FP-CAND-00, ALL 520 SHA-256 digests live-verified)"
+  if !SFT.Applications.FoldProse.AutonomousTapeAdmission.tapeAllFiveGatesPass then
+    IO.eprintln "[FAIL] 5-gate SFT.Engine Autonomous Tape admission failed"
+    return 1
+  if !SFT.Applications.FoldProse.AutonomousTapeAdmission.verifyAll520TapeCanonicalHashes then
+    IO.eprintln "[FAIL] live 520 Autonomous Tape canonical SHA-256 hash verification failed"
+    return 1
+  IO.println "[PASS] SFT.Engine 5-gate admission (SFT-COMP-FOLDPROSE-TAPE-001: 7 real COVERAGE.json deps, 256-candidate forcing, 1 survivor TP-CAND-00, ALL 520 SHA-256 digests live-verified)"
   let helloSrc := emitProgram sampleHelloAst
   match parseSource helloSrc with
   | .error e => IO.eprintln (strApp "[FAIL] hello round-trip: " e); return 1

@@ -15,6 +15,16 @@ exec python3 -B "$APP/build.py" \
   SFT.Applications.FoldProse.Compiler \
   SFT.Applications.FoldProse.Soundness \
   SFT.Applications.FoldProse.CodecSoundness \
+  SFT.Applications.FoldProse.CheckerSoundness \
+  SFT.Applications.FoldProse.ProseSoundness \
+  SFT.Applications.FoldProse.SelfHostCompiler \
+  SFT.Applications.FoldProse.SelfHostCore \
+  SFT.Applications.FoldProse.SelfHostBackend \
+  SFT.Applications.FoldProse.SelfHostChecker \
+  SFT.Applications.FoldProse.SelfHostParser \
+  SFT.Applications.FoldProse.SelfHostSoundness \
   SFT.Applications.FoldProse.Admission \
+  SFT.Applications.FoldProse.AutonomousTape \
+  SFT.Applications.FoldProse.AutonomousTapeAdmission \
   --native SFT.Applications.FoldProse.Main \
   --out "$APP/.build/fold_prose_lean"

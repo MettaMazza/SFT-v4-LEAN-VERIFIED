@@ -1,10 +1,10 @@
-# FoldProse Flagship Demo 2: Fold Labyrinth — Path to the One
-# Playable SFT Puzzle Game written 100% in Plain-English Fluid Prose.
-# Zero floats, zero signed ints, zero semantic zero — exact SFT Parts only.
+# FoldProse Flagship Demo 2: Fold Labyrinth — Path to the One (Version 2.0)
+# Playable Interactive SFT Puzzle Game for ErnosLabs.com
+# Written 100% in Plain-English Fluid Prose — Zero Axioms | Zero '0' | Zero Floats
 
-A Chamber has id as Count, title as Text, start_pos as Part, goal_pos as Part, par as Count, lore as Text.
+A Chamber has id as Count, title as Text, start_pos as Part, goal_pos as Part, par as Count, lore as Text, hint_txt as Text, insight as Text.
 
-A MoveCmd can be CmdFold, or CmdLower, or CmdUpper, or CmdMirror, or CmdProbe, or CmdReset, or CmdHelp, or CmdQuit, or CmdUnknown with raw as Text.
+A MoveCmd can be CmdFold, or CmdLower, or CmdUpper, or CmdMirror, or CmdProbe, or CmdHint, or CmdReset, or CmdHelp, or CmdQuit, or CmdUnknown with raw as Text.
 
 A TurnOutcome can be Continue with next_pos as Part and used_step as Bool, or Cleared, or ResetChamber, or QuitGame.
 
@@ -24,10 +24,13 @@ To parse_cmd with raw as Text returning MoveCmd.
   If (raw equals "probe") or_else (raw equals "p").
     Give back choice MoveCmd CmdProbe.
   Done.
+  If (raw equals "hint") or_else (raw equals "i").
+    Give back choice MoveCmd CmdHint.
+  Done.
   If (raw equals "reset") or_else (raw equals "r").
     Give back choice MoveCmd CmdReset.
   Done.
-  If (raw equals "help") or_else (raw equals "h").
+  If (raw equals "help") or_else (raw equals "h") or_else (raw equals "?").
     Give back choice MoveCmd CmdHelp.
   Done.
   If (raw equals "quit") or_else (raw equals "q") or_else (text_empty of raw).
@@ -76,19 +79,32 @@ To render_map with pos as Part and goal as Part returning Text.
   Give back text_join of (list_reverse of cells).
 Done.
 
+To show_next_preview with pos as Part returning Count.
+  Let f_nxt be fold of pos.
+  Let l_nxt be lower_preimage of pos.
+  Let u_nxt be upper_preimage of pos.
+  Let mir_txt be "GUARDED(1/1)".
+  If is_proper of pos.
+    Set mir_txt to show (mirror of pos).
+  Done.
+  Say ("  Moves: [f] fold->" joined_with ((show f_nxt) joined_with ("  [l] lower->" joined_with ((show l_nxt) joined_with ("  [u] upper->" joined_with ((show u_nxt) joined_with ("  [m] mirror->" joined_with mir_txt))))))).
+  Give back 1.
+Done.
+
 To show_probe with pos as Part and goal as Part returning Count.
   Let folded be fold of pos.
   Let lo be lower_preimage of pos.
   Let hi be upper_preimage of pos.
   Say "  --- Exact SFT Fibre Probe ---".
   Say ("  Current Part x:         " joined_with (show pos)).
+  Say ("  Tape Head Bit (x>1/2):  " joined_with (show (pos is_above (part 1 over 2)))).
   Say ("  Fold F(x):              " joined_with (show folded)).
   Say ("  Lower preimage (x/2):   " joined_with (show lo)).
   Say ("  Upper preimage (x+1)/2: " joined_with (show hi)).
   If is_proper of pos.
     Say ("  Riemann mirror (1-x):   " joined_with (show (mirror of pos))).
   Otherwise.
-    Say "  Riemann mirror (1-x):   FORBIDDEN at 1/1 (no semantic zero in SFT)".
+    Say "  Riemann mirror (1-x):   FORBIDDEN at 1/1 (There Is No Nothing)".
   Done.
   If pos equals goal.
     Say "  Distance to goal:       UNISON (exact match!)".
@@ -105,18 +121,19 @@ To show_probe with pos as Part and goal as Part returning Count.
 Done.
 
 To show_help returning Count.
-  Say "  Commands:".
-  Say "    fold   (f) : Apply exact SFT Fold F(x) on (0, 1]".
-  Say "    lower  (l) : Unfold to lower preimage fibre x/2".
-  Say "    upper  (u) : Unfold to upper preimage fibre (x+1)/2".
-  Say "    mirror (m) : Reflect across Half-One axis (1 - x; requires x < 1)".
-  Say "    probe  (p) : Inspect exact fibres, mirror, and guarded gap".
-  Say "    reset  (r) : Restart current chamber".
-  Say "    quit   (q) : Leave the Labyrinth".
+  Say "  How to Play (type just 1 letter or the full word):".
+  Say "    f / fold   : Apply SFT Fold F(x) — doubles x (and casts out 1 if > 1/2)".
+  Say "    l / lower  : Unfold to lower fibre x/2".
+  Say "    u / upper  : Unfold to upper fibre (x+1)/2".
+  Say "    m / mirror : Reflect across 1/2 (1 - x; blocked at 1/1 so zero never appears)".
+  Say "    i / hint   : Get a mathematical hint for this chamber".
+  Say "    p / probe  : Inspect exact fibres, tape bit, and guarded gap".
+  Say "    r / reset  : Restart this chamber   |   q / quit : Exit".
   Give back 1.
 Done.
 
-To apply_turn with pos as Part and goal as Part and cmd as MoveCmd returning TurnOutcome.
+To apply_turn with ch as Chamber and pos as Part and cmd as MoveCmd returning TurnOutcome.
+  Let goal be ch's goal_pos.
   Check cmd.
     When CmdFold.
       Let nxt be fold of pos.
@@ -154,6 +171,9 @@ To apply_turn with pos as Part and goal as Part and cmd as MoveCmd returning Tur
     When CmdProbe.
       Let ok be call show_probe with pos and goal.
       Give back choice TurnOutcome Continue with pos and false.
+    When CmdHint.
+      Say ("  [HINT] " joined_with (ch's hint_txt)).
+      Give back choice TurnOutcome Continue with pos and false.
     When CmdReset.
       Say "  >> Resetting chamber to starting exact Part...".
       Give back choice TurnOutcome ResetChamber.
@@ -163,38 +183,45 @@ To apply_turn with pos as Part and goal as Part and cmd as MoveCmd returning Tur
     When CmdQuit.
       Give back choice TurnOutcome QuitGame.
     When CmdUnknown with raw.
-      Say ("  ?? Unknown command: " joined_with raw).
-      Say "  Type 'help' for valid SFT moves.".
+      Say ("  ?? Unknown command: " joined_with (raw joined_with "  (try f, l, u, m, i, p, r, or q)")).
       Give back choice TurnOutcome Continue with pos and false.
   Done.
 Done.
 
 To play_chamber with ch as Chamber returning Count.
   Say "".
-  Say ("=== Chamber " joined_with ((show (ch's id)) joined_with (": " joined_with ((ch's title) joined_with " ===")))).
+  Say ("=== Chamber " joined_with ((show (ch's id)) joined_with (" of 4: " joined_with ((ch's title) joined_with " ===")))).
   Say (ch's lore).
-  Say ("  Goal exact Part: " joined_with ((show (ch's goal_pos)) joined_with ("  |  Par moves: " joined_with (show (ch's par))))).
+  Say ("  Start: " joined_with ((show (ch's start_pos)) joined_with ("   Goal: " joined_with ((show (ch's goal_pos)) joined_with ("   Par: " joined_with ((show (ch's par)) joined_with " move(s)")))))).
 
   Let pos be ch's start_pos.
+  Let trail be show pos.
   Let step_num be 1.
   Let active be true.
   Let earned be 1.
 
   While active.
     Let bar be call render_map with pos and (ch's goal_pos).
-    Say ("  " joined_with (bar joined_with ("  pos=" joined_with ((show pos) joined_with ("  goal=" joined_with ((show (ch's goal_pos)) joined_with ("  turn=" joined_with (show step_num)))))))).
-    Say "  Move [fold/lower/upper/mirror/probe/reset/help/quit]>".
+    Say "  0       1/2       1".
+    Say ("  " joined_with (bar joined_with ("  YOU=" joined_with ((show pos) joined_with ("  GOAL=" joined_with ((show (ch's goal_pos)) joined_with ("  Turn " joined_with (show step_num)))))))).
+    Say ("  Path:  " joined_with trail).
+    Let pv be call show_next_preview with pos.
+    Say "  Action [f/l/u/m | i=hint | p=probe | r=reset | q=quit]>".
     Let line be read_line.
     Let cmd be call parse_cmd with line.
-    Let outcome be call apply_turn with pos and (ch's goal_pos) and cmd.
+    Let outcome be call apply_turn with ch and pos and cmd.
     Check outcome.
       When Continue with next_pos and used_step.
         Set pos to next_pos.
         If used_step.
+          Set trail to trail joined_with (" -> " joined_with (show next_pos)).
           Set step_num to step_num plus 1.
         Done.
       When Cleared.
+        Set trail to trail joined_with (" -> " joined_with (show (ch's goal_pos))).
         Say ("  *** CHAMBER " joined_with ((show (ch's id)) joined_with (" CLEARED in " joined_with ((show step_num) joined_with " move(s)! ***")))).
+        Say ("  Winning Path: " joined_with trail).
+        Say ("  SFT Insight:  " joined_with (ch's insight)).
         If step_num is_at_most (ch's par).
           Say "  *** PAR-OPTIMAL SFT PATH! (+10 Resonance) ***".
           Set earned to 10.
@@ -205,6 +232,7 @@ To play_chamber with ch as Chamber returning Count.
         Set active to false.
       When ResetChamber.
         Set pos to ch's start_pos.
+        Set trail to show pos.
         Set step_num to 1.
       When QuitGame.
         Set earned to 1.
@@ -221,7 +249,9 @@ To make_chambers returning List of Chamber.
     start_pos (part 5 over 8),
     goal_pos (part 1 over 1),
     par 3,
-    lore "  Dyadic fractions ascend cleanly to the Complete One (1/1) under repeated Fold.".
+    lore "  Dyadic fractions (denominator 2^k) collapse straight to Complete One (1/1).",
+    hint_txt "Try pressing 'f' (fold) three times: 5/8 -> 1/4 -> 1/2 -> 1/1!",
+    insight "Every dyadic fraction p/2^k halts at 1/1 in exact depth k (dyadic_halts_at_one).".
 
   Let c2 be a new Chamber with
     id 2,
@@ -229,7 +259,9 @@ To make_chambers returning List of Chamber.
     start_pos (part 3 over 8),
     goal_pos (part 7 over 8),
     par 2,
-    lore "  Combine Fold dynamics with upper fibre unfolding to reach the upper chamber.".
+    lore "  Jump from the lower half into the upper vault using Fold and an upper fibre.",
+    hint_txt "First 'f' (fold) doubles 3/8 to 3/4, then 'u' (upper) lifts 3/4 to 7/8!",
+    insight "Fold + Upper Preimage navigates exact dyadic levels without any floats.".
 
   Let c3 be a new Chamber with
     id 3,
@@ -237,9 +269,22 @@ To make_chambers returning List of Chamber.
     start_pos (part 1 over 3),
     goal_pos (part 5 over 6),
     par 2,
-    lore "  Odd denominators orbit forever under Fold alone (1/3 <-> 2/3). Unfold to escape!".
+    lore "  Odd denominators orbit forever under Fold (1/3 <-> 2/3) and NEVER reach 1/1!",
+    hint_txt "Flip across 1/2 with 'm' (mirror: 1/3 -> 2/3), then 'u' (upper: 2/3 -> 5/6)!",
+    insight "Non-dyadic parts never halt under Fold (nonDyadic_never_halts_at_one); unfolding introduces a 2-adic shift!".
+
+  Let c4 be a new Chamber with
+    id 4,
+    title "The Autonomous Tape Lock",
+    start_pos (part 7 over 16),
+    goal_pos (part 1 over 1),
+    par 4,
+    lore "  The 4-bit autonomous tape [0,1,1,0] is encoded in ONE fraction: 7/16. Shift it to 1/1!",
+    hint_txt "Press 'f' (fold) four times to shift all 4 tape bits autonomously into 1/1!",
+    insight "One fraction p/2^n IS an autonomous Turing tape; n Folds read all n bits and halt at 1/1!".
 
   Let xs be empty list of Chamber.
+  Set xs to list_prepend xs with c4.
   Set xs to list_prepend xs with c3.
   Set xs to list_prepend xs with c2.
   Set xs to list_prepend xs with c1.
@@ -248,10 +293,10 @@ Done.
 
 To main returning Count.
   Say "========================================================".
-  Say "        FOLD LABYRINTH: PATH TO THE ONE (SFT v4)        ".
+  Say "      FOLD LABYRINTH: PATH TO THE ONE (SFT v4, v2.0)    ".
   Say "   Written 100% in FoldProse | Zero Floats | Zero '0'   ".
   Say "========================================================".
-  Say "  Map legend: @ = you, * = goal, | = 1/2 axis, # = unison".
+  Say "  Legend: @ = you, * = goal, | = 1/2 axis, # = unison".
   Let h be call show_help.
 
   Let chambers be call make_chambers.
@@ -273,8 +318,8 @@ To main returning Count.
   Say "".
   If cleared_all.
     Say "========================================================".
-    Say "   VICTORY! YOU HAVE MASTERED THE SFT FOLD LABYRINTH!   ".
-    Say ("   Final Exact SFT Resonance Score: " joined_with (show score)).
+    Say "   VICTORY! YOU MASTERED ALL 4 SFT FOLD CHAMBERS!       ".
+    Say ("   Final Exact SFT Resonance Score: " joined_with ((show score) joined_with " / 41 (Par-Optimal!)")).
     Say "========================================================".
   Otherwise.
     Say ("  Journey paused. Current Exact SFT Score: " joined_with (show score)).

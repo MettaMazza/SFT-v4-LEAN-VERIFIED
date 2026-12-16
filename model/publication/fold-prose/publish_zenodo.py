@@ -3,10 +3,11 @@
 and public landing-page verification.
 
 Actions are explicit:
-  create  - Reserve a single Zenodo draft record + DOI (idempotent; refuses duplicates)
-  upload  - Upload all 6 verified deposit files, set default_preview=SFT_PAPER.pdf, verify MD5s
-  publish - Publish the draft, verify public API + landing page + downloaded PDF SHA-256
-  verify  - Re-verify an already-published Zenodo record without mutating it
+  create     - Reserve a single Zenodo draft record + DOI (idempotent; refuses duplicates)
+  newversion - Create a new version draft under an existing published Zenodo Concept DOI
+  upload     - Upload all 6 verified deposit files, set default_preview=SFT_PAPER.pdf, verify MD5s
+  publish    - Publish the draft, verify public API + landing page + downloaded PDF SHA-256
+  verify     - Re-verify an already-published Zenodo record without mutating it
 """
 from __future__ import annotations
 
@@ -68,8 +69,8 @@ def save_json(pub_dir: Path, name: str, data: dict) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Zenodo publisher for FoldProse paper")
-    parser.add_argument("action", choices=["create", "upload", "publish", "verify"])
+    parser = argparse.ArgumentParser(description="Zenodo publisher for SFT FoldProse / Tape papers")
+    parser.add_argument("action", choices=["create", "newversion", "upload", "publish", "verify"])
     parser.add_argument(
         "--dir",
         type=Path,
@@ -104,9 +105,9 @@ def main() -> None:
         )
         for dep in existing:
             dep_title = dep.get("metadata", {}).get("title", "")
-            if dep_title == meta["title"] or "FoldProse" in dep_title:
+            if dep_title == meta["title"]:
                 raise RuntimeError(
-                    f"Duplicate FoldProse deposit already exists on Zenodo: "
+                    f"Duplicate deposit with exact title already exists on Zenodo: "
                     f"id={dep.get('id')} title={dep_title!r}"
                 )
         dep = api_call(
@@ -115,7 +116,52 @@ def main() -> None:
         state = {
             "id": dep["id"],
             "doi": dep["metadata"]["prereserve_doi"]["doi"],
+            "conceptdoi": dep.get("conceptdoi") or f"10.5281/zenodo.{dep.get('conceptrecid')}",
+            "conceptrecid": dep.get("conceptrecid"),
             "paper_id": paper_id,
+            "version": meta.get("version"),
+            "status": "draft",
+            "created_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        }
+        save_json(pub_dir, "ZENODO_STATE.json", state)
+        print(json.dumps(state, indent=2))
+        return
+
+    if args.action == "newversion":
+        assert state_path.exists(), "ZENODO_STATE.json not found; cannot create newversion"
+        prev_state = json.loads(state_path.read_text(encoding="utf-8"))
+        if prev_state.get("status") == "draft" and prev_state.get("version") == meta.get("version"):
+            print(json.dumps({"existing_draft": True, **prev_state}, indent=2))
+            return
+        prev_id = prev_state["id"]
+        # Archive previous version state for clean provenance
+        prev_ver = prev_state.get("version") or "1.0"
+        archive_name = f"ZENODO_STATE_v{prev_ver}.json"
+        if not (pub_dir / archive_name).exists():
+            save_json(pub_dir, archive_name, prev_state)
+        nv = api_call(
+            token, "POST", f"https://zenodo.org/api/deposit/depositions/{prev_id}/actions/newversion"
+        )
+        draft_url = nv["links"]["latest_draft"]
+        draft_dep = api_call(token, "GET", draft_url)
+        new_id = draft_dep["id"]
+        new_doi = draft_dep["metadata"]["prereserve_doi"]["doi"]
+        # Update metadata immediately on the new draft
+        draft_dep = api_call(
+            token,
+            "PUT",
+            f"https://zenodo.org/api/deposit/depositions/{new_id}",
+            {"metadata": meta},
+        )
+        state = {
+            "id": new_id,
+            "doi": new_doi,
+            "conceptdoi": draft_dep.get("conceptdoi") or f"10.5281/zenodo.{draft_dep.get('conceptrecid')}",
+            "conceptrecid": draft_dep.get("conceptrecid"),
+            "previous_id": prev_id,
+            "previous_doi": prev_state.get("doi"),
+            "paper_id": paper_id,
+            "version": meta.get("version"),
             "status": "draft",
             "created_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         }

@@ -1,96 +1,119 @@
 ================================================================================
-FOLDPROSE (SFT v4) — FULL VERIFICATION & SELF-HOSTING FIXPOINT RECEIPT
-Generated: 2026-12-15T17:37:00Z
+FOLDPROSE (SFT v4, VERSION 2.0) — FULL VERIFICATION & AUTONOMOUS TAPE RECEIPT
+Generated: 2026-12-16T01:15:00Z
 Toolchain: Lean 4.35.0 (zero axioms, packages = [], no Mathlib)
-Target:    Prefix-Free SFT-VM Bytecode (.sftbc) + Native ARM64 Host (boot0)
+Target:    Prefix-Free SFT-VM Bytecode (.sftbc) + Native ARM64 Host Bridge (boot0)
 ================================================================================
 
 1. FULL-ENVIRONMENT ZERO-AXIOM LEAN 4.35.0 AUDIT (collectAxioms)
    Receipt: applications/fold_prose/.build/receipts/audit_summary.json
-   Result:  PASS — 14 pure modules, 2,794 declarations, 0 axiom violations, 0 warnings
+   Result:  PASS — 24 pure modules, 46,035 pure lines, 8,300 declarations,
+            0 axiom violations, 0 warnings, 0 suspect tokens
 
-   - SFT.Applications.FoldProse.Values:         247 decls, 0 violations
-   - SFT.Applications.FoldProse.Types:          150 decls, 0 violations
-   - SFT.Applications.FoldProse.Syntax:         386 decls, 0 violations
-   - SFT.Applications.FoldProse.Lexer:           82 decls, 0 violations
-   - SFT.Applications.FoldProse.Parser:         147 decls, 0 violations
-   - SFT.Applications.FoldProse.EmitProse:       54 decls, 0 violations
-   - SFT.Applications.FoldProse.Checker:        193 decls, 0 violations
-   - SFT.Applications.FoldProse.Semantics:      165 decls, 0 violations
-   - SFT.Applications.FoldProse.Bytecode:       308 decls, 0 violations
-   - SFT.Applications.FoldProse.VM:              74 decls, 0 violations
-   - SFT.Applications.FoldProse.Compiler:        37 decls, 0 violations
-   - SFT.Applications.FoldProse.Soundness:      322 decls, 0 violations
-   - SFT.Applications.FoldProse.CodecSoundness: 403 decls, 0 violations
-   - SFT.Applications.FoldProse.Admission:      226 decls, 0 violations
-   TOTAL:                                     2,794 decls, 0 violations
+   - SFT.Applications.FoldProse.Values:                  585 lines,   247 decls, 0 violations
+   - SFT.Applications.FoldProse.Types:                   203 lines,   150 decls, 0 violations
+   - SFT.Applications.FoldProse.Syntax:                  134 lines,   386 decls, 0 violations
+   - SFT.Applications.FoldProse.Lexer:                   715 lines,   132 decls, 0 violations
+   - SFT.Applications.FoldProse.Parser:                1,052 lines,   147 decls, 0 violations
+   - SFT.Applications.FoldProse.EmitProse:               239 lines,    54 decls, 0 violations
+   - SFT.Applications.FoldProse.Checker:               1,066 lines,   193 decls, 0 violations
+   - SFT.Applications.FoldProse.Semantics:             1,246 lines,   165 decls, 0 violations
+   - SFT.Applications.FoldProse.Bytecode:                793 lines,   308 decls, 0 violations
+   - SFT.Applications.FoldProse.VM:                      279 lines,    74 decls, 0 violations
+   - SFT.Applications.FoldProse.Compiler:                 94 lines,    37 decls, 0 violations
+   - SFT.Applications.FoldProse.Soundness:               779 lines,   322 decls, 0 violations
+   - SFT.Applications.FoldProse.CodecSoundness:        4,061 lines,   493 decls, 0 violations
+   - SFT.Applications.FoldProse.CheckerSoundness:      2,725 lines,   325 decls, 0 violations
+   - SFT.Applications.FoldProse.ProseSoundness:        5,900 lines,   960 decls, 0 violations
+   - SFT.Applications.FoldProse.SelfHostCompiler:     10,471 lines, 2,537 decls, 0 violations
+   - SFT.Applications.FoldProse.SelfHostCore:          1,522 lines,   220 decls, 0 violations
+   - SFT.Applications.FoldProse.SelfHostBackend:       1,578 lines,   142 decls, 0 violations
+   - SFT.Applications.FoldProse.SelfHostChecker:       2,762 lines,   287 decls, 0 violations
+   - SFT.Applications.FoldProse.SelfHostParser:        3,745 lines,   275 decls, 0 violations
+   - SFT.Applications.FoldProse.SelfHostSoundness:     2,204 lines,   180 decls, 0 violations
+   - SFT.Applications.FoldProse.Admission:             1,357 lines,   226 decls, 0 violations
+   - SFT.Applications.FoldProse.AutonomousTape:        1,222 lines,   336 decls, 0 violations
+   - SFT.Applications.FoldProse.AutonomousTapeAdmission: 1,303 lines, 104 decls, 0 violations
+   PURE TOTAL (24 modules):                           46,035 lines, 8,300 decls, 0 violations
+   Host compatibility bridge (Main.lean):                456 lines (one-way IO/ARM64 adapter,
+                                                         never imported by any pure module)
+   Transitive closure: 172 Lean modules (25 FoldProse + 147 core SFT, 1,019.3 KiB)
 
-2. KEY PROVEN ZERO-AXIOM THEOREMS
-   - Values.mkCount_zero_rejected / countSubGuarded_self_rejected / scalarCancelSelf
-   - Values.charFromCountGuarded_surrogate_rejected / charFromCountGuarded_beyond_max_rejected
-   - Values.charFromCountGuarded_never_nul (universal Unicode-scalar NUL-fallback guard)
-   - Values.partFoldPreimagesExact (exact 2-fibre preimage law)
-   - Lexer.zeroLiteralRejected / negativeLiteralRejected / floatLiteralRejected
-   - EmitProse.sampleHelloRoundTrip / sampleFoldRoundTrip
-   - Checker.illTypedProgramRejected / nonExhaustiveCheckRejected / missingReturnRejected
-   - Bytecode.opcodeCodebookPrefixFree / opcodeStreamUniqueParse (via CompressionPrefix)
-   - Bytecode.unOpTag_roundtrip / binOpTag_roundtrip / sampleHelloCodecRoundTrip
-   - Soundness.compileProgram_sound:
-       forall (p : Program) (fuel : Nat) (io : IOState),
-         runVM (compileProgram p) fuel io = evalProgram p fuel io
-   - CodecSoundness.parsePosCountText_natToText / partFromCounts_exact / ratioFromCounts_exact
-   - CodecSoundness.splitSpaces_join / parsePTLine_encodeEscapedText
-   - CodecSoundness.decodeLines_encodeLines_universal:
-       forall (p : VMProgram), WellFormedVMProgram p -> decodeLines (encodeLines p) = .ok p
-   - CodecSoundness.compile_encode_decode_run_sound:
-       forall (p : Program) (fuel : Nat) (io : IOState),
-         WellFormedVMProgram (compileProgram p) ->
-         (match decodeLines (encodeLines (compileProgram p)) with
-          | .error e => .error e
-          | .ok vmp => runVM vmp fuel io) = evalProgram p fuel io
-   - Admission.gate1_registration_pass .. gate5_controls_pass & allFiveGatesPass_true:
-       * Bound to 7 real `model_admitted: True` SFT-V4 COVERAGE.json claim IDs & receipt hashes:
-           1. SFT-ROOT-THERE-IS-NO-NOTHING
-           2. SFT-FOUNDATION-ONE-001
-           3. SFT-INFO-COMPRESSION-REDUNDANCY-001
-           4. SFT-COMP-FORM-LANGUAGE-GRAMMAR-001
-           5. SFT-COMP-FORM-ABSTRACT-MACHINE-001
-           6. SFT-COMP-SEM-TYPE-001
-           7. SFT-COMP-SEM-COMPILATION-001
-       * 256-candidate 2^8 Cartesian forcing, 1 unique survivor: FP-CAND-00
-       * ZERO placeholder hashes: ALL 520 real `SFT.Host.Canonical.identity` SHA-256 digests
-         (3 certificate headers + 1 census cert + 4 controls + 256 traces + 256 decision proofs)
-         live-verified by `Admission.verifyAll520CanonicalHashes` in `boot0 self-test`.
+2. HEADLINE PROVEN ZERO-AXIOM THEOREMS (ALL 24 PURE MODULES)
+   a) SFT Value Carriers & Unicode Guard (Values.lean):
+      - mkCount_zero_rejected / countSubGuarded_self_rejected / partFoldPreimagesExact
+      - scalarCancelSelf / charFromCountGuarded_never_nul
+   b) Universal Lexical Exclusions (Lexer.lean):
+      - lex_ok_no_nul / lex_rejects_any_nul / lex_rejects_leading_zero
+      - lex_rejects_minus_prefix / lex_rejects_float_literal
+   c) Prefix-Free Codebook, Compiler & Full UTF-8 Codec (Bytecode, Soundness, CodecSoundness):
+      - opcodeCodebookPrefixFree / opcodeStreamUniqueParse / compileProgram_sound
+      - decode_utf8Encode / decodeProgram_encodeProgram_universal
+      - compile_encodeProgram_decodeProgram_run_sound
+   d) Universal Static Type Soundness & Fluid Prose Round-Trip (CheckerSoundness, ProseSoundness):
+      - checkProgram_sound / checked_compiled_vm_sound
+      - parseSource_emitProgram_universal / parseSource_checkProgram_emitProgram_universal
+      - emitProgram_parse_check_compile_vm_sound
+   e) Machine-Checked Zero-Axiom Self-Hosted Compiler Equivalence & Fixpoint
+      (SelfHostCompiler .. SelfHostSoundness):
+      - ev_lex_source / ev_parse_program / ev_normalize_program / ev_check_program /
+        ev_emit_program_bc / ev_main
+      - selfHost_eval_sound / selfHost_stage1_vm_sound /
+        selfHost_fixpoint_theorem / selfHost_fixpoint_iterated (forall k : Nat)
+   f) Autonomous SFT Turing Tape & Integrated Halting Resolution (AutonomousTape.lean):
+      - tapeEncode_exact / tapeShift_exact / historicalTape_exact (111/128)
+      - stepLeft_stepRight / stepRight_stepLeft / tapeReversible_bothDirections
+      - readHead_writeHead / writeHead_preserves_rest / writeHead_idempotent
+      - decomposeTwo_spec / dyadic_halts_at_one / nonDyadic_never_halts_at_one /
+        nonDyadic_exact_periodic_orbit / decideAutonomousTape_sound_complete
+      - tm_repeat_never_halts / tmRunCertified_sound
+      - tmIncrementer_halts_verified / tmParity2_accept_verified /
+        tmParity2_reject_verified / tmOscillator_loop_certified / tmOscillator_never_halts
+      - sft_halting_reconciliation (unifies decideAutonomousTape_sound_complete,
+        tmOscillator_never_halts, and HaltingBoundary.totalInternalPredictionExcluded)
+   g) Dual Five-Gate SFT.Engine Admissions (Admission.lean & AutonomousTapeAdmission.lean):
+      - SFT-COMP-FOLDPROSE-001: 7 real COVERAGE.json deps, 2^8=256 forcing, unique survivor
+        FP-CAND-00, 520 live-verified canonical SHA-256 digests (allFiveGatesPass_true).
+      - SFT-COMP-FOLDPROSE-TAPE-001: 7 real COVERAGE.json deps (including
+        SFT-COMP-CBL-HALTING-001 & SFT-QUANTUM-REVX-TAPE-MACHINE-006), 2^8=256 forcing,
+        unique survivor TP-CAND-00, 520 live-verified canonical SHA-256 digests
+        (tapeAllFiveGatesPass_true). Total: 1,040 real SHA-256 digests live-verified!
 
 3. 3-STAGE BYTE-IDENTICAL SELF-COMPILATION FIXPOINT (compiler.fp)
-   Source: applications/fold_prose/compiler.fp (3,610 lines, 141,871 bytes, 0 semantic zeros)
-   Compiled bytecode: 88,026 bytes, 10,868 prefix-free SFT-VM instruction lines
+   Source: applications/fold_prose/compiler.fp
+     3,721 lines, 148,383 bytes, 10 records, 40 choices, 86 functions, 0 semantic zeros
+     SHA-256 = 95c37d8647d963453082250ae597000dc7e9e781e7c2d4b3845cd8d038bd73ea
+   Compiled bytecode: 91,710 bytes, 11,215 prefix-free SFT-VM lines
+   Lean correspondence: SelfHostSoundness.stage1BC (91,709 B) ++ "\n" == disk stage1.sftbc (EXACT)
 
-   stage1.sftbc (boot0 -> compiler.fp):
-     SHA-256 = 12ee20bc0b8f503b1c65f9ecd630ee430134caf37c309b709ddb2b01ee790e23
-   stage2.sftbc (stage1 on SFT-VM -> compiler.fp):
-     SHA-256 = 12ee20bc0b8f503b1c65f9ecd630ee430134caf37c309b709ddb2b01ee790e23
-   stage3.sftbc (stage2 on SFT-VM -> compiler.fp):
-     SHA-256 = 12ee20bc0b8f503b1c65f9ecd630ee430134caf37c309b709ddb2b01ee790e23
-   Cross-checked with both SFT.Host.SHA256Streaming.digest and macOS shasum -a 256: EXACT MATCH.
+   stage1.sftbc == stage2.sftbc == stage3.sftbc:
+     SHA-256 = 9337f65e2c2da2a2b22b8248314b7ccd59618964f7b14a8343854b2726f03761
 
-4. FLAGSHIP DEMOS & DIFFERENTIAL PARITY (eval == boot0 == stage2)
-   - Hello World (applications/fold_prose/demos/hello_world.fp):
-     boot0 == stage2 SHA-256 = 6a8970aef00d244be9cf232c6fc191b5837d945ad056988c944ee74ef6da687f
-     Verifies Fold fibres (1/4, 3/4 -> 1/2), Riemann mirror (1/4 -> 3/4), guarded Take (1/2),
-     FoldScalar cancellation (empty_one), and exact SFT alpha^-1 = 503846395469/3676744786 (137).
-   - Playable SFT Game (applications/fold_prose/demos/fold_labyrinth.fp):
-     boot0 == stage2 SHA-256 = 5e22adc6217af5f9d00c0f6d7c7c7becdb8f98e0f3b73149e84bb2a0eed52e3a
-     3 chambers cleared par-optimally (final exact SFT score = 31); live interactive `play` mode
-     verified byte-identical to deterministic SFT-VM `run` and source `eval`.
-   - SFT Physics Suite (applications/fold_prose/tests/pos_sft_physics.fp):
-     boot0 == stage2 SHA-256 = 640d9173e77caede6b6ff9f060400df3add90716a94992da2a393f126a4e535a
-   - Canonical Fluid Prose `emit-prose` round-trip: PASS
-   - Negative SFT controls (neg_zero, neg_negative, neg_float, neg_nonexhaustive + surrogate NUL guard):
+4. UPGRADED INTERACTIVE DEMOS (ErnosLabs.com) & DIFFERENTIAL PARITY (eval == boot0 == stage2)
+   - Demo 1 — Interactive Welcome & Live SFT Lab (demos/hello_world.fp, 178 lines, 7,545 B):
+     source SHA-256 = e3382c72b18aa2ebeba98cc2565909c6de3b5e3d702d3375f7520798613b1559
+     boot0 == stage2 .sftbc (5,785 B, 561 lines):
+       SHA-256 = eee46d019452254f0a29e8e2b098474a57f487164e43717d613aea3d0e3f3a2f
+   - Demo 2 — Fold Labyrinth: Path to the One (demos/fold_labyrinth.fp, 328 lines, 12,856 B):
+     source SHA-256 = 61980708edd02db83c92ad85801c3997536c5b866867efc5242b059ff55fcc6c
+     boot0 == stage2 .sftbc (9,993 B, 966 lines):
+       SHA-256 = 1c30776350708ed6061397d9e18c9e2cf3a63c874f7426aa6790931ba19a9781
+     4 interactive chambers (including Autonomous Tape Lock 7/16 -> 1/1), live next-move
+     preview, hints, breadcrumb trail, score 41/41 Par-Optimal!
+   - Demo 3 — Autonomous SFT Turing Tape & Halting Resolver (demos/autonomous_turing_tape.fp, 675 lines, 28,576 B):
+     source SHA-256 = 907fd064b8b08b95c86720248147839e1f68e7dbd8f2e39e23ea00e6dc040a84
+     boot0 == stage2 .sftbc (21,307 B, 2,136 lines):
+       SHA-256 = e6f3349ab7955a107bac0173e524b83b4c187e4565afb2f06c8d29523dc62dd1
+     Interactive modes: tour, encode, halt (exact 2-adic + ord_m(2)), tape (L, R), machine (1..4).
+   - SFT Physics Suite (tests/pos_sft_physics.fp, 57 lines):
+     boot0 == stage2 .sftbc (1,062 B, 145 lines):
+       SHA-256 = 640d9173e77caede6b6ff9f060400df3add90716a94992da2a393f126a4e535a
+   - Canonical Fluid Prose emit-prose round-trip: PASS
+   - Negative SFT controls (neg_zero, neg_negative, neg_float, neg_nonexhaustive + surrogate guard):
      ALL REJECTED identically by both boot0 and self-hosted stage2.
 
 5. QUICK RUN COMMANDS
-   - Re-verify full fixpoint & parity: ./applications/fold_prose/verify_fixpoint.sh
-   - Run Hello World demo:             ./applications/fold_prose/demos/run_hello.sh
-   - Play Fold Labyrinth live:         ./applications/fold_prose/play_game.sh
+   - Build & audit all 24 pure modules: ./applications/fold_prose/scripts/build_all.sh
+   - Re-verify full fixpoint & parity:  ./applications/fold_prose/verify_fixpoint.sh
+   - Unified ErnosLabs.com demo menu:   ./applications/fold_prose/demos/play_demos.sh
 ================================================================================

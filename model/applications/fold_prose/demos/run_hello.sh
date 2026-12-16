@@ -11,4 +11,4 @@ if [ ! -f "$BC" ]; then
   mkdir -p "$(dirname "$BC")"
   "$BIN" compile "$APP/demos/hello_world.fp" "$BC" >/dev/null
 fi
-exec "$BIN" run "$BC"
+exec "$BIN" play "$BC"

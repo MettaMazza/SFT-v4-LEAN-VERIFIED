@@ -1,0 +1,63 @@
+{
+  "creators": [
+    {
+      "name": "Smith, Maria",
+      "affiliation": "Ernos Labs",
+      "orcid": "0009-0006-4259-6932"
+    }
+  ],
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "title": "An Autonomous SFT Turing Tape with Integrated Halting Problem Resolution: Constructive Zero-Axiom Proofs in Lean 4 and Plain-English FoldProse",
+  "version": "1.0",
+  "publication_date": "2026-12-16",
+  "keywords": [
+    "Smithian Fold Theory",
+    "Autonomous Turing tape",
+    "Halting problem resolution",
+    "Lean 4",
+    "Zero-axiom formalization",
+    "Reversible computation",
+    "Fold dynamics",
+    "2-adic factorization",
+    "Binary multiplicative order",
+    "FoldProse",
+    "Constructive mathematics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25120662",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25249866",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/MettaMazza/SFT-Autonomous-Turing-Tape",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/MettaMazza/FoldProse",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://ErnosLabs.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "<p><strong>Paper FP-2 &mdash; Zero axioms. Zero semantic zero. Zero external head pointers. Zero irreversible erasure. A constructive Autonomous Smithian Fold Theory (SFT) Turing Tape with Complete Integrated Halting Problem Resolution formally proved in Lean 4.35.0 and executed live in plain-English FoldProse.</strong></p><p>Maria Smith presents a constructive replacement for the classical zero-blank Turing tape inside <strong>Smithian Fold Theory (SFT v4)</strong> in Lean 4.35.0 with empty axiom-dependency sets across <strong>2 new pure Lean modules (<code>AutonomousTape.lean</code> and <code>AutonomousTapeAdmission.lean</code>: 2,525 lines, 440 kernel-audited declarations, 0 axiom violations, 0 warnings)</strong> verified inside the 24-module, 46,035-line, 8,300-declaration, 0-axiom FoldProse core, accompanied by a 675-line interactive plain-English FoldProse implementation (<code>demos/autonomous_turing_tape.fp</code>) built for <a href=\"https://ErnosLabs.com\">ErnosLabs.com</a>.</p><h3>Key Verified Results (Claim ID: SFT-COMP-FOLDPROSE-TAPE-001)</h3><ul><li><strong>Single-Fraction Pointer-Free Autonomous Fold Tape:</strong> <code>tapeEncode_exact</code>, <code>tapeShift_exact</code>, <code>tapeUndo_fold</code>, and <code>historicalTape_exact</code> prove that every finite binary tape rewinds onto structural One (<code>1/1</code>) into a single reduced positive <code>Part</code> (e.g., <code>[1,1,0,1,1,1,0] &harr; 111/128</code>) and replays verbatim under autonomous <code>foldPart</code> shifts with zero head pointers and zero blank zeros.</li><li><strong>Bidirectional Reversible Two-Fraction Turing Tape:</strong> <code>TapeReg := Part &times; Part</code> with <code>stepLeft_stepRight</code>, <code>stepRight_stepLeft</code>, <code>tapeReversible_bothDirections</code>, <code>readHead_writeHead</code>, and <code>writeHead_preserves_rest</code> achieves bijective n-step reversibility in both directions with lossless local head mutation, complying with <code>SFT-QUANTUM-REVX-TAPE-MACHINE-006</code>.</li><li><strong>Total Constructive 2-Adic Autonomous Halting Resolution:</strong> <code>decideAutonomousTape_sound_complete</code> decomposes any reduced <code>Part</code> denominator <em>q</em> = 2<sup><em>a</em></sup>&middot;<em>m</em> (<em>m</em> odd, <code>decomposeTwo_spec</code>) and proves a complete dichotomy: dyadic tapes (<em>m</em> = 1) halt strictly at <code>1/1</code> at exact step <em>a</em> (<code>dyadic_halts_at_one</code>); non-dyadic tapes (<em>m</em> &gt; 1) provably never reach <code>1/1</code> at any step (<code>nonDyadic_never_halts_at_one</code>) and enter an exact minimal periodic cycle of period <em>T</em> = ord<sub><em>m</em></sub>(2) &le; <em>m</em> right at step <em>a</em> (<code>nonDyadic_exact_periodic_orbit</code>).</li><li><strong>Certified Multi-State Reversible SFT Turing Machines:</strong> <code>tmRunCertified_sound</code> and <code>tm_repeat_never_halts</code> certify terminating runs (<code>tmIncrementer</code>, <code>tmParity2</code>) and prove perpetual non-halting for all future steps whenever a finite configuration repeats (<code>tmOscillator_loop_certified</code>, <code>tmOscillator_never_halts</code> at <code>certifiedLoop 2 2</code>).</li><li><strong>Unified Halting Reconciliation:</strong> <code>sft_halting_reconciliation</code> simultaneously proves total autonomous-tape decidability, certified multi-state perpetual-loop non-halting, and SFT's constructive diagonal halting boundary (<code>SFT.Computation.HaltingBoundary.totalInternalPredictionExcluded</code>, <code>SFT-COMP-CBL-HALTING-001</code>) in one zero-axiom theorem.</li><li><strong>Five-Gate SFT.Engine Admission:</strong> <code>tapeAllFiveGatesPass_true</code> binds 7 admitted <code>COVERAGE.json</code> claims over a 2<sup>8</sup> = 256-candidate Cartesian grammar with unique survivor <code>TP-CAND-00</code> (<code>tape_unique_survivor_is_tp00</code>) and all <strong>520 genuine canonical SHA-256 digests</strong> verified live.</li><li><strong>Executable Plain-English FoldProse Proof:</strong> <code>demos/autonomous_turing_tape.fp</code> (675 lines, 28,576 B) compiles identically under native <code>boot0</code> and self-hosted <code>stage2</code> to 21,307 B / 2,136 lines of prefix-free SFT-VM bytecode (<code>sha256:e6f3349ab7955a107bac0173e524b83b4c187e4565afb2f06c8d29523dc62dd1</code>) with byte-identical three-way <code>eval == boot0 == stage2</code> parity.</li></ul><p><strong>Unified monistic model &amp; host compatibility bridge:</strong> Smithian Fold Theory is a single monistic mathematical model whose physical derivations are formally proved in Lean 4 and independently validated blind against CODATA 2022 and experimental measurements (DOI 10.5281/zenodo.25120662). Built strictly on the exact same zero-axiom substrate, this Autonomous SFT Turing Tape and Halting Resolution provide cumulative constructive computational proof and supporting evidence for that unified model; <code>Main.lean</code> (456 lines) and <code>leanc</code> sit strictly outside all 24 pure proof modules as a one-way host OS and ARM64 hardware compatibility bridge.</p><p><strong>Repositories, Demos &amp; Contact:</strong> Interactive Demos: <a href=\"https://ErnosLabs.com\">ErnosLabs.com</a> &middot; Standalone Turing Tape repository: <a href=\"https://github.com/MettaMazza/SFT-Autonomous-Turing-Tape\">github.com/MettaMazza/SFT-Autonomous-Turing-Tape</a> &middot; FoldProse repository: <a href=\"https://github.com/MettaMazza/FoldProse\">github.com/MettaMazza/FoldProse</a> &middot; Parent SFT Lean repository: <a href=\"https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED\">github.com/MettaMazza/SFT-v4-LEAN-VERIFIED</a> &middot; Author correspondence: <a href=\"mailto:Maria.smith.sftoe@gmail.com\">Maria.smith.sftoe@gmail.com</a> &middot; SFT Discord: <a href=\"https://discord.gg/QCNkzq6kZC\">https://discord.gg/QCNkzq6kZC</a></p>"
+}

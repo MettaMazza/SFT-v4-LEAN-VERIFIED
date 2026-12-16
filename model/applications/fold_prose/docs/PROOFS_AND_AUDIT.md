@@ -1,14 +1,14 @@
-# FoldProse Formal Proofs & Zero-Axiom Audit Reference
+# FoldProse Formal Proofs & Zero-Axiom Audit Reference (Version 2.0)
 
 **Toolchain:** Lean 4.35.0 (`leanprover/lean4:v4.35.0`, `packages = []`, no Mathlib)  
-**Full-Environment Axiom Audit Result:** **14 pure modules · 2,794 declarations · 0 axiom violations · 0 warnings**  
+**Full-Environment Axiom Audit Result:** **24 pure modules · 46,035 lines · 8,300 declarations · 0 axiom violations · 0 warnings**  
 **Receipt:** `applications/fold_prose/.build/receipts/audit_summary.json`
 
 ---
 
 ## 1. Zero-Axiom Constructive Discipline
 
-Every declaration in the 14 pure FoldProse Lean modules (`SFT.Applications.FoldProse.Values` through `SFT.Applications.FoldProse.Admission`) is checked by Lean's own `Lean.collectAxioms` over the full compiled environment. The empty axiom set (`[]`) guarantees zero dependence on:
+Every declaration across all **24 pure FoldProse Lean modules** (`SFT.Applications.FoldProse.Values` through `SFT.Applications.FoldProse.AutonomousTapeAdmission`) is checked simultaneously by Lean's own `Lean.collectAxioms` over the full compiled environment. The empty axiom set (`[]`) guarantees zero dependence on:
 
 - `propext` (propositional extensionality)
 - `Classical.choice` (axiom of choice)
@@ -16,38 +16,49 @@ Every declaration in the 14 pure FoldProse Lean modules (`SFT.Applications.FoldP
 - `Lean.ofReduceBool` / `Lean.trustCompiler` (`native_decide`)
 - `sorryAx` (unproved placeholders)
 
-### Engineering Patterns Used to Maintain Zero Axioms in Lean 4.35.0
+### Engineering Patterns Used to Maintain Zero Axioms at Scale (43,510 Lines)
 1. **`set_option genInjectivity false in`** on every `structure` and `inductive` definition, preventing Lean from auto-generating `.injEq` theorems that invoke `propext`. Manual constructive `.inj` lemmas are proved via `cases h; exact ...` wherever needed.
-2. **No `simp`, no `funext`, no `native_decide`, no `UInt8` `BEq` (`==`)**: `UInt8` equality is compared via `b1.toNat == b2.toNat` (avoiding `UInt8.instBEq`'s `propext`/`Classical.choice`/`Quot.sound` path).
-3. **No nested list patterns (`| [x] => ...`)**: Nested patterns trigger Lean's `_sparseCasesOn` matcher, which uses `propext`; every list pattern is peeled one constructor at a time (`| [] => ... | x :: rest => match rest with ...`).
-4. **Pointwise function-call equivalence (`CallMatch`)**: Instead of assuming `funext` to relate interpreter and VM call handlers in `Soundness.lean`, `CallMatch evalCall vmCall` quantifies pointwise over every function name, argument list, and `IOState`.
-5. **No recursive `unfold` (`.eq_def`)**: Unfolding recursive functions can synthesize `.eq_def` lemmas via `Quot.sound`; `CodecSoundness.lean` uses definitional `rfl` stepping lemmas (`splitSpacesAux_zero`, `splitSpacesAux_succ`, `unescapeLoop_succ`) and SFT's zero-axiom arithmetic (`FractionReduction.remainderQuotient`, `octetToNat`, constructive `Nat.sub` lemmas).
-6. **Type-safe `Hex8`/`Hex64` SHA-256 validation**: In `Admission.lean`, encoding all 512 per-candidate SHA-256 digests as `Hex64` values lets a single universal lemma `sha256OfHex64_valid` verify valid `sha256:<64 hex>` format in $O(1)$ kernel time with 0 axioms, while `verifyAll520CanonicalHashes` cryptographically recomputes all 520 digests via `SFT.Host.Canonical.identity` at runtime.
+2. **No `simp`, no `funext`, no `native_decide`, no `UInt8` `BEq` (`==`)**: `UInt8` equality is compared via `b1.toNat == b2.toNat` (avoiding `UInt8.instBEq`'s classical axiom path).
+3. **No wildcard constructor matches or nested list patterns (`| [x] => ...`)**: Wildcard patterns over multi-constructor inductives (`Stmt`, `Expr`, `Token`) and nested list patterns trigger Lean's `_sparseCasesOn` matcher, which invokes `Nat.hasNotBit`/`Nat.land` (`propext`). Every pattern is peeled one constructor at a time or routed through exhaustive wildcard-free helpers (`SelfHostCore.takeStmts`, `stmtWhileBody`, `stmtIfThen`, `stmtCheckArmBody`).
+4. **Pure structural recursion (`termination_by structural`)**: Non-pattern-matching list wrappers (`ev_emit_stmts_of_mem`, `ev_norm_*_of_mem`, `ev_check_stmts_of_mem`) are factored outside `mutual` blocks and dual-argument mutual inductions carry `termination_by structural`, preventing Lean from falling back to `WellFounded` / `Omega` / `List.sizeOf_lt_of_mem` (`Quot.sound`).
+5. **Pointwise function-call equivalence (`CallMatch`) and fuel-monotonicity (`EvPureCall`)**: Instead of assuming `funext` to relate interpreter and VM call handlers in `Soundness.lean`, `CallMatch evalCall vmCall` quantifies pointwise over every function name, argument list, and `IOState`. Across the 6 self-host proof modules, `EvCall` / `EvPureCall` compose fuel-monotonically (`evalCallFuel_mono`, `evalWhileFuel_mono`) so every proof step remains kernel-light and zero-axiom.
+6. **Parametric fixpoint abstraction**: `SelfHostSoundness.compileSource_of_parse_check`, `selfHost_fixpoint_of_parts`, and `iteratedStageAux_fixpoint` abstract over source and bytecode strings so Lean's kernel never unfolds concrete 91 KiB `stage1BC` terms—allowing `SelfHostSoundness.lean` to type-check in under 10 seconds.
+7. **Type-safe `Hex8`/`Hex64` SHA-256 validation**: In `Admission.lean`, encoding all 512 per-candidate SHA-256 digests as `Hex64` values lets a single universal lemma `sha256OfHex64_valid` verify valid `sha256:<64 hex>` format in $O(1)$ kernel time with 0 axioms, while `verifyAll520CanonicalHashes` cryptographically recomputes all 520 digests via `SFT.Host.Canonical.identity` at runtime.
 
 ---
 
-## 2. Complete 15-Module Architecture Table
+## 2. Complete 25-Module Architecture Table (24 Pure Audited + 1 Host Bridge)
 
 | Layer | Module (`SFT/Applications/FoldProse/...`) | Lines | Declarations | Axiom Violations | Role |
 |---|---|---:|---:|---:|---|
 | 1 | `Values.lean` | 585 | 247 | 0 | Strictly positive `Count`, exact `Part`/`Ratio`/`FoldScalar`, `SFTVal`, `charFromCountGuarded`, `ByteArray` equality |
 | 2 | `Types.lean` | 203 | 150 | 0 | Static `FType`, `RecordDef`, `ChoiceDef`, `FnSig`, decidable equality |
 | 3 | `Syntax.lean` | 134 | 386 | 0 | `UnOp` (24), `BinOp` (25), `Expr`, `Stmt`, `FnDef`, `Program` AST |
-| 4 | `Lexer.lean` | 201 | 82 | 0 | Plain-English Fluid Prose tokenizer + SFT literal rejection proofs |
-| 5 | `Parser.lean` | 1,052 | 147 | 0 | Unambiguous recursive-descent Fluid Prose parser |
+| 4 | `Lexer.lean` | 715 | 132 | 0 | Plain-English Fluid Prose tokenizer + universal NUL, zero, negative, and float exclusion theorems |
+| 5 | `Parser.lean` | 1,052 | 147 | 0 | Unambiguous recursive-descent Fluid Prose parser (hardened fuel-0 boundaries) |
 | 6 | `EmitProse.lean` | 239 | 54 | 0 | Canonical Fluid Prose emitter + round-trip witnesses |
 | 7 | `Checker.lean` | 1,066 | 193 | 0 | Static type checker, exhaustive `Check` validator, return-path checker |
 | 8 | `Semantics.lean` | 1,246 | 165 | 0 | Fuel-bounded big-step reference evaluator (`evalProgram`) |
 | 9 | `Bytecode.lean` | 793 | 308 | 0 | Prefix-free 34-tag codebook (`CompressionPrefix`), 25-op `Instr`, linear-time `.sftbc` codec |
 | 10 | `VM.lean` | 279 | 74 | 0 | Fuel-bounded stack-machine SFT-VM (`runVM`, `execInstrs`) |
-| 11 | `Compiler.lean` | 94 | 37 | 0 | Structured AST-to-SFT-VM compiler (`compileProgram`) |
+| 11 | `Compiler.lean` | 94 | 37 | 0 | Structured AST-to-SFT-VM compiler (`compileProgram`, `compileSource`) |
 | 12a | `Soundness.lean` | 779 | 322 | 0 | Universal compiler soundness (`compileProgram_sound`) |
-| 12b | `CodecSoundness.lean` | 3,037 | 403 | 0 | Universal bytecode codec round-trip (`decodeLines_encodeLines_universal`) & combined end-to-end soundness |
-| 13 | `Admission.lean` | 1,357 | 226 | 0 | 5-Gate `SFT.Engine` admission, 7 real `COVERAGE.json` deps, 256-candidate forcing, 520 real SHA-256 digests |
-| **Pure Total** | **14 Pure Audited Modules** | **11,065** | **2,794** | **0** | **100% Zero-Axiom Kernel-Verified Core** |
-| Host | `Main.lean` | 448 | *(host IO)* | *(IO boundary)* | Native ARM64 `boot0` CLI (`compile`, `run`, `play`, `eval`, `check`, `emit-prose`, `sha256`, `self-test`) |
+| 12b | `CodecSoundness.lean` | 4,061 | 493 | 0 | Full multi-byte UTF-8 single-string `.sftbc` codec round-trip (`decodeProgram_encodeProgram_universal`) & end-to-end execution |
+| 12c | `CheckerSoundness.lean` | 2,725 | 325 | 0 | Universal static type, scope, exhaustiveness & return-path soundness (`checkProgram_sound`, `checked_compiled_vm_sound`) |
+| 12d | `ProseSoundness.lean` | 5,900 | 960 | 0 | Universal Fluid Prose emit–parse–check round-trip & unresolve-idempotence (`parseSource_emitProgram_universal`, `emitProgram_parse_check_compile_vm_sound`) |
+| 12e | `SelfHostCompiler.lean` | 10,471 | 2,537 | 0 | Formalized 10-record, 40-choice, 86-function self-hosted compiler AST `selfHostCompiler`, `selfHostSource`, WF & check proofs |
+| 12f | `SelfHostCore.lean` | 1,522 | 220 | 0 | Monotonic evaluation algebra (`EvCall`/`EvPureCall`), UTF-8 `textSliceOneBased_utf8`, `textJoinList_eq_foldr`, wildcard-free AST helpers |
+| 12g | `SelfHostBackend.lean` | 1,578 | 142 | 0 | Stage 4 equivalence proof: `ev_escape_text`, `ev_emit_expr`, `ev_emit_stmt`, `ev_emit_program_bc` |
+| 12h | `SelfHostChecker.lean` | 2,762 | 287 | 0 | Stage 3 equivalence proof: `ev_norm_expr`, `ev_normalize_program`, `ev_check_expr`, `ev_check_program` |
+| 12i | `SelfHostParser.lean` | 3,745 | 275 | 0 | Stage 2 equivalence proof: `parseTokens_preserves_noNul`, `ev_parse_program` |
+| 12j | `SelfHostSoundness.lean` | 2,204 | 180 | 0 | Stage 1 Lexer (`ev_lex_source`), driver (`ev_main`), `selfHost_eval_sound`, `selfHost_stage1_vm_sound`, **`selfHost_fixpoint_theorem`**, **`selfHost_fixpoint_iterated`** |
+| 13 | `Admission.lean` | 1,357 | 226 | 0 | 5-Gate `SFT.Engine` admission (`SFT-COMP-FOLDPROSE-001`), 7 real `COVERAGE.json` deps, 256-candidate forcing (`FP-CAND-00`), 520 real SHA-256 digests |
+| 15 | `AutonomousTape.lean` | 1,222 | 336 | 0 | Single-fraction & reversible two-fraction Turing tape (`tapeEncode_exact`, `tapeReversible_bothDirections`), total 2-adic halting decider (`decideAutonomousTape_sound_complete`), certified multi-state TM loop perpetuity (`tmRunCertified_sound`), and `sft_halting_reconciliation` |
+| 16 | `AutonomousTapeAdmission.lean` | 1,303 | 104 | 0 | 5-Gate `SFT.Engine` admission (`SFT-COMP-FOLDPROSE-TAPE-001`), 7 real `COVERAGE.json` deps (incl. `SFT-COMP-CBL-HALTING-001` & `SFT-QUANTUM-REVX-TAPE-MACHINE-006`), 256-candidate forcing (`TP-CAND-00`), 520 real SHA-256 digests |
+| **Pure Total** | **24 Pure Audited Modules** | **46,035** | **8,300** | **0** | **100% Zero-Axiom Kernel-Verified Core** |
+| Host Bridge | `Main.lean` | 456 | *(host bridge)* | *(outside pure core)* | One-way host OS / ARM64 `boot0` CLI (`compile`, `run`, `play`, `eval`, `check`, `emit-prose`, `sha256`, `self-test` live-verifying all 1,040 SHA-256 digests) |
 
-FoldProse imports **85 core SFT v4 Lean modules** (597.5 KiB total across `SFT.Foundation`, `SFT.Mathematics`, `SFT.InformationScience`, `SFT.Engine`, and `SFT.Host`), making a self-contained closure of exactly **100 Lean modules** with zero external packages.
+FoldProse imports **147 core SFT v4 Lean modules** (1,019.3 KiB total across `SFT.Foundation`, `SFT.Mathematics`, `SFT.Computation`, `SFT.InformationScience`, `SFT.Engine`, and `SFT.Host`), making a self-contained closure of exactly **172 Lean modules** with zero external packages.
 
 ---
 
@@ -56,59 +67,78 @@ FoldProse imports **85 core SFT v4 Lean modules** (597.5 KiB total across `SFT.F
 ### 3.1 SFT Value & Carrier Laws (`Values.lean`)
 - `mkCount_zero_rejected` (L60): `mkCount? 0 = none` — zero cannot inhabit `Count`.
 - `mkCount_pos_accepted` (L62): `0 < n → mkCount? n = some ⟨n, h⟩` — every positive natural inhabits `Count`.
-- `countSubGuarded_self_rejected` (L79): `countSubGuarded c c = .error "SFT forbids subtraction yielding zero or negative"` — self-subtraction cannot synthesize zero.
+- `countSubGuarded_self_rejected` (L79): `countSubGuarded c c = .error "SFT forbids subtraction yielding zero or negative"`.
 - `countSubGuarded_strict_ok` (L84): `b.val < a.val → ∃ d, countSubGuarded a b = .ok d ∧ d.val + b.val = a.val`.
 - `countHeldRem_le` (L103): `(countHeldRem a b).val ≤ b.val` — SFT held remainder always lies in $\{1, \dots, b\}$.
-- `partFoldPreimagesExact` (L212): `∀ p : Part, partFold (partLowerPreimage p) = p ∧ partFold (partUpperPreimage p) = p` — universal exact 2-fibre Fold preimage law.
-- `scalarCancelSelf` (L216): `∀ r : PositiveFraction, scalarAdd (FoldScalar.forward r) (FoldScalar.counter r) = FoldScalar.emptyOne` — universal oriented cancellation law.
-- `charFromCountGuarded_surrogate_rejected` (L555): `∀ c : Count, 55296 ≤ c.val → c.val ≤ 57343 → ∃ e, charFromCountGuarded c = .error e`.
-- `charFromCountGuarded_beyond_max_rejected` (L559): `∀ c : Count, 1114111 < c.val → ∃ e, charFromCountGuarded c = .error e`.
-- `charFromCountGuarded_never_nul` (L563): `∀ (c : Count) (s : String), charFromCountGuarded c = .ok s → ∃ ch : Char, s = String.ofList [ch] ∧ ch.val.toNat = c.val ∧ 0 < ch.val.toNat` — universally rules out `Char.ofNat` NUL fallback.
+- `partFoldPreimagesExact` (L212): `∀ p : Part, partFold (partLowerPreimage p) = p ∧ partFold (partUpperPreimage p) = p`.
+- `scalarCancelSelf` (L216): `∀ r : PositiveFraction, scalarAdd (FoldScalar.forward r) (FoldScalar.counter r) = FoldScalar.emptyOne`.
+- `charFromCountGuarded_surrogate_rejected` (L555), `charFromCountGuarded_beyond_max_rejected` (L559), `charFromCountGuarded_never_nul` (L563): universally rules out `Char.ofNat` NUL fallback.
 
-### 3.2 Lexical, Emit, and Static-Checking Guarantees (`Lexer.lean`, `EmitProse.lean`, `Checker.lean`)
-- `Lexer.zeroLiteralRejected` (L186): `lex "Let x be 0."` returns `.error`.
-- `Lexer.negativeLiteralRejected` (L189): `lex "Let x be -5."` returns `.error`.
-- `Lexer.floatLiteralRejected` (L192): `lex "Let x be 3.14."` returns `.error`.
-- `Lexer.positiveCountAccepted` (L195) & `Lexer.possessiveLexed` (L198): valid positive counts and `'s` field possessives lex cleanly.
-- `EmitProse.sampleHelloRoundTrip` (L222) & `EmitProse.sampleFoldRoundTrip` (L236): canonical emitted Fluid Prose parses back cleanly.
-- `Checker.helloProgramChecks` (L1034), `illTypedProgramRejected` (L1042), `nonExhaustiveCheckRejected` (L1055), `missingReturnRejected` (L1063).
+### 3.2 Universal Lexical Exclusions (`Lexer.lean`)
+- Witness checks: `zeroLiteralRejected` (L191), `negativeLiteralRejected` (L194), `floatLiteralRejected` (L197), `positiveCountAccepted` (L200), `possessiveLexed` (L203).
+- `lex_ok_no_nul` (L608) & **`lex_rejects_any_nul` (L622)**: No source containing a NUL character anywhere (even inside string literals or `#` comments) can ever be accepted by `Lexer.lex`.
+- **`lex_rejects_leading_zero` (L628)** & `lex_rejects_zero_prefix` (L632): Every `'0'`-prefixed token stream is universally rejected.
+- **`lex_rejects_minus_prefix` (L641)** & `lex_rejects_minus_prefix_str` (L645): Every `'-'`-prefixed token stream is universally rejected.
+- **`lex_rejects_float_literal` (L688)**: Every `<posDigits>.<digit>...` floating-point numeral is universally rejected.
 
 ### 3.3 Prefix-Free Bytecode Codebook (`Bytecode.lean`)
 - `opcodeCodebookPrefixFree` (L88): `prefixFree opcodeCodebook = true` over all 34 instruction and delimiter words.
-- `opcodeStreamUniqueParse` (L90): Directly instantiates `SFT.InformationScience.CompressionPrefix.uniqueParse`, proving that for ANY two opcode streams `left` and `right` drawn from `opcodeCodebook`, `concatenate left = concatenate right → left = right`.
-- `unOpTag_roundtrip` (L151): `∀ op : UnOp, parseUnOpTag (unOpTag op) = .ok op` (all 24 unary ops).
-- `binOpTag_roundtrip` (L209): `∀ op : BinOp, parseBinOpTag (binOpTag op) = .ok op` (all 25 binary ops).
+- `opcodeStreamUniqueParse` (L90): Directly instantiates `SFT.InformationScience.CompressionPrefix.uniqueParse`, proving `concatenate left = concatenate right → left = right`.
+- `unOpTag_roundtrip` (L151): all 24 unary ops; `binOpTag_roundtrip` (L209): all 25 binary ops.
 
 ### 3.4 Universal Compiler Soundness (`Soundness.lean`)
-- `compileExpr_sound` (L232): Every expression `e` compiles to instructions that push the exact `evalExpr` value onto the VM stack while preserving environment and `IOState`.
-- `compileStmt_sound` (L492) & `compileStmts_sound` (L600): Every statement and block (including `Let`, `Set`, `Say`, `Give back`, nested `If`/`Otherwise`, `While`, and `Check`/`When`) preserves evaluation outcome identically under `CallMatch`.
-- `fuel_sound` (L655): Induction over call-depth `fuel : Nat` tying recursive function calls between `evalCall` and `vmCall`.
+- `compileExpr_sound` (L232), `compileStmt_sound` (L492), `compileStmts_sound` (L600), `fuel_sound` (L655).
 - **`compileProgram_sound` (L726)**:
   ```lean
   theorem compileProgram_sound (p : Program) (fuel : Nat) (io : IOState) :
       runVM (compileProgram p) fuel io = evalProgram p fuel io
   ```
-  Holds **universally** for every FoldProse `Program`, every `fuel : Nat`, and every `IOState`—including both `.ok` outcomes and `.error` conditions.
 
-### 3.5 Universal Bytecode Codec Round-Trip (`CodecSoundness.lean`)
-- `strApp_ofList` (L224): `strApp (String.ofList a) (String.ofList b) = String.ofList (a ++ b)`.
-- `parsePosCountText_natToText` (L517): `∀ c : Count, parsePosCountText (natToText c.val) = .ok c`.
-- `partFromCounts_exact` (L556) & `ratioFromCounts_exact` (L569): Exact recovery of arbitrary reduced `Part` and `PositiveFraction`.
-- `splitSpaces_join` (L950): General space-delimited ASCII word splitting theorem.
-- `parsePTLine_encodeEscapedText` (L1358): `∀ s, IsAsciiText s → parsePTLine (strApp "PT " (encodeEscapedText s)) = .ok s` (covering `\n`, `\t`, `\r`, `\"`, `\\` and all ASCII code points).
-- **`decodeLines_encodeLines_universal` (L3013)**:
+### 3.5 Full Multi-Byte UTF-8 Single-String `.sftbc` Codec Round-Trip (`CodecSoundness.lean`)
+- Constructive full Unicode UTF-8 round-trip: `charOfNat_eq_any` (L189), `strApp_ofList` (L326), `decode_utf8Encode` (L532), `chars_ofList_any` (L543), `string_ofList_chars` (L551).
+- Exact numeral & fraction recovery: `parsePosCountText_natToText` (L918), `partFromCounts_exact` (L957), `ratioFromCounts_exact` (L970), `splitSpaces_join` (L1351).
+- Arbitrary Unicode escaped text: `parsePTLine_encodeEscapedText` (L1800).
+- Line-level & single-string `.sftbc` inversion: `decodeLines_encodeLines_universal` (L3464), `compile_encode_decode_run_sound` (L3480), `splitLines_encodeProgram_universal` (L4005).
+- **`decodeProgram_encodeProgram_universal` (L4043)**:
   ```lean
-  theorem decodeLines_encodeLines_universal (p : VMProgram) (hwf : WellFormedVMProgram p) :
-      decodeLines (encodeLines p) = .ok p
+  theorem decodeProgram_encodeProgram_universal (p : VMProgram) (hwf : WellFormedVMProgram p) :
+      decodeProgram (encodeProgram p) = .ok p
   ```
-- **`compile_encode_decode_run_sound` (L3029)**:
-  ```lean
-  theorem compile_encode_decode_run_sound (p : Program) (fuel : Nat) (io : IOState)
-      (hwf : WellFormedVMProgram (compileProgram p)) :
-      (match decodeLines (encodeLines (compileProgram p)) with
-       | .error e => .error e
-       | .ok vmp => runVM vmp fuel io) = evalProgram p fuel io
-  ```
+- **`compile_encodeProgram_decodeProgram_run_sound` (L4053)**: Composes `decodeProgram_encodeProgram_universal` with `compileProgram_sound` for end-to-end single-string `.sftbc` execution soundness over full multi-byte UTF-8.
+
+### 3.6 Universal Static Type, Scope, Exhaustiveness & Return-Path Soundness (`CheckerSoundness.lean`)
+- Decidability bridges: `strEq_eq` (L168), `ftypeBeq_eq` (L197), `expectTy_ok_eq` (L218).
+- Expression & statement preservation: `checkExpr_sound` (L1496), `checkStmt_sound` (L1903), `checkStmts_sound` (L2125).
+- **`checkProgram_sound` (L2622)**: For every `p`, `p'` with `checkProgram p = .ok p'`, every `fuel`, and every `io`, `evalProgram p' fuel io` either returns `.ok out` with `HasType p'.records p'.choices out.value mainSig.retType`, or fails strictly with `IsSFTDomainOrFuelError err`—never any type error, unbound variable, unknown function, arity mismatch, missing field, non-exhaustive `Check`, or missing `Give back`.
+- **`checked_compiled_vm_sound` (L2702)**: Combines `checkProgram_sound` with `compile_encodeProgram_decodeProgram_run_sound` directly on decoded `.sftbc` bytecode running on `SFT-VM`.
+
+### 3.7 Universal Plain-English Fluid Prose Round-Trip (`ProseSoundness.lean`)
+- `lex_emitProgram_eq` (L2055) & `parseTokens_emitProgramToks` (L4803).
+- **`parseSource_emitProgram_universal` (L4879)**: For every `WellFormedProseProgram p` (full multi-byte UTF-8, NUL-free), `parseSource (emitProgram p) = .ok p`.
+- `emitProgram_unresolveProgram` (L4992), `normalizeProgram_unresolve_idempotent` (L5775), `checkProgram_unresolve_idempotent` (L5838).
+- **`parseSource_checkProgram_emitProgram_universal` (L5869)**: Emitting any checked program `p'`, re-parsing, and re-checking recovers `p'` identically.
+- **`emitProgram_parse_check_compile_vm_sound` (L5881)**: Full end-to-end chain from emitted plain-English Fluid Prose through `parseSource`, `checkProgram`, `compileProgram`, `encodeProgram`, `decodeProgram`, and `runVM` matching `evalProgram p' fuel io`.
+
+### 3.8 Machine-Checked Zero-Axiom Self-Hosted Compiler Equivalence & Fixpoint (`SelfHostCompiler`–`SelfHostSoundness`)
+- `SelfHostCompiler.lean`: `selfHostCompiler_wfProse` (L10258), `selfHostCompiler_normalize` (L10450), `selfHostCompiler_checks` (L10455), `selfHostCompiler_wfVM` (L10459), `selfHostSource_parse_check` (L10463).
+- `SelfHostCore.lean`: `evalCallFuel_mono` (L579), `evalWhileFuel_mono` (L583), `valBeq_encFType` (L1147), `textSliceOneBased_utf8` (L1394), `textJoinList_eq_foldr` (L1462).
+- `SelfHostBackend.lean` (Stage 4): `ev_escape_text` (L591), `ev_encode_arity_of_exprs` (L709), `ev_emit_expr` (L849), `ev_emit_stmt` (L1229), `ev_emit_stmts` (L1399), `ev_join_lines_nl` (L1427), **`ev_emit_program_bc` (L1537)**.
+- `SelfHostChecker.lean` (Stage 3): `ev_norm_expr` (L1346), `ev_norm_stmt` (L1604), `ev_normalize_program` (L1800), `ev_check_expr` (L2118), `ev_check_stmt` (L2526), `ev_check_stmts` (L2679), **`ev_check_program` (L2730)**.
+- `SelfHostParser.lean` (Stage 2): `parseTokens_preserves_noNul` (L1192), **`ev_parse_program` (L3733)**.
+- `SelfHostSoundness.lean` (Stage 1, Stage 5, Fixpoint):
+  - `lex_ok_toks_noNul` (L356), `checkProgram_preserves_noNul` (L512), **`ev_lex_source` (L2009)**, **`ev_main` (L2026)**.
+  - **`selfHost_eval_sound` (L2056)**: For every valid FoldProse source `src` (full multi-byte UTF-8) with `parseSource src = .ok ast` and `checkProgram ast = .ok checked`, evaluating `selfHostCompilerNorm` outputs `[encodeProgram (compileProgram checked)]`.
+  - `stage1BC_decode` (L2077) & **`selfHost_stage1_vm_sound` (L2092)**: Decoding `stage1BC` and running it on `SFT-VM` with any valid FoldProse source `src` outputs the exact same `.sftbc` bytecode as Lean's reference compiler.
+  - **`selfHost_fixpoint_theorem` (L2132)**: Compiling `selfHostSource` via Lean yields `stage1BC`, and running decoded `stage1BC` on `SFT-VM` with `selfHostSource` reproduces `[stage1BC]` identically.
+  - **`selfHost_fixpoint_iterated` (L2199)**: For sufficient fuel `f0` and **every generation $k : \mathbb{N}$**, `iteratedStageBC f k = Except.ok stage1BC`.
+
+### 3.9 Autonomous SFT Turing Tape & Integrated Halting Problem Resolution (`AutonomousTape.lean` & `AutonomousTapeAdmission.lean`)
+- **Single-Fraction Autonomous Fold Tape**: `fold_tapeUndo` (L169), `tapeUndo_fold` (L175), `tapeBit_tapeUndo` (L195), `tapeRecovery` (L211), `tapeEncode_exact` (L233), `tapeShift_exact` (L240), `historicalTape_exact` (L244, `[1,1,0,1,1,1,0] -> 111/128`).
+- **Bidirectional Reversible Two-Fraction Tape (`TapeReg := Part × Part`)**: `stepLeft_stepRight` (L308), `stepRight_stepLeft` (L318), `tapeReversible_bothDirections` (L344), `readHead_writeHead` (L351), `writeHead_preserves_rest` (L358), `writeHead_idempotent` (L363), `writeHead_readHead` (L369).
+- **Total Zero-Axiom Autonomous-Tape Halting Resolution**: `tapeWalk_eq_normalizePart` (L445), `decomposeTwo_spec` (L518), `dyadic_halts_at_one` (L528), `nonDyadic_never_halts_at_one` (L551), `nonDyadic_exact_periodic_orbit` (L575), **`decideAutonomousTape_sound_complete` (L691)**, plus concrete witnesses `verdict_5_8`..`verdict_5_7` (L735–L750).
+- **Multi-State Reversible SFT Turing Machines & Perpetual-Loop Certification**: `tmStepN_add` (L860), `tm_repeat_never_halts` (L917), **`tmRunCertified_sound` (L1092)**, `tmIncrementer_halts_verified` (L1139), `tmParity2_accept_verified` (L1145), `tmParity2_reject_verified` (L1150), `tmOscillator_loop_certified` (L1157), **`tmOscillator_never_halts` (L1161)**.
+- **Unified Halting Reconciliation**: **`sft_halting_reconciliation` (L1181)** unifies total autonomous-tape halting decidability, certified multi-state perpetual-loop non-halting, and `SFT.Computation.HaltingBoundary.totalInternalPredictionExcluded` (`SFT-COMP-CBL-HALTING-001`).
+- **5-Gate Tape Admission (`AutonomousTapeAdmission.lean`, Claim ID `SFT-COMP-FOLDPROSE-TAPE-001`)**: `tape_gate1_registration_pass` (L1209), `tape_gate2_census_pass` (L1213), `tape_gate3_decision_pass` (L1240), `tape_gate4_closure_pass` (L1264), `tape_gate5_controls_pass` (L1268), `tape_unique_survivor_is_tp00` (L1271), `tapeAllFiveGatesPass_true` (L1282), and `verifyAll520TapeCanonicalHashes` (520 live-verified canonical SHA-256 digests).
 
 ---
 
@@ -117,8 +147,7 @@ FoldProse imports **85 core SFT v4 Lean modules** (597.5 KiB total across `SFT.F
 Claim ID: `SFT-COMP-FOLDPROSE-001`
 
 ### Gate 1 — Registration (`gate1_registration_pass`, L1262)
-- `root = [SFT-ROOT-THERE-IS-NO-NOTHING]`
-- `axioms = []`, `freeParameters = []`
+- `root = [SFT-ROOT-THERE-IS-NO-NOTHING]`, `axioms = []`, `freeParameters = []`.
 - Bound to **7 real `model_admitted: True` SFT-V4 claims** from `COVERAGE.json`:
 
 | Claim ID | Verified `COVERAGE.json` Receipt Hash |

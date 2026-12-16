@@ -1,6 +1,6 @@
 # Theory of Everything Proven in Lean 4 — Smithian Fold Theory
 
-**SFTOE v1.0 · Unpublished draft**
+**SFTOE v1.0 · Published 16 December 2026**
 
 > The Lean 4 formalisation of SFTOE is complete. My work now focuses on building with what I discovered here.
 >
@@ -10,9 +10,9 @@ The theory derives its constants with zero free parameters. Measurements provide
 
 **Standard verification.** The standard Lean 4.35.0 build passed. Lean reported zero axiom dependencies for all 827,399 declarations across 20,281 modules.
 
-**Paranoid verification.** This draft assumes that all 20,281 modules pass paranoid verification across six checkers with zero axiom dependencies. The final replay is still in progress. The verification record distinguishes original exports from isolated repairs.
+**Paranoid verification.** The six-checker paranoid replay passed for all 20,281 modules with zero axiom dependencies. The final audit confirmed complete coverage and matching compiled module hashes.
 
-[Verification record](../../release-validation/2781/Verification.md) · [Module ledger](../../release-validation/2781/normal-modules.tsv) · [Current papers](../../publication/current/README.md)
+[Verification record](../../../release-validation/2781/Verification.md) · [Module ledger](../../../release-validation/2781/normal-modules.tsv) · [Published paper](https://doi.org/10.5281/zenodo.25265019)
 
 This edition presents the complete formalisation of Smithian Fold Theory in Lean 4. It brings together the V1 and V2 derivations and all 2,781 entries in the V3 register.
 
@@ -22,22 +22,28 @@ The fine-structure constant illustrates how a derivation meets a measurement. Th
 
 After corrections and successor derivations, 2,379 empirical validations meet the author’s measurement criteria. The remaining 402 entries have no separate empirical verdict.
 
-The last numbered entry appears in section 3042 on SFT-FOUNDATION-ONE-PURE-CONSCIOUSNESS-002. Find a derivation by its claim identifier in the [manuscript](../SFT-2781-cumulative-manuscript.txt). The [coverage register](../../COVERAGE.json) records the formalisation status. The [work index](work-index.json) covers the final tranche.
+The last numbered entry appears in section 3042 on SFT-FOUNDATION-ONE-PURE-CONSCIOUSNESS-002. Find a derivation by its claim identifier in the [manuscript](ZENODO_PAPER_DRAFT.txt). The [coverage register](COVERAGE.json) records the formalisation status. The [work index](../../../milestone2781/review/work-index.json) covers the final tranche.
 
-For positions 2,501–2,781, open the numbered JSON file one directory above this guide. Use the source identities, Lean declarations and evidence paths recorded there. For example, entry 2,781 has a [registration](../2781.json), a [lineage record](2781-lineage.json) and a [source record](2781-source.json). For an earlier position, consult its milestone package. The final cumulative archive includes the preceding package.
+For positions 2,501–2,781, open the numbered JSON file in the [milestone directory](../../../milestone2781). Use the source identities, Lean declarations and evidence paths recorded there. For example, entry 2,781 has a [registration](../../../milestone2781/2781.json), a [lineage record](../../../milestone2781/review/2781-lineage.json) and a [source record](../../../milestone2781/review/2781-source.json). For an earlier position, consult its milestone package. The final cumulative archive includes the preceding package.
 
 ## Published source and historical manifests
 
-Positions 2,757–2,768 have separate records for the published source and the earlier historical certificate. For the first such entry, compare the [manifest difference](2757-manifest-difference.json) with the [published runtime record](2757-published-runtime.json). A source binding identifies the inputs used. A successful end-to-end replay additionally requires an execution receipt.
+Positions 2,757–2,768 have separate records for the published source and the earlier historical certificate. For the first such entry, compare the [manifest difference](../../../milestone2781/review/2757-manifest-difference.json) with the [published runtime record](../../../milestone2781/review/2757-published-runtime.json). A source binding identifies the inputs used. A successful end-to-end replay additionally requires an execution receipt.
 
 ## Counts and empirical outcomes
 
-The [milestone totals](final-milestone.json) record 1,487 fully reconstructed claims and 1,294 additional compiled translations. Results for an observed dataset depend on the observable, input, statistic and criterion specified by the source. The cumulative manuscript records the earthquake, rotation-speed, redshift-seam and cosmological comparisons and their successors. A Lean check establishes the formal statement with its hypotheses. Empirical verdicts also require the corresponding observations and test record.
+The [milestone totals](../../../milestone2781/review/final-milestone.json) record 1,487 fully reconstructed claims and 1,294 additional compiled translations. Results for an observed dataset depend on the observable, input, statistic and criterion specified by the source. The cumulative manuscript records the earthquake, rotation-speed, redshift-seam and cosmological comparisons and their successors. A Lean check establishes the formal statement with its hypotheses. Empirical verdicts also require the corresponding observations and test record.
 
 ## Reading the verification record
 
-Use the module ledger to find the declaration count and axiom result for a particular Lean module. The full normal Lake build passed on 13 December 2026 in 4 minutes 22 seconds, from 23:34:43 to 23:39:05 GMT. Lake completed 20,282 jobs using the existing build. This time excludes earlier compilation and the declaration audit. The external kernel replay has its own status in the verification record.
+Download the [standard proof package](https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/releases/download/v1.0/SFT-v1.0-standard.zip) for the audited Lean sources and declaration reports. The [paranoid proof package](https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/releases/download/v1.0/SFT-v1.0-paranoid.zip) contains the independent replay evidence. Use these packages to reproduce v1.0, as the development branch includes later work.
+
+1. Find the module in the standard package’s `verification/normal-modules.tsv`. The columns give its name, declaration count and axiom dependencies. An empty list `[]` means zero dependencies.
+2. Look up the same name in the [replay ledger](https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/tree/main/model/release-validation/2781/paranoid/handover). Each entry in `coverage.json` gives the batch ID, export SHA-256, declaration count and standard compiled module SHA-256.
+3. Open the batch directory. Match the module and count in `scope`, then compare the export digest in `accepted` with the first field of each of the six `.ok` receipts. The last line of `lake.log` reads `Uses no axioms`.
+
+For example, `SFT.Mathematics.CalculatorV3WitnessProof13` contributes two declarations. [Batch 0241aa](https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/tree/main/model/release-validation/2781/paranoid/0241aa) contains its scope, checker logs and all six receipts.
 
 For GRAPH-014 and the unbounded formal rewrite search, the proofs describe returns through inductive relations. The executable searches are opaque partial definitions. An empty axiom list does not establish that an unbounded search terminates on every input.
 
-Use the working tree for the current Lean files. The published build-source archive records edition 0.12. The review archive preserves dated sources alongside their original receipts. The current manuscript and guide identify the edition to cite.
+The checksums in `SHA256.json` and `RELEASE_INDEX.json` identify the original Zenodo files. The [archived guide](https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/v1.0/model/publication/editions/1.0/REVIEW_GUIDE.md) retains its original checksum. This guide includes the completed replay results.

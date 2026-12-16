@@ -2,7 +2,34 @@ THEORY OF EVERYTHING PROVEN IN LEAN 4 — SMITHIAN FOLD THEORY
 
 This edition presents the complete formalisation of Smithian Fold Theory in Lean 4. It brings together the V1 and V2 derivations and all 2,781 entries in the V3 register.
 
-REPRODUCING EDITION 0.12
+SFTOE v1.0 · Published 16 December 2026
+
+The Lean 4 formalisation of SFTOE is complete. My work now focuses on building with what I discovered here.
+Maria Smith · Ernos Labs
+
+The standard Lean 4.35.0 build passed. Lean reported zero axiom dependencies for all 827,399 declarations across 20,281 modules.
+
+The six-checker paranoid replay passed for all 20,281 modules with zero axiom dependencies. The final audit confirmed complete coverage and matching compiled module hashes.
+
+Published paper and review guide
+https://doi.org/10.5281/zenodo.25265019
+https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/main/model/milestone2781/review/Guide.md
+
+Standard and paranoid proof packages
+https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/releases/download/v1.0/SFT-v1.0-standard.zip
+https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/releases/download/v1.0/SFT-v1.0-paranoid.zip
+
+The theory derives its constants with zero free parameters. Measurements provide comparisons after the derivations, without fitting the constants to those measurements.
+
+REVIEWING SFTOE v1.0
+
+Read release-validation/2781/Verification.md. Check that normal-build.exit is 0 and that normal-modules.tsv lists 20,281 distinct modules, 827,399 declarations in total and an empty axiom list in every row.
+
+For the paranoid replay, match each module to its normal build hash and declaration count. Inspect all six receipts for each export, the checker hashes, the export digest and the final Lake line “Uses no axioms”. Count each module once and identify the modules using isolated proof replacements. A successful helper compilation alone contributes no module to the replay total.
+
+To review the zero-free-parameter claim, trace the inputs of a derived constant before reading its measurement comparison. For the inverse fine-structure constant the derived fraction is 503846395469/3676744786. Check that the CODATA interval enters only at the comparison step.
+
+HISTORICAL REPRODUCTION NOTES FOR EDITION 0.12
 
 Use the model directory of the release checkout. The build-source archive contains the Lean sources, lean-toolchain and module-inventory.json under release-validation/2781. Match a claim identifier in COVERAGE.json to the Lean paths in claim-source-map.json. Each module inventory entry records the SHA-256 digest of the input and the local modules it imports. The review package carries the translation receipts and historical source correspondence.
 

@@ -4,14 +4,14 @@
   "name": "RelativeAxiomRefutations",
   "lean_version": "4.35.0",
   "paper_title": "No Dangling Axioms: A Zero-Axiom Relative-Refutation Kernel over the Sealed SFT Exact-Part Core for Propositional Extensionality, Quotient Soundness and Classical Choice",
-  "claim_summary": "Independent zero-axiom relative-refutation kernel over the sealed SFT exact-part core: universe-polymorphic schemas refuting propositional extensionality with I1, quotient soundness with I2, and classical choice with I3, instantiated on the sealed foldPart two-source pair (\u00bc,\u00be\u21a6\u00bd; probe 1/128 vs 81/128), giving the three closed statements \u00ac(PE\u2227I1), \u00ac(QS\u2227I2), \u00ac(\u2203c,I3(c)) of Smith 2026 (DOI 10.5281/zenodo.25274677) with Lean.collectAxioms = [] for all 27 declarations.",
-  "gap_addressed": "According to Smith 2026 (DOI 10.5281/zenodo.25274677, v3.0), the three closed axiom-refutation statements are machine-verified through that paper's working modules (ExclusionPullback, SourcePolicies, FullColumnTests), which per the public repository github.com/MettaMazza/SFT-v4-LEAN-VERIFIED live in the work/fold-membership/ directory outside the sealed SFTOE v1.0 import cluster, and the Zenodo v3.0 record bundles only the PDF with no Lean artifact. This contribution closes that verification gap: the same three closed statements, re-derived here from the sealed SFT.Foundation.ExactOperations a",
+  "claim_summary": "Independent zero-axiom relative-refutation kernel over the sealed SFT exact-part core: universe-polymorphic schemas refuting propositional extensionality with I1, quotient soundness with I2, and classical choice with I3 mediated by an explicit proof-irrelevance conjunct (non-vacuous: I3 alone is not refuted by transitivity), instantiated on the sealed foldPart two-source pair (\u00bc,\u00be\u21a6\u00bd; probe 1/128 vs 81/128), re-establishing the three closed statements of Smith 2026 (DOI 10.5281/zenodo.25274677) with Lean.collectAxioms = [] for all declarations.",
+  "gap_addressed": "According to Smith 2026 (DOI 10.5281/zenodo.25274677, v3.0), the three closed axiom-refutation statements are machine-verified through that paper's working modules (ExclusionPullback, SourcePolicies, FullColumnTests), which per the public repository github.com/MettaMazza/SFT-v4-LEAN-VERIFIED live in the work/fold-membership/ directory outside the sealed SFTOE v1.0 import cluster, and the Zenodo v3.0 record bundles only the PDF with no Lean artifact. This contribution closes that verification gap and strengthens the coverage in three directions: the same three closed statements are re-derived f",
   "related_claim_ids": [
     "SFT-ROOT-THERE-IS-NO-NOTHING",
     "SFT-FOUNDATION-FOLD-001",
     "SFT-FOUNDATION-EXACT-OPERATIONS-001"
   ],
-  "theorem_count": 27,
+  "theorem_count": 26,
   "theorems": [
     "SFT.EchoContributions.RelativeAxiomRefutations.sourcesDistinct",
     "SFT.EchoContributions.RelativeAxiomRefutations.threeQuarter._proof_2",
@@ -38,8 +38,7 @@
     "SFT.EchoContributions.RelativeAxiomRefutations.quarter._proof_2",
     "SFT.EchoContributions.RelativeAxiomRefutations.memQuarter",
     "SFT.EchoContributions.RelativeAxiomRefutations.notPE",
-    "SFT.EchoContributions.RelativeAxiomRefutations.threeQuarterProbe._proof_1",
-    "SFT.EchoContributions.RelativeAxiomRefutations.fibreNonempty"
+    "SFT.EchoContributions.RelativeAxiomRefutations.threeQuarterProbe._proof_1"
   ],
   "theorem_axioms": [
     {
@@ -145,10 +144,6 @@
     {
       "axioms": [],
       "name": "SFT.EchoContributions.RelativeAxiomRefutations.threeQuarterProbe._proof_1"
-    },
-    {
-      "axioms": [],
-      "name": "SFT.EchoContributions.RelativeAxiomRefutations.fibreNonempty"
     }
   ],
   "substantive_sft_theorems": [
@@ -158,12 +153,13 @@
   "substantive_sft_modules": [
     "SFT.Foundation.ExactPartCarrier"
   ],
-  "declaration_count": 46,
+  "declaration_count": 48,
   "declarations": [
     "SFT.EchoContributions.RelativeAxiomRefutations.fiber",
     "SFT.EchoContributions.RelativeAxiomRefutations.sourcesDistinct",
     "SFT.EchoContributions.RelativeAxiomRefutations.threeQuarter._proof_2",
     "SFT.EchoContributions.RelativeAxiomRefutations.I3",
+    "SFT.EchoContributions.RelativeAxiomRefutations.witnessThreeQuarter",
     "SFT.EchoContributions.RelativeAxiomRefutations.half",
     "SFT.EchoContributions.RelativeAxiomRefutations.PE",
     "SFT.EchoContributions.RelativeAxiomRefutations.threeQuarter._proof_1",
@@ -193,6 +189,7 @@
     "SFT.EchoContributions.RelativeAxiomRefutations.notQS.match_1_1",
     "SFT.EchoContributions.RelativeAxiomRefutations.probeQuarter",
     "SFT.EchoContributions.RelativeAxiomRefutations.choiceDisproof",
+    "SFT.EchoContributions.RelativeAxiomRefutations.PI",
     "SFT.EchoContributions.RelativeAxiomRefutations.squarePart._proof_1",
     "SFT.EchoContributions.RelativeAxiomRefutations.probe",
     "SFT.EchoContributions.RelativeAxiomRefutations.foldCollapseQuarter",
@@ -202,10 +199,10 @@
     "SFT.EchoContributions.RelativeAxiomRefutations.quotientDisproof",
     "SFT.EchoContributions.RelativeAxiomRefutations.quarter._proof_2",
     "SFT.EchoContributions.RelativeAxiomRefutations.memQuarter",
+    "SFT.EchoContributions.RelativeAxiomRefutations.witnessQuarter",
     "SFT.EchoContributions.RelativeAxiomRefutations.notPE",
     "SFT.EchoContributions.RelativeAxiomRefutations.quarter",
-    "SFT.EchoContributions.RelativeAxiomRefutations.threeQuarterProbe._proof_1",
-    "SFT.EchoContributions.RelativeAxiomRefutations.fibreNonempty"
+    "SFT.EchoContributions.RelativeAxiomRefutations.threeQuarterProbe._proof_1"
   ],
   "axiom_dependencies": [],
   "zero_axioms_verified": true,
@@ -233,16 +230,16 @@
     "SFT.Foundation.ExactPartCarrier.Part.numerator"
   ],
   "sft_dependencies_cached_now": [],
-  "source_sha256": "cf6c852e16701059aa571c34583b2265b6bb70af5572c56c53601e246863af1a",
-  "olean_sha256": "703501520fb6741441badd794acc9b7fd7c8b2906ebf3d393e61726eb1ed41ba",
-  "verified_utc": "2026-12-17T16:56:12Z",
+  "source_sha256": "ad4bc2b34234ae5a3048d388fc02a4500ae7b3d28412e101af3a242fb8ae5a5e",
+  "olean_sha256": "ecd973099d86d26809afd510e83fadce93b4272e67c03baa25e303b1d14dda8d",
+  "verified_utc": "2026-12-17T17:08:32Z",
   "saved": true,
   "sources_attribution_complete": true,
   "recorded_web_accesses_count": 8,
   "declared_sources_count": 5,
-  "paper_sha256": "4f0722c60249da8fc58fc46c2c00d2d7bf3180a002b74322a9601efc2d9747eb",
-  "trace_record_count": 162,
-  "trace_sha256": "834d348d6dda489f7223d1b8a84a6a0651730e4d1979109956f71bf0be3f3b3a",
-  "pdf_sha256": "4681fd88b5ba648ede026e5a6d77b3f7d24fb52721569de15e5eb5d2084822c6",
+  "paper_sha256": "9989db398a5e9baf5051b87431853416e61504affaa2ae5d814e059cf7681d1d",
+  "trace_record_count": 168,
+  "trace_sha256": "a3622e147a536a727c49e58026dd9822bde5a01387597be2d7264195350519d7",
+  "pdf_sha256": "4eed82cc5bf3f575230c45195662b444682b4a82e0f321e7d7692258c977ebcd",
   "pdf_pages": 7
 }

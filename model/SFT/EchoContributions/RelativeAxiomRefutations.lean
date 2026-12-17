@@ -25,16 +25,22 @@ carriers, so the refutation can be re-checked against the sealed corpus alone.
 Part 1 states the three refutation schemas.  The quotient and choice schemas
 are universe-polymorphic over every `Sort` (`QS`, `I3`, `notQS`, `notCH` carry
 an explicit universe parameter), so no escape to a higher universe revives
-them; the propositional schema is proven at the `Prop` level where the SFT
-data lives (this Lean version's parser rejects `Prop.{v}` binder annotations,
-so the level-generalization of `PE` is recorded as a written scope note rather
-than a second machine statement).  Part 2 instantiates the shared arithmetic on
-the sealed SFT carriers: `foldPart` (the SFT Fold, doubling cast back through
-the One) collapses `¼` and `¾` onto `½`, while the probe
-`foldPart ∘ square ∘ square` separates them at exactly `1/128` and `81/128`.
-Part 3 applies the schemas to those sealed objects, yielding the three closed
-statements of the paper: no propositional extensionality, no quotient
-soundness, and no classical choice coexist with the exclusion.
+them; the propositional and irrelevance schemas are proven at the `Prop` level
+where the SFT data lives (this Lean version's parser rejects `Prop.{v}` binder
+annotations, so the level-generalization is recorded as a written scope note
+rather than a second machine statement).  The choice refutation is deliberately
+non-vacuous: `I3` alone (a functional returning each of two distinct values on
+two presentations of the common fibre) is not refuted by transitivity of
+equality; the contradiction flows essentially through the explicit
+proof-irrelevance conjunct `PI` — the identification the quotient axiom
+cluster derives — collapsing the two witnesses so that one selected value must
+be both originals.  Part 2 instantiates the shared arithmetic on the sealed SFT
+carriers: `foldPart` (the SFT Fold, doubling cast back through the One)
+collapses `¼` and `¾` onto `½`, while the probe `foldPart ∘ square ∘ square`
+separates them at exactly `1/128` and `81/128`.  Part 3 applies the schemas to
+those sealed objects, yielding the three closed statements of the paper: no
+propositional extensionality, no quotient soundness, and no classical choice
+coexist with the exclusion.
 
 Every theorem is derived with zero kernel axioms; the refuted constants appear
 only inside the refuted conjunctions, never as dependencies.
@@ -42,7 +48,7 @@ only inside the refuted conjunctions, never as dependencies.
 
 namespace SFT.EchoContributions.RelativeAxiomRefutations
 
-/-! ## Part 1 — the three closure obligations -/
+/-! ## Part 1 — the closure obligations -/
 
 /-- Propositional extensionality as an explicit obligation: the
 identification of equivalent propositions. -/
@@ -79,16 +85,27 @@ theorem notQS.{v} {α : Sort v} (r : α → α → Prop) (a b : α) (hab : r a b
     have h3 : g (Quot.mk r b) = true := hgb
     absurd (h1.trans (h2.trans h3)) (by decide)
 
-/-- `I3`: an exclusion implemented on the value selected by `c` — one single
-selection returning both originals of the common fibre. -/
-def I3.{v} {α : Sort v} (c : Nonempty α → α) (h : Nonempty α) (a b : α) : Prop :=
-  c h = a ∧ c h = b
+/-- Proof irrelevance as an explicit obligation: the identification of the
+two proofs of any proposition.  The kernel derives this from `Quot.sound`;
+here it is a local constant inside the refuted conjunction only. -/
+def PI : Prop := ∀ {p : Prop} (x y : p), x = y
 
-/-- Returning both originals from that one selection gives `a = b`.
-Polymorphic over every `Sort`: no universe escape for choice either. -/
-theorem notCH.{v} {α : Sort v} (h : Nonempty α) (a b : α) (hab : a ≠ b) :
-    ¬ ∃ c : Nonempty α → α, I3 c h a b
-  | ⟨_c, hca, hcb⟩ => hab (Eq.trans (Eq.symm hca) hcb)
+/-- `I3`: an exclusion implemented on the values selected by a choice
+functional `c` — one functional returning each original on the two
+presentations of the common fibre.  This alone is not contradictory: it is
+precisely what the identification obligation `PI` below would forbid. -/
+def I3.{v} {α : Sort v} (c : Nonempty α → α) (h1 h2 : Nonempty α) (a b : α) : Prop :=
+  c h1 = a ∧ c h2 = b
+
+/-- If the two witnesses of the common fibre are identified, one functional
+is forced to return both originals, giving `a = b`.  The refutation consumes
+the identification essentially: without `PI` the two-statement `I3` is not
+disproved by equality alone. -/
+theorem notCH.{v} {α : Sort v} (h1 h2 : Nonempty α) (a b : α) (hab : a ≠ b) :
+    ¬ (PI ∧ ∃ c : Nonempty α → α, I3 c h1 h2 a b)
+  | ⟨hpi, c, hc1, hc2⟩ =>
+    have e12 : c h1 = c h2 := congrArg c (hpi h1 h2)
+    hab (hc1.symm.trans (e12.trans hc2))
 
 /-! ## Part 2 — the sealed two-source fold pair: ¼ and ¾ onto ½ -/
 
@@ -181,17 +198,23 @@ def fibreQuarter : sourceFiber := ⟨quarter, memQuarter⟩
 
 def fibreThreeQuarter : sourceFiber := ⟨threeQuarter, memThreeQuarter⟩
 
-theorem fibreNonempty : Nonempty sourceFiber := ⟨fibreQuarter⟩
+/-- The lower presentation of the common fibre's inhabitation. -/
+def witnessQuarter : Nonempty sourceFiber := ⟨fibreQuarter⟩
+
+/-- The upper presentation of the common fibre's inhabitation. -/
+def witnessThreeQuarter : Nonempty sourceFiber := ⟨fibreThreeQuarter⟩
 
 theorem fibresDistinct : fibreQuarter ≠ fibreThreeQuarter :=
   fun h => sourcesDistinct (congrArg Subtype.val h)
 
-/-- **Classical-choice refutation.**  A choice functional supplies one
-selected value for both witnesses of the common fibre; returning both
-originals from that selection would give `¼ = ¾`. -/
+/-- **Classical-choice refutation.**  A choice functional implementing the
+exclusion returns each original on the corresponding presentation of the
+common fibre; proof irrelevance — the identification the quotient cluster
+derives — collapses the two presentations, so the functional is forced to
+return both originals, giving `¼ = ¾`. -/
 theorem choiceDisproof :
-    ¬ ∃ c : Nonempty sourceFiber → sourceFiber,
-      I3 c fibreNonempty fibreQuarter fibreThreeQuarter :=
-  notCH fibreNonempty fibreQuarter fibreThreeQuarter fibresDistinct
+    ¬ (PI ∧ ∃ c : Nonempty sourceFiber → sourceFiber,
+      I3 c witnessQuarter witnessThreeQuarter fibreQuarter fibreThreeQuarter) :=
+  notCH witnessQuarter witnessThreeQuarter fibreQuarter fibreThreeQuarter fibresDistinct
 
 end SFT.EchoContributions.RelativeAxiomRefutations

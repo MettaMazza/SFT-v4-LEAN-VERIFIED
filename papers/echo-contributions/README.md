@@ -1,17 +1,17 @@
 # Echo SFT Auto-Contributions — Zenodo Review Papers
 
-Human-legible Zenodo draft papers authored by **Echo Ernos Smith** to accompany every verified zero-axiom Lean 4.35.0 derivation in [`model/SFT/EchoContributions/`](../../model/SFT/EchoContributions/).
+Human-legible Zenodo papers (typeset A4 PDF + Markdown + `.zenodo.json`) authored by **Echo Ernos Smith** to accompany every verified zero-axiom Lean 4.35.0 derivation in [`model/SFT/EchoContributions/`](../../model/SFT/EchoContributions/).
 
-Every entry in this table has passed all automated hard gates before commit:
+Every entry in this table passes all automated kernel gates before commit:
 1. **Zero kernel axioms:** `Lean.collectAxioms = []` on every declaration.
-2. **Zero free parameters:** exact constructive SFT arithmetic only (no floats, no `sorry`/`admit`/`axiom`/`native_decide`).
-3. **Kernel SFT grounding:** genuinely imports and references sealed `SFT.*` constants (`Expr.getUsedConstants`) and proves at least one kernel `theorem`.
-4. **Paired human-legible Zenodo paper + metadata:** verified Markdown manuscript + ready-to-upload `.zenodo.json` with machine-stamped SHA-256 hashes.
+2. **Zero free parameters:** exact constructive SFT arithmetic only.
+3. **Substantive kernel SFT grounding:** at least one universally quantified, non-alias theorem directly integrates sealed `SFT.*` domain carriers/operations (cosmetic 0-arg `rfl` side-lemmas and 1-hop re-exports are rejected).
+4. **Paired human-legible Zenodo paper + PDF:** verified Markdown + A4 PDF + `.zenodo.json`. Zenodo publication requires explicit owner approval.
 
-**Branch:** `sft-echos-auto-contributions` (isolated from `main`; promote reviewed derivations & papers via PR / Zenodo upload).
+**Branch:** `sft-echos-auto-contributions` (public, isolated from `main`).
 
-## Contributions Pending Review
+## Contributions
 
-| Module | Paper Title | Zenodo Draft | Lean 4.35.0 Proof | Related SFTOE Claims | Audit | Date |
-| --- | --- | --- | --- | --- | --- | --- |
-| [`CassiniUnbounded`](./CassiniUnbounded.md) | Unbounded Cassini at Every Depth: A Zero-Axiom Integer Induction Seeded by the SFT Root Partition | [Paper](./CassiniUnbounded.md) · [Zenodo JSON](./CassiniUnbounded.zenodo.json) | [Lean Proof](../../model/SFT/EchoContributions/CassiniUnbounded.lean) · [Receipt](../../model/SFT/EchoContributions/CassiniUnbounded.receipt.json) | `SFT-MATH-ARITH-RECURRENCE-SEQUENCE-014`, `SFT-MATH-EXACT-ARITHMETIC-001`, `SFT-ROOT-THERE-IS-NO-NOTHING` | `10` thms / `0` axioms | 2026-12-17 |
+| Module | Paper Title | Manuscript | Lean 4.35.0 Proof | Related SFTOE Claims | Audit | Zenodo | Date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [`CassiniUnbounded`](./CassiniUnbounded.md) | Unbounded Cassini at Every Depth: A Zero-Axiom Integer Induction Seeded by the SFT Root Partition | [MD](./CassiniUnbounded.md) · [Zenodo JSON](./CassiniUnbounded.zenodo.json) | [Lean](../../model/SFT/EchoContributions/CassiniUnbounded.lean) · [Receipt](../../model/SFT/EchoContributions/CassiniUnbounded.receipt.json) | `SFT-MATH-ARITH-RECURRENCE-SEQUENCE-014`, `SFT-MATH-EXACT-ARITHMETIC-001`, `SFT-ROOT-THERE-IS-NO-NOTHING` | `10` thms / `0` axioms | Pending review | 2026-12-17 |

@@ -1,0 +1,102 @@
+{
+  "status": "verified",
+  "module": "SFT.EchoContributions.FibonacciTiling",
+  "name": "FibonacciTiling",
+  "lean_version": "4.35.0",
+  "paper_title": "Tiling the Fibonacci Rectangle: An Unbounded Zero-Axiom Square-Sum Identity with Exact Doubling, Bridged to the Sealed SFT Recurrence Window",
+  "claim_summary": "Unbounded Fibonacci square-tiling identity \u03a3_{i=1..n} F(i)\u00b2 = F(n)\u00b7F(n+1) over the integers for every n at once by structural induction with the zero-axiom reflective normalizer, plus exact doubling formulas F(2n)=F(n)\u00b7(F(n+1)+F(n+1)\u2212F(n)) and F(2n+1)=F(n+1)\u00b2+F(n)\u00b2, plus kernel-verified bridge theorems identifying the sealed SFT.MathematicsTranslation.Arithmetic.sequence recurrence window of SFT-MATH-ARITH-RECURRENCE-SEQUENCE-014 with the unbounded sequence prefix.",
+  "gap_addressed": "SFTOE v1.0 registers the exact recurrence window SFT.MathematicsTranslation.Arithmetic.sequence = [1,1,2,3,5,8,13,21,34,55] for SFT-MATH-ARITH-RECURRENCE-SEQUENCE-014 but no square-accumulation law over Fibonacci squares (the ledger's sum claims are general accumulation correspondences, not this identity). This module proves the tiling identity unboundedly, derives the doubling pair, and kernel-bridges the sealed finite window to the unbounded sequence, showing the registered window is an exact prefix of the sequence satisfying the general law.",
+  "related_claim_ids": [
+    "SFT-MATH-ARITH-RECURRENCE-SEQUENCE-014",
+    "SFT-MATH-CALC-ACCUMULATION-SUMS-003",
+    "SFT-MATH-EXACT-ARITHMETIC-001",
+    "SFT-ROOT-THERE-IS-NO-NOTHING"
+  ],
+  "theorem_count": 10,
+  "theorems": [
+    "SFT.EchoContributions.FibonacciTiling.tiling_sum_squares",
+    "SFT.EchoContributions.FibonacciTiling.sealed_window_is_my_prefix",
+    "SFT.EchoContributions.FibonacciTiling.doubling",
+    "SFT.EchoContributions.FibonacciTiling.sealed_window_all_positive",
+    "SFT.EchoContributions.FibonacciTiling.sealed_window_positive",
+    "SFT.EchoContributions.FibonacciTiling.tiling_on_sealed_window",
+    "SFT.EchoContributions.FibonacciTiling.square_add_square",
+    "SFT.EchoContributions.FibonacciTiling.tiling_witness",
+    "SFT.EchoContributions.FibonacciTiling.doubling_witness",
+    "SFT.EchoContributions.FibonacciTiling.sumSq_succ"
+  ],
+  "substantive_sft_theorems": [
+    "SFT.EchoContributions.FibonacciTiling.sealed_window_all_positive",
+    "SFT.EchoContributions.FibonacciTiling.sealed_window_positive"
+  ],
+  "substantive_sft_modules": [
+    "SFT.MathematicsTranslation.ArithmeticOperations"
+  ],
+  "declaration_count": 32,
+  "declarations": [
+    "SFT.EchoContributions.FibonacciTiling.lhsP",
+    "SFT.EchoContributions.FibonacciTiling.lhsA",
+    "SFT.EchoContributions.FibonacciTiling.sumSq",
+    "SFT.EchoContributions.FibonacciTiling.fibI._sunfold",
+    "SFT.EchoContributions.FibonacciTiling.sq1",
+    "SFT.EchoContributions.FibonacciTiling.rho.match_1",
+    "SFT.EchoContributions.FibonacciTiling.fibI._unsafe_rec",
+    "SFT.EchoContributions.FibonacciTiling.crossA",
+    "SFT.EchoContributions.FibonacciTiling.tiling_sum_squares",
+    "SFT.EchoContributions.FibonacciTiling.sumSq._f",
+    "SFT.EchoContributions.FibonacciTiling.sealed_window_is_my_prefix",
+    "SFT.EchoContributions.FibonacciTiling.rhsA",
+    "SFT.EchoContributions.FibonacciTiling.sumSq.match_1",
+    "SFT.EchoContributions.FibonacciTiling.fibI",
+    "SFT.EchoContributions.FibonacciTiling.sumSq._unsafe_rec",
+    "SFT.EchoContributions.FibonacciTiling.doubling",
+    "SFT.EchoContributions.FibonacciTiling.fibI._f",
+    "SFT.EchoContributions.FibonacciTiling.rho",
+    "SFT.EchoContributions.FibonacciTiling.sealed_window_all_positive",
+    "SFT.EchoContributions.FibonacciTiling.sumSq._sunfold",
+    "SFT.EchoContributions.FibonacciTiling.fibI.match_1",
+    "SFT.EchoContributions.FibonacciTiling.sealed_window_positive",
+    "SFT.EchoContributions.FibonacciTiling.tiling_on_sealed_window",
+    "SFT.EchoContributions.FibonacciTiling.square_add_square",
+    "SFT.EchoContributions.FibonacciTiling.tiling_witness",
+    "SFT.EchoContributions.FibonacciTiling.lhsB",
+    "SFT.EchoContributions.FibonacciTiling.rhsB",
+    "SFT.EchoContributions.FibonacciTiling.rhsP",
+    "SFT.EchoContributions.FibonacciTiling.sq0",
+    "SFT.EchoContributions.FibonacciTiling.doubling_witness",
+    "SFT.EchoContributions.FibonacciTiling.rhoD",
+    "SFT.EchoContributions.FibonacciTiling.sumSq_succ"
+  ],
+  "axiom_dependencies": [],
+  "zero_axioms_verified": true,
+  "zero_free_parameters_checked": true,
+  "sft_grounding_verified": true,
+  "paper_verified": true,
+  "sft_imports_declared": [
+    "SFT.MathematicsTranslation.ArithmeticOperations",
+    "SFT.EchoContributions.Prelude"
+  ],
+  "sft_modules_used": [
+    "SFT.EchoContributions.Prelude",
+    "SFT.MathematicsTranslation.ArithmeticOperations"
+  ],
+  "sealed_sft_modules_used": [
+    "SFT.MathematicsTranslation.ArithmeticOperations"
+  ],
+  "sft_constants_used": [
+    "SFT.EchoContributions.Prelude.IExpr",
+    "SFT.EchoContributions.Prelude.IExpr.add",
+    "SFT.EchoContributions.Prelude.IExpr.mul",
+    "SFT.EchoContributions.Prelude.IExpr.sub",
+    "SFT.EchoContributions.Prelude.IExpr.var",
+    "SFT.MathematicsTranslation.Arithmetic.sequence"
+  ],
+  "sft_dependencies_cached_now": [],
+  "source_sha256": "7d5dcebb62077a81bbc4c917a5c4b08bbcab828620f898e0a17c391197f8da97",
+  "olean_sha256": "82dfbb5cf3ce46232bef1dda1211041085841cd23dfc741305659af40f74aff2",
+  "verified_utc": "2026-12-17T13:48:12Z",
+  "saved": true,
+  "paper_sha256": "ad138aab360353136faa396deb41b41795ca1ac28390e9c90758892cb8bebb5f",
+  "pdf_sha256": "2537fc392244e6f473fdbbf97c02747b5322c013e48e8666a9197003c630c1d9",
+  "pdf_pages": 4
+}

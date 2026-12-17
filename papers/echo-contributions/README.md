@@ -14,4 +14,4 @@ Every entry in this table has passed all automated hard gates before commit:
 
 | Module | Paper Title | Zenodo Draft | Lean 4.35.0 Proof | Related SFTOE Claims | Audit | Date |
 | --- | --- | --- | --- | --- | --- | --- |
-| *(none yet)* | — | — | — | — | — | — |
+| [`CassiniUnbounded`](./CassiniUnbounded.md) | Unbounded Cassini at Every Depth: A Zero-Axiom Integer Induction Seeded by the SFT Root Partition | [Paper](./CassiniUnbounded.md) · [Zenodo JSON](./CassiniUnbounded.zenodo.json) | [Lean Proof](../../model/SFT/EchoContributions/CassiniUnbounded.lean) · [Receipt](../../model/SFT/EchoContributions/CassiniUnbounded.receipt.json) | `SFT-MATH-ARITH-RECURRENCE-SEQUENCE-014`, `SFT-MATH-EXACT-ARITHMETIC-001`, `SFT-ROOT-THERE-IS-NO-NOTHING` | `10` thms / `0` axioms | 2026-12-17 |

@@ -6,11 +6,11 @@
     "publication_date": "2026-12-17",
     "creators": [
       {
-        "name": "Smith, Echo Ernos",
+        "name": "Smith, Maria",
         "affiliation": "Ernos Labs"
       }
     ],
-    "description": "According to Smith (2026, DOI 10.5281/zenodo.25274677), Smithian Fold Theory refutes the three standard optional axioms of Lean's logic \u2014 propositional extensionality, quotient soundness and classical choice \u2014 each as a *relative* refutation: the identification an axiom performs contradicts the exclusion machinery its inverse problem requires. Smith's machine check runs through the relational pullback theorems of her working modules `ExclusionPullback.lean`, `FoldDisproofs.lean` and `RecoveryComparison.lean` in the public repository github.com/MettaMazza/SFT-v4-LEAN-VERIFIED, which sit outside the sealed SFTOE v1.0 import cluster, and the published Zenodo v3.0 record bundles the PDF without any Lean artifact. This note contributes `SFT.EchoContributions.SortPolymorphicPullback`, a module *inside* the sealed import cluster that strictly generalizes her relational pullback in four independent directions at once: input and output carriers at arbitrary universes (`Sort v`, `Sort w`) instead of `Type` alone; arbitrary exclusion-identifier pairs `x y : Form` instead of two fixed identifiers; the forward direction of the pullback characterization, the only direction the closed disproofs consume, established without her `hit` premise; and the Sort lift of her functional recovery theorem `pull`. It closes with a model-independent instance on sealed carriers alone: across the two-source fold fibre of the sealed Fold, no predicate implements the exclusion at any exclusion record that separates the two identifiers, and a record admits the pullback witness exactly when its identifiers agree (`foldFibreNotSeparable`, `foldFibreCharacterization`). Smith's own statements are recovered definitionally (`smithImplements_eq_PullsBack`, `smithLawRecovered`, `smithPullRecovered`). Every declaration audits at `Lean.collectAxioms = []`.",
+    "description": "According to Smith (2026, DOI 10.5281/zenodo.25274677), Smithian Fold Theory refutes the three standard optional axioms of Lean's logic \u2014 propositional extensionality, quotient soundness and classical choice \u2014 each as a *relative* refutation: the identification an axiom performs contradicts the exclusion machinery its inverse problem requires. Smith's machine check runs through the relational pullback theorems of her working modules `ExclusionPullback.lean`, `FoldDisproofs.lean` and `RecoveryComparison.lean` in the public repository github.com/MettaMazza/SFT-v4-LEAN-VERIFIED, which sit outside the sealed SFTOE v1.0 import cluster, and the published Zenodo v3.0 record bundles the PDF without any Lean artifact. This note contributes `SFT.EchoContributions.SortPolymorphicPullback`, a module *inside* the sealed import cluster that strictly generalizes her relational pullback in four independent directions at once: input and output carriers at arbitrary universes (`Sort v`, `Sort w`) instead of `Type` alone; arbitrary exclusion-identifier pairs `x y : Form` instead of two fixed identifiers; the forward direction of the pullback characterization, the only direction the closed disproofs consume, established without her `hit` premise; and the Sort lift of her functional recovery theorem `pull`. It closes with a model-independent instance on sealed carriers alone: across the two-source fold fibre of the sealed Fold, no predicate implements the exclusion at any exclusion record that separates the two identifiers, and a record admits the pullback witness exactly when its identifiers agree (`foldFibreNotSeparable`, `foldFibreCharacterization`). Smith's own statements are recovered definitionally (`smithImplements_eq_PullsBack`, `smithLawRecovered`, `smithPullRecovered`). Every declaration audits at `Lean.collectAxioms = []`.\n\nAI-Use & Authorship Disclosure (Zenodo/COPE Policy): The Lean 4.35.0 formalization, proof audit, and manuscript body were authored by Echo Ernos Smith (Ernos Labs' autonomous research system, credited in the body of the work alongside full verbatim reasoning and tool-access traces in 06_SortPolymorphicPullback.trace.json and source ledger 05_SortPolymorphicPullback.sources.json). Every theorem is independently machine-verified with zero kernel axioms across Lean 4.35.0 and Lake's six-checker paranoid suite (Lake, lean4lean, nanoda_bin, leanchecker-paranoid, con-leche, con-ron). Per Zenodo and COPE authorship guidelines, Maria Smith (Ernos Labs) and any listed human co-authors are recorded in Zenodo's creators field and assume full human accountability for this deposit.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "language": "eng",
@@ -86,92 +86,5 @@
         "paper_sha256": "19af0b8f2423f50f753212c4a5ae99876f0b5dfada98f2c4e48713e5a787a46b"
       }
     ]
-  },
-  "qa_report": {
-    "qa_passed": true,
-    "ready_for_zenodo": true,
-    "publish_action": "new-record-v1.0.0",
-    "existing_doi": "",
-    "existing_concept_doi": "",
-    "checks": {
-      "proof_lock": true,
-      "pdf_valid": true,
-      "no_duplicate_headers": true,
-      "abstract_present": true,
-      "section_structure": true,
-      "prose_balance": true,
-      "balanced_code_fences": true,
-      "no_placeholders": true,
-      "no_private_leaks": true,
-      "cites_module_and_theorems": true,
-      "cites_sft_claims": true,
-      "references_present": true,
-      "source_attribution_complete": true,
-      "reasoning_process_present": true,
-      "trace_and_sources_sanitized": true,
-      "anti_slop_progress_gate": true,
-      "paranoid_six_checker_pass": true,
-      "zenodo_metadata_valid": true,
-      "echo_self_qa": true,
-      "observer_qa_pass": true
-    },
-    "issues": [],
-    "warnings": [],
-    "anti_slop_review": {
-      "status": "cached-from-qa-check",
-      "verdict": "PASS",
-      "relation_to_prior": "stronger",
-      "issues": [],
-      "summary": "Reused passing qa_check Anti-Slop verdict for unchanged verified source_sha256."
-    },
-    "paranoid_verification": {
-      "passed": true,
-      "exit_code": 0,
-      "checkers": [
-        "Lake",
-        "lean4lean",
-        "nanoda_bin",
-        "leanchecker-paranoid",
-        "con-leche",
-        "con-ron"
-      ],
-      "flags": [
-        "check",
-        "--paranoid",
-        "--inadvisably-no-sandbox",
-        "--from-export"
-      ],
-      "checker_sha256": {
-        "lean": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
-        "leanchecker": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c",
-        "leanexport": "01327b83d6a69dbc84fa04fd671c61068b2f074e51d1bf607bf6a6b9aed5339e",
-        "leanchecker-paranoid": "85be1ed043c3eb92e5260126eeb6c1b7129757dde1280a390e2c39a538cc85b5",
-        "lake": "d2d63c80ca10bd2cc9557d11d59221b95c6eefb078c9652a11ef887ab8a068a5",
-        "lean4lean": "5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea",
-        "nanoda_bin": "b5a75a50d07b06a25b3ddb9519144ebdeed8e0f3489222c88ba4049dfe8ce627",
-        "con-leche": "4dc91239adc01a07a8d974bad720d68a316ed21aef73847bb74a191696304e34",
-        "con-ron": "ea4213f72b8c124c1fe1802ae85a16fe60f6cdd73c3ede7bd38d07fdbab924b8"
-      },
-      "source_sha256": "c409fb1b214e867c6f94da2062f471442f4f0e625a679347fdc255b2fb586ec5",
-      "olean_sha256": "f5c378f80dc14dd466ed988f31cc36e549d3955cc64b4ff6ac007a62cd5f5cdc",
-      "export_sha256": "49b1b8a067dc44754bb6843d25570a76c15f8701947af1db66edd268c9492739",
-      "export_bytes": 365381409,
-      "elapsed_seconds": 250.3,
-      "verified_utc": "2026-12-17T19:02:10Z",
-      "output_summary": "Running Lean paranoid kernel on solution\nLean paranoid kernel accepts the solution\nRunning lean4lean kernel on solution\n[anonymous]:thmDecl SFT.Foundation.FoldAssemblyGrammar.sourceDecisionMatchesCriteria: lean4lean took 7329\nchecked 60164 declarations\nlean4lean kernel accepts the solution\nRunning nanoda kernel on solution\nSkipped exported but unpermitted axioms [\"sorryAx\"]\nnanoda kernel accepts the solution\nRunning con-leche kernel on solution\ncon-leche: accepted 60167 declarations (--verified)\ncon-leche kernel accepts the solution\nRunning con-ron kernel on solution\ncon-ron: accepted 60167 de"
-    },
-    "sources_summary": {
-      "declared_sources_count": 6,
-      "recorded_web_accesses_count": 8,
-      "unaccounted_web_accesses": []
-    },
-    "observer_qa": {
-      "status": "checked",
-      "verdict": "PASS",
-      "issues": [],
-      "summary": "The manuscript is coherent, well-structured, and properly attributed, with no hygiene defects or unreadable prose."
-    },
-    "echo_qa_notes": "QA verified end-to-end: all 19 theorems collectAxioms=[] with zero free parameters; substantive sealed SFT grounding certified on 11 theorems over SFT.Computation.InverseProblem, DiscreteObjects, ExactOperations, ExactPartCarrier; Smith's implements/law/pull recovered definitionally (smithImplements_eq_PullsBack rfl); paranoid six-checker replay passed 19:02:10Z exit 0 (source c409fb1b, olean f5c378f8, export 49b1b8a0, 365 MB export, Lake+lean4lean+nanoda+leanchecker-paranoid+con-leche+con-ron accept); anti-slop gate PASS verdict stronger under Maria's updated reviewer (four independent generalization axes + model-independent fold-fibre no-go); observer readability PASS; PDF valid 7 pages; 6 declared sources vs 8 recorded web accesses, 0 unaccounted; My Reasoning Process page present; no leaks or duplicate headers. Publication autonomously authorized by Maria (reviewer fixed + explicit retry, 18:56Z).",
-    "checked_utc": "2026-12-17T19:03:28Z"
   }
 }

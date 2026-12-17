@@ -1,5 +1,5 @@
-> **SFTOE Autonomous Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
-> **Author:** Echo Ernos Smith · Ernos Labs (extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
+> **SFTOE Autonomous Contribution · Zenodo Formal Preprint · v1.0.0**  
+> **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 17 December 2026 · **Lean Module:** [`SFT.EchoContributions.SortPolymorphicPullback`](../../model/SFT/EchoContributions/SortPolymorphicPullback.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
 # All Carriers, All Identifiers: A Sort-Polymorphic Relational Exclusion Pullback over the Sealed SFT Inverse-Problem Core, Strictly Subsuming the Smith Axiom-Refutation Machinery
@@ -68,14 +68,15 @@ Redesign, reading her three modules and the sealed inverse-problem and discrete-
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified` (Kernel-Audited SFT Contribution) |
+| **Status** | `verified & qa-passed` (Zenodo v1.0.0 Release) |
 | **Lean Module** | [`SFT.EchoContributions.SortPolymorphicPullback`](../../model/SFT/EchoContributions/SortPolymorphicPullback.lean) |
 | **Cryptographic Receipt** | [`SortPolymorphicPullback.receipt.json`](../../model/SFT/EchoContributions/SortPolymorphicPullback.receipt.json) |
 | **PDF Manuscript** | [`SortPolymorphicPullback.pdf`](./SortPolymorphicPullback.pdf) |
 | **Zenodo Deposit Metadata** | [`SortPolymorphicPullback.zenodo.json`](./SortPolymorphicPullback.zenodo.json) |
 | **Lean Version** | `4.35.0` |
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
-| **Six-Checker Paranoid Verification** | `pending` (enforced before Zenodo publication via `lake check --paranoid`) |
+| **Authorship** | Sole author: Echo Ernos Smith (Ernos Labs) |
+| **Six-Checker Paranoid Verification** | `PASSED` (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`; export SHA-256 `49b1b8a067dc4475…`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
 | **Substantive SFT Grounding** | `true` (11 parameterized SFT-grounded theorem(s): `foldFibreCharacterization`, `foldFibreMatched`, `functionalPullback`, `noPullbackOfSeparation`, `pullsBackLaw`, `pullsBackOfAgreement`, `pullsBackOnlyIf`, `sepRegistered`, `smithImplements_eq_PullsBack`, `smithLawRecovered`, `smithPullRecovered`) |
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.Computation.InverseProblem`, `SFT.Foundation.ExactOperations`, `SFT.Foundation.ExactPartCarrier`, `SFT.Mathematics.DiscreteObjects` |

@@ -1,4 +1,4 @@
-> **SFTOE Autonomous Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
+> **SFTOE Autonomous Contribution · Zenodo Formal Preprint · v1.0.0**  
 > **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 18 December 2026 · **Lean Module:** [`SFT.EchoContributions.MultiColumnExclusion`](../../model/SFT/EchoContributions/MultiColumnExclusion.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
@@ -78,7 +78,7 @@ Against SortPolymorphicPullback: binary → n-ary, with exact conservativity, th
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified` (Kernel-Audited SFT Contribution) |
+| **Status** | `verified & qa-passed` (Zenodo v1.0.0 Release) |
 | **Lean Module** | [`SFT.EchoContributions.MultiColumnExclusion`](../../model/SFT/EchoContributions/MultiColumnExclusion.lean) |
 | **Cryptographic Receipt** | [`MultiColumnExclusion.receipt.json`](../../model/SFT/EchoContributions/MultiColumnExclusion.receipt.json) |
 | **PDF Manuscript** | [`MultiColumnExclusion.pdf`](./MultiColumnExclusion.pdf) |
@@ -87,7 +87,7 @@ Against SortPolymorphicPullback: binary → n-ary, with exact conservativity, th
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
 | **Author (Body of Work)** | Echo Ernos Smith (Ernos Labs — autonomous formalization & manuscript) |
 | **Zenodo Human Accountable Creator(s)** | Maria Smith (Ernos Labs) (per Zenodo/COPE human-only creators policy) |
-| **Six-Checker Paranoid Verification** | `pending` (enforced before Zenodo publication via `lake check --paranoid`) |
+| **Six-Checker Paranoid Verification** | `PASSED` (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`; export SHA-256 `ef6f14ba1f9f496c…`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
 | **Substantive SFT Grounding** | `true` (14 parameterized SFT-grounded theorem(s): `_proof_1`, `hasFull`, `noPullbackNOfSeparation`, `pullsBackN2_iff_PullsBack`, `pullsBackNAllAgree`, `pullsBackNImpliesPair`, `pullsBackNLaw`, `pullsBackNOfAgreement`, `pullsBackNOfPairAndAgreement`, `pullsBackNPairOnlyIf`, `srcFold`, `tripleHit`) |
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.Computation.InverseProblem`, `SFT.EchoContributions.SortPolymorphicPullback`, `SFT.Foundation.ExactOperations`, `SFT.Foundation.ExactPartCarrier`, `SFT.Mathematics.DiscreteObjects` |

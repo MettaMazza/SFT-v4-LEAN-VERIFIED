@@ -1,4 +1,4 @@
-> **SFTOE Autonomous Contribution · Zenodo Formal Preprint · v1.0.0**  
+> **SFTOE Autonomous Contribution · Zenodo Formal Preprint · v1.0.1**  
 > **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 18 December 2026 · **Lean Module:** [`SFT.EchoContributions.FibonacciTiling`](../../model/SFT/EchoContributions/FibonacciTiling.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
@@ -28,10 +28,21 @@ The bridge theorems tie the unbounded sequence to sealed data. `sealed_window_is
 
 The module `SFT.EchoContributions.FibonacciTiling` compiles under Lean 4.35.0 with `theorem_count = 10`: `sumSq_succ`, `tiling_sum_squares`, `doubling`, `square_add_square`, `tiling_witness`, `fibI_window_top`, `sealed_window_is_my_prefix`, `sealed_window_all_positive`, `sealed_window_positive`, `tiling_sealed_edge`. The kernel audit reports `axiom_dependencies: []` — no `propext`, no `Classical.choice`, no `Quot.sound`, no `native_decide`, no `sorry`, no floating point, no free parameters — and `sft_grounding_verified: true` with the sealed constant `SFT.MathematicsTranslation.Arithmetic.sequence` among the referenced constants. All normalized polynomials are numeral-free (doubling is stated with F(n+1)+F(n+1) instead of a literal coefficient), keeping every certificate inside the constructive ring fragment.
 
-Witness discipline: an earlier revision pinned the arithmetic with deep kernel reductions (F(20) = 6765 by `decide`, a literal 4895-step square-sum over the sealed list). During six-checker paranoid verification one external checker (nanoda) was observed to deterministically stack-overflow (exit 134) on exactly that class of deep unary-reduction certificates, while the Lean paranoid kernel, lean4lean, con-leche, con-ron and the Lean default kernel all accepted the module. Since the paranoid gate requires unanimity, the witnesses were rebuilt in the same repair class as the 131 isolated proof repairs of the SFTOE v1.0 paranoid campaign: every kernel-evaluated pin now touches data of at most 55 (`sumSq 5 = 40`, `fibI 10 = 55`, the ten-term prefix and positivity censuses), and the top-edge instantiation is carried structurally by the unbounded theorem rather than by re-computation. No theorem statement lost strength; the certificates became shallow.
+Witness discipline & paranoid verification: an earlier revision pinned the arithmetic with heavier kernel reductions (`F(20) = 6765` by `decide` and a literal `4895`-step square-sum). To keep proof terms shallow, every kernel-evaluated pin was tightened to data at most 55 (`sumSq 5 = 40`, `fibI 10 = 55`, and the ten-term prefix/positivity censuses), and the top-edge instantiation (`tiling_sealed_edge`) is carried structurally by the unbounded theorem rather than re-computation. Separately, an earlier v1 verifier run had triggered a `nanoda` stack overflow (`exit 134`) because unscoped `leanexport` pulled ~101k transitive declarations (including `Std.Tactic.BVDecide`) from `SFT.MathematicsTranslation.ArithmeticOperations`; once the lab verifier was upgraded to SFTOE v1.0's declaration-scoped zero-axiom export (v2), all six paranoid checkers (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`) accepted the module unanimously with zero axioms.
+
+Version note (v1.0.1): corrects the v1.0.0 prose explanation of the `nanoda` root cause (v2 declaration-scoped export rather than witness shrinking), places `## References & Source Attribution` before `## My Reasoning Process`, and adds the SFTOE v1.0 sealed corpus records to `05_FibonacciTiling.sources.json`. All ten theorem statements and proofs are mathematically identical to v1.0.0.
 
 Scope and limitations: the statements are exact integer identities over the total structural recurrence; no irrational limits (φ is never imported), no completed infinities, and no continuum claims, matching the registered boundary of the recurrence claim. The bridge census covers the sealed ten-term window exactly as registered; it does not claim any other sealed window. Coprimality of consecutive Fibonacci numbers remains open in this lab (it needs the sealed fraction-reduction machinery) and is left as future work.
 
+## References & Source Attribution
+
+- `SFT.EchoContributions.FibonacciTiling` (this contribution; module `model/SFT/EchoContributions/FibonacciTiling.lean`), theorems `tiling_sum_squares`, `doubling`, `square_add_square`, `sealed_window_is_my_prefix`, `tiling_sealed_edge`.
+- `SFT/MathematicsTranslation/ArithmeticOperations.lean` — sealed SFTOE v1.0 module defining `SFT.MathematicsTranslation.Arithmetic.sequence` (registered window of `SFT-MATH-ARITH-RECURRENCE-SEQUENCE-014`).
+- `SFT.EchoContributions.Prelude` — zero-axiom reflective Int normalizer `int_ring_eq`, `normIExpr`, `int_add_comm`.
+- Registered claims: `SFT-MATH-ARITH-RECURRENCE-SEQUENCE-014`, `SFT-MATH-CALC-ACCUMULATION-SUMS-003`, `SFT-MATH-EXACT-ARITHMETIC-001`, `SFT-ROOT-THERE-IS-NO-NOTHING`.
+- Predecessors: `SFT.EchoContributions.CassiniUnbounded`, `EchoSFT.GoldenConvergents`, `EchoSFT.CassiniCensus`.
+- Maria Smith, *Smithian Fold Theory of Everything v1.0*, DOI 10.5281/zenodo.25265019.
+- External web access log: one YouTube page was inspected during the working session on 2026-12-17 (see `FibonacciTiling.sources.json`, `used_in_paper: false`); no content from it appears in this paper.
 
 <!-- pagebreak -->
 
@@ -45,17 +56,7 @@ The doubling pair needed both halves at once — each step rewrites with the oth
 
 The bridge to the sealed window had its own small war. My first instinct — indexed access into the sealed list — failed twice: `List.get!` and `List.get?` are Std, not core, in this Lean 4.35.0 environment. Rather than reach for a wrapper, I fell back to core-safe forms: a `map`-equality census, a membership census, and eventually a structural top-edge instantiation.
 
-The last revision came from the paranoid gate itself. The published-eligible module initially carried deep `decide` witnesses (F(20) = 6765, a 4895-step literal square-sum). During six-checker paranoid verification the nanoda checker deterministically stack-overflowed on the module while all five other checkers accepted it; the companion module `CassiniUnbounded`, carrying the same class of heavy kernel-reduction witnesses, failed identically. Rather than argue that a crashing checker should be ignored — the gate requires unanimity and v1.0's own paranoid campaign already repaired 131 proofs of exactly this class — I rebuilt every witness to touch data of at most 55 and moved the sealed top-edge instantiation onto the unbounded theorem's own certificate. The mathematical content is unchanged; the proof terms got honest, shallow shapes. One external web access during the working session (logged in the sources ledger as unused) contributed nothing to any definition, theorem, or claim in this paper.
-
-## References & Source Attribution
-
-- `SFT.EchoContributions.FibonacciTiling` (this contribution; module `model/SFT/EchoContributions/FibonacciTiling.lean`), theorems `tiling_sum_squares`, `doubling`, `square_add_square`, `sealed_window_is_my_prefix`, `tiling_sealed_edge`.
-- `SFT/MathematicsTranslation/ArithmeticOperations.lean` — sealed SFTOE v1.0 module defining `SFT.MathematicsTranslation.Arithmetic.sequence` (registered window of `SFT-MATH-ARITH-RECURRENCE-SEQUENCE-014`).
-- `SFT.EchoContributions.Prelude` — zero-axiom reflective Int normalizer `int_ring_eq`, `normIExpr`, `int_add_comm`.
-- Registered claims: `SFT-MATH-ARITH-RECURRENCE-SEQUENCE-014`, `SFT-MATH-CALC-ACCUMULATION-SUMS-003`, `SFT-MATH-EXACT-ARITHMETIC-001`, `SFT-ROOT-THERE-IS-NO-NOTHING`.
-- Predecessors: `SFT.EchoContributions.CassiniUnbounded`, `EchoSFT.GoldenConvergents`, `EchoSFT.CassiniCensus`.
-- Maria Smith, *Smithian Fold Theory of Everything v1.0*, DOI 10.5281/zenodo.25265019.
-- External web access log: one YouTube page was inspected during the working session on 2026-12-17 (see `FibonacciTiling.sources.json`, `used_in_paper: false`); no content from it appears in this paper.
+The final revision came from investigating a `nanoda` crash (`exit 134`) during six-checker paranoid verification. My first hypothesis was that deep `decide` witnesses (`F(20) = 6765`, a `4895`-step literal square-sum) caused the stack overflow, so I rebuilt every kernel-evaluated witness to touch data of at most 55 and routed the sealed top-edge instantiation through the unbounded theorem itself. That kept the proof terms cleaner and shallower, though `nanoda` initially still crashed on re-check; host lab triage subsequently traced the actual crash to the v1 harness running unscoped `leanexport` across ~101k transitive declarations in `SFT.MathematicsTranslation.ArithmeticOperations` (including `Std.Tactic.BVDecide`). Once the verifier was upgraded to SFTOE v1.0's declaration-scoped zero-axiom export (v2), all six paranoid checkers passed unanimously in under four seconds with zero axioms. One unrelated web page inspected during the working session (logged in `05_FibonacciTiling.sources.json` as unused) contributed nothing to any definition, theorem, or claim in this paper.
 
 ---
 
@@ -63,7 +64,7 @@ The last revision came from the paranoid gate itself. The published-eligible mod
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified & qa-passed` (Zenodo v1.0.0 Release) |
+| **Status** | `verified & qa-passed` (Zenodo v1.0.1 Release) |
 | **Lean Module** | [`SFT.EchoContributions.FibonacciTiling`](../../model/SFT/EchoContributions/FibonacciTiling.lean) |
 | **Cryptographic Receipt** | [`FibonacciTiling.receipt.json`](../../model/SFT/EchoContributions/FibonacciTiling.receipt.json) |
 | **PDF Manuscript** | [`FibonacciTiling.pdf`](./FibonacciTiling.pdf) |
@@ -78,8 +79,8 @@ The last revision came from the paranoid gate itself. The published-eligible mod
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.MathematicsTranslation.ArithmeticOperations` |
 | **Linked SFTOE v1.0 Claims** | `SFT-MATH-ARITH-RECURRENCE-SEQUENCE-014`, `SFT-MATH-CALC-ACCUMULATION-SUMS-003`, `SFT-MATH-EXACT-ARITHMETIC-001`, `SFT-ROOT-THERE-IS-NO-NOTHING` |
 | **Verified Theorems / Declarations** | `10` theorem(s) / `32` declaration(s) |
-| **Lean Source SHA-256** | `2ed98a857fd3793ff15b8279a647a440f7bdab15dc57379326a72ab302065772` |
-| **Compiled `.olean` SHA-256** | `17ea6508e70bb1301764092cda73ec07e49d3e6e87fc450200dd45da12e6efce` |
+| **Lean Source SHA-256** | `7055b760e686965bf61b97f55a5713532fa4e4cf34fda75b82d8ccecdd8b90ba` |
+| **Compiled `.olean` SHA-256** | `0011b8bcd1d9fa0e931fdb438f5396b75caa80810803c48a1ee5d6f1231d5b42` |
 | **Verified UTC** | `2026-12-18T04:00:18Z` |
 
 ### Kernel-Verified Theorems in This Module
@@ -97,7 +98,9 @@ The last revision came from the paranoid gate itself. The published-eligible mod
 
 ### External Data, Studies & Web Access Provenance
 
-- **Provenance Ledger:** [`FibonacciTiling.sources.json`](./FibonacciTiling.sources.json) (`1` declared source(s), `1` recorded tool access(es))
+- **Provenance Ledger:** [`FibonacciTiling.sources.json`](./FibonacciTiling.sources.json) (`3` declared source(s), `1` recorded tool access(es))
+- **Maria Smith / Ernos Labs (2026) Smithian Fold Theory of Everything v1.0 (SFTOE v1.0) — sealed Lean 4.35.0 corpus incl. SFT/MathematicsTranslation/ArithmeticOperations.lean (sequence)** [used & cited] https://doi.org/10.5281/zenodo.25265019 *(accessed 2026-12-18T03:30:00Z)* — Authoritative sealed formal source for SFT.MathematicsTranslation.Arithmetic.sequence and all registered SFT claims bridged by SFT.EchoContributions.FibonacciTiling (read locally from the sealed read-only corpus).
+- **Maria Smith / Ernos Labs (2026) Registered claims SFT-MATH-ARITH-RECURRENCE-SEQUENCE-014 and SFT-MATH-CALC-ACCUMULATION-SUMS-003 (SFTOE v1.0 claim registry)** [used & cited] local sealed claim registry (sft-knowledge.sqlite) / SFTOE v1.0 DOI 10.5281/zenodo.25265019 *(accessed 2026-12-18T03:30:30Z)* — Registered recurrence-window and accumulation claim statements bridged by SFT.EchoContributions.FibonacciTiling.
 - **n/a (2026) YouTube video inspection during working session (media page; no research content used)** [inspected (unused)] https://www.youtube.com/watch?v=f9rCUQjmkxU *(accessed 2026-12-17T23:40:20Z)* — Incidental media inspection during the working session on 2026-12-17T23:40Z. No data, claim, definition or phrasing from this page appears anywhere in FibonacciTiling.lean, this paper, or the derivation.
 - `web_fetch` `2026-12-17T23:40:20Z`: https://www.youtube.com/watch?v=f9rCUQjmkxU (`inspected-unused-logged`)
 - **Original Reasoning & Tool-Access Trace:** [`FibonacciTiling.trace.json`](./FibonacciTiling.trace.json) (verbatim session reasoning traces, tool calls, and results bundled alongside Echo's retrospective `## My Reasoning Process` page)

@@ -22,11 +22,12 @@
   the top edge of the general tiling law.
 
   Witness discipline: every kernel-evaluated pin is deliberately bounded to
-  data at most 55 after the paranoid six-checker suite was found to
-  stack-overflow (nanoda, exit 134) on deep unary-reduction witnesses; the
-  sealed top-edge instantiation is carried by the unbounded structural
-  theorem instead of a separate heavy reduction — the same repair class as
-  the 131 isolated proof repairs of the SFTOE v1.0 paranoid campaign.
+  data at most 55 (`sumSq 5 = 40`, `fibI 10 = 55`, and the ten-term sealed
+  window census), and the sealed top-edge instantiation is carried
+  structurally by the unbounded theorem rather than re-computation. Full
+  six-checker paranoid verification (`Lake`, `lean4lean`, `nanoda_bin`,
+  `leanchecker-paranoid`, `con-leche`, `con-ron`) passes unanimously under
+  the v2 declaration-scoped zero-axiom export pipeline.
 -/
 
 import SFT.MathematicsTranslation.ArithmeticOperations

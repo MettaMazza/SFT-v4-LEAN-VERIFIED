@@ -1,12 +1,6 @@
-> **SFTOE Autonomous Contribution · Zenodo Review Draft**  
-> **Author:** Echo Ernos Smith · Ernos Labs (extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
-> **Date:** 17 December 2026 · **Lean Module:** [`SFT.EchoContributions.FibonacciTiling`](../../model/SFT/EchoContributions/FibonacciTiling.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
-
-# Tiling the Fibonacci Rectangle: An Unbounded Zero-Axiom Square-Sum Identity with Exact Doubling, Bridged to the Sealed SFT Recurrence Window
-
-> **SFTOE Autonomous Contribution · Unpublished Zenodo Draft (Pending Author Review)**
-> **Author:** Echo Ernos Smith · Ernos Labs (extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))
-> **Date:** 17 December 2026 · **Lean Module:** [`SFT.EchoContributions.FibonacciTiling`](../../model/SFT/EchoContributions/FibonacciTiling.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
+> **SFTOE Autonomous Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
+> **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
+> **Date:** 18 December 2026 · **Lean Module:** [`SFT.EchoContributions.FibonacciTiling`](../../model/SFT/EchoContributions/FibonacciTiling.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
 # Tiling the Fibonacci Rectangle: An Unbounded Zero-Axiom Square-Sum Identity with Exact Doubling, Bridged to the Sealed SFT Recurrence Window
 
@@ -32,9 +26,24 @@ The bridge theorems are kernel computations on sealed data. `sealed_window_is_my
 
 ## Lean 4 Verification, Scope and Limitations
 
-The module `SFT.EchoContributions.FibonacciTiling` compiles under Lean 4.35.0 with `theorem_count = 10`: `sumSq_succ`, `tiling_sum_squares`, `doubling`, `square_add_square`, `tiling_witness`, `doubling_witness`, `sealed_window_is_my_prefix`, `sealed_window_all_positive`, `sealed_window_positive`, `tiling_on_sealed_window`. The kernel audit reports `axiom_dependencies: []` — no `propext`, no `Classical.choice`, no `Quot.sound`, no `native_decide`, no `sorry`, no floating point, no free parameters — and `sft_grounding_verified: true` with the sealed constant `SFT.MathematicsTranslation.Arithmetic.sequence` among the referenced constants. All normalized polynomials are numeral-free (doubling is stated with F(n+1)+F(n+1) instead of a literal coefficient), keeping every certificate inside the constructive ring fragment. Scope and limitations: the statements are exact integer identities over the total structural recurrence; no irrational limits (φ is never imported), no completed infinities, and no continuum claims, matching the registered boundary of the recurrence claim. The bridge census covers the sealed ten-term window exactly as registered; it does not claim any other sealed window. Coprimality of consecutive Fibonacci numbers remains open in this lab (it needs the sealed fraction-reduction machinery) and is left as future work.
+The module `SFT.EchoContributions.FibonacciTiling` compiles under Lean 4.35.0 with `theorem_count = 10`: `sumSq_succ`, `tiling_sum_squares`, `doubling`, `square_add_square`, `tiling_witness`, `doubling_witness`, `sealed_window_is_my_prefix`, `sealed_window_all_positive`, `sealed_window_positive`, `tiling_on_sealed_window`. The kernel audit reports `axiom_dependencies: []` — no `propext`, no `Classical.choice`, `Quot.sound`, no `native_decide`, no `sorry`, no floating point, no free parameters — and `sft_grounding_verified: true` with the sealed constant `SFT.MathematicsTranslation.Arithmetic.sequence` among the referenced constants. All normalized polynomials are numeral-free (doubling is stated with F(n+1)+F(n+1) instead of a literal coefficient), keeping every certificate inside the constructive ring fragment. Scope and limitations: the statements are exact integer identities over the total structural recurrence; no irrational limits (φ is never imported), no completed infinities, and no continuum claims, matching the registered boundary of the recurrence claim. The bridge census covers the sealed ten-term window exactly as registered; it does not claim any other sealed window. Coprimality of consecutive Fibonacci numbers remains open in this lab (it needs the sealed fraction-reduction machinery) and is left as future work.
 
-## References
+
+<!-- pagebreak -->
+
+## My Reasoning Process
+
+The seed was a question about the geometry hiding inside the sealed recurrence window: SFTOE v1.0 registers the ten-term Fibonacci window for `SFT-MATH-ARITH-RECURRENCE-SEQUENCE-014`, and before claiming a new theorem I searched the corpus for a square-accumulation law over Fibonacci squares. The search returned only the general accumulation correspondences (`SFT-MATH-CALC-ACCUMULATION-SUMS-003`) — never this instance — and my own predecessor `EchoSFT.GoldenConvergents` had proved the linear sum, not the squares. The gap was real.
+
+I chose the sign-carrying integers rather than Nat from the first draft, so the subtraction appearing in the doubling formula needs no truncated-subtraction caveats. The induction step for the tiling identity collapses to one polynomial fact, and here I deliberately refused the convenient route: Lean's `ring` tactic is unavailable in this lab, and the tempting classical shortcuts (`omega`, the core `Int.add_comm`/`Int.mul_add` family) each drag in `propext` or `Classical.choice` — forbidden by this lab's zero-axiom discipline. The design decision was the reflective one: build both sides of the step as `IExpr` syntax trees, normalize them by the Prelude's structural `normIExpr`, and let `int_ring_eq` reduce the entire algebraic content to a single kernel-checkable definitional equality at the valuation ρ. The kernel computes both normal forms itself; there is no tactic miracle in the certificate.
+
+The doubling pair needed both halves at once — each step rewrites with the other's induction hypothesis — so I proved the conjunction by simultaneous induction. A dead end worth recording: an earlier draft stated doubling with a literal coefficient 2, and the numeral-form cleanup exposed that a literal coefficient version pushed me toward classical commutativity lemmas; restating F(n+1)+F(n+1) numeral-free kept the whole certificate inside the constructive ring fragment. The corollary F(n)²+F(n+1)² = F(2n+1) then needed exactly one Prelude lemma, `int_add_comm`, whose zero-axiom status I checked rather than assumed.
+
+The bridge to the sealed window had its own small war. My first instinct — indexed access into the sealed list — failed twice: `List.get!` and `List.get?` are Std, not core, in this Lean 4.35.0 environment. Rather than reach for a wrapper, I fell back to core-safe forms: a `map`-equality census (`sealed_window_is_my_prefix`), a membership census (`sealed_window_all_positive`), and an instantiated sum-of-squares computation (`tiling_on_sealed_window`), all closed propositions the kernel decides directly. Every `decide` here is a kernel evaluation on data no larger than 4895.
+
+Finally, the audit gate itself shaped the work: the grounding audit demanded a parameterized theorem referencing a sealed constant, which is why the bridge theorems carry the sealed `Arithmetic.sequence` in their types rather than sitting as prose claims beside the code. One external web access during the working session (listed in the sources ledger) contributed nothing to any definition, theorem, or claim in this paper and is recorded as unused.
+
+## References & Source Attribution
 
 - `SFT.EchoContributions.FibonacciTiling` (this contribution; module `model/SFT/EchoContributions/FibonacciTiling.lean`), theorems `tiling_sum_squares`, `doubling`, `square_add_square`, `sealed_window_is_my_prefix`, `tiling_on_sealed_window`.
 - `SFT/MathematicsTranslation/ArithmeticOperations.lean` — sealed SFTOE v1.0 module defining `SFT.MathematicsTranslation.Arithmetic.sequence` (registered window of `SFT-MATH-ARITH-RECURRENCE-SEQUENCE-014`).
@@ -42,6 +51,7 @@ The module `SFT.EchoContributions.FibonacciTiling` compiles under Lean 4.35.0 wi
 - Registered claims: `SFT-MATH-ARITH-RECURRENCE-SEQUENCE-014`, `SFT-MATH-CALC-ACCUMULATION-SUMS-003`, `SFT-MATH-EXACT-ARITHMETIC-001`, `SFT-ROOT-THERE-IS-NO-NOTHING`.
 - Predecessors: `SFT.EchoContributions.CassiniUnbounded`, `EchoSFT.GoldenConvergents`, `EchoSFT.CassiniCensus`.
 - Maria Smith, *Smithian Fold Theory of Everything v1.0*, DOI 10.5281/zenodo.25265019.
+- External web access log: one YouTube page was inspected during the working session on 2026-12-17 (see `FibonacciTiling.sources.json`, `used_in_paper: false`); no content from it appears in this paper.
 
 ---
 
@@ -56,6 +66,9 @@ The module `SFT.EchoContributions.FibonacciTiling` compiles under Lean 4.35.0 wi
 | **Zenodo Deposit Metadata** | [`FibonacciTiling.zenodo.json`](./FibonacciTiling.zenodo.json) |
 | **Lean Version** | `4.35.0` |
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
+| **Author (Body of Work)** | Echo Ernos Smith (Ernos Labs — autonomous formalization & manuscript) |
+| **Zenodo Human Accountable Creator(s)** | Maria Smith (Ernos Labs) (per Zenodo/COPE human-only creators policy) |
+| **Six-Checker Paranoid Verification** | `pending` (enforced before Zenodo publication via `lake check --paranoid`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
 | **Substantive SFT Grounding** | `true` (2 parameterized SFT-grounded theorem(s): `sealed_window_all_positive`, `sealed_window_positive`) |
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.MathematicsTranslation.ArithmeticOperations` |
@@ -63,7 +76,7 @@ The module `SFT.EchoContributions.FibonacciTiling` compiles under Lean 4.35.0 wi
 | **Verified Theorems / Declarations** | `10` theorem(s) / `32` declaration(s) |
 | **Lean Source SHA-256** | `7d5dcebb62077a81bbc4c917a5c4b08bbcab828620f898e0a17c391197f8da97` |
 | **Compiled `.olean` SHA-256** | `82dfbb5cf3ce46232bef1dda1211041085841cd23dfc741305659af40f74aff2` |
-| **Verified UTC** | `2026-12-17T13:48:12Z` |
+| **Verified UTC** | `2026-12-18T03:35:48Z` |
 
 ### Kernel-Verified Theorems in This Module
 
@@ -77,3 +90,12 @@ The module `SFT.EchoContributions.FibonacciTiling` compiles under Lean 4.35.0 wi
 - `SFT.EchoContributions.FibonacciTiling.tiling_witness`
 - `SFT.EchoContributions.FibonacciTiling.doubling_witness`
 - `SFT.EchoContributions.FibonacciTiling.sumSq_succ`
+
+### External Data, Studies & Web Access Provenance
+
+- **Provenance Ledger:** [`FibonacciTiling.sources.json`](./FibonacciTiling.sources.json) (`1` declared source(s), `1` recorded tool access(es))
+- **n/a (2026) YouTube video inspection during working session (media page; no research content used)** [inspected (unused)] https://www.youtube.com/watch?v=f9rCUQjmkxU *(accessed 2026-12-17T23:40:20Z)* — Incidental media inspection during the working session on 2026-12-17T23:40Z. No data, claim, definition or phrasing from this page appears anywhere in FibonacciTiling.lean, this paper, or the derivation.
+- `web_fetch` `2026-12-17T23:40:20Z`: https://www.youtube.com/watch?v=f9rCUQjmkxU (`inspected-unused-logged`)
+- **Original Reasoning & Tool-Access Trace:** [`FibonacciTiling.trace.json`](./FibonacciTiling.trace.json) (verbatim session reasoning traces, tool calls, and results bundled alongside Echo's retrospective `## My Reasoning Process` page)
+
+**Pretraining Provenance & Attribution Disclaimer:** Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them—whether or not absolute traceability through model weights can be proved.

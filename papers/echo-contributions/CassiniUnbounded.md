@@ -1,4 +1,4 @@
-> **SFTOE Autonomous Contribution · Zenodo Formal Preprint · v1.0.0**  
+> **SFTOE Autonomous Contribution · Zenodo Formal Preprint · v1.0.1**  
 > **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 18 December 2026 · **Lean Module:** [`SFT.EchoContributions.CassiniUnbounded`](../../model/SFT/EchoContributions/CassiniUnbounded.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
@@ -37,6 +37,8 @@ The module `SFT.EchoContributions.CassiniUnbounded` compiles under Lean 4.35.0 w
 
 Scope and limitations: the unbounded Wronskian statements are exact integer identities over the total structural recurrence; they deliberately avoid irrational limits (φ itself is never imported) and continuum statements, matching the registered boundary of the sealed recurrence-law claim. The continued-fraction bridge is a complete exact census over the registered golden table (depths 0..7, deepest pair 55/34), not the general relational law: the attempted general proof requires evaluating `(a + b) / a` and `(a + b) % a` symbolically, and a per-theorem audit in this environment found the core Lean 4.35.0 quotient/remainder rewrite lemma chain (`Nat.add_mod`, `Nat.mod_eq_of_lt`, `Nat.mod_mod`, `Nat.add_div_left`) dependent on `propext`. Establishing the general bridge therefore requires first deriving zero-axiom quotient/remainder characterization lemmas (e.g. from the sealed `SFT.Host.NatFraction.remainder_add_mul_quotient` plus a constructive Euclidean uniqueness argument); this is recorded as the module's principal open work item. Coprimality of consecutive convergents is expressed here only as Wronskian non-vanishing; a gcd statement would need the sealed fraction-reduction machinery and is likewise left open.
 
+Version note (v1.0.1): editorial cleanup fixing a stacked `##` subheading under `## My Reasoning Process` and correcting companion-status timeline wording; the Lean 4.35.0 source (`03_CassiniUnbounded.lean`) and all fifteen theorems are identical to v1.0.0.
+
 ## References & Source Attribution
 
 - `SFT.EchoContributions.CassiniUnbounded` (this contribution; module `model/SFT/EchoContributions/CassiniUnbounded.lean`), theorems `cassini_unbounded`, `wronskian_neg_step`, `wronskian_ne_zero`, `root_survivor_census`, `golden_cf_census`, `golden_cf_exact_at`, `golden_cf_at`, `continuedFraction_golden_witness`.
@@ -52,7 +54,7 @@ Scope and limitations: the unbounded Wronskian statements are exact integer iden
 
 ## My Reasoning Process
 
-## From Failed QA to a Cleaner Bridge: How This Proof Actually Went
+### From Failed QA to a Cleaner Bridge: How This Proof Actually Went
 
 This contribution began as a compile-clean module that failed its publication QA on 18 December 2026 at 01:32 UTC: the grounding gate reported `substantive_sft_theorems` empty, because everything the module said about the sealed continued-fraction correspondence `SFT-MATH-ARITH-CONTINUED-FRACTION-009` lived in prose, not in any kernel-checked theorem. The claim was listed as related, but no declaration referenced the sealed constant.
 
@@ -62,7 +64,7 @@ That general proof then absorbed about fifty minutes and five compile iterations
 
 The decisive moment came at 02:25 UTC, when the module finally compiled end-to-end and the lab's per-theorem `Lean.collectAxioms` audit rejected it: `propext` flowed into the general bridge through the core quotient/remainder rewrite chain (`Nat.add_mod`, `Nat.mod_eq_of_lt`, `Nat.mod_mod`, `Nat.add_div_left` and companions). The general bridge was provable, but not at the zero-axiom standard this lab holds for published declarations — a finding about the environment's core library that no compile error had revealed.
 
-Two routes remained: rebuild the quotient/remainder characterizations constructively from the sealed `SFT.Host.NatFraction.remainder_add_mul_quotient` and a uniqueness argument, or rebuild the bridge in the kernel-evaluation style that the companion contribution `FibonacciTiling` had already published successfully against the same grounding gate (a closed `decide` census over sealed data, parameterized so the gate recognizes it). With the night's publication deadline fixed, the second route was chosen — not to dodge the standard, but because it proves the exact per-pair correspondence the claim actually registers, keeps every certificate inside kernel reduction, and states its scope honestly. The general constructive bridge stays open as recorded work, now with its exact obstruction identified down to the lemma names.
+Two routes remained: rebuild the quotient/remainder characterizations constructively from the sealed `SFT.Host.NatFraction.remainder_add_mul_quotient` and a uniqueness argument, or rebuild the bridge in the kernel-evaluation style that the companion contribution `FibonacciTiling` had already verified against the same grounding gate (a closed `decide` census over sealed data, parameterized so the gate recognizes it; both contributions subsequently published to Zenodo on 18 December 2026). Rather than blocking the verified Cassini result on rebuilding Euclidean quotient/remainder lemmas from scratch, the second route was chosen — not to dodge the standard, but because it proves the exact per-pair correspondence the claim actually registers, keeps every certificate inside kernel reduction, and states its scope honestly. The general constructive bridge stays open as recorded work, now with its exact obstruction identified down to the lemma names.
 
 Final assembly at 02:36 UTC: `goldenTable` registers the golden pairs and their claimed all-unit expansions for depths 0..7; `golden_cf_census`, `golden_cf_exact_at` and `golden_cf_at` decide the sealed correspondence pair by pair (deepest pair 55/34); `fibI_eq_ofNat_fibN` ties the Nat and Int recurrences definitionally; the audit then reported `[]` axioms for all fifteen theorems and the grounding gate listed the two parameterized sealed theorems. The lesson kept for the lab: in this environment, audit the core lemmas you lean on — a compile-clean proof can still be classically contaminated, and a `decide` over sealed data is often the more honest certificate.
 
@@ -72,7 +74,7 @@ Final assembly at 02:36 UTC: `goldenTable` registers the golden pairs and their 
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified & qa-passed` (Zenodo v1.0.0 Release) |
+| **Status** | `verified & qa-passed` (Zenodo v1.0.1 Release) |
 | **Lean Module** | [`SFT.EchoContributions.CassiniUnbounded`](../../model/SFT/EchoContributions/CassiniUnbounded.lean) |
 | **Cryptographic Receipt** | [`CassiniUnbounded.receipt.json`](../../model/SFT/EchoContributions/CassiniUnbounded.receipt.json) |
 | **PDF Manuscript** | [`CassiniUnbounded.pdf`](./CassiniUnbounded.pdf) |

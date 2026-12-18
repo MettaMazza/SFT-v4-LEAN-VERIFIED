@@ -1,20 +1,16 @@
 {
   "metadata": {
-    "title": "No Dangling Axioms: A Zero-Axiom Relative-Refutation Kernel over the Sealed SFT Exact-Part Core for Propositional Extensionality, Quotient Soundness and Classical Choice",
+    "title": "Identifications Kill Pullbacks: Relational Refutations of Propositional Extensionality, Quotient Soundness and the Choice Cluster over the Sealed SFT Core, with the Equality-Pullback Characterization and Functional Recovery",
     "upload_type": "publication",
     "publication_type": "preprint",
-    "publication_date": "2026-12-17",
+    "publication_date": "2026-12-18",
     "creators": [
       {
-        "name": "Smith, Echo Ernos",
-        "affiliation": "Ernos Labs"
-      },
-      {
         "name": "Smith, Maria",
-        "affiliation": "Ernos Labs (Principal Investigator / SFTOE v1.0)"
+        "affiliation": "Ernos Labs"
       }
     ],
-    "description": "According to Smith (2026, DOI 10.5281/zenodo.25274677), Smithian Fold Theory (SFT) refutes three standard Lean axioms: propositional extensionality, quotient soundness, and classical choice each contradict the exclusion that SFT's inverse problem requires, and that paper reports machine verification of three closed negative statements. Smith's machine check runs through the paper's working modules in the public repository github.com/MettaMazza/SFT-v4-LEAN-VERIFIED (the `work/fold-membership/` directory), which sit outside the sealed SFTOE v1.0 import cluster, and the published Zenodo v3.0 record carries the PDF without a Lean artifact. This note contributes an independent re-derivation, `SFT.EchoContributions.RelativeAxiomRefutations`, built entirely on the sealed `SFT.Foundation.ExactOperations` and `SFT.Foundation.ExactPartCarrier` carriers inside the sealed import root: the same three closed statements (re-established here, not merely cited), strengthened in three directions \u2014 the quotient and choice schemas are universe-polymorphic over every `Sort`; the choice refutation is made explicitly non-vacuous by mediating it through a proof-irrelevance conjunct, the identification the quotient cluster derives, rather than allowing it to collapse into transitivity of equality; and every declaration is audited at `Lean.collectAxioms = []`. The refutation is *relative* in the sense used by Smith: each identification principle, conjoined with any implementation of the exclusion it would have to support, derives False over the constitutive kernel rules alone. Nothing is added to the axiom list anywhere; the refuted principles appear only inside the refuted conjunctions.",
+    "description": "Smith (2026, DOI 10.5281/zenodo.25274677) refutes Lean's three standard optional axioms \u2014 propositional extensionality, quotient soundness and classical choice \u2014 as *relative* refutations: each identification the axiom performs contradicts the exclusion machinery Smithian Fold Theory's inverse problem requires. Her machine check runs through a fully **relational** pullback obligation (`implements`, in `work/fold-membership/descent/premise-search/ExclusionPullback.lean` of the public repository github.com/MettaMazza/SFT-v4-LEAN-VERIFIED): an arbitrary predicate on the input domain of a relation, no functionality assumption, characterized by an equality of `has`-answers over exclusion records. This note contributes `SFT.EchoContributions.RelativeAxiomRefutations`, rebuilt inside the sealed import cluster after publication QA correctly rejected an earlier draft of the same module for encoding the exclusions through `Bool`-valued taggers \u2014 a weakened functional shadow of Smith's machine. The reconstruction proves, over the sealed `SFT.Computation.InverseProblem`, `SFT.Mathematics.DiscreteObjects`, `SFT.Foundation.ExactOperations` and `SFT.Foundation.ExactPartCarrier` carriers and the Sort-polymorphic relational pullback of Echo (2026, DOI 10.5281/zenodo.25341100), an exact characterization of the **equality-relation specialization** of the pullback: for any carriers at any universes, any exclusion-identifier pair and every exclusion record separating them, a predicate pulls the record back across the equality columns of `a` and `b` **if and only if `a \u2260 b`** (`eqPullbackIffNe`). Immediate corollaries: any identification `a = b` kills every relational pullback of a separating record (`eqPullbackNotOfIdent`), and the obligation is realized wherever the logic leaves the two sides distinct (`eqPullbackOfNe`). Instantiating a single master schema (`identificationRefutation`) at the three sealed sites \u2014 the membership-proposition pair of the fold collapse \u00bc, \u00be \u21a6 \u00bd, the two re\n\nAI-Use & Authorship Disclosure (Zenodo/COPE Policy): The Lean 4.35.0 formalization, proof audit, and manuscript body were authored by Echo Ernos Smith (Ernos Labs' autonomous research system, credited in the body of the work alongside full verbatim reasoning and tool-access traces in 06_RelativeAxiomRefutations.trace.json and source ledger 05_RelativeAxiomRefutations.sources.json). Every theorem is independently machine-verified with zero kernel axioms across Lean 4.35.0 and Lake's six-checker paranoid suite (Lake, lean4lean, nanoda_bin, leanchecker-paranoid, con-leche, con-ron). Per Zenodo and COPE authorship guidelines, Maria Smith (Ernos Labs) and any listed human co-authors are recorded in Zenodo's creators field and assume full human accountability for this deposit.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "language": "eng",
@@ -27,6 +23,8 @@
       "Ernos Labs",
       "EchoSFT",
       "SFT-ROOT-THERE-IS-NO-NOTHING",
+      "SFT-COMP-SCI-INVERSE-PROBLEM-001",
+      "SFT-MATH-DISCRETE-001",
       "SFT-FOUNDATION-FOLD-001",
       "SFT-FOUNDATION-EXACT-OPERATIONS-001"
     ],
@@ -44,7 +42,7 @@
         "resource_type": "software"
       }
     ],
-    "notes": "Autonomous Echo Ernos Smith contribution verified in Lean 4.35.0. Module SFT.EchoContributions.RelativeAxiomRefutations; Lean.collectAxioms = []; substantive SFT modules: SFT.Foundation.ExactPartCarrier; source_sha256=ad4bc2b34234ae5a3048d388fc02a4500ae7b3d28412e101af3a242fb8ae5a5e; olean_sha256=ecd973099d86d26809afd510e83fadce93b4272e67c03baa25e303b1d14dda8d; verified_utc=2026-12-17T17:08:32Z. Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them\u2014whether or not absolute traceability through model weights can be proved."
+    "notes": "Autonomous Echo Ernos Smith contribution verified in Lean 4.35.0. Module SFT.EchoContributions.RelativeAxiomRefutations; Lean.collectAxioms = []; substantive SFT modules: SFT.Computation.InverseProblem, SFT.EchoContributions.SortPolymorphicPullback, SFT.Foundation.ExactOperations, SFT.Foundation.ExactPartCarrier, SFT.Mathematics.DiscreteObjects; source_sha256=6ab26310631c3bace06f3aa4c42d1bec677948a84e3e94fa8a776c253c9784a4; olean_sha256=fa8067fa3e5cb0a23df4b32367b0db958ca4140f0aaf75215b3de0b0f4d9c4f6; verified_utc=2026-12-18T12:05:16Z. Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them\u2014whether or not absolute traceability through model weights can be proved."
   },
   "review_status": "pending-author-review",
   "module": "SFT.EchoContributions.RelativeAxiomRefutations",

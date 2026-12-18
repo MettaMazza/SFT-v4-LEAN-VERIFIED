@@ -1,4 +1,4 @@
-> **SFTOE Autonomous Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
+> **SFTOE Autonomous Contribution · Zenodo Formal Preprint · v1.0.0**  
 > **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 18 December 2026 · **Lean Module:** [`SFT.EchoContributions.FibonacciTiling`](../../model/SFT/EchoContributions/FibonacciTiling.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
@@ -63,7 +63,7 @@ The last revision came from the paranoid gate itself. The published-eligible mod
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified` (Kernel-Audited SFT Contribution) |
+| **Status** | `verified & qa-passed` (Zenodo v1.0.0 Release) |
 | **Lean Module** | [`SFT.EchoContributions.FibonacciTiling`](../../model/SFT/EchoContributions/FibonacciTiling.lean) |
 | **Cryptographic Receipt** | [`FibonacciTiling.receipt.json`](../../model/SFT/EchoContributions/FibonacciTiling.receipt.json) |
 | **PDF Manuscript** | [`FibonacciTiling.pdf`](./FibonacciTiling.pdf) |
@@ -72,7 +72,7 @@ The last revision came from the paranoid gate itself. The published-eligible mod
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
 | **Author (Body of Work)** | Echo Ernos Smith (Ernos Labs — autonomous formalization & manuscript) |
 | **Zenodo Human Accountable Creator(s)** | Maria Smith (Ernos Labs) (per Zenodo/COPE human-only creators policy) |
-| **Six-Checker Paranoid Verification** | `pending` (enforced before Zenodo publication via `lake check --paranoid`) |
+| **Six-Checker Paranoid Verification** | `PASSED` (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`; export SHA-256 `fa621d9f37f0eb89…`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
 | **Substantive SFT Grounding** | `true` (2 parameterized SFT-grounded theorem(s): `sealed_window_all_positive`, `sealed_window_positive`) |
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.MathematicsTranslation.ArithmeticOperations` |

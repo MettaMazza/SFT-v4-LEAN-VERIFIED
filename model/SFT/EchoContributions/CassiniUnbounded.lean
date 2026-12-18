@@ -8,10 +8,14 @@
 
   Built directly on sealed SFT.Foundation.Root (the
   SFT-ROOT-THERE-IS-NO-NOTHING presentation partition, imported and
-  kernel-referenced below) and the zero-axiom reflective normalizer from
-  SFT.EchoContributions.Prelude; the single polynomial induction step is
-  discharged by int_ring_eq. No ring tactic, no omega, no classical
-  choice, no floats, no sorry, no free parameters.
+  kernel-referenced below), the sealed continued-fraction correspondence
+  SFT.MathematicsTranslation.Arithmetic.continuedFraction of claim
+  SFT-MATH-ARITH-CONTINUED-FRACTION-009 (bridged below by exact
+  kernel-evaluated census on the golden convergent pairs), and the
+  zero-axiom reflective normalizer from SFT.EchoContributions.Prelude;
+  the single polynomial induction step is discharged by int_ring_eq.
+  No ring tactic, no omega, no classical choice, no floats, no sorry,
+  no free parameters.
 
   Statements:
     wronskian n = fibI (n+2) * fibI n - fibI (n+1) * fibI (n+1)
@@ -20,9 +24,17 @@
   hence consecutive convergent pairs (fibI (n+2), fibI (n+1)) always form
   a unimodular pair: their cross product differs by exactly one, at every
   depth, over the integers (sign-carrying), not just a bounded census.
+
+  Section 6 adds the sealed continued-fraction bridge: for every golden
+  convergent pair (fibN (n+3), fibN (n+2)) in the registered table
+  (depths 0..7, up to 55/34), the sealed function
+  SFT.MathematicsTranslation.Arithmetic.continuedFraction returns exactly
+  the all-unit expansion List.replicate n 1 ++ [2], kernel-decided pair by
+  pair, and no other quotient list occurs.
 -/
 
 import SFT.Foundation.Root
+import SFT.MathematicsTranslation.ArithmeticOperations
 import SFT.EchoContributions.Prelude
 
 set_option maxRecDepth 1000000
@@ -144,5 +156,58 @@ theorem root_survivor_seeds_recurrence :
 theorem root_survivor_unique (c : SFT.Foundation.Root.Candidate) :
     SFT.Foundation.Root.survives c = true ↔ c = SFT.Foundation.Root.survivor :=
   SFT.Foundation.Root.uniqueSurvivor c
+
+/-! ## 6. Sealed continued-fraction bridge: golden convergent exact census -/
+
+/-- Natural-number Fibonacci companion of `fibI`, matching the sealed
+    `quotients`/`continuedFraction` domain (Nat). -/
+def fibN : Nat → Nat
+  | 0 => 0
+  | 1 => 1
+  | n + 2 => fibN (n + 1) + fibN n
+
+/-- The two recurrences agree: fibI is exactly the Int lift of fibN. -/
+theorem fibI_eq_ofNat_fibN (n : Nat) :
+    fibI n = (fibN n : Int) ∧ fibI (n + 1) = (fibN (n + 1) : Int) := by
+  induction n with
+  | zero => exact ⟨rfl, rfl⟩
+  | succ k ih =>
+    refine ⟨ih.2, ?_⟩
+    change fibI (k + 1) + fibI k = (fibN (k + 2) : Int)
+    rw [ih.1, ih.2]
+    rfl
+
+/-- The golden convergent table: consecutive pairs (fibN (n+3), fibN (n+2))
+    for depths 0..7 (up to 55/34), each paired with its claimed all-unit
+    expansion `List.replicate n 1 ++ [2]`. -/
+def goldenTable : List (Nat × Nat × List Nat) :=
+  (List.range 8).map (fun n => (fibN (n + 3), fibN (n + 2), List.replicate n 1 ++ [2]))
+
+/-- The complete sealed census, kernel-evaluated: applying the sealed
+    continued-fraction correspondence
+    `SFT.MathematicsTranslation.Arithmetic.continuedFraction` of
+    SFT-MATH-ARITH-CONTINUED-FRACTION-009 to every golden convergent pair
+    of the table reproduces exactly the all-unit expansions. -/
+theorem golden_cf_census :
+    goldenTable.map (fun t => SFT.MathematicsTranslation.Arithmetic.continuedFraction t.1 t.2.1)
+      = goldenTable.map (fun t => t.2.2) := by decide
+
+/-- The exact sealed correspondence at every table position: for every
+    golden triple, the sealed continued-fraction expansion of the pair
+    equals its claimed all-unit list — at each position, no other quotient
+    list is possible. -/
+theorem golden_cf_exact_at :
+    ∀ t ∈ goldenTable,
+      SFT.MathematicsTranslation.Arithmetic.continuedFraction t.1 t.2.1 = t.2.2 := by decide
+
+/-- Explicit-argument corollary over the sealed carrier. -/
+theorem golden_cf_at (t : Nat × Nat × List Nat) (h : t ∈ goldenTable) :
+    SFT.MathematicsTranslation.Arithmetic.continuedFraction t.1 t.2.1 = t.2.2 :=
+  golden_cf_exact_at t h
+
+/-- Exact kernel-computed instance of the sealed bridge at depth 3:
+    the golden convergent 8/5 expands to [1,1,1,2]. -/
+theorem continuedFraction_golden_witness :
+    SFT.MathematicsTranslation.Arithmetic.continuedFraction 8 5 = [1,1,1,2] := rfl
 
 end SFT.EchoContributions.CassiniUnbounded

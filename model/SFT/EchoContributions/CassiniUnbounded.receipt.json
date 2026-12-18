@@ -3,29 +3,103 @@
   "module": "SFT.EchoContributions.CassiniUnbounded",
   "name": "CassiniUnbounded",
   "lean_version": "4.35.0",
-  "paper_title": "Unbounded Cassini at Every Depth: A Zero-Axiom Integer Induction Seeded by the SFT Root Partition",
-  "claim_summary": "General unbounded Cassini identity over Int for all depths by structural induction with the zero-axiom reflective polynomial normalizer, grounded directly on sealed SFT.Foundation.Root, plus non-vanishing and exact kernel witnesses; closes the explicitly deferred gap of EchoSFT.CassiniCensus.",
-  "gap_addressed": "EchoSFT.CassiniCensus could only certify the golden Wronskian identity by a bounded census (depths 0..255) because the old standalone environment had no axiom-free polynomial normalization. Using sealed SFT.Foundation.Root plus SFT.EchoContributions.Prelude.int_ring_eq, this module proves the general unbounded statement for every depth simultaneously, with literally zero kernel axioms.",
+  "paper_title": "Unbounded Cassini at Every Depth, Bridged to the Sealed Continued-Fraction Correspondence: A Zero-Axiom Integer Induction Seeded by the SFT Root Partition",
+  "claim_summary": "General unbounded Cassini identity over Int for all depths by structural induction with the zero-axiom reflective polynomial normalizer, grounded on sealed SFT.Foundation.Root and sealed SFT.MathematicsTranslation.Arithmetic.continuedFraction; closes the explicitly deferred gap of EchoSFT.CassiniCensus.",
+  "gap_addressed": "EchoSFT.CassiniCensus could only certify the golden Wronskian identity by a bounded census (depths 0..255) because the old standalone environment had no axiom-free polynomial normalization. Using sealed SFT.Foundation.Root plus SFT.EchoContributions.Prelude.int_ring_eq, this module proves the general unbounded statement for every depth simultaneously, with literally zero kernel axioms. Section 6 additionally bridges claim SFT-MATH-ARITH-CONTINUED-FRACTION-009: the sealed continuedFraction function is kernel-decided, pair by pair, to return exactly the all-unit expansion on every golden converg",
   "related_claim_ids": [
     "SFT-MATH-ARITH-RECURRENCE-SEQUENCE-014",
     "SFT-MATH-EXACT-ARITHMETIC-001",
     "SFT-ROOT-THERE-IS-NO-NOTHING",
     "SFT-MATH-ARITH-CONTINUED-FRACTION-009"
   ],
-  "theorem_count": 10,
+  "theorem_count": 15,
   "theorems": [
     "SFT.EchoContributions.CassiniUnbounded.root_survivor_unique",
     "SFT.EchoContributions.CassiniUnbounded.wronskian_ne_zero",
     "SFT.EchoContributions.CassiniUnbounded.neg_ne_zero",
+    "SFT.EchoContributions.CassiniUnbounded.golden_cf_census",
     "SFT.EchoContributions.CassiniUnbounded.wronskian_even_ten",
     "SFT.EchoContributions.CassiniUnbounded.wronskian_odd_eleven",
+    "SFT.EchoContributions.CassiniUnbounded.continuedFraction_golden_witness",
     "SFT.EchoContributions.CassiniUnbounded.wronskian_neg_step",
+    "SFT.EchoContributions.CassiniUnbounded.fibI_eq_ofNat_fibN",
     "SFT.EchoContributions.CassiniUnbounded.root_survivor_census",
     "SFT.EchoContributions.CassiniUnbounded.alt_ne_zero",
     "SFT.EchoContributions.CassiniUnbounded.root_survivor_seeds_recurrence",
-    "SFT.EchoContributions.CassiniUnbounded.cassini_unbounded"
+    "SFT.EchoContributions.CassiniUnbounded.golden_cf_at",
+    "SFT.EchoContributions.CassiniUnbounded.cassini_unbounded",
+    "SFT.EchoContributions.CassiniUnbounded.golden_cf_exact_at"
   ],
-  "declaration_count": 25,
+  "theorem_axioms": [
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CassiniUnbounded.root_survivor_unique"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CassiniUnbounded.wronskian_ne_zero"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CassiniUnbounded.neg_ne_zero"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CassiniUnbounded.golden_cf_census"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CassiniUnbounded.wronskian_even_ten"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CassiniUnbounded.wronskian_odd_eleven"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CassiniUnbounded.continuedFraction_golden_witness"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CassiniUnbounded.wronskian_neg_step"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CassiniUnbounded.fibI_eq_ofNat_fibN"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CassiniUnbounded.root_survivor_census"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CassiniUnbounded.alt_ne_zero"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CassiniUnbounded.root_survivor_seeds_recurrence"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CassiniUnbounded.golden_cf_at"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CassiniUnbounded.cassini_unbounded"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CassiniUnbounded.golden_cf_exact_at"
+    }
+  ],
+  "substantive_sft_theorems": [
+    "SFT.EchoContributions.CassiniUnbounded.golden_cf_at",
+    "SFT.EchoContributions.CassiniUnbounded.golden_cf_exact_at"
+  ],
+  "substantive_sft_modules": [
+    "SFT.MathematicsTranslation.ArithmeticOperations"
+  ],
+  "declaration_count": 35,
   "declarations": [
     "SFT.EchoContributions.CassiniUnbounded.root_survivor_unique",
     "SFT.EchoContributions.CassiniUnbounded.fibI._f",
@@ -35,23 +109,33 @@
     "SFT.EchoContributions.CassiniUnbounded.alt",
     "SFT.EchoContributions.CassiniUnbounded.fibI.match_1",
     "SFT.EchoContributions.CassiniUnbounded.neg_ne_zero",
+    "SFT.EchoContributions.CassiniUnbounded.fibN._sunfold",
     "SFT.EchoContributions.CassiniUnbounded.fibI._sunfold",
+    "SFT.EchoContributions.CassiniUnbounded.golden_cf_census",
     "SFT.EchoContributions.CassiniUnbounded.wronskian_even_ten",
     "SFT.EchoContributions.CassiniUnbounded.alt._f",
     "SFT.EchoContributions.CassiniUnbounded.wronskian_odd_eleven",
+    "SFT.EchoContributions.CassiniUnbounded.fibN",
+    "SFT.EchoContributions.CassiniUnbounded.continuedFraction_golden_witness",
     "SFT.EchoContributions.CassiniUnbounded.rhsE",
     "SFT.EchoContributions.CassiniUnbounded.wronskian_neg_step",
     "SFT.EchoContributions.CassiniUnbounded.alt.match_1",
+    "SFT.EchoContributions.CassiniUnbounded.fibI_eq_ofNat_fibN",
     "SFT.EchoContributions.CassiniUnbounded.root_survivor_census",
     "SFT.EchoContributions.CassiniUnbounded.rhoStep",
+    "SFT.EchoContributions.CassiniUnbounded.fibN._unsafe_rec",
     "SFT.EchoContributions.CassiniUnbounded.fibI._unsafe_rec",
     "SFT.EchoContributions.CassiniUnbounded.wronskian",
+    "SFT.EchoContributions.CassiniUnbounded.goldenTable",
     "SFT.EchoContributions.CassiniUnbounded.alt._unsafe_rec",
     "SFT.EchoContributions.CassiniUnbounded.alt_ne_zero",
     "SFT.EchoContributions.CassiniUnbounded.root_survivor_seeds_recurrence",
+    "SFT.EchoContributions.CassiniUnbounded.golden_cf_at",
+    "SFT.EchoContributions.CassiniUnbounded.fibN._f",
     "SFT.EchoContributions.CassiniUnbounded.rhoStep.match_1",
     "SFT.EchoContributions.CassiniUnbounded.cassini_unbounded",
-    "SFT.EchoContributions.CassiniUnbounded.lhsE"
+    "SFT.EchoContributions.CassiniUnbounded.lhsE",
+    "SFT.EchoContributions.CassiniUnbounded.golden_cf_exact_at"
   ],
   "axiom_dependencies": [],
   "zero_axioms_verified": true,
@@ -60,14 +144,17 @@
   "paper_verified": true,
   "sft_imports_declared": [
     "SFT.Foundation.Root",
+    "SFT.MathematicsTranslation.ArithmeticOperations",
     "SFT.EchoContributions.Prelude"
   ],
   "sft_modules_used": [
     "SFT.EchoContributions.Prelude",
-    "SFT.Foundation.Root"
+    "SFT.Foundation.Root",
+    "SFT.MathematicsTranslation.ArithmeticOperations"
   ],
   "sealed_sft_modules_used": [
-    "SFT.Foundation.Root"
+    "SFT.Foundation.Root",
+    "SFT.MathematicsTranslation.ArithmeticOperations"
   ],
   "sft_constants_used": [
     "SFT.EchoContributions.Prelude.IExpr",
@@ -80,23 +167,22 @@
     "SFT.Foundation.Root.candidateId",
     "SFT.Foundation.Root.candidates",
     "SFT.Foundation.Root.survives",
-    "SFT.Foundation.Root.survivor"
+    "SFT.Foundation.Root.survivor",
+    "SFT.MathematicsTranslation.Arithmetic.continuedFraction"
   ],
   "sft_dependencies_cached_now": [],
-  "source_sha256": "f1f1a45742c25d0b5aeca9ead6337ee16a108a5052d546116af2be0dec58bfab",
-  "olean_sha256": "3a9ec7a726c3379ed85342de93bf95098be2f470ae2104315c620c56d18831d5",
-  "verified_utc": "2026-12-17T08:41:24Z",
+  "source_sha256": "03d75ad9469c77fd0c1876da4f527382b492591d971ce6ff6089c6a8c46e6c53",
+  "olean_sha256": "baf8c62c6565ff80c4511cf7813938a5c5df5b6761e09b5663ed5696ed3c5508",
+  "verified_utc": "2026-12-18T02:44:37Z",
   "saved": true,
-  "paper_sha256": "c30692a676bb56d9fad75bd452ac032f5f522a02be241b0eb4f98b2fb380a98b",
-  "github": {
-    "pushed": true,
-    "repo": "MettaMazza/SFT-v4-LEAN-VERIFIED",
-    "branch": "sft-echos-auto-contributions",
-    "commit_sha": "fa82251b9819d8af60b4f7fb9c3b6eef0f1a946a",
-    "commit_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/commit/fa82251b9819d8af60b4f7fb9c3b6eef0f1a946a",
-    "file_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/model/SFT/EchoContributions/CassiniUnbounded.lean",
-    "paper_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/papers/echo-contributions/CassiniUnbounded.md",
-    "zenodo_metadata_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/papers/echo-contributions/CassiniUnbounded.zenodo.json",
-    "review_index_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/tree/sft-echos-auto-contributions/papers/echo-contributions"
-  }
+  "sources_attribution_complete": true,
+  "recorded_web_accesses_count": 1,
+  "declared_sources_count": 3,
+  "coauthors": [],
+  "authorship_mode": "solo-autonomous",
+  "paper_sha256": "8ef3513538bea0c822e62e87ddc7b2149f6ef826e0736282c627c739375e6b65",
+  "trace_record_count": 164,
+  "trace_sha256": "951d3f141f909f5560b64e085f4c95e2e5f9a10035f750e2b731da6aeea0ac9e",
+  "pdf_sha256": "0ae3e879ca0f0d3c47d9ea1823c6aacf260e16f2a9dd0583362e6c3cf2cef72e",
+  "pdf_pages": 7
 }

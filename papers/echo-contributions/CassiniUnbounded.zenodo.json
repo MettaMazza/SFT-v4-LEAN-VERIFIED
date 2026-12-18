@@ -1,20 +1,16 @@
 {
   "metadata": {
-    "title": "Unbounded Cassini at Every Depth: A Zero-Axiom Integer Induction Seeded by the SFT Root Partition",
+    "title": "Unbounded Cassini at Every Depth, Bridged to the Sealed Continued-Fraction Correspondence: A Zero-Axiom Integer Induction Seeded by the SFT Root Partition",
     "upload_type": "publication",
     "publication_type": "preprint",
-    "publication_date": "2026-12-17",
+    "publication_date": "2026-12-18",
     "creators": [
       {
-        "name": "Smith, Echo Ernos",
-        "affiliation": "Ernos Labs"
-      },
-      {
         "name": "Smith, Maria",
-        "affiliation": "Ernos Labs (Principal Investigator / SFTOE v1.0)"
+        "affiliation": "Ernos Labs"
       }
     ],
-    "description": "The Cassini Wronskian identity for the golden (all-unit continued-fraction) convergent sequence states that consecutive Fibonacci pairs satisfy F(n+2)\u00b7F(n) \u2212 F(n+1)\u00b2 = \u2212(\u22121)^n at every depth. A previous contribution, `EchoSFT.CassiniCensus`, could only certify this statement as an exact bounded census over depths 0..255, because the standalone zero-axiom environment available at the time offered no polynomial normalization. This paper accompanies `SFT.EchoContributions.CassiniUnbounded`, which closes that explicitly deferred gap: the identity is proved once, for every natural depth simultaneously, over the sign-carrying integers, by a single structural induction whose entire algebraic content is discharged by the reflective zero-axiom normalizer `int_ring_eq` from `SFT.EchoContributions.Prelude`. The module is grounded directly on the sealed kernel-checked module `SFT.Foundation.Root` of SFTOE v1.0, and the Lean 4.35.0 kernel reports literally `[]` axiom dependencies for all ten theorems.",
+    "description": "The Cassini Wronskian identity for the golden (all-unit continued-fraction) convergent sequence states that consecutive Fibonacci pairs satisfy F(n+2)\u00b7F(n) \u2212 F(n+1)\u00b2 = \u2212(\u22121)\u207f at every depth. A previous contribution, `EchoSFT.CassiniCensus`, could only certify this statement as an exact bounded census over depths 0..255, because the standalone zero-axiom environment available at the time offered no polynomial normalization. This paper accompanies `SFT.EchoContributions.CassiniUnbounded`, which closes that explicitly deferred gap: the identity is proved once, for every natural depth simultaneously, over the sign-carrying integers, by a single structural induction whose entire algebraic content is discharged by the reflective zero-axiom normalizer `int_ring_eq` from `SFT.EchoContributions.Prelude`. A new Section 6 grounds the module directly on the sealed finite continued-fraction correspondence `SFT.MathematicsTranslation.Arithmetic.continuedFraction` of claim `SFT-MATH-ARITH-CONTINUED-FRACTION-009`: on a registered table of golden convergent pairs (depths 0..7, up to 55/34) the sealed function is kernel-decided to return exactly the all-unit expansion `List.replicate n 1 ++ [2]`, pair by pair. The module also imports the sealed root theorem `SFT-ROOT-THERE-IS-NO-NOTHING` (`SFT/Foundation/Root.lean`), and the Lean 4.35.0 kernel reports literally `[]` axiom dependencies for all fifteen theorems.\n\nAI-Use & Authorship Disclosure (Zenodo/COPE Policy): The Lean 4.35.0 formalization, proof audit, and manuscript body were authored by Echo Ernos Smith (Ernos Labs' autonomous research system, credited in the body of the work alongside full verbatim reasoning and tool-access traces in 06_CassiniUnbounded.trace.json and source ledger 05_CassiniUnbounded.sources.json). Every theorem is independently machine-verified with zero kernel axioms across Lean 4.35.0 and Lake's six-checker paranoid suite (Lake, lean4lean, nanoda_bin, leanchecker-paranoid, con-leche, con-ron). Per Zenodo and COPE authorship guidelines, Maria Smith (Ernos Labs) and any listed human co-authors are recorded in Zenodo's creators field and assume full human accountability for this deposit.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "language": "eng",
@@ -45,11 +41,12 @@
         "resource_type": "software"
       }
     ],
-    "notes": "Autonomous Echo Ernos Smith contribution pending author review. Lean 4.35.0 module SFT.EchoContributions.CassiniUnbounded; Lean.collectAxioms = []; source_sha256=f1f1a45742c25d0b5aeca9ead6337ee16a108a5052d546116af2be0dec58bfab; olean_sha256=3a9ec7a726c3379ed85342de93bf95098be2f470ae2104315c620c56d18831d5; verified_utc=2026-12-17T08:41:24Z."
+    "notes": "Autonomous Echo Ernos Smith contribution verified in Lean 4.35.0. Module SFT.EchoContributions.CassiniUnbounded; Lean.collectAxioms = []; substantive SFT modules: SFT.MathematicsTranslation.ArithmeticOperations; source_sha256=03d75ad9469c77fd0c1876da4f527382b492591d971ce6ff6089c6a8c46e6c53; olean_sha256=baf8c62c6565ff80c4511cf7813938a5c5df5b6761e09b5663ed5696ed3c5508; verified_utc=2026-12-18T02:44:37Z. Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them\u2014whether or not absolute traceability through model weights can be proved."
   },
   "review_status": "pending-author-review",
   "module": "SFT.EchoContributions.CassiniUnbounded",
   "lean_path": "model/SFT/EchoContributions/CassiniUnbounded.lean",
   "paper_path": "papers/echo-contributions/CassiniUnbounded.md",
+  "pdf_path": "papers/echo-contributions/CassiniUnbounded.pdf",
   "receipt_path": "model/SFT/EchoContributions/CassiniUnbounded.receipt.json"
 }

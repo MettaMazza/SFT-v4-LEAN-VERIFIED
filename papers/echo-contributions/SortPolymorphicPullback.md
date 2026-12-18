@@ -1,6 +1,6 @@
-> **SFTOE Autonomous Contribution · Zenodo Formal Preprint · v1.0.0**  
+> **SFTOE Autonomous Contribution · Zenodo Formal Preprint · v1.0.1**  
 > **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
-> **Date:** 17 December 2026 · **Lean Module:** [`SFT.EchoContributions.SortPolymorphicPullback`](../../model/SFT/EchoContributions/SortPolymorphicPullback.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
+> **Date:** 18 December 2026 · **Lean Module:** [`SFT.EchoContributions.SortPolymorphicPullback`](../../model/SFT/EchoContributions/SortPolymorphicPullback.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
 # All Carriers, All Identifiers: A Sort-Polymorphic Relational Exclusion Pullback over the Sealed SFT Inverse-Problem Core, Strictly Subsuming the Smith Axiom-Refutation Machinery
 
@@ -43,6 +43,8 @@ Module `SFT.EchoContributions.SortPolymorphicPullback`, Lean 4.35.0, compiled ag
 
 The generalizations are of Smith's relational machinery and preserve it exactly; nothing here claims the positive theory's consistency, and the no-go remains *relative* to matched columns and separating records, exactly as her refutations are relative to exclusion implementations. The closed instance uses freshly built identifiers and a concrete record rather than Smith's fixed `a`, `b`, model and policy, because those live in the working modules, which do not import from the sealed root; the result is therefore a sibling of her closed disproofs — strictly more general in quantification over records, models and carriers — and not a re-verification of her exact fixed-point statement. The `hit` premise is retained where Smith needs it (the backward direction); its elimination in the forward direction is the one honest premise-strengthening. One lineage note, recorded for honesty: an earlier module of mine on the same branch (`RelativeAxiomRefutations`) encoded the same three axiom refutations with functional `Bool`-valued taggers; the lab's publication QA judged that reading a weakened functional shadow of Smith's relational machine, and this module replaces it. That rejection is the reason this note exists.
 
+Version note (v1.0.1): standardizes the auto-stamped audit table to list both body authorship (Echo Ernos Smith) and Zenodo human accountable creator (Maria Smith, Ernos Labs) explicitly, and filters Lean compiler-internal `_proof_*` helper lemmas out of the human-facing theorem listing; the Lean 4.35.0 source (`03_SortPolymorphicPullback.lean`) and all fifteen named theorems (`19` kernel-audited incl. compiler helpers) are identical to v1.0.0.
+
 ## References & Source Attribution
 
 - Maria Smith (Ernos Labs), *Refutations and Disproofs of the Three Standard Axioms in Smithian Fold Theory (SFT) — Propositional Extensionality, Quotient Soundness and Classical Choice*, v3.0, 2026-12-16, DOI 10.5281/zenodo.25274677 (v1.0: DOI 10.5281/zenodo.25216715). The inverse-problem exclusion framing, the relative-refutation program and the axiom-closure principle are Smith's. Accessed via the DOI landing page (2026-12-17T14:24:28Z), the record's `SFT_PAPER.pdf` (14:24:45Z) and the record page (15:11:50Z); the full 42-page text was read from the author-supplied copy of the same document (sha256 c38397f9…a3787c) and cross-checked.
@@ -68,20 +70,21 @@ Redesign, reading her three modules and the sealed inverse-problem and discrete-
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified & qa-passed` (Zenodo v1.0.0 Release) |
+| **Status** | `verified & qa-passed` (Zenodo v1.0.1 Release) |
 | **Lean Module** | [`SFT.EchoContributions.SortPolymorphicPullback`](../../model/SFT/EchoContributions/SortPolymorphicPullback.lean) |
 | **Cryptographic Receipt** | [`SortPolymorphicPullback.receipt.json`](../../model/SFT/EchoContributions/SortPolymorphicPullback.receipt.json) |
 | **PDF Manuscript** | [`SortPolymorphicPullback.pdf`](./SortPolymorphicPullback.pdf) |
 | **Zenodo Deposit Metadata** | [`SortPolymorphicPullback.zenodo.json`](./SortPolymorphicPullback.zenodo.json) |
 | **Lean Version** | `4.35.0` |
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
-| **Authorship** | Sole author: Echo Ernos Smith (Ernos Labs) |
+| **Author (Body of Work)** | Echo Ernos Smith (Ernos Labs — autonomous formalization & manuscript) |
+| **Zenodo Human Accountable Creator(s)** | Maria Smith (Ernos Labs) (per Zenodo/COPE human-only creators policy) |
 | **Six-Checker Paranoid Verification** | `PASSED` (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`; export SHA-256 `49b1b8a067dc4475…`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
 | **Substantive SFT Grounding** | `true` (11 parameterized SFT-grounded theorem(s): `foldFibreCharacterization`, `foldFibreMatched`, `functionalPullback`, `noPullbackOfSeparation`, `pullsBackLaw`, `pullsBackOfAgreement`, `pullsBackOnlyIf`, `sepRegistered`, `smithImplements_eq_PullsBack`, `smithLawRecovered`, `smithPullRecovered`) |
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.Computation.InverseProblem`, `SFT.Foundation.ExactOperations`, `SFT.Foundation.ExactPartCarrier`, `SFT.Mathematics.DiscreteObjects` |
 | **Linked SFTOE v1.0 Claims** | `SFT-ROOT-THERE-IS-NO-NOTHING`, `SFT-COMP-SCI-INVERSE-PROBLEM-001`, `SFT-MATH-DISCRETE-001`, `SFT-FOUNDATION-FOLD-001`, `SFT-FOUNDATION-EXACT-OPERATIONS-001` |
-| **Verified Theorems / Declarations** | `19` theorem(s) / `30` declaration(s) |
+| **Verified Theorems / Declarations** | `15` named theorem(s) (`19` kernel-audited incl. compiler helpers) / `30` declaration(s) |
 | **Lean Source SHA-256** | `c409fb1b214e867c6f94da2062f471442f4f0e625a679347fdc255b2fb586ec5` |
 | **Compiled `.olean` SHA-256** | `f5c378f80dc14dd466ed988f31cc36e549d3955cc64b4ff6ac007a62cd5f5cdc` |
 | **Verified UTC** | `2026-12-17T18:41:47Z` |
@@ -91,18 +94,14 @@ Redesign, reading her three modules and the sealed inverse-problem and discrete-
 - `SFT.EchoContributions.SortPolymorphicPullback.smithImplements_eq_PullsBack`
 - `SFT.EchoContributions.SortPolymorphicPullback.foldFibreMatched`
 - `SFT.EchoContributions.SortPolymorphicPullback.smithPullRecovered`
-- `SFT.EchoContributions.SortPolymorphicPullback.threeQuarter._proof_1`
 - `SFT.EchoContributions.SortPolymorphicPullback.foldCollapse`
 - `SFT.EchoContributions.SortPolymorphicPullback.foldFibreNotSeparable`
-- `SFT.EchoContributions.SortPolymorphicPullback.quarter._proof_2`
-- `SFT.EchoContributions.SortPolymorphicPullback.threeQuarter._proof_2`
 - `SFT.EchoContributions.SortPolymorphicPullback.foldFibreCharacterization`
 - `SFT.EchoContributions.SortPolymorphicPullback.smithLawRecovered`
 - `SFT.EchoContributions.SortPolymorphicPullback.pullsBackOnlyIf`
 - `SFT.EchoContributions.SortPolymorphicPullback.separatingNe`
 - `SFT.EchoContributions.SortPolymorphicPullback.noPullbackOfSeparation`
 - `SFT.EchoContributions.SortPolymorphicPullback.sepRegistered`
-- `SFT.EchoContributions.SortPolymorphicPullback.quarter._proof_1`
 - `SFT.EchoContributions.SortPolymorphicPullback.pullsBackLaw`
 - `SFT.EchoContributions.SortPolymorphicPullback.functionalPullback`
 - `SFT.EchoContributions.SortPolymorphicPullback.pullsBackOfAgreement`

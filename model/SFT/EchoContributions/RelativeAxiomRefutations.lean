@@ -5,7 +5,7 @@ import SFT.Foundation.ExactPartCarrier
 import SFT.EchoContributions.SortPolymorphicPullback
 
 /-!
-# No Dangling Axioms, v1.2.0: relational identification refutations, the
+# No Dangling Axioms, v1.3.0: relational identification refutations, the
 # genuine choice site, and all three axiom sites at the fold-pair model
 
 Support module for Maria Smith's paper "Refutations and Disproofs of the Three
@@ -77,11 +77,14 @@ remaining defects the hardened kernel gates now enforce:
 * `refutationCHu`/`refutationCH` carried a dead outer `agree` hypothesis;
   dropped, stating strictly stronger theorems.
 * The `PE` columns were constant facts about `quarter` alone.  v1.2.0 grounds
-  them in `foldPart` across BOTH fold sources via the irreducible wrapper
-  `FoldOf`: `peLower := FoldOf quarter half` and
-  `peUpper := FoldOf threeQuarter half` genuinely contrast the sources and
-  stay non-definitionally equal because the kernel will not unfold the
-  wrapper; `PE` is exactly what fuses them (`peIdent`).
+  them in `foldPart` across BOTH fold sources via the wrapper `FoldOf`:
+  `peLower := FoldOf quarter half` and `peUpper := FoldOf threeQuarter half`
+  genuinely contrast the sources.  v1.2.0 shipped that wrapper as an
+  `@[irreducible] def`; the follow-up C++ kernel audit of 19 December showed
+  the annotation is elaborator-only opacity, and v1.3.0 restates `FoldOf` as
+  an inductive family indexed by the two `Part` values — kernel-distinct
+  indices, no definitional equality without `PE`, and `PE` is exactly what
+  fuses the columns (`peIdent`).
 * `agree` is characterized honestly by `agreeNotCH : agree ↔ (CH → False)`:
   the section expectation IS the failure of choice — not an independent
   compatibility law.  The content is WHERE the failure comes from:
@@ -93,6 +96,16 @@ remaining defects the hardened kernel gates now enforce:
   lands all three disproofs at the deciding record `uDecide` — the shape of
   Smith's full `FoldDisproofs` stack (sha256 f2f7d082…), rebuilt and
   record-parameterized in the sealed cluster.
+
+v1.3.0 (per the follow-up kernel audit of 19 December 2026): the lab's
+non-vacuity engine now interrogates the C++ kernel directly
+(`Lean.Kernel.whnf` / `Lean.Kernel.isDefEq`).  `@[irreducible]` is an
+elaborator hint the kernel does not honour, so the v1.2.0 `FoldOf` unfolded
+both columns to `half = half` and the seven PE theorems were vacuous after
+all.  `FoldOf` is restated as an inductive family indexed by the two `Part`
+values: distinct indices are kernel-distinct, the columns are not
+definitionally equal without `PE`, and `FoldOf.mk` keeps the wrapper grounded
+in `foldPart`.  All QS and CH repairs are untouched.
 
 The `QS` site, the equality-pullback characterization `eqPullbackIffNe`, the
 master schema `identificationRefutation`, the relational machine `PullsBack`
@@ -207,22 +220,33 @@ theorem sourcesDistinct : quarter ≠ threeQuarter :=
 of equivalent propositions. -/
 def PE : Prop := ∀ {p q : Prop}, (p ↔ q) → p = q
 
-/-- Non-reducible wrapper of the Fold's image: `FoldOf x y` is the fold
-statement `foldPart x = y` behind an irreducible head, so the kernel does
-not compute it away. -/
-@[irreducible] def FoldOf : Part → Part → Prop := fun x y => foldPart x = y
+set_option genInjectivity false
+
+/-- Kernel-indexed wrapper of the Fold's image (v1.3.0): `FoldOf x y` packs
+the fold statement `foldPart x = y` into a proposition INDEXED by the two
+`Part` values.  The C++ kernel treats applications of an inductive family at
+distinct indices as distinct — `FoldOf quarter half` and
+`FoldOf threeQuarter half` are not definitionally equal, because
+`quarter ≠ threeQuarter` is kernel fact — while `FoldOf.mk` still demands
+`foldPart x = y`, keeping the wrapper grounded in the sealed fold.
+(`@[irreducible] def`, shipped in v1.2.0, was only an elaborator hint: the
+kernel unfolds definitions regardless, collapsing both columns to
+`half = half`.)  `genInjectivity false` keeps unused injectivity helpers out
+of the environment; none is referenced. -/
+inductive FoldOf (x y : Part) : Prop
+  | mk (h : foldPart x = y) : FoldOf x y
 
 /-- The lower `PE` column: the fold statement at the LOWER sealed source. -/
 def peLower : Prop := FoldOf quarter half
 
 /-- The upper `PE` column: the fold statement at the UPPER sealed source.
 Both columns genuinely involve `foldPart` and contrast `quarter` against
-`threeQuarter`; the irreducible head prevents the kernel from computing both
-to `half = half`, so the two propositions are NOT definitionally equal. -/
+`threeQuarter`; the index distinctness of the `FoldOf` family keeps the two
+propositions from being definitionally equal in the C++ kernel. -/
 def peUpper : Prop := FoldOf threeQuarter half
 
-theorem peLowerTrue : peLower := by unfold peLower FoldOf; exact foldCollapseQuarter
-theorem peUpperTrue : peUpper := by unfold peUpper FoldOf; exact foldCollapseThreeQuarter
+theorem peLowerTrue : peLower := FoldOf.mk foldCollapseQuarter
+theorem peUpperTrue : peUpper := FoldOf.mk foldCollapseThreeQuarter
 
 /-- **`PE` does the identification the logic refuses.**  The two fold-value
 statements are interderivable (both hold), so propositional extensionality

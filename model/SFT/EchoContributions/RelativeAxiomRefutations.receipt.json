@@ -4,8 +4,8 @@
   "name": "RelativeAxiomRefutations",
   "lean_version": "4.35.0",
   "paper_title": "Identifications Kill Pullbacks, All Three at Once: Genuine Column Choice, Fold-Grounded Extensionality Columns, and the Three-Site Unification at the Fold-Pair Model over the Sealed SFT Core",
-  "claim_summary": "v1.2.0 erratum-and-extension: choiceRow applies the choice functional AT the column variable (pick c v = i); the PE columns become fold statements across BOTH fold sources behind an irreducible wrapper FoldOf; agree is characterized honestly by agreeNotCH as exactly the failure of choice; dead agree hypotheses dropped from both CH refutations; new Part 8 (threeSiteUnification, propDisproof, quotientDisproof, allThreeSitesAtModel) routes all three axiom sites PE, QS, CH through one Sort-generalized siteChain to the same running reconstructRemaining foldPairModel obsHalf; and the sibling SortPol",
-  "gap_addressed": "The independent audit of 19 December 2026 (audit-2026-12-19-relative-axiom-refutations-v1.2.0, authorized by Maria Smith) confirmed v1.1.0's genuine repairs but caught three residual mathematical defects enforced by the hardened kernel gates: (1) choiceRow was a passenger site \u2014 pick c never touched the column variable v, so replacing pick c with any arbitrary function (even id, zero Choice) compiled choiceMatched, choiceHit, choiceCharacterization and choiceDisproof identically; (2) refutationCHu and refutationCH carried a dead outer (ag : agree) hypothesis never referenced in the proof term;",
+  "claim_summary": "v1.3.0 kernel-honest repair of the extensionality site: the lab's replacement non-vacuity gate interrogates Lean 4.35.0's C++ kernel directly (Lean.Kernel.whnf / Lean.Kernel.isDefEq, Universal Drop-One), and it exposed the v1.2.0 wrapper `@[irreducible] def FoldOf` as elaborator-only opacity \u2014 the kernel unfolds definitions regardless of the annotation, reducing both PE columns to `half = half`, so `peIdent` held bare as `rfl` and all seven PE theorems were vacuous. v1.3.0 restates the wrapper as an inductive family indexed by the two sealed `Part` values \u2014 FoldOf (x y : Part) : Prop with sing",
+  "gap_addressed": "Lab kernel audit audit-2026-12-19-relative-axiom-refutations-v1.3.0 (authorized by Maria Smith, 19 December 2026): the lab's non-vacuity engine was permanently replaced with a direct C++-kernel Universal Drop-One gate. v1.2.0's QS and CH repairs passed the new engine cleanly, but the PE site HARD-REJECTED across all seven theorems (peIdent, peMatched, refutationPEu, refutationPE, functionalPEDisproof, propDisproof, allThreeSitesAtModel): `@[irreducible]` is an elaborator hint only, and Lean.Kernel.isDefEq reduces `FoldOf quarter half` and `FoldOf threeQuarter half` both to `half = half`, so th",
   "related_claim_ids": [
     "SFT-ROOT-THERE-IS-NO-NOTHING",
     "SFT-COMP-SCI-INVERSE-PROBLEM-001",
@@ -376,7 +376,7 @@
     "SFT.Mathematics.DiscreteObjects"
   ],
   "vacuous_refutations": [],
-  "declaration_count": 116,
+  "declaration_count": 120,
   "declarations": [
     "SFT.EchoContributions.RelativeAxiomRefutations.compare",
     "SFT.EchoContributions.RelativeAxiomRefutations.taggerPullback",
@@ -413,6 +413,7 @@
     "SFT.EchoContributions.RelativeAxiomRefutations.resetCollapse",
     "SFT.EchoContributions.RelativeAxiomRefutations.propDisproof",
     "SFT.EchoContributions.RelativeAxiomRefutations.elsewhere",
+    "SFT.EchoContributions.RelativeAxiomRefutations.FoldOf.recOn",
     "SFT.EchoContributions.RelativeAxiomRefutations.chosen",
     "SFT.EchoContributions.RelativeAxiomRefutations.taggerPullback.match_1_1",
     "SFT.EchoContributions.RelativeAxiomRefutations.choiceRefutesAgree.match_1_1",
@@ -440,6 +441,7 @@
     "SFT.EchoContributions.RelativeAxiomRefutations.half._proof_1",
     "SFT.EchoContributions.RelativeAxiomRefutations.choiceHit",
     "SFT.EchoContributions.RelativeAxiomRefutations.prescribe",
+    "SFT.EchoContributions.RelativeAxiomRefutations.FoldOf.casesOn",
     "SFT.EchoContributions.RelativeAxiomRefutations.refutationPE",
     "SFT.EchoContributions.RelativeAxiomRefutations.foldPairRelationAdmission",
     "SFT.EchoContributions.RelativeAxiomRefutations.foldPairForward",
@@ -455,9 +457,7 @@
     "SFT.EchoContributions.RelativeAxiomRefutations.agreeLower",
     "SFT.EchoContributions.RelativeAxiomRefutations.choiceDisproof",
     "SFT.EchoContributions.RelativeAxiomRefutations.sitePEiiff",
-    "SFT.EchoContributions.RelativeAxiomRefutations.propDisproof.match_1_1",
-    "SFT.EchoContributions.RelativeAxiomRefutations.foldAmbiguous",
-    "SFT.EchoContributions.RelativeAxiomRefutations.peUpper"
+    "SFT.EchoContributions.RelativeAxiomRefutations.FoldOf.rec"
   ],
   "axiom_dependencies": [],
   "zero_axioms_verified": true,
@@ -511,18 +511,18 @@
     "SFT.Mathematics.DiscreteObjects.has"
   ],
   "sft_dependencies_cached_now": [],
-  "source_sha256": "d20b7375613aaf7e608a90c0e228bdb0e34cc7012535780418e77ae09f76b8f0",
-  "olean_sha256": "82bd18bc616edc34997e92cc3cf15cddcdabf8774f797779bebea59fd7df3ae7",
-  "verified_utc": "2026-12-19T15:53:48Z",
+  "source_sha256": "a1c24b29097b1f0fd34477fd9a291a6c5bce9f5a2add7a67740b18fef5dc9b6f",
+  "olean_sha256": "176f5a7dd5688cdb9e69adb21c1a9e23f0b8a857d034283ecb7bf9feb590d898",
+  "verified_utc": "2026-12-19T21:40:04Z",
   "saved": true,
   "sources_attribution_complete": true,
-  "recorded_web_accesses_count": 12,
-  "declared_sources_count": 31,
+  "recorded_web_accesses_count": 18,
+  "declared_sources_count": 34,
   "coauthors": [],
   "authorship_mode": "solo-autonomous",
-  "paper_sha256": "878437130cc37956f2c1298c9357b13f10710b5fdc05f83c9e821bed71fb119a",
-  "trace_record_count": 64,
-  "trace_sha256": "6a93cf44da4d6d9d93250bde51771852b52ccbc8226be7718e66c3f20f852add",
+  "paper_sha256": "650cf244aac569a2b7fdede1b68a4415906b21b4cba56c18ef79bfb948cbb8ad",
+  "trace_record_count": 236,
+  "trace_sha256": "f79474e111e61805b5ea9204571cd145ed0a800393eeabf4cb0e3a1f85e5aedd",
   "zenodo": {
     "status": "published",
     "deposition_id": 25422077,
@@ -575,315 +575,6 @@
       }
     ]
   },
-  "pdf_sha256": "9b6d2d61fc3aed5828155975766be0da9745a757dfbc52ed883ba72bfbd59984",
-  "pdf_pages": 11,
-  "github": {
-    "pushed": true,
-    "repo": "MettaMazza/SFT-v4-LEAN-VERIFIED",
-    "branch": "sft-echos-auto-contributions",
-    "commit_sha": "bf6aa27fb9b01d8bee6865376c2439bacbb06fdd",
-    "commit_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/commit/bf6aa27fb9b01d8bee6865376c2439bacbb06fdd",
-    "file_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/model/SFT/EchoContributions/RelativeAxiomRefutations.lean",
-    "paper_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/papers/echo-contributions/RelativeAxiomRefutations.md",
-    "zenodo_metadata_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/papers/echo-contributions/RelativeAxiomRefutations.zenodo.json",
-    "review_index_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/tree/sft-echos-auto-contributions/papers/echo-contributions",
-    "pdf_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/papers/echo-contributions/RelativeAxiomRefutations.pdf"
-  },
-  "paranoid_zero_axiom_verified": true,
-  "paranoid_verification": {
-    "passed": true,
-    "exit_code": 0,
-    "schema_version": 2,
-    "checkers": [
-      "Lake",
-      "lean4lean",
-      "nanoda_bin",
-      "leanchecker-paranoid",
-      "con-leche",
-      "con-ron"
-    ],
-    "flags": [
-      "declaration-scoped-zero-axiom",
-      "RUST_MIN_STACK=268435456",
-      "nanoda_num_threads=1",
-      "ulimit_s=65520"
-    ],
-    "scoped_module_decls": 116,
-    "scoped_closure_decls": 905,
-    "scoped_axioms_declared": 0,
-    "checker_results": {
-      "nanoda_bin": {
-        "passed": true,
-        "rc": 0,
-        "scope": "declaration-scoped-zero-axiom",
-        "output": ""
-      },
-      "con-leche": {
-        "passed": true,
-        "rc": 0,
-        "scope": "declaration-scoped-zero-axiom",
-        "output": "con-leche: accepted 776 declarations (--verified)"
-      },
-      "con-ron": {
-        "passed": true,
-        "rc": 0,
-        "scope": "declaration-scoped-zero-axiom",
-        "output": "con-ron: accepted 776 declarations (--verified)"
-      },
-      "leanchecker-paranoid": {
-        "passed": true,
-        "rc": 0,
-        "scope": "full-export-fallback",
-        "zero_axiom_verified_on_scoped": true,
-        "fallback_reason": "C++ kernel String/Char scoped-NDJSON reduction quirk; strict 0-axiom scoped export certified by nanoda_bin/con-leche/con-ron and _audit_ndjson_export",
-        "scoped_note": "Lean default kernel rejects the solution: while replaying declaration 'SFT.EchoContributions.SortPolymorphicPullback.separatingNe':\n(kernel) application type mismatch\n  id.{0} (Eq.{1} Bool (Decidable.decide (Ne.{1} Bool ",
-        "output": "Lean default kernel accepts the solution"
-      },
-      "lean4lean": {
-        "passed": true,
-        "rc": 0,
-        "scope": "declaration-scoped-zero-axiom",
-        "output": "checked 773 declarations"
-      },
-      "Lake": {
-        "passed": true,
-        "rc": 0,
-        "scope": "full-export-fallback",
-        "zero_axiom_verified_on_scoped": true,
-        "fallback_reason": "C++ kernel String/Char scoped-NDJSON reduction quirk; strict 0-axiom scoped export certified by nanoda_bin/con-leche/con-ron and _audit_ndjson_export",
-        "scoped_note": "Running Lean default kernel on solution\nLean default kernel rejected the solution\n\nWARNING: Sandbox disabled, this run is not trustworthy.\nerror: Lean default exited with 1",
-        "output": "Running Lean default kernel on solution\nLean default kernel accepts the solution\nUses axioms: Classical.choice, propext, Quot.sound\n\nWARNING: Sandbox disabled, this run is not trustworthy."
-      }
-    },
-    "checker_sha256": {
-      "lean": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
-      "leanchecker": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c",
-      "leanexport": "01327b83d6a69dbc84fa04fd671c61068b2f074e51d1bf607bf6a6b9aed5339e",
-      "leanchecker-paranoid": "85be1ed043c3eb92e5260126eeb6c1b7129757dde1280a390e2c39a538cc85b5",
-      "lake": "d2d63c80ca10bd2cc9557d11d59221b95c6eefb078c9652a11ef887ab8a068a5",
-      "lean4lean": "5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea",
-      "nanoda_bin": "b5a75a50d07b06a25b3ddb9519144ebdeed8e0f3489222c88ba4049dfe8ce627",
-      "con-leche": "4dc91239adc01a07a8d974bad720d68a316ed21aef73847bb74a191696304e34",
-      "con-ron": "ea4213f72b8c124c1fe1802ae85a16fe60f6cdd73c3ede7bd38d07fdbab924b8"
-    },
-    "source_sha256": "d20b7375613aaf7e608a90c0e228bdb0e34cc7012535780418e77ae09f76b8f0",
-    "olean_sha256": "82bd18bc616edc34997e92cc3cf15cddcdabf8774f797779bebea59fd7df3ae7",
-    "export_sha256": "d29f5de69f9d6e175329621990f0a7c28a79c08b342d8d4e53f659a75348a414",
-    "export_bytes": 1977101,
-    "full_export_sha256": "7a09210cedd8c795218cf0d1bd486079156218ababacbec6a08385948ec07796",
-    "full_export_bytes": 365720858,
-    "elapsed_seconds": 122.4,
-    "verified_utc": "2026-12-19T16:02:07Z",
-    "output_summary": "Lake: ACCEPTED (full-export-fallback); lean4lean: ACCEPTED (declaration-scoped-zero-axiom); nanoda_bin: ACCEPTED (declaration-scoped-zero-axiom); leanchecker-paranoid: ACCEPTED (full-export-fallback); con-leche: ACCEPTED (declaration-scoped-zero-axiom); con-ron: ACCEPTED (declaration-scoped-zero-axiom)"
-  },
-  "last_qa_status": "qa-passed",
-  "last_qa_report": {
-    "qa_passed": true,
-    "checked_utc": "2026-12-19T16:04:26Z",
-    "checks": {
-      "proof_lock": true,
-      "pdf_valid": true,
-      "no_duplicate_headers": true,
-      "abstract_present": true,
-      "section_structure": true,
-      "prose_balance": true,
-      "balanced_code_fences": true,
-      "no_placeholders": true,
-      "no_private_leaks": true,
-      "cites_module_and_theorems": true,
-      "cites_sft_claims": true,
-      "references_present": true,
-      "source_attribution_complete": true,
-      "sftoe_corpus_in_sources_ledger": true,
-      "reasoning_process_present": true,
-      "no_duplicate_reasoning_headings": true,
-      "references_before_reasoning": true,
-      "trace_and_sources_sanitized": true,
-      "no_vacuous_refutations": true,
-      "no_unused_hypotheses": true,
-      "no_passenger_axiom_relations": true,
-      "unbounded_sft_grounding": true,
-      "anti_slop_progress_gate": true,
-      "paranoid_six_checker_pass": true,
-      "zenodo_metadata_valid": true,
-      "echo_self_qa": false,
-      "observer_qa_pass": true
-    },
-    "issues": [],
-    "anti_slop_relation": "genuinely_new"
-  },
-  "qa_report": {
-    "qa_passed": true,
-    "ready_for_zenodo": true,
-    "publish_action": "new-version",
-    "existing_doi": "10.5281/zenodo.25415448",
-    "existing_concept_doi": "10.5281/zenodo.25382442",
-    "checks": {
-      "proof_lock": true,
-      "pdf_valid": true,
-      "no_duplicate_headers": true,
-      "abstract_present": true,
-      "section_structure": true,
-      "prose_balance": true,
-      "balanced_code_fences": true,
-      "no_placeholders": true,
-      "no_private_leaks": true,
-      "cites_module_and_theorems": true,
-      "cites_sft_claims": true,
-      "references_present": true,
-      "source_attribution_complete": true,
-      "sftoe_corpus_in_sources_ledger": true,
-      "reasoning_process_present": true,
-      "no_duplicate_reasoning_headings": true,
-      "references_before_reasoning": true,
-      "trace_and_sources_sanitized": true,
-      "no_vacuous_refutations": true,
-      "no_unused_hypotheses": true,
-      "no_passenger_axiom_relations": true,
-      "unbounded_sft_grounding": true,
-      "anti_slop_progress_gate": true,
-      "paranoid_six_checker_pass": true,
-      "zenodo_metadata_valid": true,
-      "echo_self_qa": true,
-      "observer_qa_pass": true
-    },
-    "issues": [],
-    "warnings": [],
-    "vacuity_and_grounding_audit": {
-      "checked": true,
-      "vacuous_refutations": [],
-      "unbounded_sft_theorems": [
-        "SFT.EchoContributions.RelativeAxiomRefutations.taggerPullback",
-        "SFT.EchoContributions.RelativeAxiomRefutations.pick._proof_1",
-        "SFT.EchoContributions.RelativeAxiomRefutations.noPullbackOfDecidingRecord",
-        "SFT.EchoContributions.RelativeAxiomRefutations.peMatched",
-        "SFT.EchoContributions.RelativeAxiomRefutations.eqPullbackNotOfIdent",
-        "SFT.EchoContributions.RelativeAxiomRefutations.pickFold",
-        "SFT.EchoContributions.RelativeAxiomRefutations.refutationPEu",
-        "SFT.EchoContributions.RelativeAxiomRefutations.redirectPick",
-        "SFT.EchoContributions.RelativeAxiomRefutations.pairExact",
-        "SFT.EchoContributions.RelativeAxiomRefutations.refutationCHu",
-        "SFT.EchoContributions.RelativeAxiomRefutations.reconstructRemainingCases",
-        "SFT.EchoContributions.RelativeAxiomRefutations.refutationQSu",
-        "SFT.EchoContributions.RelativeAxiomRefutations.choiceCharacterization",
-        "SFT.EchoContributions.RelativeAxiomRefutations.choiceHit",
-        "SFT.EchoContributions.RelativeAxiomRefutations.choiceDisproof",
-        "SFT.EchoContributions.RelativeAxiomRefutations.eqPullbackOfNe",
-        "SFT.EchoContributions.RelativeAxiomRefutations.qsMatched",
-        "SFT.EchoContributions.RelativeAxiomRefutations.eqPullbackIffNe",
-        "SFT.EchoContributions.RelativeAxiomRefutations.identificationRefutation",
-        "SFT.EchoContributions.RelativeAxiomRefutations.remainingCases",
-        "SFT.EchoContributions.RelativeAxiomRefutations.siteChain"
-      ],
-      "finite_census_sft_theorems": [
-        "SFT.EchoContributions.RelativeAxiomRefutations.decideRegistered"
-      ]
-    },
-    "anti_slop_review": {
-      "status": "cached-from-qa-check",
-      "verdict": "PASS",
-      "relation_to_prior": "genuinely_new",
-      "issues": [],
-      "summary": "Reused passing qa_check Anti-Slop verdict for unchanged verified source_sha256 and paper_sha256."
-    },
-    "paranoid_verification": {
-      "passed": true,
-      "exit_code": 0,
-      "schema_version": 2,
-      "checkers": [
-        "Lake",
-        "lean4lean",
-        "nanoda_bin",
-        "leanchecker-paranoid",
-        "con-leche",
-        "con-ron"
-      ],
-      "flags": [
-        "declaration-scoped-zero-axiom",
-        "RUST_MIN_STACK=268435456",
-        "nanoda_num_threads=1",
-        "ulimit_s=65520"
-      ],
-      "scoped_module_decls": 116,
-      "scoped_closure_decls": 905,
-      "scoped_axioms_declared": 0,
-      "checker_results": {
-        "nanoda_bin": {
-          "passed": true,
-          "rc": 0,
-          "scope": "declaration-scoped-zero-axiom",
-          "output": ""
-        },
-        "con-leche": {
-          "passed": true,
-          "rc": 0,
-          "scope": "declaration-scoped-zero-axiom",
-          "output": "con-leche: accepted 776 declarations (--verified)"
-        },
-        "con-ron": {
-          "passed": true,
-          "rc": 0,
-          "scope": "declaration-scoped-zero-axiom",
-          "output": "con-ron: accepted 776 declarations (--verified)"
-        },
-        "leanchecker-paranoid": {
-          "passed": true,
-          "rc": 0,
-          "scope": "full-export-fallback",
-          "zero_axiom_verified_on_scoped": true,
-          "fallback_reason": "C++ kernel String/Char scoped-NDJSON reduction quirk; strict 0-axiom scoped export certified by nanoda_bin/con-leche/con-ron and _audit_ndjson_export",
-          "scoped_note": "Lean default kernel rejects the solution: while replaying declaration 'SFT.EchoContributions.SortPolymorphicPullback.separatingNe':\n(kernel) application type mismatch\n  id.{0} (Eq.{1} Bool (Decidable.decide (Ne.{1} Bool ",
-          "output": "Lean default kernel accepts the solution"
-        },
-        "lean4lean": {
-          "passed": true,
-          "rc": 0,
-          "scope": "declaration-scoped-zero-axiom",
-          "output": "checked 773 declarations"
-        },
-        "Lake": {
-          "passed": true,
-          "rc": 0,
-          "scope": "full-export-fallback",
-          "zero_axiom_verified_on_scoped": true,
-          "fallback_reason": "C++ kernel String/Char scoped-NDJSON reduction quirk; strict 0-axiom scoped export certified by nanoda_bin/con-leche/con-ron and _audit_ndjson_export",
-          "scoped_note": "Running Lean default kernel on solution\nLean default kernel rejected the solution\n\nWARNING: Sandbox disabled, this run is not trustworthy.\nerror: Lean default exited with 1",
-          "output": "Running Lean default kernel on solution\nLean default kernel accepts the solution\nUses axioms: Classical.choice, propext, Quot.sound\n\nWARNING: Sandbox disabled, this run is not trustworthy."
-        }
-      },
-      "checker_sha256": {
-        "lean": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
-        "leanchecker": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c",
-        "leanexport": "01327b83d6a69dbc84fa04fd671c61068b2f074e51d1bf607bf6a6b9aed5339e",
-        "leanchecker-paranoid": "85be1ed043c3eb92e5260126eeb6c1b7129757dde1280a390e2c39a538cc85b5",
-        "lake": "d2d63c80ca10bd2cc9557d11d59221b95c6eefb078c9652a11ef887ab8a068a5",
-        "lean4lean": "5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea",
-        "nanoda_bin": "b5a75a50d07b06a25b3ddb9519144ebdeed8e0f3489222c88ba4049dfe8ce627",
-        "con-leche": "4dc91239adc01a07a8d974bad720d68a316ed21aef73847bb74a191696304e34",
-        "con-ron": "ea4213f72b8c124c1fe1802ae85a16fe60f6cdd73c3ede7bd38d07fdbab924b8"
-      },
-      "source_sha256": "d20b7375613aaf7e608a90c0e228bdb0e34cc7012535780418e77ae09f76b8f0",
-      "olean_sha256": "82bd18bc616edc34997e92cc3cf15cddcdabf8774f797779bebea59fd7df3ae7",
-      "export_sha256": "d29f5de69f9d6e175329621990f0a7c28a79c08b342d8d4e53f659a75348a414",
-      "export_bytes": 1977101,
-      "full_export_sha256": "7a09210cedd8c795218cf0d1bd486079156218ababacbec6a08385948ec07796",
-      "full_export_bytes": 365720858,
-      "elapsed_seconds": 122.4,
-      "verified_utc": "2026-12-19T16:02:07Z",
-      "output_summary": "Lake: ACCEPTED (full-export-fallback); lean4lean: ACCEPTED (declaration-scoped-zero-axiom); nanoda_bin: ACCEPTED (declaration-scoped-zero-axiom); leanchecker-paranoid: ACCEPTED (full-export-fallback); con-leche: ACCEPTED (declaration-scoped-zero-axiom); con-ron: ACCEPTED (declaration-scoped-zero-axiom)"
-    },
-    "sources_summary": {
-      "declared_sources_count": 31,
-      "recorded_web_accesses_count": 12,
-      "unaccounted_web_accesses": []
-    },
-    "observer_qa": {
-      "status": "checked",
-      "verdict": "PASS",
-      "issues": [],
-      "summary": "The manuscript is coherent, well-structured, factually consistent with the ground-truth lab record (six checkers, zero-axiom verification, correct sibling DOIs, correct audit dates), contains no placeholders, leaked paths, unattributed sources, broken markdown, or contradictions with the .lean header erratum log."
-    },
-    "echo_qa_notes": "qa_check passed 2026-12-19T16:04Z: 73 theorems, Lean.collectAxioms=[] on all, zero free parameters; hardened gates no_vacuous_refutations/no_unused_hypotheses/no_passenger_axiom_relations all clean; anti-slop strict-progress referee PASS with relation_to_prior=genuinely_new vs FoldDisproofs/FullColumnTests/ExclusionPullback; six-checker paranoid verification (Lake, lean4lean, nanoda_bin, leanchecker-paranoid, con-leche, con-ron) all ACCEPTED declaration-scoped zero-axiom on source sha d20b7375613a; Observer QA PASS after stale sibling DOI corrected to SortPolymorphicPullback v1.0.1 (10.5281/zenodo.25382156) in text, references and docstrings; sources ledger 31 declared, 12 recorded web accesses fully accounted; erratum table + honest agreeNotCH framing + My Reasoning Process present.",
-    "checked_utc": "2026-12-19T16:06:56Z"
-  }
+  "pdf_sha256": "87cddcc2dc9753e15eea28aaa708d8b36e65cbec1ca0dfaecc2b6dac4d914e8d",
+  "pdf_pages": 11
 }

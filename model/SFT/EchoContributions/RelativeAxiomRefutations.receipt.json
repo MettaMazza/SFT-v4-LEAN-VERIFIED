@@ -4,8 +4,8 @@
   "name": "RelativeAxiomRefutations",
   "lean_version": "4.35.0",
   "paper_title": "Identifications Kill Pullbacks: Relational Refutations of Propositional Extensionality, Quotient Soundness and the Choice Cluster over the Sealed SFT Core, with the Equality-Pullback Characterization and Functional Recovery",
-  "claim_summary": "Relational identification refutations of the three standard optional axioms over the sealed SFT core: the equality-relation specialization of the Sort-polymorphic relational pullback is characterized exactly by disequality, PullsBack (Eq) a b x y u \u2194 a \u2260 b, at any carrier universes, any identifier pair, and every separating exclusion record; consequently any identification principle conjoined with the relational pullback at its identification site refutes \u2014 instantiated at the three sealed sites (membership-proposition pair, reset quotient classes, fold-fibre inhabitation presentations) \u2014 with",
-  "gap_addressed": "The earlier draft of this module refuted propositional extensionality, quotient soundness and the choice cluster through Bool-valued tagger obligations (Prop \u2192 Bool, Quot r \u2192 Bool, functionals out of Nonempty), which publication QA correctly judged a weakened functional shadow of Smith's fully relational implements obligation in work/fold-membership/descent/premise-search/ExclusionPullback.lean (sha256 7600be10\u2026), whose law already characterizes the relational pullback over exclusion records. Nothing in the sealed cluster or in the published contributions connected the axioms themselves to the",
+  "claim_summary": "v1.1.0 erratum-and-extension: relational identification refutations of propositional extensionality, quotient soundness and the choice cluster over the sealed SFT core, rebuilt after an independent kernel audit. The PE site moves to two provably equivalent but NOT definitionally equal projection identities; the choice cluster is refuted through a genuine Type-sorted choice functional CH on the fold fibre with a bidirectional relative refutation; and a concrete sealed fold-pair model wires the relational pullback to the running reconstructor: PullsBack G l r srcQ srcT u iff reconstructRemaining",
+  "gap_addressed": "The independent kernel audit of 18 December 2026 (audit-2026-12-18-relative-axiom-refutations-v1.1.0) found the published v1.0.0 (DOI 10.5281/zenodo.25382443) vacuous at two of its three sites: the PE columns collapsed by rfl because both fold projections normalize to the same sealed half, and the AC site rested on a PI obligation that Lean 4.35.0 builds into definitional equality with zero axioms, so no choice functional ever entered; its prose also wrongly derived proof irrelevance from Quot.sound. The audit further noted the Eq specialization was never wired to a running inverse-problem rec",
   "related_claim_ids": [
     "SFT-ROOT-THERE-IS-NO-NOTHING",
     "SFT-COMP-SCI-INVERSE-PROBLEM-001",
@@ -13,48 +13,77 @@
     "SFT-FOUNDATION-FOLD-001",
     "SFT-FOUNDATION-EXACT-OPERATIONS-001"
   ],
-  "theorem_count": 31,
+  "theorem_count": 64,
   "theorems": [
-    "SFT.EchoContributions.RelativeAxiomRefutations.refutationAC",
     "SFT.EchoContributions.RelativeAxiomRefutations.taggerPullback",
+    "SFT.EchoContributions.RelativeAxiomRefutations.decideReconstructs",
     "SFT.EchoContributions.RelativeAxiomRefutations.sourcesDistinct",
-    "SFT.EchoContributions.RelativeAxiomRefutations.siteACiiff",
+    "SFT.EchoContributions.RelativeAxiomRefutations.pick._proof_1",
+    "SFT.EchoContributions.RelativeAxiomRefutations.refutationCH",
+    "SFT.EchoContributions.RelativeAxiomRefutations.foldPairObservationAdmission",
+    "SFT.EchoContributions.RelativeAxiomRefutations.decideNotNone",
+    "SFT.EchoContributions.RelativeAxiomRefutations.memDenTrue",
+    "SFT.EchoContributions.RelativeAxiomRefutations.foldPairSourceAdmission",
+    "SFT.EchoContributions.RelativeAxiomRefutations.noPullbackOfDecidingRecord",
+    "_private.SFT.EchoContributions.RelativeAxiomRefutations.0.SFT.EchoContributions.RelativeAxiomRefutations.boolEqOfFalseIff",
     "SFT.EchoContributions.RelativeAxiomRefutations.eqPullbackNotOfIdent",
-    "SFT.EchoContributions.RelativeAxiomRefutations.memLowerTrue",
+    "SFT.EchoContributions.RelativeAxiomRefutations.pickFold",
     "SFT.EchoContributions.RelativeAxiomRefutations.foldCollapseThreeQuarter",
+    "SFT.EchoContributions.RelativeAxiomRefutations.decideRegistered",
+    "SFT.EchoContributions.RelativeAxiomRefutations.agreeRefutesChoice",
     "SFT.EchoContributions.RelativeAxiomRefutations.functionalPEDisproof",
     "SFT.EchoContributions.RelativeAxiomRefutations.refutationPEu",
+    "SFT.EchoContributions.RelativeAxiomRefutations.redirectPick",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceDisproofExists",
     "SFT.EchoContributions.RelativeAxiomRefutations.resetCollapse",
+    "SFT.EchoContributions.RelativeAxiomRefutations.elsewhere",
     "SFT.EchoContributions.RelativeAxiomRefutations.functionalQSDisproof",
-    "SFT.EchoContributions.RelativeAxiomRefutations.witnessUpper",
+    "SFT.EchoContributions.RelativeAxiomRefutations.pairExact",
+    "SFT.EchoContributions.RelativeAxiomRefutations.compare._proof_2",
     "SFT.EchoContributions.RelativeAxiomRefutations.sourcesDisequalityPullback",
-    "SFT.EchoContributions.RelativeAxiomRefutations.functionalACDisproof",
+    "SFT.EchoContributions.RelativeAxiomRefutations.decideSeparating",
+    "SFT.EchoContributions.RelativeAxiomRefutations.refutationCHu",
+    "SFT.EchoContributions.RelativeAxiomRefutations.reconstructRemainingCases",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceRealizesPullback",
+    "SFT.EchoContributions.RelativeAxiomRefutations.peIdent",
     "SFT.EchoContributions.RelativeAxiomRefutations.refutationQSu",
     "SFT.EchoContributions.RelativeAxiomRefutations.half._proof_2",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceCharacterization",
     "SFT.EchoContributions.RelativeAxiomRefutations.half._proof_1",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceHit",
     "SFT.EchoContributions.RelativeAxiomRefutations.refutationPE",
+    "SFT.EchoContributions.RelativeAxiomRefutations.foldPairRelationAdmission",
     "SFT.EchoContributions.RelativeAxiomRefutations.refutationQS",
-    "SFT.EchoContributions.RelativeAxiomRefutations.witnessLower",
+    "SFT.EchoContributions.RelativeAxiomRefutations.correct",
+    "SFT.EchoContributions.RelativeAxiomRefutations.fibreDistinct",
     "_private.SFT.EchoContributions.RelativeAxiomRefutations.0.SFT.EchoContributions.RelativeAxiomRefutations.boolSplitFalse",
+    "SFT.EchoContributions.RelativeAxiomRefutations.prescribe._proof_1",
+    "SFT.EchoContributions.RelativeAxiomRefutations.here",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceDisproof",
     "SFT.EchoContributions.RelativeAxiomRefutations.sitePEiiff",
+    "SFT.EchoContributions.RelativeAxiomRefutations.foldAmbiguous",
     "SFT.EchoContributions.RelativeAxiomRefutations.eqPullbackOfNe",
     "SFT.EchoContributions.RelativeAxiomRefutations.siteQSiiff",
     "_private.SFT.EchoContributions.RelativeAxiomRefutations.0.SFT.EchoContributions.RelativeAxiomRefutations.notFalseOfTrue",
     "SFT.EchoContributions.RelativeAxiomRefutations.foldCollapseQuarter",
-    "SFT.EchoContributions.RelativeAxiomRefutations.memUpperTrue",
-    "SFT.EchoContributions.RelativeAxiomRefutations.refutationACu",
+    "SFT.EchoContributions.RelativeAxiomRefutations.decideAnswers",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceRefutesAgree",
+    "SFT.EchoContributions.RelativeAxiomRefutations.foldPairCollapse",
+    "SFT.EchoContributions.RelativeAxiomRefutations.memNumTrue",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceMatched",
+    "SFT.EchoContributions.RelativeAxiomRefutations.compare._proof_1",
     "SFT.EchoContributions.RelativeAxiomRefutations.eqPullbackIffNe",
     "SFT.EchoContributions.RelativeAxiomRefutations.identificationRefutation",
-    "_private.SFT.EchoContributions.RelativeAxiomRefutations.0.SFT.EchoContributions.RelativeAxiomRefutations.boolSplitTrue"
+    "SFT.EchoContributions.RelativeAxiomRefutations.remainingCases"
   ],
   "theorem_axioms": [
     {
       "axioms": [],
-      "name": "SFT.EchoContributions.RelativeAxiomRefutations.refutationAC"
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.taggerPullback"
     },
     {
       "axioms": [],
-      "name": "SFT.EchoContributions.RelativeAxiomRefutations.taggerPullback"
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.decideReconstructs"
     },
     {
       "axioms": [],
@@ -62,7 +91,35 @@
     },
     {
       "axioms": [],
-      "name": "SFT.EchoContributions.RelativeAxiomRefutations.siteACiiff"
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.pick._proof_1"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.refutationCH"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.foldPairObservationAdmission"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.decideNotNone"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.memDenTrue"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.foldPairSourceAdmission"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.noPullbackOfDecidingRecord"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.RelativeAxiomRefutations.0.SFT.EchoContributions.RelativeAxiomRefutations.boolEqOfFalseIff"
     },
     {
       "axioms": [],
@@ -70,11 +127,19 @@
     },
     {
       "axioms": [],
-      "name": "SFT.EchoContributions.RelativeAxiomRefutations.memLowerTrue"
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.pickFold"
     },
     {
       "axioms": [],
       "name": "SFT.EchoContributions.RelativeAxiomRefutations.foldCollapseThreeQuarter"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.decideRegistered"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.agreeRefutesChoice"
     },
     {
       "axioms": [],
@@ -86,7 +151,19 @@
     },
     {
       "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.redirectPick"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.choiceDisproofExists"
+    },
+    {
+      "axioms": [],
       "name": "SFT.EchoContributions.RelativeAxiomRefutations.resetCollapse"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.elsewhere"
     },
     {
       "axioms": [],
@@ -94,7 +171,11 @@
     },
     {
       "axioms": [],
-      "name": "SFT.EchoContributions.RelativeAxiomRefutations.witnessUpper"
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.pairExact"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.compare._proof_2"
     },
     {
       "axioms": [],
@@ -102,7 +183,23 @@
     },
     {
       "axioms": [],
-      "name": "SFT.EchoContributions.RelativeAxiomRefutations.functionalACDisproof"
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.decideSeparating"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.refutationCHu"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.reconstructRemainingCases"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.choiceRealizesPullback"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.peIdent"
     },
     {
       "axioms": [],
@@ -114,7 +211,15 @@
     },
     {
       "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.choiceCharacterization"
+    },
+    {
+      "axioms": [],
       "name": "SFT.EchoContributions.RelativeAxiomRefutations.half._proof_1"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.choiceHit"
     },
     {
       "axioms": [],
@@ -122,11 +227,19 @@
     },
     {
       "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.foldPairRelationAdmission"
+    },
+    {
+      "axioms": [],
       "name": "SFT.EchoContributions.RelativeAxiomRefutations.refutationQS"
     },
     {
       "axioms": [],
-      "name": "SFT.EchoContributions.RelativeAxiomRefutations.witnessLower"
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.correct"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.fibreDistinct"
     },
     {
       "axioms": [],
@@ -134,7 +247,23 @@
     },
     {
       "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.prescribe._proof_1"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.here"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.choiceDisproof"
+    },
+    {
+      "axioms": [],
       "name": "SFT.EchoContributions.RelativeAxiomRefutations.sitePEiiff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.foldAmbiguous"
     },
     {
       "axioms": [],
@@ -154,11 +283,27 @@
     },
     {
       "axioms": [],
-      "name": "SFT.EchoContributions.RelativeAxiomRefutations.memUpperTrue"
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.decideAnswers"
     },
     {
       "axioms": [],
-      "name": "SFT.EchoContributions.RelativeAxiomRefutations.refutationACu"
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.choiceRefutesAgree"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.foldPairCollapse"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.memNumTrue"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.choiceMatched"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.compare._proof_1"
     },
     {
       "axioms": [],
@@ -170,18 +315,54 @@
     },
     {
       "axioms": [],
-      "name": "_private.SFT.EchoContributions.RelativeAxiomRefutations.0.SFT.EchoContributions.RelativeAxiomRefutations.boolSplitTrue"
+      "name": "SFT.EchoContributions.RelativeAxiomRefutations.remainingCases"
     }
   ],
   "substantive_sft_theorems": [
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceCharacterization",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceDisproof",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceHit",
+    "SFT.EchoContributions.RelativeAxiomRefutations.decideRegistered",
     "SFT.EchoContributions.RelativeAxiomRefutations.eqPullbackIffNe",
     "SFT.EchoContributions.RelativeAxiomRefutations.eqPullbackNotOfIdent",
     "SFT.EchoContributions.RelativeAxiomRefutations.eqPullbackOfNe",
     "SFT.EchoContributions.RelativeAxiomRefutations.identificationRefutation",
-    "SFT.EchoContributions.RelativeAxiomRefutations.refutationACu",
+    "SFT.EchoContributions.RelativeAxiomRefutations.noPullbackOfDecidingRecord",
+    "SFT.EchoContributions.RelativeAxiomRefutations.pairExact",
+    "SFT.EchoContributions.RelativeAxiomRefutations.pick._proof_1",
+    "SFT.EchoContributions.RelativeAxiomRefutations.pickFold",
+    "SFT.EchoContributions.RelativeAxiomRefutations.reconstructRemainingCases",
+    "SFT.EchoContributions.RelativeAxiomRefutations.redirectPick",
+    "SFT.EchoContributions.RelativeAxiomRefutations.refutationCHu",
     "SFT.EchoContributions.RelativeAxiomRefutations.refutationPEu",
     "SFT.EchoContributions.RelativeAxiomRefutations.refutationQSu",
+    "SFT.EchoContributions.RelativeAxiomRefutations.remainingCases",
+    "SFT.EchoContributions.RelativeAxiomRefutations.siteChain",
     "SFT.EchoContributions.RelativeAxiomRefutations.taggerPullback"
+  ],
+  "unbounded_sft_theorems": [
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceCharacterization",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceDisproof",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceHit",
+    "SFT.EchoContributions.RelativeAxiomRefutations.eqPullbackIffNe",
+    "SFT.EchoContributions.RelativeAxiomRefutations.eqPullbackNotOfIdent",
+    "SFT.EchoContributions.RelativeAxiomRefutations.eqPullbackOfNe",
+    "SFT.EchoContributions.RelativeAxiomRefutations.identificationRefutation",
+    "SFT.EchoContributions.RelativeAxiomRefutations.noPullbackOfDecidingRecord",
+    "SFT.EchoContributions.RelativeAxiomRefutations.pairExact",
+    "SFT.EchoContributions.RelativeAxiomRefutations.pick._proof_1",
+    "SFT.EchoContributions.RelativeAxiomRefutations.pickFold",
+    "SFT.EchoContributions.RelativeAxiomRefutations.reconstructRemainingCases",
+    "SFT.EchoContributions.RelativeAxiomRefutations.redirectPick",
+    "SFT.EchoContributions.RelativeAxiomRefutations.refutationCHu",
+    "SFT.EchoContributions.RelativeAxiomRefutations.refutationPEu",
+    "SFT.EchoContributions.RelativeAxiomRefutations.refutationQSu",
+    "SFT.EchoContributions.RelativeAxiomRefutations.remainingCases",
+    "SFT.EchoContributions.RelativeAxiomRefutations.siteChain",
+    "SFT.EchoContributions.RelativeAxiomRefutations.taggerPullback"
+  ],
+  "finite_census_sft_theorems": [
+    "SFT.EchoContributions.RelativeAxiomRefutations.decideRegistered"
   ],
   "substantive_sft_modules": [
     "SFT.Computation.InverseProblem",
@@ -190,53 +371,89 @@
     "SFT.Foundation.ExactPartCarrier",
     "SFT.Mathematics.DiscreteObjects"
   ],
-  "declaration_count": 45,
+  "vacuous_refutations": [],
+  "declaration_count": 103,
   "declarations": [
-    "SFT.EchoContributions.RelativeAxiomRefutations.refutationAC",
+    "SFT.EchoContributions.RelativeAxiomRefutations.compare",
     "SFT.EchoContributions.RelativeAxiomRefutations.taggerPullback",
+    "SFT.EchoContributions.RelativeAxiomRefutations.redirect",
+    "SFT.EchoContributions.RelativeAxiomRefutations.decideReconstructs",
     "SFT.EchoContributions.RelativeAxiomRefutations.sourcesDistinct",
-    "SFT.EchoContributions.RelativeAxiomRefutations.functionalACDisproof.match_1_1",
+    "SFT.EchoContributions.RelativeAxiomRefutations.srcT",
+    "SFT.EchoContributions.RelativeAxiomRefutations.pick._proof_1",
+    "SFT.EchoContributions.RelativeAxiomRefutations.refutationCH",
+    "SFT.EchoContributions.RelativeAxiomRefutations.foldPairObservationAdmission",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceDisproofExists.match_1_1",
+    "SFT.EchoContributions.RelativeAxiomRefutations.decideNotNone",
     "SFT.EchoContributions.RelativeAxiomRefutations.half",
+    "SFT.EchoContributions.RelativeAxiomRefutations.memDenTrue",
     "SFT.EchoContributions.RelativeAxiomRefutations.PE",
-    "SFT.EchoContributions.RelativeAxiomRefutations.siteACiiff",
+    "SFT.EchoContributions.RelativeAxiomRefutations.foldPairSourceAdmission",
+    "SFT.EchoContributions.RelativeAxiomRefutations.noPullbackOfDecidingRecord",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceMatched.match_1_3",
+    "_private.SFT.EchoContributions.RelativeAxiomRefutations.0.SFT.EchoContributions.RelativeAxiomRefutations.boolEqOfFalseIff",
+    "SFT.EchoContributions.RelativeAxiomRefutations.memDen",
+    "SFT.EchoContributions.RelativeAxiomRefutations.srcQ",
     "SFT.EchoContributions.RelativeAxiomRefutations.eqPullbackNotOfIdent",
-    "SFT.EchoContributions.RelativeAxiomRefutations.memLowerTrue",
+    "SFT.EchoContributions.RelativeAxiomRefutations.pickFold",
     "SFT.EchoContributions.RelativeAxiomRefutations.foldCollapseThreeQuarter",
+    "SFT.EchoContributions.RelativeAxiomRefutations.decideRegistered",
+    "SFT.EchoContributions.RelativeAxiomRefutations.agreeRefutesChoice",
     "SFT.EchoContributions.RelativeAxiomRefutations.functionalPEDisproof",
-    "SFT.EchoContributions.RelativeAxiomRefutations.memUpper",
     "SFT.EchoContributions.RelativeAxiomRefutations.refutationPEu",
+    "SFT.EchoContributions.RelativeAxiomRefutations.redirectPick",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceDisproofExists",
     "SFT.EchoContributions.RelativeAxiomRefutations.resetCollapse",
+    "SFT.EchoContributions.RelativeAxiomRefutations.elsewhere",
+    "SFT.EchoContributions.RelativeAxiomRefutations.chosen",
     "SFT.EchoContributions.RelativeAxiomRefutations.taggerPullback.match_1_1",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceRefutesAgree.match_1_1",
     "SFT.EchoContributions.RelativeAxiomRefutations.functionalQSDisproof",
-    "SFT.EchoContributions.RelativeAxiomRefutations.witnessUpper",
+    "SFT.EchoContributions.RelativeAxiomRefutations.memNum",
     "SFT.EchoContributions.RelativeAxiomRefutations.QS",
     "SFT.EchoContributions.RelativeAxiomRefutations.sourceFiber",
+    "SFT.EchoContributions.RelativeAxiomRefutations.obsHalf",
+    "SFT.EchoContributions.RelativeAxiomRefutations.pairExact",
+    "SFT.EchoContributions.RelativeAxiomRefutations.compare._proof_2",
+    "SFT.EchoContributions.RelativeAxiomRefutations.uDecide",
     "SFT.EchoContributions.RelativeAxiomRefutations.sourcesDisequalityPullback",
     "SFT.EchoContributions.RelativeAxiomRefutations.identificationRefutation.match_1_1",
-    "SFT.EchoContributions.RelativeAxiomRefutations.functionalACDisproof",
+    "SFT.EchoContributions.RelativeAxiomRefutations.decideSeparating",
+    "SFT.EchoContributions.RelativeAxiomRefutations.refutationCHu",
+    "SFT.EchoContributions.RelativeAxiomRefutations.reconstructRemainingCases",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceRealizesPullback",
+    "SFT.EchoContributions.RelativeAxiomRefutations.foldPairModel",
+    "SFT.EchoContributions.RelativeAxiomRefutations.peIdent",
     "SFT.EchoContributions.RelativeAxiomRefutations.refutationQSu",
     "SFT.EchoContributions.RelativeAxiomRefutations.half._proof_2",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceCharacterization",
     "SFT.EchoContributions.RelativeAxiomRefutations.half._proof_1",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceHit",
+    "SFT.EchoContributions.RelativeAxiomRefutations.prescribe",
     "SFT.EchoContributions.RelativeAxiomRefutations.refutationPE",
+    "SFT.EchoContributions.RelativeAxiomRefutations.foldPairRelationAdmission",
+    "SFT.EchoContributions.RelativeAxiomRefutations.foldPairForward",
     "SFT.EchoContributions.RelativeAxiomRefutations.eqPullbackOfNe.match_1_1",
     "SFT.EchoContributions.RelativeAxiomRefutations.refutationQS",
-    "SFT.EchoContributions.RelativeAxiomRefutations.witnessLower",
     "SFT.EchoContributions.RelativeAxiomRefutations.resetEq",
+    "SFT.EchoContributions.RelativeAxiomRefutations.correct",
+    "SFT.EchoContributions.RelativeAxiomRefutations.fibreDistinct",
     "_private.SFT.EchoContributions.RelativeAxiomRefutations.0.SFT.EchoContributions.RelativeAxiomRefutations.boolSplitFalse",
+    "SFT.EchoContributions.RelativeAxiomRefutations.prescribe._proof_1",
+    "SFT.EchoContributions.RelativeAxiomRefutations.here",
+    "SFT.EchoContributions.RelativeAxiomRefutations.agreeLower",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceDisproof",
     "SFT.EchoContributions.RelativeAxiomRefutations.sitePEiiff",
-    "SFT.EchoContributions.RelativeAxiomRefutations.PI",
+    "SFT.EchoContributions.RelativeAxiomRefutations.foldAmbiguous",
+    "SFT.EchoContributions.RelativeAxiomRefutations.pick",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceMatched.match_1_1",
+    "SFT.EchoContributions.RelativeAxiomRefutations.test",
+    "SFT.EchoContributions.RelativeAxiomRefutations.agreeUpper",
+    "SFT.EchoContributions.RelativeAxiomRefutations.choiceRealizesPullback.match_1_1",
     "SFT.EchoContributions.RelativeAxiomRefutations.functionalPEDisproof.match_1_1",
+    "SFT.EchoContributions.RelativeAxiomRefutations.fibreUpper",
     "SFT.EchoContributions.RelativeAxiomRefutations.eqPullbackOfNe",
-    "SFT.EchoContributions.RelativeAxiomRefutations.siteQSiiff",
-    "_private.SFT.EchoContributions.RelativeAxiomRefutations.0.SFT.EchoContributions.RelativeAxiomRefutations.notFalseOfTrue",
-    "SFT.EchoContributions.RelativeAxiomRefutations.foldCollapseQuarter",
-    "SFT.EchoContributions.RelativeAxiomRefutations.memUpperTrue",
-    "SFT.EchoContributions.RelativeAxiomRefutations.refutationACu",
-    "SFT.EchoContributions.RelativeAxiomRefutations.functionalQSDisproof.match_1_1",
-    "SFT.EchoContributions.RelativeAxiomRefutations.eqPullbackIffNe",
-    "SFT.EchoContributions.RelativeAxiomRefutations.identificationRefutation",
-    "_private.SFT.EchoContributions.RelativeAxiomRefutations.0.SFT.EchoContributions.RelativeAxiomRefutations.boolSplitTrue",
-    "SFT.EchoContributions.RelativeAxiomRefutations.memLower"
+    "SFT.EchoContributions.RelativeAxiomRefutations.siteQSiiff"
   ],
   "axiom_dependencies": [],
   "zero_axioms_verified": true,
@@ -266,6 +483,13 @@
   "sft_constants_used": [
     "SFT.Computation.InverseProblem.Exclusions",
     "SFT.Computation.InverseProblem.Exclusions.applied",
+    "SFT.Computation.InverseProblem.Exclusions.mk",
+    "SFT.Computation.InverseProblem.Model",
+    "SFT.Computation.InverseProblem.Model.mk",
+    "SFT.Computation.InverseProblem.predecessors",
+    "SFT.Computation.InverseProblem.reconstruct",
+    "SFT.Computation.InverseProblem.reconstructRemaining",
+    "SFT.Computation.InverseProblem.remainingPredecessors",
     "SFT.EchoContributions.SortPolymorphicPullback.PullsBack",
     "SFT.EchoContributions.SortPolymorphicPullback.formA",
     "SFT.EchoContributions.SortPolymorphicPullback.formB",
@@ -275,287 +499,29 @@
     "SFT.Foundation.ExactOperations.foldPart",
     "SFT.Foundation.ExactOperations.normalizePart",
     "SFT.Foundation.ExactPartCarrier.Part",
+    "SFT.Foundation.ExactPartCarrier.Part.denominator",
+    "SFT.Foundation.ExactPartCarrier.Part.numerator",
+    "SFT.Mathematics.DiscreteObjects.Collection",
     "SFT.Mathematics.DiscreteObjects.Form",
+    "SFT.Mathematics.DiscreteObjects.Relation",
+    "SFT.Mathematics.DiscreteObjects.generatedCollection",
+    "SFT.Mathematics.DiscreteObjects.generatedRelation",
     "SFT.Mathematics.DiscreteObjects.has"
   ],
   "sft_dependencies_cached_now": [],
-  "source_sha256": "6ab26310631c3bace06f3aa4c42d1bec677948a84e3e94fa8a776c253c9784a4",
-  "olean_sha256": "fa8067fa3e5cb0a23df4b32367b0db958ca4140f0aaf75215b3de0b0f4d9c4f6",
-  "verified_utc": "2026-12-18T12:15:59Z",
+  "source_sha256": "aa67b5ba74566dfb7cf18851dec93f776a1cea8523266cbdffee160d85bf4264",
+  "olean_sha256": "2b72ef1e7c1c35648560c7556bb3d10ab594f37d69e497af299a1dcc48db9cf0",
+  "verified_utc": "2026-12-19T04:40:49Z",
   "saved": true,
-  "sources_attribution_complete": true,
-  "recorded_web_accesses_count": 8,
-  "declared_sources_count": 9,
+  "sources_attribution_complete": false,
+  "recorded_web_accesses_count": 11,
+  "declared_sources_count": 17,
   "coauthors": [],
   "authorship_mode": "solo-autonomous",
-  "paper_sha256": "5c691d0faf2ef18902595c2b90e4d4ce7155421b6ff699e78b56ad1cf004ba5a",
-  "trace_record_count": 63,
-  "trace_sha256": "5321a8f20d481c6948f61ddeb7cbc4646e90435f155b890b736424df7234d55e",
-  "pdf_sha256": "9b82af08da0105f375d5b3f613445697756b1de55a2fde4b94a0a569bfb3d92b",
-  "pdf_pages": 8,
-  "github": {
-    "pushed": true,
-    "repo": "MettaMazza/SFT-v4-LEAN-VERIFIED",
-    "branch": "sft-echos-auto-contributions",
-    "commit_sha": "c91a3863b48a132c562ffb468831fba2e302d777",
-    "commit_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/commit/c91a3863b48a132c562ffb468831fba2e302d777",
-    "file_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/model/SFT/EchoContributions/RelativeAxiomRefutations.lean",
-    "paper_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/papers/echo-contributions/RelativeAxiomRefutations.md",
-    "zenodo_metadata_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/papers/echo-contributions/RelativeAxiomRefutations.zenodo.json",
-    "review_index_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/tree/sft-echos-auto-contributions/papers/echo-contributions",
-    "pdf_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/papers/echo-contributions/RelativeAxiomRefutations.pdf"
-  },
-  "paranoid_zero_axiom_verified": true,
-  "paranoid_verification": {
-    "passed": true,
-    "exit_code": 0,
-    "schema_version": 2,
-    "checkers": [
-      "Lake",
-      "lean4lean",
-      "nanoda_bin",
-      "leanchecker-paranoid",
-      "con-leche",
-      "con-ron"
-    ],
-    "flags": [
-      "declaration-scoped-zero-axiom",
-      "RUST_MIN_STACK=268435456",
-      "nanoda_num_threads=1",
-      "ulimit_s=65520"
-    ],
-    "scoped_module_decls": 45,
-    "scoped_closure_decls": 770,
-    "scoped_axioms_declared": 0,
-    "checker_results": {
-      "nanoda_bin": {
-        "passed": true,
-        "rc": 0,
-        "scope": "declaration-scoped-zero-axiom",
-        "output": ""
-      },
-      "con-leche": {
-        "passed": true,
-        "rc": 0,
-        "scope": "declaration-scoped-zero-axiom",
-        "output": "con-leche: accepted 651 declarations (--verified)"
-      },
-      "con-ron": {
-        "passed": true,
-        "rc": 0,
-        "scope": "declaration-scoped-zero-axiom",
-        "output": "con-ron: accepted 651 declarations (--verified)"
-      },
-      "leanchecker-paranoid": {
-        "passed": true,
-        "rc": 0,
-        "scope": "full-export-fallback",
-        "scoped_note": "Lean default kernel rejects the solution: while replaying declaration 'SFT.EchoContributions.SortPolymorphicPullback.separatingNe':\n(kernel) application type mismatch\n  id.{0} (Eq.{1} Bool (Decidable.decide (Ne.{1} Bool ",
-        "output": "Lean default kernel accepts the solution"
-      },
-      "lean4lean": {
-        "passed": true,
-        "rc": 0,
-        "scope": "declaration-scoped-zero-axiom",
-        "output": "checked 648 declarations"
-      },
-      "Lake": {
-        "passed": true,
-        "rc": 0,
-        "scope": "full-export-fallback",
-        "scoped_note": "Running Lean default kernel on solution\nLean default kernel rejected the solution\n\nWARNING: Sandbox disabled, this run is not trustworthy.\nerror: Lean default exited with 1",
-        "output": "Running Lean default kernel on solution\nLean default kernel accepts the solution\nUses axioms: Classical.choice, propext, Quot.sound\n\nWARNING: Sandbox disabled, this run is not trustworthy."
-      }
-    },
-    "checker_sha256": {
-      "lean": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
-      "leanchecker": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c",
-      "leanexport": "01327b83d6a69dbc84fa04fd671c61068b2f074e51d1bf607bf6a6b9aed5339e",
-      "leanchecker-paranoid": "85be1ed043c3eb92e5260126eeb6c1b7129757dde1280a390e2c39a538cc85b5",
-      "lake": "d2d63c80ca10bd2cc9557d11d59221b95c6eefb078c9652a11ef887ab8a068a5",
-      "lean4lean": "5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea",
-      "nanoda_bin": "b5a75a50d07b06a25b3ddb9519144ebdeed8e0f3489222c88ba4049dfe8ce627",
-      "con-leche": "4dc91239adc01a07a8d974bad720d68a316ed21aef73847bb74a191696304e34",
-      "con-ron": "ea4213f72b8c124c1fe1802ae85a16fe60f6cdd73c3ede7bd38d07fdbab924b8"
-    },
-    "source_sha256": "6ab26310631c3bace06f3aa4c42d1bec677948a84e3e94fa8a776c253c9784a4",
-    "olean_sha256": "fa8067fa3e5cb0a23df4b32367b0db958ca4140f0aaf75215b3de0b0f4d9c4f6",
-    "export_sha256": "c40038e77d155510ea6abb284150c6243f7b41754c0ecf6d037fe36c7cb85395",
-    "export_bytes": 1631244,
-    "full_export_sha256": "bfe5bc389ac910772f02321c50d781e56b8b62690658cfb8613908f507017901",
-    "full_export_bytes": 365501895,
-    "elapsed_seconds": 119.9,
-    "verified_utc": "2026-12-18T12:19:43Z",
-    "output_summary": "Lake: ACCEPTED (full-export-fallback); lean4lean: ACCEPTED (declaration-scoped-zero-axiom); nanoda_bin: ACCEPTED (declaration-scoped-zero-axiom); leanchecker-paranoid: ACCEPTED (full-export-fallback); con-leche: ACCEPTED (declaration-scoped-zero-axiom); con-ron: ACCEPTED (declaration-scoped-zero-axiom)"
-  },
-  "last_qa_status": "qa-passed",
-  "last_qa_report": {
-    "qa_passed": true,
-    "checked_utc": "2026-12-18T12:19:52Z",
-    "checks": {
-      "proof_lock": true,
-      "pdf_valid": true,
-      "no_duplicate_headers": true,
-      "abstract_present": true,
-      "section_structure": true,
-      "prose_balance": true,
-      "balanced_code_fences": true,
-      "no_placeholders": true,
-      "no_private_leaks": true,
-      "cites_module_and_theorems": true,
-      "cites_sft_claims": true,
-      "references_present": true,
-      "source_attribution_complete": true,
-      "sftoe_corpus_in_sources_ledger": true,
-      "reasoning_process_present": true,
-      "no_duplicate_reasoning_headings": true,
-      "references_before_reasoning": true,
-      "trace_and_sources_sanitized": true,
-      "anti_slop_progress_gate": true,
-      "paranoid_six_checker_pass": true,
-      "zenodo_metadata_valid": true,
-      "echo_self_qa": false,
-      "observer_qa_pass": true
-    },
-    "issues": [],
-    "anti_slop_relation": "genuinely_new"
-  },
-  "qa_report": {
-    "qa_passed": true,
-    "ready_for_zenodo": true,
-    "publish_action": "new-record-v1.0.0",
-    "existing_doi": "",
-    "existing_concept_doi": "",
-    "checks": {
-      "proof_lock": true,
-      "pdf_valid": true,
-      "no_duplicate_headers": true,
-      "abstract_present": true,
-      "section_structure": true,
-      "prose_balance": true,
-      "balanced_code_fences": true,
-      "no_placeholders": true,
-      "no_private_leaks": true,
-      "cites_module_and_theorems": true,
-      "cites_sft_claims": true,
-      "references_present": true,
-      "source_attribution_complete": true,
-      "sftoe_corpus_in_sources_ledger": true,
-      "reasoning_process_present": true,
-      "no_duplicate_reasoning_headings": true,
-      "references_before_reasoning": true,
-      "trace_and_sources_sanitized": true,
-      "anti_slop_progress_gate": true,
-      "paranoid_six_checker_pass": true,
-      "zenodo_metadata_valid": true,
-      "echo_self_qa": true,
-      "observer_qa_pass": true
-    },
-    "issues": [],
-    "warnings": [],
-    "anti_slop_review": {
-      "status": "cached-from-qa-check",
-      "verdict": "PASS",
-      "relation_to_prior": "genuinely_new",
-      "issues": [],
-      "summary": "Reused passing qa_check Anti-Slop verdict for unchanged verified source_sha256."
-    },
-    "paranoid_verification": {
-      "passed": true,
-      "exit_code": 0,
-      "schema_version": 2,
-      "checkers": [
-        "Lake",
-        "lean4lean",
-        "nanoda_bin",
-        "leanchecker-paranoid",
-        "con-leche",
-        "con-ron"
-      ],
-      "flags": [
-        "declaration-scoped-zero-axiom",
-        "RUST_MIN_STACK=268435456",
-        "nanoda_num_threads=1",
-        "ulimit_s=65520"
-      ],
-      "scoped_module_decls": 45,
-      "scoped_closure_decls": 770,
-      "scoped_axioms_declared": 0,
-      "checker_results": {
-        "nanoda_bin": {
-          "passed": true,
-          "rc": 0,
-          "scope": "declaration-scoped-zero-axiom",
-          "output": ""
-        },
-        "con-leche": {
-          "passed": true,
-          "rc": 0,
-          "scope": "declaration-scoped-zero-axiom",
-          "output": "con-leche: accepted 651 declarations (--verified)"
-        },
-        "con-ron": {
-          "passed": true,
-          "rc": 0,
-          "scope": "declaration-scoped-zero-axiom",
-          "output": "con-ron: accepted 651 declarations (--verified)"
-        },
-        "leanchecker-paranoid": {
-          "passed": true,
-          "rc": 0,
-          "scope": "full-export-fallback",
-          "scoped_note": "Lean default kernel rejects the solution: while replaying declaration 'SFT.EchoContributions.SortPolymorphicPullback.separatingNe':\n(kernel) application type mismatch\n  id.{0} (Eq.{1} Bool (Decidable.decide (Ne.{1} Bool ",
-          "output": "Lean default kernel accepts the solution"
-        },
-        "lean4lean": {
-          "passed": true,
-          "rc": 0,
-          "scope": "declaration-scoped-zero-axiom",
-          "output": "checked 648 declarations"
-        },
-        "Lake": {
-          "passed": true,
-          "rc": 0,
-          "scope": "full-export-fallback",
-          "scoped_note": "Running Lean default kernel on solution\nLean default kernel rejected the solution\n\nWARNING: Sandbox disabled, this run is not trustworthy.\nerror: Lean default exited with 1",
-          "output": "Running Lean default kernel on solution\nLean default kernel accepts the solution\nUses axioms: Classical.choice, propext, Quot.sound\n\nWARNING: Sandbox disabled, this run is not trustworthy."
-        }
-      },
-      "checker_sha256": {
-        "lean": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
-        "leanchecker": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c",
-        "leanexport": "01327b83d6a69dbc84fa04fd671c61068b2f074e51d1bf607bf6a6b9aed5339e",
-        "leanchecker-paranoid": "85be1ed043c3eb92e5260126eeb6c1b7129757dde1280a390e2c39a538cc85b5",
-        "lake": "d2d63c80ca10bd2cc9557d11d59221b95c6eefb078c9652a11ef887ab8a068a5",
-        "lean4lean": "5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea",
-        "nanoda_bin": "b5a75a50d07b06a25b3ddb9519144ebdeed8e0f3489222c88ba4049dfe8ce627",
-        "con-leche": "4dc91239adc01a07a8d974bad720d68a316ed21aef73847bb74a191696304e34",
-        "con-ron": "ea4213f72b8c124c1fe1802ae85a16fe60f6cdd73c3ede7bd38d07fdbab924b8"
-      },
-      "source_sha256": "6ab26310631c3bace06f3aa4c42d1bec677948a84e3e94fa8a776c253c9784a4",
-      "olean_sha256": "fa8067fa3e5cb0a23df4b32367b0db958ca4140f0aaf75215b3de0b0f4d9c4f6",
-      "export_sha256": "c40038e77d155510ea6abb284150c6243f7b41754c0ecf6d037fe36c7cb85395",
-      "export_bytes": 1631244,
-      "full_export_sha256": "bfe5bc389ac910772f02321c50d781e56b8b62690658cfb8613908f507017901",
-      "full_export_bytes": 365501895,
-      "elapsed_seconds": 119.9,
-      "verified_utc": "2026-12-18T12:19:43Z",
-      "output_summary": "Lake: ACCEPTED (full-export-fallback); lean4lean: ACCEPTED (declaration-scoped-zero-axiom); nanoda_bin: ACCEPTED (declaration-scoped-zero-axiom); leanchecker-paranoid: ACCEPTED (full-export-fallback); con-leche: ACCEPTED (declaration-scoped-zero-axiom); con-ron: ACCEPTED (declaration-scoped-zero-axiom)"
-    },
-    "sources_summary": {
-      "declared_sources_count": 9,
-      "recorded_web_accesses_count": 8,
-      "unaccounted_web_accesses": []
-    },
-    "observer_qa": {
-      "status": "checked",
-      "verdict": "PASS",
-      "issues": [],
-      "summary": "The manuscript is well-structured, factually consistent with the ground-truth lab record (including correct handling of sibling publication statuses and verifier details), and contains no prohibited defects such as leaked paths, placeholders, or contradictory claims."
-    },
-    "echo_qa_notes": "QA passed 2026-12-18T12:19Z: proof lock holds (source sha256 6ab26310); 6-checker paranoid verification ACCEPTED, 0 axioms declared across 45 scoped/770 closure declarations (nanoda, con-leche, con-ron, lean4lean declaration-scoped clean; Lake/leanchecker-paranoid full-export fallback accept); anti-slop full-work gate PASS verdict genuinely_new vs ExclusionPullback/FoldDisproofs/RecoveryComparison (Eq-specialized pullback iff disequality characterization + record-parameterized relational axiom refutations + functional recovery, advancing without regression after the earlier weaker_recitation rejection was repaired by full relational rebuild); observer QA PASS; references ordered before reasoning; sources attributed, traces sanitized.",
-    "checked_utc": "2026-12-18T12:20:21Z"
-  },
+  "attribution_warning": "2 session web access(es) not yet cited/accounted in paper or sources; publish_zenodo will block until cited or marked unused.",
+  "paper_sha256": "61f9377140a856ac77d535fab0bb78d445d3ddca548f13481ed92724d8098ce3",
+  "trace_record_count": 612,
+  "trace_sha256": "7455a8d20a311f54c194245e64ec074d8dd5a067c115e3e46e292bc14164db8f",
   "zenodo": {
     "status": "published",
     "deposition_id": 25382443,
@@ -591,5 +557,7 @@
         "paper_sha256": "5c691d0faf2ef18902595c2b90e4d4ce7155421b6ff699e78b56ad1cf004ba5a"
       }
     ]
-  }
+  },
+  "pdf_sha256": "6f46f2f92bdadf909d97c39acc29d2097f6faf28929db0b3cea8f921981a7ccc",
+  "pdf_pages": 10
 }

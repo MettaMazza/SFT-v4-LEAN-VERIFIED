@@ -96,7 +96,7 @@ remaining defects the hardened kernel gates now enforce:
 
 The `QS` site, the equality-pullback characterization `eqPullbackIffNe`, the
 master schema `identificationRefutation`, the relational machine `PullsBack`
-(DOI 10.5281/zenodo.25341100) and the functional-recovery route
+(DOI 10.5281/zenodo.25382156) and the functional-recovery route
 `taggerPullback` are preserved from v1.0.0 unchanged in substance.
 
 Part 1: the Eq-pullback characterizes disequality; master refutation.
@@ -664,7 +664,7 @@ theorem pairExact (u : Exclusions) :
 pullback obligation across the fold-pair identifiers `srcQ`, `srcT` holds at a
 record exactly when the fold-pair model's residual reconstruction fails there:
 the exclusion obligation IS residual ambiguity (chaining `pullsBackLaw`, DOI
-10.5281/zenodo.25341100, through `pairExact`). -/
+10.5281/zenodo.25382156, through `pairExact`). -/
 theorem siteChain.{v, w} {I : Sort v} {O : Sort w} (G : I → O → Prop) (l r : O)
     (matchAt : ∀ i, G i l ↔ G i r) (hit : ∃ i, G i l) (u : Exclusions) :
     PullsBack G l r srcQ srcT u ↔ reconstructRemaining foldPairModel obsHalf u = none :=

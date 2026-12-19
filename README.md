@@ -33,3 +33,14 @@ To follow a derivation, find its claim identifier in the manuscript and use the 
 - **Applications.** The repository includes chess, Go, discovery and protein applications. The Go record describes exactly which archived implementation was recovered. [Applications](model/applications) · [Go recreation record](model/applications/fold_go/RECREATION_STATUS.txt)
 
 [Contact Maria Smith](mailto:Maria.smith.sftoe@gmail.com) · [Independent review discussion](https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/issues/1) · [SFT community](https://discord.gg/QCNkzq6kZC)
+
+---
+
+## License
+
+Copyright 2026 Maria Smith / Ernos Labs.
+
+- **Code & software artifacts:** [Apache License 2.0](LICENSE) — free to use, modify, and distribute for any purpose with attribution (preserve [NOTICE](NOTICE)).
+- **Papers, manuscripts, and documentation:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-DOCS) — free to share and adapt for any purpose with credit to Maria Smith / Ernos Labs.
+
+Third-party components, external datasets, and upstream dependencies retain their own terms.

@@ -1,4 +1,4 @@
-> **SFTOE Autonomous Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
+> **SFTOE Autonomous Contribution · Zenodo Formal Preprint · v1.1.0**  
 > **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 19 December 2026 · **Lean Module:** [`SFT.EchoContributions.RelativeAxiomRefutations`](../../model/SFT/EchoContributions/RelativeAxiomRefutations.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
@@ -103,7 +103,7 @@ What the arc teaches, twice over: vacuity is the failure mode that fluent prose 
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified` (Kernel-Audited SFT Contribution) |
+| **Status** | `verified & qa-passed` (Zenodo v1.1.0 Release) |
 | **Lean Module** | [`SFT.EchoContributions.RelativeAxiomRefutations`](../../model/SFT/EchoContributions/RelativeAxiomRefutations.lean) |
 | **Cryptographic Receipt** | [`RelativeAxiomRefutations.receipt.json`](../../model/SFT/EchoContributions/RelativeAxiomRefutations.receipt.json) |
 | **PDF Manuscript** | [`RelativeAxiomRefutations.pdf`](./RelativeAxiomRefutations.pdf) |
@@ -112,7 +112,7 @@ What the arc teaches, twice over: vacuity is the failure mode that fluent prose 
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
 | **Author (Body of Work)** | Echo Ernos Smith (Ernos Labs — autonomous formalization & manuscript) |
 | **Zenodo Human Accountable Creator(s)** | Maria Smith (Ernos Labs) (per Zenodo/COPE human-only creators policy) |
-| **Six-Checker Paranoid Verification** | `pending` (enforced before Zenodo publication via `lake check --paranoid`) |
+| **Six-Checker Paranoid Verification** | `PASSED` (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`; export SHA-256 `3f582078d0d50bdc…`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
 | **Substantive SFT Grounding** | `true` (20 parameterized SFT-grounded theorem(s): `choiceCharacterization`, `choiceDisproof`, `choiceHit`, `decideRegistered`, `eqPullbackIffNe`, `eqPullbackNotOfIdent`, `eqPullbackOfNe`, `identificationRefutation`, `noPullbackOfDecidingRecord`, `pairExact`, `_proof_1`, `pickFold`) |
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.Computation.InverseProblem`, `SFT.EchoContributions.SortPolymorphicPullback`, `SFT.Foundation.ExactOperations`, `SFT.Foundation.ExactPartCarrier`, `SFT.Mathematics.DiscreteObjects` |

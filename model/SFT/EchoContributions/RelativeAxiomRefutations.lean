@@ -5,8 +5,8 @@ import SFT.Foundation.ExactPartCarrier
 import SFT.EchoContributions.SortPolymorphicPullback
 
 /-!
-# No Dangling Axioms, v1.1.0: relational identification refutations and the
-# genuine choice site over the sealed SFT core
+# No Dangling Axioms, v1.2.0: relational identification refutations, the
+# genuine choice site, and all three axiom sites at the fold-pair model
 
 Support module for Maria Smith's paper "Refutations and Disproofs of the Three
 Standard Axioms in Smithian Fold Theory (SFT)" (DOI 10.5281/zenodo.25274677).
@@ -66,6 +66,33 @@ v1.1.0 repairs both sites so each refutation genuinely requires its axiom:
   (`sourcesDistinct`), no counterexample selector is constructible without a
   choice functional, and no refutation of `CH` is derivable without the
   section expectation.
+
+v1.2.0 (per the independent audit of 19 December 2026) repairs three
+remaining defects the hardened kernel gates now enforce:
+
+* `choiceRow` applied `pick c` only to the row and to the fixed `quarter`,
+  never to the column — a passenger choice.  v1.2.0 states the section
+  relation as `pick c v = i`: the functional is applied AT the column, in
+  the shape of Smith's `choicesAt` (`FullColumnTests.lean`, sha256 1638d25d…).
+* `refutationCHu`/`refutationCH` carried a dead outer `agree` hypothesis;
+  dropped, stating strictly stronger theorems.
+* The `PE` columns were constant facts about `quarter` alone.  v1.2.0 grounds
+  them in `foldPart` across BOTH fold sources via the irreducible wrapper
+  `FoldOf`: `peLower := FoldOf quarter half` and
+  `peUpper := FoldOf threeQuarter half` genuinely contrast the sources and
+  stay non-definitionally equal because the kernel will not unfold the
+  wrapper; `PE` is exactly what fuses them (`peIdent`).
+* `agree` is characterized honestly by `agreeNotCH : agree ↔ (CH → False)`:
+  the section expectation IS the failure of choice — not an independent
+  compatibility law.  The content is WHERE the failure comes from:
+  `redirectPick` plus `fibreDistinct`, both bare logic.
+* New Part 8 unifies all three axiom sites (`PE`, `QS`, `CH`) at the single
+  fold-pair model: `threeSiteUnification` chains each site's pullback through
+  `siteChain` (generalized to `Sort` carriers) to
+  `reconstructRemaining foldPairModel obsHalf`, and `allThreeSitesAtModel`
+  lands all three disproofs at the deciding record `uDecide` — the shape of
+  Smith's full `FoldDisproofs` stack (sha256 f2f7d082…), rebuilt and
+  record-parameterized in the sealed cluster.
 
 The `QS` site, the equality-pullback characterization `eqPullbackIffNe`, the
 master schema `identificationRefutation`, the relational machine `PullsBack`
@@ -180,42 +207,48 @@ theorem sourcesDistinct : quarter ≠ threeQuarter :=
 of equivalent propositions. -/
 def PE : Prop := ∀ {p q : Prop}, (p ↔ q) → p = q
 
-/-- The lower projection identity of the sealed lower source: its numerator
-is `1`.  True by kernel reduction — and NOT definitionally equal to `memDen`. -/
-def memNum : Prop := Part.numerator quarter = 1
+/-- Non-reducible wrapper of the Fold's image: `FoldOf x y` is the fold
+statement `foldPart x = y` behind an irreducible head, so the kernel does
+not compute it away. -/
+@[irreducible] def FoldOf : Part → Part → Prop := fun x y => foldPart x = y
 
-/-- The upper projection identity of the sealed lower source: its denominator
-is `4`.  True by kernel reduction — an equation between different numerals
-than `memNum`, so the kernel does not identify the two propositions. -/
-def memDen : Prop := Part.denominator quarter = 4
-theorem memNumTrue : memNum := rfl
-theorem memDenTrue : memDen := rfl
+/-- The lower `PE` column: the fold statement at the LOWER sealed source. -/
+def peLower : Prop := FoldOf quarter half
 
-/-- **`PE` does the identification the logic refuses.**  The two projection
-identities are interderivable (both hold), so propositional extensionality
+/-- The upper `PE` column: the fold statement at the UPPER sealed source.
+Both columns genuinely involve `foldPart` and contrast `quarter` against
+`threeQuarter`; the irreducible head prevents the kernel from computing both
+to `half = half`, so the two propositions are NOT definitionally equal. -/
+def peUpper : Prop := FoldOf threeQuarter half
+
+theorem peLowerTrue : peLower := by unfold peLower FoldOf; exact foldCollapseQuarter
+theorem peUpperTrue : peUpper := by unfold peUpper FoldOf; exact foldCollapseThreeQuarter
+
+/-- **`PE` does the identification the logic refuses.**  The two fold-value
+statements are interderivable (both hold), so propositional extensionality
 fuses them; bare Lean 4 proves no such equation. -/
-theorem peIdent (hpe : PE) : memNum = memDen :=
-  hpe (Iff.intro (fun _ => memDenTrue) (fun _ => memNumTrue))
+theorem peIdent (hpe : PE) : peLower = peUpper :=
+  hpe (Iff.intro (fun _ => peUpperTrue) (fun _ => peLowerTrue))
 
 /-- **Propositional-extensionality refutation, record-parameterized.**  At
 every separating record, `PE` contradicts the relational pullback of the
 exclusion across the two projection identities. -/
 theorem refutationPEu {u : Exclusions}
     (sep : has u.applied formA ≠ has u.applied formB) :
-    ¬ (PE ∧ PullsBack (Eq : Prop → Prop → Prop) memNum memDen formA formB u) :=
+    ¬ (PE ∧ PullsBack (Eq : Prop → Prop → Prop) peLower peUpper formA formB u) :=
   identificationRefutation formA formB u sep PE peIdent
 
 /-- The closed instance at the concrete separating record. -/
 theorem refutationPE :
-    ¬ (PE ∧ PullsBack (Eq : Prop → Prop → Prop) memNum memDen
+    ¬ (PE ∧ PullsBack (Eq : Prop → Prop → Prop) peLower peUpper
       formA formB separatingExclusions) :=
   refutationPEu separatingNe
 
 /-- At the `PE` site the relational obligation is exactly propositional
-disequality of the two projection identities. -/
+disequality of the two fold-value statements. -/
 theorem sitePEiiff :
-    PullsBack (Eq : Prop → Prop → Prop) memNum memDen formA formB separatingExclusions ↔
-      memNum ≠ memDen :=
+    PullsBack (Eq : Prop → Prop → Prop) peLower peUpper formA formB separatingExclusions ↔
+      peLower ≠ peUpper :=
   eqPullbackIffNe formA formB separatingExclusions separatingNe
 
 /-- Quotient soundness as an explicit obligation at every `Sort` level. -/
@@ -370,10 +403,12 @@ choice-free construction can supply for both elements at once. -/
 theorem redirectPick (c : CH) (z : sourceFiber) : chosen (redirect c z) = z :=
   here c z ⟨fibreLower⟩
 
-/-- **The fibre section expectation.**  The inverse problem needs choice to
-act like a section of the Fold at the fibre: a functional selecting one
-source at the fibre must select the source its fold value names.  Both
-halves together say selection cannot straddle the two sources. -/
+/-- **The fibre section expectation.**  A functional selecting one source at
+the fibre must select the source its fold value names; both halves say
+selection cannot straddle the two sources.  v1.2.0 states its status
+honestly: by `agreeNotCH` this expectation is exactly the failure of choice,
+so it is not an independent compatibility law — the content is WHERE the
+failure comes from: `redirectPick` plus `fibreDistinct`, both bare logic. -/
 def agreeLower : Prop := ∀ d : CH, chosen d = fibreLower → chosen d = fibreUpper
 def agreeUpper : Prop := ∀ d : CH, chosen d = fibreUpper → chosen d = fibreLower
 def agree : Prop := agreeLower ∧ agreeUpper
@@ -398,6 +433,14 @@ theorem agreeRefutesChoice (hagree : agreeLower) : CH → False := by
   intro c
   have hd : chosen (redirect c fibreLower) = fibreLower := redirectPick c fibreLower
   exact fibreDistinct (hd.symm.trans (hagree (redirect c fibreLower) hd))
+
+/-- **`agree` is exactly the failure of choice** (v1.2.0, stated honestly).
+The forward direction is the redirect argument above — the contentful half,
+running on `redirectPick` and `fibreDistinct`, both bare logic; the converse
+is ex falso from any functional. -/
+theorem agreeNotCH : agree ↔ (CH → False) :=
+  ⟨fun ⟨l, _⟩ => agreeRefutesChoice l,
+   fun h => ⟨fun d _ => (h d).elim, fun d _ => (h d).elim⟩⟩
 
 /-- Bool glue: two Booleans that agree on being `false` are equal. -/
 private theorem boolEqOfFalseIff {a b : Bool} (key : (a = false) ↔ (b = false)) : a = b := by
@@ -431,7 +474,7 @@ separating record: under `agree` the two columns are tagged by the same
 selections, so the record cannot separate them — contradicting `sep`.
 Bare logic proves neither `agree` nor its negation and neither refutes the
 pullback alone: the conflict is relative, exactly as at the `QS` site. -/
-theorem refutationCHu {u : Exclusions} (ag : agree)
+theorem refutationCHu {u : Exclusions}
     (sep : has u.applied formA ≠ has u.applied formB) :
     ¬ (agree ∧ PullsBack (fun d q => chosen d = q) fibreLower fibreUpper formA formB u) := by
   intro ⟨⟨agreeL, agreeU⟩, keep, ⟨⟨lTo, lFrom⟩, ⟨rTo, rFrom⟩⟩⟩
@@ -446,10 +489,10 @@ theorem refutationCHu {u : Exclusions} (ag : agree)
   exact sep (boolEqOfFalseIff key)
 
 /-- The closed instance at the concrete separating record. -/
-theorem refutationCH (ag : agree) :
+theorem refutationCH :
     ¬ (agree ∧ PullsBack (fun d q => chosen d = q) fibreLower fibreUpper
       formA formB separatingExclusions) :=
-  refutationCHu ag separatingNe
+  refutationCHu separatingNe
 
 /-! ## Part 5 — the functional readings recovered as specializations -/
 
@@ -472,7 +515,7 @@ theorem taggerPullback.{v} {α : Sort v} {a b : α} (e : α → Bool)
 
 /-- **Functional `PE` reading recovered** at the repaired site. -/
 theorem functionalPEDisproof :
-    ¬ (PE ∧ ∃ e : Prop → Bool, e memNum = false ∧ e memDen = true) :=
+    ¬ (PE ∧ ∃ e : Prop → Bool, e peLower = false ∧ e peUpper = true) :=
   fun ⟨hpe, e, h1, h2⟩ =>
     eqPullbackNotOfIdent (peIdent hpe)
       formA formB separatingExclusions separatingNe (taggerPullback e h1 h2)
@@ -622,7 +665,7 @@ pullback obligation across the fold-pair identifiers `srcQ`, `srcT` holds at a
 record exactly when the fold-pair model's residual reconstruction fails there:
 the exclusion obligation IS residual ambiguity (chaining `pullsBackLaw`, DOI
 10.5281/zenodo.25341100, through `pairExact`). -/
-theorem siteChain {I O : Type} (G : I → O → Prop) (l r : O)
+theorem siteChain.{v, w} {I : Sort v} {O : Sort w} (G : I → O → Prop) (l r : O)
     (matchAt : ∀ i, G i l ↔ G i r) (hit : ∃ i, G i l) (u : Exclusions) :
     PullsBack G l r srcQ srcT u ↔ reconstructRemaining foldPairModel obsHalf u = none :=
   (pullsBackLaw G l r srcQ srcT matchAt hit u).trans (pairExact u).symm
@@ -630,7 +673,7 @@ theorem siteChain {I O : Type} (G : I → O → Prop) (l r : O)
 /-- **No-go at the deciding record.**  At a record that decides the fold pair,
 NO relation with matched columns can pull the exclusion back: the ambiguity is
 genuinely resolved, so the obligation fails everywhere. -/
-theorem noPullbackOfDecidingRecord {I O : Type} (G : I → O → Prop) (l r : O)
+theorem noPullbackOfDecidingRecord.{v, w} {I : Sort v} {O : Sort w} (G : I → O → Prop) (l r : O)
     (matchAt : ∀ i, G i l ↔ G i r) (hit : ∃ i, G i l) :
     ¬ PullsBack G l r srcQ srcT uDecide :=
   fun k => decideNotNone ((siteChain G l r matchAt hit uDecide).mp k)
@@ -650,23 +693,32 @@ subtype of the selection itself. -/
 theorem pickFold (c : CH) (v : Part) : foldPart (pick c v) = foldPart v :=
   (c (α := Fibre (foldPart v)) ⟨⟨v, rfl⟩⟩).property
 
-/-- The relation of the induced section: row `i` relates to column `v` when
-`i` lies over the same fold value and the section reads both fibres at `i`. -/
+/-- The relation of the induced section (v1.2.0): row `i` relates to column
+`v` when `i` lies over the same fold value AND the section's choice AT THE
+COLUMN `v` is exactly `i`.  The functional is applied at the column variable
+itself — the coupling the v1.1.0 audit found missing, in the shape of Smith's
+`choicesAt` (`FullColumnTests.lean`, sha256 1638d25d…) rebuilt in the sealed
+cluster. -/
 def choiceRow (c : CH) (i : Part) (v : Part) : Prop :=
-  foldPart i = foldPart v ∧ pick c i = pick c quarter
+  foldPart i = foldPart v ∧ pick c v = i
 
 /-- The section relation matches the fold pair columns: the sealed fold
-equality matches the fibres, and the section clause is identical on both
-sides. -/
+equality matches the fibres, and the section read at the column is the same
+read on both sides precisely BECAUSE a section of the Fold cannot see which
+preimage named the fibre — `pick c quarter` and `pick c threeQuarter` are
+the same kernel term over the one fibre `Fiber half`.  The matching runs
+through `pick c` applied at the columns; an arbitrary `Part → Part` function
+breaks it. -/
 theorem choiceMatched (c : CH) :
     ∀ i, choiceRow c i quarter ↔ choiceRow c i threeQuarter :=
   fun i => ⟨fun ⟨h, p⟩ => ⟨h.trans foldPairCollapse, p⟩,
     fun ⟨h, p⟩ => ⟨h.trans foldPairCollapse.symm, p⟩⟩
 
-/-- The lower column is hit by the section at the lower source itself: the
-fold equality and the section clause both hold by reflexivity. -/
+/-- The lower column is hit by the section's own choice: the chosen element
+lies over the column's fold value by `pickFold` and satisfies the section
+clause by reflexivity. -/
 theorem choiceHit (c : CH) : ∃ i, choiceRow c i quarter :=
-  ⟨quarter, rfl, rfl⟩
+  ⟨pick c quarter, pickFold c quarter, rfl⟩
 
 /-- **The choice characterization (unbounded: every section, every record).**
 A classical section of the Fold implements the fold-pair exclusion at a record
@@ -689,5 +741,72 @@ section whose relation implements the deciding exclusion. -/
 theorem choiceDisproofExists :
     ¬ ∃ c : CH, PullsBack (choiceRow c) quarter threeQuarter srcQ srcT uDecide :=
   fun ⟨c, k⟩ => choiceDisproof c k
+
+/-! ## Part 8 — all three axiom sites at the one model (v1.2.0) -/
+
+/-- Under `PE` the fold-value propositions are identified, so equality across
+them is a matched relation with a hit. -/
+theorem peMatched (hpe : PE) :
+    ∀ p : Prop, p = peLower ↔ p = peUpper :=
+  fun p => ⟨fun e => e.trans (peIdent hpe), fun e => e.trans (peIdent hpe).symm⟩
+
+theorem peHit : ∃ p : Prop, p = peLower := ⟨peLower, rfl⟩
+
+/-- Under `QS` the reset quotient classes are identified, so equality across
+them is a matched relation with a hit. -/
+theorem qsMatched (hq : QS resetEq) :
+    ∀ q : Quot resetEq, q = Quot.mk resetEq quarter ↔ q = Quot.mk resetEq threeQuarter :=
+  fun q => ⟨fun e => e.trans (hq quarter threeQuarter resetCollapse),
+    fun e => e.trans (hq quarter threeQuarter resetCollapse).symm⟩
+
+theorem qsHit : ∃ q : Quot resetEq, q = Quot.mk resetEq quarter :=
+  ⟨Quot.mk resetEq quarter, rfl⟩
+
+/-- **The three-site unification.**  Under `PE` (at the fold-value columns),
+under `QS` (at the reset quotient columns), and at every classical section
+`choiceRow c` (at the sealed sources), the exclusion pullback across `srcQ`,
+`srcT` holds at a record exactly when the fold-pair model's residual
+reconstruction fails there.  All three axiom sites run through the SAME
+`reconstructRemaining foldPairModel obsHalf` — the shape of Smith's full
+`FoldDisproofs` stack, record-parameterized in the sealed cluster. -/
+theorem threeSiteUnification :
+    (PE → ∀ u : Exclusions, PullsBack (Eq : Prop → Prop → Prop) peLower peUpper srcQ srcT u ↔
+      reconstructRemaining foldPairModel obsHalf u = none) ∧
+    (QS resetEq → ∀ u : Exclusions,
+      PullsBack (Eq : Quot resetEq → Quot resetEq → Prop)
+        (Quot.mk resetEq quarter) (Quot.mk resetEq threeQuarter) srcQ srcT u ↔
+      reconstructRemaining foldPairModel obsHalf u = none) ∧
+    (∀ c : CH, ∀ u : Exclusions,
+      PullsBack (choiceRow c) quarter threeQuarter srcQ srcT u ↔
+      reconstructRemaining foldPairModel obsHalf u = none) :=
+  ⟨fun hpe u => siteChain (Eq : Prop → Prop → Prop) peLower peUpper (peMatched hpe) peHit u,
+   fun hq u => siteChain (Eq : Quot resetEq → Quot resetEq → Prop)
+     (Quot.mk resetEq quarter) (Quot.mk resetEq threeQuarter) (qsMatched hq) qsHit u,
+   fun c u => choiceCharacterization c u⟩
+
+/-- **The propositional disproof at the model.**  Under `PE` the pullback of
+the deciding record fails: `PE` matches the columns, and the running
+reconstructor has already resolved the ambiguity. -/
+theorem propDisproof :
+    ¬ (PE ∧ PullsBack (Eq : Prop → Prop → Prop) peLower peUpper srcQ srcT uDecide) :=
+  fun ⟨hpe, k⟩ => decideNotNone ((threeSiteUnification.1 hpe uDecide).mp k)
+
+/-- **The quotient disproof at the model.**  Under `QS` the pullback of the
+deciding record fails at the reset quotient columns. -/
+theorem quotientDisproof :
+    ¬ (QS resetEq ∧ PullsBack (Eq : Quot resetEq → Quot resetEq → Prop)
+      (Quot.mk resetEq quarter) (Quot.mk resetEq threeQuarter) srcQ srcT uDecide) :=
+  fun ⟨hq, k⟩ => decideNotNone ((threeSiteUnification.2.1 hq uDecide).mp k)
+
+/-- **All three sites, one record, one reconstructor.**  At the deciding
+record of the fold-pair model, `PE`, `QS` and `CH` each contradict the
+relational exclusion obligation — every disproof ends at
+`reconstructRemaining foldPairModel obsHalf uDecide ≠ none`. -/
+theorem allThreeSitesAtModel :
+    ¬ (PE ∧ PullsBack (Eq : Prop → Prop → Prop) peLower peUpper srcQ srcT uDecide) ∧
+    ¬ (QS resetEq ∧ PullsBack (Eq : Quot resetEq → Quot resetEq → Prop)
+      (Quot.mk resetEq quarter) (Quot.mk resetEq threeQuarter) srcQ srcT uDecide) ∧
+    ¬ ∃ c : CH, PullsBack (choiceRow c) quarter threeQuarter srcQ srcT uDecide :=
+  ⟨propDisproof, quotientDisproof, choiceDisproofExists⟩
 
 end SFT.EchoContributions.RelativeAxiomRefutations

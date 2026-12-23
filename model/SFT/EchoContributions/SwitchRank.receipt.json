@@ -1,0 +1,460 @@
+{
+  "status": "verified",
+  "module": "SFT.EchoContributions.SwitchRank",
+  "name": "SwitchRank",
+  "lean_version": "4.35.0",
+  "paper_title": "Rank-Correct Append Bounds, NoDupVec Invariants, and a Conditional General Dimension Bound for Unison's CNF Rank Machine",
+  "claim_summary": "Verifies 108 zero-axiom SwitchRank theorems, including append bounds, NoDupVec and FirstOneDistinct invariants, a constructive bounded-Nodup length theorem, and a conditional general rankCorrect dimension bound.",
+  "gap_addressed": "Adds general rankCorrect append bounds, NoDupVec and FirstOneDistinct invariants, and a conditional general dimension bound, while leaving the rank\u2013matching correspondence and uniform polynomial-time CNF constructor open.",
+  "related_claim_ids": [
+    "SFT-MATH-LINEAR-RANK-NULLITY-004",
+    "SFT-MATH-COMB-PIGEONHOLE-OCCUPANCY-004",
+    "SFT-ROOT-THERE-IS-NO-NOTHING",
+    "SFT-COMP-ALGX-INTEGER-ARITHMETIC-005"
+  ],
+  "theorem_count": 108,
+  "theorems": [
+    "SFT.EchoContributions.SwitchRank.switchParity.eq_def",
+    "SFT.EchoContributions.SwitchRank.mem_cons_iff",
+    "SFT.EchoContributions.SwitchRank.isZeroBitVec.eq_def",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.switchParity.match_1.eq_2",
+    "SFT.EchoContributions.SwitchRank.rankCorrect_one",
+    "SFT.EchoContributions.SwitchRank.findFirstOne_eq_some_imp",
+    "SFT.EchoContributions.SwitchRank.rangeList_nodup",
+    "SFT.EchoContributions.SwitchRank.listLength_eq_length",
+    "SFT.EchoContributions.SwitchRank.nodup_tail",
+    "SFT.EchoContributions.SwitchRank.memBool_iff",
+    "SFT.EchoContributions.SwitchRank.listFoldl_length_le",
+    "SFT.EchoContributions.SwitchRank.perm_of_nodup",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.singleBit.match_1.eq_1",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.findFirstOne.match_1.eq_1",
+    "SFT.EchoContributions.SwitchRank.listLength_append",
+    "SFT.EchoContributions.SwitchRank.insertBasisCorrect_length_le",
+    "SFT.EchoContributions.SwitchRank.rankCorrect_append_upper",
+    "SFT.EchoContributions.NatPrelude.listFilter.eq_2",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.insertBasisCorrect.match_1.eq_2",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.insertBasis.match_1.eq_2",
+    "SFT.EchoContributions.NatPrelude.listFilter.eq_def",
+    "SFT.EchoContributions.SwitchRank.insertBasisCorrect_of_isZero",
+    "SFT.EchoContributions.SwitchRank.firstOne_false_cons_pos",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.singleBit.match_1.eq_2",
+    "SFT.EchoContributions.SwitchRank.boolXorFalse",
+    "SFT.EchoContributions.SwitchRank.listFoldl_insertBasisCorrect_length_le",
+    "SFT.EchoContributions.SwitchRank.rank_append_ge",
+    "SFT.EchoContributions.SwitchRank.mem_singleton_iff",
+    "SFT.EchoContributions.SwitchRank.mem_removeOne_iff_of_nodup",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.findFirstOne.match_1.eq_2",
+    "SFT.EchoContributions.SwitchRank.rankCorrect_append_bounds",
+    "SFT.EchoContributions.SwitchRank.listFoldl_insertBasis_length_ge",
+    "SFT.EchoContributions.SwitchRank.insertBasisCorrect.eq_def",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.switchParity.match_1.eq_3",
+    "SFT.EchoContributions.SwitchRank.listLength_map_core",
+    "SFT.EchoContributions.SwitchRank.mem_map_iff",
+    "SFT.EchoContributions.SwitchRank.switchParity.eq_2",
+    "SFT.EchoContributions.SwitchRank.switchParity.eq_1",
+    "SFT.EchoContributions.NatPrelude.listFilter.eq_1",
+    "SFT.EchoContributions.SwitchRank.isZeroBitVec_nil",
+    "SFT.EchoContributions.SwitchRank.nodup_removeOne",
+    "SFT.EchoContributions.SwitchRank.rank_disjointTriples_one_le_length",
+    "SFT.EchoContributions.SwitchRank.rankCorrect_nodup",
+    "SFT.EchoContributions.SwitchRank.findFirstOne.eq_def",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.NatPrelude.addNTerm.match_1.eq_2",
+    "SFT.EchoContributions.SwitchRank.boolFalseAnd",
+    "SFT.EchoContributions.SwitchRank.insertBasis_length_le",
+    "SFT.EchoContributions.SwitchRank.boolNotFalse",
+    "SFT.EchoContributions.SwitchRank.findFirstOne.eq_1",
+    "SFT.EchoContributions.SwitchRank.rankCorrect_append_ge",
+    "SFT.EchoContributions.SwitchRank.listFoldl_insertBasisCorrect_firstOneDistinct",
+    "SFT.EchoContributions.SwitchRank.insertBasisCorrect_firstOneDistinct",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.NatPrelude.addNTerm.match_1.eq_1",
+    "SFT.EchoContributions.SwitchRank.insertBasisCorrect_measure",
+    "SFT.EchoContributions.SwitchRank.perm_append_singleton_cons",
+    "SFT.EchoContributions.SwitchRank.firstOne_cons_true",
+    "SFT.EchoContributions.SwitchRank.perm_removeOne_append",
+    "SFT.EchoContributions.SwitchRank.removeOne.eq_2",
+    "SFT.EchoContributions.SwitchRank.insertBasis_length_ge",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.insertBasis.match_1.eq_1"
+  ],
+  "theorem_axioms": [
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.switchParity.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.mem_cons_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.isZeroBitVec.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.switchParity.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.rankCorrect_one"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.findFirstOne_eq_some_imp"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.rangeList_nodup"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.listLength_eq_length"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.nodup_tail"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.memBool_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.listFoldl_length_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.perm_of_nodup"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.singleBit.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.findFirstOne.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.listLength_append"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.insertBasisCorrect_length_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.rankCorrect_append_upper"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.NatPrelude.listFilter.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.insertBasisCorrect.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.insertBasis.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.NatPrelude.listFilter.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.insertBasisCorrect_of_isZero"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.firstOne_false_cons_pos"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.singleBit.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.boolXorFalse"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.listFoldl_insertBasisCorrect_length_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.rank_append_ge"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.mem_singleton_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.mem_removeOne_iff_of_nodup"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.findFirstOne.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.rankCorrect_append_bounds"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.listFoldl_insertBasis_length_ge"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.insertBasisCorrect.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.switchParity.match_1.eq_3"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.listLength_map_core"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.mem_map_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.switchParity.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.switchParity.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.NatPrelude.listFilter.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.isZeroBitVec_nil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.nodup_removeOne"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.rank_disjointTriples_one_le_length"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.rankCorrect_nodup"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.findFirstOne.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.NatPrelude.addNTerm.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.boolFalseAnd"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.insertBasis_length_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.boolNotFalse"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.findFirstOne.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.rankCorrect_append_ge"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.listFoldl_insertBasisCorrect_firstOneDistinct"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.insertBasisCorrect_firstOneDistinct"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.NatPrelude.addNTerm.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.insertBasisCorrect_measure"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.perm_append_singleton_cons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.firstOne_cons_true"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.perm_removeOne_append"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.removeOne.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SwitchRank.insertBasis_length_ge"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.insertBasis.match_1.eq_1"
+    }
+  ],
+  "substantive_sft_theorems": [
+    "SFT.EchoContributions.SwitchRank.assignmentValue_cons"
+  ],
+  "unbounded_sft_theorems": [
+    "SFT.EchoContributions.SwitchRank.assignmentValue_cons"
+  ],
+  "finite_census_sft_theorems": [],
+  "substantive_sft_modules": [
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "vacuous_refutations": [],
+  "declaration_count": 220,
+  "declarations": [
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.insertBasisCorrect.match_1.splitter",
+    "SFT.EchoContributions.SwitchRank.switchParity.eq_def",
+    "SFT.EchoContributions.SwitchRank.disjointTriples",
+    "SFT.EchoContributions.SwitchRank.homogenizingBit._unsafe_rec",
+    "SFT.EchoContributions.SwitchRank.FirstOneDistinct",
+    "SFT.EchoContributions.SwitchRank.switchParity._unsafe_rec",
+    "SFT.EchoContributions.SwitchRank.mem_cons_iff",
+    "SFT.EchoContributions.SwitchRank.isZeroBitVec.eq_def",
+    "SFT.EchoContributions.SwitchRank.bitAt",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.switchParity.match_1.eq_2",
+    "SFT.EchoContributions.SwitchRank.rankCorrect_one",
+    "SFT.EchoContributions.SwitchRank.bitXorVec._unsafe_rec",
+    "SFT.EchoContributions.SwitchRank.singleBit",
+    "SFT.EchoContributions.SwitchRank.findFirstOne_eq_some_imp",
+    "SFT.EchoContributions.SwitchRank.rangeList_nodup",
+    "SFT.EchoContributions.SwitchRank.rowsForClause",
+    "SFT.EchoContributions.SwitchRank.firstOne._f",
+    "SFT.EchoContributions.SwitchRank.listLength_eq_length",
+    "SFT.EchoContributions.SwitchRank.Literal",
+    "SFT.EchoContributions.SwitchRank.nodup_tail",
+    "SFT.EchoContributions.SwitchRank.memBool_iff",
+    "SFT.EchoContributions.SwitchRank.listFoldl_length_le",
+    "SFT.EchoContributions.SwitchRank.perm_of_nodup",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.switchParity.match_1.splitter",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.singleBit.match_1.eq_1",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.findFirstOne.match_1.eq_1",
+    "SFT.EchoContributions.SwitchRank.listLength_append",
+    "SFT.EchoContributions.SwitchRank.insertBasisCorrect_length_le",
+    "SFT.EchoContributions.SwitchRank.rankCorrect_append_upper",
+    "SFT.EchoContributions.SwitchRank.homogenizingBit._sunfold",
+    "SFT.EchoContributions.NatPrelude.listFilter.eq_2",
+    "SFT.EchoContributions.SwitchRank.disjointTriples._unsafe_rec",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.insertBasisCorrect.match_1.eq_2",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.insertBasis.match_1.eq_2",
+    "SFT.EchoContributions.SwitchRank.listFlatMap._f",
+    "SFT.EchoContributions.SwitchRank.boolXor",
+    "SFT.EchoContributions.SwitchRank.firstOne._sunfold",
+    "SFT.EchoContributions.NatPrelude.listFilter.eq_def",
+    "SFT.EchoContributions.SwitchRank.insertBasisCorrect._f",
+    "SFT.EchoContributions.SwitchRank.listFoldl",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.memBool.match_1.splitter",
+    "SFT.EchoContributions.SwitchRank.insertBasisCorrect_of_isZero",
+    "SFT.EchoContributions.SwitchRank.productChoices.match_1",
+    "SFT.EchoContributions.SwitchRank.firstOne_false_cons_pos",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.singleBit.match_1.eq_2",
+    "SFT.EchoContributions.SwitchRank.boolXorFalse",
+    "SFT.EchoContributions.SwitchRank.listFoldl_insertBasisCorrect_length_le",
+    "SFT.EchoContributions.SwitchRank.rank_append_ge",
+    "SFT.EchoContributions.SwitchRank.mem_singleton_iff",
+    "SFT.EchoContributions.SwitchRank.findFirstOne",
+    "SFT.EchoContributions.SwitchRank.mem_removeOne_iff_of_nodup",
+    "SFT.EchoContributions.SwitchRank.Assignment",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.findFirstOne.match_1.eq_2",
+    "SFT.EchoContributions.SwitchRank.rankCorrect_append_bounds",
+    "SFT.EchoContributions.SwitchRank.rangeList._f",
+    "SFT.EchoContributions.SwitchRank.insertBasisCorrect._sunfold",
+    "SFT.EchoContributions.SwitchRank.listFoldl_insertBasis_length_ge",
+    "SFT.EchoContributions.SwitchRank.insertBasisCorrect.eq_def",
+    "_private.SFT.EchoContributions.SwitchRank.0.SFT.EchoContributions.SwitchRank.switchParity.match_1.eq_3",
+    "SFT.EchoContributions.SwitchRank.bitXorVec._f",
+    "SFT.EchoContributions.SwitchRank.insertBasis.match_1",
+    "SFT.EchoContributions.SwitchRank.BitVec",
+    "SFT.EchoContributions.SwitchRank.listLength_map_core",
+    "SFT.EchoContributions.SwitchRank.mem_map_iff",
+    "SFT.EchoContributions.SwitchRank.homogenizingBit",
+    "SFT.EchoContributions.SwitchRank.switchParity.eq_2",
+    "SFT.EchoContributions.SwitchRank.removeOne",
+    "SFT.EchoContributions.SwitchRank.switchParity.eq_1",
+    "SFT.EchoContributions.NatPrelude.listFilter.eq_1",
+    "SFT.EchoContributions.SwitchRank.insertBasis",
+    "SFT.EchoContributions.SwitchRank.findFirstOne.match_1",
+    "SFT.EchoContributions.SwitchRank.isZeroBitVec_nil",
+    "SFT.EchoContributions.SwitchRank.nodup_removeOne",
+    "SFT.EchoContributions.SwitchRank.rank_disjointTriples_one_le_length",
+    "SFT.EchoContributions.SwitchRank.rankCorrect_nodup",
+    "SFT.EchoContributions.SwitchRank.headVector",
+    "SFT.EchoContributions.SwitchRank.choices",
+    "SFT.EchoContributions.SwitchRank.listFlatMap.match_1",
+    "SFT.EchoContributions.SwitchRank.findFirstOne.eq_def",
+    "SFT.EchoContributions.SwitchRank.memBool"
+  ],
+  "axiom_dependencies": [],
+  "verification_mode": "sft_contribution",
+  "toy_model": false,
+  "audit_mode": false,
+  "publishable_to_sft": true,
+  "zero_axioms_verified": true,
+  "zero_free_parameters_checked": true,
+  "sft_grounding_verified": true,
+  "paper_verified": true,
+  "sft_imports_declared": [
+    "SFT.Computation.DynamicProgrammingTrace",
+    "SFT.EchoContributions.Prelude",
+    "SFT.EchoContributions.NatPrelude"
+  ],
+  "sft_modules_used": [
+    "SFT.EchoContributions.NatPrelude",
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "sealed_sft_modules_used": [
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "sft_constants_used": [
+    "SFT.EchoContributions.NatPrelude.addNTerm.match_1",
+    "SFT.EchoContributions.NatPrelude.listAppend",
+    "SFT.EchoContributions.NatPrelude.listFilter",
+    "SFT.EchoContributions.NatPrelude.listLength",
+    "SFT.EchoContributions.NatPrelude.listLength.match_1",
+    "SFT.EchoContributions.NatPrelude.listMap",
+    "SFT.InformationScience.EncodingMaps.lookupFirst"
+  ],
+  "sft_dependencies_cached_now": [],
+  "source_sha256": "3c3396406f4d7a07f52e77ea7c5887b02aea5d7849f9d092bca72abcc9d957d8",
+  "olean_sha256": "a0b15005be71d9fc052e6240db6b401cd0993089083b8cef1f07826c9123a974",
+  "verified_utc": "2026-12-23T23:50:15Z",
+  "saved": true,
+  "sources_attribution_complete": false,
+  "recorded_web_accesses_count": 40,
+  "declared_sources_count": 0,
+  "coauthors": [],
+  "authorship_mode": "solo-autonomous",
+  "attribution_warning": "11 session web access(es) not yet cited/accounted in paper or sources; publish_zenodo will block until cited or marked unused.",
+  "paper_sha256": "e4ae2738d4a59cd1f31122efca8e91a2522450c058abab5a4d0c2e1c55ba685b",
+  "trace_record_count": 410,
+  "trace_sha256": "d084a197d1e034ada70a9776b824f821da208b3616f28a30657a8281c9a21480",
+  "pdf_sha256": "50caebe12d6d53d8c87cdf7eed04dc864f38a16b42f23bc4ac79fae0c8f934e7",
+  "pdf_pages": 7
+}

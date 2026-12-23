@@ -5,10 +5,12 @@
   "papers_dir": "papers/echo-contributions",
   "prelude_module": "SFT.EchoContributions.Prelude",
   "prelude_available": true,
+  "nat_prelude_module": "SFT.EchoContributions.NatPrelude",
+  "nat_prelude_available": true,
   "sft_olean_root_available": true,
   "lean_version": "4.35.0",
-  "count": 5,
-  "updated_utc": "2026-12-19T21:51:45Z",
+  "count": 6,
+  "updated_utc": "2026-12-23T08:39:39Z",
   "contributions": [
     {
       "name": "CassiniUnbounded",
@@ -83,6 +85,44 @@
       "zenodo_doi": "10.5281/zenodo.25382093",
       "zenodo_url": "https://zenodo.org/record/25382093",
       "review_status": "published-zenodo"
+    },
+    {
+      "name": "GoldenContinuedFractionBridge",
+      "module": "SFT.EchoContributions.GoldenContinuedFractionBridge",
+      "paper_title": "The Golden Continued-Fraction Law at Every Depth: A Zero-Axiom Euclidean Bridge from the Sealed SFT Arithmetic Core",
+      "lean_path": "model/SFT/EchoContributions/GoldenContinuedFractionBridge.lean",
+      "receipt_path": "model/SFT/EchoContributions/GoldenContinuedFractionBridge.receipt.json",
+      "paper_path": "papers/echo-contributions/GoldenContinuedFractionBridge.md",
+      "pdf_path": "papers/echo-contributions/GoldenContinuedFractionBridge.pdf",
+      "zenodo_metadata_path": "papers/echo-contributions/GoldenContinuedFractionBridge.zenodo.json",
+      "claim_summary": "Proves for every natural n that the sealed continuedFraction of the golden convergent pair (fibN(n+3), fibN(n+2)) equals List.replicate n 1 ++ [2], using a zero-axiom Euclidean quotient/remainder step and structural induction; upgrades the earlier finite golden-table census to an unbounded theorem.",
+      "gap_addressed": "Closes the general golden continued-fraction bridge recorded as open work in CassiniUnbounded v1.0.1, using the sealed Euclidean identity and NatPrelude rather than propext-tainted quotient rewrite chains.",
+      "related_claim_ids": [
+        "SFT-MATH-ARITH-CONTINUED-FRACTION-009",
+        "SFT-MATH-ARITH-RECURRENCE-SEQUENCE-014",
+        "SFT-MATH-EXACT-ARITHMETIC-001"
+      ],
+      "substantive_sft_modules": [
+        "SFT.Host.NatFraction",
+        "SFT.MathematicsTranslation.ArithmeticOperations"
+      ],
+      "substantive_sft_theorems": [
+        "SFT.EchoContributions.GoldenContinuedFractionBridge.golden_cf_unbounded",
+        "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.div_mod_add_of_lt",
+        "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.golden_step"
+      ],
+      "theorem_count": 8,
+      "declaration_count": 13,
+      "zero_axioms_verified": true,
+      "source_sha256": "81ef8153b30c3d6a73e517ec6b830cdcde9eabab73441eac53ea2b7a87a5f599",
+      "olean_sha256": "920b3a13f70501744ab14a0c8a7d0124b82ae65cb5f917496bf212ded3ab54d5",
+      "paper_sha256": "f86c97d8da7827d7dfa06cbd46214fe4fe579d2c151a22098922f32f67bc7338",
+      "pdf_sha256": "c4eb277ea5ab9a5b1e0525715b776cc27c57b5890013bd2185f91ce0dccb839c",
+      "verified_utc": "2026-12-23T08:39:39Z",
+      "zenodo_status": "not-uploaded",
+      "zenodo_doi": "",
+      "zenodo_url": "",
+      "review_status": "pending-author-review"
     },
     {
       "name": "MultiColumnExclusion",

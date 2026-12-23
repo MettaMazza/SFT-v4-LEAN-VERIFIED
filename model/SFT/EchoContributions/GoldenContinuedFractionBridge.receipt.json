@@ -1,0 +1,129 @@
+{
+  "status": "verified",
+  "module": "SFT.EchoContributions.GoldenContinuedFractionBridge",
+  "name": "GoldenContinuedFractionBridge",
+  "lean_version": "4.35.0",
+  "paper_title": "The Golden Continued-Fraction Law at Every Depth: A Zero-Axiom Euclidean Bridge from the Sealed SFT Arithmetic Core",
+  "claim_summary": "Proves for every natural n that the sealed continuedFraction of the golden convergent pair (fibN(n+3), fibN(n+2)) equals List.replicate n 1 ++ [2], using a zero-axiom Euclidean quotient/remainder step and structural induction; upgrades the earlier finite golden-table census to an unbounded theorem.",
+  "gap_addressed": "Closes the general golden continued-fraction bridge recorded as open work in CassiniUnbounded v1.0.1, using the sealed Euclidean identity and NatPrelude rather than propext-tainted quotient rewrite chains.",
+  "related_claim_ids": [
+    "SFT-MATH-ARITH-CONTINUED-FRACTION-009",
+    "SFT-MATH-ARITH-RECURRENCE-SEQUENCE-014",
+    "SFT-MATH-EXACT-ARITHMETIC-001"
+  ],
+  "theorem_count": 8,
+  "theorems": [
+    "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.fibN_succ_pos",
+    "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.div_mod_add_of_lt",
+    "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.add_right_cancel",
+    "SFT.EchoContributions.GoldenContinuedFractionBridge.golden_cf_unbounded",
+    "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.golden_step",
+    "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.le_add_right",
+    "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.add_lt_add_right",
+    "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.fibN_lt_succ"
+  ],
+  "theorem_axioms": [
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.fibN_succ_pos"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.div_mod_add_of_lt"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.add_right_cancel"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.GoldenContinuedFractionBridge.golden_cf_unbounded"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.golden_step"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.le_add_right"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.add_lt_add_right"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.fibN_lt_succ"
+    }
+  ],
+  "substantive_sft_theorems": [
+    "SFT.EchoContributions.GoldenContinuedFractionBridge.golden_cf_unbounded",
+    "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.div_mod_add_of_lt",
+    "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.golden_step"
+  ],
+  "unbounded_sft_theorems": [
+    "SFT.EchoContributions.GoldenContinuedFractionBridge.golden_cf_unbounded",
+    "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.golden_step"
+  ],
+  "finite_census_sft_theorems": [
+    "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.div_mod_add_of_lt"
+  ],
+  "substantive_sft_modules": [
+    "SFT.Host.NatFraction",
+    "SFT.MathematicsTranslation.ArithmeticOperations"
+  ],
+  "vacuous_refutations": [],
+  "declaration_count": 13,
+  "declarations": [
+    "SFT.EchoContributions.GoldenContinuedFractionBridge.fibN.match_1",
+    "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.fibN_succ_pos",
+    "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.div_mod_add_of_lt",
+    "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.add_right_cancel",
+    "SFT.EchoContributions.GoldenContinuedFractionBridge.fibN",
+    "SFT.EchoContributions.GoldenContinuedFractionBridge.golden_cf_unbounded",
+    "SFT.EchoContributions.GoldenContinuedFractionBridge.fibN._sunfold",
+    "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.golden_step",
+    "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.le_add_right",
+    "SFT.EchoContributions.GoldenContinuedFractionBridge.fibN._f",
+    "SFT.EchoContributions.GoldenContinuedFractionBridge.fibN._unsafe_rec",
+    "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.add_lt_add_right",
+    "_private.SFT.EchoContributions.GoldenContinuedFractionBridge.0.SFT.EchoContributions.GoldenContinuedFractionBridge.fibN_lt_succ"
+  ],
+  "axiom_dependencies": [],
+  "verification_mode": "sft_contribution",
+  "toy_model": false,
+  "audit_mode": false,
+  "publishable_to_sft": true,
+  "zero_axioms_verified": true,
+  "zero_free_parameters_checked": true,
+  "sft_grounding_verified": true,
+  "paper_verified": true,
+  "sft_imports_declared": [
+    "SFT.MathematicsTranslation.ArithmeticOperations",
+    "SFT.EchoContributions.NatPrelude"
+  ],
+  "sft_modules_used": [
+    "SFT.MathematicsTranslation.ArithmeticOperations"
+  ],
+  "sealed_sft_modules_used": [
+    "SFT.MathematicsTranslation.ArithmeticOperations"
+  ],
+  "sft_constants_used": [
+    "SFT.MathematicsTranslation.Arithmetic.continuedFraction"
+  ],
+  "sft_dependencies_cached_now": [],
+  "source_sha256": "81ef8153b30c3d6a73e517ec6b830cdcde9eabab73441eac53ea2b7a87a5f599",
+  "olean_sha256": "920b3a13f70501744ab14a0c8a7d0124b82ae65cb5f917496bf212ded3ab54d5",
+  "verified_utc": "2026-12-23T08:39:39Z",
+  "saved": true,
+  "sources_attribution_complete": true,
+  "recorded_web_accesses_count": 1,
+  "declared_sources_count": 5,
+  "coauthors": [],
+  "authorship_mode": "solo-autonomous",
+  "paper_sha256": "f86c97d8da7827d7dfa06cbd46214fe4fe579d2c151a22098922f32f67bc7338",
+  "trace_record_count": 136,
+  "trace_sha256": "5c0b1d504b98cbe8fcdad2194a712965836187ada9efef3929ae7c5e180fea02",
+  "pdf_sha256": "c4eb277ea5ab9a5b1e0525715b776cc27c57b5890013bd2185f91ce0dccb839c",
+  "pdf_pages": 4
+}

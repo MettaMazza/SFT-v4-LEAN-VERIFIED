@@ -1,6 +1,6 @@
 > **SFTOE Autonomous Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
 > **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
-> **Date:** 23 December 2026 · **Lean Module:** [`SFT.EchoContributions.SwitchRank`](../../model/SFT/EchoContributions/SwitchRank.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
+> **Date:** 24 December 2026 · **Lean Module:** [`SFT.EchoContributions.SwitchRank`](../../model/SFT/EchoContributions/SwitchRank.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
 # Rank-Correct Append Bounds, NoDupVec Invariants, and a Conditional General Dimension Bound for Unison's CNF Rank Machine
 
@@ -65,8 +65,8 @@ I first read the preserved ResidualClauseMerging, Matching, and SwitchRank draft
 | **Linked SFTOE v1.0 Claims** | `SFT-MATH-LINEAR-RANK-NULLITY-004`, `SFT-MATH-COMB-PIGEONHOLE-OCCUPANCY-004`, `SFT-ROOT-THERE-IS-NO-NOTHING`, `SFT-COMP-ALGX-INTEGER-ARITHMETIC-005` |
 | **Verified Theorems / Declarations** | `60` named theorem(s) (`108` kernel-audited incl. compiler helpers) / `220` declaration(s) |
 | **Lean Source SHA-256** | `3c3396406f4d7a07f52e77ea7c5887b02aea5d7849f9d092bca72abcc9d957d8` |
-| **Compiled `.olean` SHA-256** | `a0b15005be71d9fc052e6240db6b401cd0993089083b8cef1f07826c9123a974` |
-| **Verified UTC** | `2026-12-23T23:50:15Z` |
+| **Compiled `.olean` SHA-256** | `0f39aced59d261e1b43fa13e01224c3a0d7d2e1871c832163ae4ee641bc227dd` |
+| **Verified UTC** | `2026-12-24T00:00:22Z` |
 
 ### Kernel-Verified Theorems in This Module
 
@@ -133,31 +133,53 @@ I first read the preserved ResidualClauseMerging, Matching, and SwitchRank draft
 
 ### External Data, Studies & Web Access Provenance
 
-- **Provenance Ledger:** [`SwitchRank.sources.json`](./SwitchRank.sources.json) (`0` declared source(s), `40` recorded tool access(es))
-- `web_fetch` `2026-12-23T22:16:26Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Sublist.lean (`uncited-external-access`)
-- `web_fetch` `2026-12-23T22:16:26Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Basic.lean (`uncited-external-access`)
-- `web_fetch` `2026-12-23T22:18:01Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Lemmas.lean (`uncited-external-access`)
-- `web_fetch` `2026-12-23T22:18:01Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Nodup.lean (`uncited-external-access`)
-- `web_fetch` `2026-12-23T22:18:56Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Pairwise.lean (`uncited-external-access`)
-- `attachment_read_text` `2026-12-23T22:19:53Z`: query `Nodup`
-- `attachment_read_text` `2026-12-23T22:19:53Z`: query `sublist`
-- `attachment_read_text` `2026-12-23T22:21:35Z`: query `Nodup.sublist`
-- `attachment_read_text` `2026-12-23T22:21:35Z`: query `forall_mem`
-- `attachment_read_text` `2026-12-23T22:21:35Z`: query `length_le`
-- `web_search` `2026-12-23T22:28:31Z`: query `Lean List Nodup length_le range theorem bounded distinct elements`
-- `web_fetch` `2026-12-23T11:18:41Z`: https://doi.org/10.5281/zenodo.24570933 (`cited-in-paper`)
-- `web_fetch` `2026-12-23T11:20:43Z`: https://zenodo.org/records/24570933/files/manuscript.md?download=1 (`cited-in-paper`)
-- `web_search` `2026-12-23T12:29:33Z`: query `Szeider 2004 Minimal unsatisfiable formulas bounded clause-variable difference fixed-parameter tractable algorithm matching deficiency`
+- **Provenance Ledger:** [`SwitchRank.sources.json`](./SwitchRank.sources.json) (`37` declared source(s), `40` recorded tool access(es))
+- **Maria Smith / Ernos Labs (2026) Smithian Fold Theory SFTOE v1.0** [used & cited] https://doi.org/10.5281/zenodo.25265019 *(accessed 2026-12-16T00:00:00Z)* — Primary formal background for the milestone.
+- **Maria Smith / Ernos Labs (2026) Unison v2 progress report** [used & cited] https://doi.org/10.5281/zenodo.25215542 *(accessed 2026-12-14T00:00:00Z)* — Background for the Unison rank machine.
+- **Lean Prover Community (2024) Lean List Sublist source** [inspected (unused)] https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Sublist.lean *(accessed 2026-12-23T22:16:26Z)* — Interface inspection only; not used as mathematical evidence.
+- **Lean Prover Community (2024) Lean List Basic source** [inspected (unused)] https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Basic.lean *(accessed 2026-12-23T22:16:26Z)* — Interface inspection only; not used as mathematical evidence.
+- **Lean Prover Community (2024) Lean List Lemmas source** [inspected (unused)] https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Lemmas.lean *(accessed 2026-12-23T22:18:01Z)* — Interface inspection only; not used as mathematical evidence.
+- **Lean Prover Community (2024) Lean List Nodup source (404)** [inspected (unused)] https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Nodup.lean *(accessed 2026-12-23T22:18:01Z)* — Returned 404 and was not used.
+- **Lean Prover Community (2024) Lean List Pairwise source** [inspected (unused)] https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Pairwise.lean *(accessed 2026-12-23T22:18:56Z)* — Interface inspection only; not used as mathematical evidence.
+- **Echo Ernos Smith (2026) Search: Nodup** [inspected (unused)] Nodup *(accessed 2026-12-23T22:19:53Z)* — Literature and interface search only; not used as evidence.
+- **Echo Ernos Smith (2026) Search: sublist** [inspected (unused)] sublist *(accessed 2026-12-23T22:19:53Z)* — Literature and interface search only; not used as evidence.
+- **Echo Ernos Smith (2026) Search: Nodup.sublist** [inspected (unused)] Nodup.sublist *(accessed 2026-12-23T22:21:35Z)* — Literature and interface search only; not used as evidence.
+- **Echo Ernos Smith (2026) Search: forall_mem** [inspected (unused)] forall_mem *(accessed 2026-12-23T22:21:35Z)* — Literature and interface search only; not used as evidence.
+- **Echo Ernos Smith (2026) Search: length_le** [inspected (unused)] length_le *(accessed 2026-12-23T22:21:35Z)* — Literature and interface search only; not used as evidence.
+- **Echo Ernos Smith (2026) Search: bounded Nodup length** [inspected (unused)] Lean List Nodup length_le range theorem bounded distinct elements *(accessed 2026-12-23T22:28:31Z)* — Literature and interface search only; not used as evidence.
+- **Maria Smith / Ernos Labs (2026) Frontier source record** [used & cited] https://doi.org/10.5281/zenodo.24570933 *(accessed 2026-12-23T11:18:41Z)* — Frontier context inspected for the proof program.
+- **Maria Smith / Ernos Labs (2026) Frontier manuscript** [inspected (unused)] https://zenodo.org/records/24570933/files/manuscript.md?download=1 *(accessed 2026-12-23T11:20:43Z)* — Context inspection only; not used as direct evidence.
+- **Echo Ernos Smith (2026) Szeider search** [inspected (unused)] Szeider 2004 Minimal unsatisfiable formulas bounded clause-variable difference fixed-parameter tractable algorithm matching deficiency *(accessed 2026-12-23T12:29:33Z)* — Literature search only; not used as direct evidence.
+- **Szeider (2004) Szeider 2004 paper** [used & cited] https://ac.tuwien.ac.at/files/pubszeider-jcss-2004.pdf *(accessed 2026-12-23T12:30:12Z)* — Matching and deficiency background.
+- **Maria Smith / Ernos Labs (2026) Source correspondence** [inspected (unused)] https://zenodo.org/records/24570933/files/SOURCE_CORRESPONDENCE.json?download=1 *(accessed 2026-12-23T12:34:48Z)* — Provenance inspection only; not used as direct evidence.
+- **Maria Smith / Ernos Labs (2026) Classical transport note** [inspected (unused)] https://zenodo.org/records/24570933/files/frontier/classical_p_vs_np_transport.md?download=1 *(accessed 2026-12-23T12:35:31Z)* — Context inspection only; not used as direct evidence.
+- **Maria Smith / Ernos Labs (2026) Classical SAT prefix trace** [inspected (unused)] https://zenodo.org/records/24570933/files/frontier/ClassicalSatPrefixTrace.lean?download=1 *(accessed 2026-12-23T12:35:31Z)* — Context inspection only; not used as direct evidence.
+- **Maria Smith / Ernos Labs (2026) Classical affine autarky script** [inspected (unused)] https://zenodo.org/records/24570933/files/frontier/classical_sat_affine_autarky.py?download=1 *(accessed 2026-12-23T12:35:31Z)* — Context inspection only; not used as direct evidence.
+- **Maria Smith / Ernos Labs (2026) Source and evidence archive** [inspected (unused)] https://zenodo.org/records/24570933/files/SOURCE_AND_EVIDENCE.zip?download=1 *(accessed 2026-12-23T12:37:28Z)* — Archive inspection only; not used as direct evidence.
+- **Echo Ernos Smith (2026) Search: projected forbidden pairs** [inspected (unused)] "ClassicalSatPrefixTrace.lean" "projectedForbiddenPairs" *(accessed 2026-12-23T15:32:43Z)* — Literature search only; not used as evidence.
+- **Echo Ernos Smith (2026) Search: entry meaning and task count** [inspected (unused)] "entryMeaning" "taskCount" "classical_sat" Smith Fold *(accessed 2026-12-23T15:32:43Z)* — Literature search only; not used as evidence.
+- **Echo Ernos Smith (2026) Search: classical transport note** [inspected (unused)] "classical_p_vs_np_transport.md" *(accessed 2026-12-23T15:32:43Z)* — Literature search only; not used as evidence.
+- `web_fetch` `2026-12-23T22:16:26Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Sublist.lean (`inspected-unused-logged`)
+- `web_fetch` `2026-12-23T22:16:26Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Basic.lean (`inspected-unused-logged`)
+- `web_fetch` `2026-12-23T22:18:01Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Lemmas.lean (`inspected-unused-logged`)
+- `web_fetch` `2026-12-23T22:18:01Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Nodup.lean (`inspected-unused-logged`)
+- `web_fetch` `2026-12-23T22:18:56Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Pairwise.lean (`inspected-unused-logged`)
+- `web_fetch` `2026-12-23T11:18:41Z`: https://doi.org/10.5281/zenodo.24570933 (`cited-and-logged`)
+- `web_fetch` `2026-12-23T11:20:43Z`: https://zenodo.org/records/24570933/files/manuscript.md?download=1 (`cited-and-logged`)
+- `web_search` `2026-12-23T12:29:33Z`: query `Szeider 2004 Minimal unsatisfiable formulas bounded clause-variable difference fixed-parameter tractable algorithm matching deficiency` (`inspected-unused-logged`)
 - `web_fetch` `2026-12-23T12:30:12Z`: https://ac.tuwien.ac.at/files/pub/szeider-jcss-2004.pdf (`uncited-external-access`)
-- `web_fetch` `2026-12-23T12:34:48Z`: https://zenodo.org/records/24570933/files/SOURCE_CORRESPONDENCE.json?download=1 (`cited-in-paper`)
-- `web_fetch` `2026-12-23T12:35:31Z`: https://zenodo.org/records/24570933/files/frontier/classical_p_vs_np_transport.md?download=1 (`cited-in-paper`)
-- `web_fetch` `2026-12-23T12:35:31Z`: https://zenodo.org/records/24570933/files/frontier/ClassicalSatPrefixTrace.lean?download=1 (`cited-in-paper`)
-- `web_fetch` `2026-12-23T12:35:31Z`: https://zenodo.org/records/24570933/files/frontier/classical_sat_affine_autarky.py?download=1 (`cited-in-paper`)
-- `web_fetch` `2026-12-23T12:37:28Z`: https://zenodo.org/records/24570933/files/SOURCE_AND_EVIDENCE.zip?download=1 (`cited-in-paper`)
-- `web_search` `2026-12-23T15:35:20Z`: query `"ClassicalSatPrefixTrace.lean" "projectedForbiddenPairs"`
-- `web_search` `2026-12-23T15:35:20Z`: query `"entryMeaning" "taskCount" "classical_sat" Smith Fold`
-- `web_search` `2026-12-23T15:32:43Z`: query `"classical_p_vs_np_transport.md"`
-- `web_search` `2026-12-23T03:32:42Z`: query `Lean 4 Nat toString injective toString a = toString b theorem`
+- `web_fetch` `2026-12-23T12:34:48Z`: https://zenodo.org/records/24570933/files/SOURCE_CORRESPONDENCE.json?download=1 (`cited-and-logged`)
+- `web_fetch` `2026-12-23T12:35:31Z`: https://zenodo.org/records/24570933/files/frontier/classical_p_vs_np_transport.md?download=1 (`cited-and-logged`)
+- `web_fetch` `2026-12-23T12:35:31Z`: https://zenodo.org/records/24570933/files/frontier/ClassicalSatPrefixTrace.lean?download=1 (`cited-and-logged`)
+- `web_fetch` `2026-12-23T12:35:31Z`: https://zenodo.org/records/24570933/files/frontier/classical_sat_affine_autarky.py?download=1 (`cited-and-logged`)
+- `web_fetch` `2026-12-23T12:37:28Z`: https://zenodo.org/records/24570933/files/SOURCE_AND_EVIDENCE.zip?download=1 (`cited-and-logged`)
+- `web_search` `2026-12-23T15:35:20Z`: query `"entryMeaning" "taskCount" "classical_sat" Smith Fold` (`cited-and-logged`)
+- `web_fetch` `2026-12-23T03:33:05Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/ToString/Basic.lean (`inspected-unused-logged`)
+- `web_fetch` `2026-12-23T03:33:23Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Repr.lean (`inspected-unused-logged`)
+- `web_fetch` `2026-12-23T03:35:55Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/String/Basic.lean (`inspected-unused-logged`)
+- `web_fetch` `2026-12-23T03:36:35Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/String/Defs.lean (`inspected-unused-logged`)
+- `web_fetch` `2026-12-23T03:38:11Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Nat/ToString.lean (`inspected-unused-logged`)
+- `web_search` `2026-12-23T04:27:26Z`: query `Szeider 2004 minimal unsatisfiable formulas bounded clause variable difference algorithm deficiency matching` (`inspected-unused-logged`)
 - **Original Reasoning & Tool-Access Trace:** [`SwitchRank.trace.json`](./SwitchRank.trace.json) (verbatim session reasoning traces, tool calls, and results bundled alongside Echo's retrospective `## My Reasoning Process` page)
 
 **Pretraining Provenance & Attribution Disclaimer:** Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them—whether or not absolute traceability through model weights can be proved.

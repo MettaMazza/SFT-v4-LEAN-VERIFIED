@@ -1,0 +1,549 @@
+{
+  "status": "verified",
+  "module": "SFT.EchoContributions.Matching",
+  "name": "Matching",
+  "lean_version": "4.35.0",
+  "paper_title": "Disjoint-Triple Matching and Deficiency in CNF Formulas: Zero-Axiom Invariants and Unbounded Families",
+  "claim_summary": "Verifies 76 zero-axiom theorems for CNF matching validity, augmenting-path invariants, and unbounded disjoint-triple matching and deficiency families.",
+  "gap_addressed": "Repairs the false matchingSize/tripleMatching equality and establishes unbounded valid matchings and exact clause-matching deficiency for disjoint triples.",
+  "related_claim_ids": [
+    "SFT-MATH-LINEAR-RANK-NULLITY-004",
+    "SFT-MATH-COMB-PIGEONHOLE-OCCUPANCY-004",
+    "SFT-ROOT-THERE-IS-NO-NOTHING",
+    "SFT-COMP-ALGX-INTEGER-ARITHMETIC-005"
+  ],
+  "theorem_count": 76,
+  "human_theorem_count": 58,
+  "theorems": [
+    "SFT.EchoContributions.Matching.augmentClause_nil",
+    "SFT.EchoContributions.Matching.augment_eq_none_of_ge",
+    "SFT.EchoContributions.Matching.augment_length_le_fuel",
+    "SFT.EchoContributions.Matching.augment_valid_and_augmentClause_valid",
+    "SFT.EchoContributions.Matching.boolAnd_eq_true_iff",
+    "SFT.EchoContributions.Matching.deficiency_disjointTriples_add",
+    "SFT.EchoContributions.Matching.getClause_append_left",
+    "SFT.EchoContributions.Matching.getClause_append_right",
+    "SFT.EchoContributions.Matching.getClause_disjointTriples_new",
+    "SFT.EchoContributions.Matching.getClause_disjointTriples_old",
+    "SFT.EchoContributions.Matching.getClause_eq_nil_of_ge",
+    "SFT.EchoContributions.Matching.getClause_map",
+    "SFT.EchoContributions.Matching.getClause_mem",
+    "SFT.EchoContributions.Matching.incident_of_mem",
+    "SFT.EchoContributions.Matching.incident_shifted_triple",
+    "SFT.EchoContributions.Matching.listFoldl_augment_length_le",
+    "SFT.EchoContributions.Matching.listFoldl_augment_valid",
+    "SFT.EchoContributions.Matching.listLength_append_local",
+    "SFT.EchoContributions.Matching.listLength_disjointTriples",
+    "SFT.EchoContributions.Matching.listLength_map_local",
+    "SFT.EchoContributions.Matching.listLength_tripleClauses",
+    "SFT.EchoContributions.Matching.listLength_tripleMatching",
+    "SFT.EchoContributions.Matching.lookupOwner_cons",
+    "SFT.EchoContributions.Matching.lookupOwner_eq_lookupFirst",
+    "SFT.EchoContributions.Matching.lookupOwner_nil",
+    "SFT.EchoContributions.Matching.lookupOwner_setOwner_some",
+    "SFT.EchoContributions.Matching.matchingSize_disjointTriples_four",
+    "SFT.EchoContributions.Matching.matchingSize_disjointTriples_one",
+    "SFT.EchoContributions.Matching.matchingSize_disjointTriples_one_eq",
+    "SFT.EchoContributions.Matching.matchingSize_disjointTriples_three",
+    "SFT.EchoContributions.Matching.matchingSize_disjointTriples_two",
+    "SFT.EchoContributions.Matching.matchingSize_length_le",
+    "SFT.EchoContributions.Matching.matchingSize_length_le_clauses",
+    "SFT.EchoContributions.Matching.matchingSize_length_le_cubic",
+    "SFT.EchoContributions.Matching.matchingSize_valid",
+    "SFT.EchoContributions.Matching.mem_shiftClause",
+    "SFT.EchoContributions.Matching.natLtB_eq_true_iff",
+    "SFT.EchoContributions.Matching.natLtB_mono",
+    "SFT.EchoContributions.Matching.natLtB_of_mem_getClause",
+    "SFT.EchoContributions.Matching.natRangeAux_length",
+    "SFT.EchoContributions.Matching.natRangeAux_lt_of_mem",
+    "SFT.EchoContributions.Matching.natRange_length",
+    "SFT.EchoContributions.Matching.natRange_lt_of_mem",
+    "SFT.EchoContributions.Matching.setOwner_cons",
+    "SFT.EchoContributions.Matching.setOwner_length",
+    "SFT.EchoContributions.Matching.setOwner_length_eq_of_none",
+    "SFT.EchoContributions.Matching.setOwner_length_eq_of_some",
+    "SFT.EchoContributions.Matching.setOwner_nil",
+    "SFT.EchoContributions.Matching.setOwner_valid",
+    "SFT.EchoContributions.Matching.tripleMatching_valid",
+    "SFT.EchoContributions.Matching.triple_variable_mem",
+    "SFT.EchoContributions.Matching.validEntry_mono_clauses",
+    "SFT.EchoContributions.Matching.validEntry_mono_variables",
+    "SFT.EchoContributions.Matching.validMatching_append",
+    "SFT.EchoContributions.Matching.validMatching_mono_clauses",
+    "SFT.EchoContributions.Matching.validMatching_mono_variables",
+    "SFT.EchoContributions.Matching.validMatching_tripleComponent",
+    "SFT.EchoContributions.Matching.validMatching_tripleEntry",
+    "SFT.EchoContributions.Matching.augment.eq_def",
+    "SFT.EchoContributions.Matching.augmentClause.eq_def",
+    "SFT.EchoContributions.Matching.lookupOwner.eq_def",
+    "SFT.EchoContributions.Matching.setOwner.eq_1",
+    "SFT.EchoContributions.Matching.setOwner.eq_2",
+    "SFT.EchoContributions.Matching.setOwner.eq_def",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augment.match_1.eq_1",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augment.match_1.eq_2",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augmentClause.match_1.eq_1",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augmentClause.match_1.eq_2",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augmentClause.match_3.eq_1",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augmentClause.match_3.eq_2",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augmentClause.match_5.eq_1",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augmentClause.match_5.eq_2",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.lookupOwner.match_1.eq_1",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.lookupOwner.match_1.eq_2",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.setOwner.match_1.eq_1",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.setOwner.match_1.eq_2"
+  ],
+  "theorem_axioms": [
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.augmentClause_nil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.augment_eq_none_of_ge"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.augment_length_le_fuel"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.augment_valid_and_augmentClause_valid"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.boolAnd_eq_true_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.deficiency_disjointTriples_add"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.getClause_append_left"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.getClause_append_right"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.getClause_disjointTriples_new"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.getClause_disjointTriples_old"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.getClause_eq_nil_of_ge"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.getClause_map"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.getClause_mem"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.incident_of_mem"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.incident_shifted_triple"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.listFoldl_augment_length_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.listFoldl_augment_valid"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.listLength_append_local"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.listLength_disjointTriples"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.listLength_map_local"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.listLength_tripleClauses"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.listLength_tripleMatching"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.lookupOwner_cons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.lookupOwner_eq_lookupFirst"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.lookupOwner_nil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.lookupOwner_setOwner_some"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.matchingSize_disjointTriples_four"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.matchingSize_disjointTriples_one"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.matchingSize_disjointTriples_one_eq"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.matchingSize_disjointTriples_three"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.matchingSize_disjointTriples_two"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.matchingSize_length_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.matchingSize_length_le_clauses"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.matchingSize_length_le_cubic"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.matchingSize_valid"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.mem_shiftClause"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.natLtB_eq_true_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.natLtB_mono"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.natLtB_of_mem_getClause"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.natRangeAux_length"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.natRangeAux_lt_of_mem"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.natRange_length"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.natRange_lt_of_mem"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.setOwner_cons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.setOwner_length"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.setOwner_length_eq_of_none"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.setOwner_length_eq_of_some"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.setOwner_nil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.setOwner_valid"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.tripleMatching_valid"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.triple_variable_mem"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.validEntry_mono_clauses"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.validEntry_mono_variables"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.validMatching_append"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.validMatching_mono_clauses"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.validMatching_mono_variables"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.validMatching_tripleComponent"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.validMatching_tripleEntry"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.augment.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.augmentClause.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.lookupOwner.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.setOwner.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.setOwner.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.Matching.setOwner.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augment.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augment.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augmentClause.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augmentClause.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augmentClause.match_3.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augmentClause.match_3.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augmentClause.match_5.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augmentClause.match_5.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.lookupOwner.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.lookupOwner.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.setOwner.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.setOwner.match_1.eq_2"
+    }
+  ],
+  "substantive_sft_theorems": [
+    "SFT.EchoContributions.Matching.lookupOwner_eq_lookupFirst"
+  ],
+  "unbounded_sft_theorems": [
+    "SFT.EchoContributions.Matching.lookupOwner_eq_lookupFirst"
+  ],
+  "finite_census_sft_theorems": [],
+  "substantive_sft_modules": [
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "vacuous_refutations": [],
+  "declaration_count": 139,
+  "declarations": [
+    "SFT.EchoContributions.Matching.validMatching_append",
+    "SFT.EchoContributions.Matching.setOwner_valid",
+    "SFT.EchoContributions.Matching.natLtB_eq_true_iff",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augmentClause.match_3.eq_1",
+    "SFT.EchoContributions.Matching.setOwner_cons",
+    "SFT.EchoContributions.Matching.augmentClause._unsafe_rec",
+    "SFT.EchoContributions.Matching.MatchEntry",
+    "SFT.EchoContributions.Matching.matchingSize_length_le_clauses",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.lookupOwner.match_1.splitter",
+    "SFT.EchoContributions.Matching.validMatching.match_1",
+    "SFT.EchoContributions.Matching.lookupOwner._unsafe_rec",
+    "SFT.EchoContributions.Matching.getClause._sunfold",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.setOwner.match_1.eq_1",
+    "SFT.EchoContributions.Matching.incident",
+    "SFT.EchoContributions.Matching.augmentClause.eq_def",
+    "SFT.EchoContributions.Matching.setOwner_length",
+    "SFT.EchoContributions.Matching.lookupOwner.eq_def",
+    "SFT.EchoContributions.Matching.disjointTriples",
+    "SFT.EchoContributions.Matching.lookupOwner._sunfold",
+    "SFT.EchoContributions.Matching.boolAnd",
+    "SFT.EchoContributions.Matching.tripleMatching._sunfold",
+    "SFT.EchoContributions.Matching.augmentClause_nil",
+    "SFT.EchoContributions.Matching.augment_length_le_fuel",
+    "SFT.EchoContributions.Matching.lookupOwner.match_1",
+    "SFT.EchoContributions.Matching.validMatching_mono_clauses",
+    "SFT.EchoContributions.Matching.augmentClause.match_1",
+    "SFT.EchoContributions.Matching.natRange_length",
+    "SFT.EchoContributions.Matching.augmentClause",
+    "SFT.EchoContributions.Matching.shiftClause",
+    "SFT.EchoContributions.Matching.getClause",
+    "SFT.EchoContributions.Matching.setOwner._sunfold",
+    "SFT.EchoContributions.Matching.Clause",
+    "SFT.EchoContributions.Matching.tripleClauses",
+    "SFT.EchoContributions.Matching.tripleMatching",
+    "SFT.EchoContributions.Matching.getClause_disjointTriples_new",
+    "SFT.EchoContributions.Matching.augment_eq_none_of_ge",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augment.match_1.eq_1",
+    "SFT.EchoContributions.Matching.matchingSize_disjointTriples_one",
+    "SFT.EchoContributions.Matching.setOwner_length_eq_of_none",
+    "SFT.EchoContributions.Matching.getClause_append_right",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augmentClause.match_1.eq_1",
+    "SFT.EchoContributions.Matching.setOwner.eq_def",
+    "SFT.EchoContributions.Matching.disjointTriples._f",
+    "SFT.EchoContributions.Matching.listLength_tripleClauses",
+    "SFT.EchoContributions.Matching.listFoldl._unsafe_rec",
+    "SFT.EchoContributions.Matching.mem_shiftClause",
+    "SFT.EchoContributions.Matching.setOwner_length_eq_of_some",
+    "SFT.EchoContributions.Matching.augmentClause.match_3",
+    "SFT.EchoContributions.Matching.boolAnd_eq_true_iff",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augment.match_1.eq_2",
+    "SFT.EchoContributions.Matching.natRangeAux_lt_of_mem",
+    "SFT.EchoContributions.Matching.boolNot",
+    "SFT.EchoContributions.Matching.deficiency_disjointTriples_add",
+    "SFT.EchoContributions.Matching.listFoldl._f",
+    "SFT.EchoContributions.Matching.augment.eq_def",
+    "SFT.EchoContributions.Matching.lookupOwner_cons",
+    "SFT.EchoContributions.Matching.matchingSize_disjointTriples_four",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.setOwner.match_1.eq_2",
+    "SFT.EchoContributions.Matching.setOwner.match_1",
+    "SFT.EchoContributions.Matching.Literal",
+    "SFT.EchoContributions.Matching.matchingSize_disjointTriples_three",
+    "SFT.EchoContributions.Matching.validEntry_mono_clauses",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.lookupOwner.match_1.eq_2",
+    "SFT.EchoContributions.Matching.matchingSize_length_le",
+    "SFT.EchoContributions.Matching.lookupOwner",
+    "SFT.EchoContributions.Matching.clausesVariablesBound",
+    "SFT.EchoContributions.Matching.boolNot.match_1",
+    "SFT.EchoContributions.Matching.setOwner._unsafe_rec",
+    "SFT.EchoContributions.Matching.tripleMatching._unsafe_rec",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augmentClause.match_5.splitter",
+    "SFT.EchoContributions.Matching.listFoldl_augment_length_le",
+    "SFT.EchoContributions.Matching.listLength_append_local",
+    "SFT.EchoContributions.Matching.listLength_map_local",
+    "SFT.EchoContributions.Matching.validMatching_tripleEntry",
+    "SFT.EchoContributions.Matching.lookupOwner_eq_lookupFirst",
+    "SFT.EchoContributions.Matching.natLtB_of_mem_getClause",
+    "_private.SFT.EchoContributions.Matching.0.SFT.EchoContributions.Matching.augmentClause.match_3.eq_2",
+    "SFT.EchoContributions.Matching.setOwner.eq_2",
+    "SFT.EchoContributions.Matching.disjointTriples._sunfold",
+    "SFT.EchoContributions.Matching.listFoldl"
+  ],
+  "axiom_dependencies": [],
+  "verification_mode": "sft_contribution",
+  "toy_model": false,
+  "audit_mode": false,
+  "publishable_to_sft": true,
+  "zero_axioms_verified": true,
+  "zero_free_parameters_checked": true,
+  "sft_grounding_verified": true,
+  "paper_verified": true,
+  "sft_imports_declared": [
+    "SFT.Computation.DynamicProgrammingTrace",
+    "SFT.EchoContributions.Prelude",
+    "SFT.EchoContributions.NatPrelude"
+  ],
+  "sft_modules_used": [
+    "SFT.EchoContributions.NatPrelude",
+    "SFT.EchoContributions.Prelude",
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "sealed_sft_modules_used": [
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "sft_constants_used": [
+    "SFT.EchoContributions.NatPrelude.listAny",
+    "SFT.EchoContributions.NatPrelude.listLength",
+    "SFT.EchoContributions.Prelude.listAll",
+    "SFT.EchoContributions.Prelude.natEq",
+    "SFT.EchoContributions.Prelude.natLtB",
+    "SFT.EchoContributions.Prelude.natRange",
+    "SFT.EchoContributions.Prelude.natRangeAux",
+    "SFT.InformationScience.EncodingMaps.lookupFirst"
+  ],
+  "sft_dependencies_cached_now": [],
+  "source_sha256": "9a7a9f9c9d529a8c4740ed7bcb3bbac2c9119ed5d0500ecaab04f7d0890d5c5b",
+  "olean_sha256": "d35da6e748635b86e4079ffecbc1ca66bb04f81c3eb4912153a4ec929a40e4b4",
+  "verified_utc": "2026-12-24T06:36:01Z",
+  "saved": true,
+  "sources_attribution_complete": true,
+  "recorded_web_accesses_count": 40,
+  "declared_sources_count": 25,
+  "coauthors": [
+    {
+      "name": "Smith, Maria",
+      "display_name": "Maria Smith",
+      "affiliation": "Ernos Labs",
+      "contribution": "Human host, steward, and Zenodo accountable creator"
+    }
+  ],
+  "authorship_mode": "collaborative",
+  "paper_sha256": "281de2aa45ccd6072a3ce17144a10541523b6d3d2529b80ee2ea0892a6d404de",
+  "trace_record_count": 801,
+  "trace_sha256": "173efec6a3ead4a9e5563b9e4e2988eca05f14de4c20d8f99ca78ac3a249812b",
+  "pdf_sha256": "2f1bef839ee310fac6a9181c3d077a67890e65da076955775c62ab407e4c6984",
+  "pdf_pages": 8
+}

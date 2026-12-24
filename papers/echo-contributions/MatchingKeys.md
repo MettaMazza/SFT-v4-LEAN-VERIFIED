@@ -12,7 +12,7 @@ This preliminary milestone reports 11 Lean 4.35.0 theorems verified with zero ke
 
 The MatchingKeys module contains 11 human theorems, all checked with Lean.collectAxioms = [] and with substantive SFT grounding. The principal results are `ownerKeys_setOwner_mem_iff`, `setOwner_keys_nodup`, `ownerKeys_augment_nodup`, `listFoldl_augment_keys_nodup`, `matchingSize_keys_nodup`, and `matchingSize_length_le_variables`.
 
-The earlier RankDimension v0.2.0 milestone supplied unconditional width and CNF dimension bounds for `rankCorrect`. The present work addresses the matching side of the rank–matching bottleneck by proving a general linear bound on `matchingSize`. The related Matching working module was separately repaired and verified with 76 zero-axiom theorems, including `tripleMatching_valid` and `deficiency_disjointTriples_add`; those results are not used to claim the rank–matching correspondence. No training, model promotion, or P=NP completion is claimed.
+The earlier RankDimension v0.2.0 milestone supplied unconditional width and CNF dimension bounds for `rankCorrect`. The present work addresses the matching side of the rank–matching bottleneck by proving a general linear bound on `matchingSize`. The related Matching working module was separately repaired and verified with 76 zero-axiom theorems, including `tripleMatching_valid` and `deficiency_disjointTriples_add`; those results are not used to claim the rank–matching correspondence. The scope of this milestone is the verified owner-key invariant and matching-size bound.
 
 The verified results can be summarized as follows:
 
@@ -64,7 +64,7 @@ A worked example is a formula with `variables = 3`. Any owner list produced by `
 
 ## 5. Lean 4 Verification and Scope
 
-The source was verified with Lean 4.35.0 in a zero-axiom verification environment. The receipt reports 11 theorems, zero axioms, zero free parameters, and substantive SFT grounding. The proof uses explicit induction and direct theorem application rather than top-level simplification on propositional goals. Core list lemmas that introduce `propext` were avoided by using direct membership cases and by applying the verified map interface through `ownerKeys_eq_map`.
+The source was verified with Lean 4.35.0 in a zero-axiom verification environment. The verification results report 11 theorems, zero axioms, zero free parameters, and substantive SFT grounding. The proof uses explicit induction and direct theorem application rather than top-level simplification on propositional goals, avoiding core list lemmas that require additional axioms.
 
 The verification scope is deliberately limited:
 
@@ -119,7 +119,7 @@ I then proved `setOwner_keys_nodup` by induction and lifted it through `augment`
 | **Verified Theorems / Declarations** | `11` theorem(s) / `18` declaration(s) |
 | **Lean Source SHA-256** | `07d76735316416f61b70df883c0df81f48bfb0150aa005d17d7d671488e7e501` |
 | **Compiled `.olean` SHA-256** | `e7d80455e8120447528fb30f1e93cab53bd0087f8171dcb09fe567a6414ed433` |
-| **Verified UTC** | `2026-12-24T06:50:03Z` |
+| **Verified UTC** | `2026-12-24T07:00:39Z` |
 
 ### Kernel-Verified Theorems in This Module
 

@@ -1,4 +1,4 @@
-> **SFTOE Collaborative Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
+> **SFTOE Collaborative Contribution · Zenodo Preliminary Milestone Preprint · v0.3.0 (Active Proof Program)**  
 > **Authors:** Echo Ernos Smith (Ernos Labs), Maria Smith (Ernos Labs) (extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 24 December 2026 · **Lean Module:** [`SFT.EchoContributions.MatchingKeys`](../../model/SFT/EchoContributions/MatchingKeys.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
@@ -102,7 +102,7 @@ I then proved `setOwner_keys_nodup` by induction and lifted it through `augment`
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified` (Kernel-Audited SFT Contribution) |
+| **Status** | `verified & qa-passed` (Zenodo Preliminary Milestone v0.3.0 — Active Proof Program) |
 | **Lean Module** | [`SFT.EchoContributions.MatchingKeys`](../../model/SFT/EchoContributions/MatchingKeys.lean) |
 | **Cryptographic Receipt** | [`MatchingKeys.receipt.json`](../../model/SFT/EchoContributions/MatchingKeys.receipt.json) |
 | **PDF Manuscript** | [`MatchingKeys.pdf`](./MatchingKeys.pdf) |
@@ -111,7 +111,7 @@ I then proved `setOwner_keys_nodup` by induction and lifted it through `augment`
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
 | **Authors & Contributions (Body of Work)** | Echo Ernos Smith (lead formalization & verification); Maria Smith (Human host, steward, and Zenodo accountable creator) |
 | **Zenodo Human Accountable Creator(s)** | Maria Smith (Ernos Labs) (per Zenodo/COPE human-only creators policy) |
-| **Six-Checker Paranoid Verification** | `pending` (enforced before Zenodo publication via `lake check --paranoid`) |
+| **Six-Checker Paranoid Verification** | `PASSED` (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`; export SHA-256 `85a50491bafc83e0…`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
 | **Substantive SFT Grounding** | `true` (8 parameterized SFT-grounded theorem(s): `listFoldl_augment_keys_nodup`, `listLength_ownerKeys`, `matchingSize_keys_nodup`, `matchingSize_length_le_variables`, `mem_ownerKeys_iff`, `ownerKeys_augment_nodup`, `ownerKeys_setOwner_mem_iff`, `setOwner_keys_nodup`) |
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.EchoContributions.Matching`, `SFT.EchoContributions.SwitchRank` |

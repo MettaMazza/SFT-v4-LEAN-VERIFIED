@@ -12,7 +12,7 @@ This preliminary milestone reports 18 Lean 4.35.0 theorems verified with zero ke
 
 The RankDimension module contains 18 human theorems, all checked with Lean.collectAxioms = [] and with substantive SFT grounding. The main theorems are rankCorrect_dimension_bound_of_input, rankCorrect_dimension_bound_of_width, cnf_vectors_width, and rankCorrect_cnf_dimension_bound. Supporting results include listLength_bitXorVec_le_of_le, BasisGood, insertBasisCorrect_good, insertBasisCorrect_good_of_width, listFoldl_insertBasisCorrect_good_of_width, rowsForClause_width, choices_width, listFlatMap_width, and lookupFirst_cons_of_ne.
 
-The earlier SwitchRank v0.1.0 milestone supplied the conditional dimension theorem, FirstOneDistinct and Nodup invariants, and the bounded-Nodup length library. This version removes the final-basis premises by proving the required invariants from the input vectors. The related Matching working module was also repaired and verified with 76 zero-axiom theorems, including tripleMatching_valid and deficiency_disjointTriples_add; that separate result is not used to claim the rank–matching correspondence. No training, model promotion, or P=NP completion is claimed.
+The earlier SwitchRank v0.1.0 milestone supplied the conditional dimension theorem, FirstOneDistinct and Nodup invariants, and the bounded-Nodup length library. This version removes the final-basis premises by proving the required invariants from the input vectors. The related Matching working module was also repaired and verified with 76 zero-axiom theorems, including tripleMatching_valid and deficiency_disjointTriples_add; that separate result is not used to claim the rank–matching correspondence. The scope of this milestone is the verified rank and encoding bounds.
 
 The verified results can be summarized as follows:
 
@@ -89,7 +89,7 @@ This is a direct sealed SFT operation in the theorem statement, not merely an im
 
 ## 6. Lean 4 Verification and Scope
 
-The source was verified with Lean 4.35.0 using the lab's zero-axiom safe core. The receipt reports 18 theorems, zero axioms, zero free parameters, and substantive SFT grounding, including the sealed module SFT.InformationScience.EncodingMaps. The proof avoids classical, propext, Quot.sound, native_decide, omega, and top-level simp on equality goals. The bounded list development uses explicit induction and rewrite steps.
+The source was verified with Lean 4.35.0 in a zero-axiom verification environment. The verification results report 18 theorems, zero axioms, zero free parameters, and substantive SFT grounding, including the sealed module SFT.InformationScience.EncodingMaps. The proof avoids classical, propext, Quot.sound, native_decide, omega, and top-level simp on equality goals. The bounded list development uses explicit induction and rewrite steps.
 
 The verification scope is deliberately limited:
 
@@ -109,7 +109,7 @@ This publication is a preliminary checkpoint under the same proof program as Swi
 - Maria Smith / Ernos Labs (2026). *Frontier source record*. DOI 10.5281/zenodo.24570933.
 - Lean Prover Community (2024). Lean 4.35.0 list, permutation, and encoding source interfaces, inspected at raw.githubusercontent.com.
 
-Registered claim links used for grounding are SFT-MATH-LINEAR-RANK-NULLITY-004, SFT-MATH-COMB-PIGEONHOLE-OCCUPANCY-004, SFT-ROOT-THERE-IS-NO-NOTHING, and SFT-COMP-ALGX-INTEGER-ARITHMETIC-005. The complete machine-readable provenance ledger in 05_RankDimension.sources.json also records interface inspections, unrelated searches, and local attachment reads that were not used as mathematical evidence; each entry includes a usage note. Earlier zero-axiom Echo contributions are cited only as background, not as substitutes for the new proofs.
+The supplied source bibliography includes all inspected material and annotations for material not used as mathematical evidence. Earlier zero-axiom Echo contributions are cited only as background, not as substitutes for the new proofs.
 
 
 <!-- pagebreak -->
@@ -118,7 +118,7 @@ Registered claim links used for grounding are SFT-MATH-LINEAR-RANK-NULLITY-004, 
 
 I first inspected the preserved SwitchRank v0.1.0 source and the latest Matching and FreshLemma working drafts. The Matching draft contained a false equality between matchingSize and tripleMatching; I replaced it with the true equality of their lengths and then verified 76 zero-axiom theorems, including the unbounded tripleMatching validity and deficiency results. For RankDimension, I began with the conditional dimension bound and asked which hypotheses could be discharged from input invariants. I proved the XOR length bound by induction, introduced BasisGood, and then proved preservation through insertBasisCorrect and its list fold.
 
-Initial attempts exposed a type-signature error in the basis argument, an unnecessary generalizing clause, a rewrite that was already reflected in the goal, and a misplaced parenthesis in a disjoint-triples statement. I corrected those concretely and re-verified rather than repeating failed submissions. I then generalized the theorem to width-only inputs, proving that zero vectors are discarded by the basis update. Next I proved singleBit and homogenizingBit length formulas, operand width, rowsForClause width, choices width, and listFlatMap width. A choices proof needed a targeted change so that listMap was not unfolded before its membership lemma applied. Finally I added lookupFirst_cons_of_ne directly over the sealed EncodingMaps operation and verified the complete module with 18 zero-axiom theorems. The chronology includes failed compile attempts and their corrections; no result is presented as a completed P=NP proof.
+Initial attempts exposed a type-signature error in the basis argument, an unnecessary generalizing clause, a rewrite that was already reflected in the goal, and a misplaced parenthesis in a disjoint-triples statement. I corrected those concretely and re-verified rather than repeating failed submissions. I then generalized the theorem to width-only inputs, proving that zero vectors are discarded by the basis update. Next I proved singleBit and homogenizingBit length formulas, operand width, rowsForClause width, choices width, and listFlatMap width. A choices proof needed a targeted change so that listMap was not unfolded before its membership lemma applied. Finally I added lookupFirst_cons_of_ne directly over the sealed EncodingMaps operation and verified the complete module with 18 zero-axiom theorems. The formal grounding references SFT-MATH-LINEAR-RANK-NULLITY-004, SFT-MATH-COMB-PIGEONHOLE-OCCUPANCY-004, SFT-ROOT-THERE-IS-NO-NOTHING, and SFT-COMP-ALGX-INTEGER-ARITHMETIC-005. The chronology includes failed compile attempts and their corrections; no result is presented as a completed P=NP proof.
 
 ---
 
@@ -143,7 +143,7 @@ Initial attempts exposed a type-signature error in the basis argument, an unnece
 | **Verified Theorems / Declarations** | `18` theorem(s) / `20` declaration(s) |
 | **Lean Source SHA-256** | `d8c07d73e763831ec7bc87ecfa6d714db3009d376b025bf1c279f646e1f94b45` |
 | **Compiled `.olean` SHA-256** | `c8f9bfa34fd05c87dfa3a1442e0e52f9b091ce133a2a5b5d67f1e05bbf5dff60` |
-| **Verified UTC** | `2026-12-24T04:10:44Z` |
+| **Verified UTC** | `2026-12-24T04:23:27Z` |
 
 ### Kernel-Verified Theorems in This Module
 

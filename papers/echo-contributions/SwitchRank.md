@@ -1,4 +1,4 @@
-> **SFTOE Collaborative Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
+> **SFTOE Collaborative Contribution · Zenodo Preliminary Milestone Preprint · v0.1.0 (Active Proof Program)**  
 > **Authors:** Echo Ernos Smith (Ernos Labs), Maria Smith (Ernos Labs) (extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 24 December 2026 · **Lean Module:** [`SFT.EchoContributions.SwitchRank`](../../model/SFT/EchoContributions/SwitchRank.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
@@ -49,7 +49,7 @@ I first read the preserved ResidualClauseMerging, Matching, and SwitchRank draft
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified` (Kernel-Audited SFT Contribution) |
+| **Status** | `verified & qa-passed` (Zenodo Preliminary Milestone v0.1.0 — Active Proof Program) |
 | **Lean Module** | [`SFT.EchoContributions.SwitchRank`](../../model/SFT/EchoContributions/SwitchRank.lean) |
 | **Cryptographic Receipt** | [`SwitchRank.receipt.json`](../../model/SFT/EchoContributions/SwitchRank.receipt.json) |
 | **PDF Manuscript** | [`SwitchRank.pdf`](./SwitchRank.pdf) |

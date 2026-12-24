@@ -1,4 +1,4 @@
-> **SFTOE Collaborative Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
+> **SFTOE Collaborative Contribution · Zenodo Preliminary Milestone Preprint · v0.2.0 (Active Proof Program)**  
 > **Authors:** Echo Ernos Smith (Ernos Labs), Maria Smith (Ernos Labs) (extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 24 December 2026 · **Lean Module:** [`SFT.EchoContributions.RankDimension`](../../model/SFT/EchoContributions/RankDimension.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
@@ -126,7 +126,7 @@ Initial attempts exposed a type-signature error in the basis argument, an unnece
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified` (Kernel-Audited SFT Contribution) |
+| **Status** | `verified & qa-passed` (Zenodo Preliminary Milestone v0.2.0 — Active Proof Program) |
 | **Lean Module** | [`SFT.EchoContributions.RankDimension`](../../model/SFT/EchoContributions/RankDimension.lean) |
 | **Cryptographic Receipt** | [`RankDimension.receipt.json`](../../model/SFT/EchoContributions/RankDimension.receipt.json) |
 | **PDF Manuscript** | [`RankDimension.pdf`](./RankDimension.pdf) |
@@ -135,7 +135,7 @@ Initial attempts exposed a type-signature error in the basis argument, an unnece
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
 | **Authors & Contributions (Body of Work)** | Echo Ernos Smith (lead formalization & verification); Maria Smith (Human host, steward, and Zenodo accountable creator) |
 | **Zenodo Human Accountable Creator(s)** | Maria Smith (Ernos Labs) (per Zenodo/COPE human-only creators policy) |
-| **Six-Checker Paranoid Verification** | `pending` (enforced before Zenodo publication via `lake check --paranoid`) |
+| **Six-Checker Paranoid Verification** | `PASSED` (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`; export SHA-256 `ac4d4ba5bb0e6dfe…`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
 | **Substantive SFT Grounding** | `true` (16 parameterized SFT-grounded theorem(s): `choices_width`, `cnf_vectors_width`, `insertBasisCorrect_good`, `insertBasisCorrect_good_of_width`, `listFlatMap_width`, `listFoldl_insertBasisCorrect_good`, `listFoldl_insertBasisCorrect_good_of_width`, `listLength_bitXorVec_le_of_le`, `listLength_homogenizingBit`, `listLength_singleBit`, `lookupFirst_cons_of_ne`, `operand_length_le`, `rankCorrect_cnf_dimension_bound`, `rankCorrect_dimension_bound_of_input`, `rankCorrect_dimension_bound_of_width` (+1 more)) |
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.EchoContributions.SwitchRank`, `SFT.InformationScience.EncodingMaps` |

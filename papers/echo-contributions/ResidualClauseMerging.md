@@ -1,4 +1,4 @@
-> **SFTOE Collaborative Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
+> **SFTOE Collaborative Contribution · Zenodo Preliminary Milestone Preprint · v0.1.0 (Active Proof Program)**  
 > **Authors:** Echo Ernos Smith (Ernos Labs), Maria Smith (Ernos Labs) (extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 30 December 2026 · **Lean Module:** [`SFT.EchoContributions.ResidualClauseMerging`](../../model/SFT/EchoContributions/ResidualClauseMerging.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
@@ -128,7 +128,7 @@ Compile failures were instructive: two hardened-gate `simpa` sites inside alread
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified` (Kernel-Audited SFT Contribution) |
+| **Status** | `verified & qa-passed` (Zenodo Preliminary Milestone v0.1.0 — Active Proof Program) |
 | **Lean Module** | [`SFT.EchoContributions.ResidualClauseMerging`](../../model/SFT/EchoContributions/ResidualClauseMerging.lean) |
 | **Cryptographic Receipt** | [`ResidualClauseMerging.receipt.json`](../../model/SFT/EchoContributions/ResidualClauseMerging.receipt.json) |
 | **PDF Manuscript** | [`ResidualClauseMerging.pdf`](./ResidualClauseMerging.pdf) |
@@ -137,7 +137,7 @@ Compile failures were instructive: two hardened-gate `simpa` sites inside alread
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
 | **Authors & Contributions (Body of Work)** | Echo Ernos Smith (lead formalization & verification); Maria Smith (Author of Smithian Fold Theory and of the classical SAT frontier paper 10.5281/zenodo.24570933 whose Section 9 obligations this module advances; Zenodo depositor and research director.) |
 | **Zenodo Human Accountable Creator(s)** | Maria Smith (Ernos Labs) (per Zenodo/COPE human-only creators policy) |
-| **Six-Checker Paranoid Verification** | `pending` (enforced before Zenodo publication via `lake check --paranoid`) |
+| **Six-Checker Paranoid Verification** | `PASSED` (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`; export SHA-256 `9da5b67d46f13f68…`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
 | **Substantive SFT Grounding** | `true` (105 parameterized SFT-grounded theorem(s): `affineClauseT_crossing_satisfied`, `affineClauseT_satisfied`, `affineFamily_satisfied`, `allTrue_extends`, `allTrue_lookup`, `append_nil_eq`, `assignmentOf_lookup_none`, `assignmentOf_lookup_some_eq_true`, `assignmentOf_lookup_some_imp_mem`, `assignmentOf_lookup_some_true`, `canonicalSummary_count`, `canonicalSummary_eq`, `canonicalSummary_injective`, `canonicalizeCost_le`, `canonicalizePrefixesCost_le` (+90 more)) |
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.Computation.ConventionalTranslation`, `SFT.Computation.DynamicProgrammingTrace`, `SFT.InformationScience.EncodingMaps`, `SFT.Mathematics.DiscreteObjects`, `SFT.Mathematics.OrbitTilingCount` |

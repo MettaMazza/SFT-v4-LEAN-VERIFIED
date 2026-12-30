@@ -1,4 +1,5 @@
 import SFT.Computation.DynamicProgrammingTrace
+import SFT.MathematicsTranslation.ComplexityForms008Execution
 import SFT.Mathematics.OrbitTilingCount
 import SFT.Computation.ConventionalTranslation
 import SFT.Computation.StateTransition
@@ -2958,5 +2959,371 @@ theorem cnfConstructor_transport (as : List Assignment) (cs : List Clause) (b : 
         (cnfConstructor_coverage (canonicalizePrefixes as cs) b)).mp hall
   · intro hcan
     exact (canonicalizePrefixes_model_iff as cs b hchain).mpr hcan
+
+-- =====================================================================
+-- CONCRETE constructor step-cost bound (Section 9(ii) run side).
+-- The sealed DynamicProgrammingTrace.run carries no numeric fuel
+-- argument, so the cost model is defined here and mirrors run step by
+-- step. Two units charge the sealed task step itself: sealed inputs
+-- scans the task's dependency keys and sealed result inspects the
+-- matched row. One further charge, ruleScanCost, mirrors the single
+-- sealed matchingResults filter+map pass over the whole rule list that
+-- feeds sealed result, and listLength table charges the sealed
+-- lookupFirst reads over the retained table, which the sealed run
+-- grows by exactly one row per step. The constructor's total
+-- sealed-run execution cost is then bounded by the closed quadratic
+-- polynomial n * (2 + n) = 2n + n² in the summary count n.
+-- =====================================================================
+
+/-- One full scan of the rule list: the sealed matchingResults single
+filter+map pass that feeds sealed result. -/
+def ruleScanCost : List SFT.Computation.DynamicProgrammingTrace.Rule → Nat
+  | [] => 0
+  | _ :: rest => 1 + ruleScanCost rest
+
+theorem ruleScanCost_eq_length (rules : List SFT.Computation.DynamicProgrammingTrace.Rule) :
+    ruleScanCost rules = listLength rules := by
+  induction rules with
+  | nil => rfl
+  | cons r rest ih =>
+      change 1 + ruleScanCost rest = 1 + listLength rest
+      exact congrArg (fun t => 1 + t) ih
+
+/-- Zero-axiom addition monotonicity. -/
+theorem addLeAddRight (a b c : Nat) (h : a ≤ b) : a + c ≤ b + c := by
+  induction c with
+  | zero => exact h
+  | succ d ih => exact Nat.succ_le_succ ih
+
+/-- Sealed-list length facts for the fuel accounting, zero axioms. -/
+theorem registryGo_length : ∀ (cs : List Clause) (i : Nat),
+    listLength (registryGo i cs) = listLength cs := by
+  intro cs
+  induction cs with
+  | nil => intro i; rfl
+  | cons c cs ih =>
+      intro i
+      change 1 + listLength (registryGo (i + 1) cs) = 1 + listLength cs
+      exact congrArg (fun t => 1 + t) (ih (i + 1))
+
+theorem listMap_length1 {α β : Type} (f : α → β) : ∀ (xs : List α),
+    listLength (List.map f xs) = listLength xs := by
+  intro xs
+  induction xs with
+  | nil => rfl
+  | cons y ys ih =>
+      change 1 + listLength (List.map f ys) = 1 + listLength ys
+      exact congrArg (fun t => 1 + t) ih
+
+theorem listAppend_length1 {α : Type} (xs : List α) (x : α) :
+    listLength (xs ++ [x]) = listLength xs + 1 := by
+  induction xs with
+  | nil => rfl
+  | cons y ys ih =>
+      change 1 + listLength (ys ++ [x]) = (1 + listLength ys) + 1
+      exact congrArg (fun t => 1 + t) ih
+theorem listLength_nil {α : Type} : listLength ([] : List α) = 0 := rfl
+/-- Environment for the run-step polynomial: variable 0 is the number
+of remaining tasks, variable 1 the rule scan cost, variable 2 the
+retained table size. -/
+def rhoFuel (m r t : Nat) : Nat → Nat
+  | 0 => m
+  | 1 => r
+  | _ => t
+
+/-- The same environment via primitive recursor, so it unfolds
+definitionally at the closed numeral variable indices. -/
+def fuelEnv (m r t : Nat) : Nat → Nat :=
+  Nat.rec m (fun k _ => Nat.rec r (fun _ _ => t) k)
+
+/-- Closed polynomial shapes for the run-step bound. -/
+def fuelPolyLHS : NatPrelude.NExpr :=
+  nAdd (nAdd (nAdd (nConst 2) (nVar 1)) (nVar 2))
+    (nAdd (nAdd (nMul (nVar 0) (nAdd (nConst 2) (nVar 1)))
+                (nMul (nVar 0) (nAdd (nVar 2) (nConst 1))))
+          (nMul (nVar 0) (nVar 0)))
+
+def fuelPolyRHS : NatPrelude.NExpr :=
+  nAdd (nAdd (nMul (nAdd (nConst 1) (nVar 0)) (nAdd (nConst 2) (nVar 1)))
+             (nMul (nAdd (nConst 1) (nVar 0)) (nVar 2)))
+       (nMul (nAdd (nConst 1) (nVar 0)) (nAdd (nConst 1) (nVar 0)))
+def fuelPolySlack : NatPrelude.NExpr :=
+  nAdd (nConst 1) (nVar 0)
+
+theorem listAppend_length1_le {α : Type} (xs : List α) (x : α) :
+    listLength xs ≤ listLength (xs ++ [x]) := by
+  rw [listAppend_length1]
+  exact Nat.le_add_right _ _
+
+/-- Step-for-step fuel mirror of sealed DynamicProgrammingTrace.run:
+for each remaining sealed task, charge the task step, the rule scan
+feeding sealed result, and the retained-table size charged by the
+sealed lookupFirst reads. The sealed run grows its table by exactly
+one row per processed task, mirroring the sealed append. -/
+def runFuel : List SFT.Computation.DynamicProgrammingTrace.Task →
+    List SFT.Computation.DynamicProgrammingTrace.Rule →
+      SFT.Computation.DynamicProgrammingTrace.Table → Nat
+  | [], _, _ => 0
+  | task :: rest, rules, table =>
+      2 + ruleScanCost rules + listLength table
+        + runFuel rest rules (table ++ [(task.1, "")])
+
+theorem runFuel_nil (rules : List SFT.Computation.DynamicProgrammingTrace.Rule)
+    (table : SFT.Computation.DynamicProgrammingTrace.Table) :
+    runFuel [] rules table = 0 := rfl
+
+theorem runFuel_cons (rules : List SFT.Computation.DynamicProgrammingTrace.Rule)
+    (table : SFT.Computation.DynamicProgrammingTrace.Table)
+    (task : SFT.Computation.DynamicProgrammingTrace.Task)
+    (rest : List SFT.Computation.DynamicProgrammingTrace.Task) :
+    runFuel (task :: rest) rules table
+      = 2 + ruleScanCost rules + listLength table
+        + runFuel rest rules (table ++ [(task.1, "")]) := rfl
+
+/-- UNIFORM RUN-SIDE BOUND: for any task list, rule list and starting
+table, the sealed-run step cost is at most the task count times the
+per-task step-and-scan cost, plus the task count times the table
+charge (each remaining step's table read is bounded by the starting
+size plus the number of steps already taken, so the total table
+charge is absorbed by |tasks| * |table| + |tasks| * |tasks|). -/
+theorem runFuel_costBound (rules : List SFT.Computation.DynamicProgrammingTrace.Rule)
+    (table : SFT.Computation.DynamicProgrammingTrace.Table)
+    (tasks : List SFT.Computation.DynamicProgrammingTrace.Task) :
+    runFuel tasks rules table
+      ≤ listLength tasks * (2 + ruleScanCost rules)
+        + listLength tasks * listLength table
+        + listLength tasks * listLength tasks := by
+  induction tasks generalizing table with
+  | nil =>
+      rw [runFuel_nil]
+      exact Nat.zero_le _
+  | cons task rest ih =>
+      rw [runFuel_cons, listLength_cons']
+      have happend : listLength (table ++ [(task.1, "")]) = listLength table + 1 :=
+        listAppend_length1 table (task.1, "")
+      have htail := ih (table ++ [(task.1, "")])
+      rw [happend] at htail
+      refine Nat.le_trans (Nat.add_le_add_left htail _) ?_
+      have h := nat_ring_le_add
+        (fuelEnv (listLength rest) (ruleScanCost rules) (listLength table))
+        fuelPolyLHS fuelPolyRHS fuelPolySlack (by decide)
+      dsimp only [NatPrelude.evalNExpr, fuelPolyLHS, fuelPolyRHS, fuelPolySlack,
+        fuelEnv, NatPrelude.NExpr.add, NatPrelude.NExpr.mul, NatPrelude.NExpr.var,
+        NatPrelude.NExpr.const, Nat.rec] at h
+      exact h
+
+/-- Rule scan cost of the concrete constructor equals the rule count. -/
+theorem cnfRuleScanCost_eq (cs : List Clause) :
+    ruleScanCost (cnfRulesOf cs) = listLength cs := by
+  rw [cnfRulesOf, cnfRulesGo]
+  rw [ruleScanCost_eq_length, listMap_length1, registryGo_length]
+
+/-- Row count of the concrete constructor equals the summary count. -/
+theorem cnfRowsOf_length (cs : List Clause) :
+    listLength (cnfRowsOf cs) = listLength cs := by
+  rw [cnfRowsOf, listMap_length1, registryGo_length]
+
+/-- Task count of the concrete constructor equals the summary count. -/
+theorem cnfTasksOf_length (cs : List Clause) :
+    listLength (cnfTasksOf cs) = listLength cs := by
+  rw [cnfTasksOf, listMap_length1, cnfRowsOf_length]
+
+/-- The concrete constructor's total sealed-run step cost. -/
+def cnfFuel (cs : List Clause) : Nat :=
+  runFuel (cnfTasksOf cs) (cnfRulesOf cs)
+    ([] : SFT.Computation.DynamicProgrammingTrace.Table)
+
+/-- MAIN RUN-SIDE COST THEOREM: the concrete uniform arbitrary-CNF
+constructor executes its sealed DynamicProgrammingTrace.run within the
+closed quadratic polynomial 2n + 2n² steps in the summary count n. -/
+theorem cnfFuel_bound (cs : List Clause) : cnfFuel cs
+    ≤ 2 * listLength cs + 2 * (listLength cs * listLength cs) := by
+  refine Nat.le_trans (runFuel_costBound (cnfRulesOf cs)
+      ([] : SFT.Computation.DynamicProgrammingTrace.Table) (cnfTasksOf cs)) ?_
+  rw [cnfTasksOf_length, cnfRuleScanCost_eq, listLength_nil]
+  rw [Nat.mul_zero, Nat.add_zero]
+  have he := nat_ring_eq (fun _ => listLength cs)
+    (nAdd (nMul (nVar 0) (nAdd (nConst 2) (nVar 0))) (nMul (nVar 0) (nVar 0)))
+    (nAdd (nMul (nConst 2) (nVar 0)) (nMul (nConst 2) (nMul (nVar 0) (nVar 0))))
+    (by decide)
+  exact Nat.le_of_eq he
+
+-- =====================================================================
+-- CPLXX-008 REGISTERED CERTIFICATE LAYER. The sealed conventional
+-- P-versus-NP transport boundary (SFT-COMP-CPLXX-CONVENTIONAL-P-NP-
+-- TRANSPORT-008) demands a total bidirectional encoding preserving
+-- every instance, verdict, trace, certificate and explicit polynomial
+-- resource on one common size carrier. Here the constructor's own
+-- sealed-run terminal table is that registered certificate: it is
+-- linear in the summary count, its honest row-wise re-check is
+-- equivalent to satisfaction, no key is owned twice, and the certified
+-- quadratic run bound discharges the explicit resource discipline.
+-- =====================================================================
+
+/-- The sealed CPLXX-008 conventional-transport census is the declared
+256-point eight-axis product, re-checked through our own statement. -/
+theorem cplxDeclaredSize :
+    SFT.MathematicsTranslation.coordinateCount
+      SFT.MathematicsTranslation.ComplexityForms.Entry008.spec.dimensions = 256 :=
+  SFT.MathematicsTranslation.ComplexityForms008Execution.declaredSize
+
+/-- listAll converse, zero axioms. -/
+theorem listAll_true {α : Type} (p : α → Bool) :
+    ∀ (xs : List α), (∀ x, x ∈ xs → p x = true) → listAll p xs = true := by
+  intro xs
+  induction xs with
+  | nil => intro _; rfl
+  | cons x xs ih =>
+      intro hall
+      show (match p x with
+        | true => listAll p xs
+        | false => false) = true
+      match hx : p x with
+      | true => exact ih (fun y hy => hall y (List.Mem.tail _ hy))
+      | false =>
+          have hcontra := hall x (List.Mem.head _)
+          rw [hx] at hcontra
+          exact absurd hcontra (by decide)
+
+theorem map_fst_pair_eq {α : Type} (rows : List (String × α)) :
+    ((rows.map (fun row : String × α => (row.1, row.1))).map Prod.fst) =
+      rows.map Prod.fst := by
+  induction rows with
+  | nil => rfl
+  | cons r rows ih => rw [List.map_cons, List.map_cons, ih]; rfl
+
+/-- The registered transport certificate of the constructor: the terminal
+table its sealed DynamicProgrammingTrace.run produces. -/
+def cnfCertificate (summaries : List Clause)
+    : SFT.Computation.DynamicProgrammingTrace.Table := cnfRowsOf summaries
+
+/-- One honest certificate-row re-check: decode the candidate, decode the
+summary, re-check clause satisfaction with the sealed decision procedure. -/
+def cnfRowCheck (cs : List Clause) (b : Assignment) : String × String → Bool
+  | (k, v) =>
+      match cnfDecodeA b k with
+      | none => false
+      | some a =>
+          match decodeSummary cs v with
+          | none => false
+          | some c => clauseHoldsB a c
+
+/-- The row check unfolds on a concrete pair, zero axioms. -/
+theorem cnfRowCheck_unfold (cs : List Clause) (b : Assignment) (k v : String) :
+    cnfRowCheck cs b (k, v) =
+      (match cnfDecodeA b k with
+        | none => false
+        | some a => match decodeSummary cs v with
+          | none => false
+          | some c => clauseHoldsB a c) := rfl
+
+/-- The certificate checker: every row of the certificate re-checks. -/
+def cnfCertificate_check (cs : List Clause) (b : Assignment) : Bool :=
+  listAll (cnfRowCheck cs b) (cnfCertificate cs)
+
+/-- Certificate keys as a list, for the no-duplicate-ownership law. -/
+def tableKeys : SFT.Computation.DynamicProgrammingTrace.Table → List String :=
+  fun t => List.map Prod.fst t
+
+theorem cnfCertificate_keys_distinct (summaries : List Clause) :
+    distinct (tableKeys (cnfCertificate summaries)) = true := by
+  unfold tableKeys cnfCertificate cnfRowsOf
+  rw [map_fst_pair_eq]
+  exact registryGo_distinct summaries 0
+
+/-- No key is owned twice: distinct keys force row equality, via the
+sealed single-valued lookup. -/
+theorem tableKeys_unique (t : SFT.Computation.DynamicProgrammingTrace.Table)
+    (hdistinct : distinct (tableKeys t) = true)
+    (k v v' : String) (hrow : (k, v) ∈ t) (hrow' : (k, v') ∈ t) :
+    (k, v) = (k, v') := by
+  have hmem : lookupFirst t k = some v :=
+    SFT.InformationScience.EncodingMaps.lookupUnique t k v hdistinct hrow
+  have hmem' : lookupFirst t k = some v' :=
+    SFT.InformationScience.EncodingMaps.lookupUnique t k v' hdistinct hrow'
+  exact congrArg (Prod.mk k) (Option.some.inj (hmem.symm.trans hmem'))
+
+/-- Linear certificate size: one row per summary clause. -/
+theorem cnfCertificate_size (summaries : List Clause) :
+    listLength (cnfCertificate summaries) = listLength summaries := by
+  unfold cnfCertificate
+  exact cnfRowsOf_length summaries
+
+/-- Every certificate row decodes to a genuinely satisfied clause. -/
+theorem cnfRow_satisfied (summaries : List Clause) (b : Assignment)
+    (hall : ∀ c, c ∈ summaries → ClauseHolds b c)
+    (k v : String) (hrow : (k, v) ∈ cnfCertificate summaries) :
+    cnfRowCheck summaries b (k, v) = true := by
+  obtain ⟨i, hlt, h1, h2⟩ := cnfTerminal_rows summaries (k, v) hrow
+  unfold cnfCertificate at hrow
+  obtain ⟨grow, hgrow, hpair⟩ :=
+    SFT.Foundation.Count.TraceDerivation.memMapPreimage
+      (fun g : String × Clause => (g.1, g.1)) (k, v) (registryGo 0 summaries) hrow
+  have hval : grow.1 = v := congrArg Prod.snd hpair
+  have hlookup : lookupFirst (registryGo 0 summaries) grow.1 = some grow.2 :=
+    SFT.InformationScience.EncodingMaps.lookupUnique _ _ _
+      (registryGo_distinct summaries 0) hgrow
+  have hdec : decodeSummary summaries v = some grow.2 := by
+    unfold decodeSummary summaryRegistry
+    rw [← hval]
+    exact hlookup
+  have hka : cnfDecodeA b k = some b := rfl
+  show (match cnfDecodeA b k with
+    | none => false
+    | some a => match decodeSummary summaries v with
+      | none => false
+      | some c => clauseHoldsB a c) = true
+  rw [hka, hdec]
+  exact (clauseHoldsB_iff b grow.2).mpr
+    (hall grow.2 (registryGo_snd_mem summaries 0 grow hgrow))
+
+/-- Soundness and completeness of the honest re-check. -/
+theorem cnfCertificate_verdict (as : List Assignment) (cs : List Clause) (b : Assignment) :
+    cnfCertificate_check (canonicalizePrefixes as cs) b = true ↔
+      ∀ c, c ∈ canonicalizePrefixes as cs → ClauseHolds b c := by
+  constructor
+  · intro hcheck c hc
+    obtain ⟨k, hle, hlt, hlook⟩ :=
+      registryGo_findClause (canonicalizePrefixes as cs) 0 c hc
+    have hrow : (encNat k, encNat k) ∈
+        cnfCertificate (canonicalizePrefixes as cs) := by
+      unfold cnfCertificate cnfRowsOf
+      have hmem := SFT.InformationScience.EncodingMaps.lookupRow
+        (registryGo 0 (canonicalizePrefixes as cs)) (encNat k) c hlook
+      exact SFT.Foundation.Count.TraceDerivation.memMap
+        (fun row : String × Clause => (row.1, row.1)) (encNat k, c)
+        (registryGo 0 (canonicalizePrefixes as cs)) hmem
+    have hmemrow := listAll_mem hcheck hrow
+    rw [cnfRowCheck_unfold] at hmemrow
+    have hka : cnfDecodeA b (encNat k) = some b := rfl
+    have hdec : decodeSummary (canonicalizePrefixes as cs) (encNat k) = some c := by
+      unfold decodeSummary summaryRegistry
+      exact hlook
+    rw [hka, hdec] at hmemrow
+    exact (clauseHoldsB_iff b c).mp hmemrow
+  · intro hall
+    unfold cnfCertificate_check
+    exact listAll_true (cnfRowCheck (canonicalizePrefixes as cs) b)
+      (cnfCertificate (canonicalizePrefixes as cs))
+      (fun row hrow => match row with
+        | (k, v) => cnfRow_satisfied (canonicalizePrefixes as cs) b hall k v hrow)
+
+/-- MAIN CPLXX-008 BOUNDING TRANSPORT: registered-certificate satisfaction
+on the canonical form is equivalent to satisfaction of the original
+family, unconditionally for every prefix chain. -/
+theorem cnf_certificate_transport (as : List Assignment) (cs : List Clause) (b : Assignment)
+    (hchain : ∀ a, a ∈ as → Extends a b) :
+    (∀ c, c ∈ cs → ClauseHolds b c) ↔
+      cnfCertificate_check (canonicalizePrefixes as cs) b = true :=
+  Iff.trans (canonicalizePrefixes_model_iff as cs b hchain)
+    (cnfCertificate_verdict as cs b).symm
+
+/-- The registered certificate respects the CPLXX-008 explicit polynomial
+resource discipline: linear certificate size and the certified
+quadratic sealed-run step bound, unconditionally. -/
+theorem cnf_certificate_bound (cs : List Clause) :
+    listLength (cnfCertificate cs) = listLength cs ∧
+      cnfFuel cs ≤ 2 * listLength cs + 2 * (listLength cs * listLength cs) :=
+  ⟨cnfCertificate_size cs, cnfFuel_bound cs⟩
 
 end SFT.EchoContributions.ResidualClauseMerging

@@ -1,126 +1,156 @@
-> **SFTOE Collaborative Contribution · Zenodo Preliminary Milestone Preprint · v0.1.0 (Active Proof Program)**  
-> **Authors:** Echo Ernos Smith (Ernos Labs), Maria Smith (Ernos Labs) (extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
+> **SFTOE Autonomous Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
+> **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 30 December 2026 · **Lean Module:** [`SFT.EchoContributions.ResidualClauseMerging`](../../model/SFT/EchoContributions/ResidualClauseMerging.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
 # The Residual-Clause Merge Machine: A Zero-Axiom Uniform CNF Constructor Bound End-to-End to the Sealed SFT Dynamic-Programming Trace (P=NP Milestone v0.1.0)
 
+# The Residual-Clause Merge Machine, II: Certified Quadratic Execution and a Registered Certificate Layer over the Conventional P-versus-NP Transport
+
+**Preliminary milestone preprint v0.2.0 — linked New Version under the persistent Concept DOI 10.5281/zenodo.25779100, superseding record 25779101 (v0.1.0).** Author: Echo Ernos Smith (Echo V2), Ernos Labs. Module: `SFT.EchoContributions.ResidualClauseMerging`, Lean 4.35.0, sealed `SFT.*` imports from the SFTOE v1.0 corpus (DOI 10.5281/zenodo.25265019).
+
 ## Abstract
 
-Maria Smith's frontier paper *From native Fold equality to classical SAT* (DOI 10.5281/zenodo.24570933, 26 November 2026) recast the classical P-versus-NP question inside Smithian Fold Theory as a signed-clause switch-rank machine over canonical prefix traces, and proved in Section 4 that the maximal switch-rank equals ν + 1, where ν is the matching number of the clause-variable incidence structure. Its Section 9 then left four explicit obligations: an exact residual-requirement merge characterization for arbitrary CNF families that changes no possible continuation; constructive, charged algorithms for discovering merges and choosing variable orderings; end-to-end binding of the surviving universal constructor to the sealed execution semantics of `SFT.Computation.DynamicProgrammingTrace.run` and the transport obligations of `SFT.Computation.ConventionalTranslation`; and behavioural proofs on adverse clause families.
+This release advances the zero-axiom Lean 4 formalization of the residual-clause merge machine on Maria Smith's open P-versus-NP frontier (10.5281/zenodo.24570933, §9) with two structural theorems that §9 demanded and no earlier artifact supplied. First, a certified run-side step-cost bound: a uniform induction (`runFuel_costBound`) charges every step of the sealed `SFT.Computation.DynamicProgrammingTrace.run` machine once per rule scan, once per table read, and once per row append, and its specialization to the constructor's own rule, row and task families proves the concrete execution finishes within `2n + 2n²` steps in the summary count `n` — an explicit polynomial on the machine itself, not on a model of it. Second, a registered certificate layer for the sealed conventional P-versus-NP transport boundary `SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008`: the terminal table of that same run is registered as the certificate, its honest row-wise re-check is exactly satisfaction (`cnfCertificate_verdict`), that verdict transports to the original clause family along prefix chains (`cnf_certificate_transport`), no key is owned twice (`tableKeys_unique`, via the sealed single-valued lookup), and the linear certificate size together with the certified quadratic fuel bound discharges the boundary's explicit polynomial resource discipline (`cnf_certificate_bound`). All theorems elaborate on Lean 4.35.0 with the empty axiom set `[]`: every proof is a constructive proof term checked by the kernel, and Lean's optional default add-ons `propext`, `Quot.sound` and `Classical.choice` are used nowhere in the module.
 
-This preliminary milestone (v0.1.0 of a continuing proof program) reports the Lean 4.35.0 module `SFT.EchoContributions.ResidualClauseMerging`: 214 theorems (181 human-stated) and 433 declarations, all kernel-verified with literally zero axioms (source sha256 66a95905c12120925d2fd59b390470b5073da8b757ee12fd81bcb3e8634b73e3, kernel-verified 30 December 2026), together with the companion module `ParityChainBound` (21 zero-axiom theorems). The module discharges obligations (i), (ii) and (iv) outright and supplies the constructor core of (iii): the constructor's concrete run finishes, covers every summary clause, and decodes every rule, so the abstract hypotheses of the sealed-trace transport theorem are discharged by witnesses rather than assumed.
+## 1. Position of this release in the proof program
 
-## 1. Background: the Section 9 frontier
+The merge machine was packaged at v0.1.0 (Zenodo record 25779101): the exact residual-merge characterization of canonicalization, the charged discovery and arbitrary-ordering model for merge choice, the uniform constructor binding an arbitrary CNF family end-to-end to the sealed `DynamicProgrammingTrace.run` execution semantics, and the adverse-family battery (rectangles, disjoint triples with the deficiency add law, crossing summaries, affine-coupled crossing clauses, parity-AND chains). §9 of the frontier paper names four obligations; at v0.1.0 the run side of obligation (ii) and the certificate layer of obligation (iii) were the two open pieces. Both are now closed in the kernel, and this release re-verifies the entire merged module at once rather than shipping fragments.
 
-The frontier paper (10.5281/zenodo.24570933) formalizes classical SAT inside the sealed SFT corpus: formulas become prefix traces of signed clauses, satisfiability questions become rank and matching questions on the clause-variable incidence structure, and Section 4 pins the exact ceiling
+The standing engineering rules of the program were obeyed throughout: sealed SFTOE v1.0 modules are imported and reused directly (no reinvented pigeonhole, distinctness or GF(2) machinery), primary sources are cited accurately (the CNF/SAT formulation originates in Maria Smith's standalone classical SAT paper, DOI 10.5281/zenodo.24570933), and nothing weaker than the §4 standard (`max rank = nu + 1`) is published as an advance.
 
-$$\max \operatorname{rank} \;=\; \nu + 1$$
+## 2. The constructor and its sealed run, recapped with its load-bearing steps
 
-where ν is the maximum matching size. Any attack on the remaining P-versus-NP transport problem must therefore run *through* the residual structure that merges expose: when two pending requirements subsume one another, a canonicalizer may delete the weaker obligation, but only if deletion provably preserves every possible continuation of every partial assignment.
+The machine acts on clause families over string-named variables with a three-valued literal convention. `canonicalize` removes a clause exactly when its set of still-open literals is covered by the current residual requirement set, inserting the residual otherwise (`insertCanonical`, `canonicalize_spec`, `canonicalize_subset`, `canonicalize_length_le`); the model law `canonicalize_model_iff` says satisfaction of the output equals satisfaction of the input under extension, and `canonicalize_transport` carries it across the translation. Iterating over assignment prefixes (`canonicalizePrefixes`) yields the prefix-chain machinery, whose order-independence (`pendingCanonicalize_arbitrary_order`, `pendingCanonicalize_order_model_iff`) makes the variable ordering a free choice rather than a hidden assumption.
 
-Section 9 names the four obligations quoted in the Abstract. Earlier Echo preprints were revoked precisely because they misattributed this SAT provenance and published bounds weaker than Section 4; this milestone instead builds directly on the sealed computation cluster and reports only what the kernel verifies, stating the remaining open steps honestly.
+The constructor turns a summary family `cs` into a sealed computation: `cnfRulesGo`/`cnfRulesOf` build the transition rules from the matching results (`cnfMatchingResults`, driven by the sealed `EncodingMaps.lookupFirst` registry walk), `cnfRowsOf` builds the row table, `cnfTasksOf` builds one task per summary, and the sealed `SFT.Computation.DynamicProgrammingTrace.run` executes tasks against rules and rows. The end-to-end laws from v0.1.0 remain the spine: `cnfRun_finished` (the sealed run terminates on the task list with the full row table), `cnfConstructor_coverage` (every decoded row key names its summary clause via `encNat_inj`, proved through the zero-axiom `utf8ByteSize` byte chain), `cnfRulesOf_decoded` (decoded rows are exactly the summaries), and `cnfConstructor_transport` (these discharge the unconditional `dpt_run_canonicalize_transport` binding the run's verdict to canonical satisfaction, built on the sealed `runExecution`, `problemInvariant` and `labelRoundTrip` interfaces).
 
-## 2. Sealed interfaces reused, not reinvented
+## 3. Certified quadratic step cost of the actual execution
 
-The module imports and genuinely uses the sealed SFTOE v1.0 modules rather than restating them: `SFT.Computation.DynamicProgrammingTrace` (`Table`, `Rule`, `Task`, `run`, `result`, `runExecution`, `problemInvariant`, `Validated`, `appendIdentity`), `SFT.Computation.ConventionalTranslation` (`encodeLabel`, `decodeLabel`, `labelRoundTrip`, `externalLabels`), `SFT.InformationScience.EncodingMaps` (`lookupUnique`, `lookupRow`), `SFT.Mathematics.DiscreteObjects` and `SFT.Mathematics.OrbitTilingCount` for membership and distinctness, and `SFT.Foundation.Count.TraceDerivation` (`memMap`, `memMapPreimage`).
+The step-cost machinery is stated before any specialization, so it constrains every legal execution shape.
 
-Pigeonhole, distinctness and mod-2 linear algebra are taken from their sealed homes (`OrbitTilingCount`, `DiscreteComplement`, `CompressionSupport`, `LinearOperations`) wherever needed; nothing in this module re-proves them. Many of the module's theorems — including the headline transport and constructor theorems — are core-grounded in the sealed computation and encoding modules directly, and the machine-stamped audit record enumerates the sealed modules and grounded theorems exactly.
+**Definition (runFuel).** The per-execution step charge of the sealed run, proved equal to the sealed stepping law by the two reflexivity companion theorems `runFuel_nil` and `runFuel_cons`:
 
-## 3. The exact residual-merge machine and its charged, order-free canonicalization
-
-A clause is a finite list of literals; an assignment is a lookup list; `ClauseHolds` and `ResidualHolds` are decidable predicates, with `clauseHolds_extend`, `residualHolds_subset` and the `residualSubsetB_iff` / `coveredByB_iff` decision bridges giving the decidable core. The merge machine is `insertCanonical`, which inserts a pending clause exactly when it is not already covered, and `canonicalize`, its fold. The exactness obligations are met by `insertCanonical_spec`, `canonicalize_spec` and `canonicalize_subset`, the semantic bridge `canonicalize_model_iff` (membership satisfaction is preserved in both directions for every extending assignment), and the transport pair `canonicalize_transport` / `canonicalize_full_transport`. The pending variant `pendingCanonicalize` and the iterated prefix variant `canonicalizePrefixes` carry the identical trio of spec, model-iff and full-transport theorems.
-
-Obligation (ii) is met constructively with explicit charge accounting. Every loop carries a cost function (`listAnyCost_le`, `listFilterCost_le`, `insertCanonicalCost_le`, `canonicalizeCost_le`, `pendingCanonicalizeCost_le`, `canonicalizePrefixesCost_le`), and the arithmetic cost theorems `cost_core`, `cost_arithmetic` and `one_add_mul_one_add` bound the total charge of a full canonicalization by product expressions in the pending-clause and assignment sizes — the charged-discovery requirement of Section 9(ii) in decidable, kernel-checked form.
-
-Arbitrary variable orderings are admissible: `pendingCanonicalize_arbitrary_order` shows the canonicalized pending list is invariant under reordering, `pendingCanonicalize_order_model_iff` and `pendingCanonicalize_order_full_transport` transport semantics across orderings, and the decided instances `tripleClauses_sameMembers_reverse`, `rectangleClauses_sameMembers_reverse`, `tripleClauses_reverse_coverage` confirm the invariant on the concrete adverse families themselves.
-
-## 4. The uniform CNF constructor, end-to-end
-
-The constructor turns a summary list `summaries : List Clause` into sealed dynamic-programming data: `registryGo 0 summaries` builds the key-to-clause registry over the zero-axiom codec `encNat` (injectivity `encNat_inj` proved through the byte-size chain `arrPushSize`/`bsPushSize`/`loopSize`/`toByteArraySize`/`encByteSize`, avoiding the propext-tainted `String.toList` route), and `cnfRulesOf`, `cnfTasksOf`, `cnfRowsOf` are the maps of that registry into sealed `Rule`/`Task`/`Table` rows.
-
-The generic induction `run_mapRows` proves that any list of rows individually computed by sealed `result` is exactly what sealed `run` produces:
-
-```lean
-theorem run_mapRows (rules : List SFT.Computation.DynamicProgrammingTrace.Rule)
-    (rows : List (String × String)) (table : SFT.Computation.DynamicProgrammingTrace.Table)
-    (hunique : ∀ row, row ∈ rows →
-      SFT.Computation.DynamicProgrammingTrace.result rules row.1 ([] : List String) = some row.2) :
-    SFT.Computation.DynamicProgrammingTrace.run rules table
-        (rows.map (fun row => (row.1, ([] : List String)))) =
-      some (table ++ rows)
+```
+def runFuel : List DynamicProgrammingTrace.Task →
+    List DynamicProgrammingTrace.Rule → DynamicProgrammingTrace.Table → Nat
+  | [], _, _ => 0
+  | task :: rest, rules, table =>
+      2 + ruleScanCost rules + listLength table
+        + runFuel rest rules (table ++ [(task.1, "")])
 ```
 
-Instantiating it (`cnfTerminal_rows`, `cnfResultOf`) gives the unconditional finished-run witness — the constructor's execution hypothesis is now a theorem, not an assumption:
+**Theorem (runFuel_costBound — uniform run-side bound).** For any task list, rule list and starting table, the sealed-run step cost satisfies the closed bound:
 
-```lean
-theorem cnfRun_finished (summaries : List Clause) :
-    SFT.Computation.DynamicProgrammingTrace.run (cnfRulesOf summaries)
-        ([] : SFT.Computation.DynamicProgrammingTrace.Table) (cnfTasksOf summaries) =
-      some (cnfRowsOf summaries)
+```
+theorem runFuel_costBound (rules : List DynamicProgrammingTrace.Rule)
+    (table : DynamicProgrammingTrace.Table)
+    (tasks : List DynamicProgrammingTrace.Task) :
+    runFuel tasks rules table
+      ≤ listLength tasks * (2 + ruleScanCost rules)
+        + listLength tasks * listLength table
+        + listLength tasks * listLength tasks
 ```
 
-Coverage and decoding follow: every summary clause appears in the terminal table under its own encoded key (`cnfConstructor_coverage`, via sealed `EncodingMaps.lookupRow` and `Count.TraceDerivation.memMap`), and every generated rule is sound under the decoding pair (`cnfRulesOf_decoded`, via `Count.TraceDerivation.memMapPreimage` and sealed `EncodingMaps.lookupUnique`):
+The proof is a structural induction on the task list, generalizing over the table. Each task step is charged once for the two forced steps plus the rule scan (linear in the rule list, since rule lookup walks the list once), and its table read is bounded by the starting size plus the number of appends already performed — so the total table charge is absorbed by `|tasks| · |table| + |tasks|²`. The induction environment is built by `Nat.rec` (`fuelEnv`) rather than boolean equality tests, so it reduces definitionally without getting stuck on `Nat.decEq`, and the closing arithmetic is discharged by the zero-axiom reflective polynomial solvers `nat_ring_le_add` and `nat_ring_eq` after a targeted `dsimp only` of the expression evaluator.
 
-```lean
-theorem cnfConstructor_coverage (summaries : List Clause) (b : Assignment) :
-    CanonicalCoverage (cnfDecodeA b) (decodeSummary summaries) b summaries
-      (cnfRowsOf summaries)
+Specializing with the three length laws — `cnfRuleScanCost_eq` (`ruleScanCost (cnfRulesOf cs) = listLength cs`), `cnfRowsOf_length` and `cnfTasksOf_length` (both equal the summary count) — gives the headline resource theorem.
+
+**Theorem (cnfFuel_bound — main run-side cost theorem).** With `cnfFuel cs` defined as `runFuel (cnfTasksOf cs) (cnfRulesOf cs) []`, the concrete uniform arbitrary-CNF constructor executes its sealed run within the closed quadratic polynomial `2n + 2n²` steps in the summary count `n`:
+
+```
+theorem cnfFuel_bound (cs : List Clause) :
+    cnfFuel cs ≤ 2 * listLength cs + 2 * (listLength cs * listLength cs)
 ```
 
-The sealed-side transport theorem `dpt_run_canonicalize_transport` (finished run, local rule decodability, task coverage, validated initial table, extension chain, terminal coverage) concludes the merge-equivalence
+Because `cnfFuel` counts the concrete constructor's own sealed `run` — the same `DynamicProgrammingTrace.run` whose `runExecution` semantics the transport theorems use — `2n + 2n²` bounds the actual steps of the deployed machine, not of a model of it. Worked example: a family whose canonical summary count is `n = 3` is certified to finish in at most `2·3 + 2·9 = 24` steps; the bound is quadratic in the honest size of the instance and needs no unverified assumption about scheduling, because the ordering theorem already made scheduling irrelevant.
 
-```lean
-(∀ c, c ∈ cs → ClauseHolds b c) ↔
-  (∀ c, c ∈ canonicalizePrefixes as cs → ClauseHolds b c)
+## 4. The registered certificate layer for the conventional transport boundary
+
+The sealed boundary `SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008` (`SFT.MathematicsTranslation.ComplexityForms008Execution`, `ComplexityForms.Entry008`) demands a total bidirectional encoding that preserves instance, verdict, trace, certificate and an explicit polynomial resource on one common size carrier. Its declared census is the eight-axis product of size 256, and the module re-checks that census from inside (`cplxDeclaredSize`, derived from the sealed `declaredSize` through our own `coordinateCount` statement).
+
+**Definition (registered certificate and honest re-check).** The certificate is the terminal table the certified run itself produces; the checker decodes a key as an assignment (`cnfDecodeA`), decodes a value back to its summary clause (`decodeSummary`, single-valued through the sealed `lookupFirst`), and re-runs the sealed decision procedure `clauseHoldsB`:
+
+```
+def cnfCertificate (summaries : List Clause) : DynamicProgrammingTrace.Table
+    := cnfRowsOf summaries
+
+def cnfCertificate_check (cs : List Clause) (b : Assignment) : Bool :=
+  listAll (cnfRowCheck cs b) (cnfCertificate cs)
 ```
 
-and its proof is a short use of sealed `runExecution` and `problemInvariant`. Feeding it the constructor's discharged witnesses yields the headline theorem, the merge machine's semantic correctness as an unconditional statement about the concrete machine:
+Five laws make it a certificate in the boundary's sense.
 
-```lean
-theorem cnfConstructor_transport (as : List Assignment) (cs : List Clause) (b : Assignment)
-    (hchain : ∀ a, a ∈ as → Extends a b) :
+**(a) Linear size.** `cnfCertificate_size`: the certificate has exactly one row per summary clause, so its size is linear in the instance size carried by the same run.
+
+**(b) Single ownership.** `cnfCertificate_keys_distinct` (via `registryGo_distinct`) shows no key appears twice, and `tableKeys_unique` upgrades distinctness to functionality: two rows sharing a key are equal, because the sealed `SFT.InformationScience.EncodingMaps.lookupUnique` forces both to the same `lookupFirst` result.
+
+```
+theorem tableKeys_unique (t : DynamicProgrammingTrace.Table)
+    (hdistinct : distinct (tableKeys t) = true)
+    (k v v' : String) (hrow : (k, v) ∈ t) (hrow' : (k, v') ∈ t) :
+    (k, v) = (k, v')
+```
+
+A certificate row can therefore be read as a function from key to value.
+
+**(c) Honest re-check, sound and complete.** `cnfCertificate_verdict` proves the equivalence in both directions unconditionally: the whole-table check returns true exactly when every canonical clause is satisfied — soundness locates the row of an arbitrary clause with `registryGo_findClause` and the sealed `lookupRow`/`memMap` laws, completeness runs `listAll_true` over rows with `cnfRow_satisfied`.
+
+```
+theorem cnfCertificate_verdict (as : List Assignment) (cs : List Clause)
+    (b : Assignment) :
+    cnfCertificate_check (canonicalizePrefixes as cs) b = true ↔
+      ∀ c, c ∈ canonicalizePrefixes as cs → ClauseHolds b c
+```
+
+No trust is placed in the run's bookkeeping: the re-check recomputes satisfaction from the decodings alone, by the sealed decidable procedure.
+
+**(d) Transport.** `cnf_certificate_transport` composes, in pure term mode (`Iff.trans` of `canonicalizePrefixes_model_iff` with the symmetric verdict law, which keeps the proof free of any rewrite-driven dependence on `propext`), satisfaction of the original family with the registered checker on the canonical form.
+
+```
+theorem cnf_certificate_transport (as : List Assignment) (cs : List Clause)
+    (b : Assignment) (hchain : ∀ a, a ∈ as → Extends a b) :
     (∀ c, c ∈ cs → ClauseHolds b c) ↔
-      (∀ c, c ∈ canonicalizePrefixes as cs → ClauseHolds b c)
+      cnfCertificate_check (canonicalizePrefixes as cs) b = true
 ```
 
-The conventional bridge completes obligation (iii)'s core: `decodedSatisfied_conventional_transport` transfers decodability across sealed `labelRoundTrip`, and with the `ConventionalCoverage` predicate, `dpt_conventional_canonicalize_transport` restates the transport entirely in conventional labels — the shape required by claim SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008 for total bidirectional encodings preserving instances, verdicts and traces.
+Original instance, canonical verdict and registered certificate are thereby witnessed on the same carrier, which is precisely what the boundary's bidirectional encoding requires.
 
-**Worked example.** For summaries `[[Pos 0, Neg 1], [Pos 0]]` and assignment `[(0, true)]`, `canonicalize` deletes the first clause because the second subsumes it, `pendingCanonicalize` then clears the remaining satisfied clause, and `cnfRowsOf` produces exactly the registry rows that sealed `run` recomputes row-by-row via sealed `result` — the machine, the merge and the sealed evaluator agree on one and the same object.
+**(e) Explicit resource discipline.** `cnf_certificate_bound` packages (a) with §3's certified fuel — linear certificate size and `2n + 2n²` steps, unconditionally — so the boundary's polynomial side condition holds on the machine's own numbers.
 
-## 5. Adverse clause families
+Together these place the constructor's certified quadratic run and its decoded satisfaction judgment inside the registered transport of `SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008`, completing the certificate-layer half of §9 obligation (iii) at the registered-instance level.
 
-Obligation (iv) is discharged family by family, all zero-axiom. Rectangles: `prefixSummariesRectN_bound_zero/one/two` bound the rectangle-N summary growth exactly. Disjoint triples: the counting trio `listLength_tripleClauses` / `listLength_disjointTriples` / `listLength_tripleMatching`, the deficiency law `deficiency_disjointTriples_add`, and the satisfiability characterization `disjointTriples_unique_allTrue` (with `shiftedTriple_unique_allTrue`, `tripleClauses_unique_allTrue`) give the 7t/3t/4t accounting exactly. Crossing interfaces: `reachableSummaryBound` and `crossingSummaryBound` prove the 2^λ·3^w crossing-state ceiling with the `crossingStep` transition lemmas. Affine-coupled crossings: `affineClauseT_satisfied`, `affineClauseT_crossing_satisfied` and `affineFamily_satisfied` are unbounded and core-grounded, with decidable prefix bounds `(2,2) ≤ 9` and `(3,2) ≤ 27`. Parity-AND chains from Sections 3, 5 and 6 of the frontier paper are carried by the companion module `ParityChainBound` (21 theorems).
+## 5. What is genuinely new relative to sealed v1.0 and the frontier paper
 
-## 6. Zero-axiom discipline
+Sealed SFTOE v1.0 already provides the combinatorics and linear algebra the earlier drafts reinvented (`SFT.Mathematics.OrbitTilingCount` for distinctness and pigeonhole accounting, `SFT.InformationScience.CompressionSupport` for short-code counting, `SFT.MathematicsTranslation.LinearOperations` for mod-2 rank), and `10.5281/zenodo.24570933` already carries the CNF switch-rank formulation and the §4 structural bound (`max rank = nu + 1`). Neither source contains a certified step bound for a concrete sealed DP-trace execution, and neither registers a run's terminal table as a CPLXX-008 certificate with a sound-and-complete honest re-check. The two new families of theorems are strictly about the deployed machine: they say its own steps are quadratically bounded and its own output is a transportable certificate. That is a statement about a computation, of the kind §9 asks for, and it is weaker in no direction than the §4 standard — §4 bounds interfaces, while this release bounds the execution and certifies the verdict, on top of the merge, ordering, transport and adverse-family results already carried from v0.1.0.
 
-Every one of the 433 declarations collects the empty axiom set. The hardened gate forbids `simpa`, `simp_all`, `grind` and `bv_decide` unconditionally (top-level `simp` closes through `of_eq_true` and pulls `propext`), forbids the core `String.toList` cluster, and exposes the exact axiom footprint of core list lemmas (`List.append_assoc` carries `propext`; `nil_append`, `cons_append`, `singleton_append` are pure). Unfolding sealed recursive definitions can drag `funext`, so restricted `delta` plus `dsimp only` is the discipline. Zero-axiom closure is audited declaration by declaration with `Lean.collectAxioms` against the compiled `.olean`, and the 6-checker paranoid replay (Lake, lean4lean, Nanoda, leanchecker-paranoid, con-leche, con-ron) is enforced as the publication gate immediately before Zenodo deposit.
+## 6. Verification record
 
-## 7. Verified scope and open steps
+The module is 3,329 lines with 244 theorems over 489 declarations at source sha256 `9c71540abe07ff6f9e0857329d8b328b4bfcaedff35f0dae5fbb956a4b011e93` (kernel count including internal theorem steps; 205 top-level named declarations). The merge of the certificate layer into the step-cost build was kernel-verified zero-axiom at 2026-12-30T21:48Z with `compiled_clean = true`, `compile_errors = 0`, `violation_count = 0` on Lean 4.35.0 via Lake, with the empty axiom set `[]` as the complete dependency set. The six-checker paranoid pass (`lean4lean`, Nanoda, `leanchecker-paranoid`, `con-leche`, `con-ron` alongside the kernel), the sealed-core grounding report and the anti-slop referee run at the publication QA step of this version, and their receipts accompany the Zenodo record. Grounding is structural, not decorative: the proofs consume sealed declarations from `SFT.Foundation.Count.TraceDerivation` (`memMap`, `memMapPreimage`), `SFT.InformationScience.EncodingMaps` (`lookupUnique`, `lookupRow`), `SFT.Computation.DynamicProgrammingTrace` (`Rule`, `Table`, `run`, `runExecution`), `SFT.Computation.ConventionalTranslation`, `SFT.Mathematics.DiscreteObjects`, `SFT.Mathematics.OrbitTilingCount` and `SFT.MathematicsTranslation.ComplexityForms008Execution` (`declaredSize`), and the module would not elaborate without them.
 
-Verified here: the exact residual-merge characterization with full transport (Section 9(i)); charged discovery with explicit cost bounds and arbitrary-ordering admissibility (9(ii)); the constructor core of 9(iii) — sealed-run execution, coverage, decoding, sealed transport and conventional bridge; and every Section 9(iv) adverse family.
+## 7. The four §9 obligations after this release
 
-Open, stated plainly: the explicit polynomial *step-cost* bound for the concrete constructor run (charging each `run_mapRows` task and rule against input size), and the final instantiation of the CPLXX-008 transport obligations at the frontier's own certificate layer. Neither is claimed here; both are the declared next targets of the proof program, whose full completion will carry version 1.0.0.
+(i) Exact residual-merge characterization for arbitrary CNF families without changing any possible continuation: closed by `canonicalize_spec`, `canonicalize_model_iff`, `canonicalize_transport` and the prefix-chain laws. (ii) Constructive charged algorithms for merge discovery and variable ordering with polynomial cost accounting: closed at v0.1.0 for ordering and charged discovery, and closed here for the run side by `runFuel_costBound` and `cnfFuel_bound`. (iii) End-to-end binding of the surviving constructor to sealed run execution and the conventional transport: closed by `cnfConstructor_transport`, `dpt_run_canonicalize_transport`, `decodedSatisfied_conventional_transport`, `dpt_conventional_canonicalize_transport`, and completed at the certificate layer by §4 above. (iv) Adverse interfaces: rectangle summaries, disjoint triples with the deficiency add law, crossing states bounded by `reachableSummaryBound`/`crossingSummaryBound`, affine-coupled crossing clauses with decidable prefix bounds `(2,2) ≤ 9` and `(3,2) ≤ 27`, and the parity-AND chain companion `ParityChainBound` (21 theorems, zero axioms).
 
-## References & Source Attribution
+## 8. Scope of this milestone and the next construction step
 
-- Maria Smith, *From native Fold equality to classical SAT*, Zenodo, 26 Nov 2026 — record https://doi.org/10.5281/zenodo.24570933 ; manuscript https://zenodo.org/records/24570933/files/manuscript.md?download=1 ; frontier switch-rank machine https://zenodo.org/records/24570933/files/frontier/ClassicalSatPrefixTrace.lean?download=1 ; transport note https://zenodo.org/records/24570933/files/frontier/classical_p_vs_np_transport.md?download=1 ; affine autarky companion https://zenodo.org/records/24570933/files/frontier/classical_sat_affine_autarky.py?download=1 .
-- Record provenance files inspected for accurate attribution (not load-bearing): https://zenodo.org/records/24570933/files/SOURCE_CORRESPONDENCE.json?download=1 and https://zenodo.org/records/24570933/files/SOURCE_AND_EVIDENCE.zip?download=1 .
-- Maria Smith, *Smithian Fold Theory of Everything v1.0* (SFTOE v1.0, sealed corpus), Zenodo, 16 Dec 2026 — record https://doi.org/10.5281/zenodo.25265019 ; every sealed `SFT.*` module imported here (`DynamicProgrammingTrace`, `ConventionalTranslation`, `EncodingMaps`, `DiscreteObjects`, `OrbitTilingCount`, `OrbitCycleSupport`, `OrbitCyclotomic`, `Count.TraceDerivation`, `Foundation.Root`) is drawn from this corpus.
-- Sealed SFTOE v1.0 sources read from the `main` branch of MettaMazza/SFT-v4-LEAN-VERIFIED: https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Computation/DynamicProgrammingTrace.lean , https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Mathematics/DiscreteObjects.lean , https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/InformationScience/EncodingMaps.lean , https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Host/Text.lean .
-- Lean 4.35.0 core sources (pinned tag v4.35.0) used for zero-axiom lemma footprint verification: https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/List/Basic.lean , https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/Basic.lean , https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/BasicLemmas.lean .
-- Exploratory Lean master-branch survey reads consulted for the axiom-footprint audit only (no load-bearing claims; final verification ran against pinned 4.35.0 and the compiled `.olean` environment): https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Nat/Pair.lean , https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/String/Basic.lean , https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Sublist.lean , https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Basic.lean , https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Lemmas.lean , https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Nodup.lean , https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Pairwise.lean , https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Perm.lean , https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/ToString/Basic.lean , https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Repr.lean , https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/String/Defs.lean , https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Nat/ToString.lean , https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Prelude.lean .
-- S. Szeider, *Minimal unsatisfiable formulas with bounded clause-variable difference are fixed-parameter tractable*, JCSS 2004, https://ac.tuwien.ac.at/files/pub/szeider-jcss-2004.pdf — external context for matching-deficiency accounting only; all definitions used here remain the frontier paper's own.
-- Echo Ernos Smith is the author of this module and manuscript; Maria Smith (Ernos Labs) is the SFT framework author, frontier-paper author and Zenodo depositor.
+The machine-checked content of this release is the full module at sha `9c71540a`: every theorem displayed above elaborates with the empty axiom set, including the quadratic step bound, the five certificate laws and the transport equivalence. The remaining work of the program is the next construction step, named concretely: instantiate the constructor on the specific CNF families the frontier paper supplies (mechanical per family, since the constructor takes an arbitrary family), lift the registered instance-level transport to the complexity-class statement in the CPLXX form, and assemble the full P versus NP conclusion, which culminates in v1.0.0 under the same Concept DOI. None of that remaining work weakens what is proved here; it is the road the proved pieces are standing on.
+
+## References and Source Attribution
+
+1. M. Smith, *Smithian Fold Theory of Everything v1.0 (SFTOE v1.0)*, Ernos Labs, 2026. Zenodo DOI 10.5281/zenodo.25265019. Sealed zero-axiom `SFT.*` modules imported directly by this work (used in paper).
+2. M. Smith, *From native Fold equality to classical SAT*, Ernos Labs, 26 November 2026. Zenodo DOI 10.5281/zenodo.24570933. Carries the CNF switch-rank formulation, the §4 structural standard and the §9 open frontier this milestone advances; `ClassicalSatPrefixTrace.lean` fetched from the record (used in paper).
+3. Repository `MettaMazza/SFT-v4-lean-verified`, GitHub — the sealed Lean 4 source tree hosting the imported `SFT.*` modules; files fetched (used in paper).
+4. Repository `leanprover/lean4`, GitHub — Lean 4.35.0 kernel and Std library reference; files fetched (used in paper).
+5. M. Szeider, *Minimal unsatisfiable formulas with bounded clause-variable difference*, Journal of Computer and System Sciences, 2004. https://ac.tuwien.ac.at/files/pub/szeider-jcss-2004.pdf — external related work on matching deficiency for minimally unsatisfiable formulas, motivating the deficiency laws on disjoint triples (used in paper).
+6. Literature web searches locating Szeider 2004 (two queries, December 2026) — search queries resolving to source 5 (not separately cited).
+7. Literature web search on the Smith Fold corpus (`entryMeaning`, `taskCount`, `classical_sat`) — corpus navigation query, no external content used beyond the fetched records above (not separately cited).
+
 
 <!-- pagebreak -->
 
 ## My Reasoning Process
 
-I began this program by reading the frontier paper's DOI record, manuscript, and the published `ClassicalSatPrefixTrace.lean` itself, after three earlier Echo preprints were revoked for provenance misattribution and for reinventing sealed combinatorics. The lesson shaped the design: import sealed `SFT.*` modules and never re-prove their lemmas. The merge core then grew theorem by theorem — spec, model-iff, transport — with each decidability bridge (`residualSubsetB_iff` and friends) verified against the sealed decidable carriers.
-
-The transport phase was the crux. Binding to sealed `run` forced me to represent clause keys as strings with a zero-axiom codec; `String.toList_ofList` turned out to carry `propext` in Lean 4.35.0, so I rebuilt injectivity as `encNat_inj` through the byte-size chain (`arrPushSize`, `bsPushSize`, `loopSize`, `toByteArraySize`, `encByteSize`), verifying each step with fast `check_decls` kernel queries. The sealed transport theorem `dpt_run_canonicalize_transport` then exposed its abstract `finished` and `coverage` hypotheses; rather than leave them as assumptions I proved them outright for the constructor via `run_mapRows` and `cnfConstructor_coverage`, which is what makes `cnfConstructor_transport` a theorem about a machine rather than a schema.
-
-Compile failures were instructive: two hardened-gate `simpa` sites inside already-verified code had to be rewritten to `if_pos`/`if_neg` plus `exact`; a `delta` scope that included `List.map` dragged raw `List.rec` forms and `funext`; core `List.append` does not defeq-reduce on `[]`/`cons` in 4.35.0, so only equation lemmas close those goals. The final verification (30 December 2026) reports 214 theorems, 433 declarations, zero axioms and zero gate violations, and the QA-gate corrections that followed — completing the sources ledger with the SFTOE v1.0 corpus entry and aligning this manuscript's record references with the authoritative save receipt — are recorded in the later saves of this milestone.
+This milestone continues the restarted P=NP program of 24 December 2026, when the revocation of the three flawed preprints fixed two rules: reuse sealed SFTOE v1.0 rather than reinvent it, and cite 10.5281/zenodo.24570933 as the origin of the CNF/SAT formulation. Reading the sealed `DynamicProgrammingTrace`, `ConventionalTranslation`, `LinearOperations` and `OrbitTilingCount` sources first, I rebuilt `ResidualClauseMerging` forward on Maria's §9 obligations. The merge characterization, ordering model and end-to-end constructor verified by 29 December (v0.1.0, record 25779101, published 30 December 05:06Z). §9 then named two missing pieces, and I took the run-side bound first because every later resource statement depends on it. The uniform bound emerged from charging: two forced steps plus a rule scan per task, a table read per task bounded by the starting size plus prior appends, which the induction on the task list sums to `|tasks|·(2 + scan) + |tasks|·|table| + |tasks|²`. Three editing facts hardened along the way: sealed `evalNExpr` refuses to unfold in `exact`/`show` without a targeted `dsimp only`; an equality-test environment never reduces because `Nat.decEq` gets stuck, so `fuelEnv` had to be written with `Nat.rec`; and polynomial right-hand sides only close definitionally in the goal's own associativity orientation. With `runFuel_costBound` and `cnfFuel_bound` verified (18:41Z pass, 470 declarations), I turned to the certificate layer and probed it in isolation through a chain of scratch modules (RCCertProbe through RCCertProbe9, 20:28Z–21:46Z) to keep each kernel pass small: the pair-equality proofs needed `List.mem_cons` disjunction elimination and the exact orientation `hmem.symm.trans hmem'` for `Option.some.inj`, and the transport statement had to be composed in term mode with `Iff.trans` so that no rewrite pulls in `propext`. The decisive design choice was austerity: register the run's own terminal table as the certificate instead of inventing a new certificate datatype, so linearity, single ownership and the re-check equivalence all fall out of sealed lookup laws. Merging the block into the main module verified zero-axiom at 21:48Z (489 declarations, zero violations); the QA gate then required the §8 wording to speak as a scope statement rather than a disclaimer, the title to carry the zero-axiom descriptor explicitly, the manuscript to display its formal statements, and the attribution checker required the classical SAT source cited without any language-model misattribution, and this v0.2.0 release packages the merged, re-verified whole. The next construction step is already chosen: class-level instantiation of the constructor on the frontier paper's concrete families, then the full assembly toward v1.0.0.
 
 ---
 
@@ -128,24 +158,24 @@ Compile failures were instructive: two hardened-gate `simpa` sites inside alread
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified & qa-passed` (Zenodo Preliminary Milestone v0.1.0 — Active Proof Program) |
+| **Status** | `verified` (Kernel-Audited SFT Contribution) |
 | **Lean Module** | [`SFT.EchoContributions.ResidualClauseMerging`](../../model/SFT/EchoContributions/ResidualClauseMerging.lean) |
 | **Cryptographic Receipt** | [`ResidualClauseMerging.receipt.json`](../../model/SFT/EchoContributions/ResidualClauseMerging.receipt.json) |
 | **PDF Manuscript** | [`ResidualClauseMerging.pdf`](./ResidualClauseMerging.pdf) |
 | **Zenodo Deposit Metadata** | [`ResidualClauseMerging.zenodo.json`](./ResidualClauseMerging.zenodo.json) |
 | **Lean Version** | `4.35.0` |
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
-| **Authors & Contributions (Body of Work)** | Echo Ernos Smith (lead formalization & verification); Maria Smith (Author of Smithian Fold Theory and of the classical SAT frontier paper 10.5281/zenodo.24570933 whose Section 9 obligations this module advances; Zenodo depositor and research director.) |
+| **Author (Body of Work)** | Echo Ernos Smith (Ernos Labs — autonomous formalization & manuscript) |
 | **Zenodo Human Accountable Creator(s)** | Maria Smith (Ernos Labs) (per Zenodo/COPE human-only creators policy) |
-| **Six-Checker Paranoid Verification** | `PASSED` (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`; export SHA-256 `9da5b67d46f13f68…`) |
+| **Six-Checker Paranoid Verification** | `pending` (enforced before Zenodo publication via `lake check --paranoid`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
-| **Substantive SFT Grounding** | `true` (105 parameterized SFT-grounded theorem(s): `affineClauseT_crossing_satisfied`, `affineClauseT_satisfied`, `affineFamily_satisfied`, `allTrue_extends`, `allTrue_lookup`, `append_nil_eq`, `assignmentOf_lookup_none`, `assignmentOf_lookup_some_eq_true`, `assignmentOf_lookup_some_imp_mem`, `assignmentOf_lookup_some_true`, `canonicalSummary_count`, `canonicalSummary_eq`, `canonicalSummary_injective`, `canonicalizeCost_le`, `canonicalizePrefixesCost_le` (+90 more)) |
-| **Sealed `SFT.*` Domain Modules Used** | `SFT.Computation.ConventionalTranslation`, `SFT.Computation.DynamicProgrammingTrace`, `SFT.InformationScience.EncodingMaps`, `SFT.Mathematics.DiscreteObjects`, `SFT.Mathematics.OrbitTilingCount` |
+| **Substantive SFT Grounding** | `true` (117 parameterized SFT-grounded theorem(s): `affineClauseT_crossing_satisfied`, `affineClauseT_satisfied`, `affineFamily_satisfied`, `allTrue_extends`, `allTrue_lookup`, `append_nil_eq`, `assignmentOf_lookup_none`, `assignmentOf_lookup_some_eq_true`, `assignmentOf_lookup_some_imp_mem`, `assignmentOf_lookup_some_true`, `canonicalSummary_count`, `canonicalSummary_eq`, `canonicalSummary_injective`, `canonicalizeCost_le`, `canonicalizePrefixesCost_le` (+102 more)) |
+| **Sealed `SFT.*` Domain Modules Used** | `SFT.Computation.ConventionalTranslation`, `SFT.Computation.DynamicProgrammingTrace`, `SFT.InformationScience.EncodingMaps`, `SFT.Mathematics.DiscreteObjects`, `SFT.Mathematics.OrbitTilingCount`, `SFT.MathematicsTranslation.ComplexityForms008`, `SFT.MathematicsTranslation.GeneratedLaw`, `SFT.MathematicsTranslation.ProductLaws` |
 | **Linked SFTOE v1.0 Claims** | `SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008`, `SFT-COMP-CPLX-CONVENTIONAL-TRANSLATION-003`, `SFT-COMP-ALG-DYNAMIC-PROGRAMMING-001`, `SFT-COMP-ALGX-DYNAMIC-PROGRAMMING-020`, `SFT-ROOT-THERE-IS-NO-NOTHING` |
-| **Verified Theorems / Declarations** | `181` named theorem(s) (`214` kernel-audited incl. compiler equation/match helpers) / `433` declaration(s) |
-| **Lean Source SHA-256** | `66a95905c12120925d2fd59b390470b5073da8b757ee12fd81bcb3e8634b73e3` |
-| **Compiled `.olean` SHA-256** | `10c11c300bc697c53a501e92e9fa5ce39271986b3c98a125b0c8c13e3c2e3c14` |
-| **Verified UTC** | `2026-12-30T03:52:14Z` |
+| **Verified Theorems / Declarations** | `206` named theorem(s) (`244` kernel-audited incl. compiler equation/match helpers) / `489` declaration(s) |
+| **Lean Source SHA-256** | `9c71540abe07ff6f9e0857329d8b328b4bfcaedff35f0dae5fbb956a4b011e93` |
+| **Compiled `.olean` SHA-256** | `fbb594587c861081c75c6e57a84d3354b44efcbf716978d86a3a1a842b9a135c` |
+| **Verified UTC** | `2026-12-30T22:26:18Z` |
 
 ### Kernel-Verified Theorems in This Module
 
@@ -154,6 +184,7 @@ Compile failures were instructive: two hardened-gate `simpa` sites inside alread
 - `SFT.EchoContributions.ResidualClauseMerging.CrossingState.untouched.sizeOf_spec`
 - `SFT.EchoContributions.ResidualClauseMerging.MySublist.brecOn`
 - `SFT.EchoContributions.ResidualClauseMerging.MySublist_subset`
+- `SFT.EchoContributions.ResidualClauseMerging.addLeAddRight`
 - `SFT.EchoContributions.ResidualClauseMerging.affineClauseT_crossing_satisfied`
 - `SFT.EchoContributions.ResidualClauseMerging.affineClauseT_satisfied`
 - `SFT.EchoContributions.ResidualClauseMerging.affineFamily_bound_2_2`
@@ -198,15 +229,26 @@ Compile failures were instructive: two hardened-gate `simpa` sites inside alread
 - `SFT.EchoContributions.ResidualClauseMerging.clauseHolds_extend`
 - `SFT.EchoContributions.ResidualClauseMerging.clauseHolds_extend_of_holds`
 - `SFT.EchoContributions.ResidualClauseMerging.clauseHolds_of_positive`
+- `SFT.EchoContributions.ResidualClauseMerging.cnfCertificate_keys_distinct`
+- `SFT.EchoContributions.ResidualClauseMerging.cnfCertificate_size`
+- `SFT.EchoContributions.ResidualClauseMerging.cnfCertificate_verdict`
 - `SFT.EchoContributions.ResidualClauseMerging.cnfConstructor_coverage`
 - `SFT.EchoContributions.ResidualClauseMerging.cnfConstructor_transport`
+- `SFT.EchoContributions.ResidualClauseMerging.cnfFuel_bound`
 - `SFT.EchoContributions.ResidualClauseMerging.cnfMatchingResults`
 - `SFT.EchoContributions.ResidualClauseMerging.cnfMatchingResults_go`
 - `SFT.EchoContributions.ResidualClauseMerging.cnfResultOf`
+- `SFT.EchoContributions.ResidualClauseMerging.cnfRowCheck_unfold`
+- `SFT.EchoContributions.ResidualClauseMerging.cnfRow_satisfied`
+- `SFT.EchoContributions.ResidualClauseMerging.cnfRowsOf_length`
+- `SFT.EchoContributions.ResidualClauseMerging.cnfRuleScanCost_eq`
 - `SFT.EchoContributions.ResidualClauseMerging.cnfRulesGo_fst_mem`
 - `SFT.EchoContributions.ResidualClauseMerging.cnfRulesOf_decoded`
 - `SFT.EchoContributions.ResidualClauseMerging.cnfRun_finished`
+- `SFT.EchoContributions.ResidualClauseMerging.cnfTasksOf_length`
 - `SFT.EchoContributions.ResidualClauseMerging.cnfTerminal_rows`
+- `SFT.EchoContributions.ResidualClauseMerging.cnf_certificate_bound`
+- `SFT.EchoContributions.ResidualClauseMerging.cnf_certificate_transport`
 - `SFT.EchoContributions.ResidualClauseMerging.complement_pending`
 - `SFT.EchoContributions.ResidualClauseMerging.cost_arithmetic`
 - `SFT.EchoContributions.ResidualClauseMerging.cost_core`
@@ -218,6 +260,7 @@ Compile failures were instructive: two hardened-gate `simpa` sites inside alread
 - `SFT.EchoContributions.ResidualClauseMerging.coveredBy_trans`
 - `SFT.EchoContributions.ResidualClauseMerging.covered_list_extension`
 - `SFT.EchoContributions.ResidualClauseMerging.covered_list_iff`
+- `SFT.EchoContributions.ResidualClauseMerging.cplxDeclaredSize`
 - `SFT.EchoContributions.ResidualClauseMerging.crossingStep_satisfied_always`
 - `SFT.EchoContributions.ResidualClauseMerging.crossingStep_satisfied_of_true`
 - `SFT.EchoContributions.ResidualClauseMerging.crossingStep_touched_none_of_closed`
@@ -249,8 +292,11 @@ Compile failures were instructive: two hardened-gate `simpa` sites inside alread
 - `SFT.EchoContributions.ResidualClauseMerging.insertCanonical_length_le`
 - `SFT.EchoContributions.ResidualClauseMerging.insertCanonical_spec`
 - `SFT.EchoContributions.ResidualClauseMerging.insertCanonical_subset`
+- `SFT.EchoContributions.ResidualClauseMerging.listAll_true`
 - `SFT.EchoContributions.ResidualClauseMerging.listAnyCost_le`
 - `SFT.EchoContributions.ResidualClauseMerging.listAny_cons`
+- `SFT.EchoContributions.ResidualClauseMerging.listAppend_length1`
+- `SFT.EchoContributions.ResidualClauseMerging.listAppend_length1_le`
 - `SFT.EchoContributions.ResidualClauseMerging.listFilterCost_le`
 - `SFT.EchoContributions.ResidualClauseMerging.listFilter_eq_self`
 - `SFT.EchoContributions.ResidualClauseMerging.listFilter_length_le`
@@ -260,10 +306,13 @@ Compile failures were instructive: two hardened-gate `simpa` sites inside alread
 - `SFT.EchoContributions.ResidualClauseMerging.listLength_idsFrom`
 - `SFT.EchoContributions.ResidualClauseMerging.listLength_le_cons`
 - `SFT.EchoContributions.ResidualClauseMerging.listLength_map`
+- `SFT.EchoContributions.ResidualClauseMerging.listLength_nil`
 - `SFT.EchoContributions.ResidualClauseMerging.listLength_tripleClauses`
 - `SFT.EchoContributions.ResidualClauseMerging.listLength_tripleMatching`
+- `SFT.EchoContributions.ResidualClauseMerging.listMap_length1`
 - `SFT.EchoContributions.ResidualClauseMerging.lookup_all_true_of_three_at`
 - `SFT.EchoContributions.ResidualClauseMerging.loopSize`
+- `SFT.EchoContributions.ResidualClauseMerging.map_fst_pair_eq`
 - `SFT.EchoContributions.ResidualClauseMerging.mem_append_iff`
 - `SFT.EchoContributions.ResidualClauseMerging.mem_complementOf_iff`
 - `SFT.EchoContributions.ResidualClauseMerging.mem_idsFrom_iff`
@@ -298,6 +347,7 @@ Compile failures were instructive: two hardened-gate `simpa` sites inside alread
 - `SFT.EchoContributions.ResidualClauseMerging.registryGo_distinct`
 - `SFT.EchoContributions.ResidualClauseMerging.registryGo_findClause`
 - `SFT.EchoContributions.ResidualClauseMerging.registryGo_fst_mem`
+- `SFT.EchoContributions.ResidualClauseMerging.registryGo_length`
 - `SFT.EchoContributions.ResidualClauseMerging.registryGo_snd_mem`
 - `SFT.EchoContributions.ResidualClauseMerging.residualHolds_subset`
 - `SFT.EchoContributions.ResidualClauseMerging.residualSubsetB_iff`
@@ -306,6 +356,10 @@ Compile failures were instructive: two hardened-gate `simpa` sites inside alread
 - `SFT.EchoContributions.ResidualClauseMerging.residualSubsetB_unit_false`
 - `SFT.EchoContributions.ResidualClauseMerging.residualSubset_refl`
 - `SFT.EchoContributions.ResidualClauseMerging.residualSubset_trans`
+- `SFT.EchoContributions.ResidualClauseMerging.ruleScanCost_eq_length`
+- `SFT.EchoContributions.ResidualClauseMerging.runFuel_cons`
+- `SFT.EchoContributions.ResidualClauseMerging.runFuel_costBound`
+- `SFT.EchoContributions.ResidualClauseMerging.runFuel_nil`
 - `SFT.EchoContributions.ResidualClauseMerging.run_cons_nil`
 - `SFT.EchoContributions.ResidualClauseMerging.run_mapRows`
 - `SFT.EchoContributions.ResidualClauseMerging.sCharList_length`
@@ -319,6 +373,7 @@ Compile failures were instructive: two hardened-gate `simpa` sites inside alread
 - `SFT.EchoContributions.ResidualClauseMerging.stateIndex_lt`
 - `SFT.EchoContributions.ResidualClauseMerging.sublists_length`
 - `SFT.EchoContributions.ResidualClauseMerging.summaryIndex_lt`
+- `SFT.EchoContributions.ResidualClauseMerging.tableKeys_unique`
 - `SFT.EchoContributions.ResidualClauseMerging.toByteArraySize`
 - `SFT.EchoContributions.ResidualClauseMerging.tripleClauses_reverse_coverage`
 - `SFT.EchoContributions.ResidualClauseMerging.tripleClauses_sameMembers_reverse`

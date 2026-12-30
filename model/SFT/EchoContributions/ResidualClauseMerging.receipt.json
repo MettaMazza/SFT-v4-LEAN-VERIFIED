@@ -1,0 +1,1468 @@
+{
+  "status": "verified",
+  "module": "SFT.EchoContributions.ResidualClauseMerging",
+  "name": "ResidualClauseMerging",
+  "lean_version": "4.35.0",
+  "paper_title": "The Residual-Clause Merge Machine: A Zero-Axiom Uniform CNF Constructor Bound End-to-End to the Sealed SFT Dynamic-Programming Trace (P=NP Milestone v0.1.0)",
+  "claim_summary": "Zero-axiom Lean 4.35.0 machine for Maria Smith's 10.5281/zenodo.24570933 \u00a79 residual-requirement merge frontier: exact canonicalize/pendingCanonicalize merge characterization with full transport, charged discovery costs and arbitrary-ordering admissibility, adverse-family proofs (rectangle, disjoint triples, crossing 2^lambda*3^w, affine), and a uniform CNF constructor whose concrete sealed DynamicProgrammingTrace.run execution, coverage and decoding discharge the sealed-trace transport hypotheses (cnfConstructor_transport), bridged to ConventionalTranslation via decodedSatisfied_conventional_",
+  "gap_addressed": "10.5281/zenodo.24570933 \u00a79 left four obligations open: (i) exact residual-merge characterization for arbitrary CNF families, (ii) charged discovery and variable-ordering algorithms, (iii) end-to-end binding of a universal constructor to sealed v4 DynamicProgrammingTrace.run and v3 ConventionalTranslation/CPLXX-008 transport, (iv) adverse-interface proofs. This milestone verifies (i), (ii) and (iv) outright and discharges the constructor core of (iii) with concrete witnesses (finished run, coverage, rule decoding) instead of abstract hypotheses; the explicit polynomial step-cost bound for the c",
+  "related_claim_ids": [
+    "SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008",
+    "SFT-COMP-CPLX-CONVENTIONAL-TRANSLATION-003",
+    "SFT-COMP-ALG-DYNAMIC-PROGRAMMING-001",
+    "SFT-COMP-ALGX-DYNAMIC-PROGRAMMING-020",
+    "SFT-ROOT-THERE-IS-NO-NOTHING"
+  ],
+  "theorem_count": 214,
+  "human_theorem_count": 181,
+  "theorems": [
+    "SFT.EchoContributions.ResidualClauseMerging.CrossingState.satisfied.sizeOf_spec",
+    "SFT.EchoContributions.ResidualClauseMerging.CrossingState.touched.sizeOf_spec",
+    "SFT.EchoContributions.ResidualClauseMerging.CrossingState.untouched.sizeOf_spec",
+    "SFT.EchoContributions.ResidualClauseMerging.MySublist.brecOn",
+    "SFT.EchoContributions.ResidualClauseMerging.MySublist_subset",
+    "SFT.EchoContributions.ResidualClauseMerging.affineClauseT_crossing_satisfied",
+    "SFT.EchoContributions.ResidualClauseMerging.affineClauseT_satisfied",
+    "SFT.EchoContributions.ResidualClauseMerging.affineFamily_bound_2_2",
+    "SFT.EchoContributions.ResidualClauseMerging.affineFamily_bound_3_2",
+    "SFT.EchoContributions.ResidualClauseMerging.affineFamily_satisfied",
+    "SFT.EchoContributions.ResidualClauseMerging.allTrue_extends",
+    "SFT.EchoContributions.ResidualClauseMerging.allTrue_lookup",
+    "SFT.EchoContributions.ResidualClauseMerging.all_true_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.any_true_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.appendLen",
+    "SFT.EchoContributions.ResidualClauseMerging.append_nil_eq",
+    "SFT.EchoContributions.ResidualClauseMerging.arrPushSize",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_none",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_some_eq_true",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_some_imp_mem",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_some_true",
+    "SFT.EchoContributions.ResidualClauseMerging.bitsValue_lt_length",
+    "SFT.EchoContributions.ResidualClauseMerging.boolBeq_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.bsPushSize",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalSummary_count",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalSummary_eq",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalSummary_injective",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizeCost_le",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixesCost_le",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_full_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_length_le",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_model_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_two_model_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_complement_full_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_complement_sublist",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_full_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_length_le",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_local_invariant",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_model_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_spec",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_subset",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_unitClauses",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHoldsB_false_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHoldsB_false_of_mem_pendingClauses",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHoldsB_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHolds_extend",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHolds_extend_of_holds",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHolds_of_positive",
+    "SFT.EchoContributions.ResidualClauseMerging.cnfConstructor_coverage",
+    "SFT.EchoContributions.ResidualClauseMerging.cnfConstructor_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.cnfMatchingResults",
+    "SFT.EchoContributions.ResidualClauseMerging.cnfMatchingResults_go",
+    "SFT.EchoContributions.ResidualClauseMerging.cnfResultOf",
+    "SFT.EchoContributions.ResidualClauseMerging.cnfRulesGo_fst_mem",
+    "SFT.EchoContributions.ResidualClauseMerging.cnfRulesOf_decoded",
+    "SFT.EchoContributions.ResidualClauseMerging.cnfRun_finished",
+    "SFT.EchoContributions.ResidualClauseMerging.cnfTerminal_rows",
+    "SFT.EchoContributions.ResidualClauseMerging.complement_pending",
+    "SFT.EchoContributions.ResidualClauseMerging.cost_arithmetic",
+    "SFT.EchoContributions.ResidualClauseMerging.cost_core",
+    "SFT.EchoContributions.ResidualClauseMerging.coveredByB_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.coveredByB_of_listAny",
+    "SFT.EchoContributions.ResidualClauseMerging.coveredByB_refl",
+    "SFT.EchoContributions.ResidualClauseMerging.coveredByB_transB",
+    "SFT.EchoContributions.ResidualClauseMerging.coveredBy_extension",
+    "SFT.EchoContributions.ResidualClauseMerging.coveredBy_trans",
+    "SFT.EchoContributions.ResidualClauseMerging.covered_list_extension",
+    "SFT.EchoContributions.ResidualClauseMerging.covered_list_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.crossingStep_satisfied_always",
+    "SFT.EchoContributions.ResidualClauseMerging.crossingStep_satisfied_of_true",
+    "SFT.EchoContributions.ResidualClauseMerging.crossingStep_touched_none_of_closed",
+    "SFT.EchoContributions.ResidualClauseMerging.crossingStep_untouched_none_of_closed",
+    "SFT.EchoContributions.ResidualClauseMerging.crossingSummaryBound",
+    "SFT.EchoContributions.ResidualClauseMerging.crossingTransitions_length",
+    "SFT.EchoContributions.ResidualClauseMerging.decodedSatisfied_conventional_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.deficiency_disjointTriples_add",
+    "SFT.EchoContributions.ResidualClauseMerging.disjointTriples_satisfied",
+    "SFT.EchoContributions.ResidualClauseMerging.disjointTriples_unique_allTrue",
+    "SFT.EchoContributions.ResidualClauseMerging.dpt_conventional_canonicalize_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.dpt_run_canonicalize_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.duplicate_pending_merge",
+    "SFT.EchoContributions.ResidualClauseMerging.encByteSize",
+    "SFT.EchoContributions.ResidualClauseMerging.encNatByteSize",
+    "SFT.EchoContributions.ResidualClauseMerging.encNat_inj",
+    "SFT.EchoContributions.ResidualClauseMerging.exists_add_of_le_constructive",
+    "SFT.EchoContributions.ResidualClauseMerging.exists_triple_offset",
+    "SFT.EchoContributions.ResidualClauseMerging.extends_lookup",
+    "SFT.EchoContributions.ResidualClauseMerging.filterConsNeg",
+    "SFT.EchoContributions.ResidualClauseMerging.filterConsPos",
+    "SFT.EchoContributions.ResidualClauseMerging.filter_all_false",
+    "SFT.EchoContributions.ResidualClauseMerging.holdsB_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.idsDistinct_idsFrom",
+    "SFT.EchoContributions.ResidualClauseMerging.idsDistinct_mySublist",
+    "SFT.EchoContributions.ResidualClauseMerging.idsDistinct_sublist",
+    "SFT.EchoContributions.ResidualClauseMerging.inputs_nil",
+    "SFT.EchoContributions.ResidualClauseMerging.insertCanonicalCost_le",
+    "SFT.EchoContributions.ResidualClauseMerging.insertCanonical_length_le",
+    "SFT.EchoContributions.ResidualClauseMerging.insertCanonical_spec",
+    "SFT.EchoContributions.ResidualClauseMerging.insertCanonical_subset",
+    "SFT.EchoContributions.ResidualClauseMerging.listAnyCost_le",
+    "SFT.EchoContributions.ResidualClauseMerging.listAny_cons",
+    "SFT.EchoContributions.ResidualClauseMerging.listFilterCost_le",
+    "SFT.EchoContributions.ResidualClauseMerging.listFilter_eq_self",
+    "SFT.EchoContributions.ResidualClauseMerging.listFilter_length_le",
+    "SFT.EchoContributions.ResidualClauseMerging.listLength_append",
+    "SFT.EchoContributions.ResidualClauseMerging.listLength_cons'",
+    "SFT.EchoContributions.ResidualClauseMerging.listLength_disjointTriples",
+    "SFT.EchoContributions.ResidualClauseMerging.listLength_idsFrom",
+    "SFT.EchoContributions.ResidualClauseMerging.listLength_le_cons",
+    "SFT.EchoContributions.ResidualClauseMerging.listLength_map",
+    "SFT.EchoContributions.ResidualClauseMerging.listLength_tripleClauses",
+    "SFT.EchoContributions.ResidualClauseMerging.listLength_tripleMatching",
+    "SFT.EchoContributions.ResidualClauseMerging.lookup_all_true_of_three_at",
+    "SFT.EchoContributions.ResidualClauseMerging.loopSize",
+    "SFT.EchoContributions.ResidualClauseMerging.mem_append_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.mem_complementOf_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.mem_idsFrom_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.mem_listFilter_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.mem_map_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.mem_shiftClause",
+    "SFT.EchoContributions.ResidualClauseMerging.mem_sublists_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.nested_merge_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.nested_pending_merge",
+    "SFT.EchoContributions.ResidualClauseMerging.not_all_true_of_ne",
+    "SFT.EchoContributions.ResidualClauseMerging.not_holds_clauseSign",
+    "SFT.EchoContributions.ResidualClauseMerging.not_mem_complementOf_of_mem",
+    "SFT.EchoContributions.ResidualClauseMerging.not_residualSubsetB_of_mem_filter",
+    "SFT.EchoContributions.ResidualClauseMerging.one_add_mul_one_add",
+    "SFT.EchoContributions.ResidualClauseMerging.option_bool_eq_none_of_ne_some_true_of_ne_some_false",
+    "SFT.EchoContributions.ResidualClauseMerging.pendingCanonicalizeCost_le",
+    "SFT.EchoContributions.ResidualClauseMerging.pendingCanonicalize_arbitrary_order",
+    "SFT.EchoContributions.ResidualClauseMerging.pendingCanonicalize_full_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.pendingCanonicalize_full_transport_withCost",
+    "SFT.EchoContributions.ResidualClauseMerging.pendingCanonicalize_length_le",
+    "SFT.EchoContributions.ResidualClauseMerging.pendingCanonicalize_model_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.pendingCanonicalize_order_full_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.pendingCanonicalize_order_model_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.pendingCanonicalize_spec",
+    "SFT.EchoContributions.ResidualClauseMerging.pendingClauses_pending",
+    "SFT.EchoContributions.ResidualClauseMerging.prefixSummariesAllPair4_distinct",
+    "SFT.EchoContributions.ResidualClauseMerging.prefixSummariesRectN_bound_one",
+    "SFT.EchoContributions.ResidualClauseMerging.prefixSummariesRectN_bound_two",
+    "SFT.EchoContributions.ResidualClauseMerging.prefixSummariesRectN_bound_zero",
+    "SFT.EchoContributions.ResidualClauseMerging.reachableSummaryBound",
+    "SFT.EchoContributions.ResidualClauseMerging.rectangleClauses_sameMembers_reverse",
+    "SFT.EchoContributions.ResidualClauseMerging.registryGo_distinct",
+    "SFT.EchoContributions.ResidualClauseMerging.registryGo_findClause",
+    "SFT.EchoContributions.ResidualClauseMerging.registryGo_fst_mem",
+    "SFT.EchoContributions.ResidualClauseMerging.registryGo_snd_mem",
+    "SFT.EchoContributions.ResidualClauseMerging.residualHolds_subset",
+    "SFT.EchoContributions.ResidualClauseMerging.residualSubsetB_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.residualSubsetB_refl",
+    "SFT.EchoContributions.ResidualClauseMerging.residualSubsetB_trans",
+    "SFT.EchoContributions.ResidualClauseMerging.residualSubsetB_unit_false",
+    "SFT.EchoContributions.ResidualClauseMerging.residualSubset_refl",
+    "SFT.EchoContributions.ResidualClauseMerging.residualSubset_trans",
+    "SFT.EchoContributions.ResidualClauseMerging.run_cons_nil",
+    "SFT.EchoContributions.ResidualClauseMerging.run_mapRows",
+    "SFT.EchoContributions.ResidualClauseMerging.sCharList_length",
+    "SFT.EchoContributions.ResidualClauseMerging.sameMembers_SamePending",
+    "SFT.EchoContributions.ResidualClauseMerging.selectedBase_mem",
+    "SFT.EchoContributions.ResidualClauseMerging.selectedClauseAt_eq_shift",
+    "SFT.EchoContributions.ResidualClauseMerging.selectedClause_mem_at",
+    "SFT.EchoContributions.ResidualClauseMerging.selectedClause_not_clauseHolds_at",
+    "SFT.EchoContributions.ResidualClauseMerging.shiftedTriple_unique_allTrue",
+    "SFT.EchoContributions.ResidualClauseMerging.shifted_positive_holds",
+    "SFT.EchoContributions.ResidualClauseMerging.stateIndex_lt",
+    "SFT.EchoContributions.ResidualClauseMerging.sublists_length",
+    "SFT.EchoContributions.ResidualClauseMerging.summaryIndex_lt",
+    "SFT.EchoContributions.ResidualClauseMerging.toByteArraySize",
+    "SFT.EchoContributions.ResidualClauseMerging.tripleClauses_reverse_coverage",
+    "SFT.EchoContributions.ResidualClauseMerging.tripleClauses_sameMembers_reverse",
+    "SFT.EchoContributions.ResidualClauseMerging.tripleClauses_shift_zero",
+    "SFT.EchoContributions.ResidualClauseMerging.tripleClauses_unique_allTrue",
+    "SFT.EchoContributions.ResidualClauseMerging.triple_positive_mem",
+    "SFT.EchoContributions.ResidualClauseMerging.unitClause_injective",
+    "SFT.EchoContributions.ResidualClauseMerging.unitClause_mem_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.unitClause_pending",
+    "SFT.EchoContributions.ResidualClauseMerging.unitClauses_injective",
+    "SFT.EchoContributions.ResidualClauseMerging.unitClauses_mem",
+    "SFT.EchoContributions.ResidualClauseMerging.bitsValue.eq_1",
+    "SFT.EchoContributions.ResidualClauseMerging.bitsValue.eq_2",
+    "SFT.EchoContributions.ResidualClauseMerging.bitsValue.eq_3",
+    "SFT.EchoContributions.ResidualClauseMerging.bitsValue.eq_def",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize.eq_def",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizeCost.eq_def",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes.eq_def",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixesCost.eq_def",
+    "SFT.EchoContributions.ResidualClauseMerging.idsFrom.eq_def",
+    "SFT.EchoContributions.ResidualClauseMerging.instDecidableEqCrossingState._proof_1",
+    "SFT.EchoContributions.ResidualClauseMerging.instDecidableEqCrossingState._proof_2",
+    "SFT.EchoContributions.ResidualClauseMerging.instDecidableEqCrossingState._proof_3",
+    "SFT.EchoContributions.ResidualClauseMerging.instDecidableEqCrossingState._proof_4",
+    "SFT.EchoContributions.ResidualClauseMerging.instDecidableEqCrossingState._proof_5",
+    "SFT.EchoContributions.ResidualClauseMerging.instDecidableEqCrossingState._proof_6",
+    "SFT.EchoContributions.ResidualClauseMerging.listAny.eq_def",
+    "SFT.EchoContributions.ResidualClauseMerging.listFilter.eq_1",
+    "SFT.EchoContributions.ResidualClauseMerging.listFilter.eq_2",
+    "SFT.EchoContributions.ResidualClauseMerging.listFilter.eq_def",
+    "SFT.EchoContributions.ResidualClauseMerging.listLength.eq_def",
+    "SFT.EchoContributions.ResidualClauseMerging.sCharList.eq_def",
+    "SFT.EchoContributions.ResidualClauseMerging.sublists.eq_def",
+    "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.bitsValue.match_1.eq_1",
+    "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.bitsValue.match_1.eq_2",
+    "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.bitsValue.match_1.eq_3",
+    "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.canonicalize.match_1.eq_1",
+    "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.canonicalize.match_1.eq_2",
+    "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes.match_1.eq_1",
+    "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes.match_1.eq_2",
+    "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.idsFrom.match_1.eq_1",
+    "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.idsFrom.match_1.eq_2",
+    "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.listAny.match_1.eq_1",
+    "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.listAny.match_1.eq_2"
+  ],
+  "theorem_axioms": [
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.CrossingState.satisfied.sizeOf_spec"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.CrossingState.touched.sizeOf_spec"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.CrossingState.untouched.sizeOf_spec"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.MySublist.brecOn"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.MySublist_subset"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.affineClauseT_crossing_satisfied"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.affineClauseT_satisfied"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.affineFamily_bound_2_2"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.affineFamily_bound_3_2"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.affineFamily_satisfied"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.allTrue_extends"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.allTrue_lookup"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.all_true_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.any_true_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.appendLen"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.append_nil_eq"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.arrPushSize"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_none"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_some_eq_true"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_some_imp_mem"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_some_true"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.bitsValue_lt_length"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.boolBeq_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.bsPushSize"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalSummary_count"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalSummary_eq"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalSummary_injective"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalizeCost_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixesCost_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_full_transport"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_length_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_model_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_two_model_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalize_complement_full_transport"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalize_complement_sublist"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalize_full_transport"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalize_length_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalize_local_invariant"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalize_model_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalize_spec"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalize_subset"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalize_transport"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalize_unitClauses"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.clauseHoldsB_false_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.clauseHoldsB_false_of_mem_pendingClauses"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.clauseHoldsB_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.clauseHolds_extend"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.clauseHolds_extend_of_holds"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.clauseHolds_of_positive"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.cnfConstructor_coverage"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.cnfConstructor_transport"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.cnfMatchingResults"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.cnfMatchingResults_go"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.cnfResultOf"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.cnfRulesGo_fst_mem"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.cnfRulesOf_decoded"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.cnfRun_finished"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.cnfTerminal_rows"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.complement_pending"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.cost_arithmetic"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.cost_core"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.coveredByB_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.coveredByB_of_listAny"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.coveredByB_refl"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.coveredByB_transB"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.coveredBy_extension"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.coveredBy_trans"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.covered_list_extension"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.covered_list_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.crossingStep_satisfied_always"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.crossingStep_satisfied_of_true"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.crossingStep_touched_none_of_closed"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.crossingStep_untouched_none_of_closed"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.crossingSummaryBound"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.crossingTransitions_length"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.decodedSatisfied_conventional_transport"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.deficiency_disjointTriples_add"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.disjointTriples_satisfied"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.disjointTriples_unique_allTrue"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.dpt_conventional_canonicalize_transport"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.dpt_run_canonicalize_transport"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.duplicate_pending_merge"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.encByteSize"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.encNatByteSize"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.encNat_inj"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.exists_add_of_le_constructive"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.exists_triple_offset"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.extends_lookup"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.filterConsNeg"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.filterConsPos"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.filter_all_false"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.holdsB_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.idsDistinct_idsFrom"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.idsDistinct_mySublist"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.idsDistinct_sublist"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.inputs_nil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.insertCanonicalCost_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.insertCanonical_length_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.insertCanonical_spec"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.insertCanonical_subset"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.listAnyCost_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.listAny_cons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.listFilterCost_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.listFilter_eq_self"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.listFilter_length_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.listLength_append"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.listLength_cons'"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.listLength_disjointTriples"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.listLength_idsFrom"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.listLength_le_cons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.listLength_map"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.listLength_tripleClauses"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.listLength_tripleMatching"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.lookup_all_true_of_three_at"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.loopSize"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.mem_append_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.mem_complementOf_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.mem_idsFrom_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.mem_listFilter_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.mem_map_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.mem_shiftClause"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.mem_sublists_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.nested_merge_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.nested_pending_merge"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.not_all_true_of_ne"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.not_holds_clauseSign"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.not_mem_complementOf_of_mem"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.not_residualSubsetB_of_mem_filter"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.one_add_mul_one_add"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.option_bool_eq_none_of_ne_some_true_of_ne_some_false"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.pendingCanonicalizeCost_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.pendingCanonicalize_arbitrary_order"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.pendingCanonicalize_full_transport"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.pendingCanonicalize_full_transport_withCost"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.pendingCanonicalize_length_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.pendingCanonicalize_model_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.pendingCanonicalize_order_full_transport"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.pendingCanonicalize_order_model_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.pendingCanonicalize_spec"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.pendingClauses_pending"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.prefixSummariesAllPair4_distinct"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.prefixSummariesRectN_bound_one"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.prefixSummariesRectN_bound_two"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.prefixSummariesRectN_bound_zero"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.reachableSummaryBound"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.rectangleClauses_sameMembers_reverse"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.registryGo_distinct"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.registryGo_findClause"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.registryGo_fst_mem"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.registryGo_snd_mem"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.residualHolds_subset"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.residualSubsetB_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.residualSubsetB_refl"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.residualSubsetB_trans"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.residualSubsetB_unit_false"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.residualSubset_refl"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.residualSubset_trans"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.run_cons_nil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.run_mapRows"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.sCharList_length"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.sameMembers_SamePending"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.selectedBase_mem"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.selectedClauseAt_eq_shift"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.selectedClause_mem_at"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.selectedClause_not_clauseHolds_at"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.shiftedTriple_unique_allTrue"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.shifted_positive_holds"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.stateIndex_lt"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.sublists_length"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.summaryIndex_lt"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.toByteArraySize"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.tripleClauses_reverse_coverage"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.tripleClauses_sameMembers_reverse"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.tripleClauses_shift_zero"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.tripleClauses_unique_allTrue"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.triple_positive_mem"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.unitClause_injective"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.unitClause_mem_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.unitClause_pending"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.unitClauses_injective"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.unitClauses_mem"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.bitsValue.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.bitsValue.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.bitsValue.eq_3"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.bitsValue.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalize.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalizeCost.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixesCost.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.idsFrom.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.instDecidableEqCrossingState._proof_1"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.instDecidableEqCrossingState._proof_2"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.instDecidableEqCrossingState._proof_3"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.instDecidableEqCrossingState._proof_4"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.instDecidableEqCrossingState._proof_5"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.instDecidableEqCrossingState._proof_6"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.listAny.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.listFilter.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.listFilter.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.listFilter.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.listLength.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.sCharList.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.ResidualClauseMerging.sublists.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.bitsValue.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.bitsValue.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.bitsValue.match_1.eq_3"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.canonicalize.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.canonicalize.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.idsFrom.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.idsFrom.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.listAny.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.listAny.match_1.eq_2"
+    }
+  ],
+  "substantive_sft_theorems": [
+    "SFT.EchoContributions.ResidualClauseMerging.affineClauseT_crossing_satisfied",
+    "SFT.EchoContributions.ResidualClauseMerging.affineClauseT_satisfied",
+    "SFT.EchoContributions.ResidualClauseMerging.affineFamily_satisfied",
+    "SFT.EchoContributions.ResidualClauseMerging.allTrue_extends",
+    "SFT.EchoContributions.ResidualClauseMerging.allTrue_lookup",
+    "SFT.EchoContributions.ResidualClauseMerging.append_nil_eq",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_none",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_some_eq_true",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_some_imp_mem",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_some_true",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalSummary_count",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalSummary_eq",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalSummary_injective",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize.eq_def",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizeCost.eq_def",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizeCost_le",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes.eq_def",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixesCost.eq_def",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixesCost_le",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_full_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_length_le",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_model_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_two_model_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_complement_full_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_complement_sublist",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_full_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_length_le",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_local_invariant",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_model_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_spec",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_subset",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_unitClauses",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHoldsB_false_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHoldsB_false_of_mem_pendingClauses",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHoldsB_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHolds_extend",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHolds_extend_of_holds",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHolds_of_positive",
+    "SFT.EchoContributions.ResidualClauseMerging.cnfConstructor_coverage"
+  ],
+  "unbounded_sft_theorems": [
+    "SFT.EchoContributions.ResidualClauseMerging.affineClauseT_crossing_satisfied",
+    "SFT.EchoContributions.ResidualClauseMerging.affineClauseT_satisfied",
+    "SFT.EchoContributions.ResidualClauseMerging.affineFamily_satisfied",
+    "SFT.EchoContributions.ResidualClauseMerging.allTrue_extends",
+    "SFT.EchoContributions.ResidualClauseMerging.allTrue_lookup",
+    "SFT.EchoContributions.ResidualClauseMerging.append_nil_eq",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_none",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_some_eq_true",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_some_imp_mem",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_some_true",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalSummary_count",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalSummary_eq",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalSummary_injective",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize.eq_def",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizeCost.eq_def",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizeCost_le",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes.eq_def",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixesCost.eq_def",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixesCost_le",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_full_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_length_le",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_model_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_two_model_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_complement_full_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_complement_sublist",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_full_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_length_le",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_local_invariant",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_model_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_spec",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_subset",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_unitClauses",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHoldsB_false_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHoldsB_false_of_mem_pendingClauses",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHoldsB_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHolds_extend",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHolds_extend_of_holds",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHolds_of_positive",
+    "SFT.EchoContributions.ResidualClauseMerging.cnfConstructor_coverage"
+  ],
+  "core_grounded_sft_theorems": [
+    "SFT.EchoContributions.ResidualClauseMerging.affineClauseT_crossing_satisfied",
+    "SFT.EchoContributions.ResidualClauseMerging.affineClauseT_satisfied",
+    "SFT.EchoContributions.ResidualClauseMerging.affineFamily_satisfied",
+    "SFT.EchoContributions.ResidualClauseMerging.allTrue_extends",
+    "SFT.EchoContributions.ResidualClauseMerging.allTrue_lookup",
+    "SFT.EchoContributions.ResidualClauseMerging.append_nil_eq",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_none",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_some_eq_true",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_some_imp_mem",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_some_true",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalSummary_count",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalSummary_eq",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalSummary_injective",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizeCost_le",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixesCost_le",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_full_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_length_le",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_model_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_two_model_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_complement_full_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_complement_sublist",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_full_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_length_le",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_local_invariant",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_model_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_spec",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_subset",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize_unitClauses",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHoldsB_false_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHoldsB_false_of_mem_pendingClauses",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHoldsB_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHolds_extend",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHolds_extend_of_holds",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHolds_of_positive",
+    "SFT.EchoContributions.ResidualClauseMerging.cnfConstructor_coverage",
+    "SFT.EchoContributions.ResidualClauseMerging.cnfConstructor_transport",
+    "SFT.EchoContributions.ResidualClauseMerging.cnfMatchingResults",
+    "SFT.EchoContributions.ResidualClauseMerging.cnfMatchingResults_go",
+    "SFT.EchoContributions.ResidualClauseMerging.cnfResultOf"
+  ],
+  "isolated_sft_bolt_on_theorems": [],
+  "finite_census_sft_theorems": [
+    "SFT.EchoContributions.ResidualClauseMerging.coveredByB_of_listAny",
+    "SFT.EchoContributions.ResidualClauseMerging.coveredByB_refl",
+    "SFT.EchoContributions.ResidualClauseMerging.disjointTriples_satisfied",
+    "SFT.EchoContributions.ResidualClauseMerging.disjointTriples_unique_allTrue",
+    "SFT.EchoContributions.ResidualClauseMerging.lookup_all_true_of_three_at",
+    "SFT.EchoContributions.ResidualClauseMerging.residualSubsetB_trans",
+    "SFT.EchoContributions.ResidualClauseMerging.residualSubset_refl",
+    "SFT.EchoContributions.ResidualClauseMerging.shiftedTriple_unique_allTrue",
+    "SFT.EchoContributions.ResidualClauseMerging.tripleClauses_reverse_coverage",
+    "SFT.EchoContributions.ResidualClauseMerging.tripleClauses_unique_allTrue",
+    "SFT.EchoContributions.ResidualClauseMerging.unitClause_pending"
+  ],
+  "substantive_sft_modules": [
+    "SFT.Computation.ConventionalTranslation",
+    "SFT.Computation.DynamicProgrammingTrace",
+    "SFT.Foundation.CountTrace",
+    "SFT.InformationScience.EncodingMaps",
+    "SFT.Mathematics.DiscreteObjects",
+    "SFT.Mathematics.OrbitCycleSupport",
+    "SFT.Mathematics.OrbitCyclotomic",
+    "SFT.Mathematics.OrbitTilingCount"
+  ],
+  "vacuous_refutations": [],
+  "declaration_count": 433,
+  "declarations": [
+    "SFT.EchoContributions.ResidualClauseMerging.coveredBy_extension",
+    "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.bitsValue.match_1.eq_1",
+    "SFT.EchoContributions.ResidualClauseMerging.nOneAddMulOneAddRHS",
+    "SFT.EchoContributions.ResidualClauseMerging.triple_positive_mem",
+    "SFT.EchoContributions.ResidualClauseMerging.listLength",
+    "SFT.EchoContributions.ResidualClauseMerging.insertCanonical",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_length_le",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixesCost._f",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf._sunfold",
+    "SFT.EchoContributions.ResidualClauseMerging.SamePending",
+    "SFT.EchoContributions.ResidualClauseMerging.crossingSummaryBound",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHolds_of_positive",
+    "SFT.EchoContributions.ResidualClauseMerging.unitClause",
+    "SFT.EchoContributions.ResidualClauseMerging.ClauseHolds",
+    "SFT.EchoContributions.ResidualClauseMerging.cost_core",
+    "SFT.EchoContributions.ResidualClauseMerging.sublists._sunfold",
+    "SFT.EchoContributions.ResidualClauseMerging.rectangleClauses3",
+    "SFT.EchoContributions.ResidualClauseMerging.idsDistinct_idsFrom",
+    "SFT.EchoContributions.ResidualClauseMerging.CrossingState.untouched.sizeOf_spec",
+    "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes.match_1.splitter",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf",
+    "SFT.EchoContributions.ResidualClauseMerging.nOneAddMulOneAddLHS",
+    "SFT.EchoContributions.ResidualClauseMerging.insertCanonical_length_le",
+    "SFT.EchoContributions.ResidualClauseMerging.cost_arithmetic",
+    "SFT.EchoContributions.ResidualClauseMerging.idsFrom.eq_def",
+    "SFT.EchoContributions.ResidualClauseMerging.mem_listFilter_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.CrossingState.recOn",
+    "SFT.EchoContributions.ResidualClauseMerging.duplicate_pending_merge",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes_model_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.prefixSummariesAllPair4",
+    "SFT.EchoContributions.ResidualClauseMerging.loopSize",
+    "SFT.EchoContributions.ResidualClauseMerging.tripleClauses_reverse_coverage",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalizePrefixes._sunfold",
+    "SFT.EchoContributions.ResidualClauseMerging.CrossingState.ctorElimType",
+    "SFT.EchoContributions.ResidualClauseMerging.all_true_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.pendingClauses_pending",
+    "SFT.EchoContributions.ResidualClauseMerging.allPairClauses4",
+    "SFT.EchoContributions.ResidualClauseMerging.idsFrom",
+    "SFT.EchoContributions.ResidualClauseMerging.listAnyCost_le",
+    "SFT.EchoContributions.ResidualClauseMerging.cnfRulesGo_fst_mem",
+    "SFT.EchoContributions.ResidualClauseMerging.exists_add_of_le_constructive",
+    "SFT.EchoContributions.ResidualClauseMerging.crossingStep_satisfied_of_true",
+    "SFT.EchoContributions.ResidualClauseMerging.prefixSummariesRectN",
+    "SFT.EchoContributions.ResidualClauseMerging.registryGo.match_1",
+    "SFT.EchoContributions.ResidualClauseMerging.MySublist.brecOn",
+    "SFT.EchoContributions.ResidualClauseMerging.covered_list_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.coveredBy_trans",
+    "SFT.EchoContributions.ResidualClauseMerging.boolBeq_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.clauseHolds_extend_of_holds",
+    "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.listAny.match_1.eq_1",
+    "SFT.EchoContributions.ResidualClauseMerging.allTrue_extends",
+    "SFT.EchoContributions.ResidualClauseMerging.listFilterCost._f",
+    "SFT.EchoContributions.ResidualClauseMerging.residualSubsetB_iff",
+    "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.listAny.match_1.splitter",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf_lookup_some_eq_true",
+    "_private.SFT.EchoContributions.ResidualClauseMerging.0.SFT.EchoContributions.ResidualClauseMerging.idsFrom.match_1.eq_1",
+    "SFT.EchoContributions.ResidualClauseMerging.listAnyCost._f",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize.match_1",
+    "SFT.EchoContributions.ResidualClauseMerging.exists_triple_offset",
+    "SFT.EchoContributions.ResidualClauseMerging.rectangleClausesN",
+    "SFT.EchoContributions.ResidualClauseMerging.listLength_cons'",
+    "SFT.EchoContributions.ResidualClauseMerging.cnfRun_finished",
+    "SFT.EchoContributions.ResidualClauseMerging.bitsValue._unsafe_rec",
+    "SFT.EchoContributions.ResidualClauseMerging.listLength._sunfold",
+    "SFT.EchoContributions.ResidualClauseMerging.assignmentOf._f",
+    "SFT.EchoContributions.ResidualClauseMerging.CrossingState.ctorElim",
+    "SFT.EchoContributions.ResidualClauseMerging.registryGo",
+    "SFT.EchoContributions.ResidualClauseMerging.CrossingState.untouched.elim",
+    "SFT.EchoContributions.ResidualClauseMerging.canonicalize._unsafe_rec",
+    "SFT.EchoContributions.ResidualClauseMerging.mem_append_iff",
+    "SFT.EchoContributions.ResidualClauseMerging.Holds",
+    "SFT.EchoContributions.ResidualClauseMerging.sCharList_length",
+    "SFT.EchoContributions.ResidualClauseMerging.disjointTriples._unsafe_rec",
+    "SFT.EchoContributions.ResidualClauseMerging.lookup_all_true_of_three_at",
+    "SFT.EchoContributions.ResidualClauseMerging.CoveredBy",
+    "SFT.EchoContributions.ResidualClauseMerging.bitsOfSublist._f",
+    "SFT.EchoContributions.ResidualClauseMerging.cnfRulesOf_decoded",
+    "SFT.EchoContributions.ResidualClauseMerging.option_bool_eq_none_of_ne_some_true_of_ne_some_false",
+    "SFT.EchoContributions.ResidualClauseMerging.unitClauses._unsafe_rec",
+    "SFT.EchoContributions.ResidualClauseMerging.listAny._f"
+  ],
+  "axiom_dependencies": [],
+  "verification_mode": "sft_contribution",
+  "toy_model": false,
+  "audit_mode": false,
+  "publishable_to_sft": true,
+  "zero_axioms_verified": true,
+  "zero_free_parameters_checked": true,
+  "sft_grounding_verified": true,
+  "paper_verified": true,
+  "sft_imports_declared": [
+    "SFT.Computation.DynamicProgrammingTrace",
+    "SFT.Mathematics.OrbitTilingCount",
+    "SFT.Computation.ConventionalTranslation",
+    "SFT.Computation.StateTransition",
+    "SFT.EchoContributions.Prelude",
+    "SFT.EchoContributions.NatPrelude"
+  ],
+  "sft_modules_used": [
+    "SFT.Computation.ConventionalTranslation",
+    "SFT.Computation.DynamicProgrammingTrace",
+    "SFT.EchoContributions.NatPrelude",
+    "SFT.EchoContributions.Prelude",
+    "SFT.InformationScience.EncodingMaps",
+    "SFT.Mathematics.DiscreteObjects",
+    "SFT.Mathematics.OrbitTilingCount"
+  ],
+  "sealed_sft_modules_used": [
+    "SFT.Computation.ConventionalTranslation",
+    "SFT.Computation.DynamicProgrammingTrace",
+    "SFT.InformationScience.EncodingMaps",
+    "SFT.Mathematics.DiscreteObjects",
+    "SFT.Mathematics.OrbitTilingCount"
+  ],
+  "sft_constants_used": [
+    "SFT.Computation.ConventionalTranslation.decodeLabel",
+    "SFT.Computation.ConventionalTranslation.encodeLabel",
+    "SFT.Computation.ConventionalTranslation.externalLabels",
+    "SFT.Computation.DynamicProgrammingTrace.Rule",
+    "SFT.Computation.DynamicProgrammingTrace.Table",
+    "SFT.Computation.DynamicProgrammingTrace.Task",
+    "SFT.Computation.DynamicProgrammingTrace.Validated",
+    "SFT.Computation.DynamicProgrammingTrace.inputs",
+    "SFT.Computation.DynamicProgrammingTrace.matchingResults",
+    "SFT.Computation.DynamicProgrammingTrace.result",
+    "SFT.Computation.DynamicProgrammingTrace.run",
+    "SFT.EchoContributions.NatPrelude.NExpr",
+    "SFT.EchoContributions.NatPrelude.NExpr.add",
+    "SFT.EchoContributions.NatPrelude.NExpr.const",
+    "SFT.EchoContributions.NatPrelude.NExpr.mul",
+    "SFT.EchoContributions.NatPrelude.NExpr.var",
+    "SFT.EchoContributions.Prelude.listAll",
+    "SFT.InformationScience.EncodingMaps.lookupFirst",
+    "SFT.Mathematics.DiscreteObjects.distinct",
+    "SFT.Mathematics.DiscreteObjects.has",
+    "SFT.Mathematics.OrbitTilingCount.Unique"
+  ],
+  "sft_dependencies_cached_now": [],
+  "source_sha256": "66a95905c12120925d2fd59b390470b5073da8b757ee12fd81bcb3e8634b73e3",
+  "olean_sha256": "90729f74fac60e47e16d3b8e5f5da1faf2114ff0befc43847a25de0d000687b2",
+  "verified_utc": "2026-12-30T02:14:08Z",
+  "saved": true,
+  "sources_attribution_complete": false,
+  "recorded_web_accesses_count": 60,
+  "declared_sources_count": 28,
+  "coauthors": [
+    {
+      "name": "Smith, Maria",
+      "display_name": "Maria Smith",
+      "affiliation": "Ernos Labs",
+      "contribution": "Author of Smithian Fold Theory and of the classical SAT frontier paper 10.5281/zenodo.24570933 whose Section 9 obligations this module advances; Zenodo depositor and research director."
+    }
+  ],
+  "authorship_mode": "collaborative",
+  "unaccounted_web_accesses": [
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/List/Basic.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T04:14:17Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/BasicLemmas.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T15:31:22Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/Basic.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T15:31:51Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Nat/Pair.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-24T11:57:47Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/String/Basic.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-24T11:57:47Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Sublist.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T22:16:26Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Basic.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T22:16:26Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Lemmas.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T22:18:01Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Nodup.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T22:18:01Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Pairwise.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T22:18:56Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    }
+  ],
+  "attribution_warning": "17 session web access(es) not yet cited/accounted in paper or sources (https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/List/Basic.lean, https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/BasicLemmas.lean, https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/Basic.lean, https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Nat/Pair.lean, https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/String/Basic.lean, https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Sublist.lean, https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Basic.lean, https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Lemmas.lean, https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Nodup.lean, https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Pairwise.lean); publish_zenodo will block until cited or marked unused.",
+  "paper_sha256": "e6d1a730bf7a2efda2677a8f097c9c2e5407792b417f916751536de96fd75a91",
+  "pending_version": "0.1.0",
+  "trace_record_count": 2192,
+  "trace_sha256": "1c9166d08f7ec1d78f011e3ed96742ba3325efeb25e5a330a1064c62b1a9e536",
+  "pdf_sha256": "ebf30b93ec2f0159a79a9d14162fffc7498b1730e6c0eaa379d52a24fce40cda",
+  "pdf_pages": 12
+}

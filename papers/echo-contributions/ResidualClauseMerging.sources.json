@@ -1,0 +1,926 @@
+{
+  "name": "ResidualClauseMerging",
+  "module": "SFT.EchoContributions.ResidualClauseMerging",
+  "updated_utc": "2026-12-30T02:14:08Z",
+  "pretraining_provenance_disclaimer": "Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them\u2014whether or not absolute traceability through model weights can be proved.",
+  "declared_sources": [
+    {
+      "title": "SFT/Computation/DynamicProgrammingTrace.lean (sealed, main branch)",
+      "authors": "Maria Smith (Ernos Labs)",
+      "year": "2026",
+      "url_or_doi": "https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Computation/DynamicProgrammingTrace.lean",
+      "source_type": "sealed-source",
+      "used_in_paper": true,
+      "usage_note": "Sealed run/result/runExecution/problemInvariant/Validated semantics the constructor binds to.",
+      "accessed_utc": "2026-12-29T04:03:42Z"
+    },
+    {
+      "title": "Lean 4.35.0 core Init/Data/List/Basic.lean",
+      "authors": "leanprover",
+      "year": "",
+      "url_or_doi": "https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/List/Basic.lean",
+      "source_type": "core-source",
+      "used_in_paper": true,
+      "usage_note": "Verified equation-lemma forms of core List append in the pinned 4.35.0.",
+      "accessed_utc": "2026-12-29T04:14:17Z"
+    },
+    {
+      "title": "SFT/Mathematics/DiscreteObjects.lean (sealed, main branch)",
+      "authors": "Maria Smith (Ernos Labs)",
+      "year": "2026",
+      "url_or_doi": "https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Mathematics/DiscreteObjects.lean",
+      "source_type": "sealed-source",
+      "used_in_paper": true,
+      "usage_note": "Sealed membership/distinctness carriers used by the merge core.",
+      "accessed_utc": "2026-12-29T04:14:17Z"
+    },
+    {
+      "title": "SFT/InformationScience/EncodingMaps.lean (sealed, main branch)",
+      "authors": "Maria Smith (Ernos Labs)",
+      "year": "2026",
+      "url_or_doi": "https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/InformationScience/EncodingMaps.lean",
+      "source_type": "sealed-source",
+      "used_in_paper": true,
+      "usage_note": "Sealed lookupUnique/lookupRow used for constructor coverage and decoding.",
+      "accessed_utc": "2026-12-29T11:51:12Z"
+    },
+    {
+      "title": "Lean 4.35.0 core Init/Data/String/BasicLemmas.lean",
+      "authors": "leanprover",
+      "year": "",
+      "url_or_doi": "https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/BasicLemmas.lean",
+      "source_type": "core-source",
+      "used_in_paper": true,
+      "usage_note": "Checked axiom footprint of core String lemmas for the encNat codec.",
+      "accessed_utc": "2026-12-29T15:31:22Z"
+    },
+    {
+      "title": "Lean 4.35.0 core Init/Data/String/Basic.lean",
+      "authors": "leanprover",
+      "year": "",
+      "url_or_doi": "https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/Basic.lean",
+      "source_type": "core-source",
+      "used_in_paper": true,
+      "usage_note": "String.ofList/toByteArray definitions for the zero-axiom codec.",
+      "accessed_utc": "2026-12-29T15:31:51Z"
+    },
+    {
+      "title": "ClassicalSatPrefixTrace.lean (frontier paper file)",
+      "authors": "Maria Smith (Ernos Labs)",
+      "year": "2026",
+      "url_or_doi": "https://zenodo.org/records/24570933/files/frontier/ClassicalSatPrefixTrace.lean?download=1",
+      "source_type": "frontier-paper-file",
+      "used_in_paper": true,
+      "usage_note": "The frontier switch-rank/matching machine this milestone advances past.",
+      "accessed_utc": "2026-12-29T16:55:42Z"
+    },
+    {
+      "title": "SFT/Host/Text.lean (sealed, main branch)",
+      "authors": "Maria Smith (Ernos Labs)",
+      "year": "2026",
+      "url_or_doi": "https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Host/Text.lean",
+      "source_type": "sealed-source",
+      "used_in_paper": true,
+      "usage_note": "Zero-axiom text operations for the constructor codec.",
+      "accessed_utc": "2026-12-29T19:02:43Z"
+    },
+    {
+      "title": "Lean master Init/Data/Nat/Pair.lean",
+      "authors": "leanprover",
+      "year": "",
+      "url_or_doi": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Nat/Pair.lean",
+      "source_type": "core-source",
+      "used_in_paper": false,
+      "usage_note": "Master-branch survey; pinned 4.35.0 sources are the cited ones.",
+      "accessed_utc": "2026-12-24T11:57:47Z"
+    },
+    {
+      "title": "Lean master Init/Data/String/Basic.lean",
+      "authors": "leanprover",
+      "year": "",
+      "url_or_doi": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/String/Basic.lean",
+      "source_type": "core-source",
+      "used_in_paper": false,
+      "usage_note": "Master-branch survey; pinned 4.35.0 sources are the cited ones.",
+      "accessed_utc": "2026-12-24T11:57:47Z"
+    },
+    {
+      "title": "classical_p_vs_np_transport.md (frontier paper file)",
+      "authors": "Maria Smith (Ernos Labs)",
+      "year": "2026",
+      "url_or_doi": "https://zenodo.org/records/24570933/files/frontier/classical_p_vs_np_transport.md?download=1",
+      "source_type": "frontier-paper-file",
+      "used_in_paper": true,
+      "usage_note": "Transport statement the constructor bridge aims at (Section 9(iii)).",
+      "accessed_utc": "2026-12-24T12:23:44Z"
+    },
+    {
+      "title": "classical_sat_affine_autarky.py (frontier paper file)",
+      "authors": "Maria Smith (Ernos Labs)",
+      "year": "2026",
+      "url_or_doi": "https://zenodo.org/records/24570933/files/frontier/classical_sat_affine_autarky.py?download=1",
+      "source_type": "frontier-paper-file",
+      "used_in_paper": true,
+      "usage_note": "Affine-coupled adverse family mirrored by affineClauseT theorems.",
+      "accessed_utc": "2026-12-24T12:23:44Z"
+    },
+    {
+      "title": "manuscript.md of 10.5281/zenodo.24570933",
+      "authors": "Maria Smith (Ernos Labs)",
+      "year": "2026",
+      "url_or_doi": "https://zenodo.org/records/24570933/files/manuscript.md?download=1",
+      "source_type": "frontier-paper-file",
+      "used_in_paper": true,
+      "usage_note": "Full frontier manuscript including Section 4 bound and Section 9 obligations.",
+      "accessed_utc": "2026-12-24T12:25:22Z"
+    },
+    {
+      "title": "Lean master Init/Data/List/Sublist.lean",
+      "authors": "leanprover",
+      "year": "",
+      "url_or_doi": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Sublist.lean",
+      "source_type": "core-source",
+      "used_in_paper": false,
+      "usage_note": "Distinctness/pigeonhole survey; sealed OrbitTilingCount is what the module uses.",
+      "accessed_utc": "2026-12-23T22:16:26Z"
+    },
+    {
+      "title": "Lean master Init/Data/List/Basic.lean",
+      "authors": "leanprover",
+      "year": "",
+      "url_or_doi": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Basic.lean",
+      "source_type": "core-source",
+      "used_in_paper": false,
+      "usage_note": "Master-branch survey; pinned 4.35.0 source is the cited one.",
+      "accessed_utc": "2026-12-23T22:16:26Z"
+    },
+    {
+      "title": "Lean master Init/Data/List/Lemmas.lean",
+      "authors": "leanprover",
+      "year": "",
+      "url_or_doi": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Lemmas.lean",
+      "source_type": "core-source",
+      "used_in_paper": false,
+      "usage_note": "Lemma axiom-footprint survey during gate design.",
+      "accessed_utc": "2026-12-23T22:18:01Z"
+    },
+    {
+      "title": "Lean master Init/Data/List/Nodup.lean",
+      "authors": "leanprover",
+      "year": "",
+      "url_or_doi": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Nodup.lean",
+      "source_type": "core-source",
+      "used_in_paper": false,
+      "usage_note": "Distinctness survey; sealed modules are what the module uses.",
+      "accessed_utc": "2026-12-23T22:18:01Z"
+    },
+    {
+      "title": "Lean master Init/Data/List/Pairwise.lean",
+      "authors": "leanprover",
+      "year": "",
+      "url_or_doi": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Pairwise.lean",
+      "source_type": "core-source",
+      "used_in_paper": false,
+      "usage_note": "Pairwise survey; not load-bearing.",
+      "accessed_utc": "2026-12-23T22:18:56Z"
+    },
+    {
+      "title": "Zenodo record 10.5281/zenodo.24570933",
+      "authors": "Maria Smith (Ernos Labs)",
+      "year": "2026",
+      "url_or_doi": "https://doi.org/10.5281/zenodo.24570933",
+      "source_type": "preprint",
+      "used_in_paper": true,
+      "usage_note": "The frontier paper this milestone advances; cited throughout.",
+      "accessed_utc": "2026-12-23T11:18:41Z"
+    },
+    {
+      "title": "Szeider (JCSS 2004) minimal unsatisfiable bounded clause-variable difference",
+      "authors": "Stefan Szeider",
+      "year": "2004",
+      "url_or_doi": "https://ac.tuwien.ac.at/files/pub/szeider-jcss-2004.pdf",
+      "source_type": "literature",
+      "used_in_paper": true,
+      "usage_note": "External matching-deficiency context; definitions remain the frontier paper's.",
+      "accessed_utc": "2026-12-23T12:30:12Z"
+    },
+    {
+      "title": "SOURCE_CORRESPONDENCE.json of 24570933",
+      "authors": "Maria Smith (Ernos Labs)",
+      "year": "",
+      "url_or_doi": "https://zenodo.org/records/24570933/files/SOURCE_CORRESPONDENCE.json?download=1",
+      "source_type": "frontier-paper-file",
+      "used_in_paper": false,
+      "usage_note": "Record file inspection for attribution accuracy.",
+      "accessed_utc": "2026-12-23T12:34:48Z"
+    },
+    {
+      "title": "SOURCE_AND_EVIDENCE.zip of 24570933",
+      "authors": "Maria Smith (Ernos Labs)",
+      "year": "",
+      "url_or_doi": "https://zenodo.org/records/24570933/files/SOURCE_AND_EVIDENCE.zip?download=1",
+      "source_type": "frontier-paper-file",
+      "used_in_paper": false,
+      "usage_note": "Record file inspection for attribution accuracy.",
+      "accessed_utc": "2026-12-23T12:37:28Z"
+    },
+    {
+      "title": "Lean master Init/Data/ToString/Basic.lean",
+      "authors": "leanprover",
+      "year": "",
+      "url_or_doi": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/ToString/Basic.lean",
+      "source_type": "core-source",
+      "used_in_paper": false,
+      "usage_note": "Codec survey; not load-bearing.",
+      "accessed_utc": "2026-12-23T03:33:05Z"
+    },
+    {
+      "title": "Lean master Init/Data/Repr.lean",
+      "authors": "leanprover",
+      "year": "",
+      "url_or_doi": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Repr.lean",
+      "source_type": "core-source",
+      "used_in_paper": false,
+      "usage_note": "Codec survey; not load-bearing.",
+      "accessed_utc": "2026-12-23T03:33:23Z"
+    },
+    {
+      "title": "Lean master Init/Data/String/Defs.lean",
+      "authors": "leanprover",
+      "year": "",
+      "url_or_doi": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/String/Defs.lean",
+      "source_type": "core-source",
+      "used_in_paper": false,
+      "usage_note": "Codec survey; pinned String sources are the cited ones.",
+      "accessed_utc": "2026-12-23T03:36:35Z"
+    },
+    {
+      "title": "Lean master Init/Data/Nat/ToString.lean",
+      "authors": "leanprover",
+      "year": "",
+      "url_or_doi": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Nat/ToString.lean",
+      "source_type": "core-source",
+      "used_in_paper": false,
+      "usage_note": "Codec survey; not load-bearing.",
+      "accessed_utc": "2026-12-23T03:38:11Z"
+    },
+    {
+      "title": "Lean master Init/Data/List/Perm.lean",
+      "authors": "leanprover",
+      "year": "",
+      "url_or_doi": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Perm.lean",
+      "source_type": "core-source",
+      "used_in_paper": false,
+      "usage_note": "Permutation survey for ordering admissibility; decided instances used instead.",
+      "accessed_utc": "2026-12-24T13:57:53Z"
+    },
+    {
+      "title": "Lean master Init/Prelude.lean",
+      "authors": "leanprover",
+      "year": "",
+      "url_or_doi": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Prelude.lean",
+      "source_type": "core-source",
+      "used_in_paper": false,
+      "usage_note": "Core definition survey; not load-bearing.",
+      "accessed_utc": "2026-12-24T14:56:16Z"
+    }
+  ],
+  "recorded_web_accesses": [
+    {
+      "sequence": 9861698,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-29T02:46:47Z",
+      "query": "toList_ofList",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 9888192,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T04:03:42Z",
+      "url": "https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Computation/DynamicProgrammingTrace.lean",
+      "attribution_status": "cited-and-logged",
+      "cited_in_paper": true
+    },
+    {
+      "sequence": 9893847,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T04:14:17Z",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/List/Basic.lean",
+      "attribution_status": "logged-as-used-but-missing-citation-in-paper",
+      "cited_in_paper": false
+    },
+    {
+      "sequence": 9893848,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T04:14:17Z",
+      "url": "https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Mathematics/DiscreteObjects.lean",
+      "attribution_status": "cited-and-logged",
+      "cited_in_paper": true
+    },
+    {
+      "sequence": 10115965,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T11:51:12Z",
+      "url": "https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/InformationScience/EncodingMaps.lean",
+      "attribution_status": "cited-and-logged",
+      "cited_in_paper": true
+    },
+    {
+      "sequence": 10221182,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T15:31:22Z",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/BasicLemmas.lean",
+      "attribution_status": "logged-as-used-but-missing-citation-in-paper",
+      "cited_in_paper": false
+    },
+    {
+      "sequence": 10221290,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T15:31:51Z",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/Basic.lean",
+      "attribution_status": "logged-as-used-but-missing-citation-in-paper",
+      "cited_in_paper": false
+    },
+    {
+      "sequence": 10224152,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-29T15:37:58Z",
+      "query": "def String.ofList",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 10258298,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T16:55:42Z",
+      "url": "https://zenodo.org/records/24570933/files/frontier/ClassicalSatPrefixTrace.lean?download=1",
+      "attribution_status": "cited-and-logged",
+      "cited_in_paper": true
+    },
+    {
+      "sequence": 10337249,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T19:02:43Z",
+      "url": "https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Host/Text.lean",
+      "attribution_status": "cited-and-logged",
+      "cited_in_paper": true
+    },
+    {
+      "sequence": 10341288,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-29T19:11:49Z",
+      "query": "ofList",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 9710429,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-28T19:11:32Z",
+      "query": "def filter",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 9712622,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-28T19:28:37Z",
+      "query": "pushBack",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 9713248,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-28T19:29:56Z",
+      "query": "def String.push",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 9713723,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-28T19:31:18Z",
+      "query": "String.pop",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 9713724,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-28T19:31:18Z",
+      "query": "singleton",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 9255627,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-24T11:57:47Z",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Nat/Pair.lean",
+      "attribution_status": "logged-as-used-but-missing-citation-in-paper",
+      "cited_in_paper": false
+    },
+    {
+      "sequence": 9255628,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-24T11:57:47Z",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/String/Basic.lean",
+      "attribution_status": "logged-as-used-but-missing-citation-in-paper",
+      "cited_in_paper": false
+    },
+    {
+      "sequence": 9266277,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-24T12:23:44Z",
+      "url": "https://zenodo.org/records/24570933/files/frontier/classical_p_vs_np_transport.md?download=1",
+      "attribution_status": "cited-and-logged",
+      "cited_in_paper": true
+    },
+    {
+      "sequence": 9266279,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-24T12:23:44Z",
+      "url": "https://zenodo.org/records/24570933/files/frontier/classical_sat_affine_autarky.py?download=1",
+      "attribution_status": "cited-and-logged",
+      "cited_in_paper": true
+    },
+    {
+      "sequence": 9266470,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-24T12:25:22Z",
+      "url": "https://zenodo.org/records/24570933/files/manuscript.md?download=1",
+      "attribution_status": "cited-and-logged",
+      "cited_in_paper": true
+    },
+    {
+      "sequence": 9266787,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-24T12:26:30Z",
+      "query": "uniform polynomial-time constructor",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 8576396,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T22:16:26Z",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Sublist.lean",
+      "attribution_status": "logged-as-used-but-missing-citation-in-paper",
+      "cited_in_paper": false
+    },
+    {
+      "sequence": 8576397,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T22:16:26Z",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Basic.lean",
+      "attribution_status": "logged-as-used-but-missing-citation-in-paper",
+      "cited_in_paper": false
+    },
+    {
+      "sequence": 8576700,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T22:18:01Z",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Lemmas.lean",
+      "attribution_status": "logged-as-used-but-missing-citation-in-paper",
+      "cited_in_paper": false
+    },
+    {
+      "sequence": 8576701,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T22:18:01Z",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Nodup.lean",
+      "attribution_status": "logged-as-used-but-missing-citation-in-paper",
+      "cited_in_paper": false
+    },
+    {
+      "sequence": 8576838,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T22:18:56Z",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Pairwise.lean",
+      "attribution_status": "logged-as-used-but-missing-citation-in-paper",
+      "cited_in_paper": false
+    },
+    {
+      "sequence": 8577107,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-23T22:19:53Z",
+      "query": "Nodup",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 8577108,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-23T22:19:53Z",
+      "query": "sublist",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 8577558,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-23T22:21:35Z",
+      "query": "Nodup.sublist",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 8577559,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-23T22:21:35Z",
+      "query": "forall_mem",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 8577560,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-23T22:21:35Z",
+      "query": "length_le",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 8582724,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_search",
+      "accessed_utc": "2026-12-23T22:28:31Z",
+      "query": "Lean List Nodup length_le range theorem bounded distinct elements",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 8104762,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T11:18:41Z",
+      "url": "https://doi.org/10.5281/zenodo.24570933",
+      "doi": "10.5281/zenodo.24570933",
+      "attribution_status": "cited-and-logged",
+      "cited_in_paper": true
+    },
+    {
+      "sequence": 8106736,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-23T11:24:51Z",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 8162618,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_search",
+      "accessed_utc": "2026-12-23T12:29:33Z",
+      "query": "Szeider 2004 Minimal unsatisfiable formulas bounded clause-variable difference fixed-parameter tractable algorithm matching deficiency",
+      "attribution_status": "cited-and-logged",
+      "cited_in_paper": true
+    },
+    {
+      "sequence": 8162913,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T12:30:12Z",
+      "url": "https://ac.tuwien.ac.at/files/pub/szeider-jcss-2004.pdf",
+      "attribution_status": "logged-as-used-but-missing-citation-in-paper",
+      "cited_in_paper": false
+    },
+    {
+      "sequence": 8165029,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T12:34:48Z",
+      "url": "https://zenodo.org/records/24570933/files/SOURCE_CORRESPONDENCE.json?download=1",
+      "attribution_status": "cited-and-logged",
+      "cited_in_paper": true
+    },
+    {
+      "sequence": 8165845,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T12:37:28Z",
+      "url": "https://zenodo.org/records/24570933/files/SOURCE_AND_EVIDENCE.zip?download=1",
+      "attribution_status": "cited-and-logged",
+      "cited_in_paper": true
+    },
+    {
+      "sequence": 8248001,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_search",
+      "accessed_utc": "2026-12-23T15:35:20Z",
+      "query": "\"ClassicalSatPrefixTrace.lean\" \"projectedForbiddenPairs\"",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 8248002,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_search",
+      "accessed_utc": "2026-12-23T15:35:20Z",
+      "query": "\"entryMeaning\" \"taskCount\" \"classical_sat\" Smith Fold",
+      "attribution_status": "cited-and-logged",
+      "cited_in_paper": true
+    },
+    {
+      "sequence": 8246498,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_search",
+      "accessed_utc": "2026-12-23T15:32:43Z",
+      "query": "\"classical_p_vs_np_transport.md\"",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 7983335,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_search",
+      "accessed_utc": "2026-12-23T03:32:42Z",
+      "query": "Lean 4 Nat toString injective toString a = toString b theorem",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 7983422,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T03:33:05Z",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/ToString/Basic.lean",
+      "attribution_status": "logged-as-used-but-missing-citation-in-paper",
+      "cited_in_paper": false
+    },
+    {
+      "sequence": 7983507,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T03:33:23Z",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Repr.lean",
+      "attribution_status": "logged-as-used-but-missing-citation-in-paper",
+      "cited_in_paper": false
+    },
+    {
+      "sequence": 7983607,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_search",
+      "accessed_utc": "2026-12-23T03:34:04Z",
+      "query": "\"Nat.repr\" \"injective\" Lean",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 7985118,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T03:36:35Z",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/String/Defs.lean",
+      "attribution_status": "logged-as-used-but-missing-citation-in-paper",
+      "cited_in_paper": false
+    },
+    {
+      "sequence": 7985211,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_search",
+      "accessed_utc": "2026-12-23T03:37:10Z",
+      "query": "Lean \"utf8Encode\" \"inj\" List theorem",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 7985562,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_search",
+      "accessed_utc": "2026-12-23T03:37:41Z",
+      "query": "Lean \"toDigits\" \"injective\" Nat",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 7985680,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_search",
+      "accessed_utc": "2026-12-23T03:37:59Z",
+      "query": "\"ofDigitChars_ten_toDigits\" Lean",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 7985745,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T03:38:11Z",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Nat/ToString.lean",
+      "attribution_status": "logged-as-used-but-missing-citation-in-paper",
+      "cited_in_paper": false
+    },
+    {
+      "sequence": 7985878,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-23T03:38:52Z",
+      "query": "ofDigitChars_ten_toDigits",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 8021533,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_search",
+      "accessed_utc": "2026-12-23T04:25:23Z",
+      "query": "matched CNF formulas satisfiable clause variable matching theorem",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 8023288,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_search",
+      "accessed_utc": "2026-12-23T04:27:26Z",
+      "query": "Szeider 2004 minimal unsatisfiable formulas bounded clause variable difference algorithm deficiency matching",
+      "attribution_status": "cited-and-logged",
+      "cited_in_paper": true
+    },
+    {
+      "sequence": 8023644,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-23T04:30:01Z",
+      "query": "algorithm",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 8023645,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-23T04:30:01Z",
+      "query": "matched",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 9316217,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-24T13:57:53Z",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Perm.lean",
+      "attribution_status": "logged-as-used-but-missing-citation-in-paper",
+      "cited_in_paper": false
+    },
+    {
+      "sequence": 9345235,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-24T14:46:34Z",
+      "query": "flatMap",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    },
+    {
+      "sequence": 9348405,
+      "run_id": "<redacted-session-ref>",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-24T14:56:16Z",
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Prelude.lean",
+      "attribution_status": "logged-as-used-but-missing-citation-in-paper",
+      "cited_in_paper": false
+    },
+    {
+      "sequence": 9348667,
+      "run_id": "<redacted-session-ref>",
+      "tool": "attachment_read_text",
+      "accessed_utc": "2026-12-24T14:57:56Z",
+      "query": "def flatMap",
+      "attachment": "<redacted-session-attachment>",
+      "attribution_status": "recorded"
+    }
+  ],
+  "unaccounted_web_accesses": [
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/List/Basic.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T04:14:17Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/BasicLemmas.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T15:31:22Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/Basic.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T15:31:51Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Nat/Pair.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-24T11:57:47Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/String/Basic.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-24T11:57:47Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Sublist.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T22:16:26Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Basic.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T22:16:26Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Lemmas.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T22:18:01Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Nodup.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T22:18:01Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Pairwise.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T22:18:56Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://ac.tuwien.ac.at/files/pub/szeider-jcss-2004.pdf",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T12:30:12Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/ToString/Basic.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T03:33:05Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Repr.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T03:33:23Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/String/Defs.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T03:36:35Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Nat/ToString.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T03:38:11Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Perm.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-24T13:57:53Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Prelude.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-24T14:56:16Z",
+      "reason": "logged-as-used-but-missing-citation-in-paper"
+    }
+  ],
+  "attribution_complete": false
+}

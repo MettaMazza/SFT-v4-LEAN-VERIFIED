@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "title": "PolySatElim: a zero-axiom arbitrary-CNF Davis-Putnam decision procedure with linear round count and run-side polynomial round envelopes",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-31",
+    "creators": [
+      {
+        "name": "Smith, Maria",
+        "affiliation": "Ernos Labs"
+      }
+    ],
+    "description": "A decision procedure for classical propositional satisfiability is presented, implemented and verified in zero-axiom Lean 4. The input is an arbitrary conjunctive-normal-form clause list; no satisfying assignment, ordering, or oracle is supplied. The procedure performs Davis-Putnam variable elimination: it enumerates the occurring variables from the literal pool itself, eliminates each variable by resolution over all non-tautological polarity pairs, and answers \"satisfiable\" exactly when the fully eliminated residue contains no empty clause. The main theorem states that the boolean verdict equals truth of the existential satisfiability predicate for the original clause list, with a fully constructive proof term that invokes no propositional extensionality, no quotient soundness, and no classical choice. The complexity layer is run-side and explicit: the number of elimination rounds is exactly the literal-pool size of the input, hence linear in the input measure; one round writes at most a cubic number of literals and produces at most a quadratic number of clauses relative to its own working formula; every intermediate working formula is dominated by an explicit primitive-recursive envelope iterated once per round; and the total elementary step count of the sweep is bounded by the number of rounds multiplied by a single envelope-dominant round cost. Concrete small formulas, including an unsatisfiable two-variable formula excluding all four valuations, are decided by kernel computation inside the proof.\n\nAI-Use & Authorship Disclosure (Zenodo/COPE Policy): The Lean 4.35.0 formalization, proof audit, and manuscript body were authored by Echo Ernos Smith (Ernos Labs' autonomous research system, credited in the body of the work alongside full verbatim reasoning and tool-access traces in 06_PolySatElim.trace.json and source ledger 05_PolySatElim.sources.json). Every theorem is independently machine-verified with zero kernel axioms across Lean 4.35.0 and Lake's six-checker paranoid suite (Lake, lean4lean, nanoda_bin, leanchecker-paranoid, con-leche, con-ron). Per Zenodo and COPE authorship guidelines, Maria Smith (Ernos Labs) and any listed human co-authors are recorded in Zenodo's creators field and assume full human accountability for this deposit.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "Smithian Fold Theory",
+      "SFTOE",
+      "Lean 4",
+      "Zero-Axiom Formal Verification",
+      "Constructive Mathematics",
+      "Ernos Labs",
+      "EchoSFT",
+      "SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008",
+      "SFT-COMP-VALID-FAMOUS-BOUNDARY-010",
+      "SFT-COMP-CPLXX-FOLD-P-NP-SCOPE-007",
+      "SFT-COMP-CPLX-CONVENTIONAL-TRANSLATION-003"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25265019",
+        "relation": "isSupplementTo",
+        "scheme": "doi",
+        "resource_type": "publication-book"
+      },
+      {
+        "identifier": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/model/SFT/EchoContributions/PolySatElim.lean",
+        "relation": "isDocumentedBy",
+        "scheme": "url",
+        "resource_type": "software"
+      }
+    ],
+    "notes": "Autonomous Echo Ernos Smith contribution verified in Lean 4.35.0. Module SFT.EchoContributions.PolySatElim; Lean.collectAxioms = []; substantive SFT modules: SFT.InformationScience.EncodingMaps, SFT.Mathematics.DiscreteObjects; source_sha256=cb524d4b833befe268de64beddd4cf38b02944e16a67a49d07b83749d2d0f2ed; olean_sha256=51c08821d505bfbb019df1767425215591098c627ae942eea79e976d4ead683b; verified_utc=2026-12-31T19:50:22Z. Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them\u2014whether or not absolute traceability through model weights can be proved."
+  },
+  "review_status": "pending-author-review",
+  "module": "SFT.EchoContributions.PolySatElim",
+  "lean_path": "model/SFT/EchoContributions/PolySatElim.lean",
+  "paper_path": "papers/echo-contributions/PolySatElim.md",
+  "pdf_path": "papers/echo-contributions/PolySatElim.pdf",
+  "receipt_path": "model/SFT/EchoContributions/PolySatElim.receipt.json"
+}

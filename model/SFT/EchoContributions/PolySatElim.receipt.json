@@ -1,0 +1,910 @@
+{
+  "status": "verified",
+  "module": "SFT.EchoContributions.PolySatElim",
+  "name": "PolySatElim",
+  "lean_version": "4.35.0",
+  "paper_title": "PolySatElim: a zero-axiom arbitrary-CNF Davis-Putnam decision procedure with linear round count and run-side polynomial round envelopes",
+  "claim_summary": "polyDecide takes only an arbitrary CNF clause list, eliminates every occurring variable by non-tautological Davis-Putnam resolution, and is proved (decide_iff) true exactly when the input is satisfiable, in zero-axiom Lean 4; the sweep runs exactly fsize cs rounds (varList_len), each round cubic in size and quadratic in clause count (elimVar_fsize_le, elimVar_len_le), the working formula stays under an explicit iterated envelope (elimAll_env_bound), and the total run-side step count is bounded by rounds times one envelope-dominant round cost (sweepFuel_bound).",
+  "gap_addressed": "Supplies the genuine arbitrary-CNF decision procedure with zero-axiom soundness, completeness and run-side step accounting that the conventional P-versus-NP transport boundary demands: a decider on the clause list alone, no pre-supplied assignment, no oracle, no axioms, replacing the exponential 2^L brute-force baseline as the object of the complexity obligation.",
+  "related_claim_ids": [
+    "SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008",
+    "SFT-COMP-VALID-FAMOUS-BOUNDARY-010",
+    "SFT-COMP-CPLXX-FOLD-P-NP-SCOPE-007",
+    "SFT-COMP-CPLX-CONVENTIONAL-TRANSLATION-003"
+  ],
+  "theorem_count": 108,
+  "human_theorem_count": 96,
+  "theorems": [
+    "SFT.EchoContributions.PolySatElim.Nat.eqBEq",
+    "SFT.EchoContributions.PolySatElim.Nat.eqBFalseNe",
+    "SFT.EchoContributions.PolySatElim.Nat.eqBNe",
+    "SFT.EchoContributions.PolySatElim.Nat.eqBSelf",
+    "SFT.EchoContributions.PolySatElim.add_one_eq",
+    "SFT.EchoContributions.PolySatElim.andBBoth",
+    "SFT.EchoContributions.PolySatElim.andBTrue",
+    "SFT.EchoContributions.PolySatElim.boolEqFalseOfNeTrue",
+    "SFT.EchoContributions.PolySatElim.boolNotBoth",
+    "SFT.EchoContributions.PolySatElim.branchExtend",
+    "SFT.EchoContributions.PolySatElim.branchFormula_noV",
+    "SFT.EchoContributions.PolySatElim.branchFormula_some",
+    "SFT.EchoContributions.PolySatElim.branchSound",
+    "SFT.EchoContributions.PolySatElim.branchSplit",
+    "SFT.EchoContributions.PolySatElim.catLits_spec",
+    "SFT.EchoContributions.PolySatElim.clauseHolds_append",
+    "SFT.EchoContributions.PolySatElim.clauseHolds_nil",
+    "SFT.EchoContributions.PolySatElim.decideComplete",
+    "SFT.EchoContributions.PolySatElim.decideSound",
+    "SFT.EchoContributions.PolySatElim.decide_allFourExcluded",
+    "SFT.EchoContributions.PolySatElim.decide_emptyClause",
+    "SFT.EchoContributions.PolySatElim.decide_iff",
+    "SFT.EchoContributions.PolySatElim.decide_oneFree",
+    "SFT.EchoContributions.PolySatElim.decide_unitSat",
+    "SFT.EchoContributions.PolySatElim.elimAll_env_bound",
+    "SFT.EchoContributions.PolySatElim.elimAll_nil",
+    "SFT.EchoContributions.PolySatElim.elimAll_sat_iff",
+    "SFT.EchoContributions.PolySatElim.elimComplete",
+    "SFT.EchoContributions.PolySatElim.elimSat_iff",
+    "SFT.EchoContributions.PolySatElim.elimSound",
+    "SFT.EchoContributions.PolySatElim.elimVar_env_le",
+    "SFT.EchoContributions.PolySatElim.elimVar_fsize_le",
+    "SFT.EchoContributions.PolySatElim.elimVar_len_le",
+    "SFT.EchoContributions.PolySatElim.envM_ge",
+    "SFT.EchoContributions.PolySatElim.envM_mono",
+    "SFT.EchoContributions.PolySatElim.envS_ge",
+    "SFT.EchoContributions.PolySatElim.envS_mono",
+    "SFT.EchoContributions.PolySatElim.eqBTrueOf",
+    "SFT.EchoContributions.PolySatElim.finalAllEmpty",
+    "SFT.EchoContributions.PolySatElim.foldl_envStep_ge_init",
+    "SFT.EchoContributions.PolySatElim.foldl_envStep_mono_fst",
+    "SFT.EchoContributions.PolySatElim.fsize_append",
+    "SFT.EchoContributions.PolySatElim.fsize_listFilter_le",
+    "SFT.EchoContributions.PolySatElim.fsize_mapDrop_le",
+    "SFT.EchoContributions.PolySatElim.holdsB_iff",
+    "SFT.EchoContributions.PolySatElim.in_resolvents",
+    "SFT.EchoContributions.PolySatElim.joinB_fsize_le",
+    "SFT.EchoContributions.PolySatElim.joinB_in",
+    "SFT.EchoContributions.PolySatElim.joinB_len_le",
+    "SFT.EchoContributions.PolySatElim.joinB_spec",
+    "SFT.EchoContributions.PolySatElim.lenApp",
+    "SFT.EchoContributions.PolySatElim.listLength_fsizeFilter_le",
+    "SFT.EchoContributions.PolySatElim.listLength_listFilter_le",
+    "SFT.EchoContributions.PolySatElim.listLength_mapNat",
+    "SFT.EchoContributions.PolySatElim.listLength_mem_fsize_le",
+    "SFT.EchoContributions.PolySatElim.litNeOf",
+    "SFT.EchoContributions.PolySatElim.lits_elimVar_subset",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_append_none",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_append_some",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_append_val",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_extend_eq",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_restrictA_ne",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_restrictA_none",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_single",
+    "SFT.EchoContributions.PolySatElim.memAppendInl",
+    "SFT.EchoContributions.PolySatElim.memAppendInr",
+    "SFT.EchoContributions.PolySatElim.memAppendOr",
+    "SFT.EchoContributions.PolySatElim.memConsTail",
+    "SFT.EchoContributions.PolySatElim.memMapFrom",
+    "SFT.EchoContributions.PolySatElim.memMapInto",
+    "SFT.EchoContributions.PolySatElim.mem_branchGo_iff",
+    "SFT.EchoContributions.PolySatElim.mem_catLits",
+    "SFT.EchoContributions.PolySatElim.mem_dropLit",
+    "SFT.EchoContributions.PolySatElim.mem_resolvents",
+    "SFT.EchoContributions.PolySatElim.mul_succR",
+    "SFT.EchoContributions.PolySatElim.noVLits_elim",
+    "SFT.EchoContributions.PolySatElim.noVLits_false",
+    "SFT.EchoContributions.PolySatElim.noV_elimVar",
+    "SFT.EchoContributions.PolySatElim.notBTrue",
+    "SFT.EchoContributions.PolySatElim.outerF_fsize_le",
+    "SFT.EchoContributions.PolySatElim.outerF_len_le",
+    "SFT.EchoContributions.PolySatElim.polyDecide_nil",
+    "SFT.EchoContributions.PolySatElim.polyDecide_size_bound",
+    "SFT.EchoContributions.PolySatElim.resolvents_eq_join",
+    "SFT.EchoContributions.PolySatElim.resolvents_fsize_le",
+    "SFT.EchoContributions.PolySatElim.resolvents_len_le",
+    "SFT.EchoContributions.PolySatElim.satAll_restrictA_noV",
+    "SFT.EchoContributions.PolySatElim.satB_iff",
+    "SFT.EchoContributions.PolySatElim.satLitB_iff",
+    "SFT.EchoContributions.PolySatElim.sat_final_iff",
+    "SFT.EchoContributions.PolySatElim.sweepFuel_bound",
+    "SFT.EchoContributions.PolySatElim.sweep_complete",
+    "SFT.EchoContributions.PolySatElim.sweep_preserves",
+    "SFT.EchoContributions.PolySatElim.sweep_removes",
+    "SFT.EchoContributions.PolySatElim.sweep_subset",
+    "SFT.EchoContributions.PolySatElim.varList_len",
+    "SFT.EchoContributions.PolySatElim.branchGo.eq_def",
+    "SFT.EchoContributions.PolySatElim.catLits.eq_def",
+    "SFT.EchoContributions.PolySatElim.elimAll.eq_def",
+    "SFT.EchoContributions.PolySatElim.joinB.eq_def",
+    "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.branchGo.match_1.eq_1",
+    "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.branchGo.match_1.eq_2",
+    "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.branchGo.match_3.eq_1",
+    "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.branchGo.match_3.eq_2",
+    "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.elimAll.match_1.eq_1",
+    "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.elimAll.match_1.eq_2",
+    "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.joinB.match_1.eq_1",
+    "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.joinB.match_1.eq_2"
+  ],
+  "theorem_axioms": [
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.Nat.eqBEq"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.Nat.eqBFalseNe"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.Nat.eqBNe"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.Nat.eqBSelf"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.add_one_eq"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.andBBoth"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.andBTrue"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.boolEqFalseOfNeTrue"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.boolNotBoth"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.branchExtend"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.branchFormula_noV"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.branchFormula_some"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.branchSound"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.branchSplit"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.catLits_spec"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.clauseHolds_append"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.clauseHolds_nil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.decideComplete"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.decideSound"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.decide_allFourExcluded"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.decide_emptyClause"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.decide_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.decide_oneFree"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.decide_unitSat"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.elimAll_env_bound"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.elimAll_nil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.elimAll_sat_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.elimComplete"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.elimSat_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.elimSound"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.elimVar_env_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.elimVar_fsize_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.elimVar_len_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.envM_ge"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.envM_mono"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.envS_ge"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.envS_mono"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.eqBTrueOf"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.finalAllEmpty"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.foldl_envStep_ge_init"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.foldl_envStep_mono_fst"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.fsize_append"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.fsize_listFilter_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.fsize_mapDrop_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.holdsB_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.in_resolvents"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.joinB_fsize_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.joinB_in"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.joinB_len_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.joinB_spec"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.lenApp"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.listLength_fsizeFilter_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.listLength_listFilter_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.listLength_mapNat"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.listLength_mem_fsize_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.litNeOf"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.lits_elimVar_subset"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.lookupFirst_append_none"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.lookupFirst_append_some"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.lookupFirst_append_val"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.lookupFirst_extend_eq"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.lookupFirst_restrictA_ne"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.lookupFirst_restrictA_none"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.lookupFirst_single"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.memAppendInl"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.memAppendInr"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.memAppendOr"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.memConsTail"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.memMapFrom"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.memMapInto"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.mem_branchGo_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.mem_catLits"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.mem_dropLit"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.mem_resolvents"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.mul_succR"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.noVLits_elim"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.noVLits_false"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.noV_elimVar"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.notBTrue"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.outerF_fsize_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.outerF_len_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.polyDecide_nil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.polyDecide_size_bound"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.resolvents_eq_join"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.resolvents_fsize_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.resolvents_len_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.satAll_restrictA_noV"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.satB_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.satLitB_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.sat_final_iff"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.sweepFuel_bound"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.sweep_complete"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.sweep_preserves"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.sweep_removes"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.sweep_subset"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.varList_len"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.branchGo.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.catLits.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.elimAll.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.PolySatElim.joinB.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.branchGo.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.branchGo.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.branchGo.match_3.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.branchGo.match_3.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.elimAll.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.elimAll.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.joinB.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.joinB.match_1.eq_2"
+    }
+  ],
+  "substantive_sft_theorem_count": 51,
+  "substantive_sft_theorems": [
+    "SFT.EchoContributions.PolySatElim.branchExtend",
+    "SFT.EchoContributions.PolySatElim.branchFormula_noV",
+    "SFT.EchoContributions.PolySatElim.branchFormula_some",
+    "SFT.EchoContributions.PolySatElim.branchGo.eq_def",
+    "SFT.EchoContributions.PolySatElim.branchSound",
+    "SFT.EchoContributions.PolySatElim.branchSplit",
+    "SFT.EchoContributions.PolySatElim.clauseHolds_append",
+    "SFT.EchoContributions.PolySatElim.clauseHolds_nil",
+    "SFT.EchoContributions.PolySatElim.decideComplete",
+    "SFT.EchoContributions.PolySatElim.decideSound",
+    "SFT.EchoContributions.PolySatElim.decide_iff",
+    "SFT.EchoContributions.PolySatElim.elimAll.eq_def",
+    "SFT.EchoContributions.PolySatElim.elimAll_env_bound",
+    "SFT.EchoContributions.PolySatElim.elimAll_sat_iff",
+    "SFT.EchoContributions.PolySatElim.elimComplete",
+    "SFT.EchoContributions.PolySatElim.elimSat_iff",
+    "SFT.EchoContributions.PolySatElim.elimSound",
+    "SFT.EchoContributions.PolySatElim.elimVar_env_le",
+    "SFT.EchoContributions.PolySatElim.elimVar_fsize_le",
+    "SFT.EchoContributions.PolySatElim.elimVar_len_le",
+    "SFT.EchoContributions.PolySatElim.finalAllEmpty",
+    "SFT.EchoContributions.PolySatElim.holdsB_iff",
+    "SFT.EchoContributions.PolySatElim.in_resolvents",
+    "SFT.EchoContributions.PolySatElim.joinB_in",
+    "SFT.EchoContributions.PolySatElim.joinB_spec",
+    "SFT.EchoContributions.PolySatElim.litNeOf",
+    "SFT.EchoContributions.PolySatElim.lits_elimVar_subset",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_append_none",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_append_some",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_append_val",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_extend_eq",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_restrictA_ne",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_restrictA_none",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_single",
+    "SFT.EchoContributions.PolySatElim.mem_branchGo_iff",
+    "SFT.EchoContributions.PolySatElim.mem_resolvents",
+    "SFT.EchoContributions.PolySatElim.noV_elimVar",
+    "SFT.EchoContributions.PolySatElim.outerF_fsize_le",
+    "SFT.EchoContributions.PolySatElim.outerF_len_le",
+    "SFT.EchoContributions.PolySatElim.polyDecide_size_bound",
+    "SFT.EchoContributions.PolySatElim.resolvents_fsize_le",
+    "SFT.EchoContributions.PolySatElim.resolvents_len_le",
+    "SFT.EchoContributions.PolySatElim.satAll_restrictA_noV",
+    "SFT.EchoContributions.PolySatElim.satB_iff",
+    "SFT.EchoContributions.PolySatElim.satLitB_iff",
+    "SFT.EchoContributions.PolySatElim.sat_final_iff",
+    "SFT.EchoContributions.PolySatElim.sweepFuel_bound",
+    "SFT.EchoContributions.PolySatElim.sweep_complete",
+    "SFT.EchoContributions.PolySatElim.sweep_preserves",
+    "SFT.EchoContributions.PolySatElim.sweep_removes",
+    "SFT.EchoContributions.PolySatElim.sweep_subset"
+  ],
+  "unbounded_sft_theorem_count": 37,
+  "unbounded_sft_theorems": [
+    "SFT.EchoContributions.PolySatElim.branchExtend",
+    "SFT.EchoContributions.PolySatElim.branchFormula_noV",
+    "SFT.EchoContributions.PolySatElim.branchFormula_some",
+    "SFT.EchoContributions.PolySatElim.branchGo.eq_def",
+    "SFT.EchoContributions.PolySatElim.branchSound",
+    "SFT.EchoContributions.PolySatElim.branchSplit",
+    "SFT.EchoContributions.PolySatElim.clauseHolds_append",
+    "SFT.EchoContributions.PolySatElim.clauseHolds_nil",
+    "SFT.EchoContributions.PolySatElim.decideComplete",
+    "SFT.EchoContributions.PolySatElim.decide_iff",
+    "SFT.EchoContributions.PolySatElim.elimAll.eq_def",
+    "SFT.EchoContributions.PolySatElim.elimAll_env_bound",
+    "SFT.EchoContributions.PolySatElim.elimAll_sat_iff",
+    "SFT.EchoContributions.PolySatElim.elimComplete",
+    "SFT.EchoContributions.PolySatElim.elimSat_iff",
+    "SFT.EchoContributions.PolySatElim.elimSound",
+    "SFT.EchoContributions.PolySatElim.elimVar_env_le",
+    "SFT.EchoContributions.PolySatElim.elimVar_fsize_le",
+    "SFT.EchoContributions.PolySatElim.elimVar_len_le",
+    "SFT.EchoContributions.PolySatElim.holdsB_iff",
+    "SFT.EchoContributions.PolySatElim.litNeOf",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_append_none",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_append_some",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_extend_eq",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_restrictA_ne",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_restrictA_none",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_single",
+    "SFT.EchoContributions.PolySatElim.mem_branchGo_iff",
+    "SFT.EchoContributions.PolySatElim.outerF_len_le",
+    "SFT.EchoContributions.PolySatElim.polyDecide_size_bound",
+    "SFT.EchoContributions.PolySatElim.resolvents_fsize_le",
+    "SFT.EchoContributions.PolySatElim.resolvents_len_le",
+    "SFT.EchoContributions.PolySatElim.satAll_restrictA_noV",
+    "SFT.EchoContributions.PolySatElim.satB_iff",
+    "SFT.EchoContributions.PolySatElim.satLitB_iff",
+    "SFT.EchoContributions.PolySatElim.sat_final_iff",
+    "SFT.EchoContributions.PolySatElim.sweepFuel_bound"
+  ],
+  "core_grounded_sft_theorem_count": 35,
+  "core_grounded_sft_theorems": [
+    "SFT.EchoContributions.PolySatElim.branchExtend",
+    "SFT.EchoContributions.PolySatElim.branchFormula_noV",
+    "SFT.EchoContributions.PolySatElim.branchFormula_some",
+    "SFT.EchoContributions.PolySatElim.branchSound",
+    "SFT.EchoContributions.PolySatElim.branchSplit",
+    "SFT.EchoContributions.PolySatElim.clauseHolds_append",
+    "SFT.EchoContributions.PolySatElim.clauseHolds_nil",
+    "SFT.EchoContributions.PolySatElim.decideComplete",
+    "SFT.EchoContributions.PolySatElim.decide_iff",
+    "SFT.EchoContributions.PolySatElim.elimAll_env_bound",
+    "SFT.EchoContributions.PolySatElim.elimAll_sat_iff",
+    "SFT.EchoContributions.PolySatElim.elimComplete",
+    "SFT.EchoContributions.PolySatElim.elimSat_iff",
+    "SFT.EchoContributions.PolySatElim.elimSound",
+    "SFT.EchoContributions.PolySatElim.elimVar_env_le",
+    "SFT.EchoContributions.PolySatElim.elimVar_fsize_le",
+    "SFT.EchoContributions.PolySatElim.elimVar_len_le",
+    "SFT.EchoContributions.PolySatElim.holdsB_iff",
+    "SFT.EchoContributions.PolySatElim.litNeOf",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_append_none",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_append_some",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_extend_eq",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_restrictA_ne",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_restrictA_none",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_single",
+    "SFT.EchoContributions.PolySatElim.mem_branchGo_iff",
+    "SFT.EchoContributions.PolySatElim.outerF_len_le",
+    "SFT.EchoContributions.PolySatElim.polyDecide_size_bound",
+    "SFT.EchoContributions.PolySatElim.resolvents_fsize_le",
+    "SFT.EchoContributions.PolySatElim.resolvents_len_le",
+    "SFT.EchoContributions.PolySatElim.satAll_restrictA_noV",
+    "SFT.EchoContributions.PolySatElim.satB_iff",
+    "SFT.EchoContributions.PolySatElim.satLitB_iff",
+    "SFT.EchoContributions.PolySatElim.sat_final_iff",
+    "SFT.EchoContributions.PolySatElim.sweepFuel_bound"
+  ],
+  "isolated_sft_bolt_on_theorems": [],
+  "finite_census_sft_theorems": [
+    "SFT.EchoContributions.PolySatElim.decideSound",
+    "SFT.EchoContributions.PolySatElim.finalAllEmpty",
+    "SFT.EchoContributions.PolySatElim.in_resolvents",
+    "SFT.EchoContributions.PolySatElim.joinB_in",
+    "SFT.EchoContributions.PolySatElim.joinB_spec",
+    "SFT.EchoContributions.PolySatElim.lits_elimVar_subset",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_append_val",
+    "SFT.EchoContributions.PolySatElim.mem_resolvents",
+    "SFT.EchoContributions.PolySatElim.noV_elimVar",
+    "SFT.EchoContributions.PolySatElim.outerF_fsize_le",
+    "SFT.EchoContributions.PolySatElim.sweep_complete",
+    "SFT.EchoContributions.PolySatElim.sweep_preserves",
+    "SFT.EchoContributions.PolySatElim.sweep_removes",
+    "SFT.EchoContributions.PolySatElim.sweep_subset"
+  ],
+  "substantive_sft_modules": [
+    "SFT.InformationScience.EncodingMaps",
+    "SFT.Mathematics.DiscreteObjects"
+  ],
+  "vacuous_refutations": [],
+  "declaration_count": 197,
+  "declarations": [
+    "SFT.EchoContributions.PolySatElim.boolEqFalseOfNeTrue",
+    "SFT.EchoContributions.PolySatElim.elimAll_nil",
+    "SFT.EchoContributions.PolySatElim.envM_mono",
+    "SFT.EchoContributions.PolySatElim.branchFormula_noV",
+    "SFT.EchoContributions.PolySatElim.branchExtend.match_1_1",
+    "SFT.EchoContributions.PolySatElim.clauseHolds_append",
+    "SFT.EchoContributions.PolySatElim.branchFormula",
+    "SFT.EchoContributions.PolySatElim.emptyClauseB.match_1",
+    "SFT.EchoContributions.PolySatElim.satB",
+    "SFT.EchoContributions.PolySatElim.joinB_len_le",
+    "SFT.EchoContributions.PolySatElim.branchFormula_some",
+    "SFT.EchoContributions.PolySatElim.elimAll.match_1",
+    "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.branchGo.match_1.eq_1",
+    "SFT.EchoContributions.PolySatElim.decide_emptyClause",
+    "SFT.EchoContributions.PolySatElim.Nat.eqBNe",
+    "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.elimAll.match_1.splitter",
+    "SFT.EchoContributions.PolySatElim.catLits._unsafe_rec",
+    "SFT.EchoContributions.PolySatElim.Nat.eqBFalseNe",
+    "SFT.EchoContributions.PolySatElim.branchGo._unsafe_rec",
+    "SFT.EchoContributions.PolySatElim.roundFuel",
+    "SFT.EchoContributions.PolySatElim.mul_succR",
+    "SFT.EchoContributions.PolySatElim.boolNotBoth",
+    "SFT.EchoContributions.PolySatElim.Nat.eqB.match_1",
+    "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.elimAll.match_1.eq_2",
+    "SFT.EchoContributions.PolySatElim.fsize",
+    "SFT.EchoContributions.PolySatElim.decide_iff",
+    "SFT.EchoContributions.PolySatElim.sweepFuel._unsafe_rec",
+    "SFT.EchoContributions.PolySatElim.resolvents",
+    "SFT.EchoContributions.PolySatElim.Nat.eqBEq.match_1_1",
+    "SFT.EchoContributions.PolySatElim.Nat.eqBNe.match_1_1",
+    "SFT.EchoContributions.PolySatElim.elimVar_env_le",
+    "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.joinB.match_1.splitter",
+    "SFT.EchoContributions.PolySatElim.envS_ge",
+    "SFT.EchoContributions.PolySatElim.branchExtend",
+    "SFT.EchoContributions.PolySatElim.satLitB_iff.match_1_1",
+    "SFT.EchoContributions.PolySatElim.memAppendInr",
+    "SFT.EchoContributions.PolySatElim.outerF_fsize_le.match_1_1",
+    "SFT.EchoContributions.PolySatElim.foldl_envStep_mono_fst",
+    "SFT.EchoContributions.PolySatElim.listLength_listFilter_le",
+    "SFT.EchoContributions.PolySatElim.decideComplete",
+    "SFT.EchoContributions.PolySatElim.restrictA",
+    "SFT.EchoContributions.PolySatElim.joinB_spec",
+    "SFT.EchoContributions.PolySatElim.Nat.eqBFalseNe._f",
+    "SFT.EchoContributions.PolySatElim.mem_dropLit",
+    "SFT.EchoContributions.PolySatElim.joinB._unsafe_rec",
+    "SFT.EchoContributions.PolySatElim.branchGo._f",
+    "SFT.EchoContributions.PolySatElim.elimSound",
+    "SFT.EchoContributions.PolySatElim.catLits_spec",
+    "SFT.EchoContributions.PolySatElim.Nat.eqB._unsafe_rec",
+    "SFT.EchoContributions.PolySatElim.andBBoth",
+    "SFT.EchoContributions.PolySatElim.lookupFirst_restrictA_ne",
+    "SFT.EchoContributions.PolySatElim.satLitB_iff",
+    "SFT.EchoContributions.PolySatElim.finalAllEmpty",
+    "SFT.EchoContributions.PolySatElim.outerF_len_le",
+    "SFT.EchoContributions.PolySatElim.branchSound",
+    "SFT.EchoContributions.PolySatElim.joinB_fsize_le",
+    "SFT.EchoContributions.PolySatElim.elimSat_iff",
+    "SFT.EchoContributions.PolySatElim.mem_resolvents",
+    "SFT.EchoContributions.PolySatElim.varList",
+    "SFT.EchoContributions.PolySatElim.Nat.eqBSelf._f",
+    "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.elimAll.match_1.eq_1",
+    "SFT.EchoContributions.PolySatElim.catLits.eq_def",
+    "SFT.EchoContributions.PolySatElim.joinB",
+    "SFT.EchoContributions.PolySatElim.holdsB",
+    "SFT.EchoContributions.PolySatElim.branchSplit.match_1_1",
+    "SFT.EchoContributions.PolySatElim.Nat.eqBFalseNe.match_1_1",
+    "SFT.EchoContributions.PolySatElim.elimComplete.match_1_1",
+    "SFT.EchoContributions.PolySatElim.Nat.eqBNe._f",
+    "SFT.EchoContributions.PolySatElim.finalAllEmpty.match_1_1",
+    "SFT.EchoContributions.PolySatElim.listLength_mapNat",
+    "SFT.EchoContributions.PolySatElim.elimAll._sunfold",
+    "SFT.EchoContributions.PolySatElim.dropLit",
+    "_private.SFT.EchoContributions.PolySatElim.0.SFT.EchoContributions.PolySatElim.joinB.match_1.eq_1",
+    "SFT.EchoContributions.PolySatElim.elimAll_sat_iff",
+    "SFT.EchoContributions.PolySatElim.joinB.eq_def",
+    "SFT.EchoContributions.PolySatElim.litNeOf",
+    "SFT.EchoContributions.PolySatElim.Nat.eqB",
+    "SFT.EchoContributions.PolySatElim.envS_mono",
+    "SFT.EchoContributions.PolySatElim.satAll",
+    "SFT.EchoContributions.PolySatElim.listLength_fsizeFilter_le.match_1_1"
+  ],
+  "axiom_dependencies": [],
+  "verification_mode": "sft_contribution",
+  "toy_model": false,
+  "audit_mode": false,
+  "publishable_to_sft": true,
+  "zero_axioms_verified": true,
+  "zero_free_parameters_checked": true,
+  "sft_grounding_verified": true,
+  "paper_verified": true,
+  "sft_imports_declared": [
+    "SFT.EchoContributions.ResidualClauseMerging",
+    "SFT.EchoContributions.Prelude",
+    "SFT.EchoContributions.NatPrelude"
+  ],
+  "sft_modules_used": [
+    "SFT.EchoContributions.ResidualClauseMerging",
+    "SFT.InformationScience.EncodingMaps",
+    "SFT.Mathematics.DiscreteObjects"
+  ],
+  "sealed_sft_modules_used": [
+    "SFT.InformationScience.EncodingMaps",
+    "SFT.Mathematics.DiscreteObjects"
+  ],
+  "sft_constants_used": [
+    "SFT.EchoContributions.ResidualClauseMerging.Assignment",
+    "SFT.EchoContributions.ResidualClauseMerging.Clause",
+    "SFT.EchoContributions.ResidualClauseMerging.ClauseHolds",
+    "SFT.EchoContributions.ResidualClauseMerging.Literal",
+    "SFT.EchoContributions.ResidualClauseMerging.listAny",
+    "SFT.EchoContributions.ResidualClauseMerging.listFilter",
+    "SFT.EchoContributions.ResidualClauseMerging.listLength",
+    "SFT.InformationScience.EncodingMaps.lookupFirst",
+    "SFT.Mathematics.DiscreteObjects.has"
+  ],
+  "sft_dependencies_cached_now": [],
+  "source_sha256": "cb524d4b833befe268de64beddd4cf38b02944e16a67a49d07b83749d2d0f2ed",
+  "olean_sha256": "51c08821d505bfbb019df1767425215591098c627ae942eea79e976d4ead683b",
+  "verified_utc": "2026-12-31T19:50:22Z",
+  "saved": true,
+  "sources_attribution_complete": false,
+  "recorded_web_accesses_count": 64,
+  "declared_sources_count": 0,
+  "coauthors": [],
+  "authorship_mode": "solo-autonomous",
+  "unaccounted_web_accesses": [
+    {
+      "url": "https://www.zenodo.org/api/records/24570933",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-30T23:12:37Z",
+      "reason": "uncited-external-access"
+    },
+    {
+      "url": "https://zenodo.org/api/records/24570933/files/manuscript.md/content",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-30T23:13:06Z",
+      "reason": "uncited-external-access"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Computation/DynamicProgrammingTrace.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T04:03:42Z",
+      "reason": "uncited-external-access"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/List/Basic.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T04:14:17Z",
+      "reason": "uncited-external-access"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Mathematics/DiscreteObjects.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T04:14:17Z",
+      "reason": "uncited-external-access"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/InformationScience/EncodingMaps.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T11:51:12Z",
+      "reason": "uncited-external-access"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/BasicLemmas.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T15:31:22Z",
+      "reason": "uncited-external-access"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/Basic.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T15:31:51Z",
+      "reason": "uncited-external-access"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Host/Text.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-29T19:02:43Z",
+      "reason": "uncited-external-access"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Nat/Pair.lean",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-24T11:57:47Z",
+      "reason": "uncited-external-access"
+    }
+  ],
+  "attribution_warning": "23 session web access(es) not yet cited/accounted in paper or sources (https://www.zenodo.org/api/records/24570933, https://zenodo.org/api/records/24570933/files/manuscript.md/content, https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Computation/DynamicProgrammingTrace.lea, https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/List/Basic.lean, https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Mathematics/DiscreteObjects.lean, https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/InformationScience/EncodingMaps.lean, https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/BasicLemmas.lean, https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/Basic.lean, https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Host/Text.lean, https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Nat/Pair.lean); publish_zenodo will block until cited or marked unused.",
+  "paper_sha256": "6547cb1dc7810c95e4350acce93852570fc7a4309dd9b9d2488753c8c7897383",
+  "trace_record_count": 3602,
+  "trace_sha256": "94c015dfcbcdb3445d5ada285bbf946b69306333695e1ed85c11a1f099c3dde3",
+  "pdf_sha256": "9f2f53727e488ac6d5df40476a22a354beccf325144ae75751ade8b1c3cd5a09",
+  "pdf_pages": 8
+}

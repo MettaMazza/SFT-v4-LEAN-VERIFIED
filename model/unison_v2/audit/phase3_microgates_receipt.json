@@ -1,0 +1,173 @@
+{
+  "micro_3a": {
+    "passed": true,
+    "start_loss_hi": 7.725852,
+    "final_loss_hi": 0.000741,
+    "exact_token_recall": "80/80",
+    "prompt": " \n = Valkyria Chronicles III = \n \n Senj\u014d no Valky",
+    "expected": "ria 3 : Unrecorded Chronicles ( Japanese : \u6226\u5834\u306e\u30f4\u30a1\u30eb\u30ad\u30e5\u30ea\u30a23 , lit . Valkyria of the Battlefield 3 ) , commonly referred to as V",
+    "generated": "ria 3 : Unrecorded Chronicles ( Japanese : \u6226\u5834\u306e\u30f4\u30a1\u30eb\u30ad\u30e5\u30ea\u30a23 , lit . Valkyria of the Battlefield 3 ) , commonly referred to as V",
+    "evals": [
+      {
+        "step": 50,
+        "val_lo": 0.001724,
+        "val_hi": 0.001724
+      },
+      {
+        "step": 100,
+        "val_lo": 0.001039,
+        "val_hi": 0.001039
+      },
+      {
+        "step": 150,
+        "val_lo": 0.000836,
+        "val_hi": 0.000836
+      },
+      {
+        "step": 200,
+        "val_lo": 0.000741,
+        "val_hi": 0.000741
+      }
+    ],
+    "ckpt": "unison_v2/checkpoints/micro_3a.u2ckpt"
+  },
+  "phase3_all_passed": true,
+  "micro_3b": {
+    "passed": true,
+    "task": "ar6_32k_unseen_key_value_associative_recall",
+    "val_surp_final": 1.109458,
+    "bayes_set_only_floor": 1.25,
+    "bayes_perfect_induction_floor": 1.04,
+    "unseen_recall_q0": "24/32 (75.0% vs 8.3% random / 16.7% set-only)",
+    "unseen_recall_q2": "30/32 (93.8% vs 8.3% random / 16.7% set-only)",
+    "unseen_recall_q5": "32/32 (100.0% vs 8.3% random / 16.7% set-only)",
+    "unseen_recall_overall": "86/96 (89.6%)",
+    "pos_loss_queries": {
+      "t15_q0": 0.512735,
+      "t18_q1": 0.24601,
+      "t21_q2": 0.18544,
+      "t24_q3": 0.101233,
+      "t27_q4": 0.294456,
+      "t30_q5": 0.014702
+    },
+    "ckpt": "unison_v2/checkpoints/ar6_s2_k48.u2ckpt.best",
+    "err_flags": 0
+  },
+  "micro_3c": {
+    "passed": true,
+    "winner": "option_A",
+    "option_A": {
+      "opt_mode": 0,
+      "start_dir_hi": 11.07933,
+      "evals": [
+        {
+          "step": 50,
+          "val_lo": 6.265664,
+          "val_hi": 6.265664
+        },
+        {
+          "step": 100,
+          "val_lo": 5.661007,
+          "val_hi": 5.661007
+        },
+        {
+          "step": 150,
+          "val_lo": 5.599022,
+          "val_hi": 5.599022
+        }
+      ],
+      "best_val_hi": 5.599022,
+      "last_step": {
+        "step": 150,
+        "tok": 614400,
+        "dir_lo": 5.882871,
+        "dir_hi": 5.882871,
+        "after_lo": 5.5686,
+        "after_hi": 5.5686,
+        "k_star": 4,
+        "acc": 149,
+        "hold": 1,
+        "rst": 0
+      },
+      "generations": [
+        {
+          "prompt": " = Robert Boulter = \n\n Robert Boulter is an English film , television and",
+          "generated": " the the the Merereraterereroerereraterererops , the the the Merereraterereroerereraterererops . \n Alerereraterereroerereraterererops , the the the Merereraterereralerereraterer"
+        },
+        {
+          "prompt": " The planet Earth orbits the Sun once every",
+          "generated": " . \n Aeaterereratereroatererateroerereraterereroerererateroerereroaterereratereroatererateroerereraterereroerererateroatererateroerereraterereroerat"
+        }
+      ],
+      "ckpt": "unison_v2/checkpoints/micro_3c_option_A.u2ckpt.best"
+    },
+    "option_B": {
+      "opt_mode": 1,
+      "start_dir_hi": 11.07933,
+      "evals": [
+        {
+          "step": 50,
+          "val_lo": 6.367493,
+          "val_hi": 6.367493
+        },
+        {
+          "step": 100,
+          "val_lo": 6.202475,
+          "val_hi": 6.202475
+        },
+        {
+          "step": 150,
+          "val_lo": 5.704213,
+          "val_hi": 5.704213
+        }
+      ],
+      "best_val_hi": 5.704213,
+      "last_step": {
+        "step": 150,
+        "tok": 614400,
+        "dir_lo": 6.111855,
+        "dir_hi": 6.111855,
+        "after_lo": 5.761022,
+        "after_hi": 5.761022,
+        "k_star": 2,
+        "acc": 147,
+        "hold": 3,
+        "rst": 0
+      },
+      "generations": [
+        {
+          "prompt": " = Robert Boulter = \n\n Robert Boulter is an English film , television and",
+          "generated": " the batererereererer , the bupererere , the batreererere the batreerereral , the batererere , the bupererere , the the the bupererer , the batererereererer , the batererers ,"
+        },
+        {
+          "prompt": " The planet Earth orbits the Sun once every",
+          "generated": " the the the freer the the the satererere the the the freererer the the the freerer , the the the satererere the the the freererer , the the the freerer , the the the batererers , the the the batererer , the the the f"
+        }
+      ],
+      "ckpt": "unison_v2/checkpoints/micro_3c_option_B.u2ckpt.best"
+    },
+    "tier2_trained_audit": {
+      "passed": true,
+      "ckpt": "unison_v2/checkpoints/micro_3c_option_A.u2ckpt.best",
+      "d": 256,
+      "df": 512,
+      "V": 1577,
+      "pos": 5,
+      "target": 88,
+      "normalize_bit_diffs": 0,
+      "sft_glu_bit_diffs": 0,
+      "reentry_hprev_0bit_match": true,
+      "surprisal_q40_0bit_match": true,
+      "metal_surp": [
+        9090743810924,
+        9090743810937
+      ],
+      "lean_surp": [
+        9090743810924,
+        9090743810937
+      ],
+      "dlogits_bit_diffs": 0,
+      "err_flags": 0
+    }
+  }
+}

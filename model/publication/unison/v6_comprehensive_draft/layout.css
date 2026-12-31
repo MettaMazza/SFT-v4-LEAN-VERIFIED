@@ -1,0 +1,160 @@
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+:root {
+  --ink: #162e41;
+  --jade: #006965;
+  --dark: #11484d;
+  --mist: #edf5f3;
+  --line: #abc7c5;
+  --dim: #455f70;
+  --rust: #a44627;
+  --slate: #2b4c63;
+  --gold: #8a6417;
+}
+body {
+  margin: 0;
+  background: #e3eceb;
+  color: var(--ink);
+  font: 9.8pt/1.38 Georgia, serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+section {
+  margin: 0 auto;
+  width: 210mm;
+  height: 297mm;
+  padding: 12mm 16.5mm 0;
+  position: relative;
+  background: white;
+  break-after: page;
+}
+section:last-of-type { break-after: auto }
+header, footer, h3, h4, .sans, aside, .eyebrow, .caption, figcaption, .by, .refs, table, .meta, .turn, .rowline {
+  font-family: Arial, Helvetica, sans-serif;
+}
+header, footer {
+  display: flex;
+  justify-content: space-between;
+  color: var(--jade);
+  font-size: 8.2pt;
+  line-height: 1.28;
+  align-items: baseline;
+}
+header {
+  border-bottom: 1pt solid var(--jade);
+  padding-bottom: 6pt;
+  text-transform: uppercase;
+  letter-spacing: 0.95px;
+}
+footer {
+  position: absolute;
+  bottom: 10mm;
+  left: 16.5mm;
+  right: 16.5mm;
+  border-top: 0.8pt solid var(--line);
+  padding-top: 5.5pt;
+  font-size: 8pt;
+}
+main { display: flow-root; margin-top: 11pt }
+h1, h2, h3, h4, p, figure, blockquote { margin: 0 }
+h1, h2 { font-weight: normal; line-height: 1.12; letter-spacing: -0.5pt }
+h1 { font-size: 21.6pt; line-height: 1.14; letter-spacing: -0.55pt; margin: 3pt 0 8pt }
+h2 { font-size: 17.8pt; margin: 0 0 7.5pt }
+h3 { color: var(--jade); font-weight: bold; font-size: 10.6pt; margin: 9.5pt 0 4pt; line-height: 1.24 }
+h4, .eyebrow { font-size: 8pt; font-weight: bold; color: var(--jade); text-transform: uppercase; letter-spacing: 1px; margin: 0 0 4pt }
+p { margin: 0 0 5.8pt; orphans: 2; widows: 2 }
+a { color: var(--jade); text-decoration: none }
+b, strong { font-weight: bold }
+.lead { font-size: 10.6pt; color: var(--dark); line-height: 1.37; margin-bottom: 8pt }
+.caption, figcaption, .meta { font-size: 8.3pt; line-height: 1.33; color: var(--dim) }
+.caption, figcaption { margin: 3.5pt 0 6pt }
+.by { font-size: 9.9pt; margin: 4pt 0 1.5pt }
+.meta { margin: 1pt 0 3.5pt }
+aside {
+  border-left: 2.5pt solid var(--jade);
+  background: var(--mist);
+  padding: 7.5pt 10.5pt;
+  margin: 7.5pt 0 6.5pt;
+  line-height: 1.36;
+  font-size: 9.1pt;
+  color: var(--dark);
+}
+aside.warn { border-color: var(--rust); background: #fbf3ed; color: #6b341d }
+aside h4 { margin: 0 0 3pt }
+aside.warn h4 { color: var(--rust) }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 8.7pt;
+  line-height: 1.24;
+  font-variant-numeric: tabular-nums;
+  margin: 4pt 0 5pt;
+}
+th, td { padding: 3.5pt 4.4pt; vertical-align: top; border-bottom: 0.5pt solid #c5d8d6 }
+th {
+  font-size: 8.1pt;
+  color: var(--dark);
+  background: #e4f0ed;
+  border-top: 0.9pt solid var(--jade);
+  font-weight: bold;
+}
+table.num td:not(:first-child), table.num th:not(:first-child) { text-align: right }
+tr.emph td { color: var(--dark); background: #eef6f4; font-weight: bold }
+tr.fail td { color: #7a2e17; background: #fdf6f3 }
+table.tight td, table.tight th { padding: 2.8pt 3.8pt; font-size: 8.05pt; line-height: 1.21 }
+table.micro td, table.micro th { padding: 2.3pt 3.1pt; font-size: 7.5pt; line-height: 1.18 }
+.code, code { font: 7.8pt/1.35 Menlo, Consolas, monospace; color: var(--dark); overflow-wrap: anywhere; word-break: break-word }
+.eq {
+  display: block;
+  font: 10.3pt/1.38 Georgia, serif;
+  padding: 4.5pt 7pt;
+  color: var(--dark);
+  background: var(--mist);
+  margin: 4.5pt 0 6.5pt;
+  text-align: center;
+}
+sub, sup { font-size: 0.72em; line-height: 0 }
+.turn {
+  padding: 6pt 8.5pt;
+  background: #f1f6f6;
+  margin: 4.5pt 0 5.5pt;
+  font-size: 8.75pt;
+  line-height: 1.32;
+  border-left: 2.3pt solid var(--line);
+}
+.turn.bad { border-left-color: var(--rust); background: #fbf4f0 }
+.turn p { margin: 0 0 3pt }
+.turn p:last-child { margin: 0 }
+.turn b { color: var(--jade); font-size: 8.2pt; margin-right: 4pt }
+.turn.bad b { color: var(--rust) }
+.turn .q { font: italic 9.3pt/1.32 Georgia, serif; margin-bottom: 3.5pt }
+figure { margin: 5pt 0 5pt }
+svg { display: block; width: 100%; height: auto; overflow: visible }
+svg text { font-family: Arial, Helvetica, sans-serif; font-variant-numeric: tabular-nums }
+.rowline {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8pt;
+  border-top: 1pt solid var(--jade);
+  border-bottom: 0.6pt solid var(--line);
+  margin: 8.5pt 0 8pt;
+  padding: 7pt 0 7.5pt;
+}
+.rowline strong { display: block; font: 16.8pt/1.12 Georgia, serif; color: var(--jade); margin: 0 0 2pt }
+.rowline span { font-size: 8.1pt; line-height: 1.26; color: var(--dim) }
+.refs { font-size: 8.5pt; line-height: 1.31 }
+.refs p { padding-left: 18pt; text-indent: -18pt; margin-bottom: 4pt }
+.refs b { color: var(--jade) }
+.hashes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.8pt 9pt;
+  font: 6.7pt/1.23 Menlo, Consolas, monospace;
+  color: var(--dark);
+}
+.hashes b { font: 7.5pt/1.22 Arial, Helvetica, sans-serif; font-weight: bold; color: var(--ink) }
+.hashes div { break-inside: avoid; overflow-wrap: anywhere; word-break: break-all }
+ul.compact { margin: 2.5pt 0 5.5pt; padding-left: 14pt }
+ul.compact li { margin-bottom: 2.8pt; line-height: 1.33 }
+@media screen { section { margin: 16px auto; box-shadow: 0 2px 14px #102f4022 } }

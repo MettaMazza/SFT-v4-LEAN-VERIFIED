@@ -1,0 +1,78 @@
+{
+  "utc": "2026-12-30T00:29:40.549636+00:00",
+  "base_ckpt": "unison_v2/runs/public_20261220/phase4_train/stage4a_131m_v21_mup_kmin1/seg_28/seg_28.u2ckpt",
+  "base_bpb": {
+    "clean": 1.487612,
+    "conv": 1.535068,
+    "prose": 1.460067
+  },
+  "arms": [
+    {
+      "name": "H0_pol8_k7_w32",
+      "wall_train_s": 678.6,
+      "wall_eval_s": 50.6,
+      "k_end": 7,
+      "acc": 1,
+      "holds": 0,
+      "ef": 0,
+      "ef_shifts": [],
+      "win_lines": [
+        "win=1 step=3616 tok=1048576 dir=[2.880424,3.030687,3.073371,2.986941] sel_base=[2.930737,2.930737] sel_end=[2.930246,2.930246] k_used=7 k_next=7 acc=1 hold=0 tok/s=1750 ef=0"
+      ],
+      "clean_bpb": 1.487531,
+      "conv_bpb": 1.534473,
+      "prose_bpb": 1.459375,
+      "d_clean": -8.1e-05,
+      "d_conv": -0.000595,
+      "d_prose": -0.000692,
+      "xray_final": "  FINAL: x_final_rms=7.249(max=151.27) logits_rms=3.406(max=29.99)",
+      "xray_weights": "CKPT unison_v2/runs/public_20261220/phase4_train/fisher_pol7_ab_131m_seg28/tmp_H0_pol8_k7_w32.u2ckpt d=1024 L=12 H=16 df=2048 V=2729 arch=67175171 step=5 k*=3616\n  E:    rms=0.5073 max=2.049\n  gf:   rms=1.0000 max=1.000\n  L00: g1=0.895 wq=0.518 wk=0.519 wv=0.476 wo=0.174 | g2=0.689 wg=0.482 wu=0.481 wd=0.113\n  L01: g1=0.891 wq=0.520 wk=0.521 wv=0.479 wo=0.179 | g2=0.754 wg=0.490 wu=0.488 wd=0.119\n  L02: g1=0.895 wq=0.521 wk=0.521 wv=0.481 wo=0.182 | g2=0.818 wg=0.496 wu=0.494 wd=0.124\n  L03: g1=0.922 wq=0.521 wk=0.521 wv=0.486 wo=0.188 | g2=0.856 wg=0.503 wu=0.498 wd=0.126\n  L04: g1=1.004 wq=0.524 wk=0.523 wv=0.509 wo=0.221 | g2=0.914 wg=0.513 wu=0.506 wd=0.132\n  L05: g1=1.023 wq=0.526 wk=0.524 wv=0.513 wo=0.232 | g2=1.081 wg=0.538 wu=0.529 wd=0.145\n  L06: g1=1.020 wq=0.525 wk=0.523 wv=0.510 wo=0.228 | g2=1.190 wg=0.552 wu=0.541 wd=0.156\n  L07: g1=1.018 wq=0.526 wk=0.523 wv=0.511 wo=0.233 | g2=1.324 wg=0.570 wu=0.557 wd=0.168\n  L08: g1=1.027 wq=0.527 wk=0.523 wv=0.514 wo=0.239 | g2=1.404 wg=0.582 wu=0.567 wd=0.176\n  L09: g1=1.016 wq=0.526 wk=0.520 wv=0.512 wo=0.235 | g2=1.429 wg=0.585 wu=0.573 wd=0.183\n  L10: g1=1.162 wq=0.518 wk=0.512 wv=0.563 wo=0.349 | g2=1.519 wg=0.599 wu=0.590 wd=0.197\n  L11: g1=1.053 wq=0.520 wk=0.509 wv=0.524 wo=0.261 | g2=1.475 wg=0.604 wu=0.595 wd=0.199\n  Wout: rms=0.7762 max=4.888"
+    },
+    {
+      "name": "H1_pol7_k7_w32",
+      "wall_train_s": 1004.8,
+      "wall_eval_s": 0.0,
+      "k_end": 8,
+      "acc": 0,
+      "holds": 1,
+      "ef": 0,
+      "ef_shifts": [
+        "EF_SHIFTS mode=trace q_ref=2^51 E=7 Wout=5 gf=0 l0=[g1:3,Q:2,K:2,V:3,O:4,g2:0,Wg:0,Wu:0,Wd:3] l11=[g2:4,Wg:4,Wu:4,Wd:5]"
+      ],
+      "win_lines": [
+        "win=1 step=3616 tok=1048576 dir=[2.880424,3.031999,3.075382,2.988190] sel_base=[2.930737,2.930737] sel_end=[2.932205,2.932205] k_used=7 k_next=8 acc=0 hold=1 tok/s=1202 ef=0"
+      ],
+      "clean_bpb": 1.487612,
+      "conv_bpb": 1.535068,
+      "prose_bpb": 1.460067,
+      "d_clean": 0.0,
+      "d_conv": 0.0,
+      "d_prose": 0.0,
+      "xray_final": "",
+      "xray_weights": ""
+    },
+    {
+      "name": "H2_pol7_k6_w32",
+      "wall_train_s": 696.2,
+      "wall_eval_s": 0.0,
+      "k_end": 7,
+      "acc": 0,
+      "holds": 1,
+      "ef": 0,
+      "ef_shifts": [
+        "EF_SHIFTS mode=trace q_ref=2^51 E=7 Wout=5 gf=0 l0=[g1:3,Q:2,K:2,V:3,O:4,g2:0,Wg:0,Wu:0,Wd:3] l11=[g2:4,Wg:4,Wu:4,Wd:5]"
+      ],
+      "win_lines": [
+        "win=1 step=3616 tok=1048576 dir=[2.880424,3.035226,3.079880,2.992652] sel_base=[2.930737,2.930737] sel_end=[2.937517,2.937517] k_used=6 k_next=7 acc=0 hold=1 tok/s=1849 ef=0"
+      ],
+      "clean_bpb": 1.487612,
+      "conv_bpb": 1.535068,
+      "prose_bpb": 1.460067,
+      "d_clean": 0.0,
+      "d_conv": 0.0,
+      "d_prose": 0.0,
+      "xray_final": "",
+      "xray_weights": ""
+    }
+  ]
+}

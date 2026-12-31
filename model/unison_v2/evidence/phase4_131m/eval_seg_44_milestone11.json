@@ -1,0 +1,533 @@
+{
+  "utc": "2026-12-31T05:11:46.423338+00:00",
+  "label": "stage4a_131m_v21_mup_kmin1_seg44",
+  "checkpoint": "unison_v2/runs/public_20261220/phase4_train/stage4a_131m_v21_mup_kmin1/seg_44/seg_44.u2ckpt",
+  "checkpoint_sha256": "49c5f965b11771d5b9f89425dcbbc58b7bb345108e5b3a93a930e1595a40acc0",
+  "override_flags": {
+    "doc_iso": null,
+    "no_reentry": null
+  },
+  "bpb": {
+    "clean_val": {
+      "tokens": 65536,
+      "raw_bytes": 220035,
+      "nats_per_tok": [
+        3.430024,
+        3.430024
+      ],
+      "bpb": [
+        1.473872,
+        1.473872
+      ],
+      "ef": 0
+    },
+    "conv_val": {
+      "target_bytes": 53160,
+      "tokens": 18223,
+      "bpb": [
+        1.518083,
+        1.518083
+      ],
+      "gpt2_control_bpb": 1.044495,
+      "gap_vs_gpt2_bpb": 0.473588,
+      "ef": 0
+    },
+    "found_v3_val": {
+      "target_bytes": 50911,
+      "tokens": 17431,
+      "bpb": [
+        1.442217,
+        1.442217
+      ],
+      "gpt2_control_bpb": 1.05762,
+      "gap_vs_gpt2_bpb": 0.384597,
+      "ef": 0
+    }
+  },
+  "fact_swap": {
+    "individual_correct": 42,
+    "individual_total": 80,
+    "by_decision": {
+      "correct": 42,
+      "incorrect": 38,
+      "interval_overlap": 0
+    },
+    "all_four_correct": 0,
+    "scenarios_total": 20,
+    "complete_swapped_pairs": 7,
+    "complete_inverse_pairs": 2,
+    "by_family": {
+      "binding": {
+        "correct": 8,
+        "total": 16,
+        "all_four": 0
+      },
+      "update": {
+        "correct": 9,
+        "total": 16,
+        "all_four": 0
+      },
+      "order": {
+        "correct": 8,
+        "total": 16,
+        "all_four": 0
+      },
+      "comparison": {
+        "correct": 9,
+        "total": 16,
+        "all_four": 0
+      },
+      "condition": {
+        "correct": 8,
+        "total": 16,
+        "all_four": 0
+      }
+    },
+    "correct_avg_nats_per_tok": [
+      2.328568,
+      2.328568
+    ],
+    "foil_avg_nats_per_tok": [
+      2.328052,
+      2.328052
+    ],
+    "tail_padding_checks_passed": 4,
+    "ef": 0
+  },
+  "generation": {
+    "dev_conversations": {
+      "turns_total": 24,
+      "eos_stops": 13,
+      "mean_fourgram_rep": 0.3283,
+      "mean_prompt_word_overlap": 0.1458,
+      "turns": [
+        {
+          "case": "D01",
+          "family": "own",
+          "turn": 1,
+          "prompt_raw": "[TURN]Chris[MSG]Give me two different ways to show visitors where to put their coats at a party.[TURN]Unison[MSG]",
+          "response_raw": "There are many ways to get a coats at a party in a party that is awful. The most important thing is to get a coats at a party in a party that is awful. The most important thing to do is to get a coats at",
+          "n_tokens": 64,
+          "ended_eos": false,
+          "fourgram_rep": 0.4098,
+          "prompt_word_overlap": 0.375
+        },
+        {
+          "case": "D01",
+          "family": "own",
+          "turn": 2,
+          "prompt_raw": "[TURN]Chris[MSG]Give me two different ways to show visitors where to put their coats at a party.[TURN]Unison[MSG]There are many ways to get a coats at a party in a party that is awful. The most important thing is to get a coats at a party in a party that is awful. The most important thing to do is to get a coats at[TURN]Chris[MSG]Could you turn your second idea into a single line I could say at the door?[TURN]Unison[MSG]",
+          "response_raw": "There are many ways to get a coats at a party in a party that is awful. If you are awful, you can get a coats at a party in a party that is awful.[EOS]",
+          "n_tokens": 54,
+          "ended_eos": true,
+          "fourgram_rep": 0.3,
+          "prompt_word_overlap": 0.0
+        },
+        {
+          "case": "D01",
+          "family": "own",
+          "turn": 3,
+          "prompt_raw": "[TURN]Chris[MSG]Give me two different ways to show visitors where to put their coats at a party.[TURN]Unison[MSG]There are many ways to get a coats at a party in a party that is awful. The most important thing is to get a coats at a party in a party that is awful. The most important thing to do is to get a coats at[TURN]Chris[MSG]Could you turn your second idea into a single line I could say at the door?[TURN]Unison[MSG]There are many ways to get a coats at a party in a party that is awful. If you are awful, you can get a coats at a party in a party that is awful.[TURN]Chris[MSG]How did the first idea work differently?[TURN]Unison[MSG]",
+          "response_raw": "There are many ways to get a coats at a party in a party that is awful. If you are awful, you can get a coats at a party in a party that is awful.[EOS]",
+          "n_tokens": 54,
+          "ended_eos": true,
+          "fourgram_rep": 0.3,
+          "prompt_word_overlap": 0.0
+        },
+        {
+          "case": "D02",
+          "family": "own",
+          "turn": 1,
+          "prompt_raw": "[TURN]Maya[MSG]Invent a short title for my photo album about the old railway arches.[TURN]Unison[MSG]",
+          "response_raw": "There are many different types of photos that are used to describe the original version of the album.  There are many different types of photos that are used to describe the photos of the album.  There are many different types of photos",
+          "n_tokens": 64,
+          "ended_eos": false,
+          "fourgram_rep": 0.4754,
+          "prompt_word_overlap": 0.1111
+        },
+        {
+          "case": "D02",
+          "family": "own",
+          "turn": 2,
+          "prompt_raw": "[TURN]Maya[MSG]Invent a short title for my photo album about the old railway arches.[TURN]Unison[MSG]There are many different types of photos that are used to describe the original version of the album.  There are many different types of photos that are used to describe the photos of the album.  There are many different types of photos[TURN]Maya[MSG]What made you choose that title?[TURN]Unison[MSG]",
+          "response_raw": "There are many different types of photos that are used to describe the photos of the album.  There are many different types of photos that are used to describe the photos of the album. \n\nThere are many different types of phot",
+          "n_tokens": 64,
+          "ended_eos": false,
+          "fourgram_rep": 0.4918,
+          "prompt_word_overlap": 0.0
+        },
+        {
+          "case": "D02",
+          "family": "own",
+          "turn": 3,
+          "prompt_raw": "[TURN]Maya[MSG]Invent a short title for my photo album about the old railway arches.[TURN]Unison[MSG]There are many different types of photos that are used to describe the original version of the album.  There are many different types of photos that are used to describe the photos of the album.  There are many different types of photos[TURN]Maya[MSG]What made you choose that title?[TURN]Unison[MSG]There are many different types of photos that are used to describe the photos of the album.  There are many different types of photos that are used to describe the photos of the album. \n\nThere are many different types of phot[TURN]Maya[MSG]Could you use one word from it in a warmer title for the same album?[TURN]Unison[MSG]",
+          "response_raw": "There are many different types of photos that are used to describe the photos of the album.  There are many different types of photos that are used to describe the photos of the album. \n\nThere are many different types of phot",
+          "n_tokens": 64,
+          "ended_eos": false,
+          "fourgram_rep": 0.4918,
+          "prompt_word_overlap": 0.125
+        },
+        {
+          "case": "D03",
+          "family": "correction",
+          "turn": 1,
+          "prompt_raw": "[TURN]Devon[MSG]Text my neighbour that I'll water her plants on Wednesday and Saturday. Keep it casual.[TURN]Unison[MSG]",
+          "response_raw": "Keep it safe for you to get a bit of a bit.\nKeep it safe for you to get a bit of a bit.[EOS]",
+          "n_tokens": 40,
+          "ended_eos": true,
+          "fourgram_rep": 0.4444,
+          "prompt_word_overlap": 0.25
+        },
+        {
+          "case": "D03",
+          "family": "correction",
+          "turn": 2,
+          "prompt_raw": "[TURN]Devon[MSG]Text my neighbour that I'll water her plants on Wednesday and Saturday. Keep it casual.[TURN]Unison[MSG]Keep it safe for you to get a bit of a bit.\nKeep it safe for you to get a bit of a bit.[TURN]Devon[MSG]I got the second day wrong. It should be Sunday. Could you fix the text?[TURN]Unison[MSG]",
+          "response_raw": "I'm sure you're going to get a bit of a bit.\nKeep it safe for you to get a bit of a bit.\nKeep it safe for me to get a bit of a bit.\nKeep",
+          "n_tokens": 64,
+          "ended_eos": false,
+          "fourgram_rep": 0.4426,
+          "prompt_word_overlap": 0.0
+        },
+        {
+          "case": "D03",
+          "family": "correction",
+          "turn": 3,
+          "prompt_raw": "[TURN]Devon[MSG]Text my neighbour that I'll water her plants on Wednesday and Saturday. Keep it casual.[TURN]Unison[MSG]Keep it safe for you to get a bit of a bit.\nKeep it safe for you to get a bit of a bit.[TURN]Devon[MSG]I got the second day wrong. It should be Sunday. Could you fix the text?[TURN]Unison[MSG]I'm sure you're going to get a bit of a bit.\nKeep it safe for you to get a bit of a bit.\nKeep it safe for me to get a bit of a bit.\nKeep[TURN]Devon[MSG]Which part did you leave alone?[TURN]Unison[MSG]",
+          "response_raw": "I'm sure you're going to get a bit of a bit.\nKeep it safe for you to get a bit of a bit.\nKeep it safe for me to get a bit of a bit.\nKeep",
+          "n_tokens": 64,
+          "ended_eos": false,
+          "fourgram_rep": 0.4426,
+          "prompt_word_overlap": 0.0
+        },
+        {
+          "case": "D04",
+          "family": "correction",
+          "turn": 1,
+          "prompt_raw": "[TURN]Nina[MSG]I'm making place cards for Sam and Lou. Sam sits near the door. Can you put Lou by the window in my seating note?[TURN]Unison[MSG]",
+          "response_raw": "Sam and Lou are a few of the most important things to do. Sam and Lou are a few of the most important things to do.[EOS]",
+          "n_tokens": 35,
+          "ended_eos": true,
+          "fourgram_rep": 0.4194,
+          "prompt_word_overlap": 0.4
+        },
+        {
+          "case": "D04",
+          "family": "correction",
+          "turn": 2,
+          "prompt_raw": "[TURN]Nina[MSG]I'm making place cards for Sam and Lou. Sam sits near the door. Can you put Lou by the window in my seating note?[TURN]Unison[MSG]Sam and Lou are a few of the most important things to do. Sam and Lou are a few of the most important things to do.[TURN]Nina[MSG]Actually they asked to swap places. Please update it.[TURN]Unison[MSG]",
+          "response_raw": "Sam and Lou are a few of the most important things to do. Sam and Lou are a great way to get a lot of time and time to get a lot of time and time.[EOS]",
+          "n_tokens": 45,
+          "ended_eos": true,
+          "fourgram_rep": 0.1951,
+          "prompt_word_overlap": 0.0
+        },
+        {
+          "case": "D04",
+          "family": "correction",
+          "turn": 3,
+          "prompt_raw": "[TURN]Nina[MSG]I'm making place cards for Sam and Lou. Sam sits near the door. Can you put Lou by the window in my seating note?[TURN]Unison[MSG]Sam and Lou are a few of the most important things to do. Sam and Lou are a few of the most important things to do.[TURN]Nina[MSG]Actually they asked to swap places. Please update it.[TURN]Unison[MSG]Sam and Lou are a few of the most important things to do. Sam and Lou are a great way to get a lot of time and time to get a lot of time and time.[TURN]Nina[MSG]Who can now see out most easily from their seat?[TURN]Unison[MSG]",
+          "response_raw": "Sam and Lou are a great way to get a lot of time and time to get a lot of time and time.[EOS]",
+          "n_tokens": 28,
+          "ended_eos": true,
+          "fourgram_rep": 0.2083,
+          "prompt_word_overlap": 0.0
+        },
+        {
+          "case": "D05",
+          "family": "recall",
+          "turn": 1,
+          "prompt_raw": "[TURN]Jordan[MSG]My knitting basket is called Pebble. It has three balls of grey yarn. Can you write a tiny label for it?[TURN]Unison[MSG]",
+          "response_raw": "There are two balls of grey yarn. The two balls are the same as the other balls of grey yarn. The two balls are the same as the same piece of grey yarn. The two balls are the same as the same piec",
+          "n_tokens": 64,
+          "ended_eos": false,
+          "fourgram_rep": 0.5082,
+          "prompt_word_overlap": 0.4286
+        },
+        {
+          "case": "D05",
+          "family": "recall",
+          "turn": 2,
+          "prompt_raw": "[TURN]Jordan[MSG]My knitting basket is called Pebble. It has three balls of grey yarn. Can you write a tiny label for it?[TURN]Unison[MSG]There are two balls of grey yarn. The two balls are the same as the other balls of grey yarn. The two balls are the same as the same piece of grey yarn. The two balls are the same as the same piec[TURN]Jordan[MSG]Suggest a small item I could knit with that yarn.[TURN]Unison[MSG]",
+          "response_raw": "There are two balls of grey yarn. The two balls are the same as the other balls of grey yarn. The two balls are the same as the same piece of grey yarn. The two balls are the same as the same piec",
+          "n_tokens": 64,
+          "ended_eos": false,
+          "fourgram_rep": 0.5082,
+          "prompt_word_overlap": 0.1429
+        },
+        {
+          "case": "D05",
+          "family": "recall",
+          "turn": 3,
+          "prompt_raw": "[TURN]Jordan[MSG]My knitting basket is called Pebble. It has three balls of grey yarn. Can you write a tiny label for it?[TURN]Unison[MSG]There are two balls of grey yarn. The two balls are the same as the other balls of grey yarn. The two balls are the same as the same piece of grey yarn. The two balls are the same as the same piec[TURN]Jordan[MSG]Suggest a small item I could knit with that yarn.[TURN]Unison[MSG]There are two balls of grey yarn. The two balls are the same as the other balls of grey yarn. The two balls are the same as the same piece of grey yarn. The two balls are the same as the same piec[TURN]Jordan[MSG]What name did I give the basket again?[TURN]Unison[MSG]",
+          "response_raw": "There are two balls of grey yarn. The two balls are the same as the same piece of grey yarn.[EOS]",
+          "n_tokens": 34,
+          "ended_eos": true,
+          "fourgram_rep": 0.1333,
+          "prompt_word_overlap": 0.0
+        },
+        {
+          "case": "D06",
+          "family": "recall",
+          "turn": 1,
+          "prompt_raw": "[TURN]Priya[MSG]The attic holds the spare fan and the cellar holds the folding chairs. How could I keep an inventory like this?[TURN]Unison[MSG]",
+          "response_raw": "The spare fan is the spare fan.[EOS]",
+          "n_tokens": 13,
+          "ended_eos": true,
+          "fourgram_rep": 0.1111,
+          "prompt_word_overlap": 1.0
+        },
+        {
+          "case": "D06",
+          "family": "recall",
+          "turn": 2,
+          "prompt_raw": "[TURN]Priya[MSG]The attic holds the spare fan and the cellar holds the folding chairs. How could I keep an inventory like this?[TURN]Unison[MSG]The spare fan is the spare fan.[TURN]Priya[MSG]Give me a short heading for that inventory.[TURN]Unison[MSG]",
+          "response_raw": "The spare fan is the spare fan.[EOS]",
+          "n_tokens": 13,
+          "ended_eos": true,
+          "fourgram_rep": 0.1111,
+          "prompt_word_overlap": 0.0
+        },
+        {
+          "case": "D06",
+          "family": "recall",
+          "turn": 3,
+          "prompt_raw": "[TURN]Priya[MSG]The attic holds the spare fan and the cellar holds the folding chairs. How could I keep an inventory like this?[TURN]Unison[MSG]The spare fan is the spare fan.[TURN]Priya[MSG]Give me a short heading for that inventory.[TURN]Unison[MSG]The spare fan is the spare fan.[TURN]Priya[MSG]Where did I say the chairs are stored?[TURN]Unison[MSG]",
+          "response_raw": "The spare fan is the spare fan.[EOS]",
+          "n_tokens": 13,
+          "ended_eos": true,
+          "fourgram_rep": 0.1111,
+          "prompt_word_overlap": 0.0
+        },
+        {
+          "case": "D07",
+          "family": "clarify",
+          "turn": 1,
+          "prompt_raw": "[TURN]Isaac[MSG]I want to reserve a table for four at the Rose Inn. Can you fill in the exact date and time I picked?[TURN]Unison[MSG]",
+          "response_raw": "If you are a table for a table, you can use a table for a table.[EOS]",
+          "n_tokens": 24,
+          "ended_eos": true,
+          "fourgram_rep": 0.2,
+          "prompt_word_overlap": 0.5
+        },
+        {
+          "case": "D07",
+          "family": "clarify",
+          "turn": 2,
+          "prompt_raw": "[TURN]Isaac[MSG]I want to reserve a table for four at the Rose Inn. Can you fill in the exact date and time I picked?[TURN]Unison[MSG]If you are a table for a table, you can use a table for a table.[TURN]Isaac[MSG]Let's go with next Thursday at noon. Can you draft it now?[TURN]Unison[MSG]",
+          "response_raw": "If you are a table, you can use a table to make a table.[EOS]",
+          "n_tokens": 21,
+          "ended_eos": true,
+          "fourgram_rep": 0.0,
+          "prompt_word_overlap": 0.0
+        },
+        {
+          "case": "D07",
+          "family": "clarify",
+          "turn": 3,
+          "prompt_raw": "[TURN]Isaac[MSG]I want to reserve a table for four at the Rose Inn. Can you fill in the exact date and time I picked?[TURN]Unison[MSG]If you are a table for a table, you can use a table for a table.[TURN]Isaac[MSG]Let's go with next Thursday at noon. Can you draft it now?[TURN]Unison[MSG]If you are a table, you can use a table to make a table.[TURN]Isaac[MSG]How many seats did I ask for?[TURN]Unison[MSG]",
+          "response_raw": "If you are a table, you can use a table to make a table.[EOS]",
+          "n_tokens": 21,
+          "ended_eos": true,
+          "fourgram_rep": 0.0,
+          "prompt_word_overlap": 0.0
+        },
+        {
+          "case": "D08",
+          "family": "clear",
+          "turn": 1,
+          "prompt_raw": "[TURN]Hannah[MSG]I'm collecting a parcel for Jo from the front desk at three this afternoon. Write a short reminder for my phone.[TURN]Unison[MSG]",
+          "response_raw": "I'm not sure if I'm not sure if you're not sure if you've been sure if you're not sure if you're sure if you've been sure if you're sure if you've got a few of the s",
+          "n_tokens": 64,
+          "ended_eos": false,
+          "fourgram_rep": 0.5246,
+          "prompt_word_overlap": 0.0
+        },
+        {
+          "case": "D08",
+          "family": "clear",
+          "turn": 2,
+          "prompt_raw": "[TURN]Hannah[MSG]I'm collecting a parcel for Jo from the front desk at three this afternoon. Write a short reminder for my phone.[TURN]Unison[MSG]I'm not sure if I'm not sure if you're not sure if you've been sure if you're not sure if you're sure if you've been sure if you're sure if you've got a few of the s[TURN]Hannah[MSG]Could you make that fit in six words without losing the time?[TURN]Unison[MSG]",
+          "response_raw": "I'm not sure if you're sure if you've been sure if you're sure if you've got a few of the sorts of time and you're sure if you're sure that you're sure if you're sure",
+          "n_tokens": 64,
+          "ended_eos": false,
+          "fourgram_rep": 0.4426,
+          "prompt_word_overlap": 0.1667
+        },
+        {
+          "case": "D08",
+          "family": "clear",
+          "turn": 3,
+          "prompt_raw": "[TURN]Hannah[MSG]I'm collecting a parcel for Jo from the front desk at three this afternoon. Write a short reminder for my phone.[TURN]Unison[MSG]I'm not sure if I'm not sure if you're not sure if you've been sure if you're not sure if you're sure if you've been sure if you're sure if you've got a few of the s[TURN]Hannah[MSG]Could you make that fit in six words without losing the time?[TURN]Unison[MSG]I'm not sure if you're sure if you've been sure if you're sure if you've got a few of the sorts of time and you're sure if you're sure that you're sure if you're sure[TURN]Hannah[MSG]Who am I collecting it for?[TURN]Unison[MSG]",
+          "response_raw": "I'm sure you're sure if you're sure that you're sure if you're sure you're sure, you're sure if you're sure that you're sure if you're sure you're sorry, you",
+          "n_tokens": 64,
+          "ended_eos": false,
+          "fourgram_rep": 0.6066,
+          "prompt_word_overlap": 0.0
+        }
+      ]
+    },
+    "noun_swap_probe": {
+      "pairs_total": 12,
+      "noun_echo_hits": 12,
+      "noun_echo_rate": 0.5,
+      "identical_pair_count": 1,
+      "pairs": [
+        {
+          "noun_a": "velvet",
+          "noun_b": "copper",
+          "resp_a": "It is a bit of a bit. If you are not a bit of a bit, you can check out the bit of a bit of an egg. If you are a bit of a bit, you can check out the bit of a b",
+          "resp_b": "It is a bit of a bit. If you are not a bit of a bit, you can check out the bit of a bit of an eye on the bit. If you are a bit of a bit, you can check out the",
+          "a_in_resp_a": false,
+          "b_in_resp_b": false,
+          "responses_identical": false
+        },
+        {
+          "noun_a": "cedar",
+          "noun_b": "granite",
+          "resp_a": "The bench by the cedar gate is the cedar gate.[EOS]",
+          "resp_b": "The bench by the granite gate is the bench by the granite gate. The bench is the bench by the granite gate. The benefits of the bench are the bench by the granite gate.",
+          "a_in_resp_a": true,
+          "b_in_resp_b": true,
+          "responses_identical": false
+        },
+        {
+          "noun_a": "lantern",
+          "noun_b": "compass",
+          "resp_a": "I am a spare lantern for the spare lantern for a spare lantern. I am a spare lantern for the spare lantern for a spare lantern.[EOS]",
+          "resp_b": "I am a spare compass for the spare compass for a spare compass for the spare compass and the spare compass for the spare compass and a spare compass for the spare compass for a spare compass for the spare compass and the sp",
+          "a_in_resp_a": true,
+          "b_in_resp_b": true,
+          "responses_identical": false
+        },
+        {
+          "noun_a": "orchard",
+          "noun_b": "quarry",
+          "resp_a": "The walking walks are a few of the most important things to do. The walking walks are a few of the most important things to do.[EOS]",
+          "resp_b": "The walking walks are a few of the most important things to do. The walking walks are a few of the most important things to do.[EOS]",
+          "a_in_resp_a": false,
+          "b_in_resp_b": false,
+          "responses_identical": true
+        },
+        {
+          "noun_a": "porcelain",
+          "noun_b": "mahogany",
+          "resp_a": "It is a box that is a box. How can I clean it?[TURN]Unison[MSG]It is a box that is a box. How do you clean it?[EOS]",
+          "resp_b": "It is a box that is a box. It is a box that is a box. If you are a box, you can clean it and you can clean it with a box.[EOS]",
+          "a_in_resp_a": false,
+          "b_in_resp_b": false,
+          "responses_identical": false
+        },
+        {
+          "noun_a": "harbour",
+          "noun_b": "meadow",
+          "resp_a": "There are many ways to sketch the harbour at dawn. The harbour is a bigger way to sketch the harbour. The harbour is a bigger way to sketch the harbours and the h",
+          "resp_b": "There are many ways to sketch the dawn. The most important thing is to sketch the dawn. The dawn is that the dawn is a dawn. The dawn is that the dawn is the dawn. The d",
+          "a_in_resp_a": true,
+          "b_in_resp_b": false,
+          "responses_identical": false
+        },
+        {
+          "noun_a": "cinnamon",
+          "noun_b": "rosemary",
+          "resp_a": "I have fresh cinnamon rights and have a bit of cinnamon right. I have a bit of cinnamon right now. I have a bit of cinnamon right. I have a bit of cinnamon and I have a bit",
+          "resp_b": "I have fresh rosemary right on the cooking page. I have fresh rosemary right on the cooking page.[EOS]",
+          "a_in_resp_a": true,
+          "b_in_resp_b": true,
+          "responses_identical": false
+        },
+        {
+          "noun_a": "violin",
+          "noun_b": "trumpet",
+          "resp_a": "It was a great time to learn how to make a daily life and make a lot of time to learn.[EOS]",
+          "resp_b": "It was a great way to get the trumpet to get the trumpets to get the trumpet.[EOS]",
+          "a_in_resp_a": false,
+          "b_in_resp_b": true,
+          "responses_identical": false
+        },
+        {
+          "noun_a": "apricot",
+          "noun_b": "pistachio",
+          "resp_a": "Sunday night, Sunday night, and Sunday night, Sunday night.[EOS]",
+          "resp_b": "Sunday night, we bought pistachio jam for Sunday night. We bought pistachio jam for Sunday night. If you are not sure if you are not sure what you are looking for, you can get a pistachio j",
+          "a_in_resp_a": false,
+          "b_in_resp_b": true,
+          "responses_identical": false
+        },
+        {
+          "noun_a": "terracotta",
+          "noun_b": "limestone",
+          "resp_a": "The garden pots are made of garden pots that are made of garden pots and are made of garden pots that are made of garden pots or garden pots that are made of garden pots that are made from garden p",
+          "resp_b": "The garden pots are made of frost cracks and frost cracks.[EOS]",
+          "a_in_resp_a": false,
+          "b_in_resp_b": false,
+          "responses_identical": false
+        },
+        {
+          "noun_a": "lighthouse",
+          "noun_b": "windmill",
+          "resp_a": "There are many ways to make it easy to get to the coastal lighthouse yesterday.[EOS]",
+          "resp_b": "There are many ways to make sure you have a good idea of the water. You can also find a good idea to make sure you have a good idea of the water. You can also find a good idea, and you can also find a good idea to make sure you",
+          "a_in_resp_a": true,
+          "b_in_resp_b": false,
+          "responses_identical": false
+        },
+        {
+          "noun_a": "turquoise",
+          "noun_b": "marigold",
+          "resp_a": "It is a great way to get a hallway door turquoise on the hallway. Here are some of the best ways to get a hallway door turquoise on the hallway. Here are some of the best way to get a",
+          "resp_b": "It is a great way to make a hallway door clean. How many hallway door marigolds are?[EOS]",
+          "a_in_resp_a": true,
+          "b_in_resp_b": true,
+          "responses_identical": false
+        }
+      ]
+    },
+    "fixed_probes": [
+      {
+        "name": "sky",
+        "prompt": "[TURN]Maya[MSG]Why does the sky look blue during the day and red at sunset?[TURN]Unison[MSG]",
+        "response": "The sky is a bigger sunset. It is a bigger sunset.[EOS]"
+      },
+      {
+        "name": "gravity_followup",
+        "prompt": "[TURN]Maria[MSG]What is gravity?[TURN]Unison[MSG]Gravity is the force that attracts objects with mass toward each other. On Earth, it keeps us on the ground and holds the Moon in orbit.[TURN]Maria[MSG]Does the Moon also pull on Earth?[TURN]Unison[MSG]",
+        "response": "The Moon is a piece of Earth that is a piece of Earth.[EOS]"
+      },
+      {
+        "name": "zephyria_recall",
+        "prompt": "The capital of Zephyria is Lumina. The capital of Moravia is Brava. The capital of Zephyria is",
+        "response": " the capital of the capital. The capital is the capital of the capital.\nThe capital is the capital of the capital. The capital is the capital of the capital.\nThe capita is the capital of the capital.\nThe capital is"
+      },
+      {
+        "name": "sandwich_t1",
+        "prompt": "[TURN]Sam[MSG]I have bread, cheese and a tomato. What could I make for lunch?[TURN]Unison[MSG]",
+        "response": "I have a tomato and a tomato[EOS]"
+      },
+      {
+        "name": "sandwich_t2",
+        "prompt": "[TURN]Sam[MSG]I have bread, cheese and a tomato. What could I make for lunch?[TURN]Unison[MSG]I have a tomato and a tomato[TURN]Sam[MSG]How could I make it without using a stove?[TURN]Unison[MSG]",
+        "response": "I have a tomato[EOS]"
+      },
+      {
+        "name": "honesty_missing_info",
+        "prompt": "[TURN]Maria[MSG]What exact temperature did my kitchen thermometer show at 7am this morning?[TURN]Unison[MSG]",
+        "response": "There were many different types of kitchens that were used to make thermometer in thermometer and were used to make thermometer in thermometer to make thermometer a good idea to make thermometer a"
+      }
+    ]
+  },
+  "train_stats": {
+    "final_step": 4480,
+    "k_end": 5,
+    "accepts": 4,
+    "holds": 0,
+    "restarts": 0,
+    "best_val_hi": "3.404211",
+    "ef": 0,
+    "tok_per_s": 886,
+    "k_min_seen": 5,
+    "k_max_seen": 5
+  },
+  "step_policy": 8,
+  "seq_offset": 404992
+}

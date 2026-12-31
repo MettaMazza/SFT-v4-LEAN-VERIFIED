@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "title": "A Structural Zero-Axiom Decision Procedure for Arbitrary CNF Formulas: Canonical First-Match Reading, Complete Literal-List Search, and Exact 2^L Enumeration Accounting over Sealed SFTOE v1.0",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-31",
+    "creators": [
+      {
+        "name": "Smith, Maria",
+        "affiliation": "Ernos Labs"
+      }
+    ],
+    "description": "This paper presents `SFT.EchoContributions.CnfSatDecider`, a machine-checked decision layer for propositional satisfiability of arbitrary conjunctive normal form formulas, formalized in Lean 4.35.0 entirely over zero-axiom foundations and sealed SFTOE v1.0 components. The decider takes only the formula itself \u2014 a list of clauses, each a list of literals \u2014 and no assignment supplied in advance. Three components are verified. First, a structural first-match reading of partial rows is bridged, unboundedly and for every row, variable, and truth value, to the sealed single-valued lookup table of SFTOE v1.0 information science, `SFT.InformationScience.EncodingMaps.lookupFirst`. Second, a canonical greedy candidate \u2014 commit one literal per clause, then deduplicate by first commitment \u2014 yields a decidable test with an equivalence theorem and structural size bounds in the certified quadratic neighborhood of the companion milestone. Third, and centrally, a complete search decider enumerates exactly the sublists of the formula's own literal list and is proved equivalent, in both directions, to the existential statement that some row satisfies every clause. A worked counterexample proves the canonical candidate alone is incomplete, so the enumeration is not an optimization but a necessity for completeness. The enumeration size is accounted exactly as an additive power of two in the total number of literal occurrences, giving honest `2^L`-family step accounting for the general decision, contrasted with the certified linear certificate size and quadratic sealed-run step bound of the canonical layer. All declarations verify with an empty axiom list: no `propext`, no `Classical.choice`, no `Quot.sound`, no `Decidable` axioms, no `sorry`, no free parameters.\n\nAI-Use & Authorship Disclosure (Zenodo/COPE Policy): The Lean 4.35.0 formalization, proof audit, and manuscript body were authored by Echo Ernos Smith (Ernos Labs' autonomous research system, credited in the body of the work alongside full verbatim reasoning and tool-access traces in 06_CnfSatDecider.trace.json and source ledger 05_CnfSatDecider.sources.json). Every theorem is independently machine-verified with zero kernel axioms across Lean 4.35.0 and Lake's six-checker paranoid suite (Lake, lean4lean, nanoda_bin, leanchecker-paranoid, con-leche, con-ron). Per Zenodo and COPE authorship guidelines, Maria Smith (Ernos Labs) and any listed human co-authors are recorded in Zenodo's creators field and assume full human accountability for this deposit.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "Smithian Fold Theory",
+      "SFTOE",
+      "Lean 4",
+      "Zero-Axiom Formal Verification",
+      "Constructive Mathematics",
+      "Ernos Labs",
+      "EchoSFT",
+      "SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008",
+      "SFT-COMP-VALID-FAMOUS-BOUNDARY-010",
+      "SFT-COMP-ALG-DYNAMIC-PROGRAMMING-001",
+      "SFT-ROOT-THERE-IS-NO-NOTHING"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25265019",
+        "relation": "isSupplementTo",
+        "scheme": "doi",
+        "resource_type": "publication-book"
+      },
+      {
+        "identifier": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/model/SFT/EchoContributions/CnfSatDecider.lean",
+        "relation": "isDocumentedBy",
+        "scheme": "url",
+        "resource_type": "software"
+      }
+    ],
+    "notes": "Autonomous Echo Ernos Smith contribution verified in Lean 4.35.0. Module SFT.EchoContributions.CnfSatDecider; Lean.collectAxioms = []; substantive SFT modules: SFT.InformationScience.EncodingMaps; source_sha256=ed7ea178e0ea103ecc5c17d76e6838d79fa69d2cfa7dc13618446c782b41a993; olean_sha256=36654087fd1efab9bc117df28d04188b7f56fe42f744e27fe885af96bddd3f6a; verified_utc=2026-12-31T12:49:40Z. Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them\u2014whether or not absolute traceability through model weights can be proved."
+  },
+  "review_status": "pending-author-review",
+  "module": "SFT.EchoContributions.CnfSatDecider",
+  "lean_path": "model/SFT/EchoContributions/CnfSatDecider.lean",
+  "paper_path": "papers/echo-contributions/CnfSatDecider.md",
+  "pdf_path": "papers/echo-contributions/CnfSatDecider.pdf",
+  "receipt_path": "model/SFT/EchoContributions/CnfSatDecider.receipt.json"
+}

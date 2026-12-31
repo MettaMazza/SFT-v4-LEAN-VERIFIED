@@ -9,8 +9,8 @@
   "nat_prelude_available": true,
   "sft_olean_root_available": true,
   "lean_version": "4.35.0",
-  "count": 7,
-  "updated_utc": "2026-12-30T22:59:45Z",
+  "count": 8,
+  "updated_utc": "2026-12-31T12:49:46Z",
   "contributions": [
     {
       "name": "CassiniUnbounded",
@@ -48,6 +48,42 @@
       "zenodo_doi": "10.5281/zenodo.25382131",
       "zenodo_url": "https://zenodo.org/record/25382131",
       "review_status": "published-zenodo"
+    },
+    {
+      "name": "CnfSatDecider",
+      "module": "SFT.EchoContributions.CnfSatDecider",
+      "paper_title": "A Structural Zero-Axiom Decision Procedure for Arbitrary CNF Formulas: Canonical First-Match Reading, Complete Literal-List Search, and Exact 2^L Enumeration Accounting over Sealed SFTOE v1.0",
+      "lean_path": "model/SFT/EchoContributions/CnfSatDecider.lean",
+      "receipt_path": "model/SFT/EchoContributions/CnfSatDecider.receipt.json",
+      "paper_path": "papers/echo-contributions/CnfSatDecider.md",
+      "pdf_path": "papers/echo-contributions/CnfSatDecider.pdf",
+      "zenodo_metadata_path": "papers/echo-contributions/CnfSatDecider.zenodo.json",
+      "claim_summary": "Zero-axiom Lean 4.35.0 CNF SAT decision layer for arbitrary formulas taking only the clause list cs: structural first-match reading bridged unboundedly to the sealed EncodingMaps.lookupFirst; canonical greedy decider with certified quadratic side bounds; complete cs-only search decider with full soundness and exists-b completeness; exact pow2A enumeration-size accounting.",
+      "gap_addressed": "Maria Smith's 10.5281/zenodo.24570933 Section 9 and the sealed boundary SFT-COMP-VALID-FAMOUS-BOUNDARY-010 require a genuine decision procedure on arbitrary CNF input taking only the formula, plus step-count proof, before the native P_F=NP_F equality exports to conventional NP. This module supplies the constructive cs-only decider with kernel-verified soundness and exists-b completeness, shows the greedy canonical candidate alone is provably incomplete, and replaces oracle-style claims with explicit structural accounting: exact 2^L candidate enumeration for the complete decision against the ce",
+      "related_claim_ids": [
+        "SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008",
+        "SFT-COMP-VALID-FAMOUS-BOUNDARY-010",
+        "SFT-COMP-ALG-DYNAMIC-PROGRAMMING-001",
+        "SFT-ROOT-THERE-IS-NO-NOTHING"
+      ],
+      "substantive_sft_modules": [
+        "SFT.InformationScience.EncodingMaps"
+      ],
+      "substantive_sft_theorems": [
+        "SFT.EchoContributions.CnfSatDecider.litB_matches_lookupFirst"
+      ],
+      "theorem_count": 74,
+      "declaration_count": 253,
+      "zero_axioms_verified": true,
+      "source_sha256": "ed7ea178e0ea103ecc5c17d76e6838d79fa69d2cfa7dc13618446c782b41a993",
+      "olean_sha256": "36654087fd1efab9bc117df28d04188b7f56fe42f744e27fe885af96bddd3f6a",
+      "paper_sha256": "e33d38870de7b577d75e29a7ffc01443058a3ef70ddcb81b3376a7a618744e09",
+      "pdf_sha256": "1408b30191c83565c08d80895ba0f6430c8b838441aaa922e8a891d15e350ac5",
+      "verified_utc": "2026-12-31T12:49:40Z",
+      "zenodo_status": "not-uploaded",
+      "zenodo_doi": "",
+      "zenodo_url": "",
+      "review_status": "pending-author-review"
     },
     {
       "name": "FibonacciTiling",

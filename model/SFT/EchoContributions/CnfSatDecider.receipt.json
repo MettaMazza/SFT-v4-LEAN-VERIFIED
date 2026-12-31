@@ -1,0 +1,552 @@
+{
+  "status": "verified",
+  "module": "SFT.EchoContributions.CnfSatDecider",
+  "name": "CnfSatDecider",
+  "lean_version": "4.35.0",
+  "paper_title": "A Structural Zero-Axiom Decision Procedure for Arbitrary CNF Formulas: Canonical First-Match Reading, Complete Literal-List Search, and Exact 2^L Enumeration Accounting over Sealed SFTOE v1.0",
+  "claim_summary": "Zero-axiom Lean 4.35.0 CNF SAT decision layer for arbitrary formulas taking only the clause list cs: structural first-match reading bridged unboundedly to the sealed EncodingMaps.lookupFirst; canonical greedy decider with certified quadratic side bounds; complete cs-only search decider with full soundness and exists-b completeness; exact pow2A enumeration-size accounting.",
+  "gap_addressed": "Maria Smith's 10.5281/zenodo.24570933 Section 9 and the sealed boundary SFT-COMP-VALID-FAMOUS-BOUNDARY-010 require a genuine decision procedure on arbitrary CNF input taking only the formula, plus step-count proof, before the native P_F=NP_F equality exports to conventional NP. This module supplies the constructive cs-only decider with kernel-verified soundness and exists-b completeness, shows the greedy canonical candidate alone is provably incomplete, and replaces oracle-style claims with explicit structural accounting: exact 2^L candidate enumeration for the complete decision against the ce",
+  "related_claim_ids": [
+    "SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008",
+    "SFT-COMP-VALID-FAMOUS-BOUNDARY-010",
+    "SFT-COMP-ALG-DYNAMIC-PROGRAMMING-001",
+    "SFT-ROOT-THERE-IS-NO-NOTHING"
+  ],
+  "theorem_count": 74,
+  "human_theorem_count": 52,
+  "theorems": [
+    "SFT.EchoContributions.CnfSatDecider.Bool.eqBSelf",
+    "SFT.EchoContributions.CnfSatDecider.Bool.eqBTrue",
+    "SFT.EchoContributions.CnfSatDecider.Mem.brecOn",
+    "SFT.EchoContributions.CnfSatDecider.Mem2.brecOn",
+    "SFT.EchoContributions.CnfSatDecider.Nat.eqBEq",
+    "SFT.EchoContributions.CnfSatDecider.Nat.eqBFalseNe",
+    "SFT.EchoContributions.CnfSatDecider.Nat.eqBNe",
+    "SFT.EchoContributions.CnfSatDecider.Nat.eqBSelf",
+    "SFT.EchoContributions.CnfSatDecider.allB_inv",
+    "SFT.EchoContributions.CnfSatDecider.allB_true",
+    "SFT.EchoContributions.CnfSatDecider.andElim",
+    "SFT.EchoContributions.CnfSatDecider.andIntro",
+    "SFT.EchoContributions.CnfSatDecider.anyB_inv",
+    "SFT.EchoContributions.CnfSatDecider.anyB_true",
+    "SFT.EchoContributions.CnfSatDecider.appendLen",
+    "SFT.EchoContributions.CnfSatDecider.boolCasesFalse",
+    "SFT.EchoContributions.CnfSatDecider.canonLen",
+    "SFT.EchoContributions.CnfSatDecider.canonicalComplete",
+    "SFT.EchoContributions.CnfSatDecider.decide_iff_canonical",
+    "SFT.EchoContributions.CnfSatDecider.dropLen",
+    "SFT.EchoContributions.CnfSatDecider.filterMemPred",
+    "SFT.EchoContributions.CnfSatDecider.filterMemTrue",
+    "SFT.EchoContributions.CnfSatDecider.filterSatisfies",
+    "SFT.EchoContributions.CnfSatDecider.iff_search",
+    "SFT.EchoContributions.CnfSatDecider.keepLen",
+    "SFT.EchoContributions.CnfSatDecider.litBCongTail",
+    "SFT.EchoContributions.CnfSatDecider.litBDedupHead",
+    "SFT.EchoContributions.CnfSatDecider.litBHead",
+    "SFT.EchoContributions.CnfSatDecider.litBNe",
+    "SFT.EchoContributions.CnfSatDecider.litBTransfer",
+    "SFT.EchoContributions.CnfSatDecider.litBUniq",
+    "SFT.EchoContributions.CnfSatDecider.litBVal",
+    "SFT.EchoContributions.CnfSatDecider.litB_matches_lookupFirst",
+    "SFT.EchoContributions.CnfSatDecider.mapLen",
+    "SFT.EchoContributions.CnfSatDecider.memAppendL",
+    "SFT.EchoContributions.CnfSatDecider.memAppendR",
+    "SFT.EchoContributions.CnfSatDecider.memCatAll",
+    "SFT.EchoContributions.CnfSatDecider.memMapB",
+    "SFT.EchoContributions.CnfSatDecider.memSublistsFilter",
+    "SFT.EchoContributions.CnfSatDecider.orElim",
+    "SFT.EchoContributions.CnfSatDecider.orIntro",
+    "SFT.EchoContributions.CnfSatDecider.orIntroRight",
+    "SFT.EchoContributions.CnfSatDecider.satB_of_satP",
+    "SFT.EchoContributions.CnfSatDecider.satP_of_satB",
+    "SFT.EchoContributions.CnfSatDecider.sealedLookupAbsent",
+    "SFT.EchoContributions.CnfSatDecider.searchCandidates",
+    "SFT.EchoContributions.CnfSatDecider.searchComplete",
+    "SFT.EchoContributions.CnfSatDecider.searchLen",
+    "SFT.EchoContributions.CnfSatDecider.searchSound",
+    "SFT.EchoContributions.CnfSatDecider.sound",
+    "SFT.EchoContributions.CnfSatDecider.succAdd",
+    "SFT.EchoContributions.CnfSatDecider.zeroAdd",
+    "SFT.EchoContributions.CnfSatDecider.allB.eq_def",
+    "SFT.EchoContributions.CnfSatDecider.appendL.eq_def",
+    "SFT.EchoContributions.CnfSatDecider.catAll.eq_def",
+    "SFT.EchoContributions.CnfSatDecider.dropVar.eq_def",
+    "SFT.EchoContributions.CnfSatDecider.filterB.eq_def",
+    "SFT.EchoContributions.CnfSatDecider.litB.eq_def",
+    "SFT.EchoContributions.CnfSatDecider.mapB.eq_def",
+    "SFT.EchoContributions.CnfSatDecider.sublists.eq_def",
+    "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.anyB.match_1.eq_1",
+    "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.anyB.match_1.eq_2",
+    "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.appendL.match_1.eq_1",
+    "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.appendL.match_1.eq_2",
+    "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.dropVar.match_1.eq_1",
+    "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.dropVar.match_1.eq_2",
+    "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.keepFirst.match_1.eq_1",
+    "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.keepFirst.match_1.eq_2",
+    "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.litB.match_1.eq_1",
+    "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.litB.match_1.eq_2",
+    "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.orB.match_1.eq_1",
+    "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.orB.match_1.eq_2",
+    "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.totalLits.match_1.eq_1",
+    "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.totalLits.match_1.eq_2"
+  ],
+  "theorem_axioms": [
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.Bool.eqBSelf"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.Bool.eqBTrue"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.Mem.brecOn"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.Mem2.brecOn"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.Nat.eqBEq"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.Nat.eqBFalseNe"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.Nat.eqBNe"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.Nat.eqBSelf"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.allB_inv"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.allB_true"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.andElim"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.andIntro"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.anyB_inv"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.anyB_true"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.appendLen"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.boolCasesFalse"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.canonLen"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.canonicalComplete"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.decide_iff_canonical"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.dropLen"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.filterMemPred"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.filterMemTrue"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.filterSatisfies"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.iff_search"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.keepLen"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.litBCongTail"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.litBDedupHead"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.litBHead"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.litBNe"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.litBTransfer"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.litBUniq"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.litBVal"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.litB_matches_lookupFirst"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.mapLen"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.memAppendL"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.memAppendR"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.memCatAll"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.memMapB"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.memSublistsFilter"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.orElim"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.orIntro"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.orIntroRight"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.satB_of_satP"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.satP_of_satB"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.sealedLookupAbsent"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.searchCandidates"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.searchComplete"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.searchLen"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.searchSound"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.sound"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.succAdd"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.zeroAdd"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.allB.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.appendL.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.catAll.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.dropVar.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.filterB.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.litB.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.mapB.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CnfSatDecider.sublists.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.anyB.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.anyB.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.appendL.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.appendL.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.dropVar.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.dropVar.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.keepFirst.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.keepFirst.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.litB.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.litB.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.orB.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.orB.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.totalLits.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.totalLits.match_1.eq_2"
+    }
+  ],
+  "substantive_sft_theorem_count": 1,
+  "substantive_sft_theorems": [
+    "SFT.EchoContributions.CnfSatDecider.litB_matches_lookupFirst"
+  ],
+  "unbounded_sft_theorem_count": 1,
+  "unbounded_sft_theorems": [
+    "SFT.EchoContributions.CnfSatDecider.litB_matches_lookupFirst"
+  ],
+  "core_grounded_sft_theorem_count": 1,
+  "core_grounded_sft_theorems": [
+    "SFT.EchoContributions.CnfSatDecider.litB_matches_lookupFirst"
+  ],
+  "isolated_sft_bolt_on_theorems": [],
+  "finite_census_sft_theorems": [],
+  "substantive_sft_modules": [
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "vacuous_refutations": [],
+  "declaration_count": 253,
+  "declarations": [
+    "SFT.EchoContributions.CnfSatDecider.appendL.match_1",
+    "SFT.EchoContributions.CnfSatDecider.allB_true.match_1_1",
+    "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.dropVar.match_1.eq_1",
+    "SFT.EchoContributions.CnfSatDecider.Nat.eqB.match_1",
+    "SFT.EchoContributions.CnfSatDecider.litBUniq.match_1_1",
+    "SFT.EchoContributions.CnfSatDecider.mapB._unsafe_rec",
+    "SFT.EchoContributions.CnfSatDecider.mapB._f",
+    "SFT.EchoContributions.CnfSatDecider.Bool.eqB",
+    "SFT.EchoContributions.CnfSatDecider.Nat.eqBEq",
+    "SFT.EchoContributions.CnfSatDecider.sublists.eq_def",
+    "SFT.EchoContributions.CnfSatDecider.orB",
+    "SFT.EchoContributions.CnfSatDecider.cnfSearch",
+    "SFT.EchoContributions.CnfSatDecider.litB._sunfold",
+    "SFT.EchoContributions.CnfSatDecider.litBUniq._f",
+    "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.orB.match_1.eq_1",
+    "SFT.EchoContributions.CnfSatDecider.Mem.rec",
+    "SFT.EchoContributions.CnfSatDecider.litBNe.match_1_1",
+    "SFT.EchoContributions.CnfSatDecider.satB_of_satP.match_1_1",
+    "SFT.EchoContributions.CnfSatDecider.filterMemPred._f",
+    "SFT.EchoContributions.CnfSatDecider.succAdd._f",
+    "SFT.EchoContributions.CnfSatDecider.catAll._unsafe_rec",
+    "SFT.EchoContributions.CnfSatDecider.Nat.eqBFalseNe.match_1_1",
+    "SFT.EchoContributions.CnfSatDecider.satP_of_satB",
+    "SFT.EchoContributions.CnfSatDecider.mapB.eq_def",
+    "SFT.EchoContributions.CnfSatDecider.Mem.below.casesOn",
+    "SFT.EchoContributions.CnfSatDecider.sublists._sunfold",
+    "SFT.EchoContributions.CnfSatDecider.Nat.eqBNe.match_1_1",
+    "SFT.EchoContributions.CnfSatDecider.zeroAdd.match_1_1",
+    "SFT.EchoContributions.CnfSatDecider.orIntroRight.match_1_1",
+    "SFT.EchoContributions.CnfSatDecider.totalLits._unsafe_rec",
+    "SFT.EchoContributions.CnfSatDecider.litBVal.match_1_1",
+    "SFT.EchoContributions.CnfSatDecider.Mem2.below.casesOn",
+    "SFT.EchoContributions.CnfSatDecider.Mem.recOn",
+    "SFT.EchoContributions.CnfSatDecider.filterB._f",
+    "SFT.EchoContributions.CnfSatDecider.allB_inv",
+    "SFT.EchoContributions.CnfSatDecider.orElim.match_1_1",
+    "SFT.EchoContributions.CnfSatDecider.pow2A._unsafe_rec",
+    "SFT.EchoContributions.CnfSatDecider.satB_of_satP",
+    "SFT.EchoContributions.CnfSatDecider.keepFirst.match_1",
+    "SFT.EchoContributions.CnfSatDecider.catAll",
+    "SFT.EchoContributions.CnfSatDecider.Nat.eqB._f",
+    "SFT.EchoContributions.CnfSatDecider.searchLen",
+    "SFT.EchoContributions.CnfSatDecider.anyB_true.match_1_1",
+    "SFT.EchoContributions.CnfSatDecider.mapLen._f",
+    "SFT.EchoContributions.CnfSatDecider.canonLen._f",
+    "SFT.EchoContributions.CnfSatDecider.memMapB._f",
+    "SFT.EchoContributions.CnfSatDecider.filterB",
+    "SFT.EchoContributions.CnfSatDecider.Bool.eqBSelf.match_1_1",
+    "SFT.EchoContributions.CnfSatDecider.Mem2",
+    "SFT.EchoContributions.CnfSatDecider.anyB_inv.match_1_3",
+    "SFT.EchoContributions.CnfSatDecider.Nat.eqBSelf._f",
+    "SFT.EchoContributions.CnfSatDecider.Mem.casesOn",
+    "SFT.EchoContributions.CnfSatDecider.memSublistsFilter._f",
+    "SFT.EchoContributions.CnfSatDecider.sound.match_1_1",
+    "SFT.EchoContributions.CnfSatDecider.canonRow._unsafe_rec",
+    "SFT.EchoContributions.CnfSatDecider.Mem2.below.tail",
+    "SFT.EchoContributions.CnfSatDecider.Bool.eqB.match_1",
+    "SFT.EchoContributions.CnfSatDecider.litBUniq",
+    "SFT.EchoContributions.CnfSatDecider.satP_of_satB._f",
+    "SFT.EchoContributions.CnfSatDecider.sealedLookupAbsent",
+    "SFT.EchoContributions.CnfSatDecider.appendL._sunfold",
+    "SFT.EchoContributions.CnfSatDecider.Nat.eqBEq.match_1_1",
+    "SFT.EchoContributions.CnfSatDecider.Nat.eqB._sunfold",
+    "SFT.EchoContributions.CnfSatDecider.dropLen.match_1_1",
+    "SFT.EchoContributions.CnfSatDecider.litB_matches_lookupFirst.match_1",
+    "SFT.EchoContributions.CnfSatDecider.satB_of_satP._f",
+    "SFT.EchoContributions.CnfSatDecider.memAppendR.match_1_1",
+    "SFT.EchoContributions.CnfSatDecider.filterB._sunfold",
+    "SFT.EchoContributions.CnfSatDecider.litB",
+    "SFT.EchoContributions.CnfSatDecider.mapLen",
+    "SFT.EchoContributions.CnfSatDecider.satB",
+    "SFT.EchoContributions.CnfSatDecider.filterMemPred",
+    "SFT.EchoContributions.CnfSatDecider.mylen._unsafe_rec",
+    "SFT.EchoContributions.CnfSatDecider.anyB.match_1",
+    "SFT.EchoContributions.CnfSatDecider.Nat.eqBEq._f",
+    "SFT.EchoContributions.CnfSatDecider.appendLen",
+    "_private.SFT.EchoContributions.CnfSatDecider.0.SFT.EchoContributions.CnfSatDecider.totalLits.match_1.eq_2",
+    "SFT.EchoContributions.CnfSatDecider.Mem2.below.rec",
+    "SFT.EchoContributions.CnfSatDecider.Mem.below.tail",
+    "SFT.EchoContributions.CnfSatDecider.canonicalComplete"
+  ],
+  "axiom_dependencies": [],
+  "verification_mode": "sft_contribution",
+  "toy_model": false,
+  "audit_mode": false,
+  "publishable_to_sft": true,
+  "zero_axioms_verified": true,
+  "zero_free_parameters_checked": true,
+  "sft_grounding_verified": true,
+  "paper_verified": true,
+  "sft_imports_declared": [
+    "SFT.InformationScience.EncodingMaps",
+    "SFT.EchoContributions.Prelude",
+    "SFT.EchoContributions.NatPrelude"
+  ],
+  "sft_modules_used": [
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "sealed_sft_modules_used": [
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "sft_constants_used": [
+    "SFT.InformationScience.EncodingMaps.lookupFirst",
+    "SFT.InformationScience.EncodingMaps.lookupFirst.eq_2"
+  ],
+  "sft_dependencies_cached_now": [],
+  "source_sha256": "ed7ea178e0ea103ecc5c17d76e6838d79fa69d2cfa7dc13618446c782b41a993",
+  "olean_sha256": "36654087fd1efab9bc117df28d04188b7f56fe42f744e27fe885af96bddd3f6a",
+  "verified_utc": "2026-12-31T12:49:40Z",
+  "saved": true,
+  "sources_attribution_complete": false,
+  "recorded_web_accesses_count": 64,
+  "declared_sources_count": 0,
+  "coauthors": [],
+  "authorship_mode": "solo-autonomous",
+  "unaccounted_web_accesses": [
+    {
+      "url": "https://www.zenodo.org/api/records/24570933",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-30T23:12:37Z",
+      "reason": "uncited-external-access"
+    },
+    {
+      "url": "https://zenodo.org/api/records/24570933/files/manuscript.md/content",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-30T23:13:06Z",
+      "reason": "uncited-external-access"
+    },
+    {
+      "url": "https://ac.tuwien.ac.at/files/pub/szeider-jcss-2004.pdf",
+      "tool": "web_fetch",
+      "accessed_utc": "2026-12-23T12:30:12Z",
+      "reason": "uncited-external-access"
+    }
+  ],
+  "attribution_warning": "3 session web access(es) not yet cited/accounted in paper or sources (https://www.zenodo.org/api/records/24570933, https://zenodo.org/api/records/24570933/files/manuscript.md/content, https://ac.tuwien.ac.at/files/pub/szeider-jcss-2004.pdf); publish_zenodo will block until cited or marked unused.",
+  "paper_sha256": "e33d38870de7b577d75e29a7ffc01443058a3ef70ddcb81b3376a7a618744e09",
+  "trace_record_count": 3406,
+  "trace_sha256": "f4ad86949e08332589427dca16eab765efacd55a2d5d74e3ce6b8cd2323f948f",
+  "pdf_sha256": "1408b30191c83565c08d80895ba0f6430c8b838441aaa922e8a891d15e350ac5",
+  "pdf_pages": 9
+}

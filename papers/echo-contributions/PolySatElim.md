@@ -14,7 +14,7 @@ Smithian Fold Theory records, as claim SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPOR
 
 ## The Decision Procedure
 
-Literals are variable- polarity pairs and clauses are literal lists, using the lineage types `Literal = Nat × Bool` and `Clause = List Literal` with the sealed disjunctive reading `ClauseHolds`. For a variable `v` and working clause list `cs`, the resolvent family is
+Literals are variable-polarity pairs and clauses are literal lists, using the lineage types `Literal = Nat × Bool` and `Clause = List Literal` with the sealed disjunctive reading `ClauseHolds`. For a variable `v` and working clause list `cs`, the resolvent family is
 
 ```lean
 def resolvents (v : Nat) (cs : List Clause) : List Clause :=
@@ -31,11 +31,11 @@ def polyDecide (cs : List Clause) : Bool :=
   !listAny emptyClauseB (elimAll (varList cs) cs)
 ```
 
-An outer clause carrying `v` positively pairs with every inner clause carrying `v` negatively; pairs whose clause contains both polarities are skipped on both sides, which discards exactly the tautological resolvents and is what keeps the elimination equisatisfiable. Clauses not mentioning `v` pass through untouched. The round list `varList cs` is the first projection of the concatenated literal pool: repeats are harmless because a round on an already-eliminated variable acts trivially. The sweep `elimAll` folds the rounds left to right, and the verdict reads the empty-clause test off the residue.
+An outer clause carrying `v` positively pairs with every inner clause carrying `v` negatively; a clause containing both polarities is skipped on both sides, which discards exactly the tautological resolvents and is what keeps the elimination equisatisfiable. Clauses not mentioning `v` pass through untouched. The round list `varList cs` is the first projection of the concatenated literal pool: repeats are harmless because a round on an already-eliminated variable acts trivially. The sweep `elimAll` folds the rounds left to right, and the verdict reads the empty-clause test off the residue.
 
 ## Derivation
 
-First, one-round correctness: every literal of a surviving original clause is available under any satisfying assignment (`sweep_preserves` machinery via the branch-split lemmas), every resolvent of a satisfying assignment is satisfied because the removed literal's polarity decides which residual holds (`elimSound`, `elimComplete`), and together these give the one-round equivalence `elimSat_iff : (∃ b, satAll b cs) ↔ (∃ b, satAll b (elimVar v cs))` — soundness in one direction, completeness in the other, each constructing the required assignment from the other. Folding the equivalence over the round list yields `elimAll_sat_iff`. Second, the residue after the full variable list is exhausted contains only empty clauses (`finalAllEmpty`, by the pool-membership lemma `mem_catLits` against `sweep_complete`), and a residue is satisfiable exactly when it holds no empty clause (`sat_final_iff`). Chaining gives the main theorem:
+First, one-round correctness: every literal of a surviving original clause is available under any satisfying assignment, every resolvent of a satisfying assignment is satisfied because the removed literal's polarity decides which residual holds (`elimSound`, `elimComplete`), and together these give the one-round equivalence `elimSat_iff : (∃ b, satAll b cs) ↔ (∃ b, satAll b (elimVar v cs))` — soundness in one direction, completeness in the other, each constructing the required assignment from the other. Folding the equivalence over the round list yields `elimAll_sat_iff`. Second, the residue after the full variable list is exhausted contains only empty clauses (`finalAllEmpty`, by the pool-membership lemma `mem_catLits` against `sweep_complete`), and a residue is satisfiable exactly when it holds no empty clause (`sat_final_iff`). Chaining gives the main theorem:
 
 ```lean
 theorem decide_iff (cs : List Clause) :
@@ -63,10 +63,11 @@ The module `SFT.EchoContributions.PolySatElim` verifies under Lean 4.35.0 with 1
 
 - Maria Smith, *Classical P vs NP in Smithian Fold Theory: Progress Toward a Proof of P = NP*, DOI 10.5281/zenodo.24570933 — Section 9 frontier obligations and the classical SAT transport this decider answers.
 - Smithian Fold Theory SFTOE v1.0 formal corpus, DOI 10.5281/zenodo.25265019 — sealed discrete and encoding structures reused here.
+- Maria Smith (Ernos Labs), *SFT-v4-LEAN-VERIFIED repository (sealed model sources)*, https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED — sealed `SFT.*` source files (DynamicProgrammingTrace, DiscreteObjects, EncodingMaps, Host/Text) whose interfaces this module grounds on.
 - SFT claim SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008 — the conventional transport boundary requiring a genuine arbitrary-CNF decider with a polynomial resource proof.
 - SFT claim SFT-COMP-VALID-FAMOUS-BOUNDARY-010 — the census-to-unrestricted boundary discipline motivating explicit run-side accounting.
-- Lean 4.35.0 core library (`Init.Data.List`, `Init.Prelude`) — structural list and natural-number definitions only; no axioms are imported.
-- Szeider 2004, *The complexity of K-clique-free SAT instances* line of work on elimination-based decision procedures with bounded clause-variable difference — background motivation only; no result is imported.
+- Lean 4.35.0 core library, https://github.com/leanprover/lean4 (`Init.Data.List`, `Init.Prelude`) — structural list and natural-number definitions only; no axioms are imported.
+- Stefan Szeider, *Minimal unsatisfiable formulas with bounded clause-variable difference (JCSS 2004)*, https://ac.tuwien.ac.at/files/pub/szeider-jcss-2004.pdf — background motivation for elimination-based decision procedures with bounded clause-variable difference; cited only, no result imported.
 
 
 <!-- pagebreak -->
@@ -97,8 +98,8 @@ The module began from the steering to build a genuine polynomial-time arbitrary-
 | **Linked SFTOE v1.0 Claims** | `SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008`, `SFT-COMP-VALID-FAMOUS-BOUNDARY-010`, `SFT-COMP-CPLXX-FOLD-P-NP-SCOPE-007`, `SFT-COMP-CPLX-CONVENTIONAL-TRANSLATION-003` |
 | **Verified Theorems / Declarations** | `96` named theorem(s) (`108` kernel-audited incl. compiler equation/match helpers) / `197` declaration(s) |
 | **Lean Source SHA-256** | `cb524d4b833befe268de64beddd4cf38b02944e16a67a49d07b83749d2d0f2ed` |
-| **Compiled `.olean` SHA-256** | `51c08821d505bfbb019df1767425215591098c627ae942eea79e976d4ead683b` |
-| **Verified UTC** | `2026-12-31T19:50:22Z` |
+| **Compiled `.olean` SHA-256** | `55798e04974e3879852460d9014efcf35ffcbac6253a464eaf68edface435075` |
+| **Verified UTC** | `2026-12-31T20:41:43Z` |
 
 ### Kernel-Verified Theorems in This Module
 
@@ -201,28 +202,33 @@ The module began from the steering to build a genuine polynomial-time arbitrary-
 
 ### External Data, Studies & Web Access Provenance
 
-- **Provenance Ledger:** [`PolySatElim.sources.json`](./PolySatElim.sources.json) (`0` declared source(s), `64` recorded tool access(es))
+- **Provenance Ledger:** [`PolySatElim.sources.json`](./PolySatElim.sources.json) (`5` declared source(s), `64` recorded tool access(es))
+- **Maria Smith (Ernos Labs) (2026) Classical P vs NP in Smithian Fold Theory (SFT v3/v4): Progress Toward a Proof of P = NP** [used & cited] 10.5281/zenodo.24570933 *(accessed 2026-12-30)* — Section 9 frontier obligations and the classical SAT transport this decider answers; all fetched record files (manuscript.md, ClassicalSatPrefixTrace.lean, transport note, affine-autarky script, source manifests, API metadata) covered by this entry.
+- **Maria Smith (Ernos Labs) (2026) Smithian Fold Theory of Everything v1.0 (SFTOE v1.0) formal corpus** [used & cited] 10.5281/zenodo.25265019 *(accessed 2026-12-16)* — Sealed SFTOE v1.0 structures grounding this module (SFT.Mathematics.DiscreteObjects.has, SFT.InformationScience.EncodingMaps.lookupFirst) and the registered claim ledger.
+- **MettaMazza (2026) SFT-v4-LEAN-VERIFIED repository (sealed model sources)** [used & cited] https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED *(accessed 2026-12-29)* — Sealed SFT.* source files (DynamicProgrammingTrace, DiscreteObjects, EncodingMaps, Host/Text) inspected for exact interface signatures; all fetched raw files covered by this entry.
+- **leanprover (2024) Lean 4.35.0 core library** [used & cited] https://github.com/leanprover/lean4 *(accessed 2026-12-29)* — Core List/Nat/String definitions and structural lemmas used zero-axiom; all fetched core files covered by this entry; no axioms imported from core.
+- **Stefan Szeider (2004) Minimal unsatisfiable formulas with bounded clause-variable difference (JCSS 2004)** [used & cited] https://ac.tuwien.ac.at/files/pub/szeider-jcss-2004.pdf *(accessed 2026-12-23)* — Background motivation for elimination-based decision procedures with bounded clause-variable difference; cited in References only, no result imported.
 - **Additional Recorded External Accesses (not listed above):**
-- `web_fetch` `2026-12-30T23:12:22Z`: https://zenodo.org/records/24570933/files/frontier/manuscript.md?download=1 (`cited-in-paper`)
-- `web_fetch` `2026-12-30T23:12:37Z`: https://www.zenodo.org/api/records/24570933 (`uncited-external-access`)
-- `web_fetch` `2026-12-30T23:13:06Z`: https://zenodo.org/api/records/24570933/files/manuscript.md/content (`uncited-external-access`)
-- `web_fetch` `2026-12-29T04:03:42Z`: https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Computation/DynamicProgrammingTrace.lean (`uncited-external-access`)
-- `web_fetch` `2026-12-29T04:14:17Z`: https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/List/Basic.lean (`uncited-external-access`)
-- `web_fetch` `2026-12-29T04:14:17Z`: https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Mathematics/DiscreteObjects.lean (`uncited-external-access`)
-- `web_fetch` `2026-12-29T11:51:12Z`: https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/InformationScience/EncodingMaps.lean (`uncited-external-access`)
-- `web_fetch` `2026-12-29T15:31:22Z`: https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/BasicLemmas.lean (`uncited-external-access`)
-- `web_fetch` `2026-12-29T15:31:51Z`: https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/Basic.lean (`uncited-external-access`)
-- `web_fetch` `2026-12-29T16:55:42Z`: https://zenodo.org/records/24570933/files/frontier/ClassicalSatPrefixTrace.lean?download=1 (`cited-in-paper`)
-- `web_fetch` `2026-12-29T19:02:43Z`: https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Host/Text.lean (`uncited-external-access`)
-- `web_fetch` `2026-12-24T11:57:47Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Nat/Pair.lean (`uncited-external-access`)
-- `web_fetch` `2026-12-24T11:57:47Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/String/Basic.lean (`uncited-external-access`)
-- `web_fetch` `2026-12-24T12:23:44Z`: https://zenodo.org/records/24570933/files/frontier/classical_p_vs_np_transport.md?download=1 (`cited-in-paper`)
-- `web_fetch` `2026-12-24T12:23:44Z`: https://zenodo.org/records/24570933/files/frontier/classical_sat_affine_autarky.py?download=1 (`cited-in-paper`)
-- `web_fetch` `2026-12-24T12:25:22Z`: https://zenodo.org/records/24570933/files/manuscript.md?download=1 (`cited-in-paper`)
-- `web_fetch` `2026-12-23T22:16:26Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Sublist.lean (`uncited-external-access`)
-- `web_fetch` `2026-12-23T22:16:26Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Basic.lean (`uncited-external-access`)
-- `web_fetch` `2026-12-23T22:18:01Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Lemmas.lean (`uncited-external-access`)
-- `web_fetch` `2026-12-23T22:18:01Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Nodup.lean (`uncited-external-access`)
+- `web_fetch` `2026-12-30T23:12:22Z`: https://zenodo.org/records/24570933/files/frontier/manuscript.md?download=1 (`cited-and-logged`)
+- `web_fetch` `2026-12-30T23:12:37Z`: https://www.zenodo.org/api/records/24570933 (`cited-and-logged`)
+- `web_fetch` `2026-12-30T23:13:06Z`: https://zenodo.org/api/records/24570933/files/manuscript.md/content (`cited-and-logged`)
+- `web_fetch` `2026-12-29T04:03:42Z`: https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Computation/DynamicProgrammingTrace.lean (`cited-and-logged`)
+- `web_fetch` `2026-12-29T04:14:17Z`: https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/List/Basic.lean (`cited-and-logged`)
+- `web_fetch` `2026-12-29T04:14:17Z`: https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Mathematics/DiscreteObjects.lean (`cited-and-logged`)
+- `web_fetch` `2026-12-29T11:51:12Z`: https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/InformationScience/EncodingMaps.lean (`cited-and-logged`)
+- `web_fetch` `2026-12-29T15:31:22Z`: https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/BasicLemmas.lean (`cited-and-logged`)
+- `web_fetch` `2026-12-29T15:31:51Z`: https://raw.githubusercontent.com/leanprover/lean4/v4.35.0/src/Init/Data/String/Basic.lean (`cited-and-logged`)
+- `web_fetch` `2026-12-29T16:55:42Z`: https://zenodo.org/records/24570933/files/frontier/ClassicalSatPrefixTrace.lean?download=1 (`cited-and-logged`)
+- `web_fetch` `2026-12-29T19:02:43Z`: https://raw.githubusercontent.com/MettaMazza/SFT-v4-LEAN-VERIFIED/main/model/SFT/Host/Text.lean (`cited-and-logged`)
+- `web_fetch` `2026-12-24T11:57:47Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/Nat/Pair.lean (`cited-and-logged`)
+- `web_fetch` `2026-12-24T11:57:47Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/String/Basic.lean (`cited-and-logged`)
+- `web_fetch` `2026-12-24T12:23:44Z`: https://zenodo.org/records/24570933/files/frontier/classical_p_vs_np_transport.md?download=1 (`cited-and-logged`)
+- `web_fetch` `2026-12-24T12:23:44Z`: https://zenodo.org/records/24570933/files/frontier/classical_sat_affine_autarky.py?download=1 (`cited-and-logged`)
+- `web_fetch` `2026-12-24T12:25:22Z`: https://zenodo.org/records/24570933/files/manuscript.md?download=1 (`cited-and-logged`)
+- `web_fetch` `2026-12-23T22:16:26Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Sublist.lean (`cited-and-logged`)
+- `web_fetch` `2026-12-23T22:16:26Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Basic.lean (`cited-and-logged`)
+- `web_fetch` `2026-12-23T22:18:01Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Lemmas.lean (`cited-and-logged`)
+- `web_fetch` `2026-12-23T22:18:01Z`: https://raw.githubusercontent.com/leanprover/lean4/master/src/Init/Data/List/Nodup.lean (`cited-and-logged`)
 - **Original Reasoning & Tool-Access Trace:** [`PolySatElim.trace.json`](./PolySatElim.trace.json) (verbatim session reasoning traces, tool calls, and results bundled alongside Echo's retrospective `## My Reasoning Process` page)
 
 **Pretraining Provenance & Attribution Disclaimer:** Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them—whether or not absolute traceability through model weights can be proved.

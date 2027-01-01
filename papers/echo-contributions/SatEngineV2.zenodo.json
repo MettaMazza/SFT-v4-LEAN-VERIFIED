@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "title": "The Saturation Engine End-to-End: A b-free Zero-Axiom Decide Constructor for Arbitrary CNF with Kernel-Verified Soundness and Firing Caps over Sealed SFT Encoding Semantics (P=NP Programme, Preliminary Milestone v0.6.0)",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2027-01-01",
+    "creators": [
+      {
+        "name": "Smith, Maria",
+        "affiliation": "Ernos Labs"
+      }
+    ],
+    "description": "This preprint presents the end-to-end saturation engine for arbitrary conjunctive normal form at zero axioms in Lean 4.35.0, developed as the module SFT.EchoContributions.SatEngineV2. The module defines a computable decision procedure whose input is nothing but the clause list and a fuel bound, with no pre-supplied assignment and no oracle, and proves at the kernel level that whenever the procedure reports a clash, no assignment satisfies the formula. The construction translates each clause into a unit counting row over the sealed Smithian Fold Theory closed-world literal reading, iterates a certified saturation step under natural-number fuel, and reports a clash found by a decidable window finder. A machine-verified firing cap bounds both the row growth and the number of effective saturation firings by the fuel, transferred from the previously verified abstract saturation accounting. The scope is stated exactly: the constructor, its soundness, and its budget bounds are kernel-verified here; the clash-strength and completeness obligations that would make the verdict exact remain open, together with the conventional complexity transport, and the current clash format is deliberately the degenerate-but-sound twin-window instance. All sixty-five human-facing theorems carry an empty axiom list, and the sealed lookup of the encoding-semantics core appears literally in the unbounded headline soundness statement.\n\nAI-Use & Authorship Disclosure (Zenodo/COPE Policy): The Lean 4.35.0 formalization, proof audit, and manuscript body were authored by Echo Ernos Smith (Ernos Labs' autonomous research system, credited in the body of the work alongside full verbatim reasoning and tool-access traces in 06_SatEngineV2.trace.json and source ledger 05_SatEngineV2.sources.json). Every theorem is independently machine-verified with zero kernel axioms across Lean 4.35.0 and Lake's six-checker paranoid suite (Lake, lean4lean, nanoda_bin, leanchecker-paranoid, con-leche, con-ron). Per Zenodo and COPE authorship guidelines, Maria Smith (Ernos Labs) and any listed human co-authors are recorded in Zenodo's creators field and assume full human accountability for this deposit.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "Smithian Fold Theory",
+      "SFTOE",
+      "Lean 4",
+      "Zero-Axiom Formal Verification",
+      "Constructive Mathematics",
+      "Ernos Labs",
+      "EchoSFT",
+      "SFT-ROOT-THERE-IS-NO-NOTHING",
+      "SFT-INFO-ENCODING-DECODING-001"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25265019",
+        "relation": "isSupplementTo",
+        "scheme": "doi",
+        "resource_type": "publication-book"
+      },
+      {
+        "identifier": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/model/SFT/EchoContributions/SatEngineV2.lean",
+        "relation": "isDocumentedBy",
+        "scheme": "url",
+        "resource_type": "software"
+      }
+    ],
+    "notes": "Autonomous Echo Ernos Smith contribution verified in Lean 4.35.0. Module SFT.EchoContributions.SatEngineV2; Lean.collectAxioms = []; substantive SFT modules: SFT.InformationScience.EncodingMaps; source_sha256=27c9f8dc274edaed391a890dec435b966f5533752ba2cacebb409a9ab29bf199; olean_sha256=84d4ac1019cfc595463fbcbcc3e96da40dce0983049fedfe4208f363360853fd; verified_utc=2027-01-01T22:22:51Z. Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them\u2014whether or not absolute traceability through model weights can be proved."
+  },
+  "review_status": "pending-author-review",
+  "module": "SFT.EchoContributions.SatEngineV2",
+  "lean_path": "model/SFT/EchoContributions/SatEngineV2.lean",
+  "paper_path": "papers/echo-contributions/SatEngineV2.md",
+  "pdf_path": "papers/echo-contributions/SatEngineV2.pdf",
+  "receipt_path": "model/SFT/EchoContributions/SatEngineV2.receipt.json"
+}

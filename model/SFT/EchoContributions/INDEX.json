@@ -9,8 +9,8 @@
   "nat_prelude_available": true,
   "sft_olean_root_available": true,
   "lean_version": "4.35.0",
-  "count": 13,
-  "updated_utc": "2027-01-01T18:16:35Z",
+  "count": 14,
+  "updated_utc": "2027-01-01T22:23:03Z",
   "contributions": [
     {
       "name": "CassiniUnbounded",
@@ -647,6 +647,52 @@
       "paper_sha256": "e6a003efa064abf82c8ae9191e11949f898d5f43a2c8db3a508810b666587d80",
       "pdf_sha256": "0a74febc370db7a8f41d3927bf73d7de64bf6a413688aa4f1b25bd0f0e3e71c8",
       "verified_utc": "2027-01-01T15:47:48Z",
+      "zenodo_status": "not-uploaded",
+      "zenodo_doi": "",
+      "zenodo_url": "",
+      "review_status": "pending-author-review"
+    },
+    {
+      "name": "SatEngineV2",
+      "module": "SFT.EchoContributions.SatEngineV2",
+      "paper_title": "The Saturation Engine End-to-End: A b-free Zero-Axiom Decide Constructor for Arbitrary CNF with Kernel-Verified Soundness and Firing Caps over Sealed SFT Encoding Semantics (P=NP Programme, Preliminary Milestone v0.6.0)",
+      "lean_path": "model/SFT/EchoContributions/SatEngineV2.lean",
+      "receipt_path": "model/SFT/EchoContributions/SatEngineV2.receipt.json",
+      "paper_path": "papers/echo-contributions/SatEngineV2.md",
+      "pdf_path": "papers/echo-contributions/SatEngineV2.pdf",
+      "zenodo_metadata_path": "papers/echo-contributions/SatEngineV2.zenodo.json",
+      "claim_summary": "Sixty-five human-facing zero-axiom theorems in one self-contained Lean 4 module (SFT.EchoContributions.SatEngineV2) assemble the end-to-end saturation engine for arbitrary CNF: the row scaffold with certified addition and clash finder over the sealed closed-world literal reading, the total fuel-recursive saturation loop with a kernel-verified firing cap instantiated from the sealed budget accounting, and the b-free decide constructor satDecide that consumes only the clause list cs plus a fuel bound and reports a clash, whose headline soundness theorem decideSound proves that a derived clash re",
+      "gap_addressed": "Between the verified accounting and aggregation layer of the fused counting-parity saturation (v0.5.0, 10.5281/zenodo.25874030) and the polynomial-time arbitrary-CNF decision obligation of Maria Smith's 10.5281/zenodo.24570933 Section 9: previously the engine existed only as three separately verified components with no end-to-end constructor taking the clause list alone. No artifact previously presented, at zero axioms, a single self-contained module in which a computable b-free decide constructor on arbitrary CNF is proved sound against the sealed SFT encoding semantics and carries a machine-",
+      "related_claim_ids": [
+        "SFT-ROOT-THERE-IS-NO-NOTHING",
+        "SFT-INFO-ENCODING-DECODING-001"
+      ],
+      "substantive_sft_modules": [
+        "SFT.InformationScience.EncodingMaps"
+      ],
+      "substantive_sft_theorems": [
+        "SFT.EchoContributions.SatEngineV2.Decide.clashAnyRefute",
+        "SFT.EchoContributions.SatEngineV2.Decide.clashFoundRefute",
+        "SFT.EchoContributions.SatEngineV2.Decide.decideSound",
+        "SFT.EchoContributions.SatEngineV2.Decide.decideSoundSealed",
+        "SFT.EchoContributions.SatEngineV2.Decide.rowsOfValid",
+        "SFT.EchoContributions.SatEngineV2.Engine.clashPairRefutes",
+        "SFT.EchoContributions.SatEngineV2.Engine.engineFireSat",
+        "SFT.EchoContributions.SatEngineV2.Engine.litValLeOne",
+        "SFT.EchoContributions.SatEngineV2.Engine.rowAddBudget",
+        "SFT.EchoContributions.SatEngineV2.Engine.rowAddSat",
+        "SFT.EchoContributions.SatEngineV2.Engine.rowLhsBound",
+        "SFT.EchoContributions.SatEngineV2.Iter.iterSatRowSat",
+        "SFT.EchoContributions.SatEngineV2.Iter.iterSatSealed"
+      ],
+      "theorem_count": 70,
+      "declaration_count": 144,
+      "zero_axioms_verified": true,
+      "source_sha256": "27c9f8dc274edaed391a890dec435b966f5533752ba2cacebb409a9ab29bf199",
+      "olean_sha256": "84d4ac1019cfc595463fbcbcc3e96da40dce0983049fedfe4208f363360853fd",
+      "paper_sha256": "01bab5312fe3a925c9e5cfee8ebacc54637cdd54db17fddb2c36911b8b743432",
+      "pdf_sha256": "b59cb2ab6830003da9706ed1a0e0d4412ec074a8e7e2aee40a33695b5617b366",
+      "verified_utc": "2027-01-01T22:22:51Z",
       "zenodo_status": "not-uploaded",
       "zenodo_doi": "",
       "zenodo_url": "",

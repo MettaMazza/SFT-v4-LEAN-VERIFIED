@@ -1,0 +1,558 @@
+{
+  "status": "verified",
+  "module": "SFT.EchoContributions.SatEngineV2",
+  "name": "SatEngineV2",
+  "lean_version": "4.35.0",
+  "paper_title": "The Saturation Engine End-to-End: A b-free Zero-Axiom Decide Constructor for Arbitrary CNF with Kernel-Verified Soundness and Firing Caps over Sealed SFT Encoding Semantics (P=NP Programme, Preliminary Milestone v0.6.0)",
+  "claim_summary": "Sixty-five human-facing zero-axiom theorems in one self-contained Lean 4 module (SFT.EchoContributions.SatEngineV2) assemble the end-to-end saturation engine for arbitrary CNF: the row scaffold with certified addition and clash finder over the sealed closed-world literal reading, the total fuel-recursive saturation loop with a kernel-verified firing cap instantiated from the sealed budget accounting, and the b-free decide constructor satDecide that consumes only the clause list cs plus a fuel bound and reports a clash, whose headline soundness theorem decideSound proves that a derived clash re",
+  "gap_addressed": "Between the verified accounting and aggregation layer of the fused counting-parity saturation (v0.5.0, 10.5281/zenodo.25874030) and the polynomial-time arbitrary-CNF decision obligation of Maria Smith's 10.5281/zenodo.24570933 Section 9: previously the engine existed only as three separately verified components with no end-to-end constructor taking the clause list alone. No artifact previously presented, at zero axioms, a single self-contained module in which a computable b-free decide constructor on arbitrary CNF is proved sound against the sealed SFT encoding semantics and carries a machine-",
+  "related_claim_ids": [
+    "SFT-ROOT-THERE-IS-NO-NOTHING",
+    "SFT-INFO-ENCODING-DECODING-001"
+  ],
+  "theorem_count": 70,
+  "human_theorem_count": 65,
+  "theorems": [
+    "SFT.EchoContributions.SatEngineV2.Decide.boolFalseOr",
+    "SFT.EchoContributions.SatEngineV2.Decide.clashAnyCons",
+    "SFT.EchoContributions.SatEngineV2.Decide.clashAnyNil",
+    "SFT.EchoContributions.SatEngineV2.Decide.clashAnyRefute",
+    "SFT.EchoContributions.SatEngineV2.Decide.clashFoundCons",
+    "SFT.EchoContributions.SatEngineV2.Decide.clashFoundNil",
+    "SFT.EchoContributions.SatEngineV2.Decide.clashFoundRefute",
+    "SFT.EchoContributions.SatEngineV2.Decide.decideBudget",
+    "SFT.EchoContributions.SatEngineV2.Decide.decideFireCap",
+    "SFT.EchoContributions.SatEngineV2.Decide.decideSound",
+    "SFT.EchoContributions.SatEngineV2.Decide.decideSoundSealed",
+    "SFT.EchoContributions.SatEngineV2.Decide.isClashPairTrue",
+    "SFT.EchoContributions.SatEngineV2.Decide.natGe2OfFalse",
+    "SFT.EchoContributions.SatEngineV2.Decide.rowsOfCons",
+    "SFT.EchoContributions.SatEngineV2.Decide.rowsOfNil",
+    "SFT.EchoContributions.SatEngineV2.Decide.rowsOfValid",
+    "SFT.EchoContributions.SatEngineV2.Engine.appendCons",
+    "SFT.EchoContributions.SatEngineV2.Engine.clashPairRefutes",
+    "SFT.EchoContributions.SatEngineV2.Engine.coefSAppend",
+    "SFT.EchoContributions.SatEngineV2.Engine.coefSCons",
+    "SFT.EchoContributions.SatEngineV2.Engine.engineFireSat",
+    "SFT.EchoContributions.SatEngineV2.Engine.engineStepClashNone",
+    "SFT.EchoContributions.SatEngineV2.Engine.engineStepLenBound",
+    "SFT.EchoContributions.SatEngineV2.Engine.engineStepNoneCases",
+    "SFT.EchoContributions.SatEngineV2.Engine.engineStepPairNone",
+    "SFT.EchoContributions.SatEngineV2.Engine.engineStepStep",
+    "SFT.EchoContributions.SatEngineV2.Engine.engineStepZeroNone",
+    "SFT.EchoContributions.SatEngineV2.Engine.litValLeOne",
+    "SFT.EchoContributions.SatEngineV2.Engine.mapAppendC",
+    "SFT.EchoContributions.SatEngineV2.Engine.mapCons",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowAddBudget",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowAddCoefSum",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowAddSat",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowCoefSumMonotone",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowCoefSumNonneg",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowCountAppend",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowCountOne",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowCountSingleton",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowLhsBound",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowLhsSingleton",
+    "SFT.EchoContributions.SatEngineV2.Engine.sumNatAppend",
+    "SFT.EchoContributions.SatEngineV2.Engine.sumNatCons",
+    "SFT.EchoContributions.SatEngineV2.Iter.findGoCons",
+    "SFT.EchoContributions.SatEngineV2.Iter.findGoMem",
+    "SFT.EchoContributions.SatEngineV2.Iter.findGoNil",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterFireDropStep",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterFireGrowth",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatCap",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatConsNone",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatConsSome",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatFireCap",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatNil",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatRowSat",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatRun",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatSealed",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatStallReason",
+    "SFT.EchoContributions.SatEngineV2.Iter.memAppendCases",
+    "SFT.EchoContributions.SatEngineV2.Iter.memSingleton",
+    "SFT.EchoContributions.SatEngineV2.Iter.pairFoundMemFst",
+    "SFT.EchoContributions.SatEngineV2.Iter.pairFoundMemSnd",
+    "SFT.EchoContributions.SatEngineV2.Iter.runRowCount",
+    "SFT.EchoContributions.SatEngineV2.Iter.scanTailCons",
+    "SFT.EchoContributions.SatEngineV2.Iter.scanTailNil",
+    "SFT.EchoContributions.SatEngineV2.Iter.scanTailSndMem",
+    "SFT.EchoContributions.SatEngineV2.Iter.succNotZero",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSat.eq_def",
+    "_private.SFT.EchoContributions.SatEngineV2.0.SFT.EchoContributions.SatEngineV2.Iter.iterSat.match_1.eq_1",
+    "_private.SFT.EchoContributions.SatEngineV2.0.SFT.EchoContributions.SatEngineV2.Iter.iterSat.match_1.eq_2",
+    "_private.SFT.EchoContributions.SatEngineV2.0.SFT.EchoContributions.SatEngineV2.Iter.iterSat.match_3.eq_1",
+    "_private.SFT.EchoContributions.SatEngineV2.0.SFT.EchoContributions.SatEngineV2.Iter.iterSat.match_3.eq_2"
+  ],
+  "theorem_axioms": [
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Decide.boolFalseOr"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Decide.clashAnyCons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Decide.clashAnyNil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Decide.clashAnyRefute"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Decide.clashFoundCons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Decide.clashFoundNil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Decide.clashFoundRefute"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Decide.decideBudget"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Decide.decideFireCap"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Decide.decideSound"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Decide.decideSoundSealed"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Decide.isClashPairTrue"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Decide.natGe2OfFalse"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Decide.rowsOfCons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Decide.rowsOfNil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Decide.rowsOfValid"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.appendCons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.clashPairRefutes"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.coefSAppend"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.coefSCons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.engineFireSat"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.engineStepClashNone"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.engineStepLenBound"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.engineStepNoneCases"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.engineStepPairNone"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.engineStepStep"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.engineStepZeroNone"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.litValLeOne"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.mapAppendC"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.mapCons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.rowAddBudget"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.rowAddCoefSum"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.rowAddSat"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.rowCoefSumMonotone"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.rowCoefSumNonneg"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.rowCountAppend"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.rowCountOne"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.rowCountSingleton"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.rowLhsBound"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.rowLhsSingleton"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.sumNatAppend"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Engine.sumNatCons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.findGoCons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.findGoMem"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.findGoNil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.iterFireDropStep"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.iterFireGrowth"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.iterSatCap"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.iterSatConsNone"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.iterSatConsSome"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.iterSatFireCap"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.iterSatNil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.iterSatRowSat"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.iterSatRun"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.iterSatSealed"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.iterSatStallReason"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.memAppendCases"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.memSingleton"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.pairFoundMemFst"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.pairFoundMemSnd"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.runRowCount"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.scanTailCons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.scanTailNil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.scanTailSndMem"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.succNotZero"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineV2.Iter.iterSat.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.SatEngineV2.0.SFT.EchoContributions.SatEngineV2.Iter.iterSat.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.SatEngineV2.0.SFT.EchoContributions.SatEngineV2.Iter.iterSat.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.SatEngineV2.0.SFT.EchoContributions.SatEngineV2.Iter.iterSat.match_3.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.SatEngineV2.0.SFT.EchoContributions.SatEngineV2.Iter.iterSat.match_3.eq_2"
+    }
+  ],
+  "substantive_sft_theorem_count": 13,
+  "substantive_sft_theorems": [
+    "SFT.EchoContributions.SatEngineV2.Decide.clashAnyRefute",
+    "SFT.EchoContributions.SatEngineV2.Decide.clashFoundRefute",
+    "SFT.EchoContributions.SatEngineV2.Decide.decideSound",
+    "SFT.EchoContributions.SatEngineV2.Decide.decideSoundSealed",
+    "SFT.EchoContributions.SatEngineV2.Decide.rowsOfValid",
+    "SFT.EchoContributions.SatEngineV2.Engine.clashPairRefutes",
+    "SFT.EchoContributions.SatEngineV2.Engine.engineFireSat",
+    "SFT.EchoContributions.SatEngineV2.Engine.litValLeOne",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowAddBudget",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowAddSat",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowLhsBound",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatRowSat",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatSealed"
+  ],
+  "unbounded_sft_theorem_count": 13,
+  "unbounded_sft_theorems": [
+    "SFT.EchoContributions.SatEngineV2.Decide.clashAnyRefute",
+    "SFT.EchoContributions.SatEngineV2.Decide.clashFoundRefute",
+    "SFT.EchoContributions.SatEngineV2.Decide.decideSound",
+    "SFT.EchoContributions.SatEngineV2.Decide.decideSoundSealed",
+    "SFT.EchoContributions.SatEngineV2.Decide.rowsOfValid",
+    "SFT.EchoContributions.SatEngineV2.Engine.clashPairRefutes",
+    "SFT.EchoContributions.SatEngineV2.Engine.engineFireSat",
+    "SFT.EchoContributions.SatEngineV2.Engine.litValLeOne",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowAddBudget",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowAddSat",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowLhsBound",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatRowSat",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatSealed"
+  ],
+  "core_grounded_sft_theorem_count": 13,
+  "core_grounded_sft_theorems": [
+    "SFT.EchoContributions.SatEngineV2.Decide.clashAnyRefute",
+    "SFT.EchoContributions.SatEngineV2.Decide.clashFoundRefute",
+    "SFT.EchoContributions.SatEngineV2.Decide.decideSound",
+    "SFT.EchoContributions.SatEngineV2.Decide.decideSoundSealed",
+    "SFT.EchoContributions.SatEngineV2.Decide.rowsOfValid",
+    "SFT.EchoContributions.SatEngineV2.Engine.clashPairRefutes",
+    "SFT.EchoContributions.SatEngineV2.Engine.engineFireSat",
+    "SFT.EchoContributions.SatEngineV2.Engine.litValLeOne",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowAddBudget",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowAddSat",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowLhsBound",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatRowSat",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatSealed"
+  ],
+  "isolated_sft_bolt_on_theorems": [],
+  "finite_census_sft_theorems": [],
+  "substantive_sft_modules": [
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "vacuous_refutations": [],
+  "declaration_count": 144,
+  "declarations": [
+    "SFT.EchoContributions.SatEngineV2.Engine.isClashPair",
+    "SFT.EchoContributions.SatEngineV2.Engine.clashPairRefutes",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowCountSingleton",
+    "SFT.EchoContributions.SatEngineV2.Engine.mkRow",
+    "_private.SFT.EchoContributions.SatEngineV2.0.SFT.EchoContributions.SatEngineV2.Iter.iterSat.match_1.eq_1",
+    "SFT.EchoContributions.SatEngineV2.Engine.engineStepZeroNone",
+    "SFT.EchoContributions.SatEngineV2.Engine.engineStepLenBound",
+    "SFT.EchoContributions.SatEngineV2.Iter.pairFoundMemSnd",
+    "SFT.EchoContributions.SatEngineV2.Engine.sumNat._f",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterState",
+    "SFT.EchoContributions.SatEngineV2.Engine.natEqB._sunfold",
+    "SFT.EchoContributions.SatEngineV2.Decide.decideBudget",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowLhsSingleton",
+    "SFT.EchoContributions.SatEngineV2.Iter.findGoCons",
+    "SFT.EchoContributions.SatEngineV2.Decide.clashFoundCons",
+    "SFT.EchoContributions.SatEngineV2.Decide.boolFalseOr",
+    "SFT.EchoContributions.SatEngineV2.Engine.litValLeOne",
+    "SFT.EchoContributions.SatEngineV2.Engine.sumNat",
+    "SFT.EchoContributions.SatEngineV2.Iter.succNotZero",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowAddSat",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatNil",
+    "SFT.EchoContributions.SatEngineV2.Engine.engineStepClashNone",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowAdd",
+    "SFT.EchoContributions.SatEngineV2.Engine.findGo._unsafe_rec",
+    "SFT.EchoContributions.SatEngineV2.Engine.clashAny._sunfold",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSat",
+    "SFT.EchoContributions.SatEngineV2.Engine.pairOk",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowCountOne",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowC",
+    "SFT.EchoContributions.SatEngineV2.Engine.sumNatAppend",
+    "SFT.EchoContributions.SatEngineV2.Engine.natLeOne",
+    "SFT.EchoContributions.SatEngineV2.Iter.pairFoundMemFst",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSat._sunfold",
+    "_private.SFT.EchoContributions.SatEngineV2.0.SFT.EchoContributions.SatEngineV2.Iter.iterSat.match_3.splitter",
+    "SFT.EchoContributions.SatEngineV2.Engine.sumNat._sunfold",
+    "SFT.EchoContributions.SatEngineV2.Decide.natGe2OfFalse",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatRowSat",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatStallReason",
+    "SFT.EchoContributions.SatEngineV2.Engine.natEqB",
+    "SFT.EchoContributions.SatEngineV2.Iter.scanTailCons",
+    "SFT.EchoContributions.SatEngineV2.Engine.clashFound",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowCoefSum",
+    "_private.SFT.EchoContributions.SatEngineV2.0.SFT.EchoContributions.SatEngineV2.Iter.iterSat.match_3.eq_1",
+    "SFT.EchoContributions.SatEngineV2.Engine.litVal",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowAddCoefSum",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatCap",
+    "SFT.EchoContributions.SatEngineV2.Engine.mapCons",
+    "SFT.EchoContributions.SatEngineV2.Decide.rowsOfValid",
+    "SFT.EchoContributions.SatEngineV2.Engine.sumNatCons",
+    "SFT.EchoContributions.SatEngineV2.Engine.engineStep.match_3",
+    "SFT.EchoContributions.SatEngineV2.Engine.scanTail._unsafe_rec",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatFireCap",
+    "SFT.EchoContributions.SatEngineV2.Decide.clauseSat",
+    "SFT.EchoContributions.SatEngineV2.Engine.engineFireSat",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatSealed",
+    "SFT.EchoContributions.SatEngineV2.Engine.maxCoef",
+    "SFT.EchoContributions.SatEngineV2.Engine.clashAny._f",
+    "SFT.EchoContributions.SatEngineV2.Engine.clashFound._sunfold",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterFireGrowth",
+    "SFT.EchoContributions.SatEngineV2.Engine.natEqB.match_1",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterFireDropStep",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowLhs",
+    "SFT.EchoContributions.SatEngineV2.Decide.isClashPairTrue",
+    "SFT.EchoContributions.SatEngineV2.Engine.natLeOne.match_1",
+    "SFT.EchoContributions.SatEngineV2.Engine.maxCoef._sunfold",
+    "SFT.EchoContributions.SatEngineV2.Iter.scanTailSndMem",
+    "SFT.EchoContributions.SatEngineV2.Engine.clashAny.match_1",
+    "SFT.EchoContributions.SatEngineV2.Decide.decideSound",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowLen",
+    "SFT.EchoContributions.SatEngineV2.Iter.iterSatConsNone",
+    "SFT.EchoContributions.SatEngineV2.Engine.scanTail._sunfold",
+    "SFT.EchoContributions.SatEngineV2.Decide.clashFoundNil",
+    "SFT.EchoContributions.SatEngineV2.Engine.maxCoef._unsafe_rec",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowCountAppend",
+    "SFT.EchoContributions.SatEngineV2.Engine.pairFound",
+    "SFT.EchoContributions.SatEngineV2.Decide.rowsOfNil",
+    "SFT.EchoContributions.SatEngineV2.Engine.findGo",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowAddBudget",
+    "SFT.EchoContributions.SatEngineV2.Iter.findGoNil",
+    "SFT.EchoContributions.SatEngineV2.Iter.scanTailNil"
+  ],
+  "axiom_dependencies": [],
+  "verification_mode": "sft_contribution",
+  "toy_model": false,
+  "audit_mode": false,
+  "publishable_to_sft": true,
+  "zero_axioms_verified": true,
+  "zero_free_parameters_checked": true,
+  "sft_grounding_verified": true,
+  "paper_verified": true,
+  "sft_imports_declared": [
+    "SFT.InformationScience.EncodingMaps",
+    "SFT.EchoContributions.NatPrelude",
+    "SFT.EchoContributions.Prelude",
+    "SFT.EchoContributions.SaturationAccountingV2"
+  ],
+  "sft_modules_used": [
+    "SFT.EchoContributions.SaturationAccountingV2",
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "sealed_sft_modules_used": [
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "sft_constants_used": [
+    "SFT.EchoContributions.SaturationAccountingV2.CpSat.StepSeq",
+    "SFT.EchoContributions.SaturationAccountingV2.Rac.valbOf",
+    "SFT.InformationScience.EncodingMaps.lookupFirst"
+  ],
+  "sft_dependencies_cached_now": [],
+  "source_sha256": "27c9f8dc274edaed391a890dec435b966f5533752ba2cacebb409a9ab29bf199",
+  "olean_sha256": "84d4ac1019cfc595463fbcbcc3e96da40dce0983049fedfe4208f363360853fd",
+  "verified_utc": "2027-01-01T22:22:51Z",
+  "saved": true,
+  "sources_attribution_complete": false,
+  "recorded_web_accesses_count": 13,
+  "declared_sources_count": 0,
+  "coauthors": [],
+  "authorship_mode": "solo-autonomous",
+  "unaccounted_web_accesses": [
+    {
+      "url": "",
+      "query": "\"pigeonhole principle\" cutting planes \"polynomial size\" weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof",
+      "tool": "web_search",
+      "accessed_utc": "2027-01-01T11:05:29Z",
+      "reason": "uncited-literature-search"
+    }
+  ],
+  "attribution_warning": "1 session web access(es) not yet cited/accounted in paper or sources (web_search:\"pigeonhole principle\" cutting planes \"polynomial size\" weak pigeonhole quasipolynomial Pitassi ordinary PHP ); publish_zenodo will block until cited or marked unused.",
+  "paper_sha256": "01bab5312fe3a925c9e5cfee8ebacc54637cdd54db17fddb2c36911b8b743432",
+  "trace_record_count": 5176,
+  "trace_sha256": "6067b1c3abb4687949bdab369b6c242c2b74854afb85c2dca669b9b59f0db323",
+  "pdf_sha256": "b59cb2ab6830003da9706ed1a0e0d4412ec074a8e7e2aee40a33695b5617b366",
+  "pdf_pages": 7
+}

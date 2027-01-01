@@ -12,7 +12,8 @@ open SFT.EchoContributions.NatPrelude
 -- arbitrary CNF. Namespace CpSat carries the search-side budgets,
 -- Rac carries root aggregation and window-clash certificates,
 -- Core carries the case-split composition core (margin forcing,
--- certified substitution, identity-row exactness, parent clash).
+-- certified substitution, identity-row exactness, parent clash)
+-- and the closure theorems over arbitrary forcing-chain lists.
 
 namespace CpSat
 
@@ -242,7 +243,7 @@ theorem satBudgetBound (b : List (Nat × Bool)) (i1 i2 : Ineq) :
   rw [lhsEvalAppend b i1.1 i2.1]
   exact nat_add_le_add (lhsBudget b i1.1) (lhsBudget b i2.1)
 
--- Division-step budget: quotients certified against their paired
+-- Division-step budget (V3): quotients certified against their paired
 -- coefficients (each q ≤ d · c, the ceiling-quotient invariant of a
 -- division firing) keep the coefficient sum linear in the parent budget:
 -- additive slack per firing, polynomial over polynomially many firings.
@@ -601,7 +602,8 @@ namespace Core
 -- parent clash. This namespace formalizes the engine over ARBITRARY
 -- coefficient/literal row lists: margin forcing, identity-row
 -- exactness, certified addition validity, one- and two-step bound
--- substitution, and the parent clash conclusion.
+-- substitution, the closure theorems over arbitrary forcing-chain
+-- lists, and the parent clash conclusion.
 
 open Rac
 
@@ -689,6 +691,86 @@ theorem twoStepBound : ∀ (v w U1 U2 : Nat),
     rw [Nat.sub_self, Nat.zero_add]
     exact Nat.le_trans (Nat.le_add_right U1 1)
       (Nat.le_add_right (U1 + 1) U2)
+
+-- Forcing chains of arbitrary length. An edge (α, u) records a certified
+-- bounding row α * (1 - v_next) + u: the pin coefficient α, the row's own
+-- right-hand mass u, and the complement slack of the successor value.
+def ChainRows : Nat → List (Nat × Nat) → Nat → Prop
+  | v, [], w => v ≤ w
+  | v, ⟨α, u⟩ :: rest, w =>
+      ∃ v' : Nat, v' ≤ 1 ∧ v ≤ α * (1 - v') + u ∧ ChainRows v' rest w
+
+-- Closure theorem over arbitrary chain lists: every chain composes to the
+-- terminal bound with worst-case unit slack (α + u) contributed per edge.
+theorem chainClosure : ∀ (v : Nat) (es : List (Nat × Nat)) (w : Nat),
+    ChainRows v es w →
+    v ≤ w + sumNat (List.map (fun e : Nat × Nat => e.1 + e.2) es) := by
+  intro v es
+  induction es with
+  | nil =>
+      intro w h
+      show v ≤ w + 0
+      rw [Nat.add_zero]
+      exact h
+  | cons ea r ih =>
+      cases ea with
+      | mk α u =>
+          intro w h
+          obtain ⟨v', hv'1, hedge, hrest⟩ := h
+          obtain rfl | rfl := notLeOne v' hv'1
+          · rw [Nat.sub_zero, Nat.mul_one] at hedge
+            show v ≤ w + (α + u + sumNat
+              (List.map (fun p : Nat × Nat => p.1 + p.2) r))
+            exact Nat.le_trans hedge
+              (Nat.le_trans (Nat.le_add_right (α + u)
+                 (sumNat (List.map (fun p : Nat × Nat => p.1 + p.2) r)))
+                 (Nat.le_add_left
+                   ((α + u) + sumNat (List.map (fun p : Nat × Nat => p.1 + p.2) r)) w))
+          · rw [Nat.sub_self, Nat.mul_zero, Nat.zero_add] at hedge
+            show v ≤ w + (α + u + sumNat
+              (List.map (fun p : Nat × Nat => p.1 + p.2) r))
+            exact Nat.le_trans hedge
+              (Nat.le_trans
+                (Nat.le_trans
+                  (Eq.mp (congrArg (fun t => u ≤ t) (Eq.symm (Nat.add_comm α u)))
+                    (Nat.le_add_right u α))
+                  (Nat.le_add_right (α + u)
+                    (sumNat (List.map (fun p : Nat × Nat => p.1 + p.2) r))))
+                (Nat.le_add_left
+                  ((α + u) + sumNat (List.map (fun p : Nat × Nat => p.1 + p.2) r)) w))
+
+-- Pinned chains: margin forcing (oneLeUnitOfVal) certifies each successor
+-- value equal to 1, annihilating every complement slack.
+def ChainPinned : Nat → List (Nat × Nat) → Nat → Prop
+  | v, [], w => v ≤ w
+  | v, ⟨α, u⟩ :: rest, w =>
+      ∃ v' : Nat, v' = 1 ∧ v ≤ α * (1 - v') + u ∧ ChainPinned v' rest w
+
+-- Clean absorption over arbitrary chain lists: when every successor is
+-- pinned to 1, every pin coefficient is annihilated and the composed bound
+-- carries exactly the sum of the rows' own right-hand masses.
+theorem chainAbsorb : ∀ (v : Nat) (es : List (Nat × Nat)) (w : Nat),
+    ChainPinned v es w →
+    v ≤ w + sumNat (List.map (fun e : Nat × Nat => e.2) es) := by
+  intro v es
+  induction es with
+  | nil =>
+      intro w h
+      show v ≤ w + 0
+      rw [Nat.add_zero]
+      exact h
+  | cons ea r ih =>
+      cases ea with
+      | mk α u =>
+          intro w h
+          obtain ⟨_, rfl, hedge, hrest⟩ := h
+          rw [Nat.sub_self, Nat.mul_zero, Nat.zero_add] at hedge
+          show v ≤ w + (u + sumNat (List.map (fun p : Nat × Nat => p.2) r))
+          exact Nat.le_trans hedge
+            (Nat.le_trans (Nat.le_add_right u
+               (sumNat (List.map (fun p : Nat × Nat => p.2) r)))
+              (Nat.le_add_left
+                 (u + sumNat (List.map (fun p : Nat × Nat => p.2) r)) w))
 
 theorem caseSplitUnsat : ∀ (β β' : Nat) (b : List (Nat × Bool)) (x : Nat),
     1 ≤ β → 1 ≤ β' →

@@ -1,0 +1,537 @@
+{
+  "status": "verified",
+  "module": "SFT.EchoContributions.CpInterleavedCore",
+  "name": "CpInterleavedCore",
+  "lean_version": "4.35.0",
+  "paper_title": "The Fused Interleaved Cutting-Planes\u2013Gaussian Refuter over Arbitrary CNF: Zero-Axiom Soundness of the Joint Derivation System",
+  "claim_summary": "A single interleaved derivation system fusing cutting-planes-style counting rows, F_2-ideal Gaussian polynomials, and two cross-rules over arbitrary CNF is proved sound, with both clash forms refuting all Boolean models, in zero-axiom Lean 4.35.0 grounded in sealed SFT literal semantics.",
+  "gap_addressed": "Prior verified halves (CpRefuterCore, CpGaussCore, CpFusionCore) proved each rule family separately; no artifact previously proved soundness of interleaved derivations that switch between the CP and Gaussian halves through the tight-pair and parity-bound cross-rules, which is the exact shape a polynomial fused decision procedure would take.",
+  "related_claim_ids": [
+    "SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008",
+    "SFT-COMP-VALID-FAMOUS-BOUNDARY-010"
+  ],
+  "theorem_count": 41,
+  "human_theorem_count": 40,
+  "theorems": [
+    "SFT.EchoContributions.CpInterleavedCore.DerF.brecOn",
+    "SFT.EchoContributions.CpInterleavedCore.Fact.cp.sizeOf_spec",
+    "SFT.EchoContributions.CpInterleavedCore.Fact.par.sizeOf_spec",
+    "SFT.EchoContributions.CpInterleavedCore.Fact.pl.sizeOf_spec",
+    "SFT.EchoContributions.CpInterleavedCore.Poly.add.sizeOf_spec",
+    "SFT.EchoContributions.CpInterleavedCore.Poly.atom.sizeOf_spec",
+    "SFT.EchoContributions.CpInterleavedCore.Poly.brecOn.eq",
+    "SFT.EchoContributions.CpInterleavedCore.Poly.mul.sizeOf_spec",
+    "SFT.EchoContributions.CpInterleavedCore.Poly.one.sizeOf_spec",
+    "SFT.EchoContributions.CpInterleavedCore.Poly.zero.sizeOf_spec",
+    "SFT.EchoContributions.CpInterleavedCore.addLeCancelRight",
+    "SFT.EchoContributions.CpInterleavedCore.addReorder",
+    "SFT.EchoContributions.CpInterleavedCore.appendCons",
+    "SFT.EchoContributions.CpInterleavedCore.atvBridge",
+    "SFT.EchoContributions.CpInterleavedCore.atvEq",
+    "SFT.EchoContributions.CpInterleavedCore.atvNeg",
+    "SFT.EchoContributions.CpInterleavedCore.atvPos",
+    "SFT.EchoContributions.CpInterleavedCore.clauseSat",
+    "SFT.EchoContributions.CpInterleavedCore.ffNeTT",
+    "SFT.EchoContributions.CpInterleavedCore.flipComplement",
+    "SFT.EchoContributions.CpInterleavedCore.fusedClashG",
+    "SFT.EchoContributions.CpInterleavedCore.fusedClashUnsat",
+    "SFT.EchoContributions.CpInterleavedCore.fusionSoundness",
+    "SFT.EchoContributions.CpInterleavedCore.lhsEvalCons",
+    "SFT.EchoContributions.CpInterleavedCore.lhsEvalNil",
+    "SFT.EchoContributions.CpInterleavedCore.lhsEval_append",
+    "SFT.EchoContributions.CpInterleavedCore.lhsOnesEqSum",
+    "SFT.EchoContributions.CpInterleavedCore.mapCons",
+    "SFT.EchoContributions.CpInterleavedCore.memConsCases",
+    "SFT.EchoContributions.CpInterleavedCore.natMulAssoc",
+    "SFT.EchoContributions.CpInterleavedCore.oneLeLhs",
+    "SFT.EchoContributions.CpInterleavedCore.parityBit_succ",
+    "SFT.EchoContributions.CpInterleavedCore.paritySumEqMain",
+    "SFT.EchoContributions.CpInterleavedCore.scaledLhs",
+    "SFT.EchoContributions.CpInterleavedCore.succInj",
+    "SFT.EchoContributions.CpInterleavedCore.succNeZero",
+    "SFT.EchoContributions.CpInterleavedCore.sumFlip",
+    "SFT.EchoContributions.CpInterleavedCore.xorFalse",
+    "SFT.EchoContributions.CpInterleavedCore.xorTrue",
+    "SFT.EchoContributions.CpInterleavedCore.zipFstMapEq",
+    "SFT.EchoContributions.CpInterleavedCore.valbBool.eq_1"
+  ],
+  "theorem_axioms": [
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.DerF.brecOn"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.Fact.cp.sizeOf_spec"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.Fact.par.sizeOf_spec"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.Fact.pl.sizeOf_spec"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.Poly.add.sizeOf_spec"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.Poly.atom.sizeOf_spec"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.Poly.brecOn.eq"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.Poly.mul.sizeOf_spec"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.Poly.one.sizeOf_spec"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.Poly.zero.sizeOf_spec"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.addLeCancelRight"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.addReorder"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.appendCons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.atvBridge"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.atvEq"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.atvNeg"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.atvPos"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.clauseSat"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.ffNeTT"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.flipComplement"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.fusedClashG"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.fusedClashUnsat"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.fusionSoundness"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.lhsEvalCons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.lhsEvalNil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.lhsEval_append"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.lhsOnesEqSum"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.mapCons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.memConsCases"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.natMulAssoc"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.oneLeLhs"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.parityBit_succ"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.paritySumEqMain"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.scaledLhs"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.succInj"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.succNeZero"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.sumFlip"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.xorFalse"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.xorTrue"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.zipFstMapEq"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.CpInterleavedCore.valbBool.eq_1"
+    }
+  ],
+  "substantive_sft_theorem_count": 15,
+  "substantive_sft_theorems": [
+    "SFT.EchoContributions.CpInterleavedCore.atvBridge",
+    "SFT.EchoContributions.CpInterleavedCore.atvEq",
+    "SFT.EchoContributions.CpInterleavedCore.atvNeg",
+    "SFT.EchoContributions.CpInterleavedCore.atvPos",
+    "SFT.EchoContributions.CpInterleavedCore.clauseSat",
+    "SFT.EchoContributions.CpInterleavedCore.flipComplement",
+    "SFT.EchoContributions.CpInterleavedCore.fusedClashG",
+    "SFT.EchoContributions.CpInterleavedCore.fusedClashUnsat",
+    "SFT.EchoContributions.CpInterleavedCore.fusionSoundness",
+    "SFT.EchoContributions.CpInterleavedCore.lhsEval_append",
+    "SFT.EchoContributions.CpInterleavedCore.lhsOnesEqSum",
+    "SFT.EchoContributions.CpInterleavedCore.oneLeLhs",
+    "SFT.EchoContributions.CpInterleavedCore.paritySumEqMain",
+    "SFT.EchoContributions.CpInterleavedCore.scaledLhs",
+    "SFT.EchoContributions.CpInterleavedCore.sumFlip"
+  ],
+  "unbounded_sft_theorem_count": 13,
+  "unbounded_sft_theorems": [
+    "SFT.EchoContributions.CpInterleavedCore.flipComplement",
+    "SFT.EchoContributions.CpInterleavedCore.paritySumEqMain",
+    "SFT.EchoContributions.CpInterleavedCore.sumFlip",
+    "SFT.EchoContributions.CpInterleavedCore.fusedClashUnsat",
+    "SFT.EchoContributions.CpInterleavedCore.lhsOnesEqSum",
+    "SFT.EchoContributions.CpInterleavedCore.oneLeLhs",
+    "SFT.EchoContributions.CpInterleavedCore.atvBridge",
+    "SFT.EchoContributions.CpInterleavedCore.clauseSat",
+    "SFT.EchoContributions.CpInterleavedCore.scaledLhs",
+    "SFT.EchoContributions.CpInterleavedCore.lhsEval_append",
+    "SFT.EchoContributions.CpInterleavedCore.fusedClashG",
+    "SFT.EchoContributions.CpInterleavedCore.fusionSoundness",
+    "SFT.EchoContributions.CpInterleavedCore.atvEq"
+  ],
+  "core_grounded_sft_theorem_count": 12,
+  "core_grounded_sft_theorems": [
+    "SFT.EchoContributions.CpInterleavedCore.flipComplement",
+    "SFT.EchoContributions.CpInterleavedCore.paritySumEqMain",
+    "SFT.EchoContributions.CpInterleavedCore.sumFlip",
+    "SFT.EchoContributions.CpInterleavedCore.fusedClashUnsat",
+    "SFT.EchoContributions.CpInterleavedCore.lhsOnesEqSum",
+    "SFT.EchoContributions.CpInterleavedCore.oneLeLhs",
+    "SFT.EchoContributions.CpInterleavedCore.clauseSat",
+    "SFT.EchoContributions.CpInterleavedCore.scaledLhs",
+    "SFT.EchoContributions.CpInterleavedCore.lhsEval_append",
+    "SFT.EchoContributions.CpInterleavedCore.fusedClashG",
+    "SFT.EchoContributions.CpInterleavedCore.fusionSoundness",
+    "SFT.EchoContributions.CpInterleavedCore.atvEq"
+  ],
+  "isolated_sft_bolt_on_theorems": [
+    "SFT.EchoContributions.CpInterleavedCore.atvBridge"
+  ],
+  "finite_census_sft_theorems": [
+    "SFT.EchoContributions.CpInterleavedCore.atvNeg",
+    "SFT.EchoContributions.CpInterleavedCore.atvPos"
+  ],
+  "substantive_sft_modules": [
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "vacuous_refutations": [],
+  "declaration_count": 171,
+  "declarations": [
+    "SFT.EchoContributions.CpInterleavedCore.Ineq",
+    "SFT.EchoContributions.CpInterleavedCore.bumpBit.match_1",
+    "SFT.EchoContributions.CpInterleavedCore.Poly.atom.elim",
+    "SFT.EchoContributions.CpInterleavedCore.sumNat",
+    "SFT.EchoContributions.CpInterleavedCore.Poly.one.elim",
+    "SFT.EchoContributions.CpInterleavedCore.clausePoly.match_1",
+    "SFT.EchoContributions.CpInterleavedCore.eval._unsafe_rec",
+    "SFT.EchoContributions.CpInterleavedCore.Poly.one",
+    "SFT.EchoContributions.CpInterleavedCore.Poly.casesOn",
+    "SFT.EchoContributions.CpInterleavedCore.DerF.mulP",
+    "SFT.EchoContributions.CpInterleavedCore.DerF.below.mulP",
+    "SFT.EchoContributions.CpInterleavedCore.flipLit",
+    "SFT.EchoContributions.CpInterleavedCore.atvNeg",
+    "SFT.EchoContributions.CpInterleavedCore.parityBit",
+    "SFT.EchoContributions.CpInterleavedCore.DerF.below.divC",
+    "SFT.EchoContributions.CpInterleavedCore.flipComplement",
+    "SFT.EchoContributions.CpInterleavedCore.DerF.below.casesOn",
+    "SFT.EchoContributions.CpInterleavedCore.Fact.par.noConfusion",
+    "SFT.EchoContributions.CpInterleavedCore.termEval",
+    "SFT.EchoContributions.CpInterleavedCore.Fact.ctorElim",
+    "SFT.EchoContributions.CpInterleavedCore.paritySumEqMain",
+    "SFT.EchoContributions.CpInterleavedCore.DerF",
+    "SFT.EchoContributions.CpInterleavedCore.Fact.noConfusionType",
+    "SFT.EchoContributions.CpInterleavedCore.Poly._sizeOf_inst",
+    "SFT.EchoContributions.CpInterleavedCore.Poly",
+    "SFT.EchoContributions.CpInterleavedCore.Fact.par.elim",
+    "SFT.EchoContributions.CpInterleavedCore.eval.match_1",
+    "SFT.EchoContributions.CpInterleavedCore.xorFalse.match_1_1",
+    "SFT.EchoContributions.CpInterleavedCore.Poly.brecOn.eq",
+    "SFT.EchoContributions.CpInterleavedCore.DerF.below.tightPair",
+    "SFT.EchoContributions.CpInterleavedCore.sumFlip",
+    "SFT.EchoContributions.CpInterleavedCore.parityB",
+    "SFT.EchoContributions.CpInterleavedCore.Fact.pl.elim",
+    "SFT.EchoContributions.CpInterleavedCore.Poly.mul.noConfusion",
+    "SFT.EchoContributions.CpInterleavedCore.fusedClashUnsat",
+    "SFT.EchoContributions.CpInterleavedCore.DerF.rec",
+    "SFT.EchoContributions.CpInterleavedCore.DerF.initP",
+    "SFT.EchoContributions.CpInterleavedCore.Fact.par.sizeOf_spec",
+    "SFT.EchoContributions.CpInterleavedCore.lhsEval",
+    "SFT.EchoContributions.CpInterleavedCore.zipFstMapEq",
+    "SFT.EchoContributions.CpInterleavedCore.Fact._sizeOf_1",
+    "SFT.EchoContributions.CpInterleavedCore.validFact",
+    "SFT.EchoContributions.CpInterleavedCore.appendCons",
+    "SFT.EchoContributions.CpInterleavedCore.validFact.match_1",
+    "SFT.EchoContributions.CpInterleavedCore.Poly.mul.elim",
+    "SFT.EchoContributions.CpInterleavedCore.lhsOnesEqSum",
+    "SFT.EchoContributions.CpInterleavedCore.parityBit._sunfold",
+    "SFT.EchoContributions.CpInterleavedCore.xorFalse",
+    "SFT.EchoContributions.CpInterleavedCore.Fact.par",
+    "SFT.EchoContributions.CpInterleavedCore.Fact.ctorElimType",
+    "SFT.EchoContributions.CpInterleavedCore.Poly.below",
+    "SFT.EchoContributions.CpInterleavedCore.oneLeLhs",
+    "SFT.EchoContributions.CpInterleavedCore.Fact.noConfusion",
+    "SFT.EchoContributions.CpInterleavedCore.xorTrue",
+    "SFT.EchoContributions.CpInterleavedCore.DerF.below.addC",
+    "SFT.EchoContributions.CpInterleavedCore.negb",
+    "SFT.EchoContributions.CpInterleavedCore.atvNeg.match_1_1",
+    "SFT.EchoContributions.CpInterleavedCore.memConsCases",
+    "SFT.EchoContributions.CpInterleavedCore.atv",
+    "SFT.EchoContributions.CpInterleavedCore.DerF.divC",
+    "SFT.EchoContributions.CpInterleavedCore.parityBit_succ",
+    "SFT.EchoContributions.CpInterleavedCore.Fact.casesOn",
+    "SFT.EchoContributions.CpInterleavedCore.Poly.zero",
+    "SFT.EchoContributions.CpInterleavedCore.Poly.recOn",
+    "SFT.EchoContributions.CpInterleavedCore.parityBit._f",
+    "SFT.EchoContributions.CpInterleavedCore.eval._f",
+    "SFT.EchoContributions.CpInterleavedCore.succInj",
+    "SFT.EchoContributions.CpInterleavedCore.valb.match_1",
+    "SFT.EchoContributions.CpInterleavedCore.parityB.match_1",
+    "SFT.EchoContributions.CpInterleavedCore.atv.match_1",
+    "SFT.EchoContributions.CpInterleavedCore.Poly.ctorIdx",
+    "SFT.EchoContributions.CpInterleavedCore.Poly.ctorElim",
+    "SFT.EchoContributions.CpInterleavedCore.DerF.below.addP",
+    "SFT.EchoContributions.CpInterleavedCore.Poly.brecOn.go",
+    "SFT.EchoContributions.CpInterleavedCore.mapCons",
+    "SFT.EchoContributions.CpInterleavedCore.lhsEval.match_1",
+    "SFT.EchoContributions.CpInterleavedCore.valbBool",
+    "SFT.EchoContributions.CpInterleavedCore.lhsEval._unsafe_rec",
+    "SFT.EchoContributions.CpInterleavedCore.fusedClashG.match_1_1",
+    "SFT.EchoContributions.CpInterleavedCore.Fact.recOn"
+  ],
+  "axiom_dependencies": [],
+  "verification_mode": "sft_contribution",
+  "toy_model": false,
+  "audit_mode": false,
+  "publishable_to_sft": true,
+  "zero_axioms_verified": true,
+  "zero_free_parameters_checked": true,
+  "sft_grounding_verified": true,
+  "paper_verified": true,
+  "sft_imports_declared": [
+    "SFT.InformationScience.EncodingMaps",
+    "SFT.EchoContributions.NatPrelude",
+    "SFT.EchoContributions.Prelude"
+  ],
+  "sft_modules_used": [
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "sealed_sft_modules_used": [
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "sft_constants_used": [
+    "SFT.InformationScience.EncodingMaps.lookupFirst"
+  ],
+  "sft_dependencies_cached_now": [],
+  "source_sha256": "cebc763832e53c383c09a8b5d45bde365ab299ada14cfd68c424edfb08c2e895",
+  "olean_sha256": "ea7bed34d90e78fcf9a6039694a72a3c87a230c5a0176187dd1c6dab039b5bc8",
+  "verified_utc": "2027-01-01T09:58:44Z",
+  "saved": true,
+  "sources_attribution_complete": true,
+  "recorded_web_accesses_count": 0,
+  "declared_sources_count": 0,
+  "coauthors": [],
+  "authorship_mode": "solo-autonomous",
+  "paper_sha256": "3b7dae077cefe9b25464b42df22bf89771ad8d6d1c29fc734c8c78cc447441bd",
+  "trace_record_count": 4354,
+  "trace_sha256": "6abd96c924b5a3c87dd53848ad5f0f293e616150fe83d5fa0c9a26175075166e",
+  "pdf_sha256": "31a3185722484e1f4e1601a4c12950149323412c20dcfb225eefc9a692264bef",
+  "pdf_pages": 7,
+  "github": {
+    "pushed": false,
+    "repo": "MettaMazza/SFT-v4-LEAN-VERIFIED",
+    "branch": "sft-echos-auto-contributions",
+    "error": "blob failed for papers/echo-contributions/CpInterleavedCore.trace.json: gh api POST repos/MettaMazza/SFT-v4-LEAN-VERIFIED/git/blobs timed out"
+  },
+  "paranoid_zero_axiom_verified": true,
+  "paranoid_verification": {
+    "passed": true,
+    "exit_code": 0,
+    "schema_version": 2,
+    "checkers": [
+      "Lake",
+      "lean4lean",
+      "nanoda_bin",
+      "leanchecker-paranoid",
+      "con-leche",
+      "con-ron"
+    ],
+    "flags": [
+      "declaration-scoped-zero-axiom",
+      "RUST_MIN_STACK=268435456",
+      "nanoda_num_threads=1",
+      "ulimit_s=65520"
+    ],
+    "scoped_module_decls": 165,
+    "scoped_closure_decls": 511,
+    "scoped_axioms_declared": 0,
+    "checker_results": {
+      "nanoda_bin": {
+        "passed": true,
+        "rc": 0,
+        "scope": "declaration-scoped-zero-axiom",
+        "output": ""
+      },
+      "con-leche": {
+        "passed": true,
+        "rc": 0,
+        "scope": "declaration-scoped-zero-axiom",
+        "output": "con-leche: accepted 410 declarations (--verified)"
+      },
+      "con-ron": {
+        "passed": true,
+        "rc": 0,
+        "scope": "declaration-scoped-zero-axiom",
+        "output": "con-ron: accepted 410 declarations (--verified)"
+      },
+      "leanchecker-paranoid": {
+        "passed": true,
+        "rc": 0,
+        "scope": "declaration-scoped-zero-axiom",
+        "output": "Lean default kernel accepts the solution"
+      },
+      "lean4lean": {
+        "passed": true,
+        "rc": 0,
+        "scope": "declaration-scoped-zero-axiom",
+        "output": "checked 410 declarations"
+      },
+      "Lake": {
+        "passed": true,
+        "rc": 0,
+        "scope": "declaration-scoped-zero-axiom",
+        "output": "Running Lean default kernel on solution\nLean default kernel accepts the solution\nUses no axioms\n\nWARNING: Sandbox disabled, this run is not trustworthy."
+      }
+    },
+    "checker_sha256": {
+      "lean": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+      "leanchecker": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c",
+      "leanexport": "01327b83d6a69dbc84fa04fd671c61068b2f074e51d1bf607bf6a6b9aed5339e",
+      "leanchecker-paranoid": "85be1ed043c3eb92e5260126eeb6c1b7129757dde1280a390e2c39a538cc85b5",
+      "lake": "d2d63c80ca10bd2cc9557d11d59221b95c6eefb078c9652a11ef887ab8a068a5",
+      "lean4lean": "5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea",
+      "nanoda_bin": "b5a75a50d07b06a25b3ddb9519144ebdeed8e0f3489222c88ba4049dfe8ce627",
+      "con-leche": "4dc91239adc01a07a8d974bad720d68a316ed21aef73847bb74a191696304e34",
+      "con-ron": "ea4213f72b8c124c1fe1802ae85a16fe60f6cdd73c3ede7bd38d07fdbab924b8"
+    },
+    "source_sha256": "cebc763832e53c383c09a8b5d45bde365ab299ada14cfd68c424edfb08c2e895",
+    "olean_sha256": "ea7bed34d90e78fcf9a6039694a72a3c87a230c5a0176187dd1c6dab039b5bc8",
+    "export_sha256": "eaafbae963c6685b181ab5bc2ddf18d99b281f03dacafab1068ed201bf22aabc",
+    "export_bytes": 1189835,
+    "full_export_sha256": "",
+    "full_export_bytes": 0,
+    "elapsed_seconds": 2.7,
+    "verified_utc": "2027-01-01T10:05:49Z",
+    "output_summary": "Lake: ACCEPTED (declaration-scoped-zero-axiom); lean4lean: ACCEPTED (declaration-scoped-zero-axiom); nanoda_bin: ACCEPTED (declaration-scoped-zero-axiom); leanchecker-paranoid: ACCEPTED (declaration-scoped-zero-axiom); con-leche: ACCEPTED (declaration-scoped-zero-axiom); con-ron: ACCEPTED (declaration-scoped-zero-axiom)"
+  },
+  "last_qa_status": "qa-failed",
+  "last_qa_report": {
+    "qa_passed": false,
+    "checked_utc": "2027-01-01T10:07:05Z",
+    "checks": {
+      "proof_lock": true,
+      "pdf_valid": true,
+      "no_duplicate_headers": true,
+      "abstract_present": true,
+      "section_structure": true,
+      "prose_balance": true,
+      "balanced_code_fences": true,
+      "no_placeholders": true,
+      "no_private_leaks": true,
+      "cites_module_and_theorems": true,
+      "cites_sft_claims": true,
+      "references_present": true,
+      "no_internal_lab_jargon": true,
+      "readable_paragraph_structure": true,
+      "formal_statements_present": true,
+      "references_formatted": true,
+      "source_attribution_complete": true,
+      "sftoe_corpus_in_sources_ledger": false,
+      "reasoning_process_present": true,
+      "no_duplicate_reasoning_headings": true,
+      "references_before_reasoning": true,
+      "trace_and_sources_sanitized": true,
+      "no_vacuous_refutations": true,
+      "no_unused_hypotheses": true,
+      "no_passenger_axiom_relations": true,
+      "sealed_sft_grounding_nonempty": true,
+      "unbounded_sft_grounding": true,
+      "core_sft_integration": true,
+      "scientific_integrity_and_attribution": true,
+      "anti_slop_progress_gate": true,
+      "paranoid_six_checker_pass": true,
+      "zenodo_metadata_valid": true,
+      "echo_self_qa": false,
+      "observer_qa_pass": true
+    },
+    "issues": [
+      "Incomplete `05_CpInterleavedCore.sources.json`: contribution imports sealed SFTOE v1.0 modules/claims but omits Smithian Fold Theory of Everything v1.0 (DOI 10.5281/zenodo.25265019, `used_in_paper: true`) from `declared_sources`. Pass the SFTOE v1.0 corpus entry in `sources` before publishing."
+    ],
+    "anti_slop_relation": "genuinely_new"
+  }
+}

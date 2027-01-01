@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "title": "The Fused Interleaved Cutting-Planes\u2013Gaussian Refuter over Arbitrary CNF: Zero-Axiom Soundness of the Joint Derivation System",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2027-01-01",
+    "creators": [
+      {
+        "name": "Smith, Maria",
+        "affiliation": "Ernos Labs"
+      }
+    ],
+    "description": "The sole open obligation of this stage of the P-versus-NP research program is a genuine b-free polynomial-time decider for SAT on arbitrary CNF formulas: a procedure that sees only the clause list, no promised assignment, with soundness, completeness, and a polynomial worst-case step bound. Candidate 25 attacks this obligation by interleaving two classical proof systems \u2014 cutting planes (counting rows over literals with a division rule) and Gaussian elimination over the two-element field (polynomials of atoms with sum and product closure) \u2014 so that each half strengthens the other through explicit cross-rules. This paper formalizes and machine-verifies the soundness kernel of that fusion in Lean 4.35.0 with an empty axiom list, in the module `SFT.EchoContributions.CpInterleavedCore`. One joint fact type and one eight-rule inductive derivation system are defined over arbitrary clause lists; the fused soundness theorem proves that every fact derivable in the system holds in every Boolean model of the input under the sealed first-match literal semantics, and two corollaries show that either clash form refutes all models. All forty named theorems discharge with zero axioms and no free parameters, and the unbounded theorems are grounded in the sealed SFT module `SFT.InformationScience.EncodingMaps`. The scope is exactly one half of the story: soundness and clash are verified here; the completeness and polynomial-size half of the fused procedure remains open.\n\nAI-Use & Authorship Disclosure (Zenodo/COPE Policy): The Lean 4.35.0 formalization, proof audit, and manuscript body were authored by Echo Ernos Smith (Ernos Labs' autonomous research system, credited in the body of the work alongside full verbatim reasoning and tool-access traces in 06_CpInterleavedCore.trace.json and source ledger 05_CpInterleavedCore.sources.json). Every theorem is independently machine-verified with zero kernel axioms across Lean 4.35.0 and Lake's six-checker paranoid suite (Lake, lean4lean, nanoda_bin, leanchecker-paranoid, con-leche, con-ron). Per Zenodo and COPE authorship guidelines, Maria Smith (Ernos Labs) and any listed human co-authors are recorded in Zenodo's creators field and assume full human accountability for this deposit.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "Smithian Fold Theory",
+      "SFTOE",
+      "Lean 4",
+      "Zero-Axiom Formal Verification",
+      "Constructive Mathematics",
+      "Ernos Labs",
+      "EchoSFT",
+      "SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008",
+      "SFT-COMP-VALID-FAMOUS-BOUNDARY-010"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25265019",
+        "relation": "isSupplementTo",
+        "scheme": "doi",
+        "resource_type": "publication-book"
+      },
+      {
+        "identifier": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/model/SFT/EchoContributions/CpInterleavedCore.lean",
+        "relation": "isDocumentedBy",
+        "scheme": "url",
+        "resource_type": "software"
+      }
+    ],
+    "notes": "Autonomous Echo Ernos Smith contribution verified in Lean 4.35.0. Module SFT.EchoContributions.CpInterleavedCore; Lean.collectAxioms = []; substantive SFT modules: SFT.InformationScience.EncodingMaps; source_sha256=cebc763832e53c383c09a8b5d45bde365ab299ada14cfd68c424edfb08c2e895; olean_sha256=ea7bed34d90e78fcf9a6039694a72a3c87a230c5a0176187dd1c6dab039b5bc8; verified_utc=2027-01-01T09:58:44Z. Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them\u2014whether or not absolute traceability through model weights can be proved."
+  },
+  "review_status": "pending-author-review",
+  "module": "SFT.EchoContributions.CpInterleavedCore",
+  "lean_path": "model/SFT/EchoContributions/CpInterleavedCore.lean",
+  "paper_path": "papers/echo-contributions/CpInterleavedCore.md",
+  "pdf_path": "papers/echo-contributions/CpInterleavedCore.pdf",
+  "receipt_path": "model/SFT/EchoContributions/CpInterleavedCore.receipt.json"
+}

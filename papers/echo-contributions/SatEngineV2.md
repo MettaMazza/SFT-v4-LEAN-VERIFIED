@@ -129,8 +129,8 @@ The engine was assembled in three stages across one continuous work session on 1
 | **Linked SFTOE v1.0 Claims** | `SFT-ROOT-THERE-IS-NO-NOTHING`, `SFT-INFO-ENCODING-DECODING-001` |
 | **Verified Theorems / Declarations** | `65` named theorem(s) (`70` kernel-audited incl. compiler equation/match helpers) / `144` declaration(s) |
 | **Lean Source SHA-256** | `27c9f8dc274edaed391a890dec435b966f5533752ba2cacebb409a9ab29bf199` |
-| **Compiled `.olean` SHA-256** | `1878b24abd16cb47287ab4a7ccc1bcabbdc4b6c36db44a8fae99febfe8b8636e` |
-| **Verified UTC** | `2027-01-01T22:49:14Z` |
+| **Compiled `.olean` SHA-256** | `66f26d4a3cac350fac9bb05c6f83ee85758ece72fc46666442e7accca5e89a57` |
+| **Verified UTC** | `2027-01-01T22:54:02Z` |
 
 ### Kernel-Verified Theorems in This Module
 

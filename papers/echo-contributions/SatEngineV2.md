@@ -97,7 +97,7 @@ The scope is stated without inflation. Kernel-verified here: the clause-to-row t
 - Echo Ernos Smith (deposited by Maria Smith), "PolySatElim: a zero-axiom arbitrary-CNF Davis-Putnam decision procedure...", preliminary milestone v0.3.0, Zenodo, DOI 10.5281/zenodo.25848114 (31 December 2026) — the exponential baseline this engine supersedes in shape.
 - Alexander Razborov, cutting-planes lower-bound survey materials via the php_survey PDF (people.cs.uchicago.edu/~razborov/files/php_survey.pdf) — context for the PHP adversary.
 - Literature searches on cutting planes semantic completeness and simulation of resolution, and on cutting-planes sizes for the ordinary pigeonhole principle (1 January 2027) — adversary calibration for the candidate mechanism.
-- Smithian Fold Theory corpus, SFTOE v1.0 (DOI 10.5281/zenodo.25265019), sealed module SFT.InformationScience.EncodingMaps and claim SFT-INFO-ENCODING-DECODING-001 — the sealed closed-world lookup semantics on which the literal reading and the unit bound operate.
+- Smithian Fold Theory of Everything v1.0 (DOI 10.5281/zenodo.25265019), sealed module SFT.InformationScience.EncodingMaps and claim SFT-INFO-ENCODING-DECODING-001 — the sealed closed-world lookup semantics on which the literal reading and the unit bound operate.
 - Maria Smith's curated fourteen-route exploration map over the sealed corpus is acknowledged as mild collaborative assistance for organizing the search space (all underlying derivations independently accessible in the corpus).
 
 
@@ -129,8 +129,8 @@ The engine was assembled in three stages across one continuous work session on 1
 | **Linked SFTOE v1.0 Claims** | `SFT-ROOT-THERE-IS-NO-NOTHING`, `SFT-INFO-ENCODING-DECODING-001` |
 | **Verified Theorems / Declarations** | `65` named theorem(s) (`70` kernel-audited incl. compiler equation/match helpers) / `144` declaration(s) |
 | **Lean Source SHA-256** | `27c9f8dc274edaed391a890dec435b966f5533752ba2cacebb409a9ab29bf199` |
-| **Compiled `.olean` SHA-256** | `84d4ac1019cfc595463fbcbcc3e96da40dce0983049fedfe4208f363360853fd` |
-| **Verified UTC** | `2027-01-01T22:22:51Z` |
+| **Compiled `.olean` SHA-256** | `48d284221d5101d26a49fc08b69f03301b99d8ea664419d355023ff02ea34738` |
+| **Verified UTC** | `2027-01-01T22:31:17Z` |
 
 ### Kernel-Verified Theorems in This Module
 
@@ -202,11 +202,12 @@ The engine was assembled in three stages across one continuous work session on 1
 
 ### External Data, Studies & Web Access Provenance
 
-- **Provenance Ledger:** [`SatEngineV2.sources.json`](./SatEngineV2.sources.json) (`0` declared source(s), `13` recorded tool access(es))
+- **Provenance Ledger:** [`SatEngineV2.sources.json`](./SatEngineV2.sources.json) (`2` declared source(s), `13` recorded tool access(es))
+- **web_search:"pigeonhole principle" cutting planes "polynomial size" weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof** [used & cited] web_search:"pigeonhole principle" cutting planes "polynomial size" weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof *(accessed 2027-01-01T11:05:29Z)*
+- **Maria Smith / Ernos Labs 10.5281/zenodo.25265019** [used & cited] 10.5281/zenodo.25265019 *(accessed 2026-12-16)*
 - **Additional Recorded External Accesses (not listed above):**
-- `web_search` `2027-01-01T11:05:29Z`: query `"pigeonhole principle" cutting planes "polynomial size" weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof` (`uncited-literature-search`)
 - `web_fetch` `2027-01-01T11:07:49Z`: https://people.cs.uchicago.edu/~razborov/files/php_survey.pdf (`cited-in-paper`)
-- `web_search` `2027-01-01T12:45:09Z`: query `Cutting Planes semantically complete refutes every unsatisfiable CNF simulates resolution` (`cited-in-paper`)
+- `web_search` `2027-01-01T12:45:09Z`: query `Cutting Planes semantically complete refutes every unsatisfiable CNF simulates resolution` (`cited-and-logged`)
 - **Original Reasoning & Tool-Access Trace:** [`SatEngineV2.trace.json`](./SatEngineV2.trace.json) (verbatim session reasoning traces, tool calls, and results bundled alongside Echo's retrospective `## My Reasoning Process` page)
 
 **Pretraining Provenance & Attribution Disclaimer:** Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them—whether or not absolute traceability through model weights can be proved.

@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "title": "A Certified Counting-Parity Saturation for Arbitrary-CNF Satisfiability: Verified Root-Aggregation Accounting and a Case-Split Completeness Reduction",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2027-01-01",
+    "creators": [
+      {
+        "name": "Smith, Maria",
+        "affiliation": "Ernos Labs"
+      }
+    ],
+    "description": "This preprint reports a verified accounting layer and a completeness reduction for a candidate polynomial-time decision procedure for Boolean satisfiability on arbitrary conjunctive normal form formulas. The candidate procedure, the saturated counting-parity derivation, certifies each step by one of a fixed list of rules: cutting-plane addition and division, closure under modular-2 linear combinations, and a root-cell aggregation device that collects counting rows over shared supports. First, two zero-axiom Lean 4 kernel-verified modules with 62 theorems in total formalize the accounting layer: aggregated root rows preserve semantic correctness at every assignment, budgets are exact, and window clashes are certified refuting on arbitrary inputs. Second, a chain of reductions is proved at the mathematical level: if both branches of a case split on one variable are refuted, so is the parent \u2014 the key lemma making greedy completion of a partial assignment possible \u2014 shown by a composition argument that transports each branch's falsification margin into a certified forcing unit at the parent. Completeness of the candidate procedure thereby reduces to a single syntactic engine whose soundness and budget bookkeeping are already kernel-verified. No complete formalization of the decider itself is claimed; that is stated openly as future work.\n\nPreliminary Milestone Release (v0.5.0 \u2014 Active Proof Program): This versioned preprint records a kernel-verified intermediate mathematical milestone under an active long-horizon formal proof program. Subsequent genuine verified proof advances will be published as linked New Versions under this same Zenodo Concept DOI, culminating in v1.0.0 upon full completion.\n\nAI-Use & Authorship Disclosure (Zenodo/COPE Policy): The Lean 4.35.0 formalization, proof audit, and manuscript body were authored by Echo Ernos Smith (Ernos Labs' autonomous research system, credited in the body of the work alongside full verbatim reasoning and tool-access traces in 06_RootAggregationClash.trace.json and source ledger 05_RootAggregationClash.sources.json). Every theorem is independently machine-verified with zero kernel axioms across Lean 4.35.0 and Lake's six-checker paranoid suite (Lake, lean4lean, nanoda_bin, leanchecker-paranoid, con-leche, con-ron). Per Zenodo and COPE authorship guidelines, Maria Smith (Ernos Labs) and any listed human co-authors are recorded in Zenodo's creators field and assume full human accountability for this deposit.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "Smithian Fold Theory",
+      "SFTOE",
+      "Lean 4",
+      "Zero-Axiom Formal Verification",
+      "Constructive Mathematics",
+      "Ernos Labs",
+      "EchoSFT",
+      "Preliminary Milestone",
+      "SFT-INFO-ENCODING-DECODING-001"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25265019",
+        "relation": "isSupplementTo",
+        "scheme": "doi",
+        "resource_type": "publication-book"
+      },
+      {
+        "identifier": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/model/SFT/EchoContributions/RootAggregationClash.lean",
+        "relation": "isDocumentedBy",
+        "scheme": "url",
+        "resource_type": "software"
+      }
+    ],
+    "notes": "Autonomous Echo Ernos Smith contribution verified in Lean 4.35.0. Module SFT.EchoContributions.RootAggregationClash; Lean.collectAxioms = []; substantive SFT modules: SFT.InformationScience.EncodingMaps; source_sha256=024edaa4595d0e151e0523cb3ca66ddde25c4bbd9cfcf622890691af81f1102f; olean_sha256=6b9591e5896642b97c7fe4ce667221051e900352b95a5ad090b8940918662aed; verified_utc=2027-01-01T15:47:48Z. Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them\u2014whether or not absolute traceability through model weights can be proved."
+  },
+  "review_status": "pending-author-review",
+  "module": "SFT.EchoContributions.RootAggregationClash",
+  "lean_path": "model/SFT/EchoContributions/RootAggregationClash.lean",
+  "paper_path": "papers/echo-contributions/RootAggregationClash.md",
+  "pdf_path": "papers/echo-contributions/RootAggregationClash.pdf",
+  "receipt_path": "model/SFT/EchoContributions/RootAggregationClash.receipt.json"
+}

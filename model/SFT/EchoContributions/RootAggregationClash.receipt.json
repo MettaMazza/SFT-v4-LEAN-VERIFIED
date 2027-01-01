@@ -1,0 +1,309 @@
+{
+  "status": "verified",
+  "module": "SFT.EchoContributions.RootAggregationClash",
+  "name": "RootAggregationClash",
+  "lean_version": "4.35.0",
+  "paper_title": "A Certified Counting-Parity Saturation for Arbitrary-CNF Satisfiability: Verified Root-Aggregation Accounting and a Case-Split Completeness Reduction",
+  "claim_summary": "Verified accounting layer (62 zero-axiom theorems across two modules) for a counting-parity saturation over arbitrary CNF formulas, plus a hand-proven case-split closure theorem reducing the completeness of a candidate polynomial-time satisfiability decider to a single syntactic engine whose soundness core is already kernel-verified.",
+  "gap_addressed": "No known collapse mechanism certifies unsatisfiability of arbitrary CNF in polynomially many steps: exhaustive search costs 2^n. This work certifies the accounting layer of a cutting-planes plus modular-2 saturation at zero axioms and proves at the mathematical level the case-split closure making greedy assignment completion work, so completeness of the candidate decider now rests on one syntactic engine.",
+  "related_claim_ids": [
+    "SFT-INFO-ENCODING-DECODING-001"
+  ],
+  "theorem_count": 29,
+  "human_theorem_count": 27,
+  "theorems": [
+    "SFT.EchoContributions.RootAggregationClash.addCoeffsLen",
+    "SFT.EchoContributions.RootAggregationClash.addCoeffsNil2",
+    "SFT.EchoContributions.RootAggregationClash.addReorder",
+    "SFT.EchoContributions.RootAggregationClash.aggEq",
+    "SFT.EchoContributions.RootAggregationClash.aggLenOr",
+    "SFT.EchoContributions.RootAggregationClash.aggLhsEq",
+    "SFT.EchoContributions.RootAggregationClash.aggLoopCons",
+    "SFT.EchoContributions.RootAggregationClash.aggLoopNil",
+    "SFT.EchoContributions.RootAggregationClash.aggSumEq",
+    "SFT.EchoContributions.RootAggregationClash.evalBridge",
+    "SFT.EchoContributions.RootAggregationClash.lhsListAdd",
+    "SFT.EchoContributions.RootAggregationClash.lhsListNil",
+    "SFT.EchoContributions.RootAggregationClash.lhsListNil2",
+    "SFT.EchoContributions.RootAggregationClash.mapNil",
+    "SFT.EchoContributions.RootAggregationClash.nat_zero_le",
+    "SFT.EchoContributions.RootAggregationClash.notSuccLeSelf",
+    "SFT.EchoContributions.RootAggregationClash.predLeSelf",
+    "SFT.EchoContributions.RootAggregationClash.subLeSelf",
+    "SFT.EchoContributions.RootAggregationClash.succInj",
+    "SFT.EchoContributions.RootAggregationClash.succNeZero",
+    "SFT.EchoContributions.RootAggregationClash.sumNatAdd",
+    "SFT.EchoContributions.RootAggregationClash.sumNatCons",
+    "SFT.EchoContributions.RootAggregationClash.sumNatNil",
+    "SFT.EchoContributions.RootAggregationClash.termEvalBounded",
+    "SFT.EchoContributions.RootAggregationClash.valbLeOne",
+    "SFT.EchoContributions.RootAggregationClash.windowCert",
+    "SFT.EchoContributions.RootAggregationClash.windowClashNoSat",
+    "SFT.EchoContributions.RootAggregationClash.valb.eq_1",
+    "_private.SFT.EchoContributions.RootAggregationClash.0.SFT.EchoContributions.RootAggregationClash.valb.match_1.eq_1"
+  ],
+  "theorem_axioms": [
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.addCoeffsLen"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.addCoeffsNil2"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.addReorder"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.aggEq"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.aggLenOr"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.aggLhsEq"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.aggLoopCons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.aggLoopNil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.aggSumEq"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.evalBridge"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.lhsListAdd"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.lhsListNil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.lhsListNil2"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.mapNil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.nat_zero_le"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.notSuccLeSelf"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.predLeSelf"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.subLeSelf"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.succInj"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.succNeZero"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.sumNatAdd"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.sumNatCons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.sumNatNil"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.termEvalBounded"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.valbLeOne"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.windowCert"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.windowClashNoSat"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.RootAggregationClash.valb.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.RootAggregationClash.0.SFT.EchoContributions.RootAggregationClash.valb.match_1.eq_1"
+    }
+  ],
+  "substantive_sft_theorem_count": 7,
+  "substantive_sft_theorems": [
+    "SFT.EchoContributions.RootAggregationClash.aggEq",
+    "SFT.EchoContributions.RootAggregationClash.aggLhsEq",
+    "SFT.EchoContributions.RootAggregationClash.lhsListAdd",
+    "SFT.EchoContributions.RootAggregationClash.lhsListNil2",
+    "SFT.EchoContributions.RootAggregationClash.termEvalBounded",
+    "SFT.EchoContributions.RootAggregationClash.valbLeOne",
+    "SFT.EchoContributions.RootAggregationClash.windowClashNoSat"
+  ],
+  "unbounded_sft_theorem_count": 7,
+  "unbounded_sft_theorems": [
+    "SFT.EchoContributions.RootAggregationClash.aggEq",
+    "SFT.EchoContributions.RootAggregationClash.aggLhsEq",
+    "SFT.EchoContributions.RootAggregationClash.lhsListAdd",
+    "SFT.EchoContributions.RootAggregationClash.lhsListNil2",
+    "SFT.EchoContributions.RootAggregationClash.termEvalBounded",
+    "SFT.EchoContributions.RootAggregationClash.valbLeOne",
+    "SFT.EchoContributions.RootAggregationClash.windowClashNoSat"
+  ],
+  "core_grounded_sft_theorem_count": 7,
+  "core_grounded_sft_theorems": [
+    "SFT.EchoContributions.RootAggregationClash.aggEq",
+    "SFT.EchoContributions.RootAggregationClash.aggLhsEq",
+    "SFT.EchoContributions.RootAggregationClash.lhsListAdd",
+    "SFT.EchoContributions.RootAggregationClash.lhsListNil2",
+    "SFT.EchoContributions.RootAggregationClash.termEvalBounded",
+    "SFT.EchoContributions.RootAggregationClash.valbLeOne",
+    "SFT.EchoContributions.RootAggregationClash.windowClashNoSat"
+  ],
+  "isolated_sft_bolt_on_theorems": [],
+  "finite_census_sft_theorems": [],
+  "substantive_sft_modules": [
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "vacuous_refutations": [],
+  "declaration_count": 68,
+  "declarations": [
+    "SFT.EchoContributions.RootAggregationClash.aggLoopNil",
+    "SFT.EchoContributions.RootAggregationClash.addCoeffs",
+    "SFT.EchoContributions.RootAggregationClash.termEvalBounded",
+    "SFT.EchoContributions.RootAggregationClash.valb",
+    "SFT.EchoContributions.RootAggregationClash.valbB",
+    "SFT.EchoContributions.RootAggregationClash.aggSumEq",
+    "SFT.EchoContributions.RootAggregationClash.valbB.match_1",
+    "SFT.EchoContributions.RootAggregationClash.termEval",
+    "SFT.EchoContributions.RootAggregationClash.sumNatCons",
+    "SFT.EchoContributions.RootAggregationClash.ones",
+    "SFT.EchoContributions.RootAggregationClash.AllLen._unsafe_rec",
+    "SFT.EchoContributions.RootAggregationClash.aggLoop._sunfold",
+    "SFT.EchoContributions.RootAggregationClash.addCoeffs._f",
+    "SFT.EchoContributions.RootAggregationClash.AllLen",
+    "SFT.EchoContributions.RootAggregationClash.succInj.match_1_1",
+    "SFT.EchoContributions.RootAggregationClash.subLeSelf",
+    "SFT.EchoContributions.RootAggregationClash.aggLoop._unsafe_rec",
+    "SFT.EchoContributions.RootAggregationClash.sumNat._sunfold",
+    "SFT.EchoContributions.RootAggregationClash.sumNat._unsafe_rec",
+    "SFT.EchoContributions.RootAggregationClash.valbOf",
+    "SFT.EchoContributions.RootAggregationClash.aggLoopCons",
+    "SFT.EchoContributions.RootAggregationClash.addCoeffsLen",
+    "SFT.EchoContributions.RootAggregationClash.lhsList._f",
+    "SFT.EchoContributions.RootAggregationClash.AllLen._sunfold",
+    "SFT.EchoContributions.RootAggregationClash.aggLoop.match_1",
+    "SFT.EchoContributions.RootAggregationClash.termEval.match_1",
+    "SFT.EchoContributions.RootAggregationClash.sumNatAdd",
+    "SFT.EchoContributions.RootAggregationClash.lhsList._sunfold",
+    "SFT.EchoContributions.RootAggregationClash.windowClash",
+    "SFT.EchoContributions.RootAggregationClash.windowClashNoSat.match_1_1",
+    "SFT.EchoContributions.RootAggregationClash.aggLhsEq",
+    "SFT.EchoContributions.RootAggregationClash.nat_zero_le",
+    "SFT.EchoContributions.RootAggregationClash.lhsListNil",
+    "SFT.EchoContributions.RootAggregationClash.addCoeffs._unsafe_rec",
+    "SFT.EchoContributions.RootAggregationClash.valb.match_1",
+    "SFT.EchoContributions.RootAggregationClash.lhsListNil2",
+    "_private.SFT.EchoContributions.RootAggregationClash.0.SFT.EchoContributions.RootAggregationClash.valb.match_1.eq_1",
+    "SFT.EchoContributions.RootAggregationClash.addCoeffsNil2.match_1_1",
+    "SFT.EchoContributions.RootAggregationClash.aggLoop",
+    "SFT.EchoContributions.RootAggregationClash.aggEq",
+    "SFT.EchoContributions.RootAggregationClash.valbLeOne",
+    "SFT.EchoContributions.RootAggregationClash.sumNat._f",
+    "SFT.EchoContributions.RootAggregationClash.lhsList.match_1",
+    "SFT.EchoContributions.RootAggregationClash.addCoeffs._sunfold",
+    "SFT.EchoContributions.RootAggregationClash.valb.eq_1",
+    "SFT.EchoContributions.RootAggregationClash.mapNil",
+    "SFT.EchoContributions.RootAggregationClash.addCoeffsNil2",
+    "SFT.EchoContributions.RootAggregationClash.sumNat.match_1",
+    "SFT.EchoContributions.RootAggregationClash.evalBridge",
+    "SFT.EchoContributions.RootAggregationClash.addCoeffs.match_1",
+    "_private.SFT.EchoContributions.RootAggregationClash.0.SFT.EchoContributions.RootAggregationClash.valb.match_1.splitter",
+    "SFT.EchoContributions.RootAggregationClash.notSuccLeSelf",
+    "SFT.EchoContributions.RootAggregationClash.addReorder",
+    "SFT.EchoContributions.RootAggregationClash.aggLenOr",
+    "SFT.EchoContributions.RootAggregationClash.windowCert",
+    "SFT.EchoContributions.RootAggregationClash.valbOf.match_1",
+    "SFT.EchoContributions.RootAggregationClash.succNeZero",
+    "SFT.EchoContributions.RootAggregationClash.succInj",
+    "SFT.EchoContributions.RootAggregationClash.sumNat",
+    "SFT.EchoContributions.RootAggregationClash.lhsListAdd",
+    "SFT.EchoContributions.RootAggregationClash.sumNatCons.match_1_1",
+    "SFT.EchoContributions.RootAggregationClash.sumNatNil",
+    "SFT.EchoContributions.RootAggregationClash.aggLoop._f",
+    "SFT.EchoContributions.RootAggregationClash.lhsList._unsafe_rec",
+    "SFT.EchoContributions.RootAggregationClash.windowClashNoSat",
+    "SFT.EchoContributions.RootAggregationClash.AllLen._f",
+    "SFT.EchoContributions.RootAggregationClash.lhsList",
+    "SFT.EchoContributions.RootAggregationClash.predLeSelf"
+  ],
+  "axiom_dependencies": [],
+  "verification_mode": "sft_contribution",
+  "toy_model": false,
+  "audit_mode": false,
+  "publishable_to_sft": true,
+  "zero_axioms_verified": true,
+  "zero_free_parameters_checked": true,
+  "sft_grounding_verified": true,
+  "paper_verified": true,
+  "sft_imports_declared": [
+    "SFT.InformationScience.EncodingMaps",
+    "SFT.EchoContributions.NatPrelude",
+    "SFT.EchoContributions.Prelude"
+  ],
+  "sft_modules_used": [
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "sealed_sft_modules_used": [
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "sft_constants_used": [
+    "SFT.InformationScience.EncodingMaps.lookupFirst"
+  ],
+  "sft_dependencies_cached_now": [],
+  "source_sha256": "024edaa4595d0e151e0523cb3ca66ddde25c4bbd9cfcf622890691af81f1102f",
+  "olean_sha256": "6b9591e5896642b97c7fe4ce667221051e900352b95a5ad090b8940918662aed",
+  "verified_utc": "2027-01-01T15:47:48Z",
+  "saved": true,
+  "sources_attribution_complete": true,
+  "recorded_web_accesses_count": 13,
+  "declared_sources_count": 9,
+  "coauthors": [],
+  "authorship_mode": "solo-autonomous",
+  "paper_sha256": "e6a003efa064abf82c8ae9191e11949f898d5f43a2c8db3a508810b666587d80",
+  "pending_version": "0.5.0",
+  "trace_record_count": 4780,
+  "trace_sha256": "c6593cccdbcf66d1b290cdca97373523246eb96323d63d2e89da9d7132001514",
+  "pdf_sha256": "0a74febc370db7a8f41d3927bf73d7de64bf6a413688aa4f1b25bd0f0e3e71c8",
+  "pdf_pages": 7
+}

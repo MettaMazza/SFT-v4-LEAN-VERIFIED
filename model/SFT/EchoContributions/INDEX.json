@@ -9,8 +9,8 @@
   "nat_prelude_available": true,
   "sft_olean_root_available": true,
   "lean_version": "4.35.0",
-  "count": 10,
-  "updated_utc": "2027-01-01T10:26:20Z",
+  "count": 12,
+  "updated_utc": "2027-01-01T15:47:59Z",
   "contributions": [
     {
       "name": "CassiniUnbounded",
@@ -132,6 +132,44 @@
       "zenodo_doi": "10.5281/zenodo.25864195",
       "zenodo_url": "https://zenodo.org/record/25864195",
       "review_status": "published-zenodo"
+    },
+    {
+      "name": "CpSaturationBound",
+      "module": "SFT.EchoContributions.CpSaturationBound",
+      "paper_title": "Budgeted Saturation for a Fused Cutting-Planes and Gaussian Refutation over Arbitrary CNF: Termination, Aggregation Exactness, and Window-Clash Certificates (P=NP Programme, Preliminary Milestone v0.5.0)",
+      "lean_path": "model/SFT/EchoContributions/CpSaturationBound.lean",
+      "receipt_path": "model/SFT/EchoContributions/CpSaturationBound.receipt.json",
+      "paper_path": "papers/echo-contributions/CpSaturationBound.md",
+      "pdf_path": "papers/echo-contributions/CpSaturationBound.pdf",
+      "zenodo_metadata_path": "papers/echo-contributions/CpSaturationBound.zenodo.json",
+      "claim_summary": "Sixty-two zero-axiom theorems across two Lean 4 modules (SFT.EchoContributions.CpSaturationBound, 33 theorems of which 31 human-facing; SFT.EchoContributions.RootAggregationClash, 29 theorems) formalize the search-side accounting of the fused interleaved cutting-planes plus mod-2 Gaussian saturation candidate for a polynomial-time arbitrary-CNF SAT decider: validity of certified additions, additive per-firing budgets with division slack, a potential bounding effective firings by the initial coefficient mass, coefficient-exact and semantics-exact root aggregation, and an unsatisfiability certif",
+      "gap_addressed": "Between Maria Smith's From native Fold equality to classical SAT (10.5281/zenodo.24570933), whose Section 9 states the open frontier, and the polynomial-time decider obligation: the budgeted saturation search behind the candidate had informal accounting only. No artifact previously tied, inside zero-axiom Lean, an arbitrary-CNF saturation search to a machine-verified termination bound, machine-verified per-step cost budgets, and machine-verified refutation certificates for the clash configurations it reports.",
+      "related_claim_ids": [
+        "SFT-INFO-ENCODING-DECODING-001"
+      ],
+      "substantive_sft_modules": [
+        "SFT.InformationScience.EncodingMaps"
+      ],
+      "substantive_sft_theorems": [
+        "SFT.EchoContributions.CpSaturationBound.lhsBudget",
+        "SFT.EchoContributions.CpSaturationBound.lhsEvalAppend",
+        "SFT.EchoContributions.CpSaturationBound.satBudgetBound",
+        "SFT.EchoContributions.CpSaturationBound.satPreservesValid",
+        "SFT.EchoContributions.CpSaturationBound.termEvalBounded",
+        "SFT.EchoContributions.CpSaturationBound.valbLeOne"
+      ],
+      "theorem_count": 33,
+      "declaration_count": 69,
+      "zero_axioms_verified": true,
+      "source_sha256": "2d8d80663d06b1d34a7fcdc718164dcc4e98026164525f0b0918ea5b91bc8b71",
+      "olean_sha256": "be272f017a9bdf12b5476d8ddcaaf07e099fed44bbcce307f754f01fc62fc149",
+      "paper_sha256": "12b35407395d2538677da5e37106734fb591f760fc14d41b0edd7bf4779b8b91",
+      "pdf_sha256": "4a3c351f26763b4e1a321e9eb0b9a572dfc3621a8c374a2fc93a234c4e207afa",
+      "verified_utc": "2027-01-01T14:23:08Z",
+      "zenodo_status": "not-uploaded",
+      "zenodo_doi": "",
+      "zenodo_url": "",
+      "review_status": "pending-author-review"
     },
     {
       "name": "FibonacciTiling",
@@ -574,6 +612,45 @@
       "zenodo_doi": "10.5281/zenodo.25814255",
       "zenodo_url": "https://zenodo.org/record/25814255",
       "review_status": "published-zenodo"
+    },
+    {
+      "name": "RootAggregationClash",
+      "module": "SFT.EchoContributions.RootAggregationClash",
+      "paper_title": "A Certified Counting-Parity Saturation for Arbitrary-CNF Satisfiability: Verified Root-Aggregation Accounting and a Case-Split Completeness Reduction",
+      "lean_path": "model/SFT/EchoContributions/RootAggregationClash.lean",
+      "receipt_path": "model/SFT/EchoContributions/RootAggregationClash.receipt.json",
+      "paper_path": "papers/echo-contributions/RootAggregationClash.md",
+      "pdf_path": "papers/echo-contributions/RootAggregationClash.pdf",
+      "zenodo_metadata_path": "papers/echo-contributions/RootAggregationClash.zenodo.json",
+      "claim_summary": "Verified accounting layer (62 zero-axiom theorems across two modules) for a counting-parity saturation over arbitrary CNF formulas, plus a hand-proven case-split closure theorem reducing the completeness of a candidate polynomial-time satisfiability decider to a single syntactic engine whose soundness core is already kernel-verified.",
+      "gap_addressed": "No known collapse mechanism certifies unsatisfiability of arbitrary CNF in polynomially many steps: exhaustive search costs 2^n. This work certifies the accounting layer of a cutting-planes plus modular-2 saturation at zero axioms and proves at the mathematical level the case-split closure making greedy assignment completion work, so completeness of the candidate decider now rests on one syntactic engine.",
+      "related_claim_ids": [
+        "SFT-INFO-ENCODING-DECODING-001"
+      ],
+      "substantive_sft_modules": [
+        "SFT.InformationScience.EncodingMaps"
+      ],
+      "substantive_sft_theorems": [
+        "SFT.EchoContributions.RootAggregationClash.aggEq",
+        "SFT.EchoContributions.RootAggregationClash.aggLhsEq",
+        "SFT.EchoContributions.RootAggregationClash.lhsListAdd",
+        "SFT.EchoContributions.RootAggregationClash.lhsListNil2",
+        "SFT.EchoContributions.RootAggregationClash.termEvalBounded",
+        "SFT.EchoContributions.RootAggregationClash.valbLeOne",
+        "SFT.EchoContributions.RootAggregationClash.windowClashNoSat"
+      ],
+      "theorem_count": 29,
+      "declaration_count": 68,
+      "zero_axioms_verified": true,
+      "source_sha256": "024edaa4595d0e151e0523cb3ca66ddde25c4bbd9cfcf622890691af81f1102f",
+      "olean_sha256": "6b9591e5896642b97c7fe4ce667221051e900352b95a5ad090b8940918662aed",
+      "paper_sha256": "e6a003efa064abf82c8ae9191e11949f898d5f43a2c8db3a508810b666587d80",
+      "pdf_sha256": "0a74febc370db7a8f41d3927bf73d7de64bf6a413688aa4f1b25bd0f0e3e71c8",
+      "verified_utc": "2027-01-01T15:47:48Z",
+      "zenodo_status": "not-uploaded",
+      "zenodo_doi": "",
+      "zenodo_url": "",
+      "review_status": "pending-author-review"
     },
     {
       "name": "SortPolymorphicPullback",

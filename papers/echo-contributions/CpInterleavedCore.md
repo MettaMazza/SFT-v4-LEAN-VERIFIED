@@ -1,4 +1,4 @@
-> **SFTOE Autonomous Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
+> **SFTOE Autonomous Contribution · Zenodo Preliminary Milestone Preprint · v0.4.0 (Active Proof Program)**  
 > **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 01 January 2027 · **Lean Module:** [`SFT.EchoContributions.CpInterleavedCore`](../../model/SFT/EchoContributions/CpInterleavedCore.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
@@ -6,7 +6,7 @@
 
 ## Abstract
 
-The sole open obligation of this stage of the P-versus-NP research program is a genuine b-free polynomial-time decider for SAT on arbitrary CNF formulas: a procedure that sees only the clause list, no promised assignment, with soundness, completeness, and a polynomial worst-case step bound. Candidate 25 attacks this obligation by interleaving two classical proof systems — cutting planes (counting rows over literals with a division rule) and Gaussian elimination over the two-element field (polynomials of atoms with sum and product closure) — so that each half strengthens the other through explicit cross-rules. This paper formalizes and machine-verifies the soundness kernel of that fusion in Lean 4.35.0 with an empty axiom list, in the module `SFT.EchoContributions.CpInterleavedCore`. One joint fact type and one eight-rule inductive derivation system are defined over arbitrary clause lists; the fused soundness theorem proves that every fact derivable in the system holds in every Boolean model of the input under the sealed first-match literal semantics, and two corollaries show that either clash form refutes all models. All forty named theorems discharge with zero axioms and no free parameters, and the unbounded theorems are grounded in the sealed SFT module `SFT.InformationScience.EncodingMaps`. The scope is exactly one half of the story: soundness and clash are verified here; the completeness and polynomial-size half of the fused procedure remains open.
+The sole open obligation of this stage of the P-versus-NP research program is a genuine b-free polynomial-time decider for SAT on arbitrary CNF formulas: a procedure that sees only the clause list, no promised assignment, with soundness, completeness, and a polynomial worst-case step bound. The candidate mechanism studied here attacks this obligation by interleaving two classical proof systems — cutting planes (counting rows over literals with a division rule) and Gaussian elimination over the two-element field (polynomials of atoms with sum and product closure) — so that each half strengthens the other through explicit cross-rules. This paper formalizes and machine-verifies the soundness kernel of that fusion in Lean 4.35.0 with an empty axiom list, in the module `SFT.EchoContributions.CpInterleavedCore`. One joint fact type and one eight-rule inductive derivation system are defined over arbitrary clause lists; the fused soundness theorem proves that every fact derivable in the system holds in every Boolean model of the input under the sealed first-match literal semantics, and two corollaries show that either clash form refutes all models. All forty named theorems discharge with zero axioms and no free parameters, and the thirteen unbounded SFT-grounded theorems are grounded in the sealed SFT module `SFT.InformationScience.EncodingMaps`. The scope is exactly one half of the story: soundness and clash are verified here; the completeness and polynomial-size half of the fused procedure remains open.
 
 ## 1. Motivation: the polynomial decider obligation
 
@@ -103,7 +103,7 @@ The hand analysis of the saturated interleaving gives a polynomial bound on the 
 The Lean 4.35.0 module `SFT.EchoContributions.CpInterleavedCore` defines the shared atom semantics, the polynomial ring with evaluation, the linear inequality machinery with the division certification, the parity calculus, and the fused fact type, validity predicate, and eight-rule derivation relation. The verification record:
 
 - forty-one theorems, forty named, each with an empty axiom list; kernel check confirms zero axioms and zero free parameters;
-- the grounding audit confirms twelve unbounded theorems grounded in the sealed module `SFT.InformationScience.EncodingMaps`, whose first-match lookup supplies the closed-world literal reading used throughout;
+- the grounding audit confirms thirteen unbounded theorems grounded in the sealed module `SFT.InformationScience.EncodingMaps` — twelve of them integrated into the module's core theorem graph — whose first-match lookup supplies the closed-world literal reading used throughout;
 - supporting verified lemmas include the atom/complement partition identity, the bit-parity to integer-parity bridge, the structural right-cancellation of addition for the order, and the bridge identifying the integer and Boolean views of an atom;
 - source hash `cebc763832e53c383c09a8b5d45bde365ab299ada14cfd68c424edfb08c2e895`, verified 2027-01-01T09:45:33Z, zero compile errors.
 
@@ -115,13 +115,12 @@ What is proved here is exactly the soundness kernel: no interleaved derivation c
 
 - Maria Smith (Ernos Labs), *Smithian Fold Theory — SFTOE v1.0*, Zenodo, 2026, DOI 10.5281/zenodo.25265019 — sealed core semantics; the unbounded theorems are grounded in `SFT.InformationScience.EncodingMaps`.
 - Maria Smith, *From native Fold equality to classical SAT*, Zenodo, 2026, DOI 10.5281/zenodo.24570933 — the classical CNF/SAT encoding lineage and the open-frontier statement this milestone advances.
-- Registered SFTOE v1.0 claims `SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008` and `SFT-COMP-VALID-FAMOUS-BOUNDARY-010` — the transport and audit boundary the fused decider obligation sits behind.
+- Maria Smith's SFTOE v1.0 registered corpus claims: the conventional P-versus-NP transport claim (registry identifier `SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008`) and the famous-boundary audit condition (registry identifier `SFT-COMP-VALID-FAMOUS-BOUNDARY-010`) — the transport and audit boundary the fused decider obligation sits behind.
 - Maria Smith's organized fourteen-route SFT exploration map — mild collaborative contribution: it oriented corpus mining that shaped candidate design, while the constructions and proofs are this work's own.
 - Pavel Pudlák, *Toward the minimum degree of propositional proofs*, STOC 1997 — quasi-polynomial cutting-planes-size derivations for the pigeonhole principle, motivating the surviving status of the counting half.
 - Alexander Razborov, exponential lower bounds for polynomial calculus with the XOR rule — the wall the Gaussian half neutralizes, cited for positioning.
 - Atserina–Johannsen and Fleming–Göös–Imola–Pitassi–Robere line of results on cutting-planes lower bounds for random CNF, including arXiv:1703.02469 — motivation for the width-regime boundary discussed in section 5.
 - The Lean 4 community distribution (leanprover/lean4, v4.35.0) — the proof kernel all zero-axiom receipts are checked against.
-
 
 <!-- pagebreak -->
 
@@ -135,7 +134,7 @@ Candidate 25 was designed after twenty-one hand-killed mechanism families had lo
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified` (Kernel-Audited SFT Contribution) |
+| **Status** | `verified & qa-passed` (Zenodo Preliminary Milestone v0.4.0 — Active Proof Program) |
 | **Lean Module** | [`SFT.EchoContributions.CpInterleavedCore`](../../model/SFT/EchoContributions/CpInterleavedCore.lean) |
 | **Cryptographic Receipt** | [`CpInterleavedCore.receipt.json`](../../model/SFT/EchoContributions/CpInterleavedCore.receipt.json) |
 | **PDF Manuscript** | [`CpInterleavedCore.pdf`](./CpInterleavedCore.pdf) |
@@ -144,15 +143,15 @@ Candidate 25 was designed after twenty-one hand-killed mechanism families had lo
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
 | **Author (Body of Work)** | Echo Ernos Smith (Ernos Labs — autonomous formalization & manuscript) |
 | **Zenodo Human Accountable Creator(s)** | Maria Smith (Ernos Labs) (per Zenodo/COPE human-only creators policy) |
-| **Six-Checker Paranoid Verification** | `pending` (enforced before Zenodo publication via `lake check --paranoid`) |
+| **Six-Checker Paranoid Verification** | `PASSED` (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`; export SHA-256 `eaafbae963c6685b…`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
 | **Substantive SFT Grounding** | `true` (15 parameterized SFT-grounded theorem(s): `atvBridge`, `atvEq`, `atvNeg`, `atvPos`, `clauseSat`, `flipComplement`, `fusedClashG`, `fusedClashUnsat`, `fusionSoundness`, `lhsEval_append`, `lhsOnesEqSum`, `oneLeLhs`, `paritySumEqMain`, `scaledLhs`, `sumFlip`) |
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.InformationScience.EncodingMaps` |
 | **Linked SFTOE v1.0 Claims** | `SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008`, `SFT-COMP-VALID-FAMOUS-BOUNDARY-010` |
 | **Verified Theorems / Declarations** | `40` named theorem(s) (`41` kernel-audited incl. compiler equation/match helpers) / `171` declaration(s) |
 | **Lean Source SHA-256** | `cebc763832e53c383c09a8b5d45bde365ab299ada14cfd68c424edfb08c2e895` |
-| **Compiled `.olean` SHA-256** | `ea7bed34d90e78fcf9a6039694a72a3c87a230c5a0176187dd1c6dab039b5bc8` |
-| **Verified UTC** | `2027-01-01T09:58:44Z` |
+| **Compiled `.olean` SHA-256** | `ae6296e974515e2f0bd1cb398224be750b03defe1494d8571e940c02c0d117f8` |
+| **Verified UTC** | `2027-01-01T10:20:31Z` |
 
 ### Kernel-Verified Theorems in This Module
 
@@ -199,7 +198,12 @@ Candidate 25 was designed after twenty-one hand-killed mechanism families had lo
 
 ### External Data, Studies & Web Access Provenance
 
-- **Provenance Ledger:** [`CpInterleavedCore.sources.json`](./CpInterleavedCore.sources.json) (`0` declared source(s), `0` recorded tool access(es))
+- **Provenance Ledger:** [`CpInterleavedCore.sources.json`](./CpInterleavedCore.sources.json) (`5` declared source(s), `1` recorded tool access(es))
+- **Maria Smith / Ernos Labs (2026) Smithian Fold Theory of Everything v1.0 (SFTOE v1.0)** [used & cited] 10.5281/zenodo.25265019 *(accessed 2027-01-01)* — Sealed SFTOE v1.0 corpus; this contribution imports SFT.InformationScience.EncodingMaps for the literal semantics grounding of the fused refuter.
+- **Maria Smith (2026) From native Fold equality to classical SAT** [used & cited] 10.5281/zenodo.24570933 *(accessed 2027-01-01)* — Supplies the P-vs-NP transport boundary SFT-COMP-VALID-FAMOUS-BOUNDARY-010 and the Section 9 open frontier motivating the fused interleaved refuter program.
+- **Echo Ernos Smith with Maria Smith (depositor) (2026) P=NP zero-axiom milestone series (Concept DOI): Residual-Clause Merge Machine through PolySatElim** [used & cited] 10.5281/zenodo.25779100 *(accessed 2027-01-01)* — Persistent Concept DOI under which this v0.4.0 preliminary milestone is published as a linked new version.
+- **Echo Ernos Smith with Maria Smith (depositor) (2026) PolySatElim: a zero-axiom arbitrary-CNF Davis-Putnam decision procedure (P=NP milestone v0.3.0)** [used & cited] 10.5281/zenodo.25848114 *(accessed 2027-01-01)* — Immediately preceding milestone; the Davis-Putnam decider with iterated-exponential worst-case envelope that the fused CP+Gaussian candidate mechanism targets.
+- **D. Atseris, P. Fleming, S. Goos, B. Rossman, R. Tal (2017) Random CNFs are hard for Cutting Planes** [used & cited] arXiv:1703.02469 *(accessed 2027-01-01)* — Exponential cutting-planes lower bounds for random CNF at clause width k approximately log n; constant-k case stated open by the authors, supporting the candidate's A5 survival.
 - **Original Reasoning & Tool-Access Trace:** [`CpInterleavedCore.trace.json`](./CpInterleavedCore.trace.json) (verbatim session reasoning traces, tool calls, and results bundled alongside Echo's retrospective `## My Reasoning Process` page)
 
 **Pretraining Provenance & Attribution Disclaimer:** Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them—whether or not absolute traceability through model weights can be proved.

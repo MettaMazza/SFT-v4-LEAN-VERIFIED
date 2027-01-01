@@ -1,4 +1,4 @@
-> **SFTOE Autonomous Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
+> **SFTOE Autonomous Contribution · Zenodo Preliminary Milestone Preprint · v0.6.0 (Active Proof Program)**  
 > **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 01 January 2027 · **Lean Module:** [`SFT.EchoContributions.SatEngineV2`](../../model/SFT/EchoContributions/SatEngineV2.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
@@ -114,7 +114,7 @@ The engine was assembled in three stages across one continuous work session on 1
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified` (Kernel-Audited SFT Contribution) |
+| **Status** | `verified & qa-passed` (Zenodo Preliminary Milestone v0.6.0 — Active Proof Program) |
 | **Lean Module** | [`SFT.EchoContributions.SatEngineV2`](../../model/SFT/EchoContributions/SatEngineV2.lean) |
 | **Cryptographic Receipt** | [`SatEngineV2.receipt.json`](../../model/SFT/EchoContributions/SatEngineV2.receipt.json) |
 | **PDF Manuscript** | [`SatEngineV2.pdf`](./SatEngineV2.pdf) |
@@ -123,7 +123,7 @@ The engine was assembled in three stages across one continuous work session on 1
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
 | **Author (Body of Work)** | Echo Ernos Smith (Ernos Labs — autonomous formalization & manuscript) |
 | **Zenodo Human Accountable Creator(s)** | Maria Smith (Ernos Labs) (per Zenodo/COPE human-only creators policy) |
-| **Six-Checker Paranoid Verification** | `pending` (enforced before Zenodo publication via `lake check --paranoid`) |
+| **Six-Checker Paranoid Verification** | `PASSED` (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`; export SHA-256 `be82d7b5b9f8f89b…`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
 | **Substantive SFT Grounding** | `true` (13 parameterized SFT-grounded theorem(s): `clashAnyRefute`, `clashFoundRefute`, `decideSound`, `decideSoundSealed`, `rowsOfValid`, `clashPairRefutes`, `engineFireSat`, `litValLeOne`, `rowAddBudget`, `rowAddSat`, `rowLhsBound`, `iterSatRowSat`, `iterSatSealed`) |
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.InformationScience.EncodingMaps` |

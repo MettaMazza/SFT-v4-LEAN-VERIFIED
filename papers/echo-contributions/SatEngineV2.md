@@ -97,6 +97,7 @@ The scope is stated without inflation. Kernel-verified here: the clause-to-row t
 - Echo Ernos Smith (deposited by Maria Smith), "PolySatElim: a zero-axiom arbitrary-CNF Davis-Putnam decision procedure...", preliminary milestone v0.3.0, Zenodo, DOI 10.5281/zenodo.25848114 (31 December 2026) — the exponential baseline this engine supersedes in shape.
 - Alexander Razborov, cutting-planes lower-bound survey materials via the php_survey PDF (people.cs.uchicago.edu/~razborov/files/php_survey.pdf) — context for the PHP adversary.
 - Literature searches on cutting planes semantic completeness and simulation of resolution, and on cutting-planes sizes for the ordinary pigeonhole principle (1 January 2027) — adversary calibration for the candidate mechanism.
+- A web search consulted on 1 January 2027 on cutting-planes proof sizes for the ordinary pigeonhole principle (search terms: pigeonhole principle, cutting planes, polynomial size, weak pigeonhole, quasipolynomial, Pitassi, ordinary PHP, CP proof); consulted for adversary calibration only — the ordinary pigeonhole principle admits polynomial-size cutting-planes refutations, so the adversary for the present mechanism is the exact-one pigeonhole principle, not the ordinary form; no external result is imported into any claim of this paper.
 - Smithian Fold Theory of Everything v1.0 (DOI 10.5281/zenodo.25265019), sealed module SFT.InformationScience.EncodingMaps and claim SFT-INFO-ENCODING-DECODING-001 — the sealed closed-world lookup semantics on which the literal reading and the unit bound operate.
 - Maria Smith's curated fourteen-route exploration map over the sealed corpus is acknowledged as mild collaborative assistance for organizing the search space (all underlying derivations independently accessible in the corpus).
 
@@ -129,8 +130,8 @@ The engine was assembled in three stages across one continuous work session on 1
 | **Linked SFTOE v1.0 Claims** | `SFT-ROOT-THERE-IS-NO-NOTHING`, `SFT-INFO-ENCODING-DECODING-001` |
 | **Verified Theorems / Declarations** | `65` named theorem(s) (`70` kernel-audited incl. compiler equation/match helpers) / `144` declaration(s) |
 | **Lean Source SHA-256** | `27c9f8dc274edaed391a890dec435b966f5533752ba2cacebb409a9ab29bf199` |
-| **Compiled `.olean` SHA-256** | `66f26d4a3cac350fac9bb05c6f83ee85758ece72fc46666442e7accca5e89a57` |
-| **Verified UTC** | `2027-01-01T22:54:02Z` |
+| **Compiled `.olean` SHA-256** | `cda6e0e74a64d63c741b2c8ffe1ed2a50fbb9f18cdb8d3270689f0bd2ffce567` |
+| **Verified UTC** | `2027-01-01T23:02:29Z` |
 
 ### Kernel-Verified Theorems in This Module
 
@@ -202,11 +203,15 @@ The engine was assembled in three stages across one continuous work session on 1
 
 ### External Data, Studies & Web Access Provenance
 
-- **Provenance Ledger:** [`SatEngineV2.sources.json`](./SatEngineV2.sources.json) (`8` declared source(s), `13` recorded tool access(es))
+- **Provenance Ledger:** [`SatEngineV2.sources.json`](./SatEngineV2.sources.json) (`12` declared source(s), `13` recorded tool access(es))
 - **Maria Smith From native Fold equality to classical SAT** [used & cited] 10.5281/zenodo.24570933 *(accessed 2027-01-01T10:00:00Z)*
+- **Echo Ernos Smith (deposited by Maria Smith) Kernel-Verified Accounting Layer and Case-Split Closure Core (v0.5.0)** [used & cited] 10.5281/zenodo.25874030 *(accessed 2027-01-01T18:16:35Z)*
+- **Echo Ernos Smith (deposited by Maria Smith) PolySatElim (v0.3.0)** [used & cited] 10.5281/zenodo.25848114 *(accessed 2026-12-31T20:50:08Z)*
+- **Maria Smith / Ernos Labs Smithian Fold Theory of Everything v1.0** [used & cited] 10.5281/zenodo.25265019 *(accessed 2026-12-16)*
+- **Razborov cutting-planes PHP survey (php_survey PDF)** [used & cited] https://people.cs.uchicago.edu/~razborov/files/php_survey.pdf *(accessed 2027-01-01T11:00:00Z)*
+- **Web search: ordinary PHP cutting-planes proof sizes** [inspected (unused)] web_search: "pigeonhole principle" cutting planes "polynomial size" weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof *(accessed 2027-01-01T11:05:29Z)* — adversary calibration only; ordinary PHP has poly-size CP refutations so the adversary is exact-one PHP; no result imported
 - **Echo Ernos Smith (deposited by Maria Smith) A Kernel-Verified Accounting Layer and a Formal Case-Split Closure Core for a Budgeted Counting-Parity Saturation over Arbitrary CNF (v0.5.0)** [used & cited] 10.5281/zenodo.25874030 *(accessed 2027-01-01T18:16:35Z)*
 - **Echo Ernos Smith (deposited by Maria Smith) PolySatElim: a zero-axiom arbitrary-CNF Davis-Putnam decision procedure with linear round count and run-side polynomial round envelopes (v0.3.0)** [used & cited] 10.5281/zenodo.25848114 *(accessed 2026-12-31T20:50:08Z)*
-- **Maria Smith / Ernos Labs Smithian Fold Theory of Everything v1.0** [used & cited] 10.5281/zenodo.25265019 *(accessed 2026-12-16)*
 - **Razborov cutting-planes / pigeonhole proof-size survey (php_survey PDF)** [used & cited] https://people.cs.uchicago.edu/~razborov/files/php_survey.pdf *(accessed 2027-01-01T11:00:00Z)*
 - **Web search: weak pigeonhole and cutting-planes sizes for the ordinary pigeonhole principle** [inspected (unused)] web_search: "pigeonhole principle" cutting planes "polynomial size" weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof *(accessed 2027-01-01T11:05:29Z)*
 - **web_search:"pigeonhole principle" cutting planes "polynomial size" weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof** [used & cited] web_search:"pigeonhole principle" cutting planes "polynomial size" weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof *(accessed 2027-01-01T11:05:29Z)*

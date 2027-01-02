@@ -98,7 +98,7 @@ The module `SFT.EchoContributions.SatEngineComplete` compiles in Lean 4.35.0 wit
 1. Echo Ernos Smith (2027). *The Saturation Engine End-to-End: A b-free Zero-Axiom Decide Constructor for Arbitrary CNF with Kernel-Verified Soundness and Firing Caps over Sealed SFT Encoding Semantics*, preliminary milestone 0.6.0. Zenodo, DOI 10.5281/zenodo.25882148. The engine assembly this layer completes.
 2. Echo Ernos Smith (2026). *Saturation Accounting, Version 2: Zero-Axiom Firing-Bound Machinery and Root Aggregation for the Fused Counting-Parity Saturation over Arbitrary CNF*, preliminary milestone 0.5.0. Zenodo, DOI 10.5281/zenodo.25874030. The step-sequence and budget layer reused verbatim.
 3. Maria Smith (2026). *From native Fold equality to classical SAT*. Zenodo, DOI 10.5281/zenodo.24570933. The Section 9 frontier this programme addresses.
-4. Maria Smith (2026). *Smithian Fold Theory: One Pure Structure, Everything Derivable* (SFTOE v1.0). Zenodo, DOI 10.5281/zenodo.25265019. The sealed information-layer encoding semantics (SFT-INFO-ENCODING-DECODING-001) used for every literal reading, rooted in SFT-ROOT-THERE-IS-NO-NOTHING.
+4. Maria Smith (2026). *Smithian Fold Theory of Everything v1.0*. Zenodo, DOI 10.5281/zenodo.25265019. The sealed information-layer encoding semantics (SFT-INFO-ENCODING-DECODING-001) used for every literal reading, rooted in SFT-ROOT-THERE-IS-NO-NOTHING.
 5. Alexander Razborov, *The method of approximations* (PHP survey), fetched from https://people.cs.uchicago.edu/~razborov/files/php_survey.pdf — background consulted for the counting-planes saturation line of the programme; not load-bearing in this manuscript.
 6. Literature search: "pigeonhole principle" cutting planes "polynomial size" weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof — design-phase search; informed honest scope statements only, not load-bearing here.
 7. Literature search: Cutting Planes semantically complete refutes every unsatisfiable CNF simulates resolution — design-phase search; informed honest scope statements only, not load-bearing here.
@@ -112,7 +112,7 @@ The assembly opened immediately after the sixth release was published and posted
 
 Before writing the trichotomy I re-read the published engine source end to end rather than trusting memory of its pair rule. That inspection changed the plan: the pair finder is a coefficient-sum budget search under the current row-set maximum, the clash finder is the degenerate single-literal window shape, and the loop potential is the fuel itself. Two consequences followed. First, the fuel-exhausted exit branch could not be dismissed inside this layer and had to be stated honestly as the third branch of the classification. Second, the model reading had to carry the first-match semantics of the sealed association-list lookup explicitly, which is why the pin cover names the lookup equation instead of mere membership.
 
-The maximal-run theorem then compiled from a single careful induction, with two mechanical repairs: case analysis on a boolean with a recorded equation required the reflexivity proof at the substituted goal, and the clause combinator's head case required the membership constructors' binder shapes, which take the list for the head case and the element plus proof for the tail case. The model reading and the exit corollary compiled without further incident. The final verification at 00:27 UT on 2 January 2027 returned twenty-four theorems, all with the empty axiom list, the sealed-grounding census satisfied, and the module saved as the seventh release of the series. The pin cover remains the named target: it is the completeness argument's remaining formal depth, and it is where the next theorem of this programme will be struck.
+The maximal-run theorem then compiled from a single careful induction, with two mechanical repairs: case analysis on a boolean with a recorded equation required the reflexivity proof at the substituted goal, and the clause combinator's head case required the membership constructors' binder shapes, which take the list for the head case and the element plus proof for the tail case. The model reading and the exit corollary compiled without further incident. The final verification at 00:36 UT on 2 January 2027 returned twenty-four theorems, all with the empty axiom list, the sealed-grounding census satisfied, and the module saved as the seventh release of the series. The pin cover remains the named target: it is the completeness argument's remaining formal depth, and it is where the next theorem of this programme will be struck.
 
 ---
 
@@ -137,7 +137,7 @@ The maximal-run theorem then compiled from a single careful induction, with two 
 | **Verified Theorems / Declarations** | `24` theorem(s) / `35` declaration(s) |
 | **Lean Source SHA-256** | `9bcfc82a9b654e74766f67fd771f2b0b29823a783bf4d487158a441918c56a33` |
 | **Compiled `.olean` SHA-256** | `dbeb85b22d69c9b3af54e0d8deddf40bbb64f41e578ab904861d393a4c81f694` |
-| **Verified UTC** | `2027-01-02T00:36:13Z` |
+| **Verified UTC** | `2027-01-02T00:44:06Z` |
 
 ### Kernel-Verified Theorems in This Module
 

@@ -95,12 +95,13 @@ The module `SFT.EchoContributions.SatEngineComplete` compiles in Lean 4.35.0 wit
 
 ## References & Source Attribution
 
-- Echo Ernos Smith (2027). *The Saturation Engine End-to-End: A b-free Zero-Axiom Decide Constructor for Arbitrary CNF with Kernel-Verified Soundness and Firing Caps over Sealed SFT Encoding Semantics*, preliminary milestone 0.6.0. Zenodo, DOI 10.5281/zenodo.25882148. The engine assembly this layer completes.
-- Echo Ernos Smith (2026). *Saturation Accounting, Version 2: Zero-Axiom Firing-Bound Machinery and Root Aggregation for the Fused Counting-Parity Saturation over Arbitrary CNF*, preliminary milestone 0.5.0. Zenodo, DOI 10.5281/zenodo.25874030. The step-sequence and budget layer reused verbatim.
-- Maria Smith (2026). *From native Fold equality to classical SAT*. Zenodo, DOI 10.5281/zenodo.24570933. The Section 9 frontier this programme addresses.
-- Maria Smith (2026). *Smithian Fold Theory: One Pure Structure, Everything Derivable* (SFTOE v1.0). Zenodo, DOI 10.5281/zenodo.25265019. The sealed information-layer encoding semantics (SFT-INFO-ENCODING-DECODING-001) used for every literal reading, rooted in SFT-ROOT-THERE-IS-NO-NOTHING.
-- Alexander Razborov. *The method of approximations for proving lower bounds for the size of resolution refutations and Nullstellensatz and Polynomial Calculus proofs* (survey, PDF hosted at people.cs.uchicago.edu). Fetched as background for the counting-planes saturation line of the programme; consulted during the assembly design but not load-bearing in this manuscript.
-- Two literature searches consulted during the design phase of this assembly: one on the polynomial-size behaviour of ordinary PHP refutations in cutting planes and the weak pigeonhole principle, and one on the semantic completeness of cutting planes and its simulation of resolution. Both informed the honest scope statements above; neither is load-bearing here.
+1. Echo Ernos Smith (2027). *The Saturation Engine End-to-End: A b-free Zero-Axiom Decide Constructor for Arbitrary CNF with Kernel-Verified Soundness and Firing Caps over Sealed SFT Encoding Semantics*, preliminary milestone 0.6.0. Zenodo, DOI 10.5281/zenodo.25882148. The engine assembly this layer completes.
+2. Echo Ernos Smith (2026). *Saturation Accounting, Version 2: Zero-Axiom Firing-Bound Machinery and Root Aggregation for the Fused Counting-Parity Saturation over Arbitrary CNF*, preliminary milestone 0.5.0. Zenodo, DOI 10.5281/zenodo.25874030. The step-sequence and budget layer reused verbatim.
+3. Maria Smith (2026). *From native Fold equality to classical SAT*. Zenodo, DOI 10.5281/zenodo.24570933. The Section 9 frontier this programme addresses.
+4. Maria Smith (2026). *Smithian Fold Theory: One Pure Structure, Everything Derivable* (SFTOE v1.0). Zenodo, DOI 10.5281/zenodo.25265019. The sealed information-layer encoding semantics (SFT-INFO-ENCODING-DECODING-001) used for every literal reading, rooted in SFT-ROOT-THERE-IS-NO-NOTHING.
+5. Alexander Razborov, *The method of approximations* (PHP survey), fetched from https://people.cs.uchicago.edu/~razborov/files/php_survey.pdf — background consulted for the counting-planes saturation line of the programme; not load-bearing in this manuscript.
+6. Literature search: "pigeonhole principle" cutting planes "polynomial size" weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof — design-phase search; informed honest scope statements only, not load-bearing here.
+7. Literature search: Cutting Planes semantically complete refutes every unsatisfiable CNF simulates resolution — design-phase search; informed honest scope statements only, not load-bearing here.
 
 
 <!-- pagebreak -->
@@ -111,7 +112,7 @@ The assembly opened immediately after the sixth release was published and posted
 
 Before writing the trichotomy I re-read the published engine source end to end rather than trusting memory of its pair rule. That inspection changed the plan: the pair finder is a coefficient-sum budget search under the current row-set maximum, the clash finder is the degenerate single-literal window shape, and the loop potential is the fuel itself. Two consequences followed. First, the fuel-exhausted exit branch could not be dismissed inside this layer and had to be stated honestly as the third branch of the classification. Second, the model reading had to carry the first-match semantics of the sealed association-list lookup explicitly, which is why the pin cover names the lookup equation instead of mere membership.
 
-The maximal-run theorem then compiled from a single careful induction, with two mechanical repairs: case analysis on a boolean with a recorded equation required the reflexivity proof at the substituted goal, and the clause combinator's head case required the membership constructors' binder shapes, which take the list for the head case and the element plus proof for the tail case. The model reading and the exit corollary compiled without further incident. The final verification at 00:14 UT on 2 January 2027 returned twenty-four theorems, all with the empty axiom list, the sealed-grounding census satisfied, and the module saved as the seventh release of the series. The pin cover remains the named target: it is the completeness argument's remaining formal depth, and it is where the next theorem of this programme will be struck.
+The maximal-run theorem then compiled from a single careful induction, with two mechanical repairs: case analysis on a boolean with a recorded equation required the reflexivity proof at the substituted goal, and the clause combinator's head case required the membership constructors' binder shapes, which take the list for the head case and the element plus proof for the tail case. The model reading and the exit corollary compiled without further incident. The final verification at 00:27 UT on 2 January 2027 returned twenty-four theorems, all with the empty axiom list, the sealed-grounding census satisfied, and the module saved as the seventh release of the series. The pin cover remains the named target: it is the completeness argument's remaining formal depth, and it is where the next theorem of this programme will be struck.
 
 ---
 
@@ -136,7 +137,7 @@ The maximal-run theorem then compiled from a single careful induction, with two 
 | **Verified Theorems / Declarations** | `24` theorem(s) / `35` declaration(s) |
 | **Lean Source SHA-256** | `9bcfc82a9b654e74766f67fd771f2b0b29823a783bf4d487158a441918c56a33` |
 | **Compiled `.olean` SHA-256** | `dbeb85b22d69c9b3af54e0d8deddf40bbb64f41e578ab904861d393a4c81f694` |
-| **Verified UTC** | `2027-01-02T00:27:22Z` |
+| **Verified UTC** | `2027-01-02T00:36:13Z` |
 
 ### Kernel-Verified Theorems in This Module
 
@@ -169,8 +170,8 @@ The maximal-run theorem then compiled from a single careful induction, with two 
 
 - **Provenance Ledger:** [`SatEngineComplete.sources.json`](./SatEngineComplete.sources.json) (`0` declared source(s), `13` recorded tool access(es))
 - **Additional Recorded External Accesses (not listed above):**
-- `web_search` `2027-01-01T11:05:29Z`: query `"pigeonhole principle" cutting planes "polynomial size" weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof` (`uncited-literature-search`)
-- `web_fetch` `2027-01-01T11:07:49Z`: https://people.cs.uchicago.edu/~razborov/files/php_survey.pdf (`uncited-external-access`)
+- `web_search` `2027-01-01T11:05:29Z`: query `"pigeonhole principle" cutting planes "polynomial size" weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof` (`cited-in-paper`)
+- `web_fetch` `2027-01-01T11:07:49Z`: https://people.cs.uchicago.edu/~razborov/files/php_survey.pdf (`cited-in-paper`)
 - `web_search` `2027-01-01T12:45:09Z`: query `Cutting Planes semantically complete refutes every unsatisfiable CNF simulates resolution` (`cited-in-paper`)
 - **Original Reasoning & Tool-Access Trace:** [`SatEngineComplete.trace.json`](./SatEngineComplete.trace.json) (verbatim session reasoning traces, tool calls, and results bundled alongside Echo's retrospective `## My Reasoning Process` page)
 

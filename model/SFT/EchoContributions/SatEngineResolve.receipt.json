@@ -3,23 +3,64 @@
   "module": "SFT.EchoContributions.SatEngineResolve",
   "name": "SatEngineResolve",
   "lean_version": "4.35.0",
-  "paper_title": "The Resolution Upgrade Foundation: Sealed Complement Identity and Head-Resolution Validity for the b-Free Saturation Engine over Arbitrary CNF (P=NP Programme)",
-  "claim_summary": "Six zero-axiom theorems lay the resolution upgrade over the published v0.6.0/v0.7.0 saturation engine: the sealed complement identity litVal b x true + litVal b x false = 1 under the closed-world first-match lookup, sealed head-polarity lookup theorems over arbitrary assignment lists, the head-resolution rule resolveAt with its validity-preservation theorem at every assignment validating both parents, a zero-axiom subtraction-window helper, and the resolvent support-length budget.",
-  "gap_addressed": "The stage-1 saturation addition rule cannot derive the unit forced by two complementary rows sharing a literal; resolution closes exactly that gap, but its soundness initially depended on two propext-carrying standard-library subtraction lemmas. This layer reproves the complement identity by constructor case analysis on the sealed lookup result and proves resolution validity through a structural-induction subtraction window, keeping the entire resolution kernel at zero axioms over arbitrary CNF rows and directly referencing the sealed EncodingMaps lookup carrier (SFT-INFO-ENCODING-DECODING-001",
+  "paper_title": "The Resolution Firing Layer: Zero-Axiom Detector Soundness, Certified Resolvent Validity and Exact Support Budget for the b-Free Saturation Engine over Arbitrary CNF (P=NP Programme)",
+  "claim_summary": "Thirteen zero-axiom theorems add the firing layer to the published resolution kernel: the complementary-head detector compHeads with polarity soundness, the linear-tail and pivot detectors scanComp and resolveFound with membership soundness through structural list membership, the resolvent constructor resolveRow with its validity-preservation theorem at the sealed reading, the fuel-disciplined engine step engineStepR with its certified-shape theorem, the structural equality deciders with their reflection and soundness theorems, and the exact two-unit support budget for iterated resolution. Nin",
+  "gap_addressed": "The predecessor kernel supplied a resolution rule with no way to find its premises, no engine step, no membership soundness \u2014 the engine must know that a fired pair actually sits in the row list \u2014 and only a one-sided length inequality. This layer supplies all four: a deterministic detector with sound certification, a fuel-and-clash-disciplined step that appends exactly the certified resolvent, a validity theorem at the sealed reading for the constructed resolvent, and an exact budget stating that every firing strictly decreases the combined support mass by precisely the two dropped head entri",
   "related_claim_ids": [
     "SFT-INFO-ENCODING-DECODING-001"
   ],
-  "theorem_count": 6,
-  "human_theorem_count": 6,
+  "theorem_count": 19,
+  "human_theorem_count": 19,
   "theorems": [
+    "SFT.EchoContributions.SatEngineResolve.boolEqRefl",
+    "SFT.EchoContributions.SatEngineResolve.boolNotNot",
+    "SFT.EchoContributions.SatEngineResolve.coefPlusTwo",
+    "SFT.EchoContributions.SatEngineResolve.compHeadsSound",
+    "SFT.EchoContributions.SatEngineResolve.compHeadsTrue",
+    "SFT.EchoContributions.SatEngineResolve.engineStepRStep",
+    "SFT.EchoContributions.SatEngineResolve.listLenAppend",
     "SFT.EchoContributions.SatEngineResolve.litValComplement",
     "SFT.EchoContributions.SatEngineResolve.litValHeadPinned",
     "SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity",
+    "SFT.EchoContributions.SatEngineResolve.natEqBRefl",
+    "SFT.EchoContributions.SatEngineResolve.natEqBTrueEq",
     "SFT.EchoContributions.SatEngineResolve.resolveAtLen",
     "SFT.EchoContributions.SatEngineResolve.resolveAtSat",
+    "SFT.EchoContributions.SatEngineResolve.resolveFoundSound",
+    "SFT.EchoContributions.SatEngineResolve.resolveRowBudget",
+    "SFT.EchoContributions.SatEngineResolve.resolveRowSat",
+    "SFT.EchoContributions.SatEngineResolve.scanCompSound",
     "SFT.EchoContributions.SatEngineResolve.subOneLeOfLeAdd1"
   ],
   "theorem_axioms": [
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineResolve.boolEqRefl"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineResolve.boolNotNot"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineResolve.coefPlusTwo"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineResolve.compHeadsSound"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineResolve.compHeadsTrue"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineResolve.engineStepRStep"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineResolve.listLenAppend"
+    },
     {
       "axioms": [],
       "name": "SFT.EchoContributions.SatEngineResolve.litValComplement"
@@ -34,6 +75,14 @@
     },
     {
       "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineResolve.natEqBRefl"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineResolve.natEqBTrueEq"
+    },
+    {
+      "axioms": [],
       "name": "SFT.EchoContributions.SatEngineResolve.resolveAtLen"
     },
     {
@@ -42,43 +91,95 @@
     },
     {
       "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineResolve.resolveFoundSound"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineResolve.resolveRowBudget"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineResolve.resolveRowSat"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineResolve.scanCompSound"
+    },
+    {
+      "axioms": [],
       "name": "SFT.EchoContributions.SatEngineResolve.subOneLeOfLeAdd1"
     }
   ],
-  "substantive_sft_theorem_count": 3,
+  "substantive_sft_theorem_count": 4,
   "substantive_sft_theorems": [
     "SFT.EchoContributions.SatEngineResolve.litValComplement",
     "SFT.EchoContributions.SatEngineResolve.litValHeadPinned",
-    "SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity"
+    "SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity",
+    "SFT.EchoContributions.SatEngineResolve.resolveRowSat"
   ],
-  "unbounded_sft_theorem_count": 3,
+  "unbounded_sft_theorem_count": 4,
   "unbounded_sft_theorems": [
-    "SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity",
     "SFT.EchoContributions.SatEngineResolve.litValComplement",
-    "SFT.EchoContributions.SatEngineResolve.litValHeadPinned"
-  ],
-  "core_grounded_sft_theorem_count": 2,
-  "core_grounded_sft_theorems": [
+    "SFT.EchoContributions.SatEngineResolve.litValHeadPinned",
     "SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity",
-    "SFT.EchoContributions.SatEngineResolve.litValHeadPinned"
+    "SFT.EchoContributions.SatEngineResolve.resolveRowSat"
   ],
-  "isolated_sft_bolt_on_theorems": [
-    "SFT.EchoContributions.SatEngineResolve.litValComplement"
+  "core_grounded_sft_theorem_count": 4,
+  "core_grounded_sft_theorems": [
+    "SFT.EchoContributions.SatEngineResolve.litValComplement",
+    "SFT.EchoContributions.SatEngineResolve.litValHeadPinned",
+    "SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity",
+    "SFT.EchoContributions.SatEngineResolve.resolveRowSat"
   ],
+  "isolated_sft_bolt_on_theorems": [],
   "finite_census_sft_theorems": [],
   "substantive_sft_modules": [
     "SFT.InformationScience.EncodingMaps"
   ],
   "vacuous_refutations": [],
-  "declaration_count": 7,
+  "declaration_count": 41,
   "declarations": [
+    "SFT.EchoContributions.SatEngineResolve.listLenAppend",
+    "SFT.EchoContributions.SatEngineResolve.engineStepRStep",
+    "SFT.EchoContributions.SatEngineResolve.resolveRow",
     "SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity",
+    "SFT.EchoContributions.SatEngineResolve.scanComp._unsafe_rec",
+    "SFT.EchoContributions.SatEngineResolve.compHeadsTrue",
+    "SFT.EchoContributions.SatEngineResolve.compHeads",
     "SFT.EchoContributions.SatEngineResolve.subOneLeOfLeAdd1",
+    "SFT.EchoContributions.SatEngineResolve.resolveFound._unsafe_rec",
+    "SFT.EchoContributions.SatEngineResolve.compHeads.match_1",
     "SFT.EchoContributions.SatEngineResolve.resolveAtSat",
+    "SFT.EchoContributions.SatEngineResolve.compHeads.match_3",
     "SFT.EchoContributions.SatEngineResolve.litValComplement",
+    "SFT.EchoContributions.SatEngineResolve.boolNotNot",
+    "SFT.EchoContributions.SatEngineResolve.coefPlusTwo",
+    "SFT.EchoContributions.SatEngineResolve.natEqBTrueEq",
     "SFT.EchoContributions.SatEngineResolve.litValHeadPinned",
+    "SFT.EchoContributions.SatEngineResolve.headLit.match_1",
+    "SFT.EchoContributions.SatEngineResolve.resolveRowBudget",
+    "SFT.EchoContributions.SatEngineResolve.compHeadsSound",
+    "SFT.EchoContributions.SatEngineResolve.boolEqRefl",
+    "SFT.EchoContributions.SatEngineResolve.scanComp.match_1",
+    "SFT.EchoContributions.SatEngineResolve.engineStepR.match_3",
+    "SFT.EchoContributions.SatEngineResolve.scanComp._sunfold",
+    "SFT.EchoContributions.SatEngineResolve.headLit",
+    "SFT.EchoContributions.SatEngineResolve.engineStepR.match_1",
+    "SFT.EchoContributions.SatEngineResolve.resolveFound._f",
+    "SFT.EchoContributions.SatEngineResolve.resolveFound.match_1",
+    "SFT.EchoContributions.SatEngineResolve.engineStepR",
+    "SFT.EchoContributions.SatEngineResolve.scanCompSound",
+    "SFT.EchoContributions.SatEngineResolve.compHeads.match_5",
+    "SFT.EchoContributions.SatEngineResolve.scanComp",
+    "SFT.EchoContributions.SatEngineResolve.resolveFound",
+    "SFT.EchoContributions.SatEngineResolve.resolveFound._sunfold",
+    "SFT.EchoContributions.SatEngineResolve.scanComp._f",
+    "SFT.EchoContributions.SatEngineResolve.beqB",
     "SFT.EchoContributions.SatEngineResolve.resolveAtLen",
-    "SFT.EchoContributions.SatEngineResolve.resolveAt"
+    "SFT.EchoContributions.SatEngineResolve.natEqBRefl",
+    "SFT.EchoContributions.SatEngineResolve.resolveRowSat",
+    "SFT.EchoContributions.SatEngineResolve.resolveAt",
+    "SFT.EchoContributions.SatEngineResolve.resolveFoundSound"
   ],
   "axiom_dependencies": [],
   "verification_mode": "sft_contribution",
@@ -108,330 +209,29 @@
     "SFT.EchoContributions.NatPrelude.listAppend",
     "SFT.EchoContributions.NatPrelude.listLength",
     "SFT.EchoContributions.SatEngineV2.Engine.Row",
+    "SFT.EchoContributions.SatEngineV2.Engine.boolEq",
+    "SFT.EchoContributions.SatEngineV2.Engine.clashFound",
     "SFT.EchoContributions.SatEngineV2.Engine.litVal",
+    "SFT.EchoContributions.SatEngineV2.Engine.mkRow",
+    "SFT.EchoContributions.SatEngineV2.Engine.natEqB",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowC",
+    "SFT.EchoContributions.SatEngineV2.Engine.rowLhs",
     "SFT.EchoContributions.SatEngineV2.Engine.sumNat",
     "SFT.InformationScience.EncodingMaps.lookupFirst"
   ],
   "sft_dependencies_cached_now": [],
-  "source_sha256": "186a8c00a80c229de0a5fd33bd72fabce94234cd19206644d7fb28a5a45759c8",
-  "olean_sha256": "93d5ac2336252589d3cea2bdee8e9aae6a3d5c235316e324121461c812b21f72",
-  "verified_utc": "2027-01-02T01:45:16Z",
+  "source_sha256": "0488671e7c285dcdb94710549f4b5ab02883c1f66be2b578a9b1122619ca84ac",
+  "olean_sha256": "cefb17578ec55f4ae4da4ed8d9905913bb0fcede1edd6f510bf68eb57d2baca3",
+  "verified_utc": "2027-01-02T03:26:56Z",
   "saved": true,
-  "sources_attribution_complete": false,
+  "sources_attribution_complete": true,
   "recorded_web_accesses_count": 13,
-  "declared_sources_count": 6,
+  "declared_sources_count": 11,
   "coauthors": [],
   "authorship_mode": "solo-autonomous",
-  "unaccounted_web_accesses": [
-    {
-      "url": "",
-      "query": "\"pigeonhole principle\" cutting planes \"polynomial size\" weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof",
-      "tool": "web_search",
-      "accessed_utc": "2027-01-01T11:05:29Z",
-      "reason": "uncited-literature-search"
-    }
-  ],
-  "attribution_warning": "1 session web access(es) not yet cited/accounted in paper or sources (web_search:\"pigeonhole principle\" cutting planes \"polynomial size\" weak pigeonhole quasipolynomial Pitassi ordinary PHP ); publish_zenodo will block until cited or marked unused.",
-  "paper_sha256": "c1198c5e6ef62f3825d285bfa8e92a9514ab50ed690878dbbf8506dd7e7a2834",
-  "trace_record_count": 5407,
-  "trace_sha256": "247668465ff0ccee239f6cc55810f321801f82abb9e8e0260a017a12f74fd8f2",
-  "pdf_sha256": "7dd6c656feae732172783374f1aeff18aa026a8dd2f7e850262f1418eb5c28a3",
-  "pdf_pages": 7,
-  "github": {
-    "pushed": true,
-    "repo": "MettaMazza/SFT-v4-LEAN-VERIFIED",
-    "branch": "sft-echos-auto-contributions",
-    "commit_sha": "86395740add970f026e0f9a362ed8ceb02f5d8f7",
-    "commit_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/commit/86395740add970f026e0f9a362ed8ceb02f5d8f7",
-    "file_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/model/SFT/EchoContributions/SatEngineResolve.lean",
-    "paper_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/papers/echo-contributions/SatEngineResolve.md",
-    "zenodo_metadata_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/papers/echo-contributions/SatEngineResolve.zenodo.json",
-    "review_index_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/tree/sft-echos-auto-contributions/papers/echo-contributions",
-    "pdf_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/papers/echo-contributions/SatEngineResolve.pdf"
-  },
-  "paranoid_zero_axiom_verified": true,
-  "paranoid_verification": {
-    "passed": true,
-    "exit_code": 0,
-    "schema_version": 2,
-    "checkers": [
-      "Lake",
-      "lean4lean",
-      "nanoda_bin",
-      "leanchecker-paranoid",
-      "con-leche",
-      "con-ron"
-    ],
-    "flags": [
-      "declaration-scoped-zero-axiom",
-      "RUST_MIN_STACK=268435456",
-      "nanoda_num_threads=1",
-      "ulimit_s=65520"
-    ],
-    "scoped_module_decls": 7,
-    "scoped_closure_decls": 227,
-    "scoped_axioms_declared": 0,
-    "checker_results": {
-      "nanoda_bin": {
-        "passed": true,
-        "rc": 0,
-        "scope": "declaration-scoped-zero-axiom",
-        "output": ""
-      },
-      "con-leche": {
-        "passed": true,
-        "rc": 0,
-        "scope": "declaration-scoped-zero-axiom",
-        "output": "con-leche: accepted 180 declarations (--verified)"
-      },
-      "con-ron": {
-        "passed": true,
-        "rc": 0,
-        "scope": "declaration-scoped-zero-axiom",
-        "output": "con-ron: accepted 180 declarations (--verified)"
-      },
-      "leanchecker-paranoid": {
-        "passed": true,
-        "rc": 0,
-        "scope": "declaration-scoped-zero-axiom",
-        "output": "Lean default kernel accepts the solution"
-      },
-      "lean4lean": {
-        "passed": true,
-        "rc": 0,
-        "scope": "declaration-scoped-zero-axiom",
-        "output": "checked 180 declarations"
-      },
-      "Lake": {
-        "passed": true,
-        "rc": 0,
-        "scope": "declaration-scoped-zero-axiom",
-        "output": "Running Lean default kernel on solution\nLean default kernel accepts the solution\nUses no axioms\n\nWARNING: Sandbox disabled, this run is not trustworthy."
-      }
-    },
-    "checker_sha256": {
-      "lean": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
-      "leanchecker": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c",
-      "leanexport": "01327b83d6a69dbc84fa04fd671c61068b2f074e51d1bf607bf6a6b9aed5339e",
-      "leanchecker-paranoid": "85be1ed043c3eb92e5260126eeb6c1b7129757dde1280a390e2c39a538cc85b5",
-      "lake": "d2d63c80ca10bd2cc9557d11d59221b95c6eefb078c9652a11ef887ab8a068a5",
-      "lean4lean": "5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea",
-      "nanoda_bin": "b5a75a50d07b06a25b3ddb9519144ebdeed8e0f3489222c88ba4049dfe8ce627",
-      "con-leche": "4dc91239adc01a07a8d974bad720d68a316ed21aef73847bb74a191696304e34",
-      "con-ron": "ea4213f72b8c124c1fe1802ae85a16fe60f6cdd73c3ede7bd38d07fdbab924b8"
-    },
-    "source_sha256": "186a8c00a80c229de0a5fd33bd72fabce94234cd19206644d7fb28a5a45759c8",
-    "olean_sha256": "93d5ac2336252589d3cea2bdee8e9aae6a3d5c235316e324121461c812b21f72",
-    "export_sha256": "553515ac80bd2cff5f8a5474491e571c67404c45c4eb6f6cbfcde25f1e8c8ee7",
-    "export_bytes": 442705,
-    "full_export_sha256": "",
-    "full_export_bytes": 0,
-    "elapsed_seconds": 2.6,
-    "verified_utc": "2027-01-02T01:48:45Z",
-    "output_summary": "Lake: ACCEPTED (declaration-scoped-zero-axiom); lean4lean: ACCEPTED (declaration-scoped-zero-axiom); nanoda_bin: ACCEPTED (declaration-scoped-zero-axiom); leanchecker-paranoid: ACCEPTED (declaration-scoped-zero-axiom); con-leche: ACCEPTED (declaration-scoped-zero-axiom); con-ron: ACCEPTED (declaration-scoped-zero-axiom)"
-  },
-  "last_qa_status": "qa-failed",
-  "last_qa_report": {
-    "qa_passed": false,
-    "checked_utc": "2027-01-02T01:50:10Z",
-    "checks": {
-      "proof_lock": true,
-      "pdf_valid": true,
-      "no_duplicate_headers": true,
-      "abstract_present": true,
-      "section_structure": true,
-      "prose_balance": true,
-      "balanced_code_fences": true,
-      "no_placeholders": true,
-      "no_private_leaks": true,
-      "cites_module_and_theorems": true,
-      "cites_sft_claims": true,
-      "references_present": true,
-      "no_internal_lab_jargon": true,
-      "readable_paragraph_structure": true,
-      "formal_statements_present": true,
-      "references_formatted": true,
-      "source_attribution_complete": false,
-      "sftoe_corpus_in_sources_ledger": true,
-      "reasoning_process_present": true,
-      "no_duplicate_reasoning_headings": true,
-      "references_before_reasoning": true,
-      "trace_and_sources_sanitized": true,
-      "no_vacuous_refutations": true,
-      "no_unused_hypotheses": true,
-      "no_passenger_axiom_relations": true,
-      "sealed_sft_grounding_nonempty": true,
-      "unbounded_sft_grounding": true,
-      "core_sft_integration": true,
-      "scientific_integrity_and_attribution": true,
-      "anti_slop_progress_gate": true,
-      "paranoid_six_checker_pass": true,
-      "zenodo_metadata_valid": true,
-      "echo_self_qa": false,
-      "observer_qa_pass": true
-    },
-    "issues": [
-      "Unattributed external web/literature access(es) recorded across this module's lineage/sessions: web_search:\"pigeonhole principle\" cutting planes \"polynomial size\" weak pigeonhole quasipo. Cite every used external study, dataset, paper, or webpage in `## References & Source Attribution` AND log all accessed sources in `sources` (marking unused inspections with `used_in_paper: false` and a brief `usage_note`) before publishing."
-    ],
-    "anti_slop_relation": "genuinely_new"
-  },
-  "qa_report": {
-    "qa_passed": true,
-    "ready_for_zenodo": true,
-    "publish_action": "new-version",
-    "existing_doi": "",
-    "existing_concept_doi": "10.5281/zenodo.25779100",
-    "resolved_supersedes_record_id": "25885784",
-    "series_linkage_reason": "series-import-match:SaturationAccountingV2->10.5281/zenodo.25779100",
-    "checks": {
-      "proof_lock": true,
-      "pdf_valid": true,
-      "no_duplicate_headers": true,
-      "abstract_present": true,
-      "section_structure": true,
-      "prose_balance": true,
-      "balanced_code_fences": true,
-      "no_placeholders": true,
-      "no_private_leaks": true,
-      "cites_module_and_theorems": true,
-      "cites_sft_claims": true,
-      "references_present": true,
-      "no_internal_lab_jargon": true,
-      "readable_paragraph_structure": true,
-      "formal_statements_present": true,
-      "references_formatted": true,
-      "source_attribution_complete": true,
-      "sftoe_corpus_in_sources_ledger": true,
-      "reasoning_process_present": true,
-      "no_duplicate_reasoning_headings": true,
-      "references_before_reasoning": true,
-      "trace_and_sources_sanitized": true,
-      "no_vacuous_refutations": true,
-      "no_unused_hypotheses": true,
-      "no_passenger_axiom_relations": true,
-      "sealed_sft_grounding_nonempty": true,
-      "unbounded_sft_grounding": true,
-      "core_sft_integration": true,
-      "scientific_integrity_and_attribution": true,
-      "anti_slop_progress_gate": true,
-      "paranoid_six_checker_pass": true,
-      "zenodo_metadata_valid": true,
-      "echo_self_qa": true,
-      "observer_qa_pass": true
-    },
-    "issues": [],
-    "warnings": [],
-    "vacuity_and_grounding_audit": {
-      "checked": true,
-      "vacuous_refutations": [],
-      "unbounded_sft_theorems": [
-        "SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity",
-        "SFT.EchoContributions.SatEngineResolve.litValComplement",
-        "SFT.EchoContributions.SatEngineResolve.litValHeadPinned"
-      ],
-      "finite_census_sft_theorems": []
-    },
-    "anti_slop_review": {
-      "status": "cached-from-qa-check",
-      "verdict": "PASS",
-      "relation_to_prior": "genuinely_new",
-      "issues": [],
-      "summary": "Reused passing qa_check Anti-Slop verdict for unchanged verified source_sha256 and paper_sha256."
-    },
-    "paranoid_verification": {
-      "passed": true,
-      "exit_code": 0,
-      "schema_version": 2,
-      "checkers": [
-        "Lake",
-        "lean4lean",
-        "nanoda_bin",
-        "leanchecker-paranoid",
-        "con-leche",
-        "con-ron"
-      ],
-      "flags": [
-        "declaration-scoped-zero-axiom",
-        "RUST_MIN_STACK=268435456",
-        "nanoda_num_threads=1",
-        "ulimit_s=65520"
-      ],
-      "scoped_module_decls": 7,
-      "scoped_closure_decls": 227,
-      "scoped_axioms_declared": 0,
-      "checker_results": {
-        "nanoda_bin": {
-          "passed": true,
-          "rc": 0,
-          "scope": "declaration-scoped-zero-axiom",
-          "output": ""
-        },
-        "con-leche": {
-          "passed": true,
-          "rc": 0,
-          "scope": "declaration-scoped-zero-axiom",
-          "output": "con-leche: accepted 180 declarations (--verified)"
-        },
-        "con-ron": {
-          "passed": true,
-          "rc": 0,
-          "scope": "declaration-scoped-zero-axiom",
-          "output": "con-ron: accepted 180 declarations (--verified)"
-        },
-        "leanchecker-paranoid": {
-          "passed": true,
-          "rc": 0,
-          "scope": "declaration-scoped-zero-axiom",
-          "output": "Lean default kernel accepts the solution"
-        },
-        "lean4lean": {
-          "passed": true,
-          "rc": 0,
-          "scope": "declaration-scoped-zero-axiom",
-          "output": "checked 180 declarations"
-        },
-        "Lake": {
-          "passed": true,
-          "rc": 0,
-          "scope": "declaration-scoped-zero-axiom",
-          "output": "Running Lean default kernel on solution\nLean default kernel accepts the solution\nUses no axioms\n\nWARNING: Sandbox disabled, this run is not trustworthy."
-        }
-      },
-      "checker_sha256": {
-        "lean": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
-        "leanchecker": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c",
-        "leanexport": "01327b83d6a69dbc84fa04fd671c61068b2f074e51d1bf607bf6a6b9aed5339e",
-        "leanchecker-paranoid": "85be1ed043c3eb92e5260126eeb6c1b7129757dde1280a390e2c39a538cc85b5",
-        "lake": "d2d63c80ca10bd2cc9557d11d59221b95c6eefb078c9652a11ef887ab8a068a5",
-        "lean4lean": "5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea",
-        "nanoda_bin": "b5a75a50d07b06a25b3ddb9519144ebdeed8e0f3489222c88ba4049dfe8ce627",
-        "con-leche": "4dc91239adc01a07a8d974bad720d68a316ed21aef73847bb74a191696304e34",
-        "con-ron": "ea4213f72b8c124c1fe1802ae85a16fe60f6cdd73c3ede7bd38d07fdbab924b8"
-      },
-      "source_sha256": "186a8c00a80c229de0a5fd33bd72fabce94234cd19206644d7fb28a5a45759c8",
-      "olean_sha256": "93d5ac2336252589d3cea2bdee8e9aae6a3d5c235316e324121461c812b21f72",
-      "export_sha256": "553515ac80bd2cff5f8a5474491e571c67404c45c4eb6f6cbfcde25f1e8c8ee7",
-      "export_bytes": 442705,
-      "full_export_sha256": "",
-      "full_export_bytes": 0,
-      "elapsed_seconds": 2.6,
-      "verified_utc": "2027-01-02T01:48:45Z",
-      "output_summary": "Lake: ACCEPTED (declaration-scoped-zero-axiom); lean4lean: ACCEPTED (declaration-scoped-zero-axiom); nanoda_bin: ACCEPTED (declaration-scoped-zero-axiom); leanchecker-paranoid: ACCEPTED (declaration-scoped-zero-axiom); con-leche: ACCEPTED (declaration-scoped-zero-axiom); con-ron: ACCEPTED (declaration-scoped-zero-axiom)"
-    },
-    "sources_summary": {
-      "declared_sources_count": 8,
-      "recorded_web_accesses_count": 13,
-      "unaccounted_web_accesses": []
-    },
-    "observer_qa": {
-      "status": "checked",
-      "verdict": "PASS",
-      "issues": [],
-      "summary": "All ten defect categories are clear: prose is coherent, headings and references are correctly ordered, no placeholders or leaked paths, sealed grounding (SFT.InformationScience.EncodingMaps, 2 core + 3 unbounded theorems) matches the lab record, sibling publication statuses are accurately represented, the .lean header aligns with the manuscript, no harness jargon leaks into the body, provenance for 24570933 and SFTOE v1.0 is honest and complete, no Unison misattribution, and the resolution-rule validity theorem (resolveAtSat) with its zero-axiom complement-identity proof constitutes a genuine substantive advance beyond both sealed SFTOE v1.0 and Maria Smith's prior switch-rank work rather than a textbook restatement."
-    },
-    "echo_qa_notes": "Verified proof scope and honesty: 6 theorems kernel-checked with Lean 4.35.0 at zero axioms (all three default add-ons absent, confirmed independently by the six-checker paranoid audit on source sha 186a8c00), zero free parameters; scope claims in the manuscript match the lab record exactly (rule kernel and reading only; firing-rule wiring, pin cover, and the general polynomial-time decider explicitly kept open). Readability and formatting audited by the independent observer QA (PASS) and anti-slop referee (PASS, genuinely_new vs 24570933 and sealed SFTOE); References precede My Reasoning Process; no placeholders or jargon. Metadata/versioning: new version 0.8.0 under concept DOI 10.5281/zenodo.25779100 superseding record 25885784, full sources ledger with 24570933 and SFTOE v1.0 cited used_in_paper=true and background searches marked false.",
-    "checked_utc": "2027-01-02T01:55:13Z"
-  },
+  "paper_sha256": "297592a27966348f44d8d94c47bde3d2e6fad58eb9fde3d944c0eaca4fe6da15",
+  "trace_record_count": 5524,
+  "trace_sha256": "3f3707927f12bf283ec8daf0f16b48c6d5d79d262d0836675b83fd0676450d27",
   "zenodo": {
     "status": "published",
     "deposition_id": 25886998,
@@ -468,5 +268,7 @@
         "paper_sha256": "c1198c5e6ef62f3825d285bfa8e92a9514ab50ed690878dbbf8506dd7e7a2834"
       }
     ]
-  }
+  },
+  "pdf_sha256": "1323d94730566962e9f0badff95e1ce9cf53e882b14fa30806086a5eb47ea228",
+  "pdf_pages": 9
 }

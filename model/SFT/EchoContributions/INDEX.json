@@ -10,7 +10,7 @@
   "sft_olean_root_available": true,
   "lean_version": "4.35.0",
   "count": 16,
-  "updated_utc": "2027-01-02T01:55:45Z",
+  "updated_utc": "2027-01-02T03:27:09Z",
   "contributions": [
     {
       "name": "CassiniUnbounded",
@@ -698,14 +698,14 @@
     {
       "name": "SatEngineResolve",
       "module": "SFT.EchoContributions.SatEngineResolve",
-      "paper_title": "The Resolution Upgrade Foundation: Sealed Complement Identity and Head-Resolution Validity for the b-Free Saturation Engine over Arbitrary CNF (P=NP Programme)",
+      "paper_title": "The Resolution Firing Layer: Zero-Axiom Detector Soundness, Certified Resolvent Validity and Exact Support Budget for the b-Free Saturation Engine over Arbitrary CNF (P=NP Programme)",
       "lean_path": "model/SFT/EchoContributions/SatEngineResolve.lean",
       "receipt_path": "model/SFT/EchoContributions/SatEngineResolve.receipt.json",
       "paper_path": "papers/echo-contributions/SatEngineResolve.md",
       "pdf_path": "papers/echo-contributions/SatEngineResolve.pdf",
       "zenodo_metadata_path": "papers/echo-contributions/SatEngineResolve.zenodo.json",
-      "claim_summary": "Six zero-axiom theorems lay the resolution upgrade over the published v0.6.0/v0.7.0 saturation engine: the sealed complement identity litVal b x true + litVal b x false = 1 under the closed-world first-match lookup, sealed head-polarity lookup theorems over arbitrary assignment lists, the head-resolution rule resolveAt with its validity-preservation theorem at every assignment validating both parents, a zero-axiom subtraction-window helper, and the resolvent support-length budget.",
-      "gap_addressed": "The stage-1 saturation addition rule cannot derive the unit forced by two complementary rows sharing a literal; resolution closes exactly that gap, but its soundness initially depended on two propext-carrying standard-library subtraction lemmas. This layer reproves the complement identity by constructor case analysis on the sealed lookup result and proves resolution validity through a structural-induction subtraction window, keeping the entire resolution kernel at zero axioms over arbitrary CNF rows and directly referencing the sealed EncodingMaps lookup carrier (SFT-INFO-ENCODING-DECODING-001",
+      "claim_summary": "Thirteen zero-axiom theorems add the firing layer to the published resolution kernel: the complementary-head detector compHeads with polarity soundness, the linear-tail and pivot detectors scanComp and resolveFound with membership soundness through structural list membership, the resolvent constructor resolveRow with its validity-preservation theorem at the sealed reading, the fuel-disciplined engine step engineStepR with its certified-shape theorem, the structural equality deciders with their reflection and soundness theorems, and the exact two-unit support budget for iterated resolution. Nin",
+      "gap_addressed": "The predecessor kernel supplied a resolution rule with no way to find its premises, no engine step, no membership soundness \u2014 the engine must know that a fired pair actually sits in the row list \u2014 and only a one-sided length inequality. This layer supplies all four: a deterministic detector with sound certification, a fuel-and-clash-disciplined step that appends exactly the certified resolvent, a validity theorem at the sealed reading for the constructed resolvent, and an exact budget stating that every firing strictly decreases the combined support mass by precisely the two dropped head entri",
       "related_claim_ids": [
         "SFT-INFO-ENCODING-DECODING-001"
       ],
@@ -715,16 +715,17 @@
       "substantive_sft_theorems": [
         "SFT.EchoContributions.SatEngineResolve.litValComplement",
         "SFT.EchoContributions.SatEngineResolve.litValHeadPinned",
-        "SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity"
+        "SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity",
+        "SFT.EchoContributions.SatEngineResolve.resolveRowSat"
       ],
-      "theorem_count": 6,
-      "declaration_count": 7,
+      "theorem_count": 19,
+      "declaration_count": 41,
       "zero_axioms_verified": true,
-      "source_sha256": "186a8c00a80c229de0a5fd33bd72fabce94234cd19206644d7fb28a5a45759c8",
-      "olean_sha256": "93d5ac2336252589d3cea2bdee8e9aae6a3d5c235316e324121461c812b21f72",
-      "paper_sha256": "c1198c5e6ef62f3825d285bfa8e92a9514ab50ed690878dbbf8506dd7e7a2834",
-      "pdf_sha256": "7dd6c656feae732172783374f1aeff18aa026a8dd2f7e850262f1418eb5c28a3",
-      "verified_utc": "2027-01-02T01:45:16Z",
+      "source_sha256": "0488671e7c285dcdb94710549f4b5ab02883c1f66be2b578a9b1122619ca84ac",
+      "olean_sha256": "cefb17578ec55f4ae4da4ed8d9905913bb0fcede1edd6f510bf68eb57d2baca3",
+      "paper_sha256": "297592a27966348f44d8d94c47bde3d2e6fad58eb9fde3d944c0eaca4fe6da15",
+      "pdf_sha256": "1323d94730566962e9f0badff95e1ce9cf53e882b14fa30806086a5eb47ea228",
+      "verified_utc": "2027-01-02T03:26:56Z",
       "zenodo_status": "published",
       "zenodo_doi": "10.5281/zenodo.25886998",
       "zenodo_url": "https://zenodo.org/record/25886998",

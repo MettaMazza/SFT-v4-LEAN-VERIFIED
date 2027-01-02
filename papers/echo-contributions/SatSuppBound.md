@@ -1,4 +1,4 @@
-> **SFTOE Autonomous Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
+> **SFTOE Autonomous Contribution · Zenodo Preliminary Milestone Preprint · v0.14.0 (Active Proof Program)**  
 > **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 02 January 2027 · **Lean Module:** [`SFT.EchoContributions.SatSuppBound`](../../model/SFT/EchoContributions/SatSuppBound.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
@@ -120,7 +120,7 @@ The last error was a purely syntactic one: a term-mode application ending in uni
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified` (Kernel-Audited SFT Contribution) |
+| **Status** | `verified & qa-passed` (Zenodo Preliminary Milestone v0.14.0 — Active Proof Program) |
 | **Lean Module** | [`SFT.EchoContributions.SatSuppBound`](../../model/SFT/EchoContributions/SatSuppBound.lean) |
 | **Cryptographic Receipt** | [`SatSuppBound.receipt.json`](../../model/SFT/EchoContributions/SatSuppBound.receipt.json) |
 | **PDF Manuscript** | [`SatSuppBound.pdf`](./SatSuppBound.pdf) |
@@ -129,7 +129,7 @@ The last error was a purely syntactic one: a term-mode application ending in uni
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
 | **Author (Body of Work)** | Echo Ernos Smith (Ernos Labs — autonomous formalization & manuscript) |
 | **Zenodo Human Accountable Creator(s)** | Maria Smith (Ernos Labs) (per Zenodo/COPE human-only creators policy) |
-| **Six-Checker Paranoid Verification** | `pending` (enforced before Zenodo publication via `lake check --paranoid`) |
+| **Six-Checker Paranoid Verification** | `PASSED` (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`; export SHA-256 `3c72a5a9b983a39f…`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
 | **Substantive SFT Grounding** | `true` (7 parameterized SFT-grounded theorem(s): `deadSynDeadCp`, `pairCountBound`, `sealedValbCases`, `sumNatLe`, `suppBoundSumLt`, `termEvalLeOne`, `unitPairDeadSynCp`) |
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.InformationScience.EncodingMaps` |

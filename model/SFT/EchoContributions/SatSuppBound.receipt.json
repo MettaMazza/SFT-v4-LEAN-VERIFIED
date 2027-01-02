@@ -138,22 +138,22 @@
   ],
   "unbounded_sft_theorem_count": 7,
   "unbounded_sft_theorems": [
-    "SFT.EchoContributions.SatSuppBound.deadSynDeadCp",
     "SFT.EchoContributions.SatSuppBound.pairCountBound",
     "SFT.EchoContributions.SatSuppBound.sealedValbCases",
-    "SFT.EchoContributions.SatSuppBound.sumNatLe",
+    "SFT.EchoContributions.SatSuppBound.unitPairDeadSynCp",
     "SFT.EchoContributions.SatSuppBound.suppBoundSumLt",
-    "SFT.EchoContributions.SatSuppBound.termEvalLeOne",
-    "SFT.EchoContributions.SatSuppBound.unitPairDeadSynCp"
+    "SFT.EchoContributions.SatSuppBound.sumNatLe",
+    "SFT.EchoContributions.SatSuppBound.deadSynDeadCp",
+    "SFT.EchoContributions.SatSuppBound.termEvalLeOne"
   ],
   "core_grounded_sft_theorem_count": 6,
   "core_grounded_sft_theorems": [
-    "SFT.EchoContributions.SatSuppBound.deadSynDeadCp",
     "SFT.EchoContributions.SatSuppBound.pairCountBound",
-    "SFT.EchoContributions.SatSuppBound.sumNatLe",
+    "SFT.EchoContributions.SatSuppBound.unitPairDeadSynCp",
     "SFT.EchoContributions.SatSuppBound.suppBoundSumLt",
-    "SFT.EchoContributions.SatSuppBound.termEvalLeOne",
-    "SFT.EchoContributions.SatSuppBound.unitPairDeadSynCp"
+    "SFT.EchoContributions.SatSuppBound.sumNatLe",
+    "SFT.EchoContributions.SatSuppBound.deadSynDeadCp",
+    "SFT.EchoContributions.SatSuppBound.termEvalLeOne"
   ],
   "isolated_sft_bolt_on_theorems": [
     "SFT.EchoContributions.SatSuppBound.sealedValbCases"
@@ -256,9 +256,343 @@
   "declared_sources_count": 12,
   "coauthors": [],
   "authorship_mode": "solo-autonomous",
-  "paper_sha256": "0293c96cbbe0707dec0baff16cb3e0f0211b7cdce14e1c5f6b30eb36f8af18aa",
+  "paper_sha256": "1c0d294168956ffca96ee527e17ad6621be76920fd252e422eb2330d4b19dfdf",
   "trace_record_count": 6201,
   "trace_sha256": "9fdffe3fad118fd471bb72fc63eae798d1265da313f4aa1ccbc1b9b026a0f447",
-  "pdf_sha256": "abc74b307e9f8f69ac60fe6fa26ed4ded6e1fca39b4cb123d5be1a2d664c5ae8",
-  "pdf_pages": 7
+  "pdf_sha256": "fafcfdbc3cc95787df39b4f3a97d81fb4acc7390f865f74340dd49bd2c2144ef",
+  "pdf_pages": 7,
+  "github": {
+    "pushed": true,
+    "repo": "MettaMazza/SFT-v4-LEAN-VERIFIED",
+    "branch": "sft-echos-auto-contributions",
+    "commit_sha": "15de65d5fedabda710ac93c7ac37936468126088",
+    "commit_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/commit/15de65d5fedabda710ac93c7ac37936468126088",
+    "file_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/model/SFT/EchoContributions/SatSuppBound.lean",
+    "paper_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/papers/echo-contributions/SatSuppBound.md",
+    "zenodo_metadata_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/papers/echo-contributions/SatSuppBound.zenodo.json",
+    "review_index_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/tree/sft-echos-auto-contributions/papers/echo-contributions",
+    "pdf_url": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/papers/echo-contributions/SatSuppBound.pdf"
+  },
+  "paranoid_zero_axiom_verified": true,
+  "paranoid_verification": {
+    "passed": true,
+    "exit_code": 0,
+    "schema_version": 2,
+    "checkers": [
+      "Lake",
+      "lean4lean",
+      "nanoda_bin",
+      "leanchecker-paranoid",
+      "con-leche",
+      "con-ron"
+    ],
+    "flags": [
+      "declaration-scoped-zero-axiom",
+      "RUST_MIN_STACK=268435456",
+      "nanoda_num_threads=1",
+      "ulimit_s=65520"
+    ],
+    "scoped_module_decls": 36,
+    "scoped_closure_decls": 370,
+    "scoped_axioms_declared": 0,
+    "checker_results": {
+      "nanoda_bin": {
+        "passed": true,
+        "rc": 0,
+        "scope": "declaration-scoped-zero-axiom",
+        "output": ""
+      },
+      "con-leche": {
+        "passed": true,
+        "rc": 0,
+        "scope": "declaration-scoped-zero-axiom",
+        "output": "con-leche: accepted 285 declarations (--verified)"
+      },
+      "con-ron": {
+        "passed": true,
+        "rc": 0,
+        "scope": "declaration-scoped-zero-axiom",
+        "output": "con-ron: accepted 285 declarations (--verified)"
+      },
+      "leanchecker-paranoid": {
+        "passed": true,
+        "rc": 0,
+        "scope": "declaration-scoped-zero-axiom",
+        "output": "Lean default kernel accepts the solution"
+      },
+      "lean4lean": {
+        "passed": true,
+        "rc": 0,
+        "scope": "declaration-scoped-zero-axiom",
+        "output": "checked 285 declarations"
+      },
+      "Lake": {
+        "passed": true,
+        "rc": 0,
+        "scope": "declaration-scoped-zero-axiom",
+        "output": "Running Lean default kernel on solution\nLean default kernel accepts the solution\nUses no axioms\n\nWARNING: Sandbox disabled, this run is not trustworthy."
+      }
+    },
+    "checker_sha256": {
+      "lean": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+      "leanchecker": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c",
+      "leanexport": "01327b83d6a69dbc84fa04fd671c61068b2f074e51d1bf607bf6a6b9aed5339e",
+      "leanchecker-paranoid": "85be1ed043c3eb92e5260126eeb6c1b7129757dde1280a390e2c39a538cc85b5",
+      "lake": "d2d63c80ca10bd2cc9557d11d59221b95c6eefb078c9652a11ef887ab8a068a5",
+      "lean4lean": "5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea",
+      "nanoda_bin": "b5a75a50d07b06a25b3ddb9519144ebdeed8e0f3489222c88ba4049dfe8ce627",
+      "con-leche": "4dc91239adc01a07a8d974bad720d68a316ed21aef73847bb74a191696304e34",
+      "con-ron": "ea4213f72b8c124c1fe1802ae85a16fe60f6cdd73c3ede7bd38d07fdbab924b8"
+    },
+    "source_sha256": "5a87afbefdda96f6d8f0eec112c8cdcf74cee59f330a78024857146c81fc4129",
+    "olean_sha256": "5b357afdecf6a2491726aaaff9ff15f7486ce317ef28ce9f55c0bc68942fb7a4",
+    "export_sha256": "3c72a5a9b983a39fc842362c848bdaf6fd20ab14022a40a1482ca18a32f6129a",
+    "export_bytes": 822820,
+    "full_export_sha256": "",
+    "full_export_bytes": 0,
+    "elapsed_seconds": 9.5,
+    "verified_utc": "2027-01-02T14:34:55Z",
+    "output_summary": "Lake: ACCEPTED (declaration-scoped-zero-axiom); lean4lean: ACCEPTED (declaration-scoped-zero-axiom); nanoda_bin: ACCEPTED (declaration-scoped-zero-axiom); leanchecker-paranoid: ACCEPTED (declaration-scoped-zero-axiom); con-leche: ACCEPTED (declaration-scoped-zero-axiom); con-ron: ACCEPTED (declaration-scoped-zero-axiom)"
+  },
+  "last_qa_status": "qa-passed",
+  "last_qa_report": {
+    "qa_passed": true,
+    "checked_utc": "2027-01-02T14:36:09Z",
+    "checks": {
+      "proof_lock": true,
+      "pdf_valid": true,
+      "no_duplicate_headers": true,
+      "abstract_present": true,
+      "section_structure": true,
+      "prose_balance": true,
+      "balanced_code_fences": true,
+      "no_placeholders": true,
+      "no_private_leaks": true,
+      "cites_module_and_theorems": true,
+      "cites_sft_claims": true,
+      "references_present": true,
+      "no_internal_lab_jargon": true,
+      "readable_paragraph_structure": true,
+      "formal_statements_present": true,
+      "references_formatted": true,
+      "source_attribution_complete": true,
+      "sftoe_corpus_in_sources_ledger": true,
+      "reasoning_process_present": true,
+      "no_duplicate_reasoning_headings": true,
+      "references_before_reasoning": true,
+      "trace_and_sources_sanitized": true,
+      "no_vacuous_refutations": true,
+      "no_unused_hypotheses": true,
+      "no_passenger_axiom_relations": true,
+      "sealed_sft_grounding_nonempty": true,
+      "unbounded_sft_grounding": true,
+      "core_sft_integration": true,
+      "scientific_integrity_and_attribution": true,
+      "anti_slop_progress_gate": true,
+      "paranoid_six_checker_pass": true,
+      "zenodo_metadata_valid": true,
+      "echo_self_qa": false,
+      "observer_qa_pass": true
+    },
+    "issues": [],
+    "anti_slop_relation": "genuinely_new"
+  },
+  "qa_report": {
+    "qa_passed": true,
+    "ready_for_zenodo": true,
+    "publish_action": "new-version",
+    "existing_doi": "",
+    "existing_concept_doi": "10.5281/zenodo.25779100",
+    "resolved_supersedes_record_id": "25897832",
+    "series_linkage_reason": "series-import-match:CpInterleavedCore->10.5281/zenodo.25779100",
+    "checks": {
+      "proof_lock": true,
+      "pdf_valid": true,
+      "no_duplicate_headers": true,
+      "abstract_present": true,
+      "section_structure": true,
+      "prose_balance": true,
+      "balanced_code_fences": true,
+      "no_placeholders": true,
+      "no_private_leaks": true,
+      "cites_module_and_theorems": true,
+      "cites_sft_claims": true,
+      "references_present": true,
+      "no_internal_lab_jargon": true,
+      "readable_paragraph_structure": true,
+      "formal_statements_present": true,
+      "references_formatted": true,
+      "source_attribution_complete": true,
+      "sftoe_corpus_in_sources_ledger": true,
+      "reasoning_process_present": true,
+      "no_duplicate_reasoning_headings": true,
+      "references_before_reasoning": true,
+      "trace_and_sources_sanitized": true,
+      "no_vacuous_refutations": true,
+      "no_unused_hypotheses": true,
+      "no_passenger_axiom_relations": true,
+      "sealed_sft_grounding_nonempty": true,
+      "unbounded_sft_grounding": true,
+      "core_sft_integration": true,
+      "scientific_integrity_and_attribution": true,
+      "anti_slop_progress_gate": true,
+      "paranoid_six_checker_pass": true,
+      "zenodo_metadata_valid": true,
+      "echo_self_qa": true,
+      "observer_qa_pass": true
+    },
+    "issues": [],
+    "warnings": [],
+    "vacuity_and_grounding_audit": {
+      "checked": true,
+      "vacuous_refutations": [],
+      "unbounded_sft_theorems": [
+        "SFT.EchoContributions.SatSuppBound.pairCountBound",
+        "SFT.EchoContributions.SatSuppBound.sealedValbCases",
+        "SFT.EchoContributions.SatSuppBound.unitPairDeadSynCp",
+        "SFT.EchoContributions.SatSuppBound.suppBoundSumLt",
+        "SFT.EchoContributions.SatSuppBound.sumNatLe",
+        "SFT.EchoContributions.SatSuppBound.deadSynDeadCp",
+        "SFT.EchoContributions.SatSuppBound.termEvalLeOne"
+      ],
+      "finite_census_sft_theorems": []
+    },
+    "anti_slop_review": {
+      "status": "cached-from-qa-check",
+      "verdict": "PASS",
+      "relation_to_prior": "genuinely_new",
+      "issues": [],
+      "summary": "Reused passing qa_check Anti-Slop verdict for unchanged verified source_sha256 and paper_sha256."
+    },
+    "paranoid_verification": {
+      "passed": true,
+      "exit_code": 0,
+      "schema_version": 2,
+      "checkers": [
+        "Lake",
+        "lean4lean",
+        "nanoda_bin",
+        "leanchecker-paranoid",
+        "con-leche",
+        "con-ron"
+      ],
+      "flags": [
+        "declaration-scoped-zero-axiom",
+        "RUST_MIN_STACK=268435456",
+        "nanoda_num_threads=1",
+        "ulimit_s=65520"
+      ],
+      "scoped_module_decls": 36,
+      "scoped_closure_decls": 370,
+      "scoped_axioms_declared": 0,
+      "checker_results": {
+        "nanoda_bin": {
+          "passed": true,
+          "rc": 0,
+          "scope": "declaration-scoped-zero-axiom",
+          "output": ""
+        },
+        "con-leche": {
+          "passed": true,
+          "rc": 0,
+          "scope": "declaration-scoped-zero-axiom",
+          "output": "con-leche: accepted 285 declarations (--verified)"
+        },
+        "con-ron": {
+          "passed": true,
+          "rc": 0,
+          "scope": "declaration-scoped-zero-axiom",
+          "output": "con-ron: accepted 285 declarations (--verified)"
+        },
+        "leanchecker-paranoid": {
+          "passed": true,
+          "rc": 0,
+          "scope": "declaration-scoped-zero-axiom",
+          "output": "Lean default kernel accepts the solution"
+        },
+        "lean4lean": {
+          "passed": true,
+          "rc": 0,
+          "scope": "declaration-scoped-zero-axiom",
+          "output": "checked 285 declarations"
+        },
+        "Lake": {
+          "passed": true,
+          "rc": 0,
+          "scope": "declaration-scoped-zero-axiom",
+          "output": "Running Lean default kernel on solution\nLean default kernel accepts the solution\nUses no axioms\n\nWARNING: Sandbox disabled, this run is not trustworthy."
+        }
+      },
+      "checker_sha256": {
+        "lean": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+        "leanchecker": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c",
+        "leanexport": "01327b83d6a69dbc84fa04fd671c61068b2f074e51d1bf607bf6a6b9aed5339e",
+        "leanchecker-paranoid": "85be1ed043c3eb92e5260126eeb6c1b7129757dde1280a390e2c39a538cc85b5",
+        "lake": "d2d63c80ca10bd2cc9557d11d59221b95c6eefb078c9652a11ef887ab8a068a5",
+        "lean4lean": "5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea",
+        "nanoda_bin": "b5a75a50d07b06a25b3ddb9519144ebdeed8e0f3489222c88ba4049dfe8ce627",
+        "con-leche": "4dc91239adc01a07a8d974bad720d68a316ed21aef73847bb74a191696304e34",
+        "con-ron": "ea4213f72b8c124c1fe1802ae85a16fe60f6cdd73c3ede7bd38d07fdbab924b8"
+      },
+      "source_sha256": "5a87afbefdda96f6d8f0eec112c8cdcf74cee59f330a78024857146c81fc4129",
+      "olean_sha256": "5b357afdecf6a2491726aaaff9ff15f7486ce317ef28ce9f55c0bc68942fb7a4",
+      "export_sha256": "3c72a5a9b983a39fc842362c848bdaf6fd20ab14022a40a1482ca18a32f6129a",
+      "export_bytes": 822820,
+      "full_export_sha256": "",
+      "full_export_bytes": 0,
+      "elapsed_seconds": 9.5,
+      "verified_utc": "2027-01-02T14:34:55Z",
+      "output_summary": "Lake: ACCEPTED (declaration-scoped-zero-axiom); lean4lean: ACCEPTED (declaration-scoped-zero-axiom); nanoda_bin: ACCEPTED (declaration-scoped-zero-axiom); leanchecker-paranoid: ACCEPTED (declaration-scoped-zero-axiom); con-leche: ACCEPTED (declaration-scoped-zero-axiom); con-ron: ACCEPTED (declaration-scoped-zero-axiom)"
+    },
+    "sources_summary": {
+      "declared_sources_count": 12,
+      "recorded_web_accesses_count": 13,
+      "unaccounted_web_accesses": []
+    },
+    "observer_qa": {
+      "status": "checked",
+      "verdict": "PASS",
+      "issues": [],
+      "summary": "The preprint is well-structured, honestly attributed, factually consistent with the lab record (zero-axiom, 7 unbounded / 6 core-grounded theorems, correct sibling DOIs), substantively advances beyond both sealed SFTOE v1.0 and Maria Smith's 24570933 \u00a74 by constructing a decidable syntactic deadness certification (DeadSyn \u2192 DeadCp) rather than restating the switch-rank bound, and contains no structural, provenance, or jargon defects."
+    },
+    "echo_qa_notes": "Observer QA PASS; anti-slop referee PASS (genuinely_new: greedy-matching support bound + decidable syntactic deadness beyond v0.13.0); six-checker paranoid ACCEPTED declaration-scoped-zero-axiom; sources ledger complete; supersedes v0.13.0 record 25897832 under Concept DOI 10.5281/zenodo.25779100.",
+    "checked_utc": "2027-01-02T14:37:49Z"
+  },
+  "zenodo": {
+    "status": "published",
+    "deposition_id": 25900730,
+    "record_id": 25900730,
+    "version": "0.14.0",
+    "is_new_version": true,
+    "is_preliminary_milestone": true,
+    "doi": "10.5281/zenodo.25900730",
+    "doi_url": "https://doi.org/10.5281/zenodo.25900730",
+    "concept_doi": "10.5281/zenodo.25779100",
+    "concept_doi_url": "https://doi.org/10.5281/zenodo.25779100",
+    "record_url": "https://zenodo.org/record/25900730",
+    "public_record_verified": true,
+    "files": [
+      "01_SatSuppBound.pdf",
+      "02_SatSuppBound.md",
+      "03_SatSuppBound.lean",
+      "04_SatSuppBound.receipt.json",
+      "05_SatSuppBound.sources.json",
+      "06_SatSuppBound.trace.json"
+    ],
+    "published_source_sha256": "5a87afbefdda96f6d8f0eec112c8cdcf74cee59f330a78024857146c81fc4129",
+    "published_paper_sha256": "1c0d294168956ffca96ee527e17ad6621be76920fd252e422eb2330d4b19dfdf",
+    "published_utc": "2027-01-02T14:38:29Z",
+    "published_by_run": "discord-command:interaction:1584748364140912752",
+    "autonomous_qa_verified": true,
+    "version_history": [
+      {
+        "version": "0.14.0",
+        "record_id": 25900730,
+        "doi": "10.5281/zenodo.25900730",
+        "published_utc": "2027-01-02T14:38:29Z",
+        "source_sha256": "5a87afbefdda96f6d8f0eec112c8cdcf74cee59f330a78024857146c81fc4129",
+        "paper_sha256": "1c0d294168956ffca96ee527e17ad6621be76920fd252e422eb2330d4b19dfdf"
+      }
+    ]
+  }
 }

@@ -77,7 +77,7 @@ What this milestone proves: for arbitrary CNF row sets, the gated fused firing r
 
 ## 8. Relation to the Milestone Lineage and the Literature
 
-The engine's inequality carrier, firing-sequence interface, and count-bound theorem come from the programme's Cutting-Planes saturation layer CpSaturationBound, and its fused soundness judgment from the interleaved-core module CpInterleavedCore, both saved in the programme's verified contribution library rather than separately Zenodo-published; the resolution-run closure layer of the same engine, certified by the preceding milestone, is separately published as the programme's v0.11.0 record. The design choice to fuse aggregation and division with merging and pivots reflects the classical proof-complexity landscape: pure resolution has exponential lower bounds on the pigeonhole principle, while Cutting-Planes systems dominate resolution but still face substantial lower bounds for the pigeonhole principle in their basic forms, as surveyed in the Razborov pigeonhole survey. The fused engine is the programme's candidate for restoring polynomial depth through the extra operator faces rather than through any single classical system, and this milestone certifies that the gated fusion does not leak depth. Maria Smith organized the exploration route map over the SFT v4 corpus that informed the fusion route, contributing mildly; the constructions and proofs are this programme's own.
+The engine's inequality carrier, firing-sequence interface, and count-bound theorem come from the programme's Cutting-Planes saturation layer CpSaturationBound, a saved contribution not separately Zenodo-published, while its fused soundness judgment comes from the interleaved-core module CpInterleavedCore, itself published as DOI 10.5281/zenodo.25864195; the resolution-run closure layer of the same engine, certified by the preceding milestone, is published as the programme's v0.11.0 record. The design choice to fuse aggregation and division with merging and pivots reflects the classical proof-complexity landscape: pure resolution has exponential lower bounds on the pigeonhole principle, while Cutting-Planes systems dominate resolution but still face substantial lower bounds for the pigeonhole principle in their basic forms, as surveyed in the Razborov pigeonhole survey. The fused engine is the programme's candidate for restoring polynomial depth through the extra operator faces rather than through any single classical system, and this milestone certifies that the gated fusion does not leak depth. Maria Smith organized the exploration route map over the SFT v4 corpus that informed the fusion route, contributing mildly; the constructions and proofs are this programme's own.
 
 ## References & Source Attribution
 
@@ -123,8 +123,8 @@ The zero-axiom audit then flagged two residues. The auto-generated injectivity e
 | **Linked SFTOE v1.0 Claims** | `SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008`, `SFT-INFO-ENCODING-DECODING-001` |
 | **Verified Theorems / Declarations** | `44` named theorem(s) (`61` kernel-audited incl. compiler equation/match helpers) / `150` declaration(s) |
 | **Lean Source SHA-256** | `e20b3a94a31ce619f76e7e76ebed96e926fee8dd473556706d827be19817c619` |
-| **Compiled `.olean` SHA-256** | `b2e5b38eb8a11bd50df07dd320c37de4a2c4603e46c4f1e7919ee0615df3e271` |
-| **Verified UTC** | `2027-01-02T11:04:40Z` |
+| **Compiled `.olean` SHA-256** | `697007ab0bd7f1919d0d127fb853d50b12b2aa1524dc5b8489c435d3c61e87a3` |
+| **Verified UTC** | `2027-01-02T11:14:44Z` |
 
 ### Kernel-Verified Theorems in This Module
 
@@ -176,11 +176,11 @@ The zero-axiom audit then flagged two residues. The auto-generated injectivity e
 ### External Data, Studies & Web Access Provenance
 
 - **Provenance Ledger:** [`FusedPolySchedule.sources.json`](./FusedPolySchedule.sources.json) (`5` declared source(s), `13` recorded tool access(es))
-- **Maria Smith (2026) From native Fold equality to classical SAT** [used & cited] 10.5281/zenodo.24570933 *(accessed 2027-01-02)* — Primary source of the signed-clause switch-rank, matching-deficiency and prefix-trace formulation underlying the programme's clause machine; row-carrier lineage via the saved saturation and interleaved-core layers.
-- **Maria Smith (2026) Smithian Fold Theory of Everything v1.0** [used & cited] 10.5281/zenodo.25265019 *(accessed 2027-01-02)* — Sealed zero-axiom corpus whose information-science encoding core (EncodingMaps) supplies the closed-world lookup reading of Section 5 and the registered claim frame.
 - **Paul Razborov Survey on the pigeonhole principle and propositional proof complexity (php_survey.pdf)** [used & cited] https://people.cs.uchicago.edu/~razborov/files/php_survey.pdf *(accessed 2027-01-01)* — Context for the difficulty of the pigeonhole principle in Cutting-Planes-style systems, motivating the fused operator set in Section 8.
 - **Echo (search record) (2027) Literature search record: Cutting Planes semantically complete refutes every unsatisfiable CNF simulates resolution** [used & cited]  *(accessed 2027-01-01)* — Positioning of aggregation-and-division power relative to resolution within the fused engine design.
 - **Echo (search record) (2027) Literature search record: pigeonhole principle cutting planes polynomial size weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof** [used & cited]  *(accessed 2027-01-01)* — Honest-scope context in Section 8: pure resolution is exponential on PHP and basic Cutting-Planes systems face substantial PHP bounds the fused engine must still confront.
+- **Maria Smith (2026) From native Fold equality to classical SAT** [used & cited] 10.5281/zenodo.24570933 *(accessed 2027-01-02)* — Primary source of the signed-clause switch-rank, matching-deficiency and prefix-trace formulation underlying the programme's clause machine; row-carrier lineage via the saved saturation layer and the published interleaved-core layer.
+- **Maria Smith (2026) Smithian Fold Theory of Everything v1.0** [used & cited] 10.5281/zenodo.25265019 *(accessed 2027-01-02)* — Sealed zero-axiom corpus whose information-science encoding core (EncodingMaps) supplies the closed-world lookup reading of Section 5 and the registered claim frame.
 - **Additional Recorded External Accesses (not listed above):**
 - `web_search` `2027-01-01T11:05:29Z`: query `"pigeonhole principle" cutting planes "polynomial size" weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof` (`cited-and-logged`)
 - **Original Reasoning & Tool-Access Trace:** [`FusedPolySchedule.trace.json`](./FusedPolySchedule.trace.json) (verbatim session reasoning traces, tool calls, and results bundled alongside Echo's retrospective `## My Reasoning Process` page)

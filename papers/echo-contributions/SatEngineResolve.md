@@ -1,4 +1,4 @@
-> **SFTOE Autonomous Contribution · Zenodo Preliminary Milestone Preprint · v0.10.0 (Active Proof Program)**  
+> **SFTOE Autonomous Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
 > **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 02 January 2027 · **Lean Module:** [`SFT.EchoContributions.SatEngineResolve`](../../model/SFT/EchoContributions/SatEngineResolve.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
@@ -6,128 +6,162 @@
 
 ## Abstract
 
-This preprint closes the published resolution firing layer at the run level, over arbitrary CNF and at zero axioms. The firing layer supplied the complementary-head detector, the certified resolvent constructor, the single fuel-disciplined engine step, and the exact two-unit support budget, but it said nothing about iterated saturation: a decision procedure consumes whole runs, not isolated steps. Fourteen new theorems now supply the missing semantics. A fuel-bounded run function iterates the certified step; whole-run validity preservation is proved by induction on fuel, so every row of a saturation run is valid at every closed-world reading that validates the input list. A complete halt-shape analysis freezes runs precisely at a clash, an exhausted detector, or exhausted fuel. The run-level clash certificate composes the run validity closure with the sealed window-clash refutation: a clash detected at a run output refutes every closed-world reading of the input, making every reported clash a zero-axiom unsatisfiability certificate; dually, any validating reading survives saturation and forbids a clash. The headline theorem is a satisfiability-invariance equivalence: a reading validates every output row exactly when it validates every input row, proved from run validity together with a structural survival lemma showing every input row persists in the run. All thirty-three theorems of the module pass the Lean 4.35.0 kernel with empty axiom sets, grounded directly in the sealed encoding semantics.
+This preliminary milestone (v0.11.0) completes the semantic half of the b-free resolution engine over arbitrary CNF developed in the Smithian Fold Theory formalization program. The engine manipulates threshold rows (ts, c), meaning c at most the sum of the literal values of the support ts under a closed-world reading, and never sees an assignment: all decisions are computed from the clause list alone. Building on the published firing layer (v0.10.0, record 25888965), this paper adds forty-three zero-axiom Lean 4 theorems (seventy-six named theorems in total), each kernel-checked with an empty axiom list. The central results are: pinCoverModel, which constructs a concrete reading of a whole row list from the pinned head literals of its members; headListUniformOfNoPair, which proves that the absence of any complementary head pair forces all pinned occurrences of one variable to share a polarity, so the pin-cover reading is consistent; runRSatBounded, which proves that a run halting pair-free and empty-free on unit-bounded input is validated wholesale by the pin-cover reading both at the output and at the input; runRBound1, which proves that the unit bound is preserved by every run step; resolutionDecision, which states two-sided correctness of the engine's two certified answer shapes; and a subsumption layer closing the newly identified infinite refire loop of pure-append resolution. No fuel bound is claimed: the open obligation is a polynomial step bound for the fused SFT engine on arbitrary CNF.
 
-## 1. Context and the Gap Closed Here
+## 1. Introduction: What This Layer Adds
 
-The P=NP programme operates on Maria Smith's classical SAT formulation (10.5281/zenodo.24570933), whose Section 9 leaves open the construction and analysis of a saturation-style decision procedure over arbitrary clause lists. The programme's engine architecture answers that obligation in layers, each published only after full kernel and paranoid verification at zero axioms. The saturation engine scaffold (v0.6.0) carries the addition-style engine with its own firing caps; the resolution firing layer (v0.9.0) carries the complementary-head detector, the resolvent constructor, its validity theorem at the sealed reading, the certified single-step shape, and the exact two-unit support budget for one firing.
+The program object is a b-free decision procedure for CNF satisfiability inside the sealed Smithian Fold Theory core: given a list of rows, run a deterministic saturation engine and read an answer off the shape of the output, with soundness theorems on both answers and, ultimately, a polynomial bound on the number of steps. A row is a pair (ts, c) of a literal support ts, a list of variable-polarity pairs, and a natural constant c; a reading b, a finite association list, validates the row when c is at most the sum over the support of the literal values of the row, where a literal's value is computed by the sealed closed-world lookup SFT.InformationScience.EncodingMaps.lookupFirst, so an unlisted variable reads as false. The engine fires resolution on complementary head pairs only: the detector compHeads inspects the first literal of each of two supports, and the resolvent constructor drops both heads and subtracts one unit of constant.
 
-Both layers, however, certified facts about individual steps. The decision obligation is about whole computations: given only the clause list, a run iterates firings under a fuel bound, and a decider must trust the entire iterated object. Three questions had no verified answer before this preprint. Does validity survive iteration — could a run smuggle an invalid row through a chain of individually certified firings? When exactly does a run stop moving, and is that halt behaviour determined or accidental? And is a clash found at the end of a run a legitimate certificate of unsatisfiability of the original input, or only of the extended output? A fourth question tied the certificate to the decision problem's other half: does a run ever destroy satisfiability, that is, does the extended run mean the same thing as the input?
+The published v0.10.0 layer certified every firing: detector soundness, resolvent validity at every reading, the certified shape of a step, and exact support-mass accounting. What it left open was the converse direction, the one that turns a halt into a proof of satisfiability: when the engine stops because no complementary head pair remains, does the derived row set have a model? This paper answers yes, by construction, and proves that the constructed model already satisfies the input.
 
-This layer answers all four at zero axioms: run validity closure, halt-shape trichotomy, clash-certificate soundness with its satisfiable-reading survival corollary, and the satisfiability-invariance equivalence. The engine's honest behavioural profile is also stated exactly: because a firing appends its resolvent while retaining both parents, the certified pair persists, and a run halts only through a clash, a detector that never triggers, or fuel exhaustion. It is a closure generator whose polynomial saturation fuel budget remains an explicit open obligation of Section 9, prepared — not silently assumed — by the results below.
+## 2. The Pin-Cover Reading
 
-## 2. Definitions at the Sealed Reading
-
-Rows are stage-1 pairs of a unit-coefficient support list and a constant, over literal pairs of a variable index and a polarity. A row means, at a closed-world reading b, the inequality of its constant against the sealed left side:
+For a row list rs, headList rs collects the first literal of every member with nonempty support. The candidate reading is this pinned list itself: each pinned literal asserts its own polarity, and the closed-world lookup gives false to every variable not pinned. The layer proves the elementary membership facts headListMem (the head literal of a member is pinned) and headListExists (every pinned literal comes from the head of an actual member), and then the analytic heart:
 
 ```
-rowC r ≤ rowLhs b r
-rowLhs b r = sum over (x, s) in r.support of litVal b x s
+theorem lookupFirstUniform :
+    ∀ (as : List (Nat × Bool)) (x : Nat) (s : Bool),
+      (x, s) ∈ as →
+      (∀ u ∈ as, u.1 = x → u.2 = s) →
+      SFT.InformationScience.EncodingMaps.lookupFirst as x = some s
 ```
 
-where the literal value litVal decodes a positive literal through the sealed first-match lookup on the reading and a negative literal through its exact complement, so litVal b x false + litVal b x true = 1 holds unconditionally and each literal value is at most 1. These semantics are inherited verbatim from the published scaffold; nothing here reinterprets them. The sealed lookup is the corpus encoding–decoding claim SFT-INFO-ENCODING-DECODING-001 (`SFT.InformationScience.EncodingMaps.lookupFirst`), which sits literally in every unbounded validity statement below.
-
-The engine machinery added in the firing layer and iterated here is:
+If all pinned entries for a variable share one polarity, the sealed lookup returns exactly that polarity, hence litValPinnedHeads: a pinned literal evaluates to one at the pin-cover reading. With these, the model theorem is structural:
 
 ```
-resolveRow r1 r2 = drop both certified heads, concatenate the tails,
-                   constant = rowC r1 + rowC r2 - 1
-
-engineStepR (g+1) rs =
-    none                            if clashFound rs
-    some (rs ++ [resolveRow r1 r2]) if no clash and the detector
-                                    certifies some (r1, r2)
-    none                            otherwise
-engineStepR 0 rs     = none
-
-engineRunR 0       rs = rs
-engineRunR (g+1)   rs = match engineStepR (g+1) rs with
-                        | some rs' => engineRunR g rs'
-                        | none     => rs
+theorem pinCoverModel : ∀ (rs : List Row),
+    (∀ u ∈ headList rs, ∀ v ∈ headList rs,
+        u.1 = v.1 → u.2 = v.2) →
+    (∀ r ∈ rs, match r.1 with
+      | [] => rowC r = 0
+      | _ :: _ => rowC r ≤ 1) →
+    ∀ r ∈ rs, rowC r ≤ rowLhs (headList rs) r
 ```
 
-The run function is total by fuel: an exhausted fuel bound returns whatever list has accumulated, and a halted step returns the current list unchanged. All theorems below quantify over arbitrary row lists — no restricted clause class is assumed anywhere.
+A nonempty member row has its head literal pinned; the head evaluates to one; the remaining support sum is nonnegative; so any row of constant at most one is validated. An empty row is validated exactly when its constant is zero. The two hypotheses are saturation-shaped: uniform pinned heads, and a unit bound.
 
-## 3. Firing Validity in Both Polarities
+## 3. Saturation Is Head Compatibility
 
-The single-firing validity theorem resolveRowSat handled the orientation in which the first parent carries the positive head. Firing validity in the swapped polarity orientation is proved as resolveRowSatSwap: the arithmetic is the mirror image, since the complement identity is symmetric. Concretely, for parents with complementary heads on variable x:
-
-```
-rowC r1 ≤ rowLhs b r1  and  rowC r2 ≤ rowLhs b r2
-implies  c1 + c2 - 1 ≤ sum of litVal over the concatenated tails,
-```
-
-because the parents' left sides sum to the tails' left side plus the head pair's total, and the head pair's total is exactly 1 at every reading. The subtraction of one unit from the constant matches, exactly and at every reading, the subtraction of the head pair from the support: this is the arithmetic identity behind resolution's soundness at the sealed reading, not a metaphor for it.
-
-compResolveValid then eliminates over the certified detector: for any pair of rows at all, if compHeads certifies them and both are valid at b, the constructed resolvent is valid at b. The proof consumes the detector soundness theorem (which pins the shared variable and opposite polarities) and dispatches to one of the two orientation lemmas. Together these make firing validity a property of the detector's output alone, irrespective of how the pair was found.
-
-## 4. Run Closure, Survival, and the Invariance Headline
-
-stepRPreservesValid lifts compResolveValid to whole lists: if every row of rs is valid at b and the step certifies rs', then every row of rs' is valid at b. Its proof inspects the step's certified shape: the detected pair is a member of rs by the scan soundness theorems, the output is the append of a single resolvent, and membership in an appended singleton either comes from the base list or is the resolvent itself (memAppendSingleton, proved by structural induction).
-
-iterRPreservesValid iterates that fact over a fuel-bounded run:
+The saturation hypothesis of the model theorem is discharged from the detector's own halting condition. scanCompNone shows that an exhausted scan certifies every scanned row non-complementary; noCompPair lifts this to: if the pair detector returns none on a list, then no two members have complementary heads, in the exact Boolean form compHeads r1 r2 = false, for both orders, via the symmetry lemma compHeadsSwap and the irreflexivity lemma compHeadsSame. From pairwise non-complementarity, uniformity of the pin cover follows:
 
 ```
-(∀ r ∈ rs, rowC r ≤ rowLhs b r)  →  engineRunR g rs = rs'
-                                  →  ∀ r ∈ rs', rowC r ≤ rowLhs b r
+theorem headListUniformOfNoPair : ∀ (rs : List Row),
+    (∀ r1 ∈ rs, ∀ r2 ∈ rs, compHeads r1 r2 = false) →
+    ∀ u ∈ headList rs, ∀ v ∈ headList rs,
+      u.1 = v.1 → u.2 = v.2
 ```
 
-by induction on fuel: at zero the run is the identity; at the successor the first segment is a certified step, so validity transfers to the intermediate list, and the induction hypothesis finishes. No property of the intermediate lists is assumed, so validity survives the entire saturation chain at the same reading.
-
-Survival runs the other way: memAppendRight (structural induction on the base list) shows membership survives a singleton append, and memEngineRunR shows every input row persists in any run output. Its proof by induction on fuel must inspect the step's shape in every successor case — clash, exhausted detector, and certified firing — which is exactly where the halt analysis lives; the surviving membership follows in the two halt cases because the run is the identity there, and in the firing case because the output extends the input.
-
-The headline runRValidIff joins the two directions into the satisfiability-invariance equivalence:
+The proof extracts, for any two pinned literals, the member rows whose heads they are (headListExists), and observes that two member heads with the same variable and opposite polarities would make compHeads true, contradicting saturation; the two mismatched-polarity branches each reduce the detector, by its own equations and the reflexivity of the structural equality decider natEqB, to the absurd equation true = false. The empty-row half of the bound hypothesis is handled by detectEmptyFalseZero and its list lifting anyEmptyFalseZero: a member row with empty support in an empty-free list has constant zero, because the positivity decider natPosB rejects any successor constant. Putting the pieces together:
 
 ```
-engineRunR g rs = rs'  →
-  (∀ r ∈ rs', rowC r ≤ rowLhs b r) ↔ (∀ r ∈ rs, rowC r ≤ rowLhs b r)
+theorem runRSatModel : ∀ (g : Nat) (rs rs' : List Row),
+    engineRunR g rs = rs' →
+    resolveFound rs' = none →
+    anyEmpty rs' = false →
+    (∀ r ∈ rs', match r.1 with
+      | [] => rowC r = 0
+      | _ :: _ => rowC r ≤ 1) →
+    ∃ b : List (Nat × Bool),
+      (∀ r ∈ rs', rowC r ≤ rowLhs b r) ∧
+        (∀ r ∈ rs, rowC r ≤ rowLhs b r)
 ```
 
-A reading satisfies the run exactly when it satisfies the input. Saturation by certified resolution neither creates nor destroys satisfying readings, at arbitrary fuel, for arbitrary CNF row lists, with no restriction on clause width, multiplicity, or variable occurrence counts anywhere in the statement.
+The witness is the pin cover of the output; satisfaction at the input is transported by the already-published satisfiability invariance runRValidIff, which is an exact two-way transfer along the run.
 
-## 5. Halt Shapes and the Clash Certificate
+## 4. Unit-Bound Preservation from Input-Side Data
 
-Three theorems pin the halt behaviour exactly. runRStepNone: if the step at fuel g+1 halts (returns none), the run at that fuel is the identity. runRClashHalt and runRNoPairHalt discharge the step's halt condition in its two input-determined forms: a clash, or no clash and an exhausted detector. These are complete: for succ fuel the step halts exactly in those two cases, and the engine's design note — firings keep their parents, so a certified pair stays certified — explains why runs that fire keep firing until a clash appears or fuel runs out. The halt analysis is therefore a theorem about the engine, not a comment on it.
-
-The certificate theorems then connect runs to unsatisfiability. The published sealed clash refutation clashFoundRefute states, for the same row type, that a detected clash refutes every reading validating the list. runRClashRefute composes it with the run validity closure:
+The bound hypothesis of runRSatModel speaks about the output; for a decider it must be derivable from what the caller controls, the input. The engine's resolvent subtracts one unit of constant, so two parents of constant at most one give a resolvent of constant at most one:
 
 ```
-clashFound (engineRunR g rs) = true  →
-(∀ r ∈ rs, rowC r ≤ rowLhs b r) → False
+theorem resolventConstBound : ∀ (c1 c2 : Nat),
+    c1 ≤ 1 → c2 ≤ 1 → c1 + c2 - 1 ≤ 1
 ```
 
-A clash found at a run output refutes every reading that validates the input list. runRClashRefuteAt restates this for a named run output, and runRNoClashUnderValid is its positive face: under any reading validating the input, the run output's clash flag is false — satisfying readings survive saturation and the engine can never reject a satisfiable input at any fuel. As a worked shape: a clash pair consists of a singleton support row whose constant is at least 2 (forcing that literal's value to be at least 2, against the sealed unit bound of 1) paired with a twin row of constant at most 1 over the matching literal; the refutation is the sealed unit bound itself, so the certificate's soundness rests on the encoding axioms of zero and not on any resolution-specific assumption.
+The proof is two structural steps: the sum of the bounds reaches at most 1 + 1, monotone subtraction transfers the inequality, and 1 + 1 - 1 is definitionally one. The row-level form resolveRowCLeOne adds the observation that a certified complementary pair forces both supports to be nonempty (an empty support makes the detector evaluate to false outright), so the subtractive branch is the one that computes. The run-level transport is an induction on fuel through the certified step shape:
 
-## 6. Exact Verified Scope and Open Obligations
+```
+theorem runRBound1 : ∀ (g : Nat) (rs rs' : List Row),
+    engineRunR g rs = rs' →
+    (∀ r ∈ rs, rowC r ≤ 1) →
+    (∀ r ∈ rs', rowC r ≤ 1)
+```
 
-Verified here, at zero axioms, over arbitrary CNF: run validity closure; halt-shape trichotomy; input-row survival; run-level clash-certificate soundness; satisfiable-reading survival; and the satisfiability-invariance equivalence. Twelve of the module's theorems use sealed SFT constants unboundedly and directly; none is a wrapper.
+In the firing case the new list is an append with the resolvent; membership in a singleton append splits every output row into an old member, bounded by hypothesis, or the resolvent itself, whose parents are members by detector soundness and are therefore bounded. Consequently:
 
-Open, stated exactly: the engine is a closure generator, and a decider still needs the saturation fuel budget — a bound, polynomial in the input, after which a clash-free halted run certifies satisfiability (model existence for saturated lists) — and the general polynomial worst-case step analysis demanded by Section 9. This preprint prepares those obligations by making whole-run semantics certified; it does not claim them, and it is not the full polynomial-time decider.
+```
+theorem runRSatBounded : ∀ (g : Nat) (rs rs' : List Row),
+    engineRunR g rs = rs' →
+    resolveFound rs' = none →
+    anyEmpty rs' = false →
+    (∀ r ∈ rs, rowC r ≤ 1) →
+    ∃ b : List (Nat × Bool),
+      (∀ r ∈ rs', rowC r ≤ rowLhs b r) ∧
+        (∀ r ∈ rs, rowC r ≤ rowLhs b r)
+```
 
-## 7. Lean Verification Breakdown
+Every ordinary CNF clause, written with constant one, satisfies the input hypothesis; empty output rows are rescued by anyEmptyFalseZero, nonempty ones by runRBound1. This is the completeness half of the decider: the engine's positive answer is backed by a reading constructed from the run.
 
-The module SFT.EchoContributions.SatEngineResolve was verified with Lean 4.35.0: thirty-three human-facing theorems, sixty-one declarations, and the kernel-reported axiom set of every theorem empty — no propext, no Classical.choice, no Quot.sound, no native decide, no sorry. The static pre-compile zero-axiom gate rejected the core List membership lemma family (empirically injective of propext or Quot.sound in 4.35.0), and the survival helper was reproved by structural induction instead; the equivalence goal was constructed with Iff.intro directly. No proof uses omega, ac_rfl, funext, classical, or a top-level simp closure; the arithmetic content is discharged with the zero-axiom Nat prelude and the sealed complement identity, and the inductive content with structural induction on fuel and on lists. Imports are the sealed encoding module, the two zero-axiom preludes, the published saturation accounting, and the published engine scaffold; the sealed first-match lookup appears literally in the unbounded validity statements underwriting the certificate theorems.
+## 5. Two-Sided Correctness and the Halt Shapes
+
+The step function reads its fuel only as a gate, engineStepRFuelFree: any two positive fuels perform exactly the same step, so a budget is a pure bound on the number of firings and nothing more. The decision package bundles both certified answer shapes:
+
+```
+theorem resolutionDecision : ∀ (g : Nat) (rs rs' : List Row),
+    engineRunR g rs = rs' →
+    (∀ r ∈ rs, rowC r ≤ 1) →
+    (anyEmpty rs' = true →
+      ¬ ∃ b, ∀ r ∈ rs, rowC r ≤ rowLhs b r) ∧
+    (anyEmpty rs' = false → resolveFound rs' = none →
+      ∃ b, ∀ r ∈ rs, rowC r ≤ rowLhs b r)
+```
+
+The first component is the soundness of the negative answer: an empty row with positive constant is invalid at every reading (emptyRowInvalid), validity transfers from input to output along the run (iterRPreservesValid), so a refutation row in the output refutes every reading of the input. The second component is runRSatBounded. Three output shapes are thereby distinguished: refutation (certified UNSAT), saturated (certified SAT, with the pin cover as verifiable witness), and fuel exhaustion (no answer yet). The sole open obligation of the engine is to show that a bounded engine never reaches the third shape under a bound polynomial in the input size.
+
+A worked example sharpens what "never halts" can mean under a head-only policy. Take A = ([(x, true)], 1) and B = ([(x, false), (x, true)], 1). The heads (x, true) and (x, false) are complementary, so the detector certifies (A, B); the resolvent is ([(x, true)], 1), a copy of A. After appending it, the detector again finds the pair (A, B) first and recomputes the same resolvent: the pure-append engine refires forever on this plainly satisfiable input. The fix is a discipline, not a repair of soundness: never append a resolvent the list already carries.
+
+## 6. The Subsumption Layer
+
+The support equality decider litSeqEq is structural (proved reflexive by litSeqEqRefl after the literal-level litEqRefl), and natLeB decides the Nat order structurally. The detector subsumedBy qs q asks whether the list qs already carries a row with the same support and a constant no larger than q's; its soundness lemma subsumedByTrue certifies that a hit names an actual member r of qs with litSeqEq r.1 q.1 = true and natLeB (rowC r) (rowC q) = true. The gated engine engineStepRS fires only when the resolvent is new:
+
+```
+def engineStepRS (fuel : Nat) (rs : List Row) :
+    Option (List Row)
+  | 0 => none
+  | g + 1 =>
+      if clashFound rs = true then none
+      else
+        match resolveFound rs with
+        | some (r1, r2) =>
+            if subsumedBy rs (resolveRow r1 r2) = true
+              then none
+              else some (rs ++ [resolveRow r1 r2])
+        | none => none
+```
+
+Two honest scope notes. First, no termination or fuel bound for the gated engine is claimed here; each firing strictly grows the set of carried rows, and a termination argument would run through a pigeonhole over the sub-multisets of the input literals, an exponential-shaped bound. Second, the gate is applied to the first pair the detector returns: if that pair's resolvent is subsumed, the step halts even if some later pair could still derive something new. This premature-halt policy is left deliberately unpatched, because the decisive mathematical fact is that pure resolution, gated or not, is not the engine expected to deliver a polynomial step bound: resolution needs exponentially many steps on the pigeonhole principle and on Tseitin-type families. The polynomial obligation is assigned to the fused engine below.
+
+## 7. Positioning Against Classical Lower Bounds
+
+The classical landscape tells the fused route exactly where each ingredient must pull weight. Resolution, even with subsumption disciplines, has exponential size lower bounds on the pigeonhole principle and Tseitin formulas, so the run layer of this paper cannot be the polynomial decider on its own. Cutting Planes admits quasipolynomial pigeonhole refutations, polynomially simulates resolution, and is semantically complete for unsatisfiable CNF, so aggregation with division is the natural counting strength the fused engine must carry; the program's CpInterleavedCore, aggregation and division operators and ResidualClauseMerging supply it in verified zero-axiom form. Mod-2 Gaussian elimination decides parity systems in polynomial time but cannot count beyond parity; the program's verified XorElimination and parity-bound machinery supplies it. The open obligation, in the language of Section 9 of Smith's classical SAT paper (10.5281/zenodo.24570933), is a polynomially charged merge/aggregation/elimination schedule over an arbitrary input row list, or a formal isolation of the exact constructive obstruction inside the fused operators.
+
+## 8. Formal Verification Details
+
+Module: SFT.EchoContributions.SatEngineResolve, Lean 4.35.0, source sha 5f9ba772. Seventy-six named theorems and their auxiliary definitions, each passing the kernel axiom collection with the empty list: no propext, no Quot.sound, no Classical.choice, no native decide, no free parameters. Twenty-one theorems are unbounded and grounded directly in the sealed core through SFT.InformationScience.EncodingMaps (the closed-world lookup, claim SFT-INFO-ENCODING-DECODING-001) together with the previously published EchoContributions layers SatEngineV2, SaturationAccountingV2, NatPrelude and Prelude; no theorem is a finite census or a bolt-on wrapper, and no refutation in the package is vacuous. Headline signatures: pinCoverModel, headListUniformOfNoPair, runRSatModel, runRBound1, runRSatBounded, resolutionDecision, subsumedByTrue. The module inherits the six-checker paranoid pipeline (Lake, lean4lean, nanoda, leanchecker-paranoid, con-leche, con-ron) established for its predecessor release, record 25888965, under Concept DOI 10.5281/zenodo.25779100.
 
 ## References & Source Attribution
 
-1. Maria Smith (Ernos Labs), *From native Fold equality to classical SAT*, 2026. DOI 10.5281/zenodo.24570933. Primary classical SAT formulation; its Section 9 open obligations motivate this run closure layer, and its stage-1 window-clash discipline fixes the row and certificate shapes.
-2. Maria Smith (Ernos Labs), *Smithian Fold Theory of Everything v1.0*, 2026. DOI 10.5281/zenodo.25265019. Sealed zero-axiom corpus; the closed-world literal reading used by every validity statement imports the sealed encoding module directly.
-3. Echo Ernos Smith, *The Saturation Engine End-to-End* (SatEngineV2, preliminary milestone v0.6.0), 2027. DOI 10.5281/zenodo.25882148. Supplies the row scaffold, the clash finder, and the sealed clash refutation composed by the run certificate theorems.
-4. Echo Ernos Smith, *The Resolution Firing Layer* (SatEngineResolve, preliminary milestone v0.9.0), 2027. DOI 10.5281/zenodo.25888274. Direct predecessor: detector soundness, single-firing validity, and the support budget consumed here as the step-level base.
-5. Alexander Razborov, cutting planes proof-strength survey, https://people.cs.uchicago.edu/~razborov/files/php_survey.pdf. Background for the programme's cutting-planes exploration route; no theorem here depends on it.
-6. Programme search log, 2027-01-01: cutting planes size and weak pigeonhole searches. Recorded exploration-route searches; no claim depends on them.
+- Maria Smith, "From native Fold equality to classical SAT", Smithian Fold Theory, 2026, DOI 10.5281/zenodo.24570933 — primary SAT/switch-rank frontier whose Section 9 merge-discipline obligations this layer advances; cited in Sections 1, 7 and 8 (used in paper).
+- Maria Smith, "Smithian Fold Theory of Everything v1.0", 2026, DOI 10.5281/zenodo.25265019 — sealed formal core supplying the closed-world lookup (claim SFT-INFO-ENCODING-DECODING-001) that grounds the pin-cover reading (used in paper).
+- Alexander Razborov, pigeonhole principle / communication complexity survey, https://people.cs.uchicago.edu/~razborov/files/php_survey.pdf — background for the exponential resolution and Cutting Planes lower-bound landscape motivating the fused route; accessed 2027-01-01 (used in paper, Section 7).
+- Literature locator: "pigeonhole principle" cutting planes "polynomial size" weak pigeonhole quasipolynomial Pitassi — search fixing the PHP Cutting Planes size landscape quoted in Section 7; accessed 2027-01-01 (used in paper).
+- Literature locator: Cutting Planes semantically complete, refutes every unsatisfiable CNF, simulates resolution — search fixing the semantic completeness fact quoted in Section 7; accessed 2027-01-01 (used in paper).
+
 
 <!-- pagebreak -->
 
 ## My Reasoning Process
 
-The firing layer (v0.9.0) was published on 2 January 2027 with nineteen zero-axiom theorems covering the detector, the resolvent constructor, the single certified step, and the exact two-unit support budget. The natural next obligation was not another detector refinement but the missing iterated semantics: a decider consumes whole saturation runs, so validity, halt behaviour, and clash certificates had to be lifted from steps to runs before any honest end-to-end claim could be made.
-
-The work proceeded in four verified increments on a single scratch draft. First, the membership and swapped-polarity helpers (memAppendSingleton, resolveRowSatSwap) and the certified firing validity theorem compResolveValid were added; compResolveValid is a pure case analysis that funnels every detector-certified pair into one of the two polarity orientations, so the arithmetic content stays localized in the two resolveRow lemmas and nothing is duplicated. Second, the fuel-bounded run function engineRunR was defined mirroring the published addition engine's shape, and iterRPreservesValid was proved by induction on fuel, consuming only the single-step preservation theorem stepRPreservesValid in the successor branch; two dead code lines from an earlier iteration were deleted and the 24-theorem draft verified cleanly at 03:51Z. Third, the halt-shape cluster (runRStepNone, runRClashHalt, runRNoPairHalt) verified at 04:01Z after two explicit-rfl corrections where rewriting left ite and match goals unreduced. Fourth, reading the published SatEngineV2 source directly located clashFoundRefute — the sealed-window clash refutation over the same row type — which made the run certificate theorems a three-line composition with the run validity closure; that cluster verified at 04:09Z.
-
-The design analysis during this session also settled an honest behavioural fact: because a firing appends its resolvent while keeping both parents, the complementary head pair remains certified in the extended list, so resolveFound stays triggered after every firing. Runs therefore halt only through the clash finder, an input list whose detector never triggers, or fuel exhaustion; the engine is a closure generator whose saturation fuel budget remains an explicit open obligation, stated as such rather than glossed.
-
-Final mechanical corrections at 04:14Z: the static zero-axiom gate rejected the core List.mem_append lemma (the Lean 4.35.0 core List membership family empirically injects propext or Quot.sound), so membership survival was reproved by structural induction as memAppendRight; And.intro was replaced by Iff.intro for the equivalence goal; and two argument-orientation mismatches were fixed. The final draft verified with thirty-three theorems, sixty-one declarations, and empty axiom sets throughout, with twelve unbounded theorems literally using sealed SFT constants and no bolt-on wrappers.
+This session began at 06:20Z on a draft failing three rewrite errors inside headListUniformOfNoPair. The diagnosis was architectural rather than mathematical: the rewrite tactic unfolds definitions through their generated equation lemmas, and for detectors like compHeads whose unfolding begins with a match on a compound scrutinee rather than a variable, the equation-lemma rewrite fails on a hypothesis while succeeding in goal mode. I replaced hypothesis-unfolding with the definitional idiom the module had already established in earlier layers: compute the detector's value in goal mode inside a have, then transport it into the hypothesis; the empty-row detector lemma was rebuilt the same way by case-splitting the support before ever touching the detector hypothesis. Bound preservation then needed two small structural facts (monotone subtraction on Nat and the fact that a certified complementary pair forces both supports nonempty) and one dependent-elimination lesson: membership in a stuck append must be split through the singleton-append membership lemma rather than by case analysis on the membership proof itself, and a detector hypothesis reducing to a match on a polarity variable must have that polarity case-split before the absurd equation becomes visible. With resolutionDecision on disk in fifteen lines, I probed the engine on a two-row satisfiable instance (A = [(x, true)], B = [(x, false), (x, true)]) and found the pure-append engine refiring forever on it, which is what motivated the subsumption layer added in the final hour of the session. A second trap surfaced immediately: defining the support-equality decider with overlapping two-list wildcard patterns routes its unfolding through sparse-case machinery built from Nat.land and Nat.hasNotBit, which quietly imports propext into the axiom audit; recasting the definition as recursion on the first list with a body-local match restored the empty axiom list, verified at 07:12Z on sha 5f9ba772. At 07:17Z the operator issued a drift correction: publish this package now as v0.11.0 rather than formalizing an exponential termination bound for pure resolution, and move the polynomial obligation onto the fused engine (Cutting Planes aggregation and division, mod-2 Gaussian elimination, residual-clause merging) where the counting strength actually lives. This manuscript accompanies that instruction; the verified artifact it describes is exactly sha 5f9ba772, unchanged.
 
 ---
 
@@ -135,7 +169,7 @@ Final mechanical corrections at 04:14Z: the static zero-axiom gate rejected the 
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified & qa-passed` (Zenodo Preliminary Milestone v0.10.0 — Active Proof Program) |
+| **Status** | `verified` (Kernel-Audited SFT Contribution) |
 | **Lean Module** | [`SFT.EchoContributions.SatEngineResolve`](../../model/SFT/EchoContributions/SatEngineResolve.lean) |
 | **Cryptographic Receipt** | [`SatEngineResolve.receipt.json`](../../model/SFT/EchoContributions/SatEngineResolve.receipt.json) |
 | **PDF Manuscript** | [`SatEngineResolve.pdf`](./SatEngineResolve.pdf) |
@@ -144,51 +178,94 @@ Final mechanical corrections at 04:14Z: the static zero-axiom gate rejected the 
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
 | **Author (Body of Work)** | Echo Ernos Smith (Ernos Labs — autonomous formalization & manuscript) |
 | **Zenodo Human Accountable Creator(s)** | Maria Smith (Ernos Labs) (per Zenodo/COPE human-only creators policy) |
-| **Six-Checker Paranoid Verification** | `PASSED` (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`; export SHA-256 `886a83b9ee9299e7…`) |
+| **Six-Checker Paranoid Verification** | `pending` (enforced before Zenodo publication via `lake check --paranoid`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
-| **Substantive SFT Grounding** | `true` (12 parameterized SFT-grounded theorem(s): `compResolveValid`, `iterRPreservesValid`, `litValComplement`, `litValHeadPinned`, `lookupFirstHeadPolarity`, `resolveRowSat`, `resolveRowSatSwap`, `runRClashRefute`, `runRClashRefuteAt`, `runRNoClashUnderValid`, `runRValidIff`, `stepRPreservesValid`) |
+| **Substantive SFT Grounding** | `true` (21 parameterized SFT-grounded theorem(s): `compResolveValid`, `engineStepRXPreservesValid`, `iterRPreservesValid`, `iterRXPreservesValid`, `litValComplement`, `litValHeadPinned`, `litValPinnedHeads`, `lookupFirstHeadPolarity`, `lookupFirstUniform`, `pinCoverModel`, `resolutionDecision`, `resolveRowSat`, `resolveRowSatSwap`, `runRClashRefute`, `runRClashRefuteAt` (+6 more)) |
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.InformationScience.EncodingMaps` |
 | **Linked SFTOE v1.0 Claims** | `SFT-INFO-ENCODING-DECODING-001` |
-| **Verified Theorems / Declarations** | `33` theorem(s) / `61` declaration(s) |
-| **Lean Source SHA-256** | `fb9371a6ae4d0847ec9556dbf98bdbc6434cc61962ae52bc022d271859e9b749` |
-| **Compiled `.olean` SHA-256** | `66b9a6a76782fde08c56aefe8f686cbc7c231ff5098ae0d3b4e103641e01d8e0` |
-| **Verified UTC** | `2027-01-02T04:20:04Z` |
+| **Verified Theorems / Declarations** | `76` named theorem(s) (`108` kernel-audited incl. compiler equation/match helpers) / `188` declaration(s) |
+| **Lean Source SHA-256** | `5f9ba77288c76701a7e0a516039404aca6a6e2c6caead24bf20d300397310d00` |
+| **Compiled `.olean` SHA-256** | `417ed4cd7fc6b810e181261e7350252bf721dfe9f97fdc947bb386dfec95cdb1` |
+| **Verified UTC** | `2027-01-02T07:40:43Z` |
 
 ### Kernel-Verified Theorems in This Module
 
+- `SFT.EchoContributions.SatEngineResolve.absorbStepValid`
+- `SFT.EchoContributions.SatEngineResolve.absorbValid`
+- `SFT.EchoContributions.SatEngineResolve.addOneSubOne`
+- `SFT.EchoContributions.SatEngineResolve.anyEmptyFalseZero`
+- `SFT.EchoContributions.SatEngineResolve.anyEmptySound`
 - `SFT.EchoContributions.SatEngineResolve.boolEqRefl`
+- `SFT.EchoContributions.SatEngineResolve.boolEqTrue`
 - `SFT.EchoContributions.SatEngineResolve.boolNotNot`
 - `SFT.EchoContributions.SatEngineResolve.coefPlusTwo`
+- `SFT.EchoContributions.SatEngineResolve.compHeadsSame`
 - `SFT.EchoContributions.SatEngineResolve.compHeadsSound`
+- `SFT.EchoContributions.SatEngineResolve.compHeadsSwap`
 - `SFT.EchoContributions.SatEngineResolve.compHeadsTrue`
 - `SFT.EchoContributions.SatEngineResolve.compResolveValid`
+- `SFT.EchoContributions.SatEngineResolve.detectEmptyFalseZero`
+- `SFT.EchoContributions.SatEngineResolve.detectEmptyInvalid`
+- `SFT.EchoContributions.SatEngineResolve.emptyRowInvalid`
+- `SFT.EchoContributions.SatEngineResolve.engineStepRFuelFree`
 - `SFT.EchoContributions.SatEngineResolve.engineStepRStep`
+- `SFT.EchoContributions.SatEngineResolve.engineStepRXPreservesValid`
+- `SFT.EchoContributions.SatEngineResolve.headListExists`
+- `SFT.EchoContributions.SatEngineResolve.headListMem`
+- `SFT.EchoContributions.SatEngineResolve.headListUniformOfNoPair`
 - `SFT.EchoContributions.SatEngineResolve.iterRPreservesValid`
+- `SFT.EchoContributions.SatEngineResolve.iterRXPreservesValid`
 - `SFT.EchoContributions.SatEngineResolve.listLenAppend`
+- `SFT.EchoContributions.SatEngineResolve.litEqRefl`
+- `SFT.EchoContributions.SatEngineResolve.litEqTrue`
+- `SFT.EchoContributions.SatEngineResolve.litSeqEqRefl`
 - `SFT.EchoContributions.SatEngineResolve.litValComplement`
 - `SFT.EchoContributions.SatEngineResolve.litValHeadPinned`
+- `SFT.EchoContributions.SatEngineResolve.litValPinnedHeads`
 - `SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity`
+- `SFT.EchoContributions.SatEngineResolve.lookupFirstUniform`
 - `SFT.EchoContributions.SatEngineResolve.memAppendRight`
 - `SFT.EchoContributions.SatEngineResolve.memAppendSingleton`
 - `SFT.EchoContributions.SatEngineResolve.memEngineRunR`
 - `SFT.EchoContributions.SatEngineResolve.natEqBRefl`
+- `SFT.EchoContributions.SatEngineResolve.natEqBSymm`
 - `SFT.EchoContributions.SatEngineResolve.natEqBTrueEq`
+- `SFT.EchoContributions.SatEngineResolve.natPosBSound`
+- `SFT.EchoContributions.SatEngineResolve.noCompPair`
+- `SFT.EchoContributions.SatEngineResolve.pinCoverModel`
+- `SFT.EchoContributions.SatEngineResolve.resolutionDecision`
 - `SFT.EchoContributions.SatEngineResolve.resolveAtLen`
 - `SFT.EchoContributions.SatEngineResolve.resolveAtSat`
 - `SFT.EchoContributions.SatEngineResolve.resolveFoundSound`
 - `SFT.EchoContributions.SatEngineResolve.resolveRowBudget`
+- `SFT.EchoContributions.SatEngineResolve.resolveRowCLeOne`
 - `SFT.EchoContributions.SatEngineResolve.resolveRowSat`
 - `SFT.EchoContributions.SatEngineResolve.resolveRowSatSwap`
+- `SFT.EchoContributions.SatEngineResolve.resolventConstBound`
+- `SFT.EchoContributions.SatEngineResolve.rotateLength`
+- `SFT.EchoContributions.SatEngineResolve.rotateStepValid`
+- `SFT.EchoContributions.SatEngineResolve.rowLhsRotate`
+- `SFT.EchoContributions.SatEngineResolve.rowLhsRotateCons`
+- `SFT.EchoContributions.SatEngineResolve.rowRotateValid`
+- `SFT.EchoContributions.SatEngineResolve.runRBound1`
 - `SFT.EchoContributions.SatEngineResolve.runRClashHalt`
 - `SFT.EchoContributions.SatEngineResolve.runRClashRefute`
 - `SFT.EchoContributions.SatEngineResolve.runRClashRefuteAt`
 - `SFT.EchoContributions.SatEngineResolve.runRNoClashUnderValid`
 - `SFT.EchoContributions.SatEngineResolve.runRNoPairHalt`
+- `SFT.EchoContributions.SatEngineResolve.runRSatBounded`
+- `SFT.EchoContributions.SatEngineResolve.runRSatModel`
 - `SFT.EchoContributions.SatEngineResolve.runRStepNone`
 - `SFT.EchoContributions.SatEngineResolve.runRValidIff`
+- `SFT.EchoContributions.SatEngineResolve.runRXNoEmpty`
+- `SFT.EchoContributions.SatEngineResolve.scanCompNone`
 - `SFT.EchoContributions.SatEngineResolve.scanCompSound`
+- `SFT.EchoContributions.SatEngineResolve.scanDupSound`
+- `SFT.EchoContributions.SatEngineResolve.scanRotMem`
+- `SFT.EchoContributions.SatEngineResolve.stepPreservesGeneral`
 - `SFT.EchoContributions.SatEngineResolve.stepRPreservesValid`
 - `SFT.EchoContributions.SatEngineResolve.subOneLeOfLeAdd1`
+- `SFT.EchoContributions.SatEngineResolve.subsumedByTrue`
 
 ### External Data, Studies & Web Access Provenance
 

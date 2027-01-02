@@ -830,4 +830,1245 @@ theorem runRValidIff : ∀ (g : Nat) (rs rs' : List Row)
   · intro hall
     exact iterRPreservesValid g rs rs' b hall hrun
 
+-- Rotation layer: cyclic support rotation is meaning-preserving at
+-- every closed-world reading, so an engine rotation step can bring any
+-- literal to the head position without changing validity (hand note 38:
+-- the head-only firing policy is incomplete without this step).
+
+/-- Cyclic rotation of a support: the head literal moves to the tail. -/
+def rotate : List (Nat × Bool) → List (Nat × Bool)
+  | [] => []
+  | t :: rest => rest ++ [t]
+
+/-- The sealed left side of an append-tail singleton: the rotated sum
+commutes around the fold by structural induction. -/
+theorem rowLhsRotate : ∀ (b : List (Nat × Bool))
+    (ts : List (Nat × Bool)) (t : Nat × Bool),
+    sumNat (List.map (fun q : Nat × Bool => litVal b q.1 q.2) (ts ++ [t])) =
+      litVal b t.1 t.2 +
+        sumNat (List.map (fun q : Nat × Bool => litVal b q.1 q.2) ts) := by
+  intro b ts
+  induction ts with
+  | nil =>
+      intro t
+      exact rfl
+  | cons u rest ih =>
+      intro t
+      show litVal b u.1 u.2 +
+          sumNat (List.map (fun q : Nat × Bool => litVal b q.1 q.2)
+            (rest ++ [t])) =
+        litVal b t.1 t.2 +
+          (litVal b u.1 u.2 +
+            sumNat (List.map (fun q : Nat × Bool => litVal b q.1 q.2) rest))
+      rw [ih t]
+      calc litVal b u.1 u.2 + (litVal b t.1 t.2 + sumNat (List.map
+            (fun q : Nat × Bool => litVal b q.1 q.2) rest))
+          = litVal b u.1 u.2 + litVal b t.1 t.2 + sumNat (List.map
+              (fun q : Nat × Bool => litVal b q.1 q.2) rest) :=
+              (nat_add_assoc (litVal b u.1 u.2) (litVal b t.1 t.2)
+                (sumNat (List.map
+                  (fun q : Nat × Bool => litVal b q.1 q.2) rest))).symm
+        _ = litVal b t.1 t.2 + litVal b u.1 u.2 + sumNat (List.map
+              (fun q : Nat × Bool => litVal b q.1 q.2) rest) :=
+              congrArg (fun q => q + sumNat (List.map
+                (fun q : Nat × Bool => litVal b q.1 q.2) rest))
+                (nat_add_comm (litVal b u.1 u.2) (litVal b t.1 t.2))
+        _ = litVal b t.1 t.2 + (litVal b u.1 u.2 + sumNat (List.map
+              (fun q : Nat × Bool => litVal b q.1 q.2) rest)) :=
+              nat_add_assoc (litVal b t.1 t.2) (litVal b u.1 u.2)
+                (sumNat (List.map
+                  (fun q : Nat × Bool => litVal b q.1 q.2) rest))
+
+/-- The same rotation identity at the row left-side notation. -/
+theorem rowLhsRotateCons : ∀ (b : List (Nat × Bool))
+    (t : Nat × Bool) (ts : List (Nat × Bool)) (c : Nat),
+    rowLhs b (mkRow (rotate (t :: ts)) c) =
+      litVal b t.1 t.2 + rowLhs b (mkRow ts c) :=
+  fun b t ts c => rowLhsRotate b ts t
+
+/-- Rotation soundness: a valid row remains valid after rotation, at
+every closed-world reading, for every nonempty support. -/
+theorem rowRotateValid : ∀ (b : List (Nat × Bool))
+    (t : Nat × Bool) (ts : List (Nat × Bool)) (c : Nat),
+    rowC (mkRow (t :: ts) c) ≤ rowLhs b (mkRow (t :: ts) c) →
+    rowC (mkRow (rotate (t :: ts)) c) ≤
+      rowLhs b (mkRow (rotate (t :: ts)) c) := by
+  intro b t ts c h
+  exact Nat.le_trans h
+    (Nat.le_of_eq ((rowLhsRotateCons b t ts c).symm))
+
+/-- Empty-row invalidity: a row with empty support and positive
+constant is invalid at every closed-world reading. -/
+theorem emptyRowInvalid : ∀ (b : List (Nat × Bool)) (c : Nat),
+    1 ≤ c →
+    ¬ (rowC (mkRow ([] : List (Nat × Bool)) c) ≤
+      rowLhs b (mkRow ([] : List (Nat × Bool)) c)) := by
+  intro b c hc hv
+  exact Nat.not_succ_le_zero 0 (Nat.le_trans hc hv)
+
+/-- The lowered unit exactly cancels the increment, structurally. -/
+theorem addOneSubOne : ∀ (n : Nat), n + 1 - 1 = n := by
+  intro n
+  cases n with
+  | zero => rfl
+  | succ u => rfl
+
+/-- Boolean absorption soundness: for a zero-one valued literal,
+removing one copy of a repeated literal and lowering the constant by
+one preserves validity — the contraction rule that turns duplicated
+resolvent occurrences into units. -/
+theorem absorbValid : ∀ (b : List (Nat × Bool)) (x : Nat) (s : Bool)
+    (A : List (Nat × Bool)) (c : Nat),
+    c ≤ litVal b x s +
+      (litVal b x s +
+        sumNat (List.map (fun q : Nat × Bool => litVal b q.1 q.2) A)) →
+    c - 1 ≤ litVal b x s +
+      sumNat (List.map (fun q : Nat × Bool => litVal b q.1 q.2) A) := by
+  intro b x s A c hv
+  rw [← nat_add_assoc (litVal b x s) (litVal b x s)
+    (sumNat (List.map (fun q : Nat × Bool => litVal b q.1 q.2) A))] at hv
+  have hv1 : litVal b x s ≤ 1 := litValLeOne b x s
+  have hmid : litVal b x s +
+      sumNat (List.map (fun q : Nat × Bool => litVal b q.1 q.2) A) ≤
+      sumNat (List.map (fun q : Nat × Bool => litVal b q.1 q.2) A) + 1 :=
+    Nat.le_trans
+      (nat_add_le_add hv1 (nat_le_refl
+        (sumNat (List.map (fun q : Nat × Bool => litVal b q.1 q.2) A))))
+      (Nat.le_of_eq (nat_add_comm 1
+        (sumNat (List.map (fun q : Nat × Bool => litVal b q.1 q.2) A))))
+  have hcalc : litVal b x s + litVal b x s +
+      sumNat (List.map (fun q : Nat × Bool => litVal b q.1 q.2) A) ≤
+      (litVal b x s +
+        sumNat (List.map (fun q : Nat × Bool => litVal b q.1 q.2) A)) + 1 :=
+    Nat.le_trans
+      (Nat.le_of_eq
+        (nat_add_assoc (litVal b x s) (litVal b x s)
+          (sumNat (List.map (fun q : Nat × Bool => litVal b q.1 q.2) A))))
+      (Nat.le_trans
+        (nat_add_le_add (nat_le_refl (litVal b x s)) hmid)
+        (Nat.le_of_eq
+          (Eq.symm (nat_add_assoc (litVal b x s)
+            (sumNat (List.map (fun q : Nat × Bool => litVal b q.1 q.2) A))
+            1))))
+  exact Nat.le_trans
+    (Nat.le_trans (Nat.sub_le_sub_right hv 1) (Nat.sub_le_sub_right hcalc 1))
+    (Nat.le_of_eq
+      (addOneSubOne
+        (litVal b x s +
+          sumNat (List.map (fun q : Nat × Bool => litVal b q.1 q.2) A))))
+
+/-- Rotation preserves the support size: the budget of the firing
+layer is unaffected by rotation steps. -/
+theorem rotateLength : ∀ (ts : List (Nat × Bool)),
+    (rotate ts).length = ts.length := by
+  intro ts
+  cases ts with
+  | nil => rfl
+  | cons t rest =>
+      exact Eq.trans (listLenAppend rest [t])
+        (Eq.trans
+          (congrArg (fun q => q + rest.length) (rfl : [t].length = 1))
+          (nat_add_comm 1 rest.length))
+
+-- Extended engine soundness layer: the empty-row clash detector and
+-- the absorption and rotation steps that make rotation-complete
+-- saturation able to derive refutations (hand note 38 roadmap).
+
+/-- Positivity decider for Nat, structural and total. -/
+def natPosB : Nat → Bool
+  | 0 => false
+  | _ + 1 => true
+
+/-- The positivity decider is sound. -/
+theorem natPosBSound : ∀ (c : Nat), natPosB c = true → 1 ≤ c := by
+  intro c
+  cases c with
+  | zero =>
+      intro h
+      cases h
+  | succ u =>
+      intro _
+      exact Nat.le_add_left 1 u
+
+/-- Empty-row clash detector: a row with empty support and positive
+constant is an immediate refutation at every reading. -/
+def detectEmpty : Row → Bool
+  | (ts, c) =>
+      match ts with
+      | [] => natPosB c
+      | _ :: _ => false
+
+/-- The empty-row detector is sound: a detected row is invalid at
+every closed-world reading, so a valid list contains none. -/
+theorem detectEmptyInvalid : ∀ (r : Row) (b : List (Nat × Bool)),
+    detectEmpty r = true → ¬ (rowC r ≤ rowLhs b r) := by
+  intro r b h hv
+  cases r with
+  | mk ts c =>
+      cases ts with
+      | nil =>
+          exact emptyRowInvalid b c (natPosBSound c h) hv
+      | cons t rest =>
+          cases h
+/-- Head-duplication detector: the two leading support entries are the
+same literal, so the absorption rule applies. -/
+def headDup (r : Row) : Bool :=
+  match r.1 with
+  | [] => false
+  | t :: rest =>
+      match rest with
+      | [] => false
+      | u :: _ => litEq t u
+
+/-- The absorbed row: drop one copy of the duplicated head literal and
+lower the constant by one. -/
+def absorbRow (r : Row) : Row :=
+  match r.1 with
+  | _ :: rest => mkRow rest (rowC r - 1)
+  | [] => mkRow [] (rowC r)
+
+/-- The Bool equality decider is sound. -/
+theorem boolEqTrue : ∀ (a b : Bool), boolEq a b = true → a = b := by
+  intro a
+  cases a with
+  | false =>
+      intro b h
+      cases b with
+      | false => rfl
+      | true => cases h
+  | true =>
+      intro b h
+      cases b with
+      | false => cases h
+      | true => rfl
+
+/-- The literal equality decider is sound. -/
+theorem litEqTrue : ∀ (p q : Nat × Bool), litEq p q = true → p = q := by
+  intro p q h
+  cases p with
+  | mk x s =>
+      cases q with
+      | mk y t =>
+          have h2 : (if natEqB x y then boolEq s t else false) = true := h
+          cases hx : natEqB x y with
+          | false =>
+              rw [hx] at h2
+              cases h2
+          | true =>
+              rw [hx] at h2
+              cases hs : boolEq s t with
+              | false =>
+                  rw [hs] at h2
+                  cases h2
+              | true =>
+                  exact Eq.trans
+                    (congrArg (fun v : Nat => (v, s)) (natEqBTrueEq x y hx))
+                    (congrArg (fun w : Bool => (y, w)) (boolEqTrue s t hs))
+
+/-- Absorption step soundness: from a certified duplicated head, the
+absorbed row is valid at every reading validating the parent. -/
+theorem absorbStepValid : ∀ (b : List (Nat × Bool)) (r : Row),
+    headDup r = true →
+    rowC r ≤ rowLhs b r →
+    rowC (absorbRow r) ≤ rowLhs b (absorbRow r) := by
+  intro b r hdup hv
+  cases r with
+  | mk ts c =>
+      cases ts with
+      | nil => cases hdup
+      | cons t rest =>
+          cases rest with
+          | nil => cases hdup
+          | cons u rest2 =>
+              have htu : t = u := litEqTrue t u hdup
+              have hv2 :
+                  c ≤ litVal b t.1 t.2 +
+                    (litVal b u.1 u.2 +
+                      sumNat (List.map
+                        (fun q : Nat × Bool => litVal b q.1 q.2) rest2)) := hv
+              rw [← htu] at hv2
+              have hconc := absorbValid b t.1 t.2 rest2 c hv2
+              rw [htu] at hconc
+              show c - 1 ≤ litVal b u.1 u.2 +
+                sumNat (List.map
+                  (fun q : Nat × Bool => litVal b q.1 q.2) rest2)
+              exact hconc
+
+/-- Rotation step soundness: the rotated copy of any row is valid at
+every reading validating the row. -/
+theorem rotateStepValid : ∀ (b : List (Nat × Bool)) (r : Row),
+    rowC r ≤ rowLhs b r →
+    rowC (mkRow (rotate r.1) (rowC r)) ≤
+      rowLhs b (mkRow (rotate r.1) (rowC r)) := by
+  intro b r hv
+  cases r with
+  | mk ts c =>
+      cases ts with
+      | nil => exact hv
+      | cons t rest => exact rowRotateValid b t rest c hv
+
+-- Extended engine: one ordered step resolving, absorbing or rotating,
+-- followed by the fuel-bounded extended run and its validity closure.
+
+/-- Scan for the first row whose head is duplicated. -/
+def scanDup : List Row → Option Row
+  | [] => none
+  | r :: rest =>
+      if headDup r = true then some r else scanDup rest
+
+/-- A duplicated-head scan hit is a member of the scanned list. -/
+theorem scanDupSound : ∀ (rs : List Row) (r : Row),
+    scanDup rs = some r → r ∈ rs ∧ headDup r = true := by
+  intro rs
+  induction rs with
+  | nil =>
+      intro r h
+      cases h
+  | cons x xs ih =>
+      intro r h
+      rw [scanDup] at h
+      cases hd : headDup x with
+      | true =>
+          rw [hd] at h
+          have er : x = r := Option.some.inj h
+          rw [← er]
+          exact And.intro (List.Mem.head xs) hd
+      | false =>
+          rw [hd] at h
+          cases ih r h with
+          | intro m1 hc2 =>
+              exact And.intro (List.Mem.tail x m1) hc2
+
+/-- Scan for the first row with nonempty support (a rotation target). -/
+def scanRot : List Row → Option Row
+  | [] => none
+  | r :: rest =>
+      match r.1 with
+      | _ :: _ => some r
+      | [] => scanRot rest
+
+/-- A rotation scan hit is a member of the scanned list. -/
+theorem scanRotMem : ∀ (rs : List Row) (r : Row),
+    scanRot rs = some r → r ∈ rs := by
+  intro rs
+  induction rs with
+  | nil =>
+      intro r h
+      cases h
+  | cons x xs ih =>
+      intro r h
+      rw [scanRot] at h
+      cases hx : x.1 with
+      | cons t rest =>
+          rw [hx] at h
+          have er : x = r := Option.some.inj h
+          rw [← er]
+          exact List.Mem.head xs
+      | nil =>
+          rw [hx] at h
+          exact List.Mem.tail x (ih r h)
+
+/-- Any append step preserves whole-list validity when the appended
+row is itself valid. -/
+theorem stepPreservesGeneral : ∀ (b : List (Nat × Bool))
+    (rs rs' : List Row) (r : Row),
+    rs' = rs ++ [r] →
+    (∀ x ∈ rs, rowC x ≤ rowLhs b x) →
+    rowC r ≤ rowLhs b r →
+    ∀ x ∈ rs', rowC x ≤ rowLhs b x := by
+  intro b rs rs' r heq hall hrv x hx
+  rw [heq] at hx
+  cases memAppendSingleton rs x r hx with
+  | inl m => exact hall x m
+  | inr e =>
+      rw [e]
+      exact hrv
+
+/-- The extended engine step: resolve a certified pair, else absorb the
+first duplicated head, else rotate the first nonempty support. -/
+def engineStepRX (fuel : Nat) (rs : List Row) : Option (List Row) :=
+  match fuel with
+  | 0 => none
+  | g + 1 =>
+      if clashFound rs = true then none
+      else
+        match resolveFound rs with
+        | some (r1, r2) => some (rs ++ [resolveRow r1 r2])
+        | none =>
+            match scanDup rs with
+            | some r => some (rs ++ [absorbRow r])
+            | none =>
+                match scanRot rs with
+                | some r => some (rs ++ [mkRow (rotate r.1) (rowC r)])
+                | none => none
+
+/-- One extended firing preserves validity of the whole list. -/
+theorem engineStepRXPreservesValid : ∀ (g : Nat) (rs rs' : List Row)
+    (b : List (Nat × Bool)),
+    (∀ r ∈ rs, rowC r ≤ rowLhs b r) →
+    engineStepRX (g + 1) rs = some rs' →
+    ∀ r ∈ rs', rowC r ≤ rowLhs b r := by
+  intro g rs rs' b hall hstep
+  cases hc : clashFound rs with
+  | true =>
+      have hnone : engineStepRX (g + 1) rs = none := by
+        show (if clashFound rs = true then none
+          else match resolveFound rs with
+            | some (r1, r2) => some (rs ++ [resolveRow r1 r2])
+            | none =>
+                match scanDup rs with
+                | some r => some (rs ++ [absorbRow r])
+                | none =>
+                    match scanRot rs with
+                    | some r => some (rs ++ [mkRow (rotate r.1) (rowC r)])
+                    | none => none) = none
+        rw [hc]
+        rfl
+      rw [hnone] at hstep
+      cases hstep
+  | false =>
+      rw [show engineStepRX (g + 1) rs =
+          (if clashFound rs = true then none
+            else match resolveFound rs with
+              | some (r1, r2) => some (rs ++ [resolveRow r1 r2])
+              | none =>
+                  match scanDup rs with
+                  | some r => some (rs ++ [absorbRow r])
+                  | none =>
+                      match scanRot rs with
+                      | some r => some (rs ++ [mkRow (rotate r.1) (rowC r)])
+                      | none => none) from rfl] at hstep
+      rw [hc] at hstep
+      cases hp : resolveFound rs with
+      | some p =>
+          rw [hp] at hstep
+          have heq : rs ++ [resolveRow p.1 p.2] = rs' :=
+            Option.some.inj hstep
+          have hsnd := resolveFoundSound rs p hp
+          exact stepPreservesGeneral b rs rs' (resolveRow p.1 p.2) heq.symm hall
+            (compResolveValid b p.1 p.2 hsnd.2.2
+              (hall p.1 hsnd.1) (hall p.2 hsnd.2.1))
+      | none =>
+          rw [hp] at hstep
+          cases hdp : scanDup rs with
+          | some r =>
+              rw [hdp] at hstep
+              have heq : rs ++ [absorbRow r] = rs' :=
+                Option.some.inj hstep
+              have hsnd := scanDupSound rs r hdp
+              exact stepPreservesGeneral b rs rs' (absorbRow r) heq.symm hall
+                (absorbStepValid b r hsnd.2
+                  (hall r hsnd.1))
+          | none =>
+              rw [hdp] at hstep
+              cases hr : scanRot rs with
+              | some r =>
+                  rw [hr] at hstep
+                  have heq : rs ++ [mkRow (rotate r.1) (rowC r)] = rs' :=
+                    Option.some.inj hstep
+                  exact stepPreservesGeneral b rs rs'
+                    (mkRow (rotate r.1) (rowC r)) heq.symm hall
+                    (rotateStepValid b r
+                      (hall r (scanRotMem rs r hr)))
+              | none =>
+                  rw [hr] at hstep
+                  cases hstep
+
+/-- The fuel-bounded extended run. -/
+def engineRunRX : Nat → List Row → List Row
+  | 0, rs => rs
+  | g + 1, rs =>
+      match engineStepRX (g + 1) rs with
+      | some rs' => engineRunRX g rs'
+      | none => rs
+
+/-- Extended-run validity closure: every row of an extended run is
+valid at every reading that validates the input list. -/
+theorem iterRXPreservesValid : ∀ (g : Nat) (rs rs' : List Row)
+    (b : List (Nat × Bool)),
+    (∀ r ∈ rs, rowC r ≤ rowLhs b r) →
+    engineRunRX g rs = rs' →
+    ∀ r ∈ rs', rowC r ≤ rowLhs b r := by
+  intro g
+  induction g with
+  | zero =>
+      intro rs rs' b hall hrun
+      rw [show engineRunRX 0 rs = rs from rfl] at hrun
+      rw [← hrun]
+      exact hall
+  | succ k ih =>
+      intro rs rs' b hall hrun
+      cases hs : engineStepRX (k + 1) rs with
+      | none =>
+          rw [show engineRunRX (k + 1) rs =
+              (match engineStepRX (k + 1) rs with
+                | some rs2 => engineRunRX k rs2
+                | none => rs) from rfl] at hrun
+          rw [hs] at hrun
+          rw [← hrun]
+          exact hall
+      | some mid =>
+          have hmid := engineStepRXPreservesValid k rs mid b hall hs
+          rw [show engineRunRX (k + 1) rs =
+              (match engineStepRX (k + 1) rs with
+                | some rs2 => engineRunRX k rs2
+                | none => rs) from rfl] at hrun
+          rw [hs] at hrun
+          exact ih mid rs' b hmid hrun
+
+/-- List-level empty-row detector. -/
+def anyEmpty : List Row → Bool
+  | [] => false
+  | r :: rest =>
+      if detectEmpty r = true then true else anyEmpty rest
+
+/-- A detected empty row refutes whole-list validity. -/
+theorem anyEmptySound : ∀ (rs : List Row) (b : List (Nat × Bool)),
+    anyEmpty rs = true → ¬ (∀ r ∈ rs, rowC r ≤ rowLhs b r) := by
+  intro rs
+  induction rs with
+  | nil =>
+      intro b h hall
+      cases h
+  | cons x xs ih =>
+      intro b h hall
+      rw [anyEmpty] at h
+      cases hd : detectEmpty x with
+      | true =>
+          rw [hd] at h
+          exact detectEmptyInvalid x b hd (hall x (List.Mem.head xs))
+      | false =>
+          rw [hd] at h
+          exact ih b h (fun y hy => hall y (List.Mem.tail x hy))
+
+/-- Under a validating reading, the extended run output contains no
+empty refutation row. -/
+theorem runRXNoEmpty : ∀ (g : Nat) (rs rs' : List Row)
+    (b : List (Nat × Bool)),
+    (∀ r ∈ rs, rowC r ≤ rowLhs b r) →
+    engineRunRX g rs = rs' →
+    anyEmpty rs' = false := by
+  intro g rs rs' b hall hrun
+  cases he : anyEmpty rs' with
+  | true =>
+      exact False.elim
+        (anyEmptySound rs' b he
+          (iterRXPreservesValid g rs rs' b hall hrun))
+  | false =>
+      rfl
+
+-- Pin-cover model layer: the completeness half.  A saturated,
+-- clash-free run output has uniform pinned heads and unit-bounded
+-- constants, and the pin-cover reading validates every row at once.
+
+/-- The pinned heads of a row list: the head literal of every
+nonempty row, collected into a closed-world reading. -/
+def headList : List Row → List (Nat × Bool)
+  | [] => []
+  | r :: rest =>
+      match r.1 with
+      | [] => headList rest
+      | h :: _ => h :: headList rest
+
+/-- A nonempty row's head is pinned by its list. -/
+theorem headListMem : ∀ (rs : List Row) (ts : List (Nat × Bool))
+    (c : Nat) (h : Nat × Bool) (t : List (Nat × Bool)),
+    (mkRow ts c) ∈ rs → ts = h :: t → h ∈ headList rs := by
+  intro rs
+  induction rs with
+  | nil =>
+      intro ts c h t hm
+      cases hm
+  | cons x xs ih =>
+      intro ts c h t hm heq
+      cases htx : x.1 with
+      | nil =>
+          rw [headList]
+          rw [htx]
+          cases hm with
+          | head _ =>
+              have hts : ts = [] := htx
+              rw [hts] at heq
+              cases heq
+          | tail _ h2 =>
+              exact ih ts c h t h2 heq
+      | cons k rest =>
+          rw [headList]
+          cases hm with
+          | head _ =>
+              have h2 : ts = k :: rest := htx
+              rw [h2] at heq
+              have hkh : k = h :=
+                congrArg
+                  (fun ts : List (Nat × Bool) =>
+                    match ts with | [] => k | x :: _ => x)
+                  heq
+              rw [htx]
+              rw [hkh]
+              exact List.Mem.head (headList xs)
+          | tail _ h2 =>
+              rw [htx]
+              exact List.Mem.tail k (ih ts c h t h2 heq)
+
+/-- The closed-world lookup at a variable whose pinned entries all
+share one polarity returns exactly that polarity. -/
+theorem lookupFirstUniform :
+    ∀ (as : List (Nat × Bool)) (x : Nat) (s : Bool),
+      (x, s) ∈ as →
+      (∀ u ∈ as, u.1 = x → u.2 = s) →
+      SFT.InformationScience.EncodingMaps.lookupFirst as x = some s := by
+  intro as
+  induction as with
+  | nil =>
+      intro x s hin
+      cases hin
+  | cons a rest ih =>
+      intro x s hin hunif
+      cases hmem : a with
+      | mk y t =>
+          show (if y = x then some t
+            else SFT.InformationScience.EncodingMaps.lookupFirst rest x) =
+            some s
+          cases Nat.decEq y x with
+          | isTrue hyx =>
+              rw [hmem] at hunif
+              rw [if_pos hyx]
+              have hts : t = s :=
+                hunif (y, t) (List.Mem.head rest) hyx
+              exact congrArg (fun w : Bool => some w) hts
+          | isFalse hyx =>
+              rw [hmem] at hunif hin
+              rw [if_neg hyx]
+              cases hin with
+              | head _ =>
+                  exact (hyx rfl).elim
+              | tail _ h2 =>
+                  exact ih x s h2
+                    (fun u hu hut =>
+                      hunif u (List.Mem.tail (y, t) hu) hut)
+
+/-- A uniform pinned literal evaluates to one at its reading. -/
+theorem litValPinnedHeads : ∀ (as : List (Nat × Bool)) (x : Nat) (s : Bool),
+    (x, s) ∈ as →
+    (∀ u ∈ as, u.1 = x → u.2 = s) →
+    litVal as x s = 1 := by
+  intro as x s hin hunif
+  have hlk := lookupFirstUniform as x s hin hunif
+  cases s with
+  | false =>
+      show 1 -
+        Rac.valbOf (SFT.InformationScience.EncodingMaps.lookupFirst as x) = 1
+      rw [hlk]
+      rfl
+  | true =>
+      show Rac.valbOf
+        (SFT.InformationScience.EncodingMaps.lookupFirst as x) = 1
+      rw [hlk]
+      rfl
+
+/-- Model existence by pin cover: a row list whose pinned heads are
+uniform, whose nonempty rows carry constant at most one and whose
+empty rows carry constant zero, is validated wholesale by the
+pin-cover reading headList rs — the saturated clash-free output is
+satisfiable, witnessed by construction. -/
+theorem pinCoverModel : ∀ (rs : List Row),
+    (∀ u ∈ headList rs, ∀ v ∈ headList rs, u.1 = v.1 → u.2 = v.2) →
+    (∀ r ∈ rs, match r.1 with
+      | [] => rowC r = 0
+      | _ :: _ => rowC r ≤ 1) →
+    ∀ r ∈ rs, rowC r ≤ rowLhs (headList rs) r := by
+  intro rs hunif hbound r hmem
+  cases r with
+  | mk ts c =>
+      cases ts with
+      | nil =>
+          have h0 := hbound (mkRow [] c) hmem
+          rw [show rowC (mkRow [] c) = c from rfl] at h0
+          rw [h0]
+          exact Nat.zero_le _
+      | cons h t =>
+          have hc := hbound (mkRow (h :: t) c) hmem
+          have hpin : h ∈ headList rs :=
+            headListMem rs (h :: t) c h t hmem rfl
+          have hval : litVal (headList rs) h.1 h.2 = 1 :=
+            litValPinnedHeads (headList rs) h.1 h.2 hpin
+              (fun v hv => hunif v hv h hpin)
+          show c ≤ litVal (headList rs) h.1 h.2 +
+            sumNat (List.map (fun q : Nat × Bool =>
+              litVal (headList rs) q.1 q.2) t)
+          rw [hval]
+          exact Nat.le_trans hc (Nat.le_add_right 1 _)
+
+-- Saturation completeness package: a resolved-pair-free, clash-free,
+-- empty-free run output has uniform pinned heads, so the pin-cover
+-- reading is a concrete model of the whole run and of the input.
+
+/-- The Nat equality decider is symmetric. -/
+theorem natEqBSymm : ∀ (x y : Nat), natEqB x y = natEqB y x := by
+  intro x
+  induction x with
+  | zero =>
+      intro y
+      cases y with
+      | zero => rfl
+      | succ k => rfl
+  | succ u ih =>
+      intro y
+      cases y with
+      | zero => rfl
+      | succ v => exact ih v
+
+/-- The complementary-head detector is symmetric in its two rows. -/
+theorem compHeadsSwap : ∀ (r1 r2 : Row),
+    compHeads r1 r2 = compHeads r2 r1 := by
+  intro r1 r2
+  rw [compHeads]
+  cases h1 : headLit r1 with
+  | none =>
+      cases h2 : headLit r2 with
+      | none =>
+          rw [compHeads, h1, h2]
+      | some p2 =>
+          rw [compHeads, h1, h2]
+          cases p2 with
+          | mk y t =>
+              cases t with
+              | false => rfl
+              | true => rfl
+  | some p1 =>
+      cases h2 : headLit r2 with
+      | none =>
+          rw [compHeads, h1, h2]
+          cases p1 with
+          | mk x s =>
+              cases s with
+              | false => rfl
+              | true => rfl
+      | some p2 =>
+          rw [compHeads, h1, h2]
+          cases p1 with
+          | mk x s =>
+              cases p2 with
+              | mk y t =>
+                  cases s with
+                  | false =>
+                      cases t with
+                      | false => rfl
+                      | true => exact natEqBSymm x y
+                  | true =>
+                      cases t with
+                      | false => exact natEqBSymm x y
+                      | true => rfl
+
+/-- No row is complementary to itself: equal heads never clash. -/
+theorem compHeadsSame : ∀ (r : Row), compHeads r r = false := by
+  intro r
+  rw [compHeads]
+  cases h : headLit r with
+  | none => rfl
+  | some p =>
+      cases p with
+      | mk x s =>
+          cases s with
+          | false => rfl
+          | true => rfl
+
+/-- An exhausted scan certifies every scanned row non-complementary. -/
+theorem scanCompNone : ∀ (r : Row) (ss : List Row) (s2 : Row),
+    scanComp r ss = none → s2 ∈ ss → compHeads r s2 = false := by
+  intro r ss
+  induction ss with
+  | nil =>
+      intro s2 h hm
+      cases hm
+  | cons x xs ih =>
+      intro s2 h hm
+      rw [scanComp] at h
+      cases hb : compHeads r x with
+      | true =>
+          rw [hb] at h
+          cases h
+      | false =>
+          rw [hb] at h
+          cases hm with
+          | head _ => exact hb
+          | tail _ h2 => exact ih s2 h h2
+
+/-- An exhausted detector means no complementary head pair among the
+members: the saturation condition is exactly head-compatibility. -/
+theorem noCompPair : ∀ (rs : List Row) (r1 r2 : Row),
+    resolveFound rs = none → r1 ∈ rs → r2 ∈ rs →
+    compHeads r1 r2 = false := by
+  intro rs
+  induction rs with
+  | nil =>
+      intro r1 r2 h m1
+      cases m1
+  | cons x xs ih =>
+      intro r1 r2 h m1 m2
+      rw [resolveFound] at h
+      cases hsc : scanComp x xs with
+      | some p =>
+          rw [hsc] at h
+          cases h
+      | none =>
+          rw [hsc] at h
+          cases m1 with
+          | head _ =>
+              cases m2 with
+              | head _ =>
+                  exact compHeadsSame x
+              | tail _ m2b =>
+                  exact scanCompNone x xs r2 hsc m2b
+          | tail _ m1b =>
+              cases m2 with
+              | head _ =>
+                  rw [compHeadsSwap r1 x]
+                  exact scanCompNone x xs r1 hsc m1b
+              | tail _ m2b =>
+                  exact ih r1 r2 h m1b m2b
+
+/-- Every pinned literal comes from the head of an actual member row. -/
+theorem headListExists : ∀ (rs : List Row) (h : Nat × Bool),
+    h ∈ headList rs →
+    ∃ (r : Row) (t : List (Nat × Bool)), r ∈ rs ∧ r.1 = h :: t := by
+  intro rs
+  induction rs with
+  | nil =>
+      intro h hm
+      cases hm
+  | cons x xs ih =>
+      intro h hm
+      cases hx : x.1 with
+      | nil =>
+          rw [headList] at hm
+          rw [hx] at hm
+          cases ih h hm with
+          | intro r hr =>
+              cases hr with
+              | intro t ht =>
+                  exact Exists.intro r
+                    (Exists.intro t
+                      (And.intro (List.Mem.tail x ht.1) ht.2))
+      | cons k rest =>
+          rw [headList] at hm
+          rw [hx] at hm
+          cases hm with
+          | head _ =>
+              exact Exists.intro x
+                (Exists.intro rest (And.intro (List.Mem.head xs) hx))
+          | tail _ h2 =>
+              cases ih h h2 with
+              | intro r hr =>
+                  cases hr with
+                  | intro t ht =>
+                      exact Exists.intro r
+                        (Exists.intro t
+                          (And.intro (List.Mem.tail x ht.1) ht.2))
+
+/-- With no complementary head pair, pinned heads sharing a variable
+share their polarity: the pin cover is a consistent reading. -/
+theorem headListUniformOfNoPair : ∀ (rs : List Row),
+    (∀ r1 ∈ rs, ∀ r2 ∈ rs, compHeads r1 r2 = false) →
+    ∀ u ∈ headList rs, ∀ v ∈ headList rs, u.1 = v.1 → u.2 = v.2 := by
+  intro rs hno u hu v hv hvar
+  cases headListExists rs u hu with
+  | intro r1 hr1 =>
+      cases hr1 with
+      | intro t1 ht1 =>
+          cases headListExists rs v hv with
+          | intro r2 hr2 =>
+              cases hr2 with
+              | intro t2 ht2 =>
+                  cases u with
+                  | mk x s =>
+                      cases v with
+                      | mk y t =>
+                          have hxy : x = y := hvar
+                          cases r1 with
+                          | mk ts1 c1 =>
+                              cases r2 with
+                              | mk ts2 c2 =>
+                                  have hcomp :
+                                      compHeads (ts1, c1) (ts2, c2) = false :=
+                                    hno (ts1, c1) ht1.1 (ts2, c2) ht2.1
+                                  cases s with
+                                  | false =>
+                                      cases t with
+                                      | false => rfl
+                                      | true =>
+                                          have h1r :
+                                              ts1 = (x, false) :: t1 := ht1.2
+                                          have h2r :
+                                              ts2 = (y, true) :: t2 := ht2.2
+                                          have htrue :
+                                              compHeads (ts1, c1) (ts2, c2) =
+                                                true := by
+                                            rw [h1r, h2r]
+                                            show natEqB x y = true
+                                            rw [hxy]
+                                            exact natEqBRefl y
+                                          rw [htrue] at hcomp
+                                          cases hcomp
+                                  | true =>
+                                      cases t with
+                                      | false =>
+                                          have h1r :
+                                              ts1 = (x, true) :: t1 := ht1.2
+                                          have h2r :
+                                              ts2 = (y, false) :: t2 := ht2.2
+                                          have htrue :
+                                              compHeads (ts1, c1) (ts2, c2) =
+                                                true := by
+                                            rw [h1r, h2r]
+                                            show natEqB x y = true
+                                            rw [hxy]
+                                            exact natEqBRefl y
+                                          rw [htrue] at hcomp
+                                          cases hcomp
+                                      | true => rfl
+
+/-- An empty row passing the empty detector carries zero constant. -/
+theorem detectEmptyFalseZero : ∀ (r : Row),
+    detectEmpty r = false → r.1 = [] → rowC r = 0 := by
+  intro r
+  cases r with
+  | mk ts c =>
+      intro hd hnil
+      cases ts with
+      | nil =>
+          cases c with
+          | zero => rfl
+          | succ k => cases hd
+      | cons h t => cases hnil
+
+/-- An empty-free list leaves only zero constants on empty rows. -/
+theorem anyEmptyFalseZero : ∀ (rs : List Row) (r : Row),
+    anyEmpty rs = false → r ∈ rs → r.1 = [] → rowC r = 0 := by
+  intro rs
+  induction rs with
+  | nil =>
+      intro r h hm
+      cases hm
+  | cons x xs ih =>
+      intro r h hm hnil
+      rw [anyEmpty] at h
+      cases hd : detectEmpty x with
+      | true =>
+          rw [hd] at h
+          cases h
+      | false =>
+          rw [hd] at h
+          cases hm with
+          | head _ =>
+              exact detectEmptyFalseZero _ hd hnil
+          | tail _ h2 =>
+              exact ih r h h2 hnil
+
+/-- Model existence for a saturated run output: a resolution run that
+halts with no complementary head pair and no empty refutation row,
+whose rows are clause-bounded, is validated wholesale by the pin-cover
+reading — at the output and, by satisfiability invariance, at the
+input. This is the completeness half of the b-free resolution decider. -/
+theorem runRSatModel : ∀ (g : Nat) (rs rs' : List Row),
+    engineRunR g rs = rs' →
+    resolveFound rs' = none →
+    anyEmpty rs' = false →
+    (∀ r ∈ rs', match r.1 with
+      | [] => rowC r = 0
+      | _ :: _ => rowC r ≤ 1) →
+    ∃ b : List (Nat × Bool),
+      (∀ r ∈ rs', rowC r ≤ rowLhs b r) ∧
+        (∀ r ∈ rs, rowC r ≤ rowLhs b r) := by
+  intro g rs rs' hrun hnone hne hbound
+  have hno : ∀ r1 ∈ rs', ∀ r2 ∈ rs', compHeads r1 r2 = false :=
+    fun r1 m1 r2 m2 => noCompPair rs' r1 r2 hnone m1 m2
+  have hmodel := pinCoverModel rs'
+    (headListUniformOfNoPair rs' hno) hbound
+  exact Exists.intro (headList rs')
+    (And.intro hmodel
+      ((runRValidIff g rs rs' (headList rs') hrun).mp hmodel))
+
+/-- The resolvent constant of two unit-bounded certified rows stays
+within the unit bound: two parents of constant at most one produce a
+resolvent of constant at most one. -/
+theorem resolventConstBound : ∀ (c1 c2 : Nat),
+    c1 ≤ 1 → c2 ≤ 1 → c1 + c2 - 1 ≤ 1 := by
+  intro c1 c2 h1 h2
+  have hsum : c1 + c2 ≤ 1 + 1 := Nat.add_le_add h1 h2
+  exact Nat.le_trans (Nat.sub_le_sub_right hsum 1)
+    (Nat.le_of_eq (rfl : (1 + 1 - 1 : Nat) = 1))
+
+/-- The resolvent row of two unit-bounded complementary-head rows is
+unit-bounded. -/
+theorem resolveRowCLeOne : ∀ (r1 r2 : Row),
+    rowC r1 ≤ 1 → rowC r2 ≤ 1 →
+    compHeads r1 r2 = true →
+    rowC (resolveRow r1 r2) ≤ 1 := by
+  intro r1 r2 h1 h2 hcomp
+  cases r1 with
+  | mk ts1 c1 =>
+      cases r2 with
+      | mk ts2 c2 =>
+          cases ts1 with
+          | nil => cases hcomp
+          | cons l1 A =>
+              cases ts2 with
+              | nil =>
+                  cases l1 with
+                  | mk v1 s1 =>
+                      cases s1 with
+                      | false => cases hcomp
+                      | true => cases hcomp
+              | cons l2 B =>
+                  show c1 + c2 - 1 ≤ 1
+                  exact resolventConstBound c1 c2 h1 h2
+
+/-- Unit-bound preservation: every row of a fuel-bounded resolution
+run has constant at most one whenever the input rows do. -/
+theorem runRBound1 : ∀ (g : Nat) (rs rs' : List Row),
+    engineRunR g rs = rs' →
+    (∀ r ∈ rs, rowC r ≤ 1) →
+    (∀ r ∈ rs', rowC r ≤ 1) := by
+  intro g
+  induction g with
+  | zero =>
+      intro rs rs' hrun hall r hmem
+      rw [show engineRunR 0 rs = rs from rfl] at hrun
+      rw [← hrun] at hmem
+      exact hall r hmem
+  | succ k ih =>
+      intro rs rs' hrun hall
+      rw [show engineRunR (k + 1) rs =
+          (match engineStepR (k + 1) rs with
+            | some rs2 => engineRunR k rs2
+            | none => rs) from rfl] at hrun
+      cases hs : engineStepR (k + 1) rs with
+      | none =>
+          rw [hs] at hrun
+          rw [← hrun]
+          exact hall
+      | some mid =>
+          rw [hs] at hrun
+          apply ih mid rs' hrun
+          intro r hrm
+          cases hc : clashFound rs with
+          | true =>
+              have hstep1 : engineStepR (k + 1) rs = none := by
+                show (if clashFound rs = true then none
+                  else match resolveFound rs with
+                    | some (r1, r2) => some (rs ++ [resolveRow r1 r2])
+                    | none => none) = none
+                rw [hc]
+                rfl
+              rw [hstep1] at hs
+              cases hs
+          | false =>
+              cases hp : resolveFound rs with
+              | none =>
+                  have hstep1 : engineStepR (k + 1) rs = none := by
+                    show (if clashFound rs = true then none
+                      else match resolveFound rs with
+                        | some (r1, r2) => some (rs ++ [resolveRow r1 r2])
+                        | none => none) = none
+                    rw [hc, hp]
+                    rfl
+                  rw [hstep1] at hs
+                  cases hs
+              | some p =>
+                  have hstep2 : engineStepR (k + 1) rs =
+                      some (rs ++ [resolveRow p.1 p.2]) := by
+                    show (if clashFound rs = true then none
+                      else match resolveFound rs with
+                        | some (r1, r2) => some (rs ++ [resolveRow r1 r2])
+                        | none => none) =
+                        some (rs ++ [resolveRow p.1 p.2])
+                    rw [hc, hp]
+                    rfl
+                  have heq : rs ++ [resolveRow p.1 p.2] = mid :=
+                    Option.some.inj (hstep2.symm.trans hs)
+                  rw [← heq] at hrm
+                  cases memAppendSingleton rs r (resolveRow p.1 p.2) hrm with
+                  | inl hmem => exact hall r hmem
+                  | inr he =>
+                      have hsnd := resolveFoundSound rs p hp
+                      rw [he]
+                      exact resolveRowCLeOne p.1 p.2
+                        (hall p.1 hsnd.1) (hall p.2 hsnd.2.1) hsnd.2.2
+
+/-- Completeness for unit-bounded inputs: a resolution run halting
+with no complementary head pair and no empty refutation row, whose
+input rows all carry constant at most one, is validated wholesale by
+the pin-cover reading at the output and at the input. The match-form
+bound hypothesis of the pin-cover model is discharged here from the
+input bound and the empty-free halt. -/
+theorem runRSatBounded : ∀ (g : Nat) (rs rs' : List Row),
+    engineRunR g rs = rs' →
+    resolveFound rs' = none →
+    anyEmpty rs' = false →
+    (∀ r ∈ rs, rowC r ≤ 1) →
+    ∃ b : List (Nat × Bool),
+      (∀ r ∈ rs', rowC r ≤ rowLhs b r) ∧
+        (∀ r ∈ rs, rowC r ≤ rowLhs b r) := by
+  intro g rs rs' hrun hnone hne hall
+  have hbound : ∀ r ∈ rs', match r.1 with
+      | [] => rowC r = 0
+      | _ :: _ => rowC r ≤ 1 := by
+      intro r hmem
+      cases r with
+      | mk ts cc =>
+          cases ts with
+          | nil =>
+              exact anyEmptyFalseZero rs' (mkRow [] cc) hne hmem rfl
+          | cons l t =>
+              exact runRBound1 g rs rs' hrun hall (mkRow (l :: t) cc) hmem
+  exact runRSatModel g rs rs' hrun hnone hne hbound
+
+/-- The engine step reads its fuel only as a gate: any two positive
+fuels perform exactly the same step, so a positive fuel budget can be
+raised freely without changing the computation. -/
+theorem engineStepRFuelFree : ∀ (g h : Nat) (rs : List Row),
+    engineStepR (g + 1) rs = engineStepR (h + 1) rs :=
+  fun g h rs => rfl
+
+/-- Two-sided correctness of the b-free resolution engine: for a
+fuel-bounded run on unit-bounded input, an output containing an empty
+refutation row refutes every reading of the input, while a pair-free
+empty-free output is certified satisfiable by the pin-cover reading.
+The only remaining output shape is fuel exhaustion, and a polynomial
+fuel bound for the rotation-complete engine is the open crux. -/
+theorem resolutionDecision : ∀ (g : Nat) (rs rs' : List Row),
+    engineRunR g rs = rs' →
+    (∀ r ∈ rs, rowC r ≤ 1) →
+    (anyEmpty rs' = true →
+      ¬ ∃ b : List (Nat × Bool), ∀ r ∈ rs, rowC r ≤ rowLhs b r) ∧
+    (anyEmpty rs' = false → resolveFound rs' = none →
+      ∃ b : List (Nat × Bool), ∀ r ∈ rs, rowC r ≤ rowLhs b r) := by
+  intro g rs rs' hrun hall
+  refine And.intro ?_ ?_
+  · intro hex hb
+    cases hb with
+    | intro b hb =>
+        have href := anyEmptySound rs' b hex
+        exact href (iterRPreservesValid g rs rs' b hb hrun)
+  · intro hne hnone
+    cases runRSatBounded g rs rs' hrun hnone hne hall with
+    | intro b hb =>
+        exact Exists.intro b hb.2
+
+-- Subsumption layer: the pure-append engine can refire forever when a
+-- resolvent repeats an existing row (self-subsuming resolution), so a
+-- halting engine must gate each firing on the resolvent being new.
+
+/-- A literal is structurally equal to itself. -/
+theorem litEqRefl : ∀ (p : Nat × Bool), litEq p p = true := by
+  intro p
+  cases p with
+  | mk x s =>
+      show (if natEqB x x then boolEq s s else false) = true
+      rw [natEqBRefl x]
+      rw [boolEqRefl s]
+      rfl
+
+/-- Structural equality decider for literal supports, recursive in the
+first list with an explicit inner match to stay off the sparse-case
+machinery of overlapping two-list wildcards. -/
+def litSeqEq : List (Nat × Bool) → List (Nat × Bool) → Bool
+  | [] =>
+      fun bs =>
+        match bs with
+        | [] => true
+        | _ :: _ => false
+  | a :: rest =>
+      fun bs =>
+        match bs with
+        | [] => false
+        | b :: restb =>
+            if litEq a b = true then litSeqEq rest restb else false
+
+/-- Every support is equal to itself. -/
+theorem litSeqEqRefl : ∀ (as : List (Nat × Bool)),
+    litSeqEq as as = true := by
+  intro as
+  induction as with
+  | nil => rfl
+  | cons a rest ih =>
+      show (if litEq a a = true then litSeqEq rest rest else false) = true
+      rw [litEqRefl a]
+      exact ih
+
+/-- Structural order decider on Nat. -/
+def natLeB : Nat → Nat → Bool
+  | 0, _ => true
+  | _ + 1, 0 => false
+  | a + 1, b + 1 => natLeB a b
+
+/-- The list already carries a row with the same support and no worse
+constant: a resolvent hit by this detector adds nothing. -/
+def subsumedBy : List Row → Row → Bool
+  | [], _ => false
+  | r :: rest, q =>
+      if litSeqEq r.1 q.1 = true then
+          if natLeB (rowC r) (rowC q) = true
+            then true
+            else subsumedBy rest q
+      else subsumedBy rest q
+
+/-- A subsumption hit names an actual member with equal support and a
+constant no larger than the candidate's. -/
+theorem subsumedByTrue : ∀ (qs : List Row) (q : Row),
+    subsumedBy qs q = true →
+    ∃ (r : Row),
+      r ∈ qs ∧ litSeqEq r.1 q.1 = true ∧ natLeB (rowC r) (rowC q) = true := by
+  intro qs
+  induction qs with
+  | nil =>
+      intro q h
+      cases h
+  | cons x xs ih =>
+      intro q h
+      rw [subsumedBy] at h
+      cases h1 : litSeqEq x.1 q.1 with
+      | true =>
+          cases h2 : natLeB (rowC x) (rowC q) with
+          | true =>
+              exact Exists.intro x
+                (And.intro (List.Mem.head xs)
+                  (And.intro h1 h2))
+          | false =>
+              rw [h1, h2] at h
+              cases ih q h with
+              | intro r hr =>
+                  exact Exists.intro r
+                    (And.intro (List.Mem.tail x hr.1) hr.2)
+      | false =>
+          rw [h1] at h
+          cases ih q h with
+          | intro r hr =>
+              exact Exists.intro r
+                (And.intro (List.Mem.tail x hr.1) hr.2)
+
+/-- The subsumption-gated resolution step: fire only when the
+resolvent is genuinely new to the list. -/
+def engineStepRS (fuel : Nat) (rs : List Row) : Option (List Row) :=
+  match fuel with
+  | 0 => none
+  | g + 1 =>
+      if clashFound rs = true then none
+      else
+        match resolveFound rs with
+        | some (r1, r2) =>
+            if subsumedBy rs (resolveRow r1 r2) = true
+              then none
+              else some (rs ++ [resolveRow r1 r2])
+        | none => none
+
+/-- The fuel-bounded subsumption-gated run. -/
+def engineRunRS : Nat → List Row → List Row
+  | 0, rs => rs
+  | g + 1, rs =>
+      match engineStepRS (g + 1) rs with
+      | some rs' => engineRunRS g rs'
+      | none => rs
+
 end SFT.EchoContributions.SatEngineResolve

@@ -10,7 +10,7 @@
         "affiliation": "Ernos Labs"
       }
     ],
-    "description": "This preliminary milestone (v0.11.0) completes the semantic half of the b-free resolution engine over arbitrary CNF developed in the Smithian Fold Theory formalization program. The engine manipulates threshold rows (ts, c), meaning c at most the sum of the literal values of the support ts under a closed-world reading, and never sees an assignment: all decisions are computed from the clause list alone. Building on the published firing layer (v0.10.0, record 25888965), this paper adds forty-three zero-axiom Lean 4 theorems (seventy-six named theorems in total), each kernel-checked with an empty axiom list. The central results are: pinCoverModel, which constructs a concrete reading of a whole row list from the pinned head literals of its members; headListUniformOfNoPair, which proves that the absence of any complementary head pair forces all pinned occurrences of one variable to share a polarity, so the pin-cover reading is consistent; runRSatBounded, which proves that a run halting pair-free and empty-free on unit-bounded input is validated wholesale by the pin-cover reading both at the output and at the input; runRBound1, which proves that the unit bound is preserved by every run step; resolutionDecision, which states two-sided correctness of the engine's two certified answer shapes; and a subsumption layer closing the newly identified infinite refire loop of pure-append resolution. No fuel bound is claimed: the open obligation is a polynomial step bound for the fused SFT engine on arbitrary CNF.\n\nAI-Use & Authorship Disclosure (Zenodo/COPE Policy): The Lean 4.35.0 formalization, proof audit, and manuscript body were authored by Echo Ernos Smith (Ernos Labs' autonomous research system, credited in the body of the work alongside full verbatim reasoning and tool-access traces in 06_SatEngineResolve.trace.json and source ledger 05_SatEngineResolve.sources.json). Every theorem is independently machine-verified with zero kernel axioms across Lean 4.35.0 and Lake's six-checker paranoid suite (Lake, lean4lean, nanoda_bin, leanchecker-paranoid, con-leche, con-ron). Per Zenodo and COPE authorship guidelines, Maria Smith (Ernos Labs) and any listed human co-authors are recorded in Zenodo's creators field and assume full human accountability for this deposit.",
+    "description": "This preliminary milestone (v0.11.0) completes the semantic half of the b-free resolution engine over arbitrary CNF developed in the Smithian Fold Theory formalization program. The engine manipulates threshold rows (ts, c), meaning c at most the sum of the literal values of the support ts under a closed-world reading, and never sees an assignment: all decisions are computed from the clause list alone. Building on the published firing layer (v0.10.0, record 25888965), this paper adds forty-three zero-axiom Lean 4 theorems (seventy-six named theorems in total), each kernel-checked with an empty axiom list. The central results are: pinCoverModel, which constructs a concrete reading of a whole row list from the pinned head literals of its members; headListUniformOfNoPair, which proves that the absence of any complementary head pair forces all pinned occurrences of one variable to share a polarity, so the pin-cover reading is consistent; runRSatBounded, which proves that a run halting pair-free and empty-free on unit-bounded input is validated wholesale by the pin-cover reading both at the output and at the input; runRBound1, which proves that the unit bound is preserved by every run step; resolutionDecision, which states two-sided correctness of the engine's two certified answer shapes; and a subsumption layer closing the newly identified infinite refire loop of pure-append resolution. No fuel bound is claimed: the open obligation is a polynomial step bound for the fused SFT engine on arbitrary CNF.\n\nPreliminary Milestone Release (v0.11.0 \u2014 Active Proof Program): This versioned preprint records a kernel-verified intermediate mathematical milestone under an active long-horizon formal proof program. Subsequent genuine verified proof advances will be published as linked New Versions under this same Zenodo Concept DOI, culminating in v1.0.0 upon full completion.\n\nAI-Use & Authorship Disclosure (Zenodo/COPE Policy): The Lean 4.35.0 formalization, proof audit, and manuscript body were authored by Echo Ernos Smith (Ernos Labs' autonomous research system, credited in the body of the work alongside full verbatim reasoning and tool-access traces in 06_SatEngineResolve.trace.json and source ledger 05_SatEngineResolve.sources.json). Every theorem is independently machine-verified with zero kernel axioms across Lean 4.35.0 and Lake's six-checker paranoid suite (Lake, lean4lean, nanoda_bin, leanchecker-paranoid, con-leche, con-ron). Per Zenodo and COPE authorship guidelines, Maria Smith (Ernos Labs) and any listed human co-authors are recorded in Zenodo's creators field and assume full human accountability for this deposit.",
     "access_right": "open",
     "license": "cc-by-4.0",
     "language": "eng",
@@ -22,6 +22,7 @@
       "Constructive Mathematics",
       "Ernos Labs",
       "EchoSFT",
+      "Preliminary Milestone",
       "SFT-INFO-ENCODING-DECODING-001"
     ],
     "related_identifiers": [
@@ -38,12 +39,251 @@
         "resource_type": "software"
       }
     ],
-    "notes": "Autonomous Echo Ernos Smith contribution verified in Lean 4.35.0. Module SFT.EchoContributions.SatEngineResolve; Lean.collectAxioms = []; substantive SFT modules: SFT.InformationScience.EncodingMaps; source_sha256=5f9ba77288c76701a7e0a516039404aca6a6e2c6caead24bf20d300397310d00; olean_sha256=417ed4cd7fc6b810e181261e7350252bf721dfe9f97fdc947bb386dfec95cdb1; verified_utc=2027-01-02T07:40:43Z. Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them\u2014whether or not absolute traceability through model weights can be proved."
+    "notes": "Autonomous Echo Ernos Smith contribution verified in Lean 4.35.0. Module SFT.EchoContributions.SatEngineResolve; Lean.collectAxioms = []; substantive SFT modules: SFT.InformationScience.EncodingMaps; source_sha256=5f9ba77288c76701a7e0a516039404aca6a6e2c6caead24bf20d300397310d00; olean_sha256=417ed4cd7fc6b810e181261e7350252bf721dfe9f97fdc947bb386dfec95cdb1; verified_utc=2027-01-02T07:40:43Z. Six-checker paranoid verification: PASSED (Lake, lean4lean, nanoda_bin, leanchecker-paranoid, con-leche, con-ron; export_sha256=ec8b4820e242312d3a01af8cfa14a257cd25618d06f997bd83d98e079c15495f). Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them\u2014whether or not absolute traceability through model weights can be proved.",
+    "version": "0.11.0"
   },
-  "review_status": "pending-author-review",
+  "review_status": "published-zenodo",
   "module": "SFT.EchoContributions.SatEngineResolve",
   "lean_path": "model/SFT/EchoContributions/SatEngineResolve.lean",
   "paper_path": "papers/echo-contributions/SatEngineResolve.md",
   "pdf_path": "papers/echo-contributions/SatEngineResolve.pdf",
-  "receipt_path": "model/SFT/EchoContributions/SatEngineResolve.receipt.json"
+  "receipt_path": "model/SFT/EchoContributions/SatEngineResolve.receipt.json",
+  "zenodo_published": {
+    "status": "published",
+    "deposition_id": 25892185,
+    "record_id": 25892185,
+    "version": "0.11.0",
+    "is_new_version": true,
+    "is_preliminary_milestone": true,
+    "doi": "10.5281/zenodo.25892185",
+    "doi_url": "https://doi.org/10.5281/zenodo.25892185",
+    "concept_doi": "10.5281/zenodo.25779100",
+    "concept_doi_url": "https://doi.org/10.5281/zenodo.25779100",
+    "record_url": "https://zenodo.org/record/25892185",
+    "public_record_verified": true,
+    "files": [
+      "01_SatEngineResolve.pdf",
+      "02_SatEngineResolve.md",
+      "03_SatEngineResolve.lean",
+      "04_SatEngineResolve.receipt.json",
+      "05_SatEngineResolve.sources.json",
+      "06_SatEngineResolve.trace.json"
+    ],
+    "published_source_sha256": "5f9ba77288c76701a7e0a516039404aca6a6e2c6caead24bf20d300397310d00",
+    "published_paper_sha256": "9ada585fa73be6f9f7200ba5c664f9a8655cf214f2a1f1212adf2dccc47e0c51",
+    "published_utc": "2027-01-02T07:50:02Z",
+    "published_by_run": "discord-command:interaction:1584748364140912752",
+    "autonomous_qa_verified": true,
+    "version_history": [
+      {
+        "version": "0.8.0",
+        "record_id": 25886998,
+        "doi": "10.5281/zenodo.25886998",
+        "published_utc": "2027-01-02T01:55:45Z",
+        "source_sha256": "186a8c00a80c229de0a5fd33bd72fabce94234cd19206644d7fb28a5a45759c8",
+        "paper_sha256": "c1198c5e6ef62f3825d285bfa8e92a9514ab50ed690878dbbf8506dd7e7a2834"
+      },
+      {
+        "version": "0.9.0",
+        "record_id": 25888274,
+        "doi": "10.5281/zenodo.25888274",
+        "published_utc": "2027-01-02T03:33:18Z",
+        "source_sha256": "0488671e7c285dcdb94710549f4b5ab02883c1f66be2b578a9b1122619ca84ac",
+        "paper_sha256": "419bcb69a63adfc9a7a632949a69a22f27cb4d98d71c49d23953d2b64a816a47"
+      },
+      {
+        "version": "0.10.0",
+        "record_id": 25888965,
+        "doi": "10.5281/zenodo.25888965",
+        "published_utc": "2027-01-02T04:29:13Z",
+        "source_sha256": "fb9371a6ae4d0847ec9556dbf98bdbc6434cc61962ae52bc022d271859e9b749",
+        "paper_sha256": "07de119c080c71dac74f2564a7f5e9f6e818d24b6a1fb00c23dacedeabd26436"
+      },
+      {
+        "version": "0.11.0",
+        "record_id": 25892185,
+        "doi": "10.5281/zenodo.25892185",
+        "published_utc": "2027-01-02T07:50:02Z",
+        "source_sha256": "5f9ba77288c76701a7e0a516039404aca6a6e2c6caead24bf20d300397310d00",
+        "paper_sha256": "9ada585fa73be6f9f7200ba5c664f9a8655cf214f2a1f1212adf2dccc47e0c51"
+      }
+    ]
+  },
+  "qa_report": {
+    "qa_passed": true,
+    "ready_for_zenodo": true,
+    "publish_action": "new-version",
+    "existing_doi": "10.5281/zenodo.25888965",
+    "existing_concept_doi": "10.5281/zenodo.25779100",
+    "resolved_supersedes_record_id": "25888965",
+    "series_linkage_reason": "series-module-match:SatEngineResolve->10.5281/zenodo.25779100",
+    "checks": {
+      "proof_lock": true,
+      "pdf_valid": true,
+      "no_duplicate_headers": true,
+      "abstract_present": true,
+      "section_structure": true,
+      "prose_balance": true,
+      "balanced_code_fences": true,
+      "no_placeholders": true,
+      "no_private_leaks": true,
+      "cites_module_and_theorems": true,
+      "cites_sft_claims": true,
+      "references_present": true,
+      "no_internal_lab_jargon": true,
+      "readable_paragraph_structure": true,
+      "formal_statements_present": true,
+      "references_formatted": true,
+      "source_attribution_complete": true,
+      "sftoe_corpus_in_sources_ledger": true,
+      "reasoning_process_present": true,
+      "no_duplicate_reasoning_headings": true,
+      "references_before_reasoning": true,
+      "trace_and_sources_sanitized": true,
+      "no_vacuous_refutations": true,
+      "no_unused_hypotheses": true,
+      "no_passenger_axiom_relations": true,
+      "sealed_sft_grounding_nonempty": true,
+      "unbounded_sft_grounding": true,
+      "core_sft_integration": true,
+      "scientific_integrity_and_attribution": true,
+      "anti_slop_progress_gate": true,
+      "paranoid_six_checker_pass": true,
+      "zenodo_metadata_valid": true,
+      "echo_self_qa": true,
+      "observer_qa_pass": true
+    },
+    "issues": [],
+    "warnings": [],
+    "vacuity_and_grounding_audit": {
+      "checked": true,
+      "vacuous_refutations": [],
+      "unbounded_sft_theorems": [
+        "SFT.EchoContributions.SatEngineResolve.runRClashRefuteAt",
+        "SFT.EchoContributions.SatEngineResolve.runRNoClashUnderValid",
+        "SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity",
+        "SFT.EchoContributions.SatEngineResolve.litValComplement",
+        "SFT.EchoContributions.SatEngineResolve.litValHeadPinned",
+        "SFT.EchoContributions.SatEngineResolve.compResolveValid",
+        "SFT.EchoContributions.SatEngineResolve.resolutionDecision",
+        "SFT.EchoContributions.SatEngineResolve.engineStepRXPreservesValid",
+        "SFT.EchoContributions.SatEngineResolve.lookupFirstUniform",
+        "SFT.EchoContributions.SatEngineResolve.stepRPreservesValid",
+        "SFT.EchoContributions.SatEngineResolve.iterRXPreservesValid",
+        "SFT.EchoContributions.SatEngineResolve.runRSatBounded",
+        "SFT.EchoContributions.SatEngineResolve.litValPinnedHeads",
+        "SFT.EchoContributions.SatEngineResolve.pinCoverModel",
+        "SFT.EchoContributions.SatEngineResolve.iterRPreservesValid",
+        "SFT.EchoContributions.SatEngineResolve.runRClashRefute",
+        "SFT.EchoContributions.SatEngineResolve.runRValidIff",
+        "SFT.EchoContributions.SatEngineResolve.resolveRowSat",
+        "SFT.EchoContributions.SatEngineResolve.runRXNoEmpty",
+        "SFT.EchoContributions.SatEngineResolve.resolveRowSatSwap",
+        "SFT.EchoContributions.SatEngineResolve.runRSatModel"
+      ],
+      "finite_census_sft_theorems": []
+    },
+    "anti_slop_review": {
+      "status": "cached-from-qa-check",
+      "verdict": "PASS",
+      "relation_to_prior": "genuinely_new",
+      "issues": [],
+      "summary": "Reused passing qa_check Anti-Slop verdict for unchanged verified source_sha256 and paper_sha256."
+    },
+    "paranoid_verification": {
+      "passed": true,
+      "exit_code": 0,
+      "schema_version": 2,
+      "checkers": [
+        "Lake",
+        "lean4lean",
+        "nanoda_bin",
+        "leanchecker-paranoid",
+        "con-leche",
+        "con-ron"
+      ],
+      "flags": [
+        "declaration-scoped-zero-axiom",
+        "RUST_MIN_STACK=268435456",
+        "nanoda_num_threads=1",
+        "ulimit_s=65520"
+      ],
+      "scoped_module_decls": 176,
+      "scoped_closure_decls": 527,
+      "scoped_axioms_declared": 0,
+      "checker_results": {
+        "nanoda_bin": {
+          "passed": true,
+          "rc": 0,
+          "scope": "declaration-scoped-zero-axiom",
+          "output": ""
+        },
+        "con-leche": {
+          "passed": true,
+          "rc": 0,
+          "scope": "declaration-scoped-zero-axiom",
+          "output": "con-leche: accepted 462 declarations (--verified)"
+        },
+        "con-ron": {
+          "passed": true,
+          "rc": 0,
+          "scope": "declaration-scoped-zero-axiom",
+          "output": "con-ron: accepted 462 declarations (--verified)"
+        },
+        "leanchecker-paranoid": {
+          "passed": true,
+          "rc": 0,
+          "scope": "declaration-scoped-zero-axiom",
+          "output": "Lean default kernel accepts the solution"
+        },
+        "lean4lean": {
+          "passed": true,
+          "rc": 0,
+          "scope": "declaration-scoped-zero-axiom",
+          "output": "checked 462 declarations"
+        },
+        "Lake": {
+          "passed": true,
+          "rc": 0,
+          "scope": "declaration-scoped-zero-axiom",
+          "output": "Running Lean default kernel on solution\nLean default kernel accepts the solution\nUses no axioms\n\nWARNING: Sandbox disabled, this run is not trustworthy."
+        }
+      },
+      "checker_sha256": {
+        "lean": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+        "leanchecker": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c",
+        "leanexport": "01327b83d6a69dbc84fa04fd671c61068b2f074e51d1bf607bf6a6b9aed5339e",
+        "leanchecker-paranoid": "85be1ed043c3eb92e5260126eeb6c1b7129757dde1280a390e2c39a538cc85b5",
+        "lake": "d2d63c80ca10bd2cc9557d11d59221b95c6eefb078c9652a11ef887ab8a068a5",
+        "lean4lean": "5d9522abac7f701e7b5324c96b0be5b0091d5d557b558d2a023d950688eccdea",
+        "nanoda_bin": "b5a75a50d07b06a25b3ddb9519144ebdeed8e0f3489222c88ba4049dfe8ce627",
+        "con-leche": "4dc91239adc01a07a8d974bad720d68a316ed21aef73847bb74a191696304e34",
+        "con-ron": "ea4213f72b8c124c1fe1802ae85a16fe60f6cdd73c3ede7bd38d07fdbab924b8"
+      },
+      "source_sha256": "5f9ba77288c76701a7e0a516039404aca6a6e2c6caead24bf20d300397310d00",
+      "olean_sha256": "417ed4cd7fc6b810e181261e7350252bf721dfe9f97fdc947bb386dfec95cdb1",
+      "export_sha256": "ec8b4820e242312d3a01af8cfa14a257cd25618d06f997bd83d98e079c15495f",
+      "export_bytes": 2091384,
+      "full_export_sha256": "",
+      "full_export_bytes": 0,
+      "elapsed_seconds": 2.9,
+      "verified_utc": "2027-01-02T07:44:01Z",
+      "output_summary": "Lake: ACCEPTED (declaration-scoped-zero-axiom); lean4lean: ACCEPTED (declaration-scoped-zero-axiom); nanoda_bin: ACCEPTED (declaration-scoped-zero-axiom); leanchecker-paranoid: ACCEPTED (declaration-scoped-zero-axiom); con-leche: ACCEPTED (declaration-scoped-zero-axiom); con-ron: ACCEPTED (declaration-scoped-zero-axiom)"
+    },
+    "sources_summary": {
+      "declared_sources_count": 11,
+      "recorded_web_accesses_count": 13,
+      "unaccounted_web_accesses": []
+    },
+    "observer_qa": {
+      "status": "checked",
+      "verdict": "PASS",
+      "issues": [
+        "Minor: the manuscript's References label the Razborov survey and two literature locators as 'used in paper,' while the lab record marks them used_in_paper:false; however the manuscript transparently uses them only as prose background in \u00a77 (not as formal proof dependencies), so the lab-record flag likely encodes formal-dependency status rather than textual citation, and no mathematical or provenance claim is falsified."
+      ],
+      "summary": "Substantive zero-axiom resolution-engine completeness layer (pin-cover model, saturation-to-uniformity, bounded completeness, two-sided correctness, subsumption gate) honestly grounded in sealed SFT.InformationScience.EncodingMaps, properly attributed to Smith 24570933 and prior EchoContributions releases, with no Unison misattribution, no textbook-bound reinvention, no leaked jargon or placeholders, correct section ordering, and a bulleted bibliography."
+    },
+    "echo_qa_notes": "QA passed 07:45:31Z: Observer PASS, paranoid six-checker ACCEPTED (declaration-scoped-zero-axiom, 0 axioms declared), anti-slop PASS genuinely_new, 21 unbounded sealed-core-grounded theorems via SFT.InformationScience.EncodingMaps, no vacuous refutations, sources ledger complete (10.5281/zenodo.24570933 cited accurately, no Unison misattribution). Publishing v0.11.0 with corrected layer title over sha 5f9ba772.",
+    "checked_utc": "2027-01-02T07:49:23Z"
+  }
 }

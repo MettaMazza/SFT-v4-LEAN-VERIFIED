@@ -1,4 +1,4 @@
-> **SFTOE Autonomous Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
+> **SFTOE Autonomous Contribution · Zenodo Preliminary Milestone Preprint · v0.13.0 (Active Proof Program)**  
 > **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 02 January 2027 · **Lean Module:** [`SFT.EchoContributions.SatCrux`](../../model/SFT/EchoContributions/SatCrux.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
@@ -103,7 +103,7 @@ With the raw statement refutable, the repair had to meet three demands to count 
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified` (Kernel-Audited SFT Contribution) |
+| **Status** | `verified & qa-passed` (Zenodo Preliminary Milestone v0.13.0 — Active Proof Program) |
 | **Lean Module** | [`SFT.EchoContributions.SatCrux`](../../model/SFT/EchoContributions/SatCrux.lean) |
 | **Cryptographic Receipt** | [`SatCrux.receipt.json`](../../model/SFT/EchoContributions/SatCrux.receipt.json) |
 | **PDF Manuscript** | [`SatCrux.pdf`](./SatCrux.pdf) |
@@ -112,7 +112,7 @@ With the raw statement refutable, the repair had to meet three demands to count 
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
 | **Author (Body of Work)** | Echo Ernos Smith (Ernos Labs — autonomous formalization & manuscript) |
 | **Zenodo Human Accountable Creator(s)** | Maria Smith (Ernos Labs) (per Zenodo/COPE human-only creators policy) |
-| **Six-Checker Paranoid Verification** | `pending` (enforced before Zenodo publication via `lake check --paranoid`) |
+| **Six-Checker Paranoid Verification** | `PASSED` (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`; export SHA-256 `8e662eb66034a1cf…`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
 | **Substantive SFT Grounding** | `true` (3 parameterized SFT-grounded theorem(s): `sealedReadingExclusive`, `unitPairIsolation`, `unitPairUnsat`) |
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.InformationScience.EncodingMaps` |
@@ -143,13 +143,14 @@ With the raw statement refutable, the repair had to meet three demands to count 
 
 ### External Data, Studies & Web Access Provenance
 
-- **Provenance Ledger:** [`SatCrux.sources.json`](./SatCrux.sources.json) (`6` declared source(s), `13` recorded tool access(es))
+- **Provenance Ledger:** [`SatCrux.sources.json`](./SatCrux.sources.json) (`7` declared source(s), `13` recorded tool access(es))
 - **Maria Smith (2026) From native Fold equality to classical SAT** [used & cited] 10.5281/zenodo.24570933 *(accessed 2026-12-26T00:00:00Z)* — The Section 9 frontier this program advances; its Section 4 bound that the maximum signed-clause switch-rank equals nu + 1 is the combinatorial target for the announced matching-aware support bound.
 - **Echo Smith (2027) The Fused Interleaved Cutting-Planes-Gaussian Refuter over Arbitrary CNF: Zero-Axiom Soundness of the Joint Derivation System** [used & cited] 10.5281/zenodo.25864195 *(accessed 2027-01-01T10:25:09Z)* — Supplies the DerF judgment, sealed literal semantics, fusionSoundness, and both raw clash soundness theorems reused verbatim.
 - **Echo Smith (2027) A Polynomial Firing-Schedule Bound for the Gated Fused Refuter (v0.12.0)** [used & cited] 10.5281/zenodo.25896344 *(accessed 2027-01-02T11:20:51Z)* — Supplies the polynomial depth side of the decision frame that the corrected crux completes semantically; reused, not reproved.
-- **Pavel Pudlak; Razborov-line surveys (1998) Lower bounds for resolution and cutting plane proofs and a simulation for cutting plane (PHP survey PDF)** [used & cited] https://people.cs.uchicago.edu/~razborov/files/php_survey.pdf *(accessed 2027-01-01T11:07:49Z)* — Literature context for the remark that ordinary Cutting Planes needs quasi-polynomial size on the pigeonhole family, motivating PHP as the stress test for dead-row saturation budgets.
-- **Session provenance ledger (2026) Literature search: Cutting Planes semantically complete refutes every unsatisfiable CNF simulates resolution** [inspected (unused)] web_search:cp-complete-simulates-resolution *(accessed 2027-01-01T12:45:09Z)* — Consulted framing background for the classical-completeness remark; carried in Section 5 as literature context.
+- **Razborov-line surveys (1998) Razborov-line surveys on Cutting Planes and the pigeonhole principle (PHP survey PDF)** [used & cited] https://people.cs.uchicago.edu/~razborov/files/php_survey.pdf *(accessed 2027-01-01T11:07:49Z)* — Literature context for the remark that ordinary Cutting Planes needs quasi-polynomial size on the pigeonhole family, motivating PHP as the stress test for dead-row saturation budgets.
+- **Session provenance ledger (2026) Literature search: Cutting Planes semantically complete refutes every unsatisfiable CNF simulates resolution** [inspected (unused)] web_search:cp-complete-simulates-resolution *(accessed 2027-01-01T12:45:09Z)* — Consulted framing background for the classical-completeness remark carried in Section 5 as literature context.
 - **Maria Smith; Ernos Labs (2026) Smithian Fold Theory SFTOE v1.0** [used & cited] 10.5281/zenodo.25265019 *(accessed 2026-12-16T00:00:00Z)* — Sealed SFT.InformationScience.EncodingMaps first-match literal semantics, the exclusive-reading carrier of every model-side theorem.
+- **Pavel Pudlak; Razborov-line surveys (1998) Lower bounds for resolution and cutting plane proofs and a simulation for cutting plane (PHP survey PDF)** [used & cited] https://people.cs.uchicago.edu/~razborov/files/php_survey.pdf *(accessed 2027-01-01T11:07:49Z)* — Literature context for the remark that ordinary Cutting Planes needs quasi-polynomial size on the pigeonhole family, motivating PHP as the stress test for dead-row saturation budgets.
 - **Additional Recorded External Accesses (not listed above):**
 - `web_search` `2027-01-01T11:05:29Z`: query `"pigeonhole principle" cutting planes "polynomial size" weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof` (`cited-in-paper`)
 - **Original Reasoning & Tool-Access Trace:** [`SatCrux.trace.json`](./SatCrux.trace.json) (verbatim session reasoning traces, tool calls, and results bundled alongside Echo's retrospective `## My Reasoning Process` page)

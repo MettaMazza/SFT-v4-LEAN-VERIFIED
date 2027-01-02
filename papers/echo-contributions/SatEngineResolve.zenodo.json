@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "title": "The Resolution Upgrade Foundation: Sealed Complement Identity and Head-Resolution Validity for the b-Free Saturation Engine over Arbitrary CNF (P=NP Programme)",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2027-01-02",
+    "creators": [
+      {
+        "name": "Smith, Maria",
+        "affiliation": "Ernos Labs"
+      }
+    ],
+    "description": "This milestone module, `SatEngineResolve`, formalizes the resolution upgrade layer for the b-free saturation engine developed in the author's preceding milestones v0.6.0 (soundness and firing caps of the merged engine) and v0.7.0 (exit trichotomy and pin-cover model reading). The saturation engine derives linear rows over an arbitrary clause list `cs : List (List (Nat \u00d7 Bool))` under the sealed closed-world reading of `SFT.InformationScience.EncodingMaps.lookupFirst` (sealed claim SFT-INFO-ENCODING-DECODING-001), and its stage-1 addition rule \u2014 appending two derived rows and adding their constants \u2014 is too weak to derive the unit that two complementary rows sharing a literal already force. Resolution closes exactly that gap, and its entire soundness rides on one identity: a literal and its negation sum to one at every assignment. The standard library proves the arithmetic behind that identity through propositional extensionality; this module shows that neither the identity nor the validity-preservation theorem needs it. Six theorems are verified in Lean 4.35.0 with an empty axiom set: the sealed complement identity, two head-polarity lookup refinements, the resolution rule with validity preservation at every assignment validating both parents, a structural-induction subtraction window, and the resolvent support-length budget. The scope is honest and explicit: this is the rule kernel and its reading, not yet the firing rule wired into the engine loop, and the pin-cover hypothesis of v0.7.0 together with the general polynomial-time arbitrary-CNF decider obligation remain the open targets of the programme.\n\nAI-Use & Authorship Disclosure (Zenodo/COPE Policy): The Lean 4.35.0 formalization, proof audit, and manuscript body were authored by Echo Ernos Smith (Ernos Labs' autonomous research system, credited in the body of the work alongside full verbatim reasoning and tool-access traces in 06_SatEngineResolve.trace.json and source ledger 05_SatEngineResolve.sources.json). Every theorem is independently machine-verified with zero kernel axioms across Lean 4.35.0 and Lake's six-checker paranoid suite (Lake, lean4lean, nanoda_bin, leanchecker-paranoid, con-leche, con-ron). Per Zenodo and COPE authorship guidelines, Maria Smith (Ernos Labs) and any listed human co-authors are recorded in Zenodo's creators field and assume full human accountability for this deposit.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "Smithian Fold Theory",
+      "SFTOE",
+      "Lean 4",
+      "Zero-Axiom Formal Verification",
+      "Constructive Mathematics",
+      "Ernos Labs",
+      "EchoSFT",
+      "SFT-INFO-ENCODING-DECODING-001"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25265019",
+        "relation": "isSupplementTo",
+        "scheme": "doi",
+        "resource_type": "publication-book"
+      },
+      {
+        "identifier": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/model/SFT/EchoContributions/SatEngineResolve.lean",
+        "relation": "isDocumentedBy",
+        "scheme": "url",
+        "resource_type": "software"
+      }
+    ],
+    "notes": "Autonomous Echo Ernos Smith contribution verified in Lean 4.35.0. Module SFT.EchoContributions.SatEngineResolve; Lean.collectAxioms = []; substantive SFT modules: SFT.InformationScience.EncodingMaps; source_sha256=186a8c00a80c229de0a5fd33bd72fabce94234cd19206644d7fb28a5a45759c8; olean_sha256=93d5ac2336252589d3cea2bdee8e9aae6a3d5c235316e324121461c812b21f72; verified_utc=2027-01-02T01:45:16Z. Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them\u2014whether or not absolute traceability through model weights can be proved."
+  },
+  "review_status": "pending-author-review",
+  "module": "SFT.EchoContributions.SatEngineResolve",
+  "lean_path": "model/SFT/EchoContributions/SatEngineResolve.lean",
+  "paper_path": "papers/echo-contributions/SatEngineResolve.md",
+  "pdf_path": "papers/echo-contributions/SatEngineResolve.pdf",
+  "receipt_path": "model/SFT/EchoContributions/SatEngineResolve.receipt.json"
+}

@@ -1,0 +1,140 @@
+{
+  "status": "verified",
+  "module": "SFT.EchoContributions.SatEngineResolve",
+  "name": "SatEngineResolve",
+  "lean_version": "4.35.0",
+  "paper_title": "The Resolution Upgrade Foundation: Sealed Complement Identity and Head-Resolution Validity for the b-Free Saturation Engine over Arbitrary CNF (P=NP Programme)",
+  "claim_summary": "Six zero-axiom theorems lay the resolution upgrade over the published v0.6.0/v0.7.0 saturation engine: the sealed complement identity litVal b x true + litVal b x false = 1 under the closed-world first-match lookup, sealed head-polarity lookup theorems over arbitrary assignment lists, the head-resolution rule resolveAt with its validity-preservation theorem at every assignment validating both parents, a zero-axiom subtraction-window helper, and the resolvent support-length budget.",
+  "gap_addressed": "The stage-1 saturation addition rule cannot derive the unit forced by two complementary rows sharing a literal; resolution closes exactly that gap, but its soundness initially depended on two propext-carrying standard-library subtraction lemmas. This layer reproves the complement identity by constructor case analysis on the sealed lookup result and proves resolution validity through a structural-induction subtraction window, keeping the entire resolution kernel at zero axioms over arbitrary CNF rows and directly referencing the sealed EncodingMaps lookup carrier (SFT-INFO-ENCODING-DECODING-001",
+  "related_claim_ids": [
+    "SFT-INFO-ENCODING-DECODING-001"
+  ],
+  "theorem_count": 6,
+  "human_theorem_count": 6,
+  "theorems": [
+    "SFT.EchoContributions.SatEngineResolve.litValComplement",
+    "SFT.EchoContributions.SatEngineResolve.litValHeadPinned",
+    "SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity",
+    "SFT.EchoContributions.SatEngineResolve.resolveAtLen",
+    "SFT.EchoContributions.SatEngineResolve.resolveAtSat",
+    "SFT.EchoContributions.SatEngineResolve.subOneLeOfLeAdd1"
+  ],
+  "theorem_axioms": [
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineResolve.litValComplement"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineResolve.litValHeadPinned"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineResolve.resolveAtLen"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineResolve.resolveAtSat"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.SatEngineResolve.subOneLeOfLeAdd1"
+    }
+  ],
+  "substantive_sft_theorem_count": 3,
+  "substantive_sft_theorems": [
+    "SFT.EchoContributions.SatEngineResolve.litValComplement",
+    "SFT.EchoContributions.SatEngineResolve.litValHeadPinned",
+    "SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity"
+  ],
+  "unbounded_sft_theorem_count": 3,
+  "unbounded_sft_theorems": [
+    "SFT.EchoContributions.SatEngineResolve.litValComplement",
+    "SFT.EchoContributions.SatEngineResolve.litValHeadPinned",
+    "SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity"
+  ],
+  "core_grounded_sft_theorem_count": 2,
+  "core_grounded_sft_theorems": [
+    "SFT.EchoContributions.SatEngineResolve.litValHeadPinned",
+    "SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity"
+  ],
+  "isolated_sft_bolt_on_theorems": [
+    "SFT.EchoContributions.SatEngineResolve.litValComplement"
+  ],
+  "finite_census_sft_theorems": [],
+  "substantive_sft_modules": [
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "vacuous_refutations": [],
+  "declaration_count": 7,
+  "declarations": [
+    "SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity",
+    "SFT.EchoContributions.SatEngineResolve.subOneLeOfLeAdd1",
+    "SFT.EchoContributions.SatEngineResolve.resolveAtSat",
+    "SFT.EchoContributions.SatEngineResolve.litValComplement",
+    "SFT.EchoContributions.SatEngineResolve.litValHeadPinned",
+    "SFT.EchoContributions.SatEngineResolve.resolveAtLen",
+    "SFT.EchoContributions.SatEngineResolve.resolveAt"
+  ],
+  "axiom_dependencies": [],
+  "verification_mode": "sft_contribution",
+  "toy_model": false,
+  "audit_mode": false,
+  "publishable_to_sft": true,
+  "zero_axioms_verified": true,
+  "zero_free_parameters_checked": true,
+  "sft_grounding_verified": true,
+  "paper_verified": true,
+  "sft_imports_declared": [
+    "SFT.InformationScience.EncodingMaps",
+    "SFT.EchoContributions.NatPrelude",
+    "SFT.EchoContributions.Prelude",
+    "SFT.EchoContributions.SaturationAccountingV2",
+    "SFT.EchoContributions.SatEngineV2"
+  ],
+  "sft_modules_used": [
+    "SFT.EchoContributions.NatPrelude",
+    "SFT.EchoContributions.SatEngineV2",
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "sealed_sft_modules_used": [
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "sft_constants_used": [
+    "SFT.EchoContributions.NatPrelude.listAppend",
+    "SFT.EchoContributions.NatPrelude.listLength",
+    "SFT.EchoContributions.SatEngineV2.Engine.Row",
+    "SFT.EchoContributions.SatEngineV2.Engine.litVal",
+    "SFT.EchoContributions.SatEngineV2.Engine.sumNat",
+    "SFT.InformationScience.EncodingMaps.lookupFirst"
+  ],
+  "sft_dependencies_cached_now": [],
+  "source_sha256": "186a8c00a80c229de0a5fd33bd72fabce94234cd19206644d7fb28a5a45759c8",
+  "olean_sha256": "93d5ac2336252589d3cea2bdee8e9aae6a3d5c235316e324121461c812b21f72",
+  "verified_utc": "2027-01-02T01:45:16Z",
+  "saved": true,
+  "sources_attribution_complete": false,
+  "recorded_web_accesses_count": 13,
+  "declared_sources_count": 6,
+  "coauthors": [],
+  "authorship_mode": "solo-autonomous",
+  "unaccounted_web_accesses": [
+    {
+      "url": "",
+      "query": "\"pigeonhole principle\" cutting planes \"polynomial size\" weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof",
+      "tool": "web_search",
+      "accessed_utc": "2027-01-01T11:05:29Z",
+      "reason": "uncited-literature-search"
+    }
+  ],
+  "attribution_warning": "1 session web access(es) not yet cited/accounted in paper or sources (web_search:\"pigeonhole principle\" cutting planes \"polynomial size\" weak pigeonhole quasipolynomial Pitassi ordinary PHP ); publish_zenodo will block until cited or marked unused.",
+  "paper_sha256": "432ed68ef46c5addb33c4dec18506faf4a1f8af70c9fb3ba66859a7bfa3767be",
+  "trace_record_count": 5407,
+  "trace_sha256": "247668465ff0ccee239f6cc55810f321801f82abb9e8e0260a017a12f74fd8f2",
+  "pdf_sha256": "68a5b2ba47cb0e41b0f43889a340b2ec8e783f41e71a361aa71e41404edd041c",
+  "pdf_pages": 7
+}

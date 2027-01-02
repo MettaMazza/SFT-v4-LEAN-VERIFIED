@@ -9,8 +9,8 @@
   "nat_prelude_available": true,
   "sft_olean_root_available": true,
   "lean_version": "4.35.0",
-  "count": 15,
-  "updated_utc": "2027-01-02T00:53:32Z",
+  "count": 16,
+  "updated_utc": "2027-01-02T01:45:29Z",
   "contributions": [
     {
       "name": "CassiniUnbounded",
@@ -694,6 +694,41 @@
       "zenodo_doi": "10.5281/zenodo.25885784",
       "zenodo_url": "https://zenodo.org/record/25885784",
       "review_status": "published-zenodo"
+    },
+    {
+      "name": "SatEngineResolve",
+      "module": "SFT.EchoContributions.SatEngineResolve",
+      "paper_title": "The Resolution Upgrade Foundation: Sealed Complement Identity and Head-Resolution Validity for the b-Free Saturation Engine over Arbitrary CNF (P=NP Programme)",
+      "lean_path": "model/SFT/EchoContributions/SatEngineResolve.lean",
+      "receipt_path": "model/SFT/EchoContributions/SatEngineResolve.receipt.json",
+      "paper_path": "papers/echo-contributions/SatEngineResolve.md",
+      "pdf_path": "papers/echo-contributions/SatEngineResolve.pdf",
+      "zenodo_metadata_path": "papers/echo-contributions/SatEngineResolve.zenodo.json",
+      "claim_summary": "Six zero-axiom theorems lay the resolution upgrade over the published v0.6.0/v0.7.0 saturation engine: the sealed complement identity litVal b x true + litVal b x false = 1 under the closed-world first-match lookup, sealed head-polarity lookup theorems over arbitrary assignment lists, the head-resolution rule resolveAt with its validity-preservation theorem at every assignment validating both parents, a zero-axiom subtraction-window helper, and the resolvent support-length budget.",
+      "gap_addressed": "The stage-1 saturation addition rule cannot derive the unit forced by two complementary rows sharing a literal; resolution closes exactly that gap, but its soundness initially depended on two propext-carrying standard-library subtraction lemmas. This layer reproves the complement identity by constructor case analysis on the sealed lookup result and proves resolution validity through a structural-induction subtraction window, keeping the entire resolution kernel at zero axioms over arbitrary CNF rows and directly referencing the sealed EncodingMaps lookup carrier (SFT-INFO-ENCODING-DECODING-001",
+      "related_claim_ids": [
+        "SFT-INFO-ENCODING-DECODING-001"
+      ],
+      "substantive_sft_modules": [
+        "SFT.InformationScience.EncodingMaps"
+      ],
+      "substantive_sft_theorems": [
+        "SFT.EchoContributions.SatEngineResolve.litValComplement",
+        "SFT.EchoContributions.SatEngineResolve.litValHeadPinned",
+        "SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity"
+      ],
+      "theorem_count": 6,
+      "declaration_count": 7,
+      "zero_axioms_verified": true,
+      "source_sha256": "186a8c00a80c229de0a5fd33bd72fabce94234cd19206644d7fb28a5a45759c8",
+      "olean_sha256": "93d5ac2336252589d3cea2bdee8e9aae6a3d5c235316e324121461c812b21f72",
+      "paper_sha256": "432ed68ef46c5addb33c4dec18506faf4a1f8af70c9fb3ba66859a7bfa3767be",
+      "pdf_sha256": "68a5b2ba47cb0e41b0f43889a340b2ec8e783f41e71a361aa71e41404edd041c",
+      "verified_utc": "2027-01-02T01:45:16Z",
+      "zenodo_status": "not-uploaded",
+      "zenodo_doi": "",
+      "zenodo_url": "",
+      "review_status": "pending-author-review"
     },
     {
       "name": "SatEngineV2",

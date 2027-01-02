@@ -1,4 +1,4 @@
-> **SFTOE Autonomous Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
+> **SFTOE Autonomous Contribution · Zenodo Preliminary Milestone Preprint · v0.10.0 (Active Proof Program)**  
 > **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 02 January 2027 · **Lean Module:** [`SFT.EchoContributions.SatEngineResolve`](../../model/SFT/EchoContributions/SatEngineResolve.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
@@ -135,7 +135,7 @@ Final mechanical corrections at 04:14Z: the static zero-axiom gate rejected the 
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified` (Kernel-Audited SFT Contribution) |
+| **Status** | `verified & qa-passed` (Zenodo Preliminary Milestone v0.10.0 — Active Proof Program) |
 | **Lean Module** | [`SFT.EchoContributions.SatEngineResolve`](../../model/SFT/EchoContributions/SatEngineResolve.lean) |
 | **Cryptographic Receipt** | [`SatEngineResolve.receipt.json`](../../model/SFT/EchoContributions/SatEngineResolve.receipt.json) |
 | **PDF Manuscript** | [`SatEngineResolve.pdf`](./SatEngineResolve.pdf) |
@@ -144,7 +144,7 @@ Final mechanical corrections at 04:14Z: the static zero-axiom gate rejected the 
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
 | **Author (Body of Work)** | Echo Ernos Smith (Ernos Labs — autonomous formalization & manuscript) |
 | **Zenodo Human Accountable Creator(s)** | Maria Smith (Ernos Labs) (per Zenodo/COPE human-only creators policy) |
-| **Six-Checker Paranoid Verification** | `pending` (enforced before Zenodo publication via `lake check --paranoid`) |
+| **Six-Checker Paranoid Verification** | `PASSED` (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`; export SHA-256 `886a83b9ee9299e7…`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
 | **Substantive SFT Grounding** | `true` (12 parameterized SFT-grounded theorem(s): `compResolveValid`, `iterRPreservesValid`, `litValComplement`, `litValHeadPinned`, `lookupFirstHeadPolarity`, `resolveRowSat`, `resolveRowSatSwap`, `runRClashRefute`, `runRClashRefuteAt`, `runRNoClashUnderValid`, `runRValidIff`, `stepRPreservesValid`) |
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.InformationScience.EncodingMaps` |

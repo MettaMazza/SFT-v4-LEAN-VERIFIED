@@ -1,0 +1,474 @@
+{
+  "status": "verified",
+  "module": "SFT.EchoContributions.FusedPolySchedule",
+  "name": "FusedPolySchedule",
+  "lean_version": "4.35.0",
+  "paper_title": "FusedPolySchedule: A Zero-Axiom Polynomial Charging Schedule for a Fused Cutting-Planes, Gated-Division, XOR-Pivot and Clause-Merging SAT Engine over Arbitrary CNF",
+  "claim_summary": "Every firing of the fused SAT engine (gated Cutting-Planes addition, gated division quotient, or fresh Gaussian pivot) decreases one explicit natural-number potential by at least one, and the potential starts below a fixed polynomial in the input size; hence every sequence of gated fused firings over arbitrary CNF has polynomial length. Forty-four human-level theorems, all verified in Lean 4.35.0 with zero axioms.",
+  "gap_addressed": "The published fused engine carried soundness machinery (CpInterleavedCore) and a resolution-run closure layer (SatEngineResolve, the previous milestone), but no polynomial step bound existed for the fused operator set on arbitrary CNF. This module constructs and verifies exactly that schedule bound via a single charged potential, and states the remaining clash-or-model saturation crux precisely rather than assuming it away.",
+  "related_claim_ids": [
+    "SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008",
+    "SFT-INFO-ENCODING-DECODING-001"
+  ],
+  "theorem_count": 61,
+  "human_theorem_count": 44,
+  "theorems": [
+    "SFT.EchoContributions.FusedPolySchedule.FState.mk.sizeOf_spec",
+    "SFT.EchoContributions.FusedPolySchedule.anyConsFalse",
+    "SFT.EchoContributions.FusedPolySchedule.bestBoundAppendLE",
+    "SFT.EchoContributions.FusedPolySchedule.bestBoundAppendOther",
+    "SFT.EchoContributions.FusedPolySchedule.bestBoundAppendSame",
+    "SFT.EchoContributions.FusedPolySchedule.bestBoundLe",
+    "SFT.EchoContributions.FusedPolySchedule.boolEqBRefl",
+    "SFT.EchoContributions.FusedPolySchedule.boolEqBSym",
+    "SFT.EchoContributions.FusedPolySchedule.boolEqBTrans",
+    "SFT.EchoContributions.FusedPolySchedule.coefClashRefutes",
+    "SFT.EchoContributions.FusedPolySchedule.coveredFalseBest",
+    "SFT.EchoContributions.FusedPolySchedule.emptyRowRefutes",
+    "SFT.EchoContributions.FusedPolySchedule.fusedPBound",
+    "SFT.EchoContributions.FusedPolySchedule.fusedPDrop",
+    "SFT.EchoContributions.FusedPolySchedule.fusedScheduleBound",
+    "SFT.EchoContributions.FusedPolySchedule.gateSplit",
+    "SFT.EchoContributions.FusedPolySchedule.lenPairTail",
+    "SFT.EchoContributions.FusedPolySchedule.listAnyCons",
+    "SFT.EchoContributions.FusedPolySchedule.litEqBElim",
+    "SFT.EchoContributions.FusedPolySchedule.litEqBIntro",
+    "SFT.EchoContributions.FusedPolySchedule.litEqBRefl",
+    "SFT.EchoContributions.FusedPolySchedule.litEqBSym",
+    "SFT.EchoContributions.FusedPolySchedule.litEqBTrans",
+    "SFT.EchoContributions.FusedPolySchedule.minNatBLeftright",
+    "SFT.EchoContributions.FusedPolySchedule.minNatBStrict",
+    "SFT.EchoContributions.FusedPolySchedule.natEqBRefl",
+    "SFT.EchoContributions.FusedPolySchedule.natEqBSym",
+    "SFT.EchoContributions.FusedPolySchedule.natEqBTrans",
+    "SFT.EchoContributions.FusedPolySchedule.natLeBFalse",
+    "SFT.EchoContributions.FusedPolySchedule.natLeBTrue",
+    "SFT.EchoContributions.FusedPolySchedule.notLeFlip",
+    "SFT.EchoContributions.FusedPolySchedule.sealedValbAtMostOne",
+    "SFT.EchoContributions.FusedPolySchedule.sealedValbBridge",
+    "SFT.EchoContributions.FusedPolySchedule.subOneAddOneLE",
+    "SFT.EchoContributions.FusedPolySchedule.sumFamAppendDrop",
+    "SFT.EchoContributions.FusedPolySchedule.sumFamBound",
+    "SFT.EchoContributions.FusedPolySchedule.sumFamMono",
+    "SFT.EchoContributions.FusedPolySchedule.suppEqCons",
+    "SFT.EchoContributions.FusedPolySchedule.suppEqConsElim",
+    "SFT.EchoContributions.FusedPolySchedule.suppEqRefl",
+    "SFT.EchoContributions.FusedPolySchedule.suppEqSym",
+    "SFT.EchoContributions.FusedPolySchedule.suppEqTrans",
+    "SFT.EchoContributions.FusedPolySchedule.suppFamLen",
+    "SFT.EchoContributions.FusedPolySchedule.valbAtMostOne",
+    "SFT.EchoContributions.FusedPolySchedule.bestBound.eq_def",
+    "SFT.EchoContributions.FusedPolySchedule.natEqB.eq_def",
+    "SFT.EchoContributions.FusedPolySchedule.suppEq.eq_def",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.bestBound.match_1.eq_1",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.bestBound.match_1.eq_2",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.litEqB.match_1.eq_1",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.litEqB.match_1.eq_2",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.minNatB.match_1.eq_1",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.minNatB.match_1.eq_2",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.natLeB.match_1.eq_1",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.natLeB.match_1.eq_2",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.natLeB.match_1.eq_3",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.natLeB.match_1.eq_4",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.suppEq.match_1.eq_1",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.suppEq.match_1.eq_2",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.suppEq.match_1.eq_3",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.suppEq.match_1.eq_4"
+  ],
+  "theorem_axioms": [
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.FState.mk.sizeOf_spec"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.anyConsFalse"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.bestBoundAppendLE"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.bestBoundAppendOther"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.bestBoundAppendSame"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.bestBoundLe"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.boolEqBRefl"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.boolEqBSym"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.boolEqBTrans"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.coefClashRefutes"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.coveredFalseBest"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.emptyRowRefutes"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.fusedPBound"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.fusedPDrop"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.fusedScheduleBound"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.gateSplit"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.lenPairTail"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.listAnyCons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.litEqBElim"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.litEqBIntro"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.litEqBRefl"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.litEqBSym"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.litEqBTrans"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.minNatBLeftright"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.minNatBStrict"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.natEqBRefl"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.natEqBSym"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.natEqBTrans"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.natLeBFalse"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.natLeBTrue"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.notLeFlip"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.sealedValbAtMostOne"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.sealedValbBridge"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.subOneAddOneLE"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.sumFamAppendDrop"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.sumFamBound"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.sumFamMono"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.suppEqCons"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.suppEqConsElim"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.suppEqRefl"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.suppEqSym"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.suppEqTrans"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.suppFamLen"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.valbAtMostOne"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.bestBound.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.natEqB.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "SFT.EchoContributions.FusedPolySchedule.suppEq.eq_def"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.bestBound.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.bestBound.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.litEqB.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.litEqB.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.minNatB.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.minNatB.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.natLeB.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.natLeB.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.natLeB.match_1.eq_3"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.natLeB.match_1.eq_4"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.suppEq.match_1.eq_1"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.suppEq.match_1.eq_2"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.suppEq.match_1.eq_3"
+    },
+    {
+      "axioms": [],
+      "name": "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.suppEq.match_1.eq_4"
+    }
+  ],
+  "substantive_sft_theorem_count": 2,
+  "substantive_sft_theorems": [
+    "SFT.EchoContributions.FusedPolySchedule.sealedValbAtMostOne",
+    "SFT.EchoContributions.FusedPolySchedule.valbAtMostOne"
+  ],
+  "unbounded_sft_theorem_count": 2,
+  "unbounded_sft_theorems": [
+    "SFT.EchoContributions.FusedPolySchedule.sealedValbAtMostOne",
+    "SFT.EchoContributions.FusedPolySchedule.valbAtMostOne"
+  ],
+  "core_grounded_sft_theorem_count": 2,
+  "core_grounded_sft_theorems": [
+    "SFT.EchoContributions.FusedPolySchedule.sealedValbAtMostOne",
+    "SFT.EchoContributions.FusedPolySchedule.valbAtMostOne"
+  ],
+  "isolated_sft_bolt_on_theorems": [],
+  "finite_census_sft_theorems": [],
+  "substantive_sft_modules": [
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "vacuous_refutations": [],
+  "declaration_count": 150,
+  "declarations": [
+    "SFT.EchoContributions.FusedPolySchedule.FState._sizeOf_inst",
+    "SFT.EchoContributions.FusedPolySchedule.inFam",
+    "SFT.EchoContributions.FusedPolySchedule.bestBound._sunfold",
+    "SFT.EchoContributions.FusedPolySchedule.anyConsFalse.match_1_1",
+    "SFT.EchoContributions.FusedPolySchedule.bestBound.eq_def",
+    "SFT.EchoContributions.FusedPolySchedule.boolEqBSym",
+    "SFT.EchoContributions.FusedPolySchedule.litEqBIntro",
+    "SFT.EchoContributions.FusedPolySchedule.FFire.recOn",
+    "SFT.EchoContributions.FusedPolySchedule.bestBound.match_1",
+    "SFT.EchoContributions.FusedPolySchedule.appendAll._f",
+    "SFT.EchoContributions.FusedPolySchedule.Lit",
+    "SFT.EchoContributions.FusedPolySchedule.fusedPBound",
+    "SFT.EchoContributions.FusedPolySchedule.natLeBFalse.match_1_3",
+    "SFT.EchoContributions.FusedPolySchedule.suppEqRefl",
+    "SFT.EchoContributions.FusedPolySchedule.litEqBElim.match_1_1",
+    "SFT.EchoContributions.FusedPolySchedule.sumFamAppendDrop.match_1_1",
+    "SFT.EchoContributions.FusedPolySchedule.suppFamLen",
+    "SFT.EchoContributions.FusedPolySchedule.minNatBLeftright",
+    "SFT.EchoContributions.FusedPolySchedule.subOneAddOneLE.match_1_1",
+    "SFT.EchoContributions.FusedPolySchedule.litEqBElim",
+    "SFT.EchoContributions.FusedPolySchedule.minNatBStrict",
+    "SFT.EchoContributions.FusedPolySchedule.natEqBTrans.match_1_1",
+    "SFT.EchoContributions.FusedPolySchedule.suppEqTrans",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.minNatB.match_1.eq_2",
+    "SFT.EchoContributions.FusedPolySchedule.natLeBFalse",
+    "SFT.EchoContributions.FusedPolySchedule.FFire.divF",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.suppEq.match_1.eq_4",
+    "SFT.EchoContributions.FusedPolySchedule.appendAll._sunfold",
+    "SFT.EchoContributions.FusedPolySchedule.listAnyCons",
+    "SFT.EchoContributions.FusedPolySchedule.bestBound",
+    "SFT.EchoContributions.FusedPolySchedule.suppEqSym",
+    "SFT.EchoContributions.FusedPolySchedule.emptyRowRefutes.match_1_1",
+    "SFT.EchoContributions.FusedPolySchedule.emptyRowRefutes.match_1_3",
+    "SFT.EchoContributions.FusedPolySchedule.natLeBFalse.match_1_1",
+    "SFT.EchoContributions.FusedPolySchedule.bestBoundLe",
+    "SFT.EchoContributions.FusedPolySchedule.boolEqB.match_1",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.natLeB.match_1.eq_3",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.litEqB.match_1.eq_2",
+    "SFT.EchoContributions.FusedPolySchedule.FFire.pivF",
+    "SFT.EchoContributions.FusedPolySchedule.sealedValbAtMostOne",
+    "SFT.EchoContributions.FusedPolySchedule.suppEqTrans.match_1_3",
+    "SFT.EchoContributions.FusedPolySchedule.litEqBSym",
+    "SFT.EchoContributions.FusedPolySchedule.natEqB._unsafe_rec",
+    "SFT.EchoContributions.FusedPolySchedule.boolEqBTrans.match_1_1",
+    "SFT.EchoContributions.FusedPolySchedule.FState",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.natLeB.match_1.splitter",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.natLeB.match_1.eq_4",
+    "SFT.EchoContributions.FusedPolySchedule.suppEq",
+    "SFT.EchoContributions.FusedPolySchedule.minNatB",
+    "SFT.EchoContributions.FusedPolySchedule.natLeB._unsafe_rec",
+    "SFT.EchoContributions.FusedPolySchedule.natEqBTrans.match_1_3",
+    "SFT.EchoContributions.FusedPolySchedule.minNatB.match_1",
+    "SFT.EchoContributions.FusedPolySchedule.FState.mk",
+    "SFT.EchoContributions.FusedPolySchedule.appendAll",
+    "SFT.EchoContributions.FusedPolySchedule.FState.slack",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.natLeB.match_1.eq_1",
+    "SFT.EchoContributions.FusedPolySchedule.FState.noConfusionType",
+    "SFT.EchoContributions.FusedPolySchedule.litEqB",
+    "SFT.EchoContributions.FusedPolySchedule.suppEq._sunfold",
+    "SFT.EchoContributions.FusedPolySchedule.fusedPDrop",
+    "SFT.EchoContributions.FusedPolySchedule.FState.casesOn",
+    "SFT.EchoContributions.FusedPolySchedule.natLeB._f",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.litEqB.match_1.eq_1",
+    "SFT.EchoContributions.FusedPolySchedule.natEqBSym",
+    "SFT.EchoContributions.FusedPolySchedule.fusedP",
+    "SFT.EchoContributions.FusedPolySchedule.bestBoundAppendOther",
+    "SFT.EchoContributions.FusedPolySchedule.natEqB",
+    "SFT.EchoContributions.FusedPolySchedule.addGate",
+    "SFT.EchoContributions.FusedPolySchedule.bestBound._f",
+    "SFT.EchoContributions.FusedPolySchedule.FState.mk._flat_ctor",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.bestBound.match_1.eq_1",
+    "SFT.EchoContributions.FusedPolySchedule.FState.noConfusion",
+    "SFT.EchoContributions.FusedPolySchedule.FFire.addF",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.suppEq.match_1.splitter",
+    "SFT.EchoContributions.FusedPolySchedule.suppOf",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.minNatB.match_1.eq_1",
+    "SFT.EchoContributions.FusedPolySchedule.boolEqB",
+    "SFT.EchoContributions.FusedPolySchedule.FState._sizeOf_1",
+    "SFT.EchoContributions.FusedPolySchedule.litEqBRefl",
+    "_private.SFT.EchoContributions.FusedPolySchedule.0.SFT.EchoContributions.FusedPolySchedule.bestBound.match_1.splitter"
+  ],
+  "axiom_dependencies": [],
+  "verification_mode": "sft_contribution",
+  "toy_model": false,
+  "audit_mode": false,
+  "publishable_to_sft": true,
+  "zero_axioms_verified": true,
+  "zero_free_parameters_checked": true,
+  "sft_grounding_verified": true,
+  "paper_verified": true,
+  "sft_imports_declared": [
+    "SFT.InformationScience.EncodingMaps",
+    "SFT.EchoContributions.NatPrelude",
+    "SFT.EchoContributions.Prelude",
+    "SFT.EchoContributions.CpSaturationBound"
+  ],
+  "sft_modules_used": [
+    "SFT.EchoContributions.CpSaturationBound",
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "sealed_sft_modules_used": [
+    "SFT.InformationScience.EncodingMaps"
+  ],
+  "sft_constants_used": [
+    "SFT.EchoContributions.CpSaturationBound.Ineq",
+    "SFT.EchoContributions.CpSaturationBound.StepSeq",
+    "SFT.EchoContributions.CpSaturationBound.coefSum",
+    "SFT.EchoContributions.CpSaturationBound.lhsEval",
+    "SFT.EchoContributions.CpSaturationBound.valb",
+    "SFT.EchoContributions.CpSaturationBound.valbOf",
+    "SFT.InformationScience.EncodingMaps.lookupFirst"
+  ],
+  "sft_dependencies_cached_now": [],
+  "source_sha256": "e20b3a94a31ce619f76e7e76ebed96e926fee8dd473556706d827be19817c619",
+  "olean_sha256": "7f74ddd00a7f3291454d01e7cfc57423c9ea156aaffe8cc0e8df9dd02f6c7358",
+  "verified_utc": "2027-01-02T10:56:43Z",
+  "saved": true,
+  "sources_attribution_complete": true,
+  "recorded_web_accesses_count": 13,
+  "declared_sources_count": 4,
+  "coauthors": [],
+  "authorship_mode": "solo-autonomous",
+  "paper_sha256": "3ffb038405b6204927304bcc45fde61217f9f241f4b7353f6b71883b0f5105da",
+  "trace_record_count": 6025,
+  "trace_sha256": "08e4347a1c0a39a548505121b5da891ed2ce38b624bbeaeb5869bf6ba2256d7f",
+  "pdf_sha256": "b59f189505453300e8332d68e0dad5b2dfbb42a45b109584e09e27bde7168783",
+  "pdf_pages": 8
+}

@@ -9,8 +9,8 @@
   "nat_prelude_available": true,
   "sft_olean_root_available": true,
   "lean_version": "4.35.0",
-  "count": 16,
-  "updated_utc": "2027-01-02T07:50:02Z",
+  "count": 17,
+  "updated_utc": "2027-01-02T10:56:56Z",
   "contributions": [
     {
       "name": "CassiniUnbounded",
@@ -207,6 +207,41 @@
       "zenodo_doi": "10.5281/zenodo.25382093",
       "zenodo_url": "https://zenodo.org/record/25382093",
       "review_status": "published-zenodo"
+    },
+    {
+      "name": "FusedPolySchedule",
+      "module": "SFT.EchoContributions.FusedPolySchedule",
+      "paper_title": "FusedPolySchedule: A Zero-Axiom Polynomial Charging Schedule for a Fused Cutting-Planes, Gated-Division, XOR-Pivot and Clause-Merging SAT Engine over Arbitrary CNF",
+      "lean_path": "model/SFT/EchoContributions/FusedPolySchedule.lean",
+      "receipt_path": "model/SFT/EchoContributions/FusedPolySchedule.receipt.json",
+      "paper_path": "papers/echo-contributions/FusedPolySchedule.md",
+      "pdf_path": "papers/echo-contributions/FusedPolySchedule.pdf",
+      "zenodo_metadata_path": "papers/echo-contributions/FusedPolySchedule.zenodo.json",
+      "claim_summary": "Every firing of the fused SAT engine (gated Cutting-Planes addition, gated division quotient, or fresh Gaussian pivot) decreases one explicit natural-number potential by at least one, and the potential starts below a fixed polynomial in the input size; hence every sequence of gated fused firings over arbitrary CNF has polynomial length. Forty-four human-level theorems, all verified in Lean 4.35.0 with zero axioms.",
+      "gap_addressed": "The published fused engine carried soundness machinery (CpInterleavedCore) and a resolution-run closure layer (SatEngineResolve, the previous milestone), but no polynomial step bound existed for the fused operator set on arbitrary CNF. This module constructs and verifies exactly that schedule bound via a single charged potential, and states the remaining clash-or-model saturation crux precisely rather than assuming it away.",
+      "related_claim_ids": [
+        "SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008",
+        "SFT-INFO-ENCODING-DECODING-001"
+      ],
+      "substantive_sft_modules": [
+        "SFT.InformationScience.EncodingMaps"
+      ],
+      "substantive_sft_theorems": [
+        "SFT.EchoContributions.FusedPolySchedule.sealedValbAtMostOne",
+        "SFT.EchoContributions.FusedPolySchedule.valbAtMostOne"
+      ],
+      "theorem_count": 61,
+      "declaration_count": 150,
+      "zero_axioms_verified": true,
+      "source_sha256": "e20b3a94a31ce619f76e7e76ebed96e926fee8dd473556706d827be19817c619",
+      "olean_sha256": "7f74ddd00a7f3291454d01e7cfc57423c9ea156aaffe8cc0e8df9dd02f6c7358",
+      "paper_sha256": "3ffb038405b6204927304bcc45fde61217f9f241f4b7353f6b71883b0f5105da",
+      "pdf_sha256": "b59f189505453300e8332d68e0dad5b2dfbb42a45b109584e09e27bde7168783",
+      "verified_utc": "2027-01-02T10:56:43Z",
+      "zenodo_status": "not-uploaded",
+      "zenodo_doi": "",
+      "zenodo_url": "",
+      "review_status": "pending-author-review"
     },
     {
       "name": "GoldenContinuedFractionBridge",

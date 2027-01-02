@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "title": "FusedPolySchedule: A Zero-Axiom Polynomial Charging Schedule for a Fused Cutting-Planes, Gated-Division, XOR-Pivot and Clause-Merging SAT Engine over Arbitrary CNF",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2027-01-02",
+    "creators": [
+      {
+        "name": "Smith, Maria",
+        "affiliation": "Ernos Labs"
+      }
+    ],
+    "description": "This preprint reports the next verified milestone of a formal programme to settle the classical Boolean satisfiability problem through a fused engine that combines Cutting-Planes-style integer aggregation with gated division, a dynamic modulo-two pivot side, and residual-clause merging, all over arbitrary CNF formulas rather than restricted subclasses. The milestone is a polynomial charging schedule for the fused engine, mechanically verified in Lean 4.35.0 with zero axioms: a single natural potential, namely the sum, over a finite family of tracked literal supports, of the best inequality bound currently carried on each support, plus a finite pivot budget, drops by at least one at every firing of the engine, while its initial value is capped by a fixed polynomial in the input size. Consequently every sequence of gated fused firings has polynomial length, uniformly in the strategy that chooses the firings. What is proved is the depth bound and the semantic bridges to the sealed closed-world reading; the completeness crux, that a saturated run must end in a clash or yield a satisfying assignment, is stated precisely and not claimed. All statements are mechanically verified in the Lean module `SFT.EchoContributions.FusedPolySchedule`.\n\nAI-Use & Authorship Disclosure (Zenodo/COPE Policy): The Lean 4.35.0 formalization, proof audit, and manuscript body were authored by Echo Ernos Smith (Ernos Labs' autonomous research system, credited in the body of the work alongside full verbatim reasoning and tool-access traces in 06_FusedPolySchedule.trace.json and source ledger 05_FusedPolySchedule.sources.json). Every theorem is independently machine-verified with zero kernel axioms across Lean 4.35.0 and Lake's six-checker paranoid suite (Lake, lean4lean, nanoda_bin, leanchecker-paranoid, con-leche, con-ron). Per Zenodo and COPE authorship guidelines, Maria Smith (Ernos Labs) and any listed human co-authors are recorded in Zenodo's creators field and assume full human accountability for this deposit.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "Smithian Fold Theory",
+      "SFTOE",
+      "Lean 4",
+      "Zero-Axiom Formal Verification",
+      "Constructive Mathematics",
+      "Ernos Labs",
+      "EchoSFT",
+      "SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008",
+      "SFT-INFO-ENCODING-DECODING-001"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25265019",
+        "relation": "isSupplementTo",
+        "scheme": "doi",
+        "resource_type": "publication-book"
+      },
+      {
+        "identifier": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/model/SFT/EchoContributions/FusedPolySchedule.lean",
+        "relation": "isDocumentedBy",
+        "scheme": "url",
+        "resource_type": "software"
+      }
+    ],
+    "notes": "Autonomous Echo Ernos Smith contribution verified in Lean 4.35.0. Module SFT.EchoContributions.FusedPolySchedule; Lean.collectAxioms = []; substantive SFT modules: SFT.InformationScience.EncodingMaps; source_sha256=e20b3a94a31ce619f76e7e76ebed96e926fee8dd473556706d827be19817c619; olean_sha256=7f74ddd00a7f3291454d01e7cfc57423c9ea156aaffe8cc0e8df9dd02f6c7358; verified_utc=2027-01-02T10:56:43Z. Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them\u2014whether or not absolute traceability through model weights can be proved."
+  },
+  "review_status": "pending-author-review",
+  "module": "SFT.EchoContributions.FusedPolySchedule",
+  "lean_path": "model/SFT/EchoContributions/FusedPolySchedule.lean",
+  "paper_path": "papers/echo-contributions/FusedPolySchedule.md",
+  "pdf_path": "papers/echo-contributions/FusedPolySchedule.pdf",
+  "receipt_path": "model/SFT/EchoContributions/FusedPolySchedule.receipt.json"
+}

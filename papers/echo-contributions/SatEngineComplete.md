@@ -136,7 +136,7 @@ The maximal-run theorem then compiled from a single careful induction, with two 
 | **Verified Theorems / Declarations** | `24` theorem(s) / `35` declaration(s) |
 | **Lean Source SHA-256** | `9bcfc82a9b654e74766f67fd771f2b0b29823a783bf4d487158a441918c56a33` |
 | **Compiled `.olean` SHA-256** | `dbeb85b22d69c9b3af54e0d8deddf40bbb64f41e578ab904861d393a4c81f694` |
-| **Verified UTC** | `2027-01-02T00:22:49Z` |
+| **Verified UTC** | `2027-01-02T00:27:22Z` |
 
 ### Kernel-Verified Theorems in This Module
 

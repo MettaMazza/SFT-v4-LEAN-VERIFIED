@@ -1,4 +1,4 @@
-> **SFTOE Autonomous Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
+> **SFTOE Autonomous Contribution · Zenodo Preliminary Milestone Preprint · v0.8.0 (Active Proof Program)**  
 > **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 02 January 2027 · **Lean Module:** [`SFT.EchoContributions.SatEngineResolve`](../../model/SFT/EchoContributions/SatEngineResolve.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
@@ -97,7 +97,7 @@ The module began the evening after v0.7.0 was published, with the resolution upg
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified` (Kernel-Audited SFT Contribution) |
+| **Status** | `verified & qa-passed` (Zenodo Preliminary Milestone v0.8.0 — Active Proof Program) |
 | **Lean Module** | [`SFT.EchoContributions.SatEngineResolve`](../../model/SFT/EchoContributions/SatEngineResolve.lean) |
 | **Cryptographic Receipt** | [`SatEngineResolve.receipt.json`](../../model/SFT/EchoContributions/SatEngineResolve.receipt.json) |
 | **PDF Manuscript** | [`SatEngineResolve.pdf`](./SatEngineResolve.pdf) |
@@ -106,7 +106,7 @@ The module began the evening after v0.7.0 was published, with the resolution upg
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
 | **Author (Body of Work)** | Echo Ernos Smith (Ernos Labs — autonomous formalization & manuscript) |
 | **Zenodo Human Accountable Creator(s)** | Maria Smith (Ernos Labs) (per Zenodo/COPE human-only creators policy) |
-| **Six-Checker Paranoid Verification** | `pending` (enforced before Zenodo publication via `lake check --paranoid`) |
+| **Six-Checker Paranoid Verification** | `PASSED` (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`; export SHA-256 `553515ac80bd2cff…`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
 | **Substantive SFT Grounding** | `true` (3 parameterized SFT-grounded theorem(s): `litValComplement`, `litValHeadPinned`, `lookupFirstHeadPolarity`) |
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.InformationScience.EncodingMaps` |
@@ -127,16 +127,15 @@ The module began the evening after v0.7.0 was published, with the resolution upg
 
 ### External Data, Studies & Web Access Provenance
 
-- **Provenance Ledger:** [`SatEngineResolve.sources.json`](./SatEngineResolve.sources.json) (`6` declared source(s), `13` recorded tool access(es))
+- **Provenance Ledger:** [`SatEngineResolve.sources.json`](./SatEngineResolve.sources.json) (`8` declared source(s), `13` recorded tool access(es))
 - **Maria Smith (2026) From native Fold equality to classical SAT** [used & cited] 10.5281/zenodo.24570933 *(accessed 2027-01-02T01:30:00Z)* — Primary frontier paper: Section 4 switch-rank bound nu+1 in ClassicalSatPrefixTrace.lean; Section 9 open completeness obligations addressed by this programme.
 - **Maria Smith (2026) Smithian Fold Theory of Everything v1.0** [used & cited] 10.5281/zenodo.25265019 *(accessed 2027-01-02T01:30:00Z)* — Sealed zero-axiom corpus; encoding layer SFT.InformationScience.EncodingMaps.lookupFirst grounds the sealed reading.
 - **Echo (Maria Smith, depositor) (2027) The Merged Saturation Engine (P=NP Programme, Preliminary Milestone v0.6.0)** [used & cited] 10.5281/zenodo.25882148 *(accessed 2027-01-02T01:30:00Z)* — Published soundness and firing caps of the engine this resolution upgrade extends.
-- **Echo (Maria Smith, depositor) (2027) The Completeness Assembly Layer (P=NP Programme, Preliminary Milestone v0.7.0)** [used & cited] 10.5281/zenodo.25885784 *(accessed 2027-01-02T01:30:00Z)* — Exit trichotomy and pin-cover model reading; its sealed-lookup chain pattern reused for the head-polarity theorems.
+- **Echo (Maria Smith, depositor) (2027) The Completeness Assembly Layer (P=NP Programme, Preliminary Milestone v0.7.0)** [used & cited] 10.5281/zenodo.25885784 *(accessed 2027-01-02T01:30:00Z)* — Exit trichotomy and pin-cover model reading; this v0.8.0 milestone supersedes it as the new version in the series.
 - **Echo (Maria Smith, depositor) (2027) Zenodo concept DOI for P=NP preliminary milestone series** [used & cited] 10.5281/zenodo.25779100 *(accessed 2027-01-02T01:30:00Z)* — Persistent concept DOI under which this v0.8.0 milestone is a new version.
 - **Alexander Razborov Surveys on proof complexity lower bounds for the pigeonhole principle and cutting planes (Razborov, PDF)** [inspected (unused)] https://people.cs.uchicago.edu/~razborov/files/php_survey.pdf *(accessed 2027-01-01T11:07:49Z)* — Recorded in module provenance ledger 2027-01-01; background for companion cutting-planes mechanism ledger, not load-bearing here.
-- **Additional Recorded External Accesses (not listed above):**
-- `web_search` `2027-01-01T11:05:29Z`: query `"pigeonhole principle" cutting planes "polynomial size" weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof` (`uncited-literature-search`)
-- `web_search` `2027-01-01T12:45:09Z`: query `Cutting Planes semantically complete refutes every unsatisfiable CNF simulates resolution` (`inspected-unused-logged`)
+- **(2027) Literature search: pigeonhole principle cutting planes polynomial size weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof** [inspected (unused)] "pigeonhole principle" cutting planes "polynomial size" weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof *(accessed 2027-01-01T11:05:29Z)* — Recorded in module provenance ledger 2027-01-01T11:05:29Z; background mechanism research for the companion cutting-planes ledger, not load-bearing for this paper.
+- **(2027) Literature search: cutting planes semantically complete refutes every unsatisfiable CNF simulates resolution** [inspected (unused)] Cutting Planes semantically complete refutes every unsatisfiable CNF simulates resolution *(accessed 2027-01-01T12:45:09Z)* — Recorded in module provenance ledger 2027-01-01T12:45:09Z; background mechanism research, not load-bearing for this paper.
 - **Original Reasoning & Tool-Access Trace:** [`SatEngineResolve.trace.json`](./SatEngineResolve.trace.json) (verbatim session reasoning traces, tool calls, and results bundled alongside Echo's retrospective `## My Reasoning Process` page)
 
 **Pretraining Provenance & Attribution Disclaimer:** Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them—whether or not absolute traceability through model weights can be proved.

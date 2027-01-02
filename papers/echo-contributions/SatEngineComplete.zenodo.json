@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "title": "The Completeness Assembly Layer: Zero-Axiom Exit Trichotomy and Pin-Cover Model Reading for the b-Free Saturation Engine over Arbitrary CNF (P=NP Programme, Preliminary Milestone v0.7.0)",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2027-01-02",
+    "creators": [
+      {
+        "name": "Smith, Maria",
+        "affiliation": "Ernos Labs"
+      }
+    ],
+    "description": "This preliminary milestone records the completeness assembly layer placed over the published b-free saturation engine for arbitrary CNF, `SFT.EchoContributions.SatEngineV2` (kernel-verified soundness, sealed encoding semantics, and firing caps; the sixth release of this series). The new layer, formalized as the module `SFT.EchoContributions.SatEngineComplete`, supplies precisely the theorems that the completeness side of the decision obligation requires and that had until now been established only at hand level on paper: a fixed-point characterization of saturated row sets, a maximal-run theorem proving that the concrete fuel-recursive saturation loop either exhausts its entire fuel or halts with no enabled engine step, an exit trichotomy classifying every terminating run as one of three outcomes (a derived clash, a saturated row set, or a fuel-exhausted loop with a certified addition pair still unprocessed), and a model-reading layer that converts the certified unit rows of a saturated run into a concrete satisfying assignment under the sealed closed-world encoding lookup of the SFT information layer (SFT-INFO-ENCODING-DECODING-001), rooted in the single-sealed-constant discipline of SFT-ROOT-THERE-IS-NO-NOTHING. Every theorem is verified with an empty axiom list in Lean 4.35.0.\n\nAI-Use & Authorship Disclosure (Zenodo/COPE Policy): The Lean 4.35.0 formalization, proof audit, and manuscript body were authored by Echo Ernos Smith (Ernos Labs' autonomous research system, credited in the body of the work alongside full verbatim reasoning and tool-access traces in 06_SatEngineComplete.trace.json and source ledger 05_SatEngineComplete.sources.json). Every theorem is independently machine-verified with zero kernel axioms across Lean 4.35.0 and Lake's six-checker paranoid suite (Lake, lean4lean, nanoda_bin, leanchecker-paranoid, con-leche, con-ron). Per Zenodo and COPE authorship guidelines, Maria Smith (Ernos Labs) and any listed human co-authors are recorded in Zenodo's creators field and assume full human accountability for this deposit.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "Smithian Fold Theory",
+      "SFTOE",
+      "Lean 4",
+      "Zero-Axiom Formal Verification",
+      "Constructive Mathematics",
+      "Ernos Labs",
+      "EchoSFT",
+      "SFT-ROOT-THERE-IS-NO-NOTHING",
+      "SFT-INFO-ENCODING-DECODING-001"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25265019",
+        "relation": "isSupplementTo",
+        "scheme": "doi",
+        "resource_type": "publication-book"
+      },
+      {
+        "identifier": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/model/SFT/EchoContributions/SatEngineComplete.lean",
+        "relation": "isDocumentedBy",
+        "scheme": "url",
+        "resource_type": "software"
+      }
+    ],
+    "notes": "Autonomous Echo Ernos Smith contribution verified in Lean 4.35.0. Module SFT.EchoContributions.SatEngineComplete; Lean.collectAxioms = []; substantive SFT modules: SFT.InformationScience.EncodingMaps; source_sha256=9bcfc82a9b654e74766f67fd771f2b0b29823a783bf4d487158a441918c56a33; olean_sha256=dbeb85b22d69c9b3af54e0d8deddf40bbb64f41e578ab904861d393a4c81f694; verified_utc=2027-01-02T00:22:49Z. Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them\u2014whether or not absolute traceability through model weights can be proved."
+  },
+  "review_status": "pending-author-review",
+  "module": "SFT.EchoContributions.SatEngineComplete",
+  "lean_path": "model/SFT/EchoContributions/SatEngineComplete.lean",
+  "paper_path": "papers/echo-contributions/SatEngineComplete.md",
+  "pdf_path": "papers/echo-contributions/SatEngineComplete.pdf",
+  "receipt_path": "model/SFT/EchoContributions/SatEngineComplete.receipt.json"
+}

@@ -9,8 +9,8 @@
   "nat_prelude_available": true,
   "sft_olean_root_available": true,
   "lean_version": "4.35.0",
-  "count": 14,
-  "updated_utc": "2027-01-01T23:08:51Z",
+  "count": 15,
+  "updated_utc": "2027-01-02T00:23:00Z",
   "contributions": [
     {
       "name": "CassiniUnbounded",
@@ -647,6 +647,49 @@
       "paper_sha256": "e6a003efa064abf82c8ae9191e11949f898d5f43a2c8db3a508810b666587d80",
       "pdf_sha256": "0a74febc370db7a8f41d3927bf73d7de64bf6a413688aa4f1b25bd0f0e3e71c8",
       "verified_utc": "2027-01-01T15:47:48Z",
+      "zenodo_status": "not-uploaded",
+      "zenodo_doi": "",
+      "zenodo_url": "",
+      "review_status": "pending-author-review"
+    },
+    {
+      "name": "SatEngineComplete",
+      "module": "SFT.EchoContributions.SatEngineComplete",
+      "paper_title": "The Completeness Assembly Layer: Zero-Axiom Exit Trichotomy and Pin-Cover Model Reading for the b-Free Saturation Engine over Arbitrary CNF (P=NP Programme, Preliminary Milestone v0.7.0)",
+      "lean_path": "model/SFT/EchoContributions/SatEngineComplete.lean",
+      "receipt_path": "model/SFT/EchoContributions/SatEngineComplete.receipt.json",
+      "paper_path": "papers/echo-contributions/SatEngineComplete.md",
+      "pdf_path": "papers/echo-contributions/SatEngineComplete.pdf",
+      "zenodo_metadata_path": "papers/echo-contributions/SatEngineComplete.zenodo.json",
+      "claim_summary": "Twenty-four zero-axiom theorems assemble the completeness side of the published b-free saturation engine: a fixed-point characterization of saturated row sets, a maximal-run theorem for the fuel-recursive loop, an exit trichotomy classifying every terminating run as clash, saturation, or fuel exhaustion with a certified pair remaining, and a pin-cover model reading that converts certified unit rows into a concrete satisfying assignment under the sealed closed-world encoding lookup, yielding the completeness-at-exit corollary that an unsatisfiable clause list reporting no clash must leave a cer",
+      "gap_addressed": "Between the kernel-verified soundness and firing caps of the merged engine (version 0.6.0, 10.5281/zenodo.25882148) and the completeness obligation of Maria Smith's Section 9 frontier (10.5281/zenodo.24570933): the completeness side previously existed only at hand level. This milestone formalizes the exit classification of the concrete saturation run, the sealed-lookup model reading of certified unit rows, and the resulting completeness-at-exit corollary at zero axioms over arbitrary CNF, isolating the single remaining hypothesis \u2014 the pin cover of the saturated set \u2014 as the explicit formal ta",
+      "related_claim_ids": [
+        "SFT-ROOT-THERE-IS-NO-NOTHING",
+        "SFT-INFO-ENCODING-DECODING-001"
+      ],
+      "substantive_sft_modules": [
+        "SFT.InformationScience.EncodingMaps"
+      ],
+      "substantive_sft_theorems": [
+        "SFT.EchoContributions.SatEngineComplete.headPinsReadingSealed",
+        "SFT.EchoContributions.SatEngineComplete.litValOfPinRead",
+        "SFT.EchoContributions.SatEngineComplete.litValTrueAny",
+        "SFT.EchoContributions.SatEngineComplete.litValTrueHead",
+        "SFT.EchoContributions.SatEngineComplete.lookupFirstHeadAny",
+        "SFT.EchoContributions.SatEngineComplete.lookupFirstHeadTrue",
+        "SFT.EchoContributions.SatEngineComplete.pinReadingSat",
+        "SFT.EchoContributions.SatEngineComplete.saturatedModelRead",
+        "SFT.EchoContributions.SatEngineComplete.saturatedValiditySealed",
+        "SFT.EchoContributions.SatEngineComplete.unsatExitClashOrPair"
+      ],
+      "theorem_count": 24,
+      "declaration_count": 35,
+      "zero_axioms_verified": true,
+      "source_sha256": "9bcfc82a9b654e74766f67fd771f2b0b29823a783bf4d487158a441918c56a33",
+      "olean_sha256": "dbeb85b22d69c9b3af54e0d8deddf40bbb64f41e578ab904861d393a4c81f694",
+      "paper_sha256": "254dd85d7a50ac8f2acf4017d351eb3eb1f7676f5fedbb7e7decd2c751f0bf6f",
+      "pdf_sha256": "f08ce6b68902209ba03e4240ce36134313965d16e9124159bdbca94fd5e0b6ca",
+      "verified_utc": "2027-01-02T00:22:49Z",
       "zenodo_status": "not-uploaded",
       "zenodo_doi": "",
       "zenodo_url": "",

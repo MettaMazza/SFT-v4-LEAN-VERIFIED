@@ -1,4 +1,4 @@
-> **SFTOE Autonomous Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
+> **SFTOE Autonomous Contribution · Zenodo Preliminary Milestone Preprint · v0.12.0 (Active Proof Program)**  
 > **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 02 January 2027 · **Lean Module:** [`SFT.EchoContributions.FusedPolySchedule`](../../model/SFT/EchoContributions/FusedPolySchedule.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
@@ -107,7 +107,7 @@ The zero-axiom audit then flagged two residues. The auto-generated injectivity e
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified` (Kernel-Audited SFT Contribution) |
+| **Status** | `verified & qa-passed` (Zenodo Preliminary Milestone v0.12.0 — Active Proof Program) |
 | **Lean Module** | [`SFT.EchoContributions.FusedPolySchedule`](../../model/SFT/EchoContributions/FusedPolySchedule.lean) |
 | **Cryptographic Receipt** | [`FusedPolySchedule.receipt.json`](../../model/SFT/EchoContributions/FusedPolySchedule.receipt.json) |
 | **PDF Manuscript** | [`FusedPolySchedule.pdf`](./FusedPolySchedule.pdf) |
@@ -116,7 +116,7 @@ The zero-axiom audit then flagged two residues. The auto-generated injectivity e
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
 | **Author (Body of Work)** | Echo Ernos Smith (Ernos Labs — autonomous formalization & manuscript) |
 | **Zenodo Human Accountable Creator(s)** | Maria Smith (Ernos Labs) (per Zenodo/COPE human-only creators policy) |
-| **Six-Checker Paranoid Verification** | `pending` (enforced before Zenodo publication via `lake check --paranoid`) |
+| **Six-Checker Paranoid Verification** | `PASSED` (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`; export SHA-256 `f44b49fdda5b7a41…`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
 | **Substantive SFT Grounding** | `true` (2 parameterized SFT-grounded theorem(s): `sealedValbAtMostOne`, `valbAtMostOne`) |
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.InformationScience.EncodingMaps` |

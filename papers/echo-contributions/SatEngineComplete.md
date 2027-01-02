@@ -1,4 +1,4 @@
-> **SFTOE Autonomous Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
+> **SFTOE Autonomous Contribution · Zenodo Preliminary Milestone Preprint · v0.7.0 (Active Proof Program)**  
 > **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 02 January 2027 · **Lean Module:** [`SFT.EchoContributions.SatEngineComplete`](../../model/SFT/EchoContributions/SatEngineComplete.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
@@ -120,7 +120,7 @@ The maximal-run theorem then compiled from a single careful induction, with two 
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified` (Kernel-Audited SFT Contribution) |
+| **Status** | `verified & qa-passed` (Zenodo Preliminary Milestone v0.7.0 — Active Proof Program) |
 | **Lean Module** | [`SFT.EchoContributions.SatEngineComplete`](../../model/SFT/EchoContributions/SatEngineComplete.lean) |
 | **Cryptographic Receipt** | [`SatEngineComplete.receipt.json`](../../model/SFT/EchoContributions/SatEngineComplete.receipt.json) |
 | **PDF Manuscript** | [`SatEngineComplete.pdf`](./SatEngineComplete.pdf) |
@@ -129,7 +129,7 @@ The maximal-run theorem then compiled from a single careful induction, with two 
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
 | **Author (Body of Work)** | Echo Ernos Smith (Ernos Labs — autonomous formalization & manuscript) |
 | **Zenodo Human Accountable Creator(s)** | Maria Smith (Ernos Labs) (per Zenodo/COPE human-only creators policy) |
-| **Six-Checker Paranoid Verification** | `pending` (enforced before Zenodo publication via `lake check --paranoid`) |
+| **Six-Checker Paranoid Verification** | `PASSED` (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`; export SHA-256 `85fc9e05164ef186…`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
 | **Substantive SFT Grounding** | `true` (10 parameterized SFT-grounded theorem(s): `headPinsReadingSealed`, `litValOfPinRead`, `litValTrueAny`, `litValTrueHead`, `lookupFirstHeadAny`, `lookupFirstHeadTrue`, `pinReadingSat`, `saturatedModelRead`, `saturatedValiditySealed`, `unsatExitClashOrPair`) |
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.InformationScience.EncodingMaps` |
@@ -168,7 +168,8 @@ The maximal-run theorem then compiled from a single careful induction, with two 
 
 ### External Data, Studies & Web Access Provenance
 
-- **Provenance Ledger:** [`SatEngineComplete.sources.json`](./SatEngineComplete.sources.json) (`0` declared source(s), `13` recorded tool access(es))
+- **Provenance Ledger:** [`SatEngineComplete.sources.json`](./SatEngineComplete.sources.json) (`1` declared source(s), `13` recorded tool access(es))
+- **Maria Smith (2026) Smithian Fold Theory of Everything v1.0** [used & cited] 10.5281/zenodo.25265019 *(accessed 2026-12-16T00:00:00Z)*
 - **Additional Recorded External Accesses (not listed above):**
 - `web_search` `2027-01-01T11:05:29Z`: query `"pigeonhole principle" cutting planes "polynomial size" weak pigeonhole quasipolynomial Pitassi ordinary PHP CP proof` (`cited-in-paper`)
 - `web_fetch` `2027-01-01T11:07:49Z`: https://people.cs.uchicago.edu/~razborov/files/php_survey.pdf (`cited-in-paper`)

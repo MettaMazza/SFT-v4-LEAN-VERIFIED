@@ -461,4 +461,373 @@ theorem resolveFoundSound : ∀ (rs : List Row) (p : Row × Row),
                   exact And.intro (List.Mem.tail x m1)
                     (And.intro (List.Mem.tail x m2) hc)
 
+/-- Membership of an appended singleton: either already a member of
+the base list or equal to the appended row; structural induction. -/
+theorem memAppendSingleton : ∀ (rs : List Row) (r x : Row),
+    r ∈ rs ++ [x] → r ∈ rs ∨ r = x := by
+  intro rs
+  induction rs with
+  | nil =>
+      intro r x h
+      cases h with
+      | head as =>
+          right
+          rfl
+      | tail b h2 => cases h2
+  | cons a as ih =>
+      intro r x h
+      cases h with
+      | head as2 =>
+          left
+          exact List.Mem.head as
+      | tail b h2 =>
+          cases ih r x h2 with
+          | inl m =>
+              left
+              exact List.Mem.tail a m
+          | inr e =>
+              right
+              exact e
+
+/-- Firing validity in the swapped polarity orientation: the false head
+rides the first parent, the true head the second. -/
+theorem resolveRowSatSwap : ∀ (b : List (Nat × Bool)) (x : Nat)
+    (A B : List (Nat × Bool)) (c1 c2 : Nat),
+    rowC (mkRow ((x, false) :: A) c1) ≤
+        rowLhs b (mkRow ((x, false) :: A) c1) →
+    rowC (mkRow ((x, true) :: B) c2) ≤
+        rowLhs b (mkRow ((x, true) :: B) c2) →
+    rowC (resolveRow (mkRow ((x, false) :: A) c1)
+        (mkRow ((x, true) :: B) c2)) ≤
+      rowLhs b (resolveRow (mkRow ((x, false) :: A) c1)
+        (mkRow ((x, true) :: B) c2)) := by
+  intro b x A B c1 c2 h1 h2
+  show c1 + c2 - 1 ≤
+    sumNat (List.map (fun t : Nat × Bool => litVal b t.1 t.2) (A ++ B))
+  rw [mapAppendC, sumNatAppend]
+  apply subOneLeOfLeAdd1
+  have hsum := nat_add_le_add h1 h2
+  have pairf : litVal b x false + litVal b x true = 1 := by
+      rw [nat_add_comm, litValComplement b x]
+  have hrear :
+      (litVal b x false +
+          sumNat (List.map (fun t : Nat × Bool => litVal b t.1 t.2) A)) +
+        (litVal b x true +
+          sumNat (List.map (fun t : Nat × Bool => litVal b t.1 t.2) B)) =
+      (sumNat (List.map (fun t : Nat × Bool => litVal b t.1 t.2) A) +
+          sumNat (List.map (fun t : Nat × Bool => litVal b t.1 t.2) B)) +
+        1 := by
+    rw [nat_add_assoc,
+      nat_add_left_comm (sumNat (List.map
+        (fun t : Nat × Bool => litVal b t.1 t.2) A))
+        (litVal b x true)
+        (sumNat (List.map (fun t : Nat × Bool => litVal b t.1 t.2) B)),
+      ← nat_add_assoc, pairf,
+      nat_add_comm 1 (sumNat (List.map
+        (fun t : Nat × Bool => litVal b t.1 t.2) A) +
+        sumNat (List.map (fun t : Nat × Bool => litVal b t.1 t.2) B))]
+  exact Nat.le_trans hsum (Nat.le_of_eq hrear)
+
+/-- Certified firing validity: any pair the detector certifies has a
+resolvent valid at every reading validating both parents. -/
+theorem compResolveValid : ∀ (b : List (Nat × Bool)) (r1 r2 : Row),
+    compHeads r1 r2 = true →
+    rowC r1 ≤ rowLhs b r1 →
+    rowC r2 ≤ rowLhs b r2 →
+    rowC (resolveRow r1 r2) ≤ rowLhs b (resolveRow r1 r2) := by
+  intro b r1 r2 hcomp h1 h2
+  cases r1 with
+  | mk l1 c1 =>
+      cases r2 with
+      | mk l2 c2 =>
+          cases l1 with
+          | nil =>
+              cases hcomp
+          | cons hd A =>
+              cases hd with
+              | mk x s =>
+                  cases l2 with
+                  | nil =>
+                      cases s with
+                      | false => cases hcomp
+                      | true => cases hcomp
+                  | cons h2d B =>
+                      cases h2d with
+                      | mk y t =>
+                          cases compHeadsSound x y s t A B c1 c2 hcomp with
+                          | intro hxy hpol =>
+                              cases hxy with
+                              | refl =>
+                                  cases hpol with
+                                  | inl pol =>
+                                      cases pol with
+                                      | intro hs ht =>
+                                          cases hs
+                                          cases ht
+                                          exact resolveRowSat b x A B c1 c2
+                                            h1 h2
+                                  | inr pol =>
+                                      cases pol with
+                                      | intro hs ht =>
+                                          cases hs
+                                          cases ht
+                                          exact resolveRowSatSwap b x A B c1 c2
+                                            h1 h2
+
+/-- One certified firing preserves validity of the whole row list: a
+step from a valid list yields a valid list. -/
+theorem stepRPreservesValid : ∀ (g : Nat) (rs rs' : List Row)
+    (b : List (Nat × Bool)),
+    (∀ r ∈ rs, rowC r ≤ rowLhs b r) →
+    engineStepR (g + 1) rs = some rs' →
+    ∀ r ∈ rs', rowC r ≤ rowLhs b r := by
+  intro g rs rs' b hall hstep
+  cases hc : clashFound rs with
+  | true =>
+      have hnone : engineStepR (g + 1) rs = none := by
+        show (if clashFound rs = true then none
+          else match resolveFound rs with
+            | some (r1, r2) => some (rs ++ [resolveRow r1 r2])
+            | none => none) = none
+        rw [hc]
+        rfl
+      rw [hnone] at hstep
+      cases hstep
+  | false =>
+      rw [show engineStepR (g + 1) rs =
+          (if clashFound rs = true then none
+            else match resolveFound rs with
+              | some (r1, r2) => some (rs ++ [resolveRow r1 r2])
+              | none => none) from rfl] at hstep
+      rw [hc] at hstep
+      cases hp : resolveFound rs with
+      | none =>
+          rw [hp] at hstep
+          cases hstep
+      | some p =>
+          rw [hp] at hstep
+          have heq : rs ++ [resolveRow p.1 p.2] = rs' :=
+            Option.some.inj hstep
+          have hsnd := resolveFoundSound rs p hp
+          intro r h
+          rw [← heq] at h
+          cases memAppendSingleton rs r (resolveRow p.1 p.2) h with
+          | inl m => exact hall r m
+          | inr e =>
+              rw [e]
+              exact compResolveValid b p.1 p.2 hsnd.2.2
+                (hall p.1 hsnd.1) (hall p.2 hsnd.2.1)
+
+/-- The fuel-bounded resolution run: zero fuel returns the input
+list; successor fuel fires one certified step and continues. -/
+def engineRunR : Nat → List Row → List Row
+  | 0, rs => rs
+  | g + 1, rs =>
+      match engineStepR (g + 1) rs with
+      | some rs' => engineRunR g rs'
+      | none => rs
+
+/-- Iterated firing closure: every row of a fuel-bounded resolution
+run is valid at every reading that validates the input list. -/
+theorem iterRPreservesValid : ∀ (g : Nat) (rs rs' : List Row)
+    (b : List (Nat × Bool)),
+    (∀ r ∈ rs, rowC r ≤ rowLhs b r) →
+    engineRunR g rs = rs' →
+    ∀ r ∈ rs', rowC r ≤ rowLhs b r := by
+  intro g
+  induction g with
+  | zero =>
+      intro rs rs' b hall hrun
+      rw [show engineRunR 0 rs = rs from rfl] at hrun
+      rw [← hrun]
+      exact hall
+  | succ k ih =>
+      intro rs rs' b hall hrun
+      cases hs : engineStepR (k + 1) rs with
+      | none =>
+          rw [show engineRunR (k + 1) rs =
+              (match engineStepR (k + 1) rs with
+                | some rs2 => engineRunR k rs2
+                | none => rs) from rfl] at hrun
+          rw [hs] at hrun
+          rw [← hrun]
+          exact hall
+      | some mid =>
+          have hmid := stepRPreservesValid k rs mid b hall hs
+          rw [show engineRunR (k + 1) rs =
+              (match engineStepR (k + 1) rs with
+                | some rs2 => engineRunR k rs2
+                | none => rs) from rfl] at hrun
+          rw [hs] at hrun
+          exact ih mid rs' b hmid hrun
+
+/-- A halted step freezes the fuel-bounded run at the input list. -/
+theorem runRStepNone : ∀ (g : Nat) (rs : List Row),
+    engineStepR (g + 1) rs = none → engineRunR (g + 1) rs = rs := by
+  intro g rs h
+  show (match engineStepR (g + 1) rs with
+    | some rs2 => engineRunR g rs2
+    | none => rs) = rs
+  rw [h]
+
+/-- Clash halts the run: a clashed list is returned untouched. -/
+theorem runRClashHalt : ∀ (g : Nat) (rs : List Row),
+    clashFound rs = true → engineRunR (g + 1) rs = rs := by
+  intro g rs hc
+  have hstep : engineStepR (g + 1) rs = none := by
+    show (if clashFound rs = true then none
+      else match resolveFound rs with
+        | some (r1, r2) => some (rs ++ [resolveRow r1 r2])
+        | none => none) = none
+    rw [hc]
+    rfl
+  exact runRStepNone g rs hstep
+
+/-- An exhausted detector halts the run: with no clash and no
+complementary head pair the fuel-bounded run cannot fire. -/
+theorem runRNoPairHalt : ∀ (g : Nat) (rs : List Row),
+    clashFound rs = false → resolveFound rs = none →
+    engineRunR (g + 1) rs = rs := by
+  intro g rs hc hp
+  have hstep : engineStepR (g + 1) rs = none := by
+    show (if clashFound rs = true then none
+      else match resolveFound rs with
+        | some (r1, r2) => some (rs ++ [resolveRow r1 r2])
+        | none => none) = none
+    rw [hc, hp]
+    rfl
+  exact runRStepNone g rs hstep
+
+/-- Run clash certificate: a clash found in the output of a
+fuel-bounded resolution run refutes every reading that validates the
+input list — the run's clash is a zero-axiom UNSAT certificate. -/
+theorem runRClashRefute : ∀ (g : Nat) (rs : List Row)
+    (b : List (Nat × Bool)),
+    clashFound (engineRunR g rs) = true →
+    (∀ r ∈ rs, rowC r ≤ rowLhs b r) → False := by
+  intro g rs b hcl hvalid
+  exact clashFoundRefute b (engineRunR g rs) hcl
+    (iterRPreservesValid g rs (engineRunR g rs) b hvalid rfl)
+
+/-- The same certificate at a named run output. -/
+theorem runRClashRefuteAt : ∀ (g : Nat) (rs rs' : List Row)
+    (b : List (Nat × Bool)),
+    engineRunR g rs = rs' →
+    clashFound rs' = true →
+    (∀ r ∈ rs, rowC r ≤ rowLhs b r) → False := by
+  intro g rs rs' b hrun hcl hvalid
+  rw [← hrun] at hcl
+  exact runRClashRefute g rs b hcl hvalid
+
+/-- A validating reading survives saturation: under a reading that
+validates the input list, the run output never reports a clash. -/
+theorem runRNoClashUnderValid : ∀ (g : Nat) (rs rs' : List Row)
+    (b : List (Nat × Bool)),
+    (∀ r ∈ rs, rowC r ≤ rowLhs b r) →
+    engineRunR g rs = rs' →
+    clashFound rs' = false := by
+  intro g rs rs' b hvalid hrun
+  rw [← hrun]
+  cases hc : clashFound (engineRunR g rs) with
+  | true =>
+      exact False.elim (runRClashRefute g rs b hc hvalid)
+  | false =>
+      rfl
+
+/-- Membership survives a singleton append on the right. -/
+theorem memAppendRight : ∀ (rs : List Row) (x r : Row),
+    r ∈ rs → r ∈ rs ++ [x] := by
+  intro rs
+  induction rs with
+  | nil =>
+      intro x r h
+      cases h
+  | cons a as ih =>
+      intro x r h
+      cases h with
+      | head _ => exact List.Mem.head (as ++ [x])
+      | tail _ h2 => exact List.Mem.tail a (ih x r h2)
+
+/-- Every input row survives the run: firings only append. -/
+theorem memEngineRunR : ∀ (g : Nat) (rs rs' : List Row),
+    engineRunR g rs = rs' →
+    ∀ r : Row, r ∈ rs → r ∈ rs' := by
+  intro g
+  induction g with
+  | zero =>
+      intro rs rs' hrun r hmem
+      rw [show engineRunR 0 rs = rs from rfl] at hrun
+      rw [← hrun]
+      exact hmem
+  | succ k ih =>
+      intro rs rs' hrun r hmem
+      cases hs : engineStepR (k + 1) rs with
+      | none =>
+          rw [show engineRunR (k + 1) rs =
+              (match engineStepR (k + 1) rs with
+                | some rs2 => engineRunR k rs2
+                | none => rs) from rfl] at hrun
+          rw [hs] at hrun
+          rw [← hrun]
+          exact hmem
+      | some mid =>
+          cases hcl : clashFound rs with
+          | true =>
+              have hnone : engineStepR (k + 1) rs = none := by
+                show (if clashFound rs = true then none
+                  else match resolveFound rs with
+                    | some (r1, r2) => some (rs ++ [resolveRow r1 r2])
+                    | none => none) = none
+                rw [hcl]
+                rfl
+              rw [hnone] at hs
+              cases hs
+          | false =>
+              cases hp : resolveFound rs with
+              | none =>
+                  have hnone : engineStepR (k + 1) rs = none := by
+                    show (if clashFound rs = true then none
+                      else match resolveFound rs with
+                        | some (r1, r2) => some (rs ++ [resolveRow r1 r2])
+                        | none => none) = none
+                    rw [hcl, hp]
+                    rfl
+                  rw [hnone] at hs
+                  cases hs
+              | some p =>
+                  have hsome : engineStepR (k + 1) rs =
+                      some (rs ++ [resolveRow p.1 p.2]) := by
+                    show (if clashFound rs = true then none
+                      else match resolveFound rs with
+                        | some (r1, r2) => some (rs ++ [resolveRow r1 r2])
+                        | none => none) =
+                        some (rs ++ [resolveRow p.1 p.2])
+                    rw [hcl, hp]
+                    rfl
+                  have hmid : rs ++ [resolveRow p.1 p.2] = mid :=
+                    Option.some.inj (hsome.symm.trans hs)
+                  rw [show engineRunR (k + 1) rs =
+                      (match engineStepR (k + 1) rs with
+                        | some rs2 => engineRunR k rs2
+                        | none => rs) from rfl] at hrun
+                  rw [hs] at hrun
+                  have hmem' : r ∈ mid := by
+                    rw [← hmid]
+                    exact memAppendRight rs (resolveRow p.1 p.2) r hmem
+                  exact ih mid rs' hrun r hmem'
+
+/-- Satisfiability invariance under a fuel-bounded run: a reading
+validates every output row exactly when it validates every input row. -/
+theorem runRValidIff : ∀ (g : Nat) (rs rs' : List Row)
+    (b : List (Nat × Bool)),
+    engineRunR g rs = rs' →
+    ((∀ r ∈ rs', rowC r ≤ rowLhs b r) ↔
+      (∀ r ∈ rs, rowC r ≤ rowLhs b r)) := by
+  intro g rs rs' b hrun
+  refine Iff.intro ?_ ?_
+  · intro hall r hmem
+    exact hall r (memEngineRunR g rs rs' hrun r hmem)
+  · intro hall
+    exact iterRPreservesValid g rs rs' b hall hrun
+
 end SFT.EchoContributions.SatEngineResolve

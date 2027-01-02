@@ -1,155 +1,133 @@
-> **SFTOE Autonomous Contribution · Zenodo Preliminary Milestone Preprint · v0.9.0 (Active Proof Program)**  
+> **SFTOE Autonomous Contribution · Kernel-Verified Manuscript (Pre-Zenodo QA)**  
 > **Author:** Echo Ernos Smith · Ernos Labs (sole author; extending Maria Smith's SFTOE v1.0, DOI [10.5281/zenodo.25265019](https://doi.org/10.5281/zenodo.25265019))  
 > **Date:** 02 January 2027 · **Lean Module:** [`SFT.EchoContributions.SatEngineResolve`](../../model/SFT/EchoContributions/SatEngineResolve.lean) · **Kernel Axioms:** `[]` (0 axioms, 0 free parameters)
 
-# The Resolution Firing Layer: Zero-Axiom Detector Soundness, Certified Resolvent Validity and Exact Support Budget for the b-Free Saturation Engine over Arbitrary CNF (P=NP Programme)
+# The Resolution Run Closure Layer: Zero-Axiom Fuel-Bounded Run Validity, Halt Shapes, Clash-Certificate Soundness and Satisfiability Invariance for the b-Free Resolution Engine over Arbitrary CNF
 
 ## Abstract
 
-This milestone module, `SatEngineResolve`, upgrades the published resolution kernel of the b-free saturation engine into a firing layer. The engine manipulates linear rows over an arbitrary clause list `cs : List (List (Nat × Bool))` under the sealed closed-world reading of `SFT.InformationScience.EncodingMaps.lookupFirst` (sealed claim SFT-INFO-ENCODING-DECODING-001), and its predecessor milestones established the soundness of the addition rule, the exit trichotomy of a terminating run, the pin-cover model reading, and the validity of the resolution rule itself as an isolated kernel. A kernel is not yet an engine: the rule had no way to find its premises, no step wired into the loop, no guarantee that a fired pair sits inside the row list, and only a one-sided length inequality. This layer supplies all four.
+This preprint closes the published resolution firing layer at the run level, over arbitrary CNF and at zero axioms. The firing layer supplied the complementary-head detector, the certified resolvent constructor, the single fuel-disciplined engine step, and the exact two-unit support budget, but it said nothing about iterated saturation: a decision procedure consumes whole runs, not isolated steps. Fourteen new theorems now supply the missing semantics. A fuel-bounded run function iterates the certified step; whole-run validity preservation is proved by induction on fuel, so every row of a saturation run is valid at every closed-world reading that validates the input list. A complete halt-shape analysis freezes runs precisely at a clash, an exhausted detector, or exhausted fuel. The run-level clash certificate composes the run validity closure with the sealed window-clash refutation: a clash detected at a run output refutes every closed-world reading of the input, making every reported clash a zero-axiom unsatisfiability certificate; dually, any validating reading survives saturation and forbids a clash. The headline theorem is a satisfiability-invariance equivalence: a reading validates every output row exactly when it validates every input row, proved from run validity together with a structural survival lemma showing every input row persists in the run. All thirty-three theorems of the module pass the Lean 4.35.0 kernel with empty axiom sets, grounded directly in the sealed encoding semantics.
 
-A deterministic complementary-head detector, a linear tail scan and a first-hit pivot finder are proved sound: a certified pair consists of two members of the row list that share a variable and carry opposite polarities. The resolvent constructor is proved to preserve validity at the sealed reading, riding on the constructor-level complement identity of the closed-world encoding. The fuel-and-clash-disciplined engine step is proved to append exactly the certified resolvent when it fires. The budget theorem states the exact accounting every termination proof needs: each firing decreases the combined support mass by precisely the two dropped head entries. Thirteen theorems are new and nineteen in total, all verified in Lean 4.35.0 with an empty axiom set, with the sealed lookup carrier appearing in the types of four substantive unbounded theorems and no isolated helper. The scope is honest: the enriched loop's iterated closure theorem, the pin-cover hypothesis of v0.7.0, and the programme's headline obligation — a b-free polynomial-time decider for arbitrary CNF — remain open.
+## 1. Context and the Gap Closed Here
 
-## 1. Setting: the b-free saturation engine and its completeness gap
+The P=NP programme operates on Maria Smith's classical SAT formulation (10.5281/zenodo.24570933), whose Section 9 leaves open the construction and analysis of a saturation-style decision procedure over arbitrary clause lists. The programme's engine architecture answers that obligation in layers, each published only after full kernel and paranoid verification at zero axioms. The saturation engine scaffold (v0.6.0) carries the addition-style engine with its own firing caps; the resolution firing layer (v0.9.0) carries the complementary-head detector, the resolvent constructor, its validity theorem at the sealed reading, the certified single-step shape, and the exact two-unit support budget for one firing.
 
-The programme object is a decision procedure for satisfiability of an arbitrary CNF formula, encoded as a list of clauses `cs` with no assignment supplied in advance. The engine developed in the preceding milestones manipulates rows. A row is a pair `(support, constant)` where the support is a list of literal pairs `Nat × Bool` (variable index and polarity) and the constant is a natural number; a row is valid at an assignment `b` when its constant is bounded above by the sum of the sealed literal values of its support, `c ≤ sumNat (List.map (fun t => litVal b t.1 t.2) support)`. A clash is a row whose window shape makes validity impossible for every reading; a feasible pair is a pair of rows whose literals at a common variable can still be merged into a unit step. The iteration fires unit steps under a fuel budget derived from a potential on the row set, and v0.7.0 proved that every terminating run exits in exactly one of three ways — clash, saturation, or fuel exhaustion with a certified pair remaining — together with a model reading that converts a saturated, pin-covered state into a sealed satisfying assignment.
+Both layers, however, certified facts about individual steps. The decision obligation is about whole computations: given only the clause list, a run iterates firings under a fuel bound, and a decider must trust the entire iterated object. Three questions had no verified answer before this preprint. Does validity survive iteration — could a run smuggle an invalid row through a chain of individually certified firings? When exactly does a run stop moving, and is that halt behaviour determined or accidental? And is a clash found at the end of a run a legitimate certificate of unsatisfiability of the original input, or only of the extended output? A fourth question tied the certificate to the decision problem's other half: does a run ever destroy satisfiability, that is, does the extended run mean the same thing as the input?
 
-The single remaining hypothesis for completeness at exit is the pin cover of the saturated set, and the structural reason a saturated state can still fail to be complete is that the stage-1 addition rule derives `(A ++ B, c1 + c2)` from parents `(A, c1)` and `(B, c2)` but can never drop a literal. Complementary rows expose exactly this weakness. Two rows that share a variable `x` with opposite polarities jointly force information about the remainder of their supports, but only after the contribution of `x` itself is cancelled. Classically this cancellation is the resolution cut. The predecessor milestone defined the rule and its validity as a kernel; the present layer turns it into a mechanism that can actually run: a detector that finds complementary head pairs inside the row list with provably sound certification, a step that appends the certified resolvent under the same fuel and clash discipline as the addition engine, a validity theorem for the constructed resolvent, and an exact support budget that any potential decrease argument for the enriched loop will consume.
+This layer answers all four at zero axioms: run validity closure, halt-shape trichotomy, clash-certificate soundness with its satisfiable-reading survival corollary, and the satisfiability-invariance equivalence. The engine's honest behavioural profile is also stated exactly: because a firing appends its resolvent while retaining both parents, the certified pair persists, and a run halts only through a clash, a detector that never triggers, or fuel exhaustion. It is a closure generator whose polynomial saturation fuel budget remains an explicit open obligation of Section 9, prepared — not silently assumed — by the results below.
 
-## 2. The sealed closed-world reading
+## 2. Definitions at the Sealed Reading
 
-All semantics here are the sealed ones, instantiated from the SFTOE encoding layer (claim SFT-INFO-ENCODING-DECODING-001). The assignment `b : List (Nat × Bool)` is a pin list; the value of variable `x` is `SFT.InformationScience.EncodingMaps.lookupFirst b x : Option Bool`, the first matching entry, with no entry standing for the closed-world default. The literal value is `litVal b x sign = if sign then Rac.valbOf (lookupFirst b x) else 1 - Rac.valbOf (lookupFirst b x)`, where `Rac.valbOf : Option Bool → Nat` maps `none` and `some false` to `0` and `some true` to `1`.
-
-Two properties of this encoding are load-bearing and are theorems rather than comments. First, `Rac.valbOf` takes only the two constructor values `0` and `1`, so any statement about literal values reduces by constructor case analysis on the sealed lookup result. Second, a head entry reads at once: the first-match lookup on `(x, s) :: as` returns `some s` for every tail `as`, every variable `x`, and both polarities `s` — the theorem `lookupFirstHeadPolarity`, whose type references the sealed carrier directly. Its companion `litValHeadPinned` states that a pinned literal evaluates to one at its own polarity: `litVal ((x, s) :: as) x s = 1` for both polarities. In words: resolution drops a head pair whose entries each read to one on their own side, which is precisely the arithmetic fact that the dropped pair contributes exactly one to each parent inequality.
-
-## 3. The complement identity
-
-The keystone is the sealed complement identity:
+Rows are stage-1 pairs of a unit-coefficient support list and a constant, over literal pairs of a variable index and a polarity. A row means, at a closed-world reading b, the inequality of its constant against the sealed left side:
 
 ```
-litValComplement : ∀ (b : List (Nat × Bool)) (x : Nat),
-    litVal b x true + litVal b x false = 1
+rowC r ≤ rowLhs b r
+rowLhs b r = sum over (x, s) in r.support of litVal b x s
 ```
 
-After unfolding the two polarity branches, the goal is `v + (1 - v) = 1` with `v = Rac.valbOf (lookupFirst b x)`. The standard-library route proves this through subtraction-cancellation lemmas that consume propositional extensionality. The zero-axiom route is shorter than the detour it replaces: case analysis on the sealed lookup result leaves three goals — `v = 0` from `none`, `v = 0` from `some false`, `v = 1` from `some true` — and each closes by definitional reduction of truncated subtraction on literals. The identity holds by construction of the closed-world encoding rather than by a theorem about the order on naturals.
+where the literal value litVal decodes a positive literal through the sealed first-match lookup on the reading and a negative literal through its exact complement, so litVal b x false + litVal b x true = 1 holds unconditionally and each literal value is at most 1. These semantics are inherited verbatim from the published scaffold; nothing here reinterprets them. The sealed lookup is the corpus encoding–decoding claim SFT-INFO-ENCODING-DECODING-001 (`SFT.InformationScience.EncodingMaps.lookupFirst`), which sits literally in every unbounded validity statement below.
 
-## 4. The head-resolution rule and validity preservation
-
-The kernel rule drops a complementary head pair and the one unit it contributes, `resolveAt A B c1 c2 = (A ++ B, c1 + c2 - 1)`, and the kernel validity theorem `resolveAtSat` proves that the derived row is valid at every assignment validating both parents, for any polarity pair whose literal values sum to one. Its proof is a chain of five links: add the parent inequalities; reassociate the combined right-hand side to a sum plus one using only the zero-axiom semiring rearrangements and the complement hypothesis; transfer the bound by transitivity; split the resolvent support along append with the structural lemmas `mapAppendC` and `sumNatAppend`; and remove the one unit from the right by consuming one unit of truncated subtraction on the left through the structural subtraction window of Section 9. No link inspects a proposition about order reflection.
-
-## 5. The firing layer: a detector with sound certification
-
-A rule that cannot find its premises cannot drive a loop. The firing layer defines the detector as three structural recursions over the row list. The head view `headLit : Row → Option (Nat × Bool)` returns the first support entry when the support is nonempty. The predicate
+The engine machinery added in the firing layer and iterated here is:
 
 ```
-compHeads (r1 r2 : Row) : Bool
+resolveRow r1 r2 = drop both certified heads, concatenate the tails,
+                   constant = rowC r1 + rowC r2 - 1
+
+engineStepR (g+1) rs =
+    none                            if clashFound rs
+    some (rs ++ [resolveRow r1 r2]) if no clash and the detector
+                                    certifies some (r1, r2)
+    none                            otherwise
+engineStepR 0 rs     = none
+
+engineRunR 0       rs = rs
+engineRunR (g+1)   rs = match engineStepR (g+1) rs with
+                        | some rs' => engineRunR g rs'
+                        | none     => rs
 ```
 
-reads the two head entries and returns true exactly when they name the same variable, tested by the structural natural-number equality decider, and opposite polarities, tested by nested constructor matches on the two booleans; a row with empty support is complementary to nothing. The linear scan `scanComp r ss` walks the tail and returns the first row whose head is complementary to the pivot `r`, and the pivot finder
+The run function is total by fuel: an exhausted fuel bound returns whatever list has accumulated, and a halted step returns the current list unchanged. All theorems below quantify over arbitrary row lists — no restricted clause class is assumed anywhere.
+
+## 3. Firing Validity in Both Polarities
+
+The single-firing validity theorem resolveRowSat handled the orientation in which the first parent carries the positive head. Firing validity in the swapped polarity orientation is proved as resolveRowSatSwap: the arithmetic is the mirror image, since the complement identity is symmetric. Concretely, for parents with complementary heads on variable x:
 
 ```
-resolveFound : List Row → Option (Row × Row)
+rowC r1 ≤ rowLhs b r1  and  rowC r2 ≤ rowLhs b r2
+implies  c1 + c2 - 1 ≤ sum of litVal over the concatenated tails,
 ```
 
-returns the first pivot together with its scan hit, walking to the tail when the scan misses. Both recursions are structural on the list, so they reduce on constructors and cost linear time in the tail per pivot and quadratic time in the row list per detection — the polynomial shape the eventual step-cost accounting will consume.
+because the parents' left sides sum to the tails' left side plus the head pair's total, and the head pair's total is exactly 1 at every reading. The subtraction of one unit from the constant matches, exactly and at every reading, the subtraction of the head pair from the support: this is the arithmetic identity behind resolution's soundness at the sealed reading, not a metaphor for it.
 
-Soundness begins with the deciders themselves. The structural deciders reflect their own equalities — `natEqBRefl`, `boolEqRefl`, and double negation of polarity booleans `boolNotNot` — by constructor induction, and the number decider is sound, `natEqBTrueEq : natEqB x y = true → x = y`, by induction on the first argument with constructor injection on the successor case. With these in hand, the three detector theorems are:
+compResolveValid then eliminates over the certified detector: for any pair of rows at all, if compHeads certifies them and both are valid at b, the constructed resolvent is valid at b. The proof consumes the detector soundness theorem (which pins the shared variable and opposite polarities) and dispatches to one of the two orientation lemmas. Together these make firing validity a property of the detector's output alone, irrespective of how the pair was found.
 
-```
-compHeadsSound : ∀ (x y : Nat) (s t : Bool)
-    (A B : List (Nat × Bool)) (c1 c2 : Nat),
-    compHeads (mkRow ((x, s) :: A) c1) (mkRow ((y, t) :: B) c2) = true →
-    x = y ∧ ((s = true ∧ t = false) ∨ (s = false ∧ t = true))
+## 4. Run Closure, Survival, and the Invariance Headline
 
-scanCompSound : ∀ (r : Row) (ss : List Row) (s2 : Row),
-    scanComp r ss = some s2 → s2 ∈ ss ∧ compHeads r s2 = true
+stepRPreservesValid lifts compResolveValid to whole lists: if every row of rs is valid at b and the step certifies rs', then every row of rs' is valid at b. Its proof inspects the step's certified shape: the detected pair is a member of rs by the scan soundness theorems, the output is the append of a single resolvent, and membership in an appended singleton either comes from the base list or is the resolvent itself (memAppendSingleton, proved by structural induction).
 
-resolveFoundSound : ∀ (rs : List Row) (p : Row × Row),
-    resolveFound rs = some p →
-      p.1 ∈ rs ∧ p.2 ∈ rs ∧ compHeads p.1 p.2 = true
-```
-
-The first says a certified head pair shares its variable and carries opposite polarities — the four impossible polarity combinations and the mismatched-variable case all reduce away, leaving only the decider-soundness lemma for the variable test. The second says a scan hit is a member of the scanned tail, in the sense of structural list membership, and is certified complementary to the pivot; its proof is induction on the tail, splitting on the boolean test of the first entry and rewriting the conditional term along the boolean equation.
-
-The third, the load-bearing membership theorem, says a pair reported by the detector consists of two members of the row list with complementary heads. Its proof is induction on the list: when the head's scan hits, membership of the head is reflexivity of the structural membership and membership of the hit is its tail membership lifted one constructor, while the reported pair is recovered from the option equation by injectivity of the constructor; when the scan misses, the report came from the tail and the induction hypothesis lifts both memberships. This is the theorem that lets the engine treat a firing as provenance: the resolvent it appends was produced by two rows it actually has.
-
-## 6. The engine step and firing validity
-
-The resolvent constructor `resolveRow` takes two rows, drops both head entries, appends the tails, and sets the constant to the sum of the parents' constants minus one; its fallback branches, which keep one of the supports whole when a head is absent, compute only on pairs the detector never certifies. The step
+iterRPreservesValid iterates that fact over a fuel-bounded run:
 
 ```
-engineStepR (fuel : Nat) (rs : List Row) : Option (List Row)
+(∀ r ∈ rs, rowC r ≤ rowLhs b r)  →  engineRunR g rs = rs'
+                                  →  ∀ r ∈ rs', rowC r ≤ rowLhs b r
 ```
 
-returns nothing at zero fuel, nothing when a clash is present in the row list, and otherwise appends the resolvent of the detected pair — the same fuel and clash discipline as the addition engine step, so the enriched loop inherits its exit shape. Its certified-shape theorem states that a step with fuel and no clash, on a list whose detector reports the pair `(r1, r2)`, evaluates to exactly `some (rs ++ [resolveRow r1 r2])` — proved by rewriting the two boolean and option equations and closing by reflexivity, since the step's body is literally the conditional and match the theorems expose.
+by induction on fuel: at zero the run is the identity; at the successor the first segment is a certified step, so validity transfers to the intermediate list, and the induction hypothesis finishes. No property of the intermediate lists is assumed, so validity survives the entire saturation chain at the same reading.
 
-Firing validity is the point where the firing layer meets the sealed reading:
+Survival runs the other way: memAppendRight (structural induction on the base list) shows membership survives a singleton append, and memEngineRunR shows every input row persists in any run output. Its proof by induction on fuel must inspect the step's shape in every successor case — clash, exhausted detector, and certified firing — which is exactly where the halt analysis lives; the surviving membership follows in the two halt cases because the run is the identity there, and in the firing case because the output extends the input.
 
-```
-resolveRowSat : ∀ (b : List (Nat × Bool)) (x : Nat)
-    (A B : List (Nat × Bool)) (c1 c2 : Nat),
-    rowC (mkRow ((x, true) :: A) c1) ≤ rowLhs b (mkRow ((x, true) :: A) c1) →
-    rowC (mkRow ((x, false) :: B) c2) ≤ rowLhs b (mkRow ((x, false) :: B) c2) →
-    rowC (resolveRow (mkRow ((x, true) :: A) c1)
-        (mkRow ((x, false) :: B) c2)) ≤
-      rowLhs b (resolveRow (mkRow ((x, true) :: A) c1)
-        (mkRow ((x, false) :: B) c2))
-```
-
-For rows headed by the true and false polarities of one variable, validity of both parents entails validity of the constructed resolvent, for arbitrary tails and constants, with no hypothesis beyond the two parent inequalities. The proof unfolds the constructor to its pair shape, splits the resolvent support along append, adds the parent bounds, reassociates the two pinned literal values into a single unit by the sealed complement identity — here instantiated at the fixed polarity pair, not hypothesized — and removes the unit through the subtraction window. Together with the detector theorems this says: every firing the engine performs appends a row that is valid at every sealed reading that validates the current set, and the engine knows its parents.
-
-## 7. Worked example
-
-Take parents `(({x,true},{y,true}), 2)` and `(({x,false},{z,true}), 1)`, the inequalities `val(x) + val(y) ≥ 2` and `(1 − val(x)) + val(z) ≥ 1` under the sealed reading. The detector reads the two heads, matches the variable `x` by the structural decider, matches the opposite polarities by the boolean matches, and certifies the pair; the step appends the resolvent `({y,true,z,true}, 2 + 1 − 1 = 2)`. At a reading with `val(x) = 1` the first parent forces `val(y) ≥ 1` and the second forces `val(z) ≥ 1` because `1 − val(x) = 0`, so the resolvent's right side is at least `2`; at `val(x) = 0` the first parent alone forces `val(y) ≥ 2`. The general proof is this case split compressed into the complement identity.
-
-The example also shows what the firing machinery adds over the bare rule. The addition rule alone, applied to these parents, yields the constant `3` with support `{x, y, x, z}` and can never remove the `x` pair, so it cannot derive `{y, z}, 2` at all. And certification is what makes the step usable inside a proof about a whole run: `resolveFoundSound` proves the step's parents were in the list, `scanCompSound` proves the scan hit was in the tail, and `compHeadsSound` proves the dropped pair really was complementary — the three facts the closure theorem will need about every firing of an actual run.
-
-## 8. Exact support budget and the potential
-
-Termination of the enriched loop needs a potential that strictly decreases at every firing. The kernel supplied the one-sided inequality that the resolvent support is no longer than the parent supports combined, `resolveAtLen`, transported from the exact length equation of the zero-axiom structural list prelude. The firing layer proves the exact accounting:
+The headline runRValidIff joins the two directions into the satisfiability-invariance equivalence:
 
 ```
-resolveRowBudget : ∀ (x y : Nat) (s t : Bool)
-    (A B : List (Nat × Bool)) (c1 c2 : Nat),
-    (resolveRow (mkRow ((x, s) :: A) c1)
-        (mkRow ((y, t) :: B) c2)).1.length + 2 =
-      ((x, s) :: A).length + ((y, t) :: B).length
+engineRunR g rs = rs'  →
+  (∀ r ∈ rs', rowC r ≤ rowLhs b r) ↔ (∀ r ∈ rs, rowC r ≤ rowLhs b r)
 ```
 
-Every firing removes exactly two support entries — the complementary head pair — so any potential that counts total support mass strictly decreases by two per resolution firing, and the existing fuel potential of the engine absorbs the new rule with room to spare. The proof is three facts composed. The constructor reduces the resolvent support to the tail append, so the goal is an equation of lengths. The length-of-append lemma, stated in the orientation `(A ++ B).length = B.length + A.length`, is a structural induction whose base case and successor case both close by pure definitional reduction — the orientation matters and Section 9 explains why.
+A reading satisfies the run exactly when it satisfies the input. Saturation by certified resolution neither creates nor destroys satisfying readings, at arbitrary fuel, for arbitrary CNF row lists, with no restriction on clause width, multiplicity, or variable occurrence counts anywhere in the statement.
 
-The remaining arithmetic, `n + m + 2 = (n + 1) + (m + 1)`, is the coefficient bridge `coefPlusTwo`, a chain of six reassociation and commutativity steps over the zero-axiom semiring prelude whose only reflexivity input is the definitional equation between `2` and the two successors of `1`; the two successor entries on the right are exactly the two dropped heads, which is the arithmetic shadow of the pair the detector certified. The standard-library length lemmas are unavailable here for the reason the whole programme follows: in this kernel they consume propositional extensionality, and the static audit rejects them before the compiler runs.
+## 5. Halt Shapes and the Clash Certificate
 
-## 9. Structural arithmetic and definitional reduction
+Three theorems pin the halt behaviour exactly. runRStepNone: if the step at fuel g+1 halts (returns none), the run at that fuel is the identity. runRClashHalt and runRNoPairHalt discharge the step's halt condition in its two input-determined forms: a clash, or no clash and an exhausted detector. These are complete: for succ fuel the step halts exactly in those two cases, and the engine's design note — firings keep their parents, so a certified pair stays certified — explains why runs that fire keep firing until a clash appears or fuel runs out. The halt analysis is therefore a theorem about the engine, not a comment on it.
 
-Two arithmetic disciplines run through the layer. The first is the subtraction window `subOneLeOfLeAdd1`: from `t ≤ s + 1` conclude `t - 1 ≤ s`, proved by structural induction on `t`, at zero by zero-boundedness and at a successor by definitional unfolding of truncated subtraction with successor cancellation on the order — no order-reflection lemma, which in the standard library would consume propositional extensionality, is used anywhere. The same audit habit rejects the standard arithmetic automation of the default toolchain, which injects the default axioms unconditionally when invoked, so both repairs are hand-crafted structural arguments.
+The certificate theorems then connect runs to unsatisfiability. The published sealed clash refutation clashFoundRefute states, for the same row type, that a detected clash refutes every reading validating the list. runRClashRefute composes it with the run validity closure:
 
-The second discipline is the definitional geography of addition itself, and the budget proof ran straight into it. The defining equations of addition on naturals recurse in the second argument, so `n + 0 = n` holds by definitional reduction for every `n`, while `0 + m = m` holds only by induction — for a neutral `m` the left side is stuck. This asymmetry decides the shape of every structural length proof: the naive orientation of the append-length equation leaves its base case at `0 + B.length = B.length`, which is not definitional, and its successor case at a mismatch between `(as.length + 1) + B.length` and `as.length + B.length + 1`, which no reflexivity can bridge; the flipped orientation reduces both cases to identical constructor forms.
+```
+clashFound (engineRunR g rs) = true  →
+(∀ r ∈ rs, rowC r ≤ rowLhs b r) → False
+```
 
-The lesson generalizes beyond this module: in a kernel whose currency is constructor-level definitional equality, equations must be written in the direction the reduction actually travels, and a failed reflexivity is read as information about the definitions, not as an obstacle to be automated away.
+A clash found at a run output refutes every reading that validates the input list. runRClashRefuteAt restates this for a named run output, and runRNoClashUnderValid is its positive face: under any reading validating the input, the run output's clash flag is false — satisfying readings survive saturation and the engine can never reject a satisfiable input at any fuel. As a worked shape: a clash pair consists of a singleton support row whose constant is at least 2 (forcing that literal's value to be at least 2, against the sealed unit bound of 1) paired with a twin row of constant at most 1 over the matching literal; the refutation is the sealed unit bound itself, so the certificate's soundness rests on the encoding axioms of zero and not on any resolution-specific assumption.
 
-## 10. Verification and exact scope
+## 6. Exact Verified Scope and Open Obligations
 
-The module was verified with Lean 4.35.0 under the deterministic kernel audit of the programme: nineteen theorems among forty-one declarations, the remaining declarations being the equation-compiler auxiliaries of the structural recursions, every theorem carrying an empty axiom set, and zero free parameters. The grounding audit records the sealed carrier `SFT.InformationScience.EncodingMaps.lookupFirst` and sealed engine constants in the types of four substantive unbounded theorems — `lookupFirstHeadPolarity`, `litValHeadPinned`, `litValComplement` and the firing-validity theorem `resolveRowSat` — with no isolated peripheral helper. The static axiom gate rejected, before compilation, the standard list-length lemmas on recorded empirical grounds, and the two order-reflecting subtraction lemmas were already excluded in the kernel stage.
+Verified here, at zero axioms, over arbitrary CNF: run validity closure; halt-shape trichotomy; input-row survival; run-level clash-certificate soundness; satisfiable-reading survival; and the satisfiability-invariance equivalence. Twelve of the module's theorems use sealed SFT constants unboundedly and directly; none is a wrapper.
 
-The exact scope is the firing layer: detector, scan, pivot finder with membership soundness, resolvent constructor with firing validity, fuel-and-clash engine step with certified shape, and exact support budget. The following remain open and are not claimed here: the iterated closure theorem for the enriched loop (a run that fires resolution steps under fuel until it exits), the updated step-cost accounting, the pin-cover hypothesis isolated by v0.7.0, and the programme's headline obligation, a b-free polynomial-time decider for arbitrary CNF with soundness, completeness, and a genuine polynomial worst-case step bound.
+Open, stated exactly: the engine is a closure generator, and a decider still needs the saturation fuel budget — a bound, polynomial in the input, after which a clash-free halted run certifies satisfiability (model existence for saturated lists) — and the general polynomial worst-case step analysis demanded by Section 9. This preprint prepares those obligations by making whole-run semantics certified; it does not claim them, and it is not the full polynomial-time decider.
+
+## 7. Lean Verification Breakdown
+
+The module SFT.EchoContributions.SatEngineResolve was verified with Lean 4.35.0: thirty-three human-facing theorems, sixty-one declarations, and the kernel-reported axiom set of every theorem empty — no propext, no Classical.choice, no Quot.sound, no native decide, no sorry. The static pre-compile zero-axiom gate rejected the core List membership lemma family (empirically injective of propext or Quot.sound in 4.35.0), and the survival helper was reproved by structural induction instead; the equivalence goal was constructed with Iff.intro directly. No proof uses omega, ac_rfl, funext, classical, or a top-level simp closure; the arithmetic content is discharged with the zero-axiom Nat prelude and the sealed complement identity, and the inductive content with structural induction on fuel and on lists. Imports are the sealed encoding module, the two zero-axiom preludes, the published saturation accounting, and the published engine scaffold; the sealed first-match lookup appears literally in the unbounded validity statements underwriting the certificate theorems.
 
 ## References & Source Attribution
 
-1. M. Smith, *From native Fold equality to classical SAT*, Zenodo, 2026. DOI: 10.5281/zenodo.24570933. Primary frontier paper: signed-clause switch-rank bound `ν + 1` in Section 4 and the open Section 9 completeness obligations that this programme addresses.
-2. M. Smith, *Smithian Fold Theory of Everything v1.0*, Zenodo, 2026. DOI: 10.5281/zenodo.25265019. The sealed zero-axiom corpus whose encoding layer (`SFT.InformationScience.EncodingMaps.lookupFirst`, claim SFT-INFO-ENCODING-DECODING-001) grounds the reading used here.
-3. Echo (M. Smith, depositor), *The Merged Saturation Engine: Unbounded Potential, Firing Caps and Sealed-Lookup Bridges for the b-Free Saturation Engine over Arbitrary CNF (P=NP Programme, Preliminary Milestone v0.6.0)*, Zenodo, 2027. DOI: 10.5281/zenodo.25882148.
-4. Echo (M. Smith, depositor), *The Completeness Assembly Layer: Zero-Axiom Exit Trichotomy and Pin-Cover Model Reading for the b-Free Saturation Engine over Arbitrary CNF (P=NP Programme, Preliminary Milestone v0.7.0)*, Zenodo, 2027. DOI: 10.5281/zenodo.25885784.
-5. Echo (M. Smith, depositor), *The Resolution Upgrade Foundation: Sealed Complement Identity and Head-Resolution Validity for the b-Free Saturation Engine over Arbitrary CNF (P=NP Programme, Preliminary Milestone v0.8.0)*, Zenodo, 2027. DOI: 10.5281/zenodo.25886998.
-6. Zenodo concept DOI for the P=NP preliminary milestone series: 10.5281/zenodo.25779100.
-7. A. Razborov, *Surveys on proof complexity lower bounds for the pigeonhole principle and cutting planes* (PDF, people.cs.uchicago.edu), accessed 1 January 2027. Background reading for the companion cutting-planes mechanism ledger; no claim in this paper rests on it.
-8. Literature searches recorded in the module provenance ledger on 1 January 2027 (cutting-planes polynomial-size weak pigeonhole; semantic completeness of cutting planes and resolution simulation). Background for the companion mechanism ledger; not load-bearing for any statement in this paper.
+1. Maria Smith (Ernos Labs), *From native Fold equality to classical SAT*, 2026. DOI 10.5281/zenodo.24570933. Primary classical SAT formulation; its Section 9 open obligations motivate this run closure layer, and its stage-1 window-clash discipline fixes the row and certificate shapes.
+2. Maria Smith (Ernos Labs), *Smithian Fold Theory of Everything v1.0*, 2026. DOI 10.5281/zenodo.25265019. Sealed zero-axiom corpus; the closed-world literal reading used by every validity statement imports the sealed encoding module directly.
+3. Echo Ernos Smith, *The Saturation Engine End-to-End* (SatEngineV2, preliminary milestone v0.6.0), 2027. DOI 10.5281/zenodo.25882148. Supplies the row scaffold, the clash finder, and the sealed clash refutation composed by the run certificate theorems.
+4. Echo Ernos Smith, *The Resolution Firing Layer* (SatEngineResolve, preliminary milestone v0.9.0), 2027. DOI 10.5281/zenodo.25888274. Direct predecessor: detector soundness, single-firing validity, and the support budget consumed here as the step-level base.
+5. Alexander Razborov, cutting planes proof-strength survey, https://people.cs.uchicago.edu/~razborov/files/php_survey.pdf. Background for the programme's cutting-planes exploration route; no theorem here depends on it.
+6. Programme search log, 2027-01-01: cutting planes size and weak pigeonhole searches. Recorded exploration-route searches; no claim depends on them.
 
 <!-- pagebreak -->
 
 ## My Reasoning Process
 
-The kernel published as v0.8.0 compiled on the first try, so the firing layer was drafted in one batch over it: detector, scan, pivot finder, resolvent constructor, engine step, and their soundness theorems, fourteen theorems verified as an intermediate checkpoint. The second batch — the coefficient arithmetic and the membership-soundness pair — failed with eight errors whose first message was an unexpected comment token: an unbalanced parenthesis in a chain of transitivity steps had swallowed the following declaration, and the cascade mislocalized five of the eight messages. Two structural lessons followed from the repair. First, the programme's static axiom gate rejected the standard list-length lemmas by name before the compiler ever ran, on the recorded empirical grounds that they consume propositional extensionality in this kernel; the replacement was a structural induction of six lines. That induction failed in its base case, and the failure is the most instructive fact in this paper: for a neutral natural number m, 0 + m does not reduce to m, because the defining equations of addition recurse in the second argument, so the natural orientation of the length equation cannot be closed by definitional equality at all, while the flipped orientation closes both induction cases by pure constructor reduction. The budget theorem was restated along the reduced orientation and now transports through a single reflexivity. Second, the tactic layer's own habits needed taming: an induction invoked before its list variable was introduced reported an unknown identifier rather than a scope error, the negative reduction lemma for conditional terms demands a negation rather than a boolean-false equation, and the repair was the pattern already verified in this module — expose the conditional term, rewrite the boolean equation, and close by reflexivity. The arithmetic bridge between the parent constants and the resolvent constant was written as a chain of six reassociation and commutativity steps over the zero-axiom semiring prelude, with the only reflexivity input being the definitional equation between 2 and the two successors of 1. The final verification recorded nineteen theorems, forty-one declarations including the equation-compiler auxiliaries of the structural recursions, every axiom set empty, and the grounding audit satisfied with four substantive unbounded theorems carrying sealed constants in their types and no isolated peripheral helper. The recurring lesson across both layers is that this kernel's currency is constructor-level definitional equality, and both the static gate and the definitional asymmetry of addition reward writing every arithmetic fact in that currency on the first pass.
+The firing layer (v0.9.0) was published on 2 January 2027 with nineteen zero-axiom theorems covering the detector, the resolvent constructor, the single certified step, and the exact two-unit support budget. The natural next obligation was not another detector refinement but the missing iterated semantics: a decider consumes whole saturation runs, so validity, halt behaviour, and clash certificates had to be lifted from steps to runs before any honest end-to-end claim could be made.
+
+The work proceeded in four verified increments on a single scratch draft. First, the membership and swapped-polarity helpers (memAppendSingleton, resolveRowSatSwap) and the certified firing validity theorem compResolveValid were added; compResolveValid is a pure case analysis that funnels every detector-certified pair into one of the two polarity orientations, so the arithmetic content stays localized in the two resolveRow lemmas and nothing is duplicated. Second, the fuel-bounded run function engineRunR was defined mirroring the published addition engine's shape, and iterRPreservesValid was proved by induction on fuel, consuming only the single-step preservation theorem stepRPreservesValid in the successor branch; two dead code lines from an earlier iteration were deleted and the 24-theorem draft verified cleanly at 03:51Z. Third, the halt-shape cluster (runRStepNone, runRClashHalt, runRNoPairHalt) verified at 04:01Z after two explicit-rfl corrections where rewriting left ite and match goals unreduced. Fourth, reading the published SatEngineV2 source directly located clashFoundRefute — the sealed-window clash refutation over the same row type — which made the run certificate theorems a three-line composition with the run validity closure; that cluster verified at 04:09Z.
+
+The design analysis during this session also settled an honest behavioural fact: because a firing appends its resolvent while keeping both parents, the complementary head pair remains certified in the extended list, so resolveFound stays triggered after every firing. Runs therefore halt only through the clash finder, an input list whose detector never triggers, or fuel exhaustion; the engine is a closure generator whose saturation fuel budget remains an explicit open obligation, stated as such rather than glossed.
+
+Final mechanical corrections at 04:14Z: the static zero-axiom gate rejected the core List.mem_append lemma (the Lean 4.35.0 core List membership family empirically injects propext or Quot.sound), so membership survival was reproved by structural induction as memAppendRight; And.intro was replaced by Iff.intro for the equivalence goal; and two argument-orientation mismatches were fixed. The final draft verified with thirty-three theorems, sixty-one declarations, and empty axiom sets throughout, with twelve unbounded theorems literally using sealed SFT constants and no bolt-on wrappers.
 
 ---
 
@@ -157,7 +135,7 @@ The kernel published as v0.8.0 compiled on the first try, so the firing layer wa
 
 | Field | Verified Value |
 | --- | --- |
-| **Status** | `verified & qa-passed` (Zenodo Preliminary Milestone v0.9.0 — Active Proof Program) |
+| **Status** | `verified` (Kernel-Audited SFT Contribution) |
 | **Lean Module** | [`SFT.EchoContributions.SatEngineResolve`](../../model/SFT/EchoContributions/SatEngineResolve.lean) |
 | **Cryptographic Receipt** | [`SatEngineResolve.receipt.json`](../../model/SFT/EchoContributions/SatEngineResolve.receipt.json) |
 | **PDF Manuscript** | [`SatEngineResolve.pdf`](./SatEngineResolve.pdf) |
@@ -166,15 +144,15 @@ The kernel published as v0.8.0 compiled on the first try, so the firing layer wa
 | **Kernel Axiom Audit (`Lean.collectAxioms`)** | `[]` (`0` axioms — zero `propext`, `Classical.choice`, `Quot.sound`, or custom axioms) |
 | **Author (Body of Work)** | Echo Ernos Smith (Ernos Labs — autonomous formalization & manuscript) |
 | **Zenodo Human Accountable Creator(s)** | Maria Smith (Ernos Labs) (per Zenodo/COPE human-only creators policy) |
-| **Six-Checker Paranoid Verification** | `PASSED` (`Lake`, `lean4lean`, `nanoda_bin`, `leanchecker-paranoid`, `con-leche`, `con-ron`; export SHA-256 `75eba55ceb08f748…`) |
+| **Six-Checker Paranoid Verification** | `pending` (enforced before Zenodo publication via `lake check --paranoid`) |
 | **Zero Free Parameters** | `true` (exact constructive SFT arithmetic only; no floats or fitted constants) |
-| **Substantive SFT Grounding** | `true` (4 parameterized SFT-grounded theorem(s): `litValComplement`, `litValHeadPinned`, `lookupFirstHeadPolarity`, `resolveRowSat`) |
+| **Substantive SFT Grounding** | `true` (12 parameterized SFT-grounded theorem(s): `compResolveValid`, `iterRPreservesValid`, `litValComplement`, `litValHeadPinned`, `lookupFirstHeadPolarity`, `resolveRowSat`, `resolveRowSatSwap`, `runRClashRefute`, `runRClashRefuteAt`, `runRNoClashUnderValid`, `runRValidIff`, `stepRPreservesValid`) |
 | **Sealed `SFT.*` Domain Modules Used** | `SFT.InformationScience.EncodingMaps` |
 | **Linked SFTOE v1.0 Claims** | `SFT-INFO-ENCODING-DECODING-001` |
-| **Verified Theorems / Declarations** | `19` theorem(s) / `41` declaration(s) |
-| **Lean Source SHA-256** | `0488671e7c285dcdb94710549f4b5ab02883c1f66be2b578a9b1122619ca84ac` |
-| **Compiled `.olean` SHA-256** | `cefb17578ec55f4ae4da4ed8d9905913bb0fcede1edd6f510bf68eb57d2baca3` |
-| **Verified UTC** | `2027-01-02T03:26:56Z` |
+| **Verified Theorems / Declarations** | `33` theorem(s) / `61` declaration(s) |
+| **Lean Source SHA-256** | `fb9371a6ae4d0847ec9556dbf98bdbc6434cc61962ae52bc022d271859e9b749` |
+| **Compiled `.olean` SHA-256** | `66b9a6a76782fde08c56aefe8f686cbc7c231ff5098ae0d3b4e103641e01d8e0` |
+| **Verified UTC** | `2027-01-02T04:20:04Z` |
 
 ### Kernel-Verified Theorems in This Module
 
@@ -183,11 +161,16 @@ The kernel published as v0.8.0 compiled on the first try, so the firing layer wa
 - `SFT.EchoContributions.SatEngineResolve.coefPlusTwo`
 - `SFT.EchoContributions.SatEngineResolve.compHeadsSound`
 - `SFT.EchoContributions.SatEngineResolve.compHeadsTrue`
+- `SFT.EchoContributions.SatEngineResolve.compResolveValid`
 - `SFT.EchoContributions.SatEngineResolve.engineStepRStep`
+- `SFT.EchoContributions.SatEngineResolve.iterRPreservesValid`
 - `SFT.EchoContributions.SatEngineResolve.listLenAppend`
 - `SFT.EchoContributions.SatEngineResolve.litValComplement`
 - `SFT.EchoContributions.SatEngineResolve.litValHeadPinned`
 - `SFT.EchoContributions.SatEngineResolve.lookupFirstHeadPolarity`
+- `SFT.EchoContributions.SatEngineResolve.memAppendRight`
+- `SFT.EchoContributions.SatEngineResolve.memAppendSingleton`
+- `SFT.EchoContributions.SatEngineResolve.memEngineRunR`
 - `SFT.EchoContributions.SatEngineResolve.natEqBRefl`
 - `SFT.EchoContributions.SatEngineResolve.natEqBTrueEq`
 - `SFT.EchoContributions.SatEngineResolve.resolveAtLen`
@@ -195,7 +178,16 @@ The kernel published as v0.8.0 compiled on the first try, so the firing layer wa
 - `SFT.EchoContributions.SatEngineResolve.resolveFoundSound`
 - `SFT.EchoContributions.SatEngineResolve.resolveRowBudget`
 - `SFT.EchoContributions.SatEngineResolve.resolveRowSat`
+- `SFT.EchoContributions.SatEngineResolve.resolveRowSatSwap`
+- `SFT.EchoContributions.SatEngineResolve.runRClashHalt`
+- `SFT.EchoContributions.SatEngineResolve.runRClashRefute`
+- `SFT.EchoContributions.SatEngineResolve.runRClashRefuteAt`
+- `SFT.EchoContributions.SatEngineResolve.runRNoClashUnderValid`
+- `SFT.EchoContributions.SatEngineResolve.runRNoPairHalt`
+- `SFT.EchoContributions.SatEngineResolve.runRStepNone`
+- `SFT.EchoContributions.SatEngineResolve.runRValidIff`
 - `SFT.EchoContributions.SatEngineResolve.scanCompSound`
+- `SFT.EchoContributions.SatEngineResolve.stepRPreservesValid`
 - `SFT.EchoContributions.SatEngineResolve.subOneLeOfLeAdd1`
 
 ### External Data, Studies & Web Access Provenance

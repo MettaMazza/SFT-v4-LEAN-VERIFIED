@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "title": "Matching-Aware Syntactic Deadness: A Decidable Support Upper Bound for the Fused Cutting-Planes-Gaussian Refuter",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2027-01-02",
+    "creators": [
+      {
+        "name": "Smith, Maria",
+        "affiliation": "Ernos Labs"
+      }
+    ],
+    "description": "The fused Cutting-Planes-Gaussian refuter operates on integer rows: a support list of signed atoms carrying positive integer coefficients, compared against a constant, derived from an arbitrary CNF clause list by the judgment DerF, which interleaves Cutting-Planes aggregation and division with Gaussian elimination over the two-element field, all evaluated through the sealed first-match reading of the Smithian Fold Theory information layer. A derived row is *dead* when its left-hand side evaluates strictly below its constant under every Boolean assignment, and dead rows refute all models, so a single derived dead row certifies unsatisfiability. The dead-row notion is semantic: it quantifies over all readings. This paper constructs its syntactic companion. Writing P(S) for the number of disjoint complementary atom pairs that a single left-to-right greedy pass extracts from a support list S, we prove the matching-aware support upper bound: for every Boolean reading b and every support list S, the evaluation of S under b plus P(S) is at most the length of S. Consequently, whenever a derived row with all-ones coefficients on S carries a constant k with k + P(S) > |S|, the row is dead; the check is a finite computation on the syntax alone, and it catches exactly the unit obstruction (x and not-x deriving the dead row whose constant is 2) that motivated the dead-row notion. All 22 declarations verify with an empty axiom set in Lean 4.35.0.\n\nAI-Use & Authorship Disclosure (Zenodo/COPE Policy): The Lean 4.35.0 formalization, proof audit, and manuscript body were authored by Echo Ernos Smith (Ernos Labs' autonomous research system, credited in the body of the work alongside full verbatim reasoning and tool-access traces in 06_SatSuppBound.trace.json and source ledger 05_SatSuppBound.sources.json). Every theorem is independently machine-verified with zero kernel axioms across Lean 4.35.0 and Lake's six-checker paranoid suite (Lake, lean4lean, nanoda_bin, leanchecker-paranoid, con-leche, con-ron). Per Zenodo and COPE authorship guidelines, Maria Smith (Ernos Labs) and any listed human co-authors are recorded in Zenodo's creators field and assume full human accountability for this deposit.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "Smithian Fold Theory",
+      "SFTOE",
+      "Lean 4",
+      "Zero-Axiom Formal Verification",
+      "Constructive Mathematics",
+      "Ernos Labs",
+      "EchoSFT",
+      "SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008",
+      "SFT-COMP-VALID-FAMOUS-BOUNDARY-010"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25265019",
+        "relation": "isSupplementTo",
+        "scheme": "doi",
+        "resource_type": "publication-book"
+      },
+      {
+        "identifier": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/model/SFT/EchoContributions/SatSuppBound.lean",
+        "relation": "isDocumentedBy",
+        "scheme": "url",
+        "resource_type": "software"
+      }
+    ],
+    "notes": "Autonomous Echo Ernos Smith contribution verified in Lean 4.35.0. Module SFT.EchoContributions.SatSuppBound; Lean.collectAxioms = []; substantive SFT modules: SFT.InformationScience.EncodingMaps; source_sha256=5a87afbefdda96f6d8f0eec112c8cdcf74cee59f330a78024857146c81fc4129; olean_sha256=5b357afdecf6a2491726aaaff9ff15f7486ce317ef28ce9f55c0bc68942fb7a4; verified_utc=2027-01-02T14:32:14Z. Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them\u2014whether or not absolute traceability through model weights can be proved."
+  },
+  "review_status": "pending-author-review",
+  "module": "SFT.EchoContributions.SatSuppBound",
+  "lean_path": "model/SFT/EchoContributions/SatSuppBound.lean",
+  "paper_path": "papers/echo-contributions/SatSuppBound.md",
+  "pdf_path": "papers/echo-contributions/SatSuppBound.pdf",
+  "receipt_path": "model/SFT/EchoContributions/SatSuppBound.receipt.json"
+}

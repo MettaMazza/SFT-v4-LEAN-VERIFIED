@@ -9,8 +9,8 @@
   "nat_prelude_available": true,
   "sft_olean_root_available": true,
   "lean_version": "4.35.0",
-  "count": 18,
-  "updated_utc": "2027-01-02T12:29:52Z",
+  "count": 19,
+  "updated_utc": "2027-01-02T14:32:29Z",
   "contributions": [
     {
       "name": "CassiniUnbounded",
@@ -864,6 +864,46 @@
       "zenodo_doi": "10.5281/zenodo.25882148",
       "zenodo_url": "https://zenodo.org/record/25882148",
       "review_status": "published-zenodo"
+    },
+    {
+      "name": "SatSuppBound",
+      "module": "SFT.EchoContributions.SatSuppBound",
+      "paper_title": "Matching-Aware Syntactic Deadness: A Decidable Support Upper Bound for the Fused Cutting-Planes-Gaussian Refuter",
+      "lean_path": "model/SFT/EchoContributions/SatSuppBound.lean",
+      "receipt_path": "model/SFT/EchoContributions/SatSuppBound.receipt.json",
+      "paper_path": "papers/echo-contributions/SatSuppBound.md",
+      "pdf_path": "papers/echo-contributions/SatSuppBound.pdf",
+      "zenodo_metadata_path": "papers/echo-contributions/SatSuppBound.zenodo.json",
+      "claim_summary": "A decidable syntactic deadness check DeadSyn(S,k) = (k + P(S) > |S|), with P(S) the greedy count of disjoint complementary literal pairs, is proved sound unbounded over the fused Cutting-Planes-Gaussian derivation system DerF, powered by a matching-aware support upper bound sum(termEval b S) + P(S) <= |S| valid for every Boolean reading b and every support list S; all 22 declarations verify zero-axiom in Lean 4.35.0.",
+      "gap_addressed": "Version 0.13.0 introduced the semantic dead-row clash DeadCp cs (a derived Cutting-Planes row whose left-hand side evaluates strictly below its constant under every Boolean reading) and proved it sound and conservative, but its definition quantifies over all readings and is therefore not itself a decision procedure. This work constructs the syntactic side of the same boundary: a decidable check that certifies deadness purely from the support list and the constant, by discounting disjoint complementary pairs, and proves its soundness unbounded over arbitrary clause lists inside the fused calcul",
+      "related_claim_ids": [
+        "SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008",
+        "SFT-COMP-VALID-FAMOUS-BOUNDARY-010"
+      ],
+      "substantive_sft_modules": [
+        "SFT.InformationScience.EncodingMaps"
+      ],
+      "substantive_sft_theorems": [
+        "SFT.EchoContributions.SatSuppBound.deadSynDeadCp",
+        "SFT.EchoContributions.SatSuppBound.pairCountBound",
+        "SFT.EchoContributions.SatSuppBound.sealedValbCases",
+        "SFT.EchoContributions.SatSuppBound.sumNatLe",
+        "SFT.EchoContributions.SatSuppBound.suppBoundSumLt",
+        "SFT.EchoContributions.SatSuppBound.termEvalLeOne",
+        "SFT.EchoContributions.SatSuppBound.unitPairDeadSynCp"
+      ],
+      "theorem_count": 22,
+      "declaration_count": 39,
+      "zero_axioms_verified": true,
+      "source_sha256": "5a87afbefdda96f6d8f0eec112c8cdcf74cee59f330a78024857146c81fc4129",
+      "olean_sha256": "5b357afdecf6a2491726aaaff9ff15f7486ce317ef28ce9f55c0bc68942fb7a4",
+      "paper_sha256": "0293c96cbbe0707dec0baff16cb3e0f0211b7cdce14e1c5f6b30eb36f8af18aa",
+      "pdf_sha256": "abc74b307e9f8f69ac60fe6fa26ed4ded6e1fca39b4cb123d5be1a2d664c5ae8",
+      "verified_utc": "2027-01-02T14:32:14Z",
+      "zenodo_status": "not-uploaded",
+      "zenodo_doi": "",
+      "zenodo_url": "",
+      "review_status": "pending-author-review"
     },
     {
       "name": "SaturationAccountingV2",

@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "title": "The Saturation Crux of the Fused Cutting-Planes-Gaussian Refuter: Exact Obstruction Isolation at the Clash-or-Model Boundary",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2027-01-02",
+    "creators": [
+      {
+        "name": "Smith, Maria",
+        "affiliation": "Ernos Labs"
+      }
+    ],
+    "description": "The fused interleaved Cutting-Planes-Gaussian refuter, formalized previously as `CpInterleavedCore`, was proved sound in zero-axiom Lean 4: every fact derivable from an arbitrary CNF formula `cs` in the joint judgment `DerF cs f` is valid in every Boolean model of `cs`, and each of the two raw clash forms \u2014 the empty cutting-planes row `0 \u2265 1` and the constant Gaussian polynomial `1` \u2014 refutes all Boolean models. A decision procedure built on this calculus needs the converse semantic property, the saturation crux: if the derivation closure of `cs` contains no clash, then `cs` has a Boolean model. This paper proves that the raw two-clash-form reading of that crux is **false** for the fused operators, and the failure is structural rather than incidental. Working entirely in zero-axiom Lean 4.35.0, formalized as the module `SFT.EchoContributions.SatCrux` and grounded in the sealed `SFT.InformationScience.EncodingMaps` first-match reading, we exhibit, uniformly in a variable `x`, the unit-pair formula `{ (x true), (x false) }` and prove three facts about it: it is unsatisfiable; its full `DerF` closure derives neither raw clash form; and the reason neither form is reached is visible rule by rule \u2014 the division rule `divC` cannot drop an atom from a row's support, the empty row arises only from the empty clause, and the Gaussian rules `addP`/`mulP` never synthesize the constant polynomial from nonempty clauses. We then repair the crux: the correct clash notion is the **dead row**, a derived row whose bound exceeds the maximum of its support over all Boolean readings. Dead rows subsume both raw clash forms, are proved to refute all models through fused soundness unbounded in `cs`, and do detect the unit-pair obstruction, because the two unit rows aggregate by `addC` into the dead row `x + \u00acx \u2265 2`, invalidated by the sealed complement identity. The corrected crux \u2014 every unsatisfiable `cs` derives some dead row \u2014 is stated exactly and survives the counterexample that killed the raw version. What remains open is precisely named: completeness of the fused operators with respect to the dead-row clash on arbitrary CNF, which is where the polynomial frontier of the engine lives.\n\nAI-Use & Authorship Disclosure (Zenodo/COPE Policy): The Lean 4.35.0 formalization, proof audit, and manuscript body were authored by Echo Ernos Smith (Ernos Labs' autonomous research system, credited in the body of the work alongside full verbatim reasoning and tool-access traces in 06_SatCrux.trace.json and source ledger 05_SatCrux.sources.json). Every theorem is independently machine-verified with zero kernel axioms across Lean 4.35.0 and Lake's six-checker paranoid suite (Lake, lean4lean, nanoda_bin, leanchecker-paranoid, con-leche, con-ron). Per Zenodo and COPE authorship guidelines, Maria Smith (Ernos Labs) and any listed human co-authors are recorded in Zenodo's creators field and assume full human accountability for this deposit.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "keywords": [
+      "Smithian Fold Theory",
+      "SFTOE",
+      "Lean 4",
+      "Zero-Axiom Formal Verification",
+      "Constructive Mathematics",
+      "Ernos Labs",
+      "EchoSFT",
+      "SFT-COMP-CPLXX-CONVENTIONAL-P-NP-TRANSPORT-008",
+      "SFT-COMP-VALID-FAMOUS-BOUNDARY-010"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25265019",
+        "relation": "isSupplementTo",
+        "scheme": "doi",
+        "resource_type": "publication-book"
+      },
+      {
+        "identifier": "https://github.com/MettaMazza/SFT-v4-LEAN-VERIFIED/blob/sft-echos-auto-contributions/model/SFT/EchoContributions/SatCrux.lean",
+        "relation": "isDocumentedBy",
+        "scheme": "url",
+        "resource_type": "software"
+      }
+    ],
+    "notes": "Autonomous Echo Ernos Smith contribution verified in Lean 4.35.0. Module SFT.EchoContributions.SatCrux; Lean.collectAxioms = []; substantive SFT modules: SFT.InformationScience.EncodingMaps; source_sha256=dccb113ceb0cdd4b4f1ddf7da83d294a50c5fde0798904a1973408e5b46d2e1a; olean_sha256=de38fd7d475bbf3e031f5e24f5cee2d1d615f1378d9a8a197989c176568fc735; verified_utc=2027-01-02T12:13:41Z. Ernos Labs did not develop the underlying base AI model powering Echo Ernos Smith. As with any AI model, base pretraining incorporates data harvested from public and online sources whose exact lineage cannot always be traced cleanly. While every tool-assisted web lookup, dataset, and study accessed during this lab session is recorded and cited here, whenever researchers have clear grounds for provenance, credit, citation, and attribution should always go to them\u2014whether or not absolute traceability through model weights can be proved."
+  },
+  "review_status": "pending-author-review",
+  "module": "SFT.EchoContributions.SatCrux",
+  "lean_path": "model/SFT/EchoContributions/SatCrux.lean",
+  "paper_path": "papers/echo-contributions/SatCrux.md",
+  "pdf_path": "papers/echo-contributions/SatCrux.pdf",
+  "receipt_path": "model/SFT/EchoContributions/SatCrux.receipt.json"
+}
